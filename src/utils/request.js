@@ -37,8 +37,9 @@ service.interceptors.request.use(config => {
     config.params = {};
     config.url = url;
   }
-  //设置Tenantname 切换数据源
+  //请求头设置Tenantname 切换数据源
   config.headers['Tenantname'] = localStorage.getItem("tenantName")
+  
   if (!isRepeatSubmit && (config.method === 'post' || config.method === 'put')) {
     const requestObj = {
       url: config.url,
