@@ -1,5 +1,5 @@
-import { login, logout, getInfo } from '@/api/login'
-import { getToken, setToken, removeToken } from '@/utils/auth'
+import { login, logout, getInfo,getOrgList } from '@/api/login'
+import { getToken, setToken, removeToken ,setTenantName} from '@/utils/auth'
 import defAva from '@/assets/images/profile.jpg'
 
 const useUserStore = defineStore(
@@ -15,14 +15,18 @@ const useUserStore = defineStore(
     actions: {
       // 登录
       login(userInfo) {
+		  console.log(userInfo,"userInfo")
         const username = userInfo.username.trim()
         const password = userInfo.password
         const code = userInfo.code
         const uuid = userInfo.uuid
+		const phonenumber=userInfo.phonenumber
+		//{'username':username,'phonenumber':phonenumber, 'password':password, 'code':code, uuid:uuid}
         return new Promise((resolve, reject) => {
-          login(username, password, code, uuid).then(res => {
+          login(username,phonenumber,password,code, uuid).then(res => {
             let data = res.data
             setToken(data.access_token)
+			setTenantName(data.tenantName)
             this.token = data.access_token
             resolve()
           }).catch(error => {
@@ -30,6 +34,14 @@ const useUserStore = defineStore(
           })
         })
       },
+	  //获取机构列表
+	  getOrgListFun(){
+		  return new Promise((resolve,reject)=>{
+			  getOrgList().then(res=>{
+				  console.log(res,'0000')
+			  })
+		  })
+	  },
       // 获取用户信息
       getInfo() {
         return new Promise((resolve, reject) => {

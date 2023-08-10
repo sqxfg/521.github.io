@@ -5,18 +5,40 @@ const useAppStore = defineStore(
   {
     state: () => ({
       sidebar: {
-        opened: Cookies.get('sidebarStatus') ? !!+Cookies.get('sidebarStatus') : true,
+        opened: false,//Cookies.get('sidebarStatus') ? !!+Cookies.get('sidebarStatus') : true,
         withoutAnimation: false,
-        hide: false
+        hide: false,
+		MenuRoute: [],//JSON.parse(localStorage.getItem("menuRoute"))?JSON.parse(localStorage.getItem("menuRoute")):[],//内嵌导航的数据JSON.parse(localStorage.getItem("menuRoute"))?JSON.parse(localStorage.getItem("menuRoute")):
+		MenuStatus:false//JSON.parse(localStorage.getItem("menuRoute")).children?true: false//内嵌导航的显示状态JSON.parse(localStorage.getItem("menuRoute")).children?true:
       },
       device: 'desktop',
       size: Cookies.get('size') || 'default'
     }),
     actions: {
+		sendRoute({ MenuRoute }){
+			console.log("send",MenuRoute)
+			if(MenuRoute&&MenuRoute.length>1){
+				this.sidebar.MenuStatus=true;
+				localStorage.setItem('MenuStatus', true)
+				localStorage.setItem('menuRoute', JSON.stringify(MenuRoute))
+				this.sidebar.MenuRoute=MenuRoute
+			}else{
+				localStorage.setItem('MenuStatus', false)
+				this.sidebar.MenuStatus=false;
+				localStorage.setItem('menuRoute', JSON.stringify([]))
+				this.sidebar.MenuRoute=[]
+			}
+			
+		},
       toggleSideBar(withoutAnimation) {
+		  if(this.sidebar.MenuRoute){
+		  	this.sidebar.MenuStatus=true;
+		  }
+		  
         if (this.sidebar.hide) {
           return false;
         }
+		
         this.sidebar.opened = !this.sidebar.opened
         this.sidebar.withoutAnimation = withoutAnimation
         if (this.sidebar.opened) {

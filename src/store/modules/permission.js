@@ -36,10 +36,36 @@ const usePermissionStore = defineStore(
         return new Promise(resolve => {
           // 向后端请求路由数据
           getRouters().then(res => {
+			
             const sdata = JSON.parse(JSON.stringify(res.data))
             const rdata = JSON.parse(JSON.stringify(res.data))
             const defaultData = JSON.parse(JSON.stringify(res.data))
             const sidebarRoutes = filterAsyncRouter(sdata)
+			sidebarRoutes.forEach((item,index)=>{
+				if(item.children&&item.children.length){
+					item.children.forEach((el,i)=>{
+						
+						if(i==0){
+							item.redirect='/'+el.path;
+						}
+						if(el.path.indexOf('http://') !== -1 || el.path.indexOf('https://')  !== -1){
+							el.pathTo=el.path;
+						}else{
+							el.pathTo=item.path+'/'+el.path;
+							
+						}
+						if(el.children&&el.children.length){
+							el.children.forEach((elc,ic)=>{
+								if(elc.path.indexOf('http://') !== -1 || elc.path.indexOf('https://') !== -1){
+									elc.pathTo=elc.path;
+								}else{
+									elc.pathTo=item.path+'/'+el.path+'/'+elc.path;
+								}
+							})
+						}
+					})
+				}
+			})
             const rewriteRoutes = filterAsyncRouter(rdata, false, true)
             const defaultRoutes = filterAsyncRouter(defaultData)
             const asyncRoutes = filterDynamicRoutes(dynamicRoutes)
@@ -91,6 +117,7 @@ function filterChildren(childrenMap, lastRouter = false) {
         el.children.forEach(c => {
           c.path = el.path + '/' + c.path
           if (c.children && c.children.length) {
+			
             children = children.concat(filterChildren(c.children, c))
             return
           }
