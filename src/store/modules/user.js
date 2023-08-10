@@ -1,5 +1,5 @@
 import { login, logout, getInfo,getOrgList } from '@/api/login'
-import { getToken, setToken, removeToken ,setTenantName} from '@/utils/auth'
+import { getToken, setToken, removeToken ,setTenantName,removeTenantName} from '@/utils/auth'
 import defAva from '@/assets/images/profile.jpg'
 
 const useUserStore = defineStore(
@@ -71,6 +71,7 @@ const useUserStore = defineStore(
             this.roles = []
             this.permissions = []
             removeToken()
+			removeTenantName()
             resolve()
           }).catch(error => {
             reject(error)
