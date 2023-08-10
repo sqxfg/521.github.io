@@ -22,6 +22,7 @@ const service = axios.create({
 
 // request拦截器
 service.interceptors.request.use(config => {
+	
   // 是否需要设置 token
   const isToken = (config.headers || {}).isToken === false
   // 是否需要防止数据重复提交
@@ -36,6 +37,9 @@ service.interceptors.request.use(config => {
     config.params = {};
     config.url = url;
   }
+  //请求头 设置Tenantname 切换数据源
+  config.headers['Tenantname'] = localStorage.getItem("tenantName")
+  
   if (!isRepeatSubmit && (config.method === 'post' || config.method === 'put')) {
     const requestObj = {
       url: config.url,
