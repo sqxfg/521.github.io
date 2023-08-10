@@ -113,11 +113,11 @@
 
   .hideSidebar {
     .sidebar-container {
-      width: 54px !important;
+    /*  width: 54px !important; * 后期改动/
     }
 
     .main-container {
-      margin-left: 54px;
+      /* margin-left: 54px; */
     }
 
     .sub-menu-title-noDropdown {
@@ -171,7 +171,6 @@
   .el-menu--collapse .el-menu .el-sub-menu {
     min-width: $base-sidebar-width !important;
   }
-
   // mobile responsive
   .mobile {
     .main-container {
