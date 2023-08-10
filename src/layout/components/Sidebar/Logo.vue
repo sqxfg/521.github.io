@@ -1,19 +1,22 @@
 <template>
-  <div class="sidebar-logo-container" :class="{ 'collapse': collapse }" :style="{ backgroundColor: sideTheme === 'theme-dark' ? variables.menuBackground : variables.menuLightBackground }">
+  <div class="sidebar-logo-container" :class="{ 'collapse': collapse }" :style="{ backgroundColor: sideTheme.sliderBg}">
     <transition name="sidebarLogoFade">
       <router-link v-if="collapse" key="collapse" class="sidebar-logo-link" to="/">
-        <img v-if="logo" :src="logo" class="sidebar-logo" />
-        <h1 v-else class="sidebar-title" :style="{ color: sideTheme === 'theme-dark' ? variables.logoTitleColor : variables.logoLightTitleColor }">{{ title }}</h1>
+      <!-- <img v-if="logo" :src="logo" class="sidebar-logo" /> v-else -->
+      <h1 class="sidebar-title" :style="{ color:sideTheme.logoTitleColor}">{{ title }}</h1>
       </router-link>
       <router-link v-else key="expand" class="sidebar-logo-link" to="/">
-        <img v-if="logo" :src="logo" class="sidebar-logo" />
-        <h1 class="sidebar-title" :style="{ color: sideTheme === 'theme-dark' ? variables.logoTitleColor : variables.logoLightTitleColor }">{{ title }}</h1>
+      <!--  <img v-if="logo" :src="logo" class="sidebar-logo" /> -->
+        <h1 class="sidebar-title" :style="{ color: sideTheme.logoTitleColor}">{{ title }}</h1>
       </router-link>
     </transition>
   </div>
 </template>
 
 <script setup>
+	//=== 'theme-dark' ? variables.menuBackground : variables.menuLightBackground 
+	// sideTheme === 'theme-dark' ? variables.logoTitleColor : variables.logoLightTitleColor 
+	// === 'theme-dark' ? variables.logoTitleColor : variables.logoLightTitleColor 
 import variables from '@/assets/styles/variables.module.scss'
 import logo from '@/assets/logo/logo.png'
 import useSettingsStore from '@/store/modules/settings'
@@ -24,10 +27,40 @@ defineProps({
     required: true
   }
 })
-
+let sliderObj={
+	sliderBg:'',
+	textColor:'',
+	logoTitleColor:''
+}
 const title = import.meta.env.VITE_APP_TITLE;
 const settingsStore = useSettingsStore();
-const sideTheme = computed(() => settingsStore.sideTheme);
+const sideTheme = computed(() => {
+	switch (settingsStore.sideTheme){
+		case "theme-dark":
+			sliderObj.sliderBg=variables.menuBackground;
+			sliderObj.textColor=variables.menuColor;
+			sliderObj.logoTitleColor=variables.logoTitleColor;
+			break;
+		case "theme-light":
+			sliderObj.sliderBg=variables.menuLightBackground;
+			sliderObj.textColor=variables.menuLightColor;
+			sliderObj.logoTitleColor=variables.logoLightTitleColor;
+			break;
+		case "theme-green":
+			sliderObj.sliderBg=variables.menuGreenBackground;
+			sliderObj.textColor=variables.menuGreenColor;
+			sliderObj.logoTitleColor=variables.logoTitleColor;
+			break;
+		case "theme-blue":
+			sliderObj.sliderBg=variables.menuBlueBackground
+			sliderObj.textColor=variables.menuBlueColor	
+			sliderObj.logoTitleColor=variables.logoTitleColor;
+			break;
+	}
+	return sliderObj
+	//settingsStore.sideTheme
+});
+console.log(sideTheme,"sideTheme---logo")
 </script>
 
 <style lang="scss" scoped>

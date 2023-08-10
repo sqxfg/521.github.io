@@ -1,5 +1,8 @@
 <template>
   <section class="app-main">
+	 <!-- <div v-if="statusSlide=='true'" class="man-silderBar" style="background-color: #fff;" >
+	  	 <sidebar-main  class="sidebar-container2" ></sidebar-main>
+	  </div> -->
     <router-view v-slot="{ Component, route }">
       <transition name="fade-transform" mode="out-in">
         <keep-alive :include="tagsViewStore.cachedViews">
@@ -7,6 +10,7 @@
         </keep-alive>
       </transition>
     </router-view>
+	
     <iframe-toggle />
   </section>
 </template>
@@ -14,8 +18,20 @@
 <script setup>
 import iframeToggle from "./IframeToggle/index"
 import useTagsViewStore from '@/store/modules/tagsView'
+import SidebarMain from './Sidebar/index.vue'
+import useAppStore from '@/store/modules/app'
 
-const tagsViewStore = useTagsViewStore()
+const appStore = useAppStore()
+const sidebarSo = computed(() => appStore.sidebar)
+const tagsViewStore = useTagsViewStore();
+let routeData=sidebarSo.value.MenuRoute;
+let statusSlide= ref(false) //localStorage.getItem("MenuStatus")
+watchEffect(() => {
+	routeData=sidebarSo.value.MenuRoute
+	statusSlide.value=sidebarSo.value.MenuStatus
+	statusSlide.value=localStorage.getItem("MenuStatus")
+	console.log("appMain",routeData)
+})
 </script>
 
 <style lang="scss" scoped>
@@ -25,8 +41,17 @@ const tagsViewStore = useTagsViewStore()
   width: 100%;
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: flex;
 }
-
+/* 后期改动新添加的样式  2023/7/21 */
+.nav-menu{
+	width: 180px;
+}
+/* .app-container{
+	width: calc(100% - 180px);
+} */
+/* 后期改动新添加的样式  2023/7/21 */
 .fixed-header + .app-main {
   padding-top: 50px;
 }

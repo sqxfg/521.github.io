@@ -1,18 +1,18 @@
 <template>
   <div v-if="!item.hidden">
-    <template v-if="hasOneShowingChild(item.children, item) && (!onlyOneChild.children || onlyOneChild.noShowingChildren) && !item.alwaysShow">
-      <app-link v-if="onlyOneChild.meta" :to="resolvePath(onlyOneChild.path, onlyOneChild.query)">
-        <el-menu-item :index="resolvePath(onlyOneChild.path)" :class="{ 'submenu-title-noDropdown': !isNest }">
-          <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/>
-          <template #title><span class="menu-title" :title="hasTitle(onlyOneChild.meta.title)">{{ onlyOneChild.meta.title }}</span></template>
+    <template v-if="hasOneShowingChild(item.children, item) &&item.redirect!='noRedirect' && (!onlyOneChild.children || onlyOneChild.noShowingChildren) && !item.alwaysShow">
+      <app-link v-if="onlyOneChild.meta" :to="item.pathTo">
+        <el-menu-item  :index="resolvePath(onlyOneChild.path)" :class="{ 'submenu-title-noDropdown': !isNest }">
+         <!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> resolvePath(onlyOneChild.path, onlyOneChild.query)-->
+          <template #title><span class="menu-title d111" :title="hasTitle(onlyOneChild.meta.title)">{{ onlyOneChild.meta.title }}</span></template>
         </el-menu-item>
       </app-link>
     </template>
 
     <el-sub-menu v-else ref="subMenu" :index="resolvePath(item.path)" popper-append-to-body>
       <template v-if="item.meta" #title>
-        <svg-icon :icon-class="item.meta && item.meta.icon" />
-        <span class="menu-title" :title="hasTitle(item.meta.title)">{{ item.meta.title }}</span>
+        <!-- <svg-icon :icon-class="item.meta && item.meta.icon" /> -->
+        <span class="menu-title c12" :title="hasTitle(item.meta.title)">{{ item.meta.title }}</span>
       </template>
 
       <sidebar-item
@@ -21,7 +21,8 @@
         :is-nest="true"
         :item="child"
         :base-path="resolvePath(child.path)"
-        class="nest-menu"
+        class="nest-menu ddd"
+		:class="resolvePath(child.path)"
       />
     </el-sub-menu>
   </div>
@@ -31,7 +32,6 @@
 import { isExternal } from '@/utils/validate'
 import AppLink from './Link'
 import { getNormalPath } from '@/utils/ruoyi'
-
 const props = defineProps({
   // route object
   item: {
@@ -47,7 +47,6 @@ const props = defineProps({
     default: ''
   }
 })
-
 const onlyOneChild = ref({});
 
 function hasOneShowingChild(children = [], parent) {
@@ -77,7 +76,6 @@ function hasOneShowingChild(children = [], parent) {
 
   return false
 };
-
 function resolvePath(routePath, routeQuery) {
   if (isExternal(routePath)) {
     return routePath

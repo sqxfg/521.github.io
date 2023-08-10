@@ -1,38 +1,40 @@
 <template>
-  <div class="navbar">
-    <hamburger id="hamburger-container" :is-active="appStore.sidebar.opened" class="hamburger-container" @toggleClick="toggleSideBar" />
+  <div class="navbar" :style="{ backgroundColor:sideTheme.sliderBg}">
+    <hamburger id="hamburger-container"  :is-active="appStore.sidebar.opened" class="hamburger-container" @toggleClick="toggleSideBar" />
     <breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-if="!settingsStore.topNav" />
     <top-nav id="topmenu-container" class="topmenu-container" v-if="settingsStore.topNav" />
-
     <div class="right-menu">
       <template v-if="appStore.device !== 'mobile'">
-        <header-search id="header-search" class="right-menu-item" />
+        <header-search id="header-search" class="right-menu-item" :style="{ color:sideTheme.textColor}" />
 
-        <el-tooltip content="源码地址" effect="dark" placement="bottom">
+        <!-- <el-tooltip content="源码地址" effect="dark" placement="bottom">
           <ruo-yi-git id="ruoyi-git" class="right-menu-item hover-effect" />
-        </el-tooltip>
+        </el-tooltip> -->
 
-        <el-tooltip content="文档地址" effect="dark" placement="bottom">
+       <!-- <el-tooltip content="文档地址" effect="dark" placement="bottom">
           <ruo-yi-doc id="ruoyi-doc" class="right-menu-item hover-effect" />
-        </el-tooltip>
+        </el-tooltip> -->
 
-        <screenfull id="screenfull" class="right-menu-item hover-effect" />
+        <screenfull id="screenfull" class="right-menu-item hover-effect" :style="{ color:sideTheme.textColor}"/>
 
-        <el-tooltip content="布局大小" effect="dark" placement="bottom">
+        <!-- <el-tooltip content="布局大小" effect="dark" placement="bottom">
           <size-select id="size-select" class="right-menu-item hover-effect" />
-        </el-tooltip>
+        </el-tooltip> -->
       </template>
       <div class="avatar-container">
         <el-dropdown @command="handleCommand" class="right-menu-item hover-effect" trigger="click">
           <div class="avatar-wrapper">
             <img :src="userStore.avatar" class="user-avatar" />
-            <el-icon><caret-bottom /></el-icon>
+            <el-icon><caret-bottom  :style="{ color:sideTheme.textColor}"/></el-icon>
           </div>
           <template #dropdown>
             <el-dropdown-menu>
-              <router-link to="/user/profile">
-                <el-dropdown-item>个人中心</el-dropdown-item>
-              </router-link>
+              <!-- <router-link to="/user/profile"> -->
+			   <app-link to="/user/profile">
+				   <el-dropdown-item>个人中心</el-dropdown-item>
+				</app-link>
+                
+             <!-- </router-link> -->
               <el-dropdown-item command="setLayout">
                 <span>布局设置</span>
               </el-dropdown-item>
@@ -60,11 +62,42 @@ import RuoYiDoc from '@/components/RuoYi/Doc'
 import useAppStore from '@/store/modules/app'
 import useUserStore from '@/store/modules/user'
 import useSettingsStore from '@/store/modules/settings'
-
+import AppLink from './Sidebar/Link.vue'
+import variables from '@/assets/styles/variables.module.scss'
 const appStore = useAppStore()
 const userStore = useUserStore()
 const settingsStore = useSettingsStore()
-
+const sidebarSo = computed(() => appStore.sidebar)
+let sliderObj={
+	sliderBg:'',
+	textColor:'',
+	bgColor:''
+}
+const sideTheme = computed(() => {
+	switch (settingsStore.sideTheme){
+		case "theme-dark":
+			sliderObj.sliderBg=variables.menuBackground
+			sliderObj.textColor=variables.menuColor
+			sliderObj.bgColor="#FFFFFF"
+			break;
+		case "theme-light":
+			sliderObj.sliderBg=variables.menuLightBackground
+			sliderObj.textColor=variables.menuLightColor
+			sliderObj.bgColor="#666666"
+			break;
+		case "theme-green":
+			sliderObj.sliderBg=variables.menuGreenBackground
+			sliderObj.textColor=variables.menuGreenColor
+			sliderObj.bgColor="#666666"
+			break;
+		case "theme-blue":
+			sliderObj.sliderBg=variables.menuBlueBackground
+			sliderObj.textColor=variables.menuBlueColor	
+			sliderObj.bgColor="#666666"
+		
+	}
+	return sliderObj
+});
 function toggleSideBar() {
   appStore.toggleSideBar()
 }
