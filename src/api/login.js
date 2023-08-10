@@ -1,16 +1,27 @@
 import request from '@/utils/request'
 
 // 登录方法
-export function login(username, password, code, uuid) {
+export function login(username, phonenumber,password, code, uuid) {
   return request({
     url: '/auth/login',
     headers: {
       isToken: false
     },
     method: 'post',
-    data: { username, password, code, uuid }
+    data: { username:username,phonenumber:phonenumber, password:password, code:code, uuid }
   })
 }
+//获取验证码
+export function getMobileCode(phonenumber){
+	return request({
+		url:'/system/user/getMobileCode/'+phonenumber,
+		headers:{
+			isToken:false
+		},
+		method:'get',
+	})
+}
+
 
 // 注册方法
 export function register(data) {
@@ -58,4 +69,22 @@ export function getCodeImg() {
     method: 'get',
     timeout: 20000
   })
+}
+//滑块后台验证
+export function sliderVfcFun(data){
+	return  request({
+		url:'/auth/slidetest',
+		headers: {
+		  isToken: false
+		},
+		method: 'post',
+		data:{datainfo:data}
+	})
+}
+//调取机构列表
+export function getOrgList(){
+	return request({
+		url:'/system/user/getOrgListByUserId',
+		method:'post'
+	})
 }
