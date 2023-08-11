@@ -20,7 +20,7 @@ import iframeToggle from "./IframeToggle/index"
 import useTagsViewStore from '@/store/modules/tagsView'
 import SidebarMain from './Sidebar/index.vue'
 import useAppStore from '@/store/modules/app'
-
+import {getMenuStatus} from "@/utils/auth.js"
 const appStore = useAppStore()
 const sidebarSo = computed(() => appStore.sidebar)
 const tagsViewStore = useTagsViewStore();
@@ -29,7 +29,7 @@ let statusSlide= ref(false) //localStorage.getItem("MenuStatus")
 watchEffect(() => {
 	routeData=sidebarSo.value.MenuRoute
 	statusSlide.value=sidebarSo.value.MenuStatus
-	statusSlide.value=localStorage.getItem("MenuStatus")
+	statusSlide.value= getMenuStatus("MenuStatus")//localStorage.getItem("MenuStatus")
 	console.log("appMain",routeData)
 })
 </script>
