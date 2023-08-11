@@ -33,6 +33,7 @@
 	import usePermissionStore from '@/store/modules/permission'
 	import SidebarItem from './SidebarItem'
 	import { nextTick } from 'vue'
+	import  { getMenuRoute,getMenuStatus } from "@/utils/auth.js"
 	/* let routeDatas=ref([])
 		routeDatas=JSON.parse(localStorage.getItem("menuRoute")); */
 	let props = defineProps({
@@ -58,7 +59,7 @@
 	const showLogo = computed(() => settingsStore.sidebarLogo);
 	const sidebarSo = computed(() => appStore.sidebar)
 	let routeDatas=ref([]);//Object.entries(numbers)
-	routeDatas.value=JSON.parse(localStorage.getItem("menuRoute"));
+	routeDatas.value=JSON.parse(getMenuRoute("menuRoute"))//JSON.parse(localStorage.getItem("menuRoute"));
 	const sideTheme = computed(() => {
 		switch (settingsStore.sideTheme) {
 			case "theme-dark":
@@ -101,11 +102,11 @@
 	})
 	 watchEffect(() => {
 		if(!sidebarSo.value.opened){
-			routeDatas.value=JSON.parse(localStorage.getItem("menuRoute"))//sidebarSo.value.MenuRoute;
-			showLeader.value=localStorage.getItem("MenuStatus")
+			routeDatas.value=JSON.parse(getMenuRoute("menuRoute"))//sidebarSo.value.MenuRoute;
+			showLeader.value=getMenuStatus('MenuStatus')//localStorage.getItem("MenuStatus")
 			//routeDatas=JSON.parse(localStorage.getItem("MenuRoute"))
-			console.log(sidebarSo.value.MenuRoute, routeDatas,"main============================")
-			console.log(showLeader,routeDatas,"routeDatas0000000000000000000000000000000000000000000000",props.sendRouteData)
+			//console.log(sidebarSo.value.MenuRoute, routeDatas,"main============================")
+			//console.log(showLeader,routeDatas,"routeDatas0000000000000000000000000000000000000000000000")
 		}
 		
 	})
