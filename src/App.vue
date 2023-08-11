@@ -18,4 +18,6 @@ onMounted(() => {
 	{
 		font-family: "DTFont";
 	}
+	.el-button{min-width: 80px;}
+	.el-drawer.ltr, .el-drawer.rtl{height: calc(100% - 50px)!important;}
 </style>
