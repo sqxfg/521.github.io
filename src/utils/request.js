@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { ElNotification , ElMessageBox, ElMessage, ElLoading } from 'element-plus'
-import { getToken } from '@/utils/auth'
+import { getToken,getTenantName } from '@/utils/auth'
 import errorCode from '@/utils/errorCode'
 import { tansParams, blobValidate } from '@/utils/ruoyi'
 import cache from '@/plugins/cache'
@@ -38,7 +38,7 @@ service.interceptors.request.use(config => {
     config.url = url;
   }
   //请求头 设置Tenantname 切换数据源
-  config.headers['Tenantname'] = localStorage.getItem("tenantName")
+  config.headers['Tenantname'] = getTenantName()
   
   if (!isRepeatSubmit && (config.method === 'post' || config.method === 'put')) {
     const requestObj = {

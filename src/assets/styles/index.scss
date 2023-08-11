@@ -124,6 +124,9 @@ aside {
 //main-container全局样式
 .app-container {
   padding: 20px;
+  width: 100%;
+  height: calc(100vh - 50px) ;
+  overflow-y: auto;
 }
 
 .components-container {

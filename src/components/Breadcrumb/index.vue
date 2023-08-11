@@ -1,19 +1,48 @@
 <template>
-  <el-breadcrumb class="app-breadcrumb" separator="/">
-    <transition-group name="breadcrumb">
+  <el-breadcrumb class="app-breadcrumb" separator="/" >
+    <transition-group name="breadcrumb" >
       <el-breadcrumb-item v-for="(item,index) in levelList" :key="item.path">
-        <span v-if="item.redirect === 'noRedirect' || index == levelList.length - 1" class="no-redirect">{{ item.meta.title }}</span>
-        <a v-else @click.prevent="handleLink(item)">{{ item.meta.title }}</a>
+        <span :style="{ color:sideTheme.textColor}"  v-if="item.redirect === 'noRedirect' || index == levelList.length - 1" class="no-redirect">{{ item.meta.title }}</span>
+        <a v-else @click.prevent="handleLink(item)" :style="{ color:sideTheme.textColor}">{{ item.meta.title }}</a>
       </el-breadcrumb-item>
     </transition-group>
   </el-breadcrumb>
 </template>
 
 <script setup>
+	import variables from '@/assets/styles/variables.module.scss'
+	import useAppStore from '@/store/modules/app'
+	import useSettingsStore from '@/store/modules/settings'
+	const appStore = useAppStore()
+	const settingsStore = useSettingsStore()
 const route = useRoute();
 const router = useRouter();
 const levelList = ref([])
-
+let sliderObj={
+	sliderBg:'',
+	textColor:''
+}
+const sideTheme = computed(() => {
+	switch (settingsStore.sideTheme){
+		case "theme-dark":
+			sliderObj.sliderBg=variables.menuBackground
+			sliderObj.textColor=variables.menuColor
+			break;
+		case "theme-light":
+			sliderObj.sliderBg=variables.menuLightBackground
+			sliderObj.textColor=variables.menuLightColor
+			break;
+		case "theme-green":
+			sliderObj.sliderBg=variables.menuGreenBackground
+			sliderObj.textColor=variables.menuGreenColor
+			break;
+		case "theme-blue":
+			sliderObj.sliderBg=variables.menuBlueBackground
+			sliderObj.textColor=variables.menuBlueColor	
+		
+	}
+	return sliderObj
+});
 function getBreadcrumb() {
   // only show routes with meta.title
   let matched = route.matched.filter(item => item.meta && item.meta.title);
@@ -52,15 +81,28 @@ getBreadcrumb();
 </script>
 
 <style lang='scss' scoped>
+	
 .app-breadcrumb.el-breadcrumb {
   display: inline-block;
   font-size: 14px;
   line-height: 50px;
   margin-left: 8px;
-
+	
   .no-redirect {
     color: #97a8be;
     cursor: text;
   }
+  .el-breadcrumb__item 
+  {
+	  .el-breadcrumb__inner{
+		 a{
+			 color: #97a8be
+		 }
+		 		 
+	  }
+  }
+  	
+  
 }
+
 </style>

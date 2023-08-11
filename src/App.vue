@@ -13,3 +13,9 @@ onMounted(() => {
   })
 })
 </script>
+<style>
+	body,html,div,dl,dt,dd,ul,ol,li,i,span,h1,h2,h3,h4,h5,h6,pre,code,form,label,fieldset,legend,input,cite,textarea,p,blockquote,th,td,hr,button,article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section
+	{
+		font-family: "DTFont";
+	}
+</style>

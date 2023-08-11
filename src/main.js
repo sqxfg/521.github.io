@@ -3,10 +3,10 @@ import { createApp } from 'vue'
 import Cookies from 'js-cookie'
 
 import ElementPlus from 'element-plus'
-import zhCn from 'element-plus/lib/locale/lang/zh-cn' // 中文语言
+import locale from 'element-plus/lib/locale/lang/zh-cn' // 中文语言
 
 import '@/assets/styles/index.scss' // global css
-
+import '@/assets/fonts/fonts.css'  
 import App from './App'
 import store from './store'
 import router from './router'
@@ -43,8 +43,10 @@ import TreeSelect from '@/components/TreeSelect'
 // 字典标签组件
 import DictTag from '@/components/DictTag'
 
-const app = createApp(App)
+//滑块认证
+//import dragVerify from '@/vue-drag-verify2'
 
+const app = createApp(App)
 // 全局方法挂载
 app.config.globalProperties.useDict = useDict
 app.config.globalProperties.download = download
@@ -65,16 +67,23 @@ app.component('ImagePreview', ImagePreview)
 app.component('RightToolbar', RightToolbar)
 app.component('Editor', Editor)
 
+//app.use(dragVerify)
 app.use(router)
 app.use(store)
 app.use(plugins)
 app.use(elementIcons)
-app.use(ElementPlus, {
+/* app.use(ElementPlus, {
   locale: zhCn,
-})
+}) */
 app.component('svg-icon', SvgIcon)
 
 directive(app)
-
+// 使用element-plus 并且设置全局的大小
+app.use(ElementPlus, {
+  locale: locale,
+  // 支持 large、default、small
+  size: Cookies.get('size') || 'default'
+})
 
 app.mount('#app')
+
