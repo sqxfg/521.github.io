@@ -41,3 +41,22 @@ export function setExpiresIn(time) {
 export function removeExpiresIn() {
   return Cookies.remove(ExpiresInKey)
 }
+//存取 路由
+export function setMenuRoute(tokenKey, token){
+	 return localStorage.setItem(tokenKey, JSON.stringify(token))
+}
+export function getMenuRoute(tokenKey){
+	 return localStorage.getItem(tokenKey)
+}
+export function removeMenuRoute(tokenKey){
+	 return localStorage.removeItem(tokenKey)
+}
+export function setMenuStatus(tokenKey, token){
+	 return localStorage.setItem(tokenKey, token)
+}
+export function getMenuStatus(tokenKey){
+	 return localStorage.getItem(tokenKey)
+}
+export function removeMenuStatus(tokenKey){
+	 return localStorage.removeItem(tokenKey)
+}
