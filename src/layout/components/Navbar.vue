@@ -64,6 +64,7 @@ import useUserStore from '@/store/modules/user'
 import useSettingsStore from '@/store/modules/settings'
 import AppLink from './Sidebar/Link.vue'
 import variables from '@/assets/styles/variables.module.scss'
+import  { removeMenuRoute,removeMenuStatus } from "@/utils/auth.js"
 const appStore = useAppStore()
 const userStore = useUserStore()
 const settingsStore = useSettingsStore()
@@ -122,6 +123,8 @@ function logout() {
     type: 'warning'
   }).then(() => {
     userStore.logOut().then(() => {
+		removeMenuRoute("menuRoute")
+		removeMenuStatus ("MenuStatus")
       location.href = '/index';
     })
   }).catch(() => { });
