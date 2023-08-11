@@ -1,6 +1,6 @@
 @font-face {
   font-family: "DTFont";
-  src: url("../fonts/woff/Bronova Regular.ttf");
+  src: url("@/assets/fonts/ttf/BronovaRegular.ttf");
    font-weight: normal;
   font-style: normal;
   }
