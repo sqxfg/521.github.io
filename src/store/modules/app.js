@@ -1,5 +1,5 @@
 import Cookies from 'js-cookie'
-
+import {setMenuRoute,setMenuStatus} from "@/utils/auth.js"
 const useAppStore = defineStore(
   'app',
   {
@@ -19,13 +19,17 @@ const useAppStore = defineStore(
 			console.log("send",MenuRoute)
 			if(MenuRoute&&MenuRoute.length>1){
 				this.sidebar.MenuStatus=true;
-				localStorage.setItem('MenuStatus', true)
-				localStorage.setItem('menuRoute', JSON.stringify(MenuRoute))
+				//localStorage.setItem('MenuStatus', true)
+				setMenuStatus('MenuStatus', true)
+				//localStorage.setItem('menuRoute', JSON.stringify(MenuRoute))
+				setMenuRoute('menuRoute',MenuRoute)
 				this.sidebar.MenuRoute=MenuRoute
 			}else{
-				localStorage.setItem('MenuStatus', false)
+				//localStorage.setItem('MenuStatus', false)
+				setMenuStatus('MenuStatus', false)
 				this.sidebar.MenuStatus=false;
-				localStorage.setItem('menuRoute', JSON.stringify([]))
+				//localStorage.setItem('menuRoute', JSON.stringify([]))
+				setMenuRoute('menuRoute',[])
 				this.sidebar.MenuRoute=[]
 			}
 			
