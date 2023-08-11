@@ -10,7 +10,7 @@ const useUserStore = defineStore(
       name: '',
       avatar: '',
       roles: [],
-      permissions: []
+      permissions: [],
     }),
     actions: {
       // 登录
@@ -22,6 +22,7 @@ const useUserStore = defineStore(
         return new Promise((resolve, reject) => {
           login(username, password, code, uuid).then(res => {
             let data = res.data
+			localStorage.setItem("tenantName",data.tenantName)
             setToken(data.access_token)
             this.token = data.access_token
             resolve()
@@ -36,7 +37,7 @@ const useUserStore = defineStore(
           getInfo().then(res => {
             const user = res.user
             const avatar = (user.avatar == "" || user.avatar == null) ? defAva : user.avatar;
-
+			localStorage.setItem("orgId",user.orgId)
             if (res.roles && res.roles.length > 0) { // 验证返回的roles是否是一个非空数组
               this.roles = res.roles
               this.permissions = res.permissions
@@ -45,6 +46,7 @@ const useUserStore = defineStore(
             }
             this.name = user.userName
             this.avatar = avatar;
+			
             resolve(res)
           }).catch(error => {
             reject(error)
