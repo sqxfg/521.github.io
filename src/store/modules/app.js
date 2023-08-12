@@ -16,7 +16,6 @@ const useAppStore = defineStore(
     }),
     actions: {
 		sendRoute({ MenuRoute }){
-			console.log("send",MenuRoute)
 			if(MenuRoute&&MenuRoute.length>1){
 				this.sidebar.MenuStatus=true;
 				//localStorage.setItem('MenuStatus', true)
