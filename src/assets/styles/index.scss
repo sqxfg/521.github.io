@@ -14,6 +14,10 @@ body {
   text-rendering: optimizeLegibility;
   font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif;
 }
+// 分页条左边距
+._pagination {
+		margin-left: 1000px !important;
+	}
 
 label {
   font-weight: 700;
@@ -120,7 +124,9 @@ aside {
     }
   }
 }
-
+.width_100{
+	width: 100%;
+}
 //main-container全局样式
 .app-container {
   padding: 20px;
@@ -128,7 +134,21 @@ aside {
   height: calc(100vh - 50px) ;
   overflow-y: auto;
 }
+// 按钮
+._btn {
+		/* background-color: rgba(0, 191, 191, 1); */
+		color: white;
+		width: 110px;
+		height: 40px !important;
+		border-radius: 8%;
+	}
 
+	._btns {
+		margin-top: 50px;
+		display: flex;
+		justify-content: center;
+	}
+	// 
 .components-container {
   margin: 30px 50px;
   position: relative;
