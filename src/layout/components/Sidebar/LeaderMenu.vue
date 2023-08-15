@@ -16,7 +16,7 @@
 									</div>
 									<div class="leader-list-rt">
 										<div v-for="(child,index) in route.children" class="leader-item-div">
-											<template v-if="route.alwaysShow">
+											<template v-if="route.alwaysShow && !child.hidden" >
 												<app-link v-if="child.meta && child.pathTo"  @click="firstFun(route)" :to="child.pathTo">
 													<div class="class111" >
 														<!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> -->
