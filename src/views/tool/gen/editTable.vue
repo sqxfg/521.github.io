@@ -1,5 +1,5 @@
 <template>
-  <el-card>
+  <el-card class="app-container">
     <el-tabs v-model="activeName">
       <el-tab-pane label="基本信息" name="basic">
         <basic-info-form ref="basicInfo" :info="info" />
