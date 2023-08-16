@@ -151,7 +151,6 @@
 					this.$refs[formName].validate((valid) => {
 						if (valid) {
 							if (type == 0) {
-								, addStructure
 								addStructure(this.formVal).then(res => {
 									if (res.code == "200") {
 										this.$message({
