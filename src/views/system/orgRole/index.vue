@@ -1,8 +1,8 @@
 <template>
 	<div class="app-container">
-		<el-form label-width="120px" class="_form">
+		<el-form label-width="120px" class="_form" @submit.native.prevent>
 			<el-form-item>
-				<el-input v-model="data.roleName" placeholder="请输入角色名称" class="_select"   @blur="searchVal"/>
+				<el-input v-model="data.roleName" placeholder="请输入角色名称" class="_select" @blur="searchVal" />
 			</el-form-item>
 			<div class="btn_position">
 				<el-button class="_btn" type="primary" @click="addOrg('')" size="large">新增角色</el-button>
@@ -10,18 +10,21 @@
 		</el-form>
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id" border
-				stripe>
+			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="roleId"
+				ref="tableData" border stripe > 
+			
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
 				<el-table-column prop="roleName" label="角色名称" show-overflow-tooltip />
 				<el-table-column prop="relationshipNumber" label="关联账号" show-overflow-tooltip>
 					<template #default="scope">
-					<div @click="showNum(scope.row.userList)" class="_showNum">{{scope.row.userList.length=="0"?"":scope.row.userList.length}}</div>
+						<div @click="showNum(scope.row.userList)" class="_showNum">
+							{{scope.row.userList.length=="0"?"":scope.row.userList.length}}
+						</div>
 					</template>
 				</el-table-column>
 				<el-table-column prop="menuNames" label="分配权限" show-overflow-tooltip />
-				
+
 				<el-table-column prop="remark" label="备注" show-overflow-tooltip />
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
@@ -41,10 +44,9 @@
 		<addUser :rightDrawer="rightDrawer" :treeList="treeList" :row="row" :type="type" ref="addUser"></addUser>
 		<!-- 关联账号弹出框 -->
 		<el-dialog title="关联账号" v-model="showDialogNum" width="30%">
-			<el-table :data="userList"  style="width: 100%; margin-bottom: 20px" row-key="id" border
-				stripe>
-				<el-table-column prop="nickName" label="姓名" show-overflow-tooltip width="150"/>
-				<el-table-column prop="userName" label="用户名" show-overflow-tooltip width="150"/>
+			<el-table :data="userList" style="width: 100%; margin-bottom: 20px" row-key="id" border stripe height="300px">
+				<el-table-column prop="nickName" label="姓名" show-overflow-tooltip width="150" />
+				<el-table-column prop="userName" label="用户名" show-overflow-tooltip width="150" />
 				<el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip />
 			</el-table>
 			<span>共计关联了{{userList.length}}个账号</span>
@@ -70,8 +72,8 @@
 	export default {
 		data() {
 			return {
-				userList:[
-					
+				userList: [
+
 				],
 				showDialogNum: false,
 				dialogVisible: false,
@@ -89,7 +91,8 @@
 				rightDrawer: false,
 				treeList: "",
 				row: "",
-				type: ""
+				type: "",
+				
 			};
 		},
 		components: {
@@ -98,12 +101,13 @@
 			addUser
 		},
 		methods: {
+		
 			//关联账号弹出框
 			understand() {
 				this.showDialogNum = false
 			},
 			showNum(userList) {
-				this.userList=userList
+				this.userList = userList
 				this.showDialogNum = true
 			},
 			// 表格序号
@@ -146,6 +150,7 @@
 			},
 
 			addOrg(row, type) {
+				
 				this.rightDrawer = true
 				this.type = type
 				this.row = row
@@ -163,6 +168,8 @@
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
+					
+
 				})
 			},
 			getTree() {
@@ -224,7 +231,9 @@
 		position: absolute !important;
 	}
 
-
+	:deep(.asterisk-left) {
+		margin-top: 10px !important;
+	}
 
 	:deep(.el-drawer__body) {
 		padding: 10px 20px;
@@ -233,10 +242,7 @@
 
 
 
-	._form {
-		display: flex;
-		padding: 20px;
-	}
+
 
 	:deep(.el-drawer__header) {
 		margin-bottom: 0px !important;

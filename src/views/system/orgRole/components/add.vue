@@ -122,6 +122,8 @@
 				this.$nextTick(() => {
 					if (val && this.type == "1") {
 						this.formVal = JSON.parse(JSON.stringify(val))
+					}else{
+						this.$refs.tree.setCheckedKeys([])
 					}
 				})
 			}

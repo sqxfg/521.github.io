@@ -132,6 +132,21 @@ aside {
 	display: flex;
 	justify-content: center;
 }
+._form {
+	display: flex;
+	padding: 20px;
+	align-items: center;
+}
+// 灰色 提示语
+._text {
+	margin-left: 10px;
+	font-size: 12px;
+	color: #AAAAAA;
+}
+// 居中
+._margin_0_auto{
+	margin: 0 auto;
+}
 //main-container全局样式
 .app-container {
   padding: 20px;

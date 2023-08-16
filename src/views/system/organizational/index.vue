@@ -1,6 +1,6 @@
 <template>
 	<div class="app-container">
-		<el-form label-width="120px" class="_form">
+		<el-form label-width="120px" class="_form" @submit.native.prevent>
 			<el-form-item prop="orgName">
 				<el-input v-model="data.orgName" placeholder="请输入单位名称" class="_input" @blur="searchVal"/>
 			</el-form-item>
@@ -58,17 +58,17 @@
 						</el-button>
 						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
 						</el-button>
-						<el-popover trigger="click" width="70">
-							<template #reference>
-								<el-button type="primary" :text="true">更多</el-button>
+						<el-dropdown >
+							<el-button size="small" type="primary" :text="true">更多</el-button>
+							<template #dropdown>
+								<el-dropdown-menu>
+									<el-dropdown-item v-if="scope.row.status==1" @click="NoUse(scope.row)">启用</el-dropdown-item>
+									<el-dropdown-item v-else @click="NoUse(scope.row)">禁用</el-dropdown-item>
+									<el-dropdown-item v-if="scope.row.status==1" @click="delect(scope.row)">删除</el-dropdown-item>
+									<!-- <el-dropdown-item @click="changePassWord">重置密码</el-dropdown-item> -->
+						  </el-dropdown-menu>
 							</template>
-							<div class="_more">
-								<div class="_pointer" v-if="isNo" @click="NoUse(scope.row)">启用</div>
-								<div class="_pointer" v-else @click="NoUse(scope.row)">禁用</div>
-								<div class="_pointer" v-if="isNo" @click="delect(scope.row)">删除</div>
-								<!-- <div class="_pointer" @click="changePassWord">重置密码</div> -->
-							</div>
-						</el-popover>
+						</el-dropdown>
 					</template>
 
 
@@ -171,23 +171,23 @@
 			},
 			NoUse(val) {
 				this.dialogVisible = true
-				if (true) {
+				if (val.status == 0) {
 					this.dialogData = {
 						dialogTitle: "禁用账号",
-						dialogContent: `你确定要禁用${val.userName}的账号吗？   `,
+						dialogContent: `你确定要禁用${val.orgName}的账号吗？   `,
 						btnContent: "禁用",
 						isNo: true,
-						userId: val.userId,
-						status: 0,
+						orgId: val.orgId,
+						status:1,
 					}
 					return false
 				}
 				this.dialogData = {
 					dialogTitle: "启用账号",
-					dialogContent: `你确定要启用${val.userName}的账号吗？  `,
+					dialogContent: `你确定要启用${val.orgName}的账号吗？  `,
 					btnContent: "启用",
 					isNo: true,
-					userId: val.userId,
+					orgId: val.orgId,
 					status: 0,
 				}
 
@@ -292,10 +292,7 @@
 		padding: 10px 20px;
 	}
 
-	._form {
-		display: flex;
-		padding: 20px;
-	}
+	
 
 	:deep(.el-drawer__header) {
 		margin-bottom: 0px !important;

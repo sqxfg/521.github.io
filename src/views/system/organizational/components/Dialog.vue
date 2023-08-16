@@ -15,7 +15,7 @@
 <script>
 	import {
 		delectOrganizational,
-	
+		changeStatus 
 	} from "@/api/system/orgAnizational";
 	export default {
 		data() {

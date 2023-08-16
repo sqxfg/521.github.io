@@ -18,7 +18,7 @@
 						:key="index" />
 				</el-select>
 			</el-form-item>
-
+			<!-- 等同院系年级班级 -->
 			<el-form-item prop="menuIds" label="※分配数据权限 : " v-if="false">
 				<el-select placeholder="请选择数据权限" v-model="formVal.menuIds">
 					<el-option label="Zone one" value="shanghai" />
@@ -116,7 +116,6 @@
 				obj = this.rowsList.find(function(i) {
 					return i.roleId === e
 				});
-				console.log(obj,"？");
 				if (e == "109") {
 					this.isIntroduce = true
 				} else {
@@ -143,6 +142,7 @@
 					if (val) {
 						this.formVal.orgId = localStorage.getItem("orgId")
 						this.formVal.userName = this.formVal.phonenumber
+						console.log(this.formVal,"this.formVal");
 						if (this.formVal.roleIds.length == 0) {
 							this.formVal.roleIds.push(this.formVal.RoleIds)
 						}
@@ -183,7 +183,14 @@
 				this.$nextTick(() => {
 					if (val && this.type == "1") {
 						this.formVal = JSON.parse(JSON.stringify(val))
-						this.formVal.RoleIds = this.formVal.roles[0].roleId
+						if(this.formVal.roles[0]){
+							this.formVal.RoleIds = this.formVal.roles[0].roleId
+						}
+						if(this.formVal.attendantId){
+							this.isAttendantId=true
+						}else{
+							this.isAttendantId=false
+						}
 						this.formVal.roleIds = []
 					}
 				})
