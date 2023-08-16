@@ -1,4 +1,20 @@
 // 校验规则
+//身份证
+export function validateIdNumber (rule, value, callback) {
+	
+	let reg = /^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/
+	if (!reg.test(value)) {
+		callback(new Error('请输入规范的身份证号'));
+	}
+	return callback();
+}
+//所属组织
+export function validateAffiliatedOrg (rule, value, callback) {
+	if (!value) {
+		callback(new Error('请选择所属组织'));
+	}
+	return callback();
+}
 //组织类型
 export function validateOrgType(rule, value, callback) {
 	if (!value) {
@@ -13,7 +29,13 @@ export function validateOrgPeople(rule, value, callback) {
 	}
 	return callback();
 }
-		 
+// //使用人姓名
+export function validateAnotherUserName(rule, value, callback) {
+	if (!value) {
+		callback(new Error('请输入使用人姓名'));
+	}
+	return callback();
+}		 
 // //用户名
 export function validateNickName(rule, value, callback) {
 	let reg = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{7,}$/
@@ -22,6 +44,16 @@ export function validateNickName(rule, value, callback) {
 	}
 	if(value.length>50){
 		callback(new Error('已超出用户名最大限度'));
+	}
+	return callback();
+}
+//角色名称
+export function validateRoleName(rule, value, callback) {
+	if (!value) {
+		callback(new Error('请输入角色名称'));
+	}else if(value.length>30){
+		callback(new Error('已超出角色名称最大限度'));
+		
 	}
 	return callback();
 }

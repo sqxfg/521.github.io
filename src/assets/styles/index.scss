@@ -127,6 +127,11 @@ aside {
 .width_100{
 	width: 100%;
 }
+// 按钮
+._btns{
+	display: flex;
+	justify-content: center;
+}
 //main-container全局样式
 .app-container {
   padding: 20px;

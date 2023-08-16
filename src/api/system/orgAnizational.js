@@ -1,0 +1,49 @@
+import request from '@/utils/request'
+//获取上级单位列表
+export function getOrgTree(orgId) {
+	return request({
+		url: '/system/orgUser/orgTreeNormal/'+orgId,
+		method: 'get',
+	})
+}
+// 查询单位列表
+export function getOrganizational(data) {
+	return request({
+		url: '/system/organizational/list',
+		method: 'get',
+		params: data
+	})
+}
+//禁用/启用用户
+export function changeStatus(data) {
+	return request({
+		url: '/system/orgUser/changeStatus',
+		method: 'put',
+		data: data
+	})
+}
+
+//删除用户
+export function delectOrganizational(orgId) {
+	return request({
+		url: '/system/organizational/'+orgId,
+		method: 'delete',
+	})
+}
+//编辑用户
+export function editOrgAnizational(data) {
+	return request({
+		url: '/system/organizational',
+		method: 'PUT',
+		data: data
+	})
+}
+// 添加
+export function orgAnizational(data) {
+	return request({
+		url: '/system/organizational',
+		method: 'POST',
+		data: data
+	})
+}
+
