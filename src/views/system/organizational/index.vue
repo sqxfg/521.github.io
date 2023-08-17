@@ -92,7 +92,7 @@
 	} from "@/api/dictionaryTable";
 	import {
 		getOrganizational,
-	} from "@/api/system/organizational";
+	} from "@/api/system/orgAnizational";
 	export default {
 		data() {
 
