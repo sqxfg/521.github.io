@@ -248,17 +248,7 @@
 		margin-bottom: 0px !important;
 	}
 
-	._icon {
-		width: 60px;
-		height: 40px;
-		margin-left: 20px;
-		z-index: 2031;
-		text-align: center;
-		line-height: 40px;
-		border: 1px solid #000;
-		cursor: pointer;
-		margin-top: 10px;
-	}
+
 
 	._select {
 		height: 40px;

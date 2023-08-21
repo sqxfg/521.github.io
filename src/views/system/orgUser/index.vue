@@ -6,7 +6,7 @@
 			</el-form-item>
 
 			<!-- icon -->
-			<div class="_icon" @click="open">icon</div>
+			<div class="_icon" @click="open" ><el-icon ><Operation /></el-icon>筛选</div>
 			<div class="conditions" v-if="isShowCondition">已选择<span class="numColor">{{conditionNum}}</span> 个筛选条件<span
 					@click="closeBtn" class="closeBtn">x</span></div>
 			<div class="btn_position">
@@ -294,17 +294,6 @@
 		margin-bottom: 0px !important;
 	}
 
-	._icon {
-		width: 60px;
-		height: 40px;
-		margin-left: 20px;
-		z-index: 2031;
-		text-align: center;
-		line-height: 40px;
-		border: 1px solid #000;
-		cursor: pointer;
-		margin-top: 10px;
-	}
 
 
 
