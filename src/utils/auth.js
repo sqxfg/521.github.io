@@ -60,3 +60,13 @@ export function getMenuStatus(tokenKey){
 export function removeMenuStatus(tokenKey){
 	 return localStorage.removeItem(tokenKey)
 }
+//公共缓存
+export function setStorage(tokenKey, token){
+	 return localStorage.setItem(tokenKey, token)
+}
+export function getStorage(tokenKey){
+	 return localStorage.getItem(tokenKey)
+}
+export function removeStorage(tokenKey){
+	 return localStorage.removeItem(tokenKey)
+}
