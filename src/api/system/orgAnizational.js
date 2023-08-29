@@ -6,8 +6,7 @@ export function getOrgTree(orgId) {
 		method: 'get',
 	})
 }
-
-// 查询单位列表~
+// 查询单位列表
 export function getOrganizational(data) {
 	return request({
 		url: '/system/organizational/list',

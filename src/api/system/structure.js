@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-// 查询人员列表
+// 查询架构列表
 export function getStructure(data) {
 	return request({
 		url: '/system/structure/list',
@@ -8,23 +8,6 @@ export function getStructure(data) {
 		params: data
 	})
 }
-// 查询组织负责人
-export function getUserTree(data) {
-	return request({
-		url: '/system/orgUser/userTree',
-		method: 'get',
-		params: data
-	})
-}
-//获取组织类型
-export function structureType(data) {
-	return request({
-		url: '/system/structure/structureType/list',
-		method: 'get',
-		params: data
-	})
-}
-
 
 
 //删除用户
@@ -35,48 +18,19 @@ export function delectStructure(strId) {
 	})
 }
 //编辑用户
-export function editStructure(data) { 
+export function editStructure(data) {
 	return request({
 		url: '/system/structure',
 		method: 'PUT',
 		data: data
 	})
-}
+} 
 // 添加
-export function structure(data) {
+export function addStructure(data) {
 	return request({
 		url: '/system/structure',
 		method: 'POST',
 		data: data
 	})
 }
-// 添加组织类型
-export function addStructureType(data) {
-	return request({
-		url: '/system/structure/structureType',
-		method: 'POST',
-		data: data
-	})
-}
-// 编辑组织类型
-export function editStructureType(data) {
-	return request({
-		url: '/system/structure/structureType',
-		method: 'PUT',
-		data: data
-	})
-}
-//删除组织类型
-export function delectStructureType(typeId) {
-	return request({
-		url: '/system/structure/structureType/'+typeId,
-		method: 'delete',
-	})
-}
-// 获取组织单位
-export function getStructureTree(data) {
-	return request({
-		url: '/system/orgVisitor/strTreeNormal/'+data,
-		method: 'get',
-	})
-}
+

@@ -1,6 +1,6 @@
 <template>
 
-	<el-drawer v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" size="33%" @open="openDrawer">
+	<el-drawer v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" size="35%" @open="openDrawer">
 		<template #header>
 			<span class="_title">{{type=='0'?'添加单位':'编辑单位'}}</span>
 		</template>
@@ -17,7 +17,7 @@
 			</el-form-item>
 			<UniversalTitle :Title="'单位信息'"></UniversalTitle>
 			<el-form-item prop="parentId" label="※上级单位 : ">
-				<el-select placeholder="请选择上级单位" v-model="formVal.parentId" :disabled="isDisabled">
+				<el-select placeholder="请选择上级组织" v-model="formVal.parentId" :disabled="isDisabled">
 					<el-option :label="item.orgName" :value="item.orgId" v-for="(item,index) of orgTree" :key="index" />
 				</el-select>
 			</el-form-item>
