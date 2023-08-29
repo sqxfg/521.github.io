@@ -1,5 +1,6 @@
 import Cookies from 'js-cookie'
 import {setMenuRoute,setMenuStatus} from "@/utils/auth.js"
+import {getRoutersParam } from '@/api/menu'
 const useAppStore = defineStore(
   'app',
   {
@@ -9,13 +10,15 @@ const useAppStore = defineStore(
         withoutAnimation: false,
         hide: false,
 		MenuRoute: [],//JSON.parse(localStorage.getItem("menuRoute"))?JSON.parse(localStorage.getItem("menuRoute")):[],//内嵌导航的数据JSON.parse(localStorage.getItem("menuRoute"))?JSON.parse(localStorage.getItem("menuRoute")):
-		MenuStatus:false//JSON.parse(localStorage.getItem("menuRoute")).children?true: false//内嵌导航的显示状态JSON.parse(localStorage.getItem("menuRoute")).children?true:
-      },
+		MenuStatus:false,//JSON.parse(localStorage.getItem("menuRoute")).children?true: false//内嵌导航的显示状态JSON.parse(localStorage.getItem("menuRoute")).children?true:
+		pageSidebarRouters: []
+	},
       device: 'desktop',
       size: Cookies.get('size') || 'default'
     }),
     actions: {
 		sendRoute({ MenuRoute }){
+			
 			if(MenuRoute&&MenuRoute.length>1){
 				this.sidebar.MenuStatus=true;
 				//localStorage.setItem('MenuStatus', true)
@@ -32,6 +35,24 @@ const useAppStore = defineStore(
 				this.sidebar.MenuRoute=[]
 			}
 			
+		},
+		getRouteData(data){
+			return new Promise(resolve => {
+			if(data.menuId){
+				getRoutersParam(data).then(res=>{
+					console.log(res,"1212",data)
+					debugger
+					this.sidebar.MenuStatus=true;
+					this.sidebar.MenuRoute=res.data
+					setMenuStatus('MenuStatus', true)
+					setMenuRoute('menuRoute',res.data)
+				})
+			}else{
+				setMenuStatus('MenuStatus', false)
+				setMenuRoute('menuRoute',[])
+				this.sidebar.MenuRoute=[]
+			}
+			})
 		},
       toggleSideBar(withoutAnimation) {
 		  if(this.sidebar.MenuRoute){
