@@ -41,7 +41,7 @@
 
 				</el-form-item>
 				<el-form-item label="单位人数 :">
-					{{111}}
+					{{detailRow. userNum }}
 				</el-form-item>
 				<el-form-item label="上级组织 :">
 					<div v-for="(item ,index) in orgTree">
@@ -69,8 +69,8 @@
 			<div class="_timeline">
 				<el-timeline>
 					<el-timeline-item v-for="(activity, index) in activities" :key="index"
-						:timestamp="activity.timestamp">
-						{{activity.content}}
+						:timestamp="activity.operTime">
+						{{activity.jsonResult}}
 					</el-timeline-item>
 				</el-timeline>
 			</div>
@@ -80,7 +80,8 @@
 
 <script>
 	import {
-		getOrgTree
+		getOrgTree,
+		journalList
 	} from "@/api/system/orgAnizational";
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	export default {
@@ -88,55 +89,7 @@
 			return {
 				isShow: false,
 				orgTree:"",
-				activities: [{
-					content: '活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始活动按期开始',
-					timestamp: '2018-04-15'
-				}, {
-					content: '通过审核',
-					timestamp: '2018-04-13'
-				}, {
-					content: '创建成功',
-					timestamp: '2018-04-11'
-				}, {
-					content: '创建成功',
-					timestamp: '2018-04-11'
-				}, {
-					content: '创建成功',
-					timestamp: '2018-04-11'
-				}, {
-					content: '创建成功',
-					timestamp: '2018-04-11'
-				}, {
-					content: '创建成功',
-					timestamp: '2018-04-11'
-				}, {
-					content: '创建成功',
-					timestamp: '2018-04-11'
-				}, {
-					content: '创建成功',
-					timestamp: '2018-04-11'
-				}, {
-					content: '创建成功',
-					timestamp: '2018-04-11'
-				}, {
-					content: '创建成功',
-					timestamp: '2018-04-11'
-				}, {
-					content: '创建成功',
-					timestamp: '2018-04-11'
-				}, {
-					content: '创建成功',
-					timestamp: '2018-04-11'
-				}, {
-					content: '创建成功',
-					timestamp: '2018-04-11'
-				}, {
-					content: '创建成功',
-					timestamp: '2018-04-11'
-				}, {
-					content: '创建成功',
-					timestamp: '2018-04-11'
-				}]
+				activities: ""
 			}
 		},
 
@@ -152,13 +105,20 @@
 		watch: {
 			checkDetail(val) {
 				this.isShow = val
-				console.log(this.detailRow,this.LabelList, "detailRow");
 			}
 		},
 		mounted() {
 			getOrgTree(localStorage.getItem("orgId")).then(res => {
 				this.orgTree = res.data
 			})
+			let data={
+				operName:localStorage.getItem("userName"),
+				title:"单位管理"
+			}
+			journalList(data).then(res=>{
+				this.activities = res.rows
+			})
+				
 		}
 	}
 </script>
