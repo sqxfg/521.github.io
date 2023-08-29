@@ -83,6 +83,7 @@ export function validateRole(rule, value, callback) {
 };
 //数据权限
 export function validateDataPower(rule, value, callback) {
+	console.log(value);
 	if (!value) {
 		callback(new Error('请选择数据权限'));
 	}
