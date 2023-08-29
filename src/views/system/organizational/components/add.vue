@@ -252,6 +252,10 @@
 						user.roleIds=[localStorage.getItem("roleId")]
 						this.formVal.user=user
 						if (this.type == 1) {
+							console.log(this.formVal.contractPeriod);
+							if(this.formVal.contractPeriod.length>1){
+								this.formVal.contractPeriod=this.formVal.contractPeriod[0]+ "~" +this.formVal.contractPeriod[1]
+							}
 							editOrgAnizational(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
@@ -307,7 +311,8 @@
 						} else {
 							this.formVal.subordinateLimitation = false
 						}
-						this.formVal.parentId = val.orgId
+						this.formVal.parentId = val.parentId
+						console.log();
 					} else if (val && this.type == "2") { //添加下级
 						this.formVal.parentId = val
 						this.isDisabled = true
@@ -340,6 +345,7 @@
 			})
 			//上级组织
 			getOrgTree(localStorage.getItem("orgId")).then(res => {
+				console.log(res.data,"res.data");
 				this.orgTree = res.data
 			})
 		}
