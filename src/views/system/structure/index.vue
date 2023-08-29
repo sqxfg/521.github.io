@@ -1,5 +1,5 @@
 <template>
-	<div class="width_100">
+	<div class="app-container">
 		<el-form label-width="120px" class="_form">
 			<el-form-item>
 				<el-input v-model="orgName" placeholder="请输入组织名称" class="_select" />
