@@ -49,7 +49,7 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="subordinateNum" label="单位人数" show-overflow-tooltip />
+				<el-table-column prop="userNum" label="单位人数" show-overflow-tooltip />
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
 						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row.orgId,'2')">

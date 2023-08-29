@@ -21,7 +21,7 @@
 		<el-table :data="tableData" v-loading="loading" style=" margin-bottom: 20px" border stripe>
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="100" />
 			<el-table-column prop="nickName" label="姓名" show-overflow-tooltip />
-			<el-table-column prop="userName" label="用户名" show-overflow-tooltip />
+			<!-- <el-table-column prop="userName" label="用户名" show-overflow-tooltip /> -->
 			<el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip />
 			<el-table-column prop="roleName" label="角色名称" show-overflow-tooltip>
 				<template #default="scope">
@@ -32,7 +32,7 @@
 					</div>
 				</template>
 			</el-table-column>
-			<el-table-column prop="dataPower" label="数据权限" show-overflow-tooltip />
+			<el-table-column prop="postNames" label="数据权限" show-overflow-tooltip />
 			<el-table-column prop="status" label="账号状态" show-overflow-tooltip>
 				<template #default="scope">
 					<div v-if="scope.row.status==0">
@@ -211,6 +211,7 @@
 			getList() {
 				this.loading = true
 				getListUser(this.addDateRange(this.data, this.dateRange)).then(res => {
+					console.log(res,"res");
 					this.tableData = res.rows
 					this.total = res.total
 					setTimeout(() => {
