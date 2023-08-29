@@ -249,7 +249,7 @@
 						user.userName=this.formVal.userName
 						user.nickName=this.formVal.nickName
 						user.phonenumber=this.formVal.phonenumber
-						user.roleIds=[localStorage.getItem("roleIds")]
+						user.roleIds=[localStorage.getItem("roleId")]
 						this.formVal.user=user
 						if (this.type == 1) {
 							editOrgAnizational(this.formVal).then(res => {
