@@ -3,39 +3,36 @@
 		<!-- <logo v-if="showLogo" :collapse="isCollapse" /> -->
 		<el-scrollbar   :class="sideTheme.class" class="el-scrollbar-div" wrap-class="scrollbar-wrapper">
 			<el-menu 
+				class="custom-el-menu"
 				ref="menu"
 				text-color="#333" 
 				:unique-opened="true" 
 				:active-text-color="theme"
 				:collapse-transition="false" 
 				:default-active="activeMenu"
+				:default-openeds="defaultOpeneds"
 				mode="vertical">
-				<sidebar-item 
+				<sidebar-item
 					class="firstMenu" 
-					v-for="(routes, index) in routeDatas" 
-					:key="routes.path + index" 
-					:item="routes"
-					:class="routes.path"
-					:base-path="routes.path" />
+					v-for="(route, index) in pageSidebarRouters" 
+					:key="route.path + index" 
+					:item="route"
+					:class="activeMenu"
+					:base-path="route.path" />
 			</el-menu>
 		</el-scrollbar>
 	</div>
 </template>
 
 <script setup>
-	// sideTheme === 'theme-dark' ? variables.menuBackground : variables.menuLightBackground 
-	//sideTheme === 'theme-dark' ? variables.menuBackground : variables.menuLightBackground
-	//sideTheme === 'theme-dark' ? variables.menuColor : variables.menuLightColor
 	import Logo from './Logo'
 	import variables from '@/assets/styles/variables.module.scss'
 	import useAppStore from '@/store/modules/app'
 	import useSettingsStore from '@/store/modules/settings'
 	import usePermissionStore from '@/store/modules/permission'
-	import SidebarItem from './SidebarItem'
+	import sidebarItem from './SidebarItem'
 	import { nextTick } from 'vue'
 	import  { getMenuRoute,getMenuStatus } from "@/utils/auth.js"
-	/* let routeDatas=ref([])
-		routeDatas=JSON.parse(localStorage.getItem("menuRoute")); */
 	let props = defineProps({
 		sendRouteData: {
 		  type: Array,
@@ -47,8 +44,10 @@
 		textColor: '',
 		class:''
 	}
+	console.log(props,"prpsss")
+	const defaultOpeneds=['0']
 	var visible=ref(false);
-	let showLeader = ref(false);
+	let showLeader = ref(true);
 	const emit = defineEmits()
 	const sidebar = computed(() => useAppStore().sidebar);
 	const route = useRoute();
@@ -56,10 +55,12 @@
 	const settingsStore = useSettingsStore()
 	const permissionStore = usePermissionStore()
 	const sidebarRouters = computed(() => permissionStore.sidebarRouters);
+	const pageSidebarRouters = computed(() => permissionStore.pageSidebarRouters);
+	console.log(pageSidebarRouters,"pageSidebarRouters")
 	const showLogo = computed(() => settingsStore.sidebarLogo);
 	const sidebarSo = computed(() => appStore.sidebar)
-	let routeDatas=ref([]);//Object.entries(numbers)
-	routeDatas.value=JSON.parse(getMenuRoute("menuRoute"))//JSON.parse(localStorage.getItem("menuRoute"));
+	const routeDatas=ref([]);//Object.entries(numbers)
+	routeDatas.value=JSON.parse(getMenuRoute("menuRoute"))
 	const sideTheme = computed(() => {
 		switch (settingsStore.sideTheme) {
 			case "theme-dark":
@@ -93,28 +94,26 @@
 			meta,
 			path
 		} = route;
-		console.log(route,"routerouteroute",meta,path)
 		// if set path, the sidebar will highlight the path you set
 		if (meta.activeMenu) {
 			return meta.activeMenu;
 		}
 		return path;
 	})
-	 watchEffect(() => {
+	showLeader.value=getMenuStatus('MenuStatus')
+	  watchEffect(() => {
+		  nextTick(()=>{
+		  	//alert("00000")
+		  })
 		if(!sidebarSo.value.opened){
-			routeDatas.value=JSON.parse(getMenuRoute("menuRoute"))//sidebarSo.value.MenuRoute;
+			
+			pageSidebarRouters.value=JSON.parse(getMenuRoute("menuRoute"))//sidebarSo.value.MenuRoute;
 			showLeader.value=getMenuStatus('MenuStatus')//localStorage.getItem("MenuStatus")
-			//routeDatas=JSON.parse(localStorage.getItem("MenuRoute"))
-			//console.log(sidebarSo.value.MenuRoute, routeDatas,"main============================")
-			//console.log(showLeader,routeDatas,"routeDatas0000000000000000000000000000000000000000000000")
 		}
 		
 	})
 </script>
 <style>
-	 .el-overlay{
-		top:50px !important;
-	}
 	.el-scrollbar{
 		background-color: #fff;
 	}
@@ -124,4 +123,19 @@
 	.class0{
 		width: 0px;
 	}
+	.el-scrollbar-div .custom-el-menu{
+		height: calc(100vh - 60px);
+	}
+	.firstMenu> .custom-el-sub-menu>.el-sub-menu__title{
+			display:flex;
+			justify-content:center;
+			margin: 8px;
+			box-shadow: 2px 2px 15px 0px #E1E1E1;
+			
+		}
+		.firstMenu>.custom-el-sub-menu>.el-sub-menu__title>.el-sub-menu__icon-arrow{
+			display: none;
+		}
+</style>
+<style lang="scss">
 </style>
