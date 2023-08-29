@@ -15,7 +15,7 @@ const useUserStore = defineStore(
     actions: {
       // 登录
       login(userInfo) {
-		  console.log(userInfo,"userInfo")
+		//  console.log(userInfo,"userInfo")
         const username = userInfo.username.trim()
         const password = userInfo.password
         const code = userInfo.code
@@ -25,7 +25,7 @@ const useUserStore = defineStore(
         return new Promise((resolve, reject) => {
           login(username,phonenumber,password,code, uuid).then(res => {
             let data = res.data
-			localStorage.setItem("tenantName",data.tenantName)
+			//localStorage.setItem("tenantName",data.tenantName)
             setToken(data.access_token)
 			setTenantName(data.tenantName)
             this.token = data.access_token
@@ -35,14 +35,6 @@ const useUserStore = defineStore(
           })
         })
       },
-	  //获取机构列表
-	  getOrgListFun(){
-		  return new Promise((resolve,reject)=>{
-			  getOrgList().then(res=>{
-				  console.log(res,'0000')
-			  })
-		  })
-	  },
       // 获取用户信息
       getInfo() {
         return new Promise((resolve, reject) => {
