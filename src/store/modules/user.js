@@ -24,7 +24,7 @@ const useUserStore = defineStore(
         return new Promise((resolve, reject) => {
           login(username,phonenumber,password,code, uuid).then(res => {
             let data = res.data
-			//localStorage.setItem("tenantName",data.tenantName)
+			localStorage.setItem("tenantName",data.tenantName)
             setToken(data.access_token)
 			setTenantName(data.tenantName)
             this.token = data.access_token
