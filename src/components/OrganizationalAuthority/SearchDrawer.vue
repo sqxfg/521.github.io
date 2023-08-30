@@ -195,9 +195,5 @@
 
 
 
-	:deep(.el-drawer) {
-
-		position: absolute;
-		top: 10%;
-	}
+	
 </style>

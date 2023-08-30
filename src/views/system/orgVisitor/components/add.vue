@@ -50,7 +50,7 @@
 					<el-option :label="item.label" :value="item.id" v-for="(item,index) of treeList" :key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="joinTask">
+			<el-form-item prop="joinTask" v-if="!type">
 				<div class="_radios">
 					<div class="_text _margin_0_auto">当前组织内有测评任务，新添加人员是否加入此次测评任务？</div>
 					<div class="_margin_0_auto">
@@ -105,7 +105,7 @@
 			return {
 				isShow: false, //添加是否弹出
 				numType: false, //账号类型是否设置为手机号/身份证
-				sexList: "",
+				
 				nationList: "",
 				formVal: {
 					visitorName: "",
@@ -168,7 +168,7 @@
 				},
 			}
 		},
-		props: ["rightDrawer", "type", "treeList","row"],
+		props: ["rightDrawer", "type", "treeList","row","sexList"],
 		components: {
 			UniversalTitle,
 		},
@@ -239,10 +239,7 @@
 			},
 		},
 		mounted() {
-			//性别
-			getData("sys_user_sex").then(res => {
-				this.sexList = res.data
-			})
+			
 			//民族
 			getData("org_nation").then(res => {
 				this.nationList = res.data
