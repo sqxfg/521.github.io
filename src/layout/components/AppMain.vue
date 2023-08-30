@@ -1,8 +1,8 @@
 <template>
   <section class="app-main">
-	 <!-- <div v-if="statusSlide=='true'" class="man-silderBar" style="background-color: #fff;" >
-	  	 <sidebar-main  class="sidebar-container2" ></sidebar-main>
-	  </div> -->
+	<div v-if="statusSlide=='true'"  class="man-silderBar" style="background-color: #fff;" >
+		 <sidebar-main  class="sidebar-container2" ></sidebar-main>
+	</div>
     <router-view v-slot="{ Component, route }">
       <transition name="fade-transform" mode="out-in">
         <keep-alive :include="tagsViewStore.cachedViews">
@@ -20,18 +20,15 @@ import iframeToggle from "./IframeToggle/index"
 import useTagsViewStore from '@/store/modules/tagsView'
 import SidebarMain from './Sidebar/index.vue'
 import useAppStore from '@/store/modules/app'
-import {getMenuStatus} from "@/utils/auth.js"
+import {getMenuStatus} from "@/utils/auth"
 const appStore = useAppStore()
 const sidebarSo = computed(() => appStore.sidebar)
 const tagsViewStore = useTagsViewStore();
-let routeData=sidebarSo.value.MenuRoute;
-let statusSlide= ref(false) //localStorage.getItem("MenuStatus")
-watchEffect(() => {
-	routeData=sidebarSo.value.MenuRoute
-	statusSlide.value=sidebarSo.value.MenuStatus
+const statusSlide= ref(getMenuStatus("MenuStatus"))//localStorage.getItem("MenuStatus")
+ watchEffect(() => {
 	statusSlide.value= getMenuStatus("MenuStatus")//localStorage.getItem("MenuStatus")
-	console.log("appMain",routeData)
 })
+
 </script>
 
 <style lang="scss" scoped>

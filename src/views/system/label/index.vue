@@ -1,0 +1,159 @@
+<template>
+	<div class="app-container">
+		<el-form :model="labelForm" ref="queryForm" :inline="true"  label-width="68px" @submit.native.prevent>
+			<el-form-item size="large" prop="name">
+				<el-input v-model="labelForm.name" placeholder="请输入标签名称" clearable  style="width: 200px;" @keyup.enter="searchFun"/>
+			</el-form-item>
+			<el-form-item>
+				<div>
+					<el-button type="primary" size="large" icon="Search" @click="searchFun">搜索</el-button>
+					<el-button icon="refresh" size="large" @click="resetQuery">重置</el-button>
+				</div>
+			</el-form-item>
+			<div>
+				<el-button type="primary" size="large" icon="Plus" @click="addFun">添加标签</el-button>
+			</div>
+		</el-form>
+		 <el-table :data="labelList" style="width: 100%">
+		    <el-table-column prop="name" align="center" label="标签名称" />
+		    <el-table-column label="操作" align="center"  class-name="small-padding fixed-width">
+		       <template #default="scope">
+		          <el-button link type="primary"  @click="handleUpdate(scope.row)">修改</el-button>
+		          <el-button link type="primary"  @click="handleDelete(scope.row)">删除</el-button>
+				   <el-button link type="primary"  @click="handleBindScale(scope.row)">绑定量表</el-button>
+		       </template>
+		    </el-table-column>
+		  </el-table>
+		  <pagination
+		     v-show="total > 0"
+		     :total="total"
+		     v-model:page="queryParams.pageNum"
+		     v-model:limit="queryParams.pageSize"
+		     @pagination="getList"
+		  />
+		  <el-drawer :title="title" v-model="open" size="500px" modal-class="custom-drawer-modal">
+		  	<el-form ref="form" :model="addform"  label-width="80px">
+		  		<el-form-item label="标签名称" prop="name">
+		  			<el-input v-model="addform.name" placeholder="请输入标签名称" />
+		  		</el-form-item>
+			</el-form>
+			<div slot="footer" class="dialog-footer" style="margin-top: 100px;">
+				<el-button :loading="loading" type="primary" @click="submitForm">
+					<span v-if="!loading">提交</span>
+					<span v-else>提交中...</span>
+				</el-button>
+				<el-button @click="cancel">取 消</el-button>
+			</div>
+			</el-drawer>
+			<bind-scale 
+				v-if="opening.value"
+				v-model:opening="opening.value"
+				v-model:labelId="labelId">
+			</bind-scale>
+	</div>
+</template>
+
+<script setup name="labels">
+	import {addScaleLabel, getLabelList, labelTableDelete ,labelTableUpdate} from "@/api/system/scale"
+	import {ElMessage} from 'element-plus'
+	import  bindScale from "./bindScale"
+	const { proxy } = getCurrentInstance();
+	const queryParams=ref({
+		pageNum: 1,
+		pageSize: 10,
+		dictName: undefined,
+		dictType: undefined,
+		status: undefined
+	  })
+	  
+	const opening=reactive({
+		value:false
+	})
+	const labelId=ref("")
+	const total = ref(0); 
+	const drawerNum=ref(0)
+	const labelForm=ref({
+	  name: ''
+	})
+	const addform=ref({
+		name:''
+	})
+	const loading=ref(false)
+	const open=ref(false);
+	const title=ref("添加标签")
+	const labelList=ref([])
+	const rowDdataId=ref('')
+	//获取列表数据
+	function getList(){
+		//let name=labelForm.value
+		getLabelList(labelForm.value).then(res=>{
+			console.log(res)
+			labelList.value=res.rows
+			total.value=res.total
+		})
+	}
+	function resetQuery(){
+		proxy.resetForm("queryForm");
+		getList()
+	}
+	function searchFun(){
+		queryParams.value.pageNum = 1;
+		getList()
+	}
+	//添加label事件
+	function addFun(){
+		drawerNum.value=1;
+		open.value=true;
+		addform.value.name=''
+	}
+	function submitForm(){
+		loading.value = true;
+		if(drawerNum.value == 1){
+			addScaleLabel(addform.value).then(res=>{
+				proxy.$modal.msgSuccess("修改成功");
+				open.value=false;
+				getList()
+			}).catch(() => {
+				loading.value = false;
+			});
+		}
+		if(drawerNum.value==2){
+			labelTableUpdate(addform.value,rowDdataId.value).then(res=>{
+				proxy.$modal.msgSuccess("修改成功");
+				open.value=false;
+				getList()
+			})
+		}
+		loading.value = false;
+		
+	}
+	function cancel(){
+		open.value=false;
+		addform.value.name=''
+	}
+	//绑定量表
+	function handleBindScale(e){
+		labelId.value=e.id
+		opening.value=!opening.value
+	}
+	//表格删除事件
+	function handleDelete(e){
+		labelTableDelete(e.id).then(res=>{
+			proxy.$modal.msgSuccess("删除成功");
+			getList()
+		}).catch(() => {
+			loading.value = false;
+		});
+	}
+	//表格事件-编辑
+	function handleUpdate(e){
+		drawerNum.value=2;
+		open.value=true;
+		rowDdataId.value=e.id;
+		addform.value.name=e.name;
+	}
+	 getList()
+</script>
+
+<style>
+</style>

@@ -25,18 +25,7 @@ router.beforeEach((to, from, next) => {
       if (useUserStore().roles.length === 0) {
         isRelogin.show = true
         // 判断当前用户是否已拉取完user_info信息
-		/* useUserStore().getOrgListFun().then((res)=>{
-			  isRelogin.show = false
-			  if(res.data.length){
-				  setStorage("orgId",res.data[0].orgId)
-				  setStorage("roleId",res.data[0].roles[0].roleId)
-				  alert('000')
-				  console.log(res.data[0].roles[0].roleId,"====res.data[0].roles[0].roleId")
-			  }
-			  }) */
-			
 			 useUserStore().getInfo().then((res) => {
-				 console.log(res)
 				 const roleData=ref({})
 				if(res.orgList&&res.orgList.length){
 					setStorage("orgId",res.orgList[0].orgId)
@@ -46,9 +35,7 @@ router.beforeEach((to, from, next) => {
 						  roleId:getStorage("roleId")
 					}
 				 } 
-				// console.log(getStorage("roleId"),getStorage("orgId"),"====res.data[0].roles[0].roleId")
 			   isRelogin.show = false
-			   console.log(roleData)
 			   usePermissionStore().generateRoutes(roleData.value).then(accessRoutes => {
 			     // 根据roles权限生成可访问的路由表
 			     accessRoutes.forEach(route => {
@@ -58,6 +45,7 @@ router.beforeEach((to, from, next) => {
 			     })
 			     next({ ...to, replace: true }) // hack方法 确保addRoutes已完成
 			   })
+			 
 			 }).catch(err => {
 			   useUserStore().logOut().then(() => {
 			     ElMessage.error(err)
