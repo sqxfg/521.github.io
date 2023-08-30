@@ -1,9 +1,10 @@
 import auth from '@/plugins/auth'
 import router, { constantRoutes, dynamicRoutes } from '@/router'
-import { getRouters } from '@/api/menu'
+import { getRouters,getRoutersParam } from '@/api/menu'
 import Layout from '@/layout/index'
 import ParentView from '@/components/ParentView'
 import InnerLink from '@/layout/components/InnerLink'
+import  {setMenuRoute,setMenuStatus, getMenuRoute,getMenuStatus } from "@/utils/auth"
 
 // 匹配views里面所有的.vue文件
 const modules = import.meta.glob('./../../views/**/*.vue')
@@ -16,7 +17,8 @@ const usePermissionStore = defineStore(
       addRoutes: [],
       defaultRoutes: [],
       topbarRouters: [],
-      sidebarRouters: []
+      sidebarRouters: [],
+	  pageSidebarRouters: JSON.parse(getMenuRoute("menuRoute"))||[]
     }),
     actions: {
       setRoutes(routes) {
@@ -32,11 +34,40 @@ const usePermissionStore = defineStore(
       setSidebarRouters(routes) {
         this.sidebarRouters = routes
       },
+	  setPageSidebarRouters(routes) {
+	    this.pageSidebarRouters = routes
+	  },
+	  getRoutersParamFun(roles){
+		 // return new Promise(resolve => {
+		    // 向后端请求路由数据
+			if(roles.menuId){
+				getRoutersParam(roles).then(res => {
+					console.log(res,"sssss12347777777777777777",roles)
+					if(!getMenuStatus("MenuStatus")){
+						location.reload()
+					}
+					setMenuStatus('MenuStatus', true)
+					setMenuRoute('menuRoute',res.data)
+					
+				  const sdata = JSON.parse(JSON.stringify(res.data))
+				  const rdata = JSON.parse(JSON.stringify(res.data))
+				  const defaultData = JSON.parse(JSON.stringify(res.data))
+				  const pageSidebarRouters = filterAsyncRouter(sdata)
+				  const defaultRoutes = filterAsyncRouter(defaultData)
+				  this.setPageSidebarRouters(pageSidebarRouters)
+				  this.pageSidebarRouters=JSON.parse(getMenuRoute("menuRoute"))
+				  
+			  })
+		  }else{
+		  	setMenuStatus('MenuStatus', false)
+		  	setMenuRoute('menuRoute',[])
+		  }
+		//})
+	  },
       generateRoutes(roles) {
         return new Promise(resolve => {
           // 向后端请求路由数据
           getRouters(roles).then(res => {
-			
             const sdata = JSON.parse(JSON.stringify(res.data))
             const rdata = JSON.parse(JSON.stringify(res.data))
             const defaultData = JSON.parse(JSON.stringify(res.data))
