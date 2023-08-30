@@ -19,7 +19,7 @@ onMounted(() => {
 		font-family: "DTFont";
 	}
 	/* .el-drawer.ltr, .el-drawer.rtl{height: calc(100% - 50px)!important;} */
-	.custom-drawer-modal{
+	.custom-drawer-modal{ 
 		/* top: 50px!important; */
 		position: absolute !important;
 	}
