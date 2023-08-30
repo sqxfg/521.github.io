@@ -234,7 +234,6 @@
 			},
 			// 添加/编辑框
 			submitForm(formName) {
-				console.log(this.formVal.contractPeriod);
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
 						this.formVal.areaCode = this.formVal.areaCode.join("-")
