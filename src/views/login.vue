@@ -104,23 +104,13 @@
 
 <script setup>
 	import SliderVfc from "@/components/SliderVfc/SliderVfc"
-	import {
-		getCodeImg,
-		getMobileCode,
-		sliderVfcFun
-	} from "@/api/login";
+	import {getCodeImg,getMobileCode,sliderVfcFun} from "@/api/login";
 	import Cookies from "js-cookie";
-	import {
-		encrypt,
-		decrypt
-	} from "@/utils/jsencrypt";
-	import {
-		isMobilePhone
-	} from "@/utils/validate"
+	import {encrypt,decrypt} from "@/utils/jsencrypt";
+	import {isMobilePhone} from "@/utils/validate"
 	import useUserStore from '@/store/modules/user'
-	import {
-		ElMessage
-	} from 'element-plus'
+	import {ElMessage} from 'element-plus'
+	import {removeMenuRoute,removeMenuStatus} from "@/utils/auth"
 	const phoneCodeVal = "+86"
 	const userStore = useUserStore()
 	const router = useRouter();
@@ -258,30 +248,16 @@
 	function passcallback() {
 
 	}
-
+	
 	function mobileLogin() {
 		
 		proxy.$refs.loginRefMobile.validate(valid => {
 			if (valid) {
 			if (checked0.value) {
-			console.log(loginFormMobile, "valid")
-			
 				loading.value = true;
 				// 调用action的登录方法
 				loginFormMobile.value.username = loginFormMobile.value.phonenumber
-				userStore.login(loginFormMobile.value).then(() => {
-					console.log(redirect.value, "redirect.value")
-					
-					router.push({
-						path: redirect.value || "/"
-					});
-				}).catch(() => {
-					loading.value = false;
-					// 重新获取验证码
-					if (captchaEnabled.value) {
-						getCode();
-					}
-				});
+				login(loginFormMobile.value)
 			
 			} else {
 				showDialog.value = true;
@@ -291,7 +267,7 @@
 		
 
 	}
-
+	
 	function handleLogin() {
 		if (isPassing.value&&checked0.value) {
 			proxy.$refs.loginRef.validate(valid => {
@@ -300,7 +276,8 @@
 					loading.value = true;
 					// 勾选了需要记住密码设置在 cookie 中设置记住用户名和密码
 					// 调用action的登录方法
-					userStore.login(loginForm.value).then(() => {
+					login(loginForm.value)
+					/* userStore.login(loginForm.value).then(() => {
 						router.push({
 							path: redirect.value || "/"
 						});
@@ -310,7 +287,7 @@
 						if (captchaEnabled.value) {
 							getCode();
 						}
-					});
+					}); */
 				}
 			});
 		} else {
@@ -327,7 +304,22 @@
 			
 		}
 	}
-
+	function login(formVAlue){
+		userStore.login(formVAlue).then(() => {
+			removeMenuRoute("menuRoute")
+			removeMenuStatus("MenuStatus")
+			router.push({
+				path: redirect.value || "/"
+			});
+		}).catch(() => {
+			loading.value = false;
+			// 重新获取验证码
+			if (captchaEnabled.value) {
+				getCode();
+			}
+		});
+	}
+	
 	function getCode() {
 		getCodeImg().then(res => {
 			captchaEnabled.value = res.captchaEnabled === undefined ? true : res.captchaEnabled;
