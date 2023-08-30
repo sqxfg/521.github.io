@@ -1,37 +1,10 @@
 <template>
 
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" size="25%">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" @open="openDrawer">
 		<template #header>
-			<span class="_title">{{type==0?'添加组织':'编辑类型'}}</span>
+			<span class="_title">{{type==0||type=='2'?'添加组织':'编辑类型'}}</span>
 		</template>
-		<el-form v-if="type==0" label-width="170px" class="_addInputs" :model="formVal" ref="formVal"
-			:rules="rules">
-			<el-form-item prop="superiorOrg" label="※上级组织 : ">
-				<el-input v-model="formVal.superiorOrg" placeholder="请输入上级组织" class="_input" />
-			</el-form-item>
-			<el-form-item prop="orgName" label="※组织名称 : ">
-				<el-input v-model="formVal.orgName" placeholder="请输入组织名称" class="_input" />
-			</el-form-item>
-
-			<el-form-item prop="orgType" label="※组织类型 : ">
-				<el-select placeholder="请选择组织类型" v-model="formVal.orgType">
-					<el-option label="Zone one" value="shanghai" />
-					<el-option label="Zone two" value="beijing" />
-				</el-select>
-			</el-form-item>
-			<el-form-item prop="orgPeople" label="※组织负责人 : ">
-				<el-select placeholder="请选择组织负责人" v-model="formVal.orgPeople">
-					<el-option label="Zone one" value="shanghai" />
-					<el-option label="Zone two" value="beijing" />
-				</el-select>
-				<!-- <div>当前负责人未关联管理员角色，请及时关联对应账号角色</div> -->
-			</el-form-item>
-			<el-form-item prop="subordinateLimitation" label="是否跟随平台进行升级 : " v-if="isSchool">
-				<el-switch v-model="formVal.subordinateLimitation"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
-			</el-form-item>
-		</el-form>
-		<el-form v-else label-width="120px" class="_addInputs" :model="formVal" ref="formVal">
+		<el-form v-if="type=='3'" label-width="120px" class="_addInputs" :model="formVal" ref="formVal">
 			<el-form-item label="字段名称">
 				部门类型
 			</el-form-item>
@@ -41,23 +14,56 @@
 			<el-form-item label="字段选项">
 			</el-form-item>
 			<div v-for="(item,index) in formVal.EidtVal" :key="index" class="_everyFormItem">
-				<el-form-item :prop="item.inputVal">
-					<el-input v-model="item.inputVal" :readonly="item.type" placeholder="请输入字段选项"
-						class="_input m-l-input" />
+				<el-form-item :prop="item.typeName">
+					<el-input v-model="item.typeName" :readonly="item.increaseType==0" placeholder="请输入字段选项"
+						class="_input m-l-input" @blur="editType(item)" />
 				</el-form-item>
 				<el-form-item>
-					<el-button type="primary" v-if="!item.type" @click="delecElement(index)" class=" cancel" size="large">删除
+					<el-button type="primary" v-if="item.increaseType!=0" @click="delecElement(item.typeId)"
+						class=" cancel" size="large">删除
 					</el-button>
 				</el-form-item>
 			</div>
 		</el-form>
+		<el-form v-else label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+			<el-form-item prop="superiorsId" label="※上级组织 : ">
+				<el-select placeholder="请选择上级组织" v-model="formVal.superiorsId" :disabled="isDisabled">
+					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
+						:key="index" />
+				</el-select>
+			</el-form-item>
+			<el-form-item prop="strName" label="※组织名称 : ">
+				<el-input v-model="formVal.strName" placeholder="请输入组织名称" class="_input" />
+			</el-form-item>
+
+			<el-form-item prop="strType" label="※组织类型 : ">
+				<el-select placeholder="请选择组织类型" v-model="formVal.strType">
+					<el-option :label="item.typeName" :value="item.typeValue" v-for="(item,index) of formVal.EidtVal"
+						:key="index" />
+				</el-select>
+
+			</el-form-item>
+			<el-form-item prop="headUser" label="※组织负责人 : " v-if="orgNature=='2'">
+
+				<el-select placeholder="请选择组织负责人" v-model="formVal.headUser">
+					<el-option :label="item.label" :value="item.id" v-for="(item,index) of userTreeList" :key="index" />
+				</el-select>
+				<!-- <div>当前负责人未关联管理员角色，请及时关联对应账号角色</div> -->
+			</el-form-item>
+			<el-form-item prop="upgrade" label="是否跟随平台进行升级 : " v-if="orgNature=='2'">
+				<el-switch v-model="formVal.upgrade"
+					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
+			</el-form-item>
+		</el-form>
+
 		<el-form-item>
 			<el-button type="primary" v-if="isAdd" @click="addElement" class=" " size="large">添加</el-button>
 		</el-form-item>
 		<div class="_btns">
 			<el-button type="primary" @click="cancel('formVal')" class=" cancel" size="large">取消</el-button>
-			<el-button v-if="drawerTitle=='0'" @click="submitForm('formVal','0')" type="primary" class="" size="large">保存</el-button>
-			<el-button v-else @click="submitForm('formEditVal','1')" type="primary" size="large">保存</el-button>
+			<el-button v-if="drawerTitle=='0'" @click="submitForm('formVal','0')" type="primary" class="" size="large">
+				保存</el-button>
+			<el-button v-else @click="submitForm('formVal','1')" type="primary" size="large">保存</el-button>
 		</div>
 
 	</el-drawer>
@@ -65,61 +71,59 @@
 
 <script>
 	import {
-		editStructure, addStructure
-	} from "@/api/system/structure";
+		getStorage
+	} from "@/utils/auth"
+
 	import {
-		validateSuperiorOrg,
+		structure,
+		editStructure,
+		structureType,
+		addStructureType,
+		editStructureType,
+		delectStructureType
+	} from "@/api/system/structure";
+
+	import {
 		validateOrgName,
 		validateOrgType,
-		validateOrgPeople
+		validateOrgPeople,
+		validateOrganization
 	} from "@/utils/reg.js"
 	export default {
 		data() {
 			return {
 				isShow: false, //添加是否弹出
 				isAdd: true, //是否添加
-				isSchool:false,//是否显示升级按钮
+				isSchool: false, //是否显示升级按钮
+				orgNature: "",
+				isDisabled: false,
 				formVal: {
-					superiorOrg: "",
-					orgName: "",
-					orgType: "",
-					orgPeople: "",
-					subordinateLimitation:true,
-					EidtVal: [{
-							inputVal: "部门",
-							type: true
-						},
-						{
-							inputVal: "事业部",
-							type: true
-						},
-						{
-							inputVal: "子公司",
-							type: true
-						},
-						{
-							inputVal: "组",
-							type: true
-						},
+					superiorsId: "",
+					strName: "",
+					strType: "",
+					headUser: "",
+					upgrade: false,
+					EidtVal: [
+
 					],
 				},
 				rules: {
-					superiorOrg: [{
+					superiorsId: [{
 						required: true,
-						validator: validateSuperiorOrg,
+						validator: validateOrganization,
 						trigger: 'blur'
 					}],
-					orgName: [{
+					strName: [{
 						required: true,
 						validator: validateOrgName,
 						trigger: 'blur'
 					}],
-					orgType: [{
+					strType: [{
 						required: true,
 						validator: validateOrgType,
 						trigger: 'blur'
 					}],
-					orgPeople: [{
+					headUser: [{
 						required: true,
 						validator: validateOrgPeople,
 						trigger: 'blur'
@@ -127,79 +131,149 @@
 				},
 			}
 		},
-		props: ["rightDrawer", "type"],
+		props: ["rightDrawer", "type", "userTreeList", "treeList", "row"],
 		methods: {
 			addElement() {
-				this.formVal.EidtVal.push({
-					inputVal: ""
-				})
-				if (this.formVal.EidtVal.length == 20) {
-					this.isAdd = false
-					return false
-				}
+				setTimeout(() => {
+					let data = {
+						typeName: "",
+						orgId:getStorage("orgId")
+					}
+					addStructureType(data).then(res => {
+						if (res.code == "200") this.getArchitecture()
+					})
+
+
+					if (this.formVal.EidtVal.length == 20) {
+						this.isAdd = false
+						return false
+					}
+				}, 500)
 
 			},
-			delecElement(index) {
-				this.formVal.EidtVal.splice(index, 1);
+			editType(val) {
+				setTimeout(() => {
+					let data = {
+						typeId: val.typeId,
+						typeName: val.typeName
+					}
+					editStructureType(data).then(res => {
+						if (res.code == "200") this.getArchitecture()
+					})
+				}, 500)
+			},
+			delecElement(typeId) {
+				
+				delectStructureType(typeId).then(res => {
+					if (res.code == "200") this.getArchitecture()
+				})
+
+			},
+			openDrawer() {
+				this.getRow(this.row)
 			},
 			beforeClose() {
 				this.$parent.rightDrawer = false
+				this.$refs.formVal.resetFields();
+				this.isDisabled = false
 			},
 			// 添加/编辑框
 			submitForm(formName) {
-				
-					this.$refs[formName].validate((valid) => {
-						if (valid) {
-							if (type == 0) {
-								addStructure(this.formVal).then(res => {
-									if (res.code == "200") {
-										this.$message({
-											message: '添加成功',
-											type: 'success'
-										});
-										this.$parent.rightDrawer = false
-										this.$parent.getList()
-									}
-								})
-							}else{
-								editStructure(this.formVal).then(res => {
-									if (res.code == "200") {
-										this.$message({
-											message: '编辑成功',
-											type: 'success'
-										});
-										this.$parent.rightDrawer = false
-										this.$parent.getList()
-									}
-								})
-							}
-						} else {
-							console.log('error submit!!');
-							return false;
+				this.$refs[formName].validate((valid) => {
+					if (valid) {
+						if(this.formVal.upgrade==false){
+							this.formVal.upgrade="1"
+						}else{
+							this.formVal.upgrade="0"
 						}
-					});
-				
+						if (this.type == 0 || this.type == 2) {
+							
+							structure(this.formVal).then(res => {
+								if (res.code == "200") {
+									this.$message({
+										message: '添加成功',
+										type: 'success'
+									});
+									this.$parent.rightDrawer = false
+									this.$parent.getList()
+								}
+							})
+						} else if (this.type == "1") {
+							editStructure(this.formVal).then(res => {
+								if (res.code == "200") {
+									this.$message({
+										message: '编辑成功',
+										type: 'success'
+									});
+									this.$parent.rightDrawer = false
+									this.$parent.getList()
+								}
+							})
+						} else {
+							this.$parent.rightDrawer = false
+							this.$parent.getList()
+						}
+					}
+				});
+
 			},
 
 			cancel(formName) {
 				this.$refs[formName].resetFields();
-				this.$parent.rightDrawer=false
+				this.$parent.rightDrawer = false
+				this.$parent.getList()
 			},
+			getRow(val) {
+				this.$nextTick(() => {
+					if (this.type == '3') {
+						this.isAdd = true
+					} else {
+						this.formVal.orgId = getStorage("orgId")
+						// 0 添加 1编辑 2下级 
+						if (val && this.type == "1") {
+							this.formVal = JSON.parse(JSON.stringify(val))
+							if (this.formVal.upgrade && this.formVal.upgrade == "0") {
+								this.formVal.upgrade = true
+							} else {
+								this.formVal.upgrade = false
+							}
+							this.getArchitecture()
+
+						} else if (val && this.type == "2") { //添加下级
+							this.formVal.superiorsId = val
+							this.isDisabled = true
+						}
+						this.isAdd = false
+					}
+
+				})
+
+			},
+			getArchitecture() {
+				//组织类型
+				let data = {
+					typeKeytypeKey: "org_architecture",
+					orgId: getStorage("orgId")
+				}
+				structureType(data).then(res => {
+					this.$nextTick(() => {
+						this.formVal.EidtVal = res.data
+					})
+				})
+			}
+
 		},
-	
+
 		watch: {
 			rightDrawer(val) {
 				this.isShow = val
 			},
-			type(val){
-				if (val == 1) {
-					this.isAdd = true
-				}else if(val == "0"){
-					this.isAdd = false
-				}else{
-					this.isAdd = false
-				}
-			}
+
+		},
+		mounted() {
+			this.getArchitecture()
+
+			this.orgNature = getStorage("orgNature")
 		}
 	}
 </script>
@@ -234,7 +308,7 @@
 		margin-right: 35px !important;
 	}
 
-	
+
 
 
 	._title {

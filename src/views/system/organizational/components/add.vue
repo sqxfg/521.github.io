@@ -1,64 +1,66 @@
 <template>
 
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" size="32%" @open="openDrawer">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
+		size="32%" @open="openDrawer">
 		<template #header>
 			<span class="_title">{{type=='0'?'添加单位':'编辑单位'}}</span>
 		</template>
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<UniversalTitle :Title="'账号信息'"></UniversalTitle>
 			<el-form-item prop="userName" label="※用户名 : ">
-				<el-input v-model="formVal.userName" placeholder="请输入用户名" class="_input" />
+				<el-input class="_inputWidth" v-model="formVal.userName" placeholder="请输入用户名" size="large"  />
 			</el-form-item>
 			<el-form-item prop="nickName" label="使用人姓名 : ">
-				<el-input v-model="formVal.nickName" placeholder="请输入使用人姓名" class="_input" maxlength="50" />
+				<el-input class="_inputWidth" v-model="formVal.nickName" placeholder="请输入使用人姓名" size="large" maxlength="50" />
 			</el-form-item>
 			<el-form-item prop="phonenumber" label="手机号 : ">
-				<el-input v-model="formVal.phonenumber" placeholder="请输入手机号" class="_input" />
+				<el-input class="_inputWidth" v-model="formVal.phonenumber" placeholder="请输入手机号" size="large" />
 			</el-form-item>
 			<UniversalTitle :Title="'单位信息'"></UniversalTitle>
 			<el-form-item prop="parentId" label="※上级单位 : ">
-				<el-select placeholder="请选择上级组织" v-model="formVal.parentId" :disabled="isDisabled">
+				<el-select placeholder="请选择上级组织" v-model="formVal.parentId" :disabled="isDisabled" size="large">
 					<el-option :label="item.orgName" :value="item.orgId" v-for="(item,index) of orgTree" :key="index" />
 				</el-select>
 			</el-form-item>
 
 			<el-form-item prop="orgNature" label="※单位性质 : ">
-				<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="changeOrgNature">
+				<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="changeOrgNature" size="large">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of natureList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="stage" label="※教育阶段 : " v-if="orgNatureVal">
-				<el-select placeholder="请选择教育阶段" v-model="formVal.stage" @change="changeStage">
+				<el-select placeholder="请选择教育阶段" v-model="formVal.stage" @change="changeStage" size="large">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of stageList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="educational" label="※教育学制 : " v-if="stageVal">
-				<el-select placeholder="请选择教育学制" v-model="formVal.educational">
+				<el-select placeholder="请选择教育学制" v-model="formVal.educational" size="large">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of educationalList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="orgName" label="※单位名称 : ">
-				<el-input v-model="formVal.orgName" placeholder="请输入单位名称" class="_input" />
+				<el-input class="_inputWidth" v-model="formVal.orgName" placeholder="请输入单位名称" size="large" />
 			</el-form-item>
 			<el-form-item prop="areaCode" label="※单位地址 : ">
 				<el-cascader placeholder="请选择单位地址" v-model="formVal.areaCode" :options="options" @change="handleChange">
 				</el-cascader>
 			</el-form-item>
 			<el-form-item prop="areaAddress" label="详细地址 : ">
-				<el-input v-model="formVal.areaAddress" placeholder="请输入详细地址" type="textarea" class="_input"
+				<el-input class="_inputWidth" v-model="formVal.areaAddress" placeholder="请输入详细地址" type="textarea" size="large"
 					maxlength="50" />
 			</el-form-item>
 
 			<el-form-item prop="introduce" label="单位简介 : ">
-				<el-input v-model="formVal.introduce" placeholder="请大概描述您单位的简介" type="textarea" class="_input"
+				<el-input class="_inputWidth" v-model="formVal.introduce" placeholder="请大概描述您单位的简介" type="textarea" size="large"
 					maxlength="50" />
 			</el-form-item>
 			<el-form-item prop="contractPeriod" label="※合同期限 : ">
-				<el-date-picker v-model="formVal.contractPeriod" type="daterange" range-separator="~" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
-					start-placeholder="开始时间" size="small" end-placeholder="结束时间" placeholder="请选择合同期限(起止日期)" />
+				<el-date-picker v-model="formVal.contractPeriod" type="daterange" range-separator="~"  
+					format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间" size="large"
+					end-placeholder="结束时间" placeholder="请选择合同期限(起止日期)" />
 			</el-form-item>
 			<el-form-item prop="subordinateLimitation" label="是否开启附属单位管理 : ">
 				<el-switch v-model="formVal.subordinateLimitation"
@@ -122,7 +124,6 @@
 				stageVal: false,
 				stageList: "",
 				educationalList: "",
-				natureList: "",
 				orgTree: "", //上级单位列表
 				isDisabled: false, //是否禁用上级单位选项框
 				rules: {
@@ -180,7 +181,7 @@
 				},
 			}
 		},
-		props: ["rightDrawer", "type", "row"],
+		props: ["rightDrawer", "type", "row", "natureList"],
 		components: {
 			UniversalTitle,
 		},
@@ -237,21 +238,22 @@
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
 						this.formVal.areaCode = this.formVal.areaCode.join("-")
-						
+
 						if (this.formVal.subordinateLimitation) {
 							this.formVal.subordinateLimitation = 0
 						} else {
 							this.formVal.subordinateLimitation = 1
 						}
-						let user={}
-						user.userName=this.formVal.userName
-						user.nickName=this.formVal.nickName
-						user.phonenumber=this.formVal.phonenumber
-						user.roleIds=[localStorage.getItem("roleId")]
-						this.formVal.user=user
+						let user = {}
+						user.userName = this.formVal.userName
+						user.nickName = this.formVal.nickName
+						user.phonenumber = this.formVal.phonenumber
+						user.roleIds = [localStorage.getItem("roleId")]
+						this.formVal.user = user
 						if (this.type == 1) {
-							if(this.formVal.contractPeriod.length>1){
-								this.formVal.contractPeriod=this.formVal.contractPeriod[0]+ "~" +this.formVal.contractPeriod[1]
+							if (this.formVal.contractPeriod.length > 1) {
+								this.formVal.contractPeriod = this.formVal.contractPeriod[0] + "~" + this.formVal
+									.contractPeriod[1]
 							}
 							editOrgAnizational(this.formVal).then(res => {
 								if (res.code == "200") {
@@ -294,7 +296,7 @@
 				});
 				return obj
 			},
-			openDrawer(){
+			openDrawer() {
 				this.getRow(this.row)
 			},
 			getRow(val) {
@@ -315,19 +317,19 @@
 						this.isDisabled = true
 					}
 				})
-			
+
 			}
-			
+
 		},
 		watch: {
 			rightDrawer(val) {
 				this.isShow = val
 			},
-			
+
 		},
 		mounted() {
-			
-			
+
+
 			//教育阶段
 			getData("org_stage").then(res => {
 				this.stageList = res.data
@@ -336,13 +338,10 @@
 			getData("org_educational").then(res => {
 				this.educationalList = res.data
 			})
-			//单位性质
-			getData("org_nature").then(res => {
-				this.natureList = res.data
-			})
+			
 			//上级组织
 			getOrgTree(localStorage.getItem("orgId")).then(res => {
-				console.log(res.data,"res.data");
+				console.log(res.data, "res.data");
 				this.orgTree = res.data
 			})
 		}
@@ -397,9 +396,6 @@
 	:deep(.el-tooltip__trigger) {
 		width: 250px !important;
 	}
-
-	:deep(.el-input__wrapper) {
-		height: 40px !important;
-		width: 250px;
-	}
+	
+	
 </style>

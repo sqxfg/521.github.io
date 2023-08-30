@@ -1,6 +1,7 @@
 <template>
 
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" @open="openDrawer" >
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
+		@open="openDrawer">
 		<template #header>
 			<span class="_title">{{!type?'添加人员':'编辑人员'}}</span>
 		</template>
@@ -74,13 +75,10 @@
 		validateIdNumber
 	} from "@/utils/reg.js"
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
-	import {
-		getStorage
-	} from "@/utils/auth"
+
 	import {
 		editorgVisitor,
 		orgVisitor,
-		getStructureTree,
 	} from "@/api/system/orgVisitor";
 
 	import {
@@ -109,7 +107,6 @@
 				numType: false, //账号类型是否设置为手机号/身份证
 				sexList: "",
 				nationList: "",
-				treeList: "",
 				formVal: {
 					visitorName: "",
 					phonenumber: "",
@@ -168,19 +165,18 @@
 						trigger: 'blur'
 					}],
 
-				}
+				},
 			}
 		},
-		props: ["rightDrawer", "type"],
+		props: ["rightDrawer", "type", "treeList","row"],
 		components: {
 			UniversalTitle,
 		},
 		methods: {
 			openDrawer() {
-
-				this.$nextTick(() => {
+				if (!this.row) {
 					this.$refs['formVal'].resetFields();
-				})
+				}
 				this.getRow(this.row)
 			},
 
@@ -189,6 +185,7 @@
 				this.$refs.formVal.resetFields();
 			},
 			getRow(val) {
+				console.log(val,"？");
 				this.$nextTick(() => {
 					
 					if (val && this.type == "1") {
@@ -233,19 +230,7 @@
 				this.$parent.rightDrawer = false
 				this.$refs[formName].resetFields();
 			},
-			getTree() {
-				let data = {}
-				data.orgId = getStorage("orgId")
-				getStructureTree(data).then(res => {
-					this.treeList = res.data
-				})
-				//组织类型
-				let structureData = {
-					typeKeytypeKey: "org_architecture",
-					orgId: getStorage("orgId")
-				}
 
-			}
 
 		},
 		watch: {
@@ -262,8 +247,7 @@
 			getData("org_nation").then(res => {
 				this.nationList = res.data
 			})
-			// 所属组织
-			this.getTree()
+
 		}
 
 	}

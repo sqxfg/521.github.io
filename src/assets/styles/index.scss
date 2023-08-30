@@ -37,7 +37,9 @@ html {
 *:after {
   box-sizing: inherit;
 }
-
+._inputWidth{
+	width: 250px !important;
+}
 .no-padding {
   padding: 0px !important;
 }
@@ -167,6 +169,7 @@ aside {
   width: 100%;
   height: calc(100vh - 50px) ;
   overflow-y: auto;
+  position: relative;
 }
 
 .components-container {

@@ -6,9 +6,16 @@
 			</el-form-item>
 
 			<!-- icon -->
-			<div class="_icon" @click="open" ><el-icon ><Operation /></el-icon>筛选</div>
-			<div class="conditions" v-if="isShowCondition">已选择<span class="numColor">{{conditionNum}}</span> 个筛选条件<span
-					@click="closeBtn" class="closeBtn">x</span></div>
+			<div class="_icon" @click="open">
+				<el-icon>
+					<Operation />
+				</el-icon>筛选
+			</div>
+			<div class="conditions" v-if="isShowCondition">已选择<span class="numColor">{{conditionNum}}</span> 个筛选条件
+				<el-icon @click="closeBtn()">
+					<Close />
+				</el-icon>
+			</div>
 			<div class="btn_position">
 				<el-button class="_btn" type="primary" @click="addUser('')" size="large">添加用户</el-button>
 			</div>
@@ -19,7 +26,8 @@
 		<SearchDrawer @getCondition="getCondition($event)" :drawer="drawer" :type="'isUser'" ref="SearchDrawer">
 		</SearchDrawer>
 		<el-table :data="tableData" v-loading="loading" style=" margin-bottom: 20px" border stripe>
-			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="100" />
+			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+				width="100" />
 			<el-table-column prop="nickName" label="姓名" show-overflow-tooltip />
 			<!-- <el-table-column prop="userName" label="用户名" show-overflow-tooltip /> -->
 			<el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip />
@@ -56,8 +64,7 @@
 					<el-button size="small" type="primary" v-if="scope.row.status==1" :text="true"
 						@click="delect(scope.row)">删除
 					</el-button>
-					<el-button size="small" type="primary"  :text="true"
-						@click="changePassWord(scope.row)">重置密码
+					<el-button size="small" type="primary" :text="true" @click="changePassWord(scope.row)">重置密码
 					</el-button>
 				</template>
 			</el-table-column>
@@ -99,16 +106,15 @@
 					pageSize: 10,
 					searchValue: "",
 					createTime: "",
-
 					roleName: ""
 				}, //列表接口数据
 				rowsList: "", //角色列表
 				row: "", //编辑回显对象
 				loading: true,
-				total:  0, //列表条数
-				dateRange: [],//日期筛选
-				
-					
+				total: 0, //列表条数
+				dateRange: [], //日期筛选
+
+
 			};
 		},
 		components: {
@@ -120,8 +126,8 @@
 
 		methods: {
 			//序号Index 翻页递增  currentPage 当前页, pagesize 当前页显示条数
-			indexMethod(index){
-			    return (this.data.pageNum-1)*this.data.pageSize +index+1;
+			indexMethod(index) {
+				return (this.data.pageNum - 1) * this.data.pageSize + index + 1;
 			},
 			searchVal() {
 				this.getList()
@@ -211,7 +217,6 @@
 			getList() {
 				this.loading = true
 				getListUser(this.addDateRange(this.data, this.dateRange)).then(res => {
-					console.log(res,"res");
 					this.tableData = res.rows
 					this.total = res.total
 					setTimeout(() => {
@@ -235,7 +240,7 @@
 		height: 40px;
 	}
 
-	
+
 	/* ------------------------- */
 	:deep(.is-text) {
 		width: 40px !important;
@@ -276,7 +281,7 @@
 		margin-top: 10px;
 	}
 
-	
+
 
 
 
@@ -287,7 +292,7 @@
 
 
 
-	
+
 
 	:deep(.el-drawer__header) {
 		margin-bottom: 0px !important;
@@ -296,7 +301,7 @@
 
 
 
-	
+
 
 	.btn_position {
 		position: absolute;

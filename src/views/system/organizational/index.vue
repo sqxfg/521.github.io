@@ -2,28 +2,34 @@
 	<div class="app-container">
 		<el-form label-width="120px" class="_form" @submit.native.prevent>
 			<el-form-item prop="orgName">
-				<el-input v-model="data.orgName" placeholder="请输入单位名称" class="_input" @blur="searchVal"/>
+				<el-input v-model="data.orgName" placeholder="请输入单位名称" size="large" class="_input" @blur="searchVal" />
 			</el-form-item>
 			<!-- icon -->
-			<div class="_icon" @click="open" ><el-icon ><Operation /></el-icon>筛选</div>
-			
-			<div class="conditions" v-if="isShowCondition">已选择<span class="numColor">{{conditionNum}}</span> 个筛选条件<span
-					@click="closeBtn" class="closeBtn">x</span></div>
+			<div class="_icon" @click="open">
+				<el-icon>
+					<Operation />
+				</el-icon>筛选
+			</div>
+
+			<div class="conditions" v-if="isShowCondition">已选择<span class="numColor">{{conditionNum}}</span> 个筛选条件
+				<el-icon @click="closeBtn()">
+					<Close />
+				</el-icon>
+			</div>
 			<div class="btn_position">
 				<el-button size="large" type="primary" @click="exportList">导出列表</el-button>
 				<el-button size="large" type="primary" @click="addUser(' ','0')">添加单位</el-button>
 			</div>
 		</el-form>
 		<!-- 点击导出 -->
-		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
+		<Dialog :dialogData="dialogData"  :dialogVisible="dialogVisible"></Dialog>
 
 		<!-- 点击ICON -->
-		<SearchDrawer @getCondition="getCondition($event)" :drawer="drawer" :type="'isOrg'" ref="SearchDrawer">
+		<SearchDrawer @getCondition="getCondition($event)" :natureList="natureList"  :drawer="drawer" :type="'isOrg'" ref="SearchDrawer">
 		</SearchDrawer>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
-			:tree-props="{children: 'children', hasChildren: 'hasChildren'}" 
-				stripe>
+			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
+				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 				<el-table-column prop="orgName" label="单位名称" show-overflow-tooltip />
 				<el-table-column prop="userName" label="用户名" show-overflow-tooltip />
 				<el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip />
@@ -32,7 +38,7 @@
 				<el-table-column prop="createBy" label="创建者" show-overflow-tooltip />
 				<el-table-column prop="orgNature" label="单位性质" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-for="(item ,index) in LabelList">
+						<div v-for="(item ,index) in natureList">
 							<div v-if="item.dictValue==scope.row.orgNature">
 								{{item.dictLabel}}
 							</div>
@@ -59,15 +65,17 @@
 						</el-button>
 						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
 						</el-button>
-						<el-dropdown >
+						<el-dropdown>
 							<el-button size="small" type="primary" :text="true">更多</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
-									<el-dropdown-item v-if="scope.row.status==1" @click="NoUse(scope.row)">启用</el-dropdown-item>
+									<el-dropdown-item v-if="scope.row.status==1" @click="NoUse(scope.row)">启用
+									</el-dropdown-item>
 									<el-dropdown-item v-else @click="NoUse(scope.row)">禁用</el-dropdown-item>
-									<el-dropdown-item v-if="scope.row.status==1" @click="delect(scope.row)">删除</el-dropdown-item>
+									<el-dropdown-item v-if="scope.row.status==1" @click="delect(scope.row)">删除
+									</el-dropdown-item>
 									<!-- <el-dropdown-item @click="changePassWord">重置密码</el-dropdown-item> -->
-						  </el-dropdown-menu>
+								</el-dropdown-menu>
 							</template>
 						</el-dropdown>
 					</template>
@@ -76,8 +84,9 @@
 				</el-table-column>
 			</el-table>
 		</div>
-		<addUser :rightDrawer="rightDrawer" :type="type" :row="row" ref="addUser"></addUser>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :LabelList="LabelList" :detailRow="detailRow"></checkDetail>
+		<addUser :rightDrawer="rightDrawer" :type="type" :row="row" ref="addUser" :natureList="natureList"></addUser>
+		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :natureList="natureList" :detailRow="detailRow">
+		</checkDetail>
 
 	</div>
 </template>
@@ -100,9 +109,10 @@
 			return {
 				data: {
 					orgName: "",
+					pageNum: 1,
+					pageSize: 10,
 				}, //列表接口数据
 				isNo: false,
-				
 				dialogVisible: false,
 				drawer: false, //筛选是否弹出
 				tableData: [],
@@ -114,9 +124,9 @@
 				checkDetail: false,
 				searchValue: "",
 				loading: true,
-				LabelList: [],
+				natureList: [],
 				row: "",
-				detailRow:""
+				detailRow: "",
 			};
 		},
 		components: {
@@ -132,7 +142,7 @@
 			//列表操作栏
 			delect(val) {
 				this.dialogVisible = true
-				console.log(val.orgId,"?");
+				console.log(val.orgId, "?");
 				// if (true) {
 				this.dialogData = {
 					dialogTitle: "数据删除",
@@ -168,7 +178,7 @@
 
 			goDetail(row) {
 				this.checkDetail = true
-				this.detailRow=row
+				this.detailRow = row
 			},
 			NoUse(val) {
 				this.dialogVisible = true
@@ -179,7 +189,7 @@
 						btnContent: "禁用",
 						isNo: true,
 						orgId: val.orgId,
-						status:1,
+						status: 1,
 					}
 					return false
 				}
@@ -229,8 +239,9 @@
 		mounted() {
 			this.getList()
 			getData("org_nature").then(res => {
-				this.LabelList = res.data;
+				this.natureList = res.data;
 			})
+			
 		}
 	};
 </script>
@@ -238,24 +249,6 @@
 	
 </style>
 <style scoped>
-	._input {
-		height: 40px;
-	}
-
-	
-	/* ------------------------- */
-	:deep(.is-text) {
-		width: 40px !important;
-	}
-
-	:deep(.asterisk-left) {
-		margin-top: 10px !important;
-	}
-
-	:deep(.el-dialog:not(.is-fullscreen)) {
-		margin-top: 30vh !important;
-	}
-
 	.closeBtn {
 		width: 15px;
 		height: 15px;
@@ -283,25 +276,9 @@
 		margin-top: 10px;
 	}
 
-	
-
-	:deep(.el-drawer__body) {
-		padding: 10px 20px;
-	}
-
-	
-
 	:deep(.el-drawer__header) {
 		margin-bottom: 0px !important;
 	}
-
-
-
-	._select {
-		height: 40px;
-	}
-
-
 
 	.btn_position {
 		position: absolute;
@@ -311,33 +288,11 @@
 
 	.el-form-item {
 		margin-bottom: 0px !important;
-		margin-top: 20px;
+		margin-top: 10px;
 		align-items: center;
-	}
-
-	:deep(.el-select .el-input) {
-		height: 40px;
 	}
 
 	:deep(.el-form-item__content) {
 		margin-left: 0px !important;
-	}
-
-
-
-	:deep(.el-popper.is-light) {
-		background-color: rgba(242, 242, 242, 1) !important;
-	}
-
-	:deep(.el-popover.el-popper) {
-		min-width: 80px !important;
-	}
-
-	._more {
-		color: #00BFBF;
-	}
-
-	._pointer {
-		cursor: pointer;
 	}
 </style>
