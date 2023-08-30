@@ -57,7 +57,7 @@
 					maxlength="50" />
 			</el-form-item>
 			<el-form-item prop="contractPeriod" label="※合同期限 : ">
-				<el-date-picker v-model="formVal.contractPeriod" type="daterange" range-separator="~"
+				<el-date-picker v-model="formVal.contractPeriod" type="daterange" range-separator="~" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
 					start-placeholder="开始时间" size="small" end-placeholder="结束时间" placeholder="请选择合同期限(起止日期)" />
 			</el-form-item>
 			<el-form-item prop="subordinateLimitation" label="是否开启附属单位管理 : ">
@@ -92,9 +92,7 @@
 		orgAnizational,
 		getOrgTree
 	} from "@/api/system/orgAnizational";
-	import {
-		changeTime
-	} from "@/api/changeTime";
+
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
@@ -236,6 +234,7 @@
 			},
 			// 添加/编辑框
 			submitForm(formName) {
+				console.log(this.formVal.contractPeriod);
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
 						this.formVal.areaCode = this.formVal.areaCode.join("-")
@@ -267,8 +266,8 @@
 								}
 							})
 						} else {
-							this.formVal.contractPeriod = changeTime(this.formVal.contractPeriod[0]) + "~" +
-								changeTime(this.formVal.contractPeriod[1])
+							this.formVal.contractPeriod = this.formVal.contractPeriod[0] + "~" +
+								this.formVal.contractPeriod[1]
 							orgAnizational(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
