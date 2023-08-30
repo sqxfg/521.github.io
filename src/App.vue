@@ -21,7 +21,7 @@ onMounted(() => {
 	/* .el-drawer.ltr, .el-drawer.rtl{height: calc(100% - 50px)!important;} */
 	.custom-drawer-modal{
 		/* top: 50px!important; */
-		position: absolute;
+		position: absolute !important;
 	}
 	.custom-dialog-modal{
 		top:20vh;
