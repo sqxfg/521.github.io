@@ -1,6 +1,6 @@
 <template>
 
-	<el-drawer v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" size="25%">
 		<template #header>
 			<span class="_title">{{type==0?'添加组织':'编辑类型'}}</span>
 		</template>
@@ -24,7 +24,7 @@
 					<el-option label="Zone one" value="shanghai" />
 					<el-option label="Zone two" value="beijing" />
 				</el-select>
-				<div>当前负责人未关联管理员角色，请及时关联对应账号角色</div>
+				<!-- <div>当前负责人未关联管理员角色，请及时关联对应账号角色</div> -->
 			</el-form-item>
 			<el-form-item prop="subordinateLimitation" label="是否跟随平台进行升级 : " v-if="isSchool">
 				<el-switch v-model="formVal.subordinateLimitation"

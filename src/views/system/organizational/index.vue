@@ -235,9 +235,7 @@
 	};
 </script>
 <style>
-	.el-overlay-dialog {
-		position: absolute !important;
-	}
+	
 </style>
 <style scoped>
 	._input {
@@ -285,9 +283,7 @@
 		margin-top: 10px;
 	}
 
-	:deep(.el-overlay) {
-		position: absolute !important;
-	}
+	
 
 	:deep(.el-drawer__body) {
 		padding: 10px 20px;

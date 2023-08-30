@@ -142,10 +142,7 @@
 		align-items: center;
 	}
 
-	:deep(.el-overlay) {
-		position: absolute !important;
-	}
-
+	
 	:deep(.asterisk-left) {
 		margin-top: 10px !important;
 	}

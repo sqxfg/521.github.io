@@ -276,9 +276,7 @@
 		margin-top: 10px;
 	}
 
-	:deep(.el-overlay) {
-		position: absolute !important;
-	}
+	
 
 
 

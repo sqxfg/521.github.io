@@ -1,6 +1,6 @@
 <template>
 
-	<el-drawer v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" size="35%" @open="openDrawer">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" size="32%" @open="openDrawer">
 		<template #header>
 			<span class="_title">{{type=='0'?'添加单位':'编辑单位'}}</span>
 		</template>

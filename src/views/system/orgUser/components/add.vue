@@ -1,6 +1,6 @@
 <template>
 
-	<el-drawer v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" @open="openDrawer" size="33%">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" @open="openDrawer" size="25%">
 		<template #header>
 			<span class="_title">{{!type?'添加用户':'编辑用户'}}</span>
 		</template>
