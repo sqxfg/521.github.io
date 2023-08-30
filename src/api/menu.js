@@ -8,3 +8,11 @@ export const getRouters = (query) => {
 	params: query
   })
 }
+// 获取路由
+export const getRoutersParam = (query) => {
+  return request({
+    url: '/system/menu/getRoutersParam',
+    method: 'get',
+	params: query
+  })
+}
