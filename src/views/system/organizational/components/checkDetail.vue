@@ -1,5 +1,5 @@
 <template>
-	<el-drawer v-model="isShow" title="查看"  direction="rtl" size="100%" @closed="beforeClose"
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="查看"  direction="rtl" size="100%" @closed="beforeClose"
 		class="_bodyContent">
 		<div>
 			<UniversalTitle :Title="'账号信息'"></UniversalTitle>
@@ -124,7 +124,7 @@
 </script>
 <style scoped>
 	._timeline {
-		height: 400px;
+		height: 500px;
 		overflow-y: auto;
 		padding: 10px;
 	}

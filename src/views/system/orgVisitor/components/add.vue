@@ -1,6 +1,6 @@
 <template>
 
-	<el-drawer v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" @open="openDrawer">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" @open="openDrawer" >
 		<template #header>
 			<span class="_title">{{!type?'添加人员':'编辑人员'}}</span>
 		</template>
@@ -190,6 +190,7 @@
 			},
 			getRow(val) {
 				this.$nextTick(() => {
+					
 					if (val && this.type == "1") {
 						this.formVal = JSON.parse(JSON.stringify(val))
 					}
