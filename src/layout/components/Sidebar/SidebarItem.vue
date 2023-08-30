@@ -1,7 +1,7 @@
 <template>
   <div v-if="!item.hidden">
     <template v-if="hasOneShowingChild(item.children, item) &&item.redirect!='noRedirect' && (!onlyOneChild.children || onlyOneChild.noShowingChildren) && !item.alwaysShow">
-      <app-link v-if="onlyOneChild.meta" :to="item.pathTo">
+      <app-link v-if="onlyOneChild.meta" :to="resolvePath(onlyOneChild.path, onlyOneChild.query)">
         <el-menu-item  :index="resolvePath(onlyOneChild.path)" :class="{ 'submenu-title-noDropdown': !isNest }">
          <!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> resolvePath(onlyOneChild.path, onlyOneChild.query)-->
           <template #title><span class="menu-title d111" :title="hasTitle(onlyOneChild.meta.title)">{{ onlyOneChild.meta.title }}</span></template>
@@ -9,21 +9,22 @@
       </app-link>
     </template>
 
-    <el-sub-menu v-else ref="subMenu" :index="resolvePath(item.path)" popper-append-to-body>
+    <el-sub-menu v-else ref="subMenu" class="custom-el-sub-menu" :index="resolvePath(item.path)" popper-append-to-body>
       <template v-if="item.meta" #title>
         <!-- <svg-icon :icon-class="item.meta && item.meta.icon" /> -->
         <span class="menu-title c12" :title="hasTitle(item.meta.title)">{{ item.meta.title }}</span>
       </template>
-
-      <sidebar-item
-        v-for="child in item.children"
-        :key="child.path"
-        :is-nest="true"
-        :item="child"
-        :base-path="resolvePath(child.path)"
-        class="nest-menu ddd"
-		:class="resolvePath(child.path)"
-      />
+		 <template  v-for="(child,i) in item.children"
+			  :key="child.path+i">
+			<sidebar-item
+			  :is-nest="true"
+			  :item="child"
+			  :base-path="resolvePath(child.path)"
+			  class="nest-menu ddd"
+			  :class="resolvePath(child.path)"
+			/>
+		</template>
+     
     </el-sub-menu>
   </div>
 </template>
