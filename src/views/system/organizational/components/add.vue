@@ -251,7 +251,6 @@
 						user.roleIds=[localStorage.getItem("roleId")]
 						this.formVal.user=user
 						if (this.type == 1) {
-							console.log(this.formVal.contractPeriod);
 							if(this.formVal.contractPeriod.length>1){
 								this.formVal.contractPeriod=this.formVal.contractPeriod[0]+ "~" +this.formVal.contractPeriod[1]
 							}
