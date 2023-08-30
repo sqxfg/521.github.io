@@ -105,7 +105,7 @@
 				rowsList: "", //角色列表
 				row: "", //编辑回显对象
 				loading: true,
-				total: 0, //列表条数
+				total:  0, //列表条数
 				dateRange: [],//日期筛选
 				
 					

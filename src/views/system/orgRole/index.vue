@@ -86,7 +86,7 @@
 					roleName: ""
 				}, //列表接口数据
 				dialogData: {}, //对话框内容
-				total: "", //列表条数
+				total: 0, //列表条数
 				loading: false,
 				rightDrawer: false,
 				treeList: "",
