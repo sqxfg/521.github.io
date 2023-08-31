@@ -30,4 +30,9 @@ onMounted(() => {
 	.custom-dialog-modal{
 		top:20vh;
 	}
+	/* 筛选下拉抽屉距离顶部高度 */
+	._drawer {
+		position: absolute !important;
+		top: 10% !important;
+	}
 </style>

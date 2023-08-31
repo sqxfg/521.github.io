@@ -1,6 +1,7 @@
 <template>
 
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" @open="openDrawer" size="25%">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
+		@open="openDrawer" size="25%">
 		<template #header>
 			<span class="_title">{{!type?'添加用户':'编辑用户'}}</span>
 		</template>
@@ -20,8 +21,8 @@
 			</el-form-item>
 			<!-- 等同院系年级班级 -->
 			<el-form-item prop="postIds" label="※分配数据权限 : ">
-				<el-cascader v-model="formVal.postIds" :options="tableData" collapse-tags :props="props" @change="handleChange" clearable
-					placeholder="请选择数据权限"></el-cascader>
+				<el-cascader v-model="formVal.postIds" :options="tableData" collapse-tags :props="props"
+					@change="handleChange" clearable placeholder="请选择数据权限"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="attendantId" label="坐席工号 : " v-if="isAttendantId">
 				<el-input v-model="formVal.attendantId" placeholder="请输入坐席工号" class="_input" />
@@ -67,7 +68,7 @@
 	} from "@/api/system/orgUser";
 	export default {
 		data() {
-			
+
 			return {
 				props: {
 					multiple: true
@@ -102,7 +103,7 @@
 						trigger: 'change'
 					}],
 					postIds: [{
-						type:'array',
+						type: 'array',
 						required: true,
 						validator: validateDataPower,
 						trigger: 'change'
@@ -124,16 +125,14 @@
 		props: ["rightDrawer", "type", "rowsList", "row"],
 		methods: {
 			handleChange(value) {
-				// let arr = []
-				// value.forEach(item => {
-				// 	item.forEach(p => {
-				// 		arr.push(p)
-				// 	})
-				// })
-				
-				// arr = Array.from(new Set(arr))
-				// this.formVal.postIds = arr
-				
+				let arr = []
+				value.forEach(item => {
+					item.forEach(p => {
+						arr.push(p)
+					})
+				})
+				arr = Array.from(new Set(arr))
+				this.formVal.postIds = arr
 			},
 			changeRole(e) {
 				var obj = {}
@@ -172,18 +171,23 @@
 						if (this.formVal.roleIds.length == 0) {
 							this.formVal.roleIds.push(this.formVal.RoleIds)
 						}
-						
 						if (this.type == 1) {
 							let arr = []
+							console.log(this.formVal.postIds,"编辑");
 							this.formVal.postIds.forEach(item => {
-								if (typeof(item) != String) {
+								console.log(typeof(item),typeof(item) != 'string');
+								if (typeof(item) != 'string') {
 									item.forEach(p => {
 										arr.push(p)
 									})
 								}
 							})
 							arr = Array.from(new Set(arr))
-							this.formVal.postIds = arr
+							if(arr.length>0){
+								this.formVal.postIds = arr
+							}
+							console.log(this.formVal.postIds,"编辑后");
+							debugger
 							editRoletUser(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
@@ -230,9 +234,15 @@
 							this.isAttendantId = false
 						}
 						this.formVal.roleIds = []
-						// this.formVal.postIds = this.fromVal.PostId
+						let arr = this.formVal.postIds
+						let newArr=[]
+						arr.forEach(item=>{
+							newArr.push(this.changeCascader(item,this.tableData))
+						})
+						this.formVal.postIds = newArr
+						console.log(newArr);
 					}
-					console.log(this.formVal, "this.formVal");
+					
 				})
 			},
 			change(data) {
@@ -243,7 +253,31 @@
 						this.change(item.children)
 					}
 				})
-			}
+			},
+			// key：对比的id ， arrData：原始数组
+			changeCascader(key, arrData) {
+				let arr = [];
+				let returnArr = []; // 存放结果的数组
+				let depth = 0; // 定义全局层级
+				// 定义递归函数
+				function childrenEach(childrenData, depthN) {
+					for (var j = 0; j < childrenData.length; j++) {
+						depth = depthN; // 将执行的层级赋值 到 全局层级
+						arr[depthN] = childrenData[j].strId;
+						if (childrenData[j].strId == key) {
+							returnArr = arr.slice(0, depthN + 1); //将目前匹配的数组，截断并保存到结果数组，
+							break;
+						} else {
+							if (childrenData[j].children) {
+								depth++;
+								childrenEach(childrenData[j].children, depth);
+							}
+						}
+					}
+					return returnArr;
+				}
+				return childrenEach(arrData, depth);
+			},
 		},
 		watch: {
 			rightDrawer(val) {
@@ -255,7 +289,10 @@
 			getStructure(this.data).then(res => {
 				this.tableData = res.data
 				this.change(this.tableData)
+				
 			})
+			
+
 		}
 
 	}

@@ -1,5 +1,5 @@
 <template>
-	<el-dialog v-model="isShow" :title="dialogData.dialogTitle" width="30%" @closed="beforeClose">
+	<el-dialog custom-class="custom-dialog-modal" v-model="isShow" :title="dialogData.dialogTitle" width="30%" @closed="beforeClose">
 		<span>{{dialogData.dialogContent}}</span>
 		<template #footer>
 			<span class="dialog-footer">
@@ -48,8 +48,11 @@
 		}
 	}
 </script>
-
+<style>
+	
+</style>
 <style scoped>
+	
 	._btn {
 		background-color: rgba(0, 191, 191, 1);
 		color: white;
