@@ -118,7 +118,7 @@
 					introduce: "",
 					contractPeriod: "",
 					subordinateLimitation: true,
-					areaRegion: ""
+					
 				},
 				orgNatureVal: false, //教育阶段是否展示
 				stageVal: false,

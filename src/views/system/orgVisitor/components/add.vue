@@ -185,7 +185,6 @@
 				this.$refs.formVal.resetFields();
 			},
 			getRow(val) {
-				console.log(val,"？");
 				this.$nextTick(() => {
 					
 					if (val && this.type == "1") {

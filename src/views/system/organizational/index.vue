@@ -22,10 +22,11 @@
 			</div>
 		</el-form>
 		<!-- 点击导出 -->
-		<Dialog :dialogData="dialogData"  :dialogVisible="dialogVisible"></Dialog>
+		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 
 		<!-- 点击ICON -->
-		<SearchDrawer @getCondition="getCondition($event)" :natureList="natureList"  :drawer="drawer" :type="'isOrg'" ref="SearchDrawer">
+		<SearchDrawer @getCondition="getCondition($event)" :natureList="natureList" :drawer="drawer" :type="'isOrg'"
+			ref="SearchDrawer">
 		</SearchDrawer>
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
@@ -111,6 +112,11 @@
 					orgName: "",
 					pageNum: 1,
 					pageSize: 10,
+					orgNature: "",
+					contractPeriod: "",
+					areaCode: [],
+					status: "",
+					searchValue: ""
 				}, //列表接口数据
 				isNo: false,
 				dialogVisible: false,
@@ -127,6 +133,7 @@
 				natureList: [],
 				row: "",
 				detailRow: "",
+				dateRange: [], //日期筛选
 			};
 		},
 		components: {
@@ -211,6 +218,8 @@
 			open() {
 				this.drawer = !this.drawer;
 			},
+			
+			
 			//点击导出
 			exportList() {
 				this.dialogVisible = true
@@ -228,7 +237,7 @@
 			},
 			getList() {
 				this.loading = true
-				getOrganizational(this.data).then(res => {
+				getOrganizational(this.addDateRange(this.data, this.dateRange)).then(res => {
 					this.tableData = res.data
 					setTimeout(() => {
 						this.loading = false
@@ -241,12 +250,12 @@
 			getData("org_nature").then(res => {
 				this.natureList = res.data;
 			})
-			
+
 		}
 	};
 </script>
 <style>
-	
+
 </style>
 <style scoped>
 	.closeBtn {

@@ -173,7 +173,6 @@
 						}
 						if (this.type == 1) {
 							let arr = []
-							console.log(this.formVal.postIds,"编辑");
 							this.formVal.postIds.forEach(item => {
 								console.log(typeof(item),typeof(item) != 'string');
 								if (typeof(item) != 'string') {
@@ -186,8 +185,7 @@
 							if(arr.length>0){
 								this.formVal.postIds = arr
 							}
-							console.log(this.formVal.postIds,"编辑后");
-							debugger
+							
 							editRoletUser(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
@@ -234,7 +232,7 @@
 							this.isAttendantId = false
 						}
 						this.formVal.roleIds = []
-						let arr = this.formVal.postIds
+						let arr = this.formVal.structureIds.split(",")
 						let newArr=[]
 						arr.forEach(item=>{
 							newArr.push(this.changeCascader(item,this.tableData))

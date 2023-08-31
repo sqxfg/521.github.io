@@ -10,8 +10,11 @@
 					<Operation />
 				</el-icon>筛选
 			</div>
-			<div class="conditions" v-if="isShowCondition">已选择<span class="numColor">{{conditionNum}}</span> 个筛选条件<span
-					@click="closeBtn" class="closeBtn">x</span></div>
+			<div class="conditions" v-if="isShowCondition">已选择<span class="numColor">{{conditionNum}}</span> 个筛选条件
+				<el-icon @click="closeBtn()">
+					<Close />
+				</el-icon>
+			</div>
 			<div class="btn_position">
 				<el-button class="_btn" type="primary" size="large" @click="addUser('')">添加人员</el-button>
 				<el-dropdown style="margin-left: 12px;">
@@ -36,7 +39,8 @@
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 		<!-- 点击ICON -->
-		<SearchDrawer @getCondition="getCondition($event)" :sexList="sexList" :drawer="drawer" :treeList="treeList" :type="'isRegister'" ref="SearchDrawer">
+		<SearchDrawer @getCondition="getCondition($event)" :sexList="sexList" :drawer="drawer" :treeList="treeList"
+			:type="'isRegister'" ref="SearchDrawer">
 		</SearchDrawer>
 		<div>
 			<el-table v-loading="loading" :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="id" border
@@ -89,10 +93,12 @@
 							<el-button size="small" type="primary" :text="true">更多</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
-									<el-dropdown-item @click="moveUser">人员转移</el-dropdown-item>
-									<el-dropdown-item v-if="scope.row.status=='1'" @click="NoUse(scope.row)">启用</el-dropdown-item>
+									<el-dropdown-item @click="moveUser(scope.row.strId)">人员转移</el-dropdown-item>
+									<el-dropdown-item v-if="scope.row.status=='1'" @click="NoUse(scope.row)">启用
+									</el-dropdown-item>
 									<el-dropdown-item v-else @click="NoUse(scope.row)">禁用</el-dropdown-item>
-									<el-dropdown-item v-if="scope.row.status=='1'" @click="delect(scope.row)">删除</el-dropdown-item>
+									<el-dropdown-item v-if="scope.row.status=='1'" @click="delect(scope.row)">删除
+									</el-dropdown-item>
 									<el-dropdown-item @click="changePassWord(scope.row,'')">重置密码</el-dropdown-item>
 								</el-dropdown-menu>
 							</template>
@@ -107,15 +113,15 @@
 				layout="total, sizes, prev, pager, next, jumper" :total="total">
 			</el-pagination>
 		</div>
-		<addUser :rightDrawer="rightDrawer" :type="type" ref="addUser" :sexList="sexList" :treeList="treeList" :row="row"></addUser>
-		<moveUser :moveUserShow="moveUserShow" ref="moveUser"></moveUser>
+		<addUser :rightDrawer="rightDrawer" :type="type" ref="addUser" :sexList="sexList" :treeList="treeList"
+			:row="row"></addUser>
+		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :strId="strId"></moveUser>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail"></checkDetail>
 		<checkVisitor :dialogVisible="true"></checkVisitor>
 	</div>
 </template>
 
 <script>
-	
 	import SearchDrawer from "@/components/orgVisitor/SearchDrawer"
 	import addUser from "./components/add"
 	import moveUser from "./components/moveUser"
@@ -141,6 +147,9 @@
 					searchValue: "",
 					pageNum: 1,
 					pageSize: 10,
+					sex: "",
+					status: "",
+					strId: "",
 				}, //列表接口数据
 				isNo: false,
 				isShowMore: false,
@@ -159,7 +168,9 @@
 				treeList: "",
 				row: "",
 				loading: true,
-				sexList:"",
+				sexList: "",
+				strId: "",
+				dateRange: []
 			};
 		},
 		components: {
@@ -171,12 +182,11 @@
 			checkVisitor
 		},
 		methods: {
-
-
 			searchVal() {
 				this.getList()
 			},
-			moveUser() {
+			moveUser(id) {
+				this.strId = id
 				this.moveUserShow = true
 			},
 			//单选操作
@@ -236,7 +246,7 @@
 					您是否要进行删除？ `,
 							btnContent: "删除",
 							visitorId: val.visitorId,
-							isDelect:true
+							isDelect: true
 						}
 						return false
 					}
@@ -336,7 +346,7 @@
 			},
 			getList() {
 				this.loading = true
-				getOrgVisitor(this.data).then(res => {
+				getOrgVisitor(this.addDateRange(this.data, this.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
 					setTimeout(() => {
@@ -387,7 +397,7 @@
 		margin-top: 10px !important;
 	}
 
-/* 	:deep(.el-dialog:not(.is-fullscreen)) {
+	/* 	:deep(.el-dialog:not(.is-fullscreen)) {
 		margin-top: 30vh !important;
 	}
  */
@@ -437,7 +447,7 @@
 		align-items: center;
 	}
 
-	
+
 
 	:deep(.el-form-item__content) {
 		margin-left: 0px !important;
@@ -445,9 +455,9 @@
 
 
 
-	
 
-	
+
+
 
 	._more {
 		color: #00BFBF;

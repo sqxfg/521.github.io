@@ -12,13 +12,17 @@
 					</el-form-item>
 					<el-form-item prop="strId">
 						<el-select placeholder="请选择所属组织" size="large" v-model="formVal.strId">
-							<el-option :label="item.label" :value="item.id" v-for="(item,index) of treeList" :key="index" />
+							<el-option :label="item.label" :value="item.id" v-for="(item,index) of treeList"
+								:key="index" />
 						</el-select>
 					</el-form-item>
 
 
-					<el-form-item prop="registerDate">
-						<el-date-picker v-model="formVal.registerDate" type="date" placeholder="请选择注册日期" />
+					<el-form-item prop="createTime">
+						<el-date-picker size="large" v-model="formVal.createTime" type="datetimerange"
+							format="YYYY/MM/DD" value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期"
+							end-placeholder="结束日期" align="right">
+						</el-date-picker>
 					</el-form-item>
 					<el-form-item prop="status">
 						<el-select placeholder="请选择启/禁用状态" size="large" v-model="formVal.status">
@@ -27,7 +31,7 @@
 						</el-select>
 					</el-form-item>
 				</div>
-				
+
 			</el-form>
 			<div class="_Btns">
 				<el-button type="primary" size="large" @click="search" icon="Search">查询</el-button>
@@ -49,7 +53,7 @@
 				formVal: {
 					searchValue: "",
 					strId: "",
-					registerDate: "",
+					createTime: "",
 					status: "",
 					sex: "", //分配角色
 				},
@@ -60,7 +64,7 @@
 				rowsList: "", //角色列表
 			}
 		},
-		props: ["drawer", "type","treeList","sexList"],
+		props: ["drawer", "type", "treeList", "sexList"],
 		methods: {
 			beforeClose() {
 				this.conditionNum = 0
@@ -82,23 +86,25 @@
 			reset() {
 				this.$refs.formVal.resetFields()
 				this.$parent.drawer = false
-				this.$parent.data.roleName = this.formVal.roleName
-				this.$parent.data.createTime = this.formVal.createTime
+				this.$parent.dateRange = []
+				Object.assign(this.$parent.data, this.formVal)
 				this.$parent.getList()
 			},
 			search() {
 				if (this.formVal.createTime) {
+					console.log(this.formVal.createTime[0]);
 					this.beginTime = this.formVal.createTime[0]
 					this.endTime = this.formVal.createTime[1]
 					this.$parent.dateRange[0] = this.beginTime
 					this.$parent.dateRange[1] = this.endTime
 				}
-
-				this.$parent.data.roleName = this.formVal.roleName
+				this.$parent.data.sex = this.formVal.sex 
+				this.$parent.data.strId = this.formVal.strId
+				this.$parent.data.status = this.formVal.status
 				this.$parent.getList()
 				this.$parent.drawer = false
 			},
-			
+
 		},
 		mounted() {
 			if (this.type == "isUser") {

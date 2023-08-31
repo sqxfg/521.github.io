@@ -4,8 +4,9 @@
 			size="20%" @closed="beforeClose">
 			<el-form label-width="120px" :model="formVal" ref="formVal">
 				<div v-if="type=='isOrg'" class="_search">
-					<el-form-item prop="orgName">
-						<el-input v-model="formVal.orgName" size="large" placeholder="请输入单位名称/姓名/手机号" class="_input" />
+					<el-form-item prop="searchValue">
+						<el-input v-model="formVal.searchValue" size="large" placeholder="请输入单位名称/姓名/手机号"
+							class="_input" />
 					</el-form-item>
 					<el-form-item prop="orgNature">
 						<el-select placeholder="请选择单位性质" size="large" v-model="formVal.orgNature">
@@ -14,13 +15,16 @@
 						</el-select>
 					</el-form-item>
 
-					<el-form-item prop="areaCode">
-						<el-cascader placeholder="请选择单位地址" size="large" v-model="formVal.areaCode" :options="options">
+					<el-form-item prop="areaRegion">
+						<el-cascader placeholder="请选择单位地址" size="large" v-model="formVal.areaRegion" :options="options"
+							@change="handleChange">
 						</el-cascader>
 					</el-form-item>
-					<el-form-item prop="registerDate">
-						<el-date-picker v-model="formVal.registerDate" type="date" placeholder="请选择注册日期"
-							format="YYYY/MM/DD" value-format="YYYY-MM-DD" />
+					<el-form-item prop="createTime">
+						<el-date-picker size="large" v-model="formVal.createTime" type="datetimerange"
+							format="YYYY/MM/DD" value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期"
+							end-placeholder="结束日期" align="right">
+						</el-date-picker>
 					</el-form-item>
 					<el-form-item prop="status">
 						<el-select placeholder="请选择启/禁用状态" size="large" v-model="formVal.status">
@@ -66,8 +70,8 @@
 				formVal: {
 					orgName: "",
 					orgNature: "",
-					areaCode: "",
-					registerDate: "",
+					searchValue: "",
+					areaRegion: "",
 					status: "",
 					roleName: "", //分配角色
 					createTime: "", //创建时间
@@ -81,6 +85,29 @@
 		},
 		props: ["drawer", "type", "natureList"],
 		methods: {
+			handleChange(value) {
+				let areaRegion = []
+				this.options.forEach(item => {
+					if (value[0] == item.value) {
+						areaRegion.push(item.label)
+					}
+					if (value[1]) {
+						item.children.forEach(ITEM => {
+							if (value[1] == ITEM.value) {
+								areaRegion.push(ITEM.label)
+							}
+							if (value[2]) {
+								ITEM.children.forEach(P => {
+									if (value[2] == P.value) {
+										areaRegion.push(P.label)
+									}
+								})
+							}
+						})
+					}
+				})
+				this.formVal.areaRegion = areaRegion.join("-")
+			},
 			beforeClose() {
 				this.conditionNum = 0
 				Object.keys(this.formVal).forEach(key => {
@@ -101,22 +128,24 @@
 			reset() {
 				this.$refs.formVal.resetFields()
 				this.$parent.drawer = false
-				this.$parent.data.roleName = this.formVal.roleName
-				this.$parent.data.createTime = this.formVal.createTime
+				this.$parent.dateRange = []
+				Object.assign(this.$parent.data,this.formVal)
+				
 				this.$parent.getList()
 			},
 			search() {
-
+				if (this.formVal.createTime) {
+					this.beginTime = this.formVal.createTime[0]
+					this.endTime = this.formVal.createTime[1]
+					this.$parent.dateRange[0] = this.beginTime
+					this.$parent.dateRange[1] = this.endTime
+				}
 				if (this.type == 'isOrg') {
-					
+					this.$parent.data.searchValue = this.formVal.searchValue
+					this.$parent.data.areaRegion = this.formVal.areaRegion
+					this.$parent.data.orgNature = this.formVal.orgNature
+					this.$parent.data.status = this.formVal.status
 				} else {
-					if (this.formVal.createTime) {
-						this.beginTime = this.formVal.createTime[0]
-						this.endTime = this.formVal.createTime[1]
-						this.$parent.dateRange[0] = this.beginTime
-						this.$parent.dateRange[1] = this.endTime
-					}
-
 					this.$parent.data.roleName = this.formVal.roleName
 				}
 				this.$parent.getList()
@@ -192,8 +221,4 @@
 	:deep(.el-form-item__content) {
 		margin-left: 0px !important;
 	}
-
-
-
-	
 </style>
