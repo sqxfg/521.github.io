@@ -23,6 +23,10 @@ onMounted(() => {
 		/* top: 50px!important; */
 		position: absolute !important;
 	}
+	.custom-drawer-footer{
+		display: flex;
+		justify-content: start;
+	}
 	.custom-dialog-modal{
 		top:20vh;
 	}
