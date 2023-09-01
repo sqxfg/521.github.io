@@ -17,6 +17,8 @@ onMounted(() => {
 	body,html,div,dl,dt,dd,ul,ol,li,i,span,h1,h2,h3,h4,h5,h6,pre,code,form,label,fieldset,legend,input,cite,textarea,p,blockquote,th,td,hr,button,article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section
 	{
 		font-family: "DTFont";
+		margin: 0;
+		padding: 0;
 	}
 	/* .el-drawer.ltr, .el-drawer.rtl{height: calc(100% - 50px)!important;} */
 	.custom-drawer-modal{ 
