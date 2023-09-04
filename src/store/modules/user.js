@@ -1,5 +1,5 @@
 import { login, logout, getInfo,getOrgList } from '@/api/login'
-import { getToken, setToken, removeToken ,setTenantName,removeTenantName} from '@/utils/auth'
+import { getToken, setToken, removeToken ,setTenantName,removeTenantName,setStorage,getStorage} from '@/utils/auth'
 import defAva from '@/assets/images/profile.jpg'
 
 const useUserStore = defineStore(
@@ -25,7 +25,8 @@ const useUserStore = defineStore(
         return new Promise((resolve, reject) => {
           login(username,phonenumber,password,code, uuid).then(res => {
             let data = res.data
-			localStorage.setItem("tenantName",data.tenantName)
+			// localStorage.setItem("tenantName",data.tenantName)
+			setStorage("tenantName",data.tenantName)
             setToken(data.access_token)
 			setTenantName(data.tenantName)
             this.token = data.access_token
@@ -49,7 +50,9 @@ const useUserStore = defineStore(
           getInfo().then(res => {
             const user = res.user
             const avatar = (user.avatar == "" || user.avatar == null) ? defAva : user.avatar;
-			localStorage.setItem("orgId",user.orgId)
+			setStorage("orgId",user.orgId)
+			setStorage("orgNature",user.org.orgNature)
+			setStorage("userName",user.userName)
             if (res.roles && res.roles.length > 0) { // 验证返回的roles是否是一个非空数组
               this.roles = res.roles
               this.permissions = res.permissions

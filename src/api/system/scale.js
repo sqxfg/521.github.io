@@ -1,0 +1,292 @@
+import request from '@/utils/request'
+
+// 查询心理量表管理列表
+export function listScale(query) {
+  return request({
+    url: '/system/scale/list',
+    method: 'get',
+    params: query
+  })
+}
+
+// 查询心理量表管理详细
+export function getScale(id) {
+  return request({
+    url: '/system/scale/' + id,
+    method: 'get'
+  })
+}
+
+// 新增心理量表管理
+export function addScale(data) {
+  return request({
+    url: '/system/scale',
+    method: 'post',
+    data: data
+  })
+}
+
+// 修改心理量表管理
+export function updateScale(data) {
+  return request({
+    url: '/system/scale',
+    method: 'put',
+    data: data
+  })
+}
+
+// 删除心理量表管理
+export function delScale(id) {
+  return request({
+    url: '/system/scale/' + id,
+    method: 'delete'
+  })
+}
+//量表标签添加
+export function addScaleLabel(data){
+	return  request({
+		url:'/system/label',
+		method:'post',
+		data:data
+	})
+}
+//量表绑定提交
+export function bindScaleSubmit(data){
+	return request({
+		url:'/system/label/addScaleIds',
+		method:'post',
+		data:data
+	})
+}
+//自主量表显示隐藏
+export function selfScaleUpdate(data){
+	return request({
+		url:'/system/scale//selfScaleUpdate',
+		method:'post',
+		data:data
+	})
+}
+
+//获取标签列表
+export function getLabelList(query){
+	return request({
+		url:'/system/label/list',
+		method:'get',
+		params: query
+	})
+}
+//量表标签表格删除事件
+export function labelTableDelete(e){
+	return request({
+		url:'/system/label/'+e,
+		method:'delete'
+	})
+}
+//量表标签表格 -编辑--事件
+  export function labelTableUpdate(data1,data2){
+	  const data = {
+	    name:data1.name,
+	    id:data2
+	  }
+	return request({
+		url :'/system/label',
+		method: 'put',
+		data: data
+	})
+}
+//获取题目列表========
+export function getSubjectList(query){
+	return request({
+		url:'/system/subject/list',
+		method:'get',
+		params: query
+	})
+}
+/* 添加量表题目 */
+export function addSubject(data){
+	return request({
+		url:'/system/subject',
+		method:'post',
+		data:data
+	})
+}
+/* 量表题目 表格修改 */
+export function subjectUpdate(data){
+	return request({
+		url:'/system/subject',
+		method:'put',
+		data:data
+	})
+}
+
+/* 量表题目  表格删除 */
+export function subjectDelete(ids){
+	return request({
+		url:'/system/subject/'+ids,
+		method:'delete'
+		
+	})
+}
+/* 量表因子   部分===== */
+/* 量表因子列表 */
+export function getFactorList(query){
+	return request({
+		url:'/system/factor/list',
+		method:'get',
+		params: query
+	})
+}
+
+/* 量表因子添加 */
+export function addFactor(data){
+	return request({
+		url:'/system/factor',
+		method:'post',
+		data:data
+	})
+}
+//* 量表因子删除 */
+export function factorDelete(ids){
+	return request({
+		url:'/system/factor/'+ids,
+		method:'delete'
+		
+	})
+}
+//* 量表因子修改 */
+export function factorUpdate(data){
+	return request({
+		url:'/system/factor',
+		method:'put',
+		data:data
+	})
+}
+/* 量表因子批量导入模板/factor/importTemplate */
+export function factorImportTemplate(ids){
+	return request({
+		url:'/system/factor/importTemplate',
+		method:'post'
+		
+	})
+}
+/* 批量导入 */
+export function factorImport(ids){
+	return request({
+		url:'/system/factor/importData',
+		method:'post'
+		
+	})
+}
+export function selectFactorList(query){
+	return request({
+		url:'/system/factor/scaleFactorList',
+		method:'get',
+		params:query
+	})
+}
+
+/* 量表因子   部分结束 */
+/* 量表表达式     模块    开始 */
+/* 获取量表表达式列表 */
+export function getExpressionList(query){
+	return request({
+		url:'/system/expression/list',
+		method:'get',
+		params: query
+	})
+}
+/* 量表表达式  添加 */
+export function addExpression(data){
+	return request({
+		url:'/system/expression',
+		method:'post',
+		data:data
+	})
+}
+/* 量表表达式  修改 */
+export function expressionUpdate(data){
+	return request({
+		url:'/system/expression',
+		method:'put',
+		data:data
+	})
+}
+/* 量表表达式    删除 */
+export function expressionDelete(ids){
+	return request({
+		url:'/system/expression/'+ids,
+		method:'delete'
+		
+	})
+}
+
+
+/* 量表表达式     模块    结束 */
+/* 量表常模信息    模块    开始 */
+/* 量表常模信息列表 */
+export function getNormList(query){
+	return request({
+		url:'/system/norm/list',
+		method:'get',
+		params: query
+	})
+}
+/* 量表常模信息添加 */
+export function addNorm(data){
+	return request({
+		url:'/system/norm',
+		method:'post',
+		data:data
+	})
+}
+/* 量表常模信息修改 */
+export function normUpdate(data){
+	return request({
+		url:'/system/norm',
+		method:'put',
+		data:data
+	})
+}
+/* 量表常模信息    删除 */
+export function normDelete(ids){
+	return request({
+		url:'/system/norm/'+ids,
+		method:'delete'
+		
+	})
+}
+/* 量表常模信息    模块    结束 */
+/* 量表预警 分值管理 =================    开始 */
+export function getWarningList(query){
+	return request({
+		url:'/system/set/list',
+		method:'get',
+		params: query
+	})
+}
+/* 量表预警 分值管理  添加 */
+export function addWarning(data){
+	return request({
+		url:'/system/set',
+		method:'post',
+		data:data
+	})
+}
+/* 量表预警 分值管理   修改 */
+export function warningUpdate(data){
+	return request({
+		url:'/system/set',
+		method:'put',
+		data:data
+	})
+}
+/* 量表预警 分值管理     删除 */
+export function warningDelete(ids){
+	return request({
+		url:'/system/set/'+ids,
+		method:'delete'
+		
+	})
+}
+
+/* 量表预警 分值管理    结束 */

@@ -1,8 +1,7 @@
 <template>
-
-	<el-drawer v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" @open="openDrawer">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" @open="openDrawer">
 		<template #header>
-			<span class="_title">{{!type?'添加用户':'编辑用户'}}</span>
+			<span class="_title">{{!type?'添加角色':'编辑角色'}}</span>
 		</template>
 		<el-form label-width="100px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="roleName" label="※角色名称 : ">
@@ -58,6 +57,7 @@
 			},
 			beforeClose() {
 				this.$parent.rightDrawer = false
+				this.$refs.formVal.resetFields();
 			},
 			// 添加/编辑框
 			submitForm(formName) {

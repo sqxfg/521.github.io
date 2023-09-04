@@ -1,10 +1,10 @@
 <template>
-	<el-dialog v-model="isShow" :title="dialogData.dialogTitle" width="30%" @closed="beforeClose">
+	<el-dialog custom-class="custom-dialog-modal" v-model="isShow" :title="dialogData.dialogTitle" width="30%" @closed="beforeClose">
 		<span>{{dialogData.dialogContent}}</span>
 		<template #footer>
 			<span class="dialog-footer">
 				<el-button v-if="!dialogData.hiddenCancel" @click="beforeClose">取消</el-button>
-				<el-button type="primary" @click="submit" class="_btn">
+				<el-button type="primary" @click="submit" size="large">
 					{{dialogData.btnContent}}
 				</el-button>
 			</span>
@@ -48,8 +48,11 @@
 		}
 	}
 </script>
-
+<style>
+	
+</style>
 <style scoped>
+	
 	._btn {
 		background-color: rgba(0, 191, 191, 1);
 		color: white;

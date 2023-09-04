@@ -15,13 +15,15 @@
 										</app-link>
 									</div>
 									<div class="leader-list-rt">
-										<div v-for="(child,index) in route.children" class="leader-item-div">
+										<div v-for="(child,i) in route.children" :key="i" class="leader-item-div">
 											<template v-if="route.alwaysShow && !child.hidden" >
 												<app-link v-if="child.meta && child.pathTo"  @click="firstFun(route)" :to="child.pathTo">
+													<!-- <a :href="child.pathTo" v-if="child.meta && child.pathTo" @click="firstFun(route)" target="_top"> -->
 													<div class="class111" >
 														<!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> -->
 														<p>{{child.meta.title}}</p>
 													</div>
+													<!-- </a> -->
 												</app-link>
 											</template>
 										</div>
@@ -39,8 +41,6 @@
 </template>
 
 <script setup>
-	//sideTheme === 'theme-dark' ? variables.menuBackground : variables.menuLightBackground
-	//sideTheme === 'theme-dark' ? variables.menuColor : variables.menuLightColor
 	import Logo from './Logo'
 	import {isExternal} from '@/utils/validate'
 	import {getNormalPath} from '@/utils/ruoyi'
@@ -49,6 +49,8 @@
 	import useAppStore from '@/store/modules/app'
 	import useSettingsStore from '@/store/modules/settings'
 	import usePermissionStore from '@/store/modules/permission'
+	import { getRoutersParam } from '@/api/menu'
+	import{setStorage,getStorage,getMenuStatus} from "@/utils/auth"
 	import AppLink from './Link'
 	let sliderObj = {
 		sliderBg: '',
@@ -63,8 +65,7 @@
 	const settingsStore = useSettingsStore()
 	const permissionStore = usePermissionStore()
 	const sidebarRouters = computed(() => permissionStore.sidebarRouters);
-	const defaultRoutes = computed(() => permissionStore.defaultRoutes);
-	console.log(sidebarRouters.value, "11111---sidebarRouters", defaultRoutes)
+	console.log(sidebarRouters.value, "11111---sidebarRouters")
 	const showLogo = computed(() => settingsStore.sidebarLogo);
 	const sidebarSo = computed(() => appStore.sidebar)
 	const emit = defineEmits()
@@ -206,11 +207,21 @@
 	}
 
 	function firstFun(e) {
-		//emit("sendRoute")
-		//let routeData=e.toString()
-		useAppStore().sendRoute({
+		
+		setStorage("menuId",e.menuId)
+		emit('firstFunClick');
+		const roleData=ref({})
+		roleData.value={
+			  orgId: getStorage("orgId"),
+			  roleId:getStorage("roleId"),
+			  menuId:getStorage("menuId")
+		}
+		usePermissionStore().getRoutersParamFun(roleData.value)
+		 /* useAppStore().sendRoute({
 			MenuRoute: e.children
-		});
+		}); */
+		//useAppStore().getRouteData(roleData.value);
+		
 		if (appStore.sidebar.opened) {
 			appStore.sidebar.opened = !appStore.sidebar.opened
 		}
@@ -231,7 +242,7 @@
 	}
 </script>
 <style>
-	.el-overlay {
+	.drawer-div .el-overlay {
 		top: 50px !important;
 	}
 </style>

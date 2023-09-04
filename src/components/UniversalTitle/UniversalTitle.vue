@@ -1,6 +1,7 @@
 <template>
 	<div class="_addTitle">
-		<div class="_addIcon"></div>{{Title}}
+			<el-button type="primary"  class=" _addIcon" size="small"></el-button>
+		{{Title}}
 	</div>
 </template>
 
@@ -11,6 +12,7 @@
 </script>
 
 <style scoped>
+	
 	._addTitle {
 		display: flex;
 		height: 25px;
@@ -19,8 +21,10 @@
 	}
 	
 	._addIcon {
+		padding: 0;
 		width: 6px;
 		margin-right: 10px;
-		background: #000;
+		height: 100%;
+		display: block;
 	}
 </style>

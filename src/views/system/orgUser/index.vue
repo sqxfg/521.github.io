@@ -6,9 +6,16 @@
 			</el-form-item>
 
 			<!-- icon -->
-			<div class="_icon" @click="open">icon</div>
-			<div class="conditions" v-if="isShowCondition">已选择<span class="numColor">{{conditionNum}}</span> 个筛选条件<span
-					@click="closeBtn" class="closeBtn">x</span></div>
+			<div class="_icon" @click="open">
+				<el-icon>
+					<Operation />
+				</el-icon>筛选
+			</div>
+			<div class="conditions" v-if="isShowCondition">已选择<span class="numColor">{{conditionNum}}</span> 个筛选条件
+				<el-icon @click="closeBtn()">
+					<Close />
+				</el-icon>
+			</div>
 			<div class="btn_position">
 				<el-button class="_btn" type="primary" @click="addUser('')" size="large">添加用户</el-button>
 			</div>
@@ -19,9 +26,10 @@
 		<SearchDrawer @getCondition="getCondition($event)" :drawer="drawer" :type="'isUser'" ref="SearchDrawer">
 		</SearchDrawer>
 		<el-table :data="tableData" v-loading="loading" style=" margin-bottom: 20px" border stripe>
-			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="100" />
+			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+				width="100" />
 			<el-table-column prop="nickName" label="姓名" show-overflow-tooltip />
-			<el-table-column prop="userName" label="用户名" show-overflow-tooltip />
+			<!-- <el-table-column prop="userName" label="用户名" show-overflow-tooltip /> -->
 			<el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip />
 			<el-table-column prop="roleName" label="角色名称" show-overflow-tooltip>
 				<template #default="scope">
@@ -32,7 +40,7 @@
 					</div>
 				</template>
 			</el-table-column>
-			<el-table-column prop="dataPower" label="数据权限" show-overflow-tooltip />
+			<el-table-column prop="postNames" label="数据权限" show-overflow-tooltip />
 			<el-table-column prop="status" label="账号状态" show-overflow-tooltip>
 				<template #default="scope">
 					<div v-if="scope.row.status==0">
@@ -56,8 +64,7 @@
 					<el-button size="small" type="primary" v-if="scope.row.status==1" :text="true"
 						@click="delect(scope.row)">删除
 					</el-button>
-					<el-button size="small" type="primary"  :text="true"
-						@click="changePassWord(scope.row)">重置密码
+					<el-button size="small" type="primary" :text="true" @click="changePassWord(scope.row)">重置密码
 					</el-button>
 				</template>
 			</el-table-column>
@@ -99,16 +106,15 @@
 					pageSize: 10,
 					searchValue: "",
 					createTime: "",
-
 					roleName: ""
 				}, //列表接口数据
 				rowsList: "", //角色列表
 				row: "", //编辑回显对象
 				loading: true,
-				total: "", //列表条数
-				dateRange: [],//日期筛选
-				
-					
+				total: 0, //列表条数
+				dateRange: [], //日期筛选
+
+
 			};
 		},
 		components: {
@@ -120,8 +126,8 @@
 
 		methods: {
 			//序号Index 翻页递增  currentPage 当前页, pagesize 当前页显示条数
-			indexMethod(index){
-			    return (this.data.pageNum-1)*this.data.pageSize +index+1;
+			indexMethod(index) {
+				return (this.data.pageNum - 1) * this.data.pageSize + index + 1;
 			},
 			searchVal() {
 				this.getList()
@@ -234,7 +240,7 @@
 		height: 40px;
 	}
 
-	
+
 	/* ------------------------- */
 	:deep(.is-text) {
 		width: 40px !important;
@@ -275,9 +281,7 @@
 		margin-top: 10px;
 	}
 
-	:deep(.el-overlay) {
-		position: absolute !important;
-	}
+
 
 
 
@@ -288,27 +292,16 @@
 
 
 
-	
+
 
 	:deep(.el-drawer__header) {
 		margin-bottom: 0px !important;
 	}
 
-	._icon {
-		width: 60px;
-		height: 40px;
-		margin-left: 20px;
-		z-index: 2031;
-		text-align: center;
-		line-height: 40px;
-		border: 1px solid #000;
-		cursor: pointer;
-		margin-top: 10px;
-	}
 
 
 
-	
+
 
 	.btn_position {
 		position: absolute;

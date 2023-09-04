@@ -1,6 +1,7 @@
 <template>
 
-	<el-drawer v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" @open="openDrawer">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
+		@open="openDrawer" size="25%">
 		<template #header>
 			<span class="_title">{{!type?'添加用户':'编辑用户'}}</span>
 		</template>
@@ -19,11 +20,9 @@
 				</el-select>
 			</el-form-item>
 			<!-- 等同院系年级班级 -->
-			<el-form-item prop="menuIds" label="※分配数据权限 : " v-if="false">
-				<el-select placeholder="请选择数据权限" v-model="formVal.menuIds">
-					<el-option label="Zone one" value="shanghai" />
-					<el-option label="Zone two" value="beijing" />
-				</el-select>
+			<el-form-item prop="postIds" label="※分配数据权限 : ">
+				<el-cascader v-model="formVal.postIds" :options="tableData" collapse-tags :props="props"
+					@change="handleChange" clearable placeholder="请选择数据权限"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="attendantId" label="坐席工号 : " v-if="isAttendantId">
 				<el-input v-model="formVal.attendantId" placeholder="请输入坐席工号" class="_input" />
@@ -47,13 +46,21 @@
 
 <script>
 	import {
+		getStorage,
+		setStorage
+	} from '@/utils/auth'
+	import {
 		validateUserName,
 		validateTelNum,
 		validateRole,
-		validateDataPower,
 		validateJobNumber,
-		validateCounselorIntroduce
+		validateCounselorIntroduce,
+		validateDataPower
 	} from "@/utils/reg.js"
+
+	import {
+		getStructure,
+	} from "@/api/system/structure";
 	import {
 
 		RoletUser,
@@ -61,7 +68,11 @@
 	} from "@/api/system/orgUser";
 	export default {
 		data() {
+
 			return {
+				props: {
+					multiple: true
+				},
 				isIntroduce: false, //显示咨询师介绍
 				isAttendantId: false, //显示坐席工号
 				isShow: false, //添加是否弹出
@@ -70,7 +81,7 @@
 					nickName: "",
 					RoleIds: "",
 					roleIds: [],
-					menuIds: "",
+					postIds: "",
 					attendantId: "",
 					introduce: "",
 					remark: "",
@@ -91,7 +102,8 @@
 						validator: validateRole,
 						trigger: 'change'
 					}],
-					menuIds: [{
+					postIds: [{
+						type: 'array',
 						required: true,
 						validator: validateDataPower,
 						trigger: 'change'
@@ -107,10 +119,21 @@
 						trigger: 'blur'
 					}],
 				},
+				tableData: ""
 			}
 		},
 		props: ["rightDrawer", "type", "rowsList", "row"],
 		methods: {
+			handleChange(value) {
+				let arr = []
+				value.forEach(item => {
+					item.forEach(p => {
+						arr.push(p)
+					})
+				})
+				arr = Array.from(new Set(arr))
+				this.formVal.postIds = arr
+			},
 			changeRole(e) {
 				var obj = {}
 				obj = this.rowsList.find(function(i) {
@@ -129,10 +152,13 @@
 			},
 			beforeClose() {
 				this.$parent.rightDrawer = false
+				this.$refs.formVal.resetFields();
 			},
 			openDrawer() {
 				if (!this.row) {
 					this.$refs.formVal.resetFields();
+					this.formVal.attendantId = ""
+					this.isAttendantId = false
 				}
 				this.getRow(this.row)
 			},
@@ -140,13 +166,26 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((val) => {
 					if (val) {
-						this.formVal.orgId = localStorage.getItem("orgId")
+						this.formVal.orgId = getStorage("orgId")
 						this.formVal.userName = this.formVal.phonenumber
-						console.log(this.formVal,"this.formVal");
 						if (this.formVal.roleIds.length == 0) {
 							this.formVal.roleIds.push(this.formVal.RoleIds)
 						}
 						if (this.type == 1) {
+							let arr = []
+							this.formVal.postIds.forEach(item => {
+								console.log(typeof(item),typeof(item) != 'string');
+								if (typeof(item) != 'string') {
+									item.forEach(p => {
+										arr.push(p)
+									})
+								}
+							})
+							arr = Array.from(new Set(arr))
+							if(arr.length>0){
+								this.formVal.postIds = arr
+							}
+							
 							editRoletUser(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
@@ -158,6 +197,7 @@
 								}
 							})
 						} else {
+
 							RoletUser(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
@@ -183,25 +223,75 @@
 				this.$nextTick(() => {
 					if (val && this.type == "1") {
 						this.formVal = JSON.parse(JSON.stringify(val))
-						if(this.formVal.roles[0]){
+						if (this.formVal.roles[0]) {
 							this.formVal.RoleIds = this.formVal.roles[0].roleId
 						}
-						if(this.formVal.attendantId){
-							this.isAttendantId=true
-						}else{
-							this.isAttendantId=false
+						if (this.formVal.attendantId) {
+							this.isAttendantId = true
+						} else {
+							this.isAttendantId = false
 						}
 						this.formVal.roleIds = []
+						let arr = this.formVal.structureIds.split(",")
+						let newArr=[]
+						arr.forEach(item=>{
+							newArr.push(this.changeCascader(item,this.tableData))
+						})
+						this.formVal.postIds = newArr
+						console.log(newArr);
+					}
+					
+				})
+			},
+			change(data) {
+				data.forEach(item => {
+					item.label = item.strName
+					item.value = item.strId
+					if (item.children.length > 1) {
+						this.change(item.children)
 					}
 				})
-			}
+			},
+			// key：对比的id ， arrData：原始数组
+			changeCascader(key, arrData) {
+				let arr = [];
+				let returnArr = []; // 存放结果的数组
+				let depth = 0; // 定义全局层级
+				// 定义递归函数
+				function childrenEach(childrenData, depthN) {
+					for (var j = 0; j < childrenData.length; j++) {
+						depth = depthN; // 将执行的层级赋值 到 全局层级
+						arr[depthN] = childrenData[j].strId;
+						if (childrenData[j].strId == key) {
+							returnArr = arr.slice(0, depthN + 1); //将目前匹配的数组，截断并保存到结果数组，
+							break;
+						} else {
+							if (childrenData[j].children) {
+								depth++;
+								childrenEach(childrenData[j].children, depth);
+							}
+						}
+					}
+					return returnArr;
+				}
+				return childrenEach(arrData, depth);
+			},
 		},
 		watch: {
 			rightDrawer(val) {
 				this.isShow = val
 			},
-			
+
 		},
+		mounted() {
+			getStructure(this.data).then(res => {
+				this.tableData = res.data
+				this.change(this.tableData)
+				
+			})
+			
+
+		}
 
 	}
 </script>

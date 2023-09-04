@@ -29,7 +29,14 @@ export function validateOrgPeople(rule, value, callback) {
 	}
 	return callback();
 }
-// //使用人姓名
+//上级组织
+export function validateOrganization(rule, value, callback) {
+	if (!value) {
+		callback(new Error('请选择上级组织'));
+	}
+	return callback();
+}
+ //使用人姓名
 export function validateAnotherUserName(rule, value, callback) {
 	if (!value) {
 		callback(new Error('请输入使用人姓名'));
@@ -76,6 +83,7 @@ export function validateRole(rule, value, callback) {
 };
 //数据权限
 export function validateDataPower(rule, value, callback) {
+	console.log(value);
 	if (!value) {
 		callback(new Error('请选择数据权限'));
 	}

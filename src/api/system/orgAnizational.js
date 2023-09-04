@@ -46,4 +46,13 @@ export function orgAnizational(data) {
 		data: data
 	})
 }
+// 查询操作日志列表
+export function journalList(query) {
+  return request({
+    url: '/system/operlog/list',
+    method: 'get',
+    params: query
+  })
+}
+
 

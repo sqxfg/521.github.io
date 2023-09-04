@@ -1,9 +1,18 @@
 import request from '@/utils/request'
 
 // 获取路由
-export const getRouters = () => {
+export const getRouters = (query) => {
   return request({
     url: '/system/menu/getRouters',
-    method: 'get'
+    method: 'get',
+	params: query
+  })
+}
+// 获取路由
+export const getRoutersParam = (query) => {
+  return request({
+    url: '/system/menu/getRoutersParam',
+    method: 'get',
+	params: query
   })
 }

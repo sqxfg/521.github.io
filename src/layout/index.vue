@@ -2,19 +2,19 @@
 	<div :class="classObj" class="app-wrapper" :style="{ '--current-color': theme }">
 		<div v-if="device === 'mobile' && sidebar.opened" class="drawer-bg" @click="handleClickOutside" />
 		<div class="sidebar-div">
-			<leader-menu v-if="sidebar.opened" class="sidebar-container1"> </leader-menu><!--v-if="!sidebar.hide" -->
+			<leader-menus v-if="sidebar.opened" class="sidebar-container1" @firstFunClick="fistFunClick"> </leader-menus><!--v-if="!sidebar.hide" -->
 		</div>
 
 
 		<div :class="{ hasTagsView: needTagsView, sidebarHide: sidebar.hide }" class="main-container">
 			<div :class="{ 'fixed-header': fixedHeader }">
 				<navbar @setLayout="setLayout" />
-				<!-- <tags-view v-if="needTagsView" /> -->
+				 <!-- <tags-view v-if="needTagsView" /> -->
 			</div>
 			<div style="display: flex;">
-				 <div v-if="statusSlide=='true'" class="man-silderBar" style="background-color: #fff;" >
-					 <sidebar-main  class="sidebar-container2" ></sidebar-main>
-				</div>
+				<!-- <div v-if="statusSlide=='true'" class="man-silderBar" style="background-color: #fff;" >
+					 <sidebar-main v-model:sendRouteData="MenuRoute"  class="sidebar-container2" ></sidebar-main>
+				</div> -->
 				<app-main></app-main>
 			</div>
 			
@@ -28,19 +28,22 @@
 	import {
 		useWindowSize
 	} from '@vueuse/core'
-	//import SidebarMain from './Sidebar/sidebar.vue'
-	import LeaderMenu from './components/Sidebar/LeaderMenu.vue'
+	import leaderMenus from './components/Sidebar/LeaderMenu'
 	import {
 		AppMain,
 		Navbar,
 		Settings,
 		TagsView
 	} from './components'
-	import SidebarMain from './components/Sidebar/index.vue'
+	import SidebarMain from './components/Sidebar/index'
 	import defaultSettings from '@/settings'
 	import useAppStore from '@/store/modules/app'
 	import useSettingsStore from '@/store/modules/settings'
-	let statusSlide= ref(true)
+	import {getMenuStatus,setStorage,getStorage,setMenuRoute,setMenuStatus, getMenuRoute} from "@/utils/auth"
+	import usePermissionStore from '@/store/modules/permission'
+	import {getRoutersParam } from '@/api/menu'
+	import { computed } from 'vue'
+	//let statusSlide= ref(false)
 	//let routeData=sidebarSo.value.MenuRoute;
 	const settingsStore = useSettingsStore()
 	const theme = computed(() => settingsStore.theme);
@@ -48,7 +51,6 @@
 	const device = computed(() => useAppStore().device);
 	const needTagsView = computed(() => settingsStore.tagsView);
 	const fixedHeader = computed(() => settingsStore.fixedHeader);
-	let routeData=sidebar.value.MenuRoute;
 	const classObj = computed(() => ({
 		hideSidebar: !sidebar.value.opened,
 		openSidebar: sidebar.value.opened,
@@ -60,12 +62,7 @@
 		height
 	} = useWindowSize();
 	const WIDTH = 992; // refer to Bootstrap's responsive design
-	console.log(useWindowSize())
 	watchEffect(() => {
-		console.log(sidebar,"sidebar")
-		routeData=sidebar.value.MenuRoute
-		statusSlide.value=sidebar.value.MenuStatus
-		statusSlide.value=localStorage.getItem("MenuStatus")
 		if (device.value === 'mobile' && sidebar.value.opened) {
 			useAppStore().closeSideBar({
 				withoutAnimation: false
@@ -80,7 +77,7 @@
 			useAppStore().toggleDevice('desktop')
 		}
 	})
-
+	const clickStatus=ref(false)
 	function handleClickOutside() {
 		useAppStore().closeSideBar({
 			withoutAnimation: false

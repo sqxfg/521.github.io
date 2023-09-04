@@ -86,7 +86,7 @@
 					roleName: ""
 				}, //列表接口数据
 				dialogData: {}, //对话框内容
-				total: "", //列表条数
+				total: 0, //列表条数
 				loading: false,
 				rightDrawer: false,
 				treeList: "",
@@ -198,7 +198,7 @@
 	}
 
 	:deep(.el-dialog:not(.is-fullscreen)) {
-		margin-top: 30vh !important;
+		margin-top: 20vh !important;
 	}
 
 	.closeBtn {
@@ -248,17 +248,7 @@
 		margin-bottom: 0px !important;
 	}
 
-	._icon {
-		width: 60px;
-		height: 40px;
-		margin-left: 20px;
-		z-index: 2031;
-		text-align: center;
-		line-height: 40px;
-		border: 1px solid #000;
-		cursor: pointer;
-		margin-top: 10px;
-	}
+
 
 	._select {
 		height: 40px;

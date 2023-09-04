@@ -37,7 +37,9 @@ html {
 *:after {
   box-sizing: inherit;
 }
-
+._inputWidth{
+	width: 250px !important;
+}
 .no-padding {
   padding: 0px !important;
 }
@@ -82,7 +84,21 @@ div:focus {
 .block {
   display: block;
 }
-
+// 筛选图标
+._icon {
+	width: 65px;
+	height: 40px;
+	margin-left: 20px;
+	line-height: 40px;
+	border: 1px solid #E0E0E0;
+	border-radius: 3px;
+	cursor: pointer;
+	margin-top: 10px;
+	display: flex;
+	color: #9BA2AB;
+	align-items: center;
+	justify-content: space-around;
+}
 .pointer {
   cursor: pointer;
 }
@@ -153,6 +169,7 @@ aside {
   width: 100%;
   height: calc(100vh - 50px) ;
   overflow-y: auto;
+  position: relative;
 }
 
 .components-container {
