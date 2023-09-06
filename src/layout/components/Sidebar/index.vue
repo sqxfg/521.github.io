@@ -44,7 +44,6 @@
 		textColor: '',
 		class:''
 	}
-	console.log(props,"prpsss")
 	const defaultOpeneds=['0']
 	var visible=ref(false);
 	let showLeader = ref(true);
@@ -56,7 +55,6 @@
 	const permissionStore = usePermissionStore()
 	const sidebarRouters = computed(() => permissionStore.sidebarRouters);
 	const pageSidebarRouters = computed(() => permissionStore.pageSidebarRouters);
-	console.log(pageSidebarRouters,"pageSidebarRouters")
 	const showLogo = computed(() => settingsStore.sidebarLogo);
 	const sidebarSo = computed(() => appStore.sidebar)
 	const routeDatas=ref([]);//Object.entries(numbers)
