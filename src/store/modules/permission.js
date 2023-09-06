@@ -42,13 +42,15 @@ const usePermissionStore = defineStore(
 		    // 向后端请求路由数据
 			if(roles.menuId){
 				getRoutersParam(roles).then(res => {
-					console.log(res,"sssss12347777777777777777",roles)
 					if(!getMenuStatus("MenuStatus")){
 						location.reload()
 					}
-					setMenuStatus('MenuStatus', true)
 					setMenuRoute('menuRoute',res.data)
-					
+					if(res.data && res.data.length){
+						setMenuStatus('MenuStatus', true)
+					}else{
+						setMenuStatus('MenuStatus', false)
+					}
 				  const sdata = JSON.parse(JSON.stringify(res.data))
 				  const rdata = JSON.parse(JSON.stringify(res.data))
 				  const defaultData = JSON.parse(JSON.stringify(res.data))
