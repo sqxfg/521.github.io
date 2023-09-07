@@ -1,26 +1,26 @@
 <template>
 	<div class="app-container">
-		<el-form :model="labelForm" ref="queryForm" :inline="true"  label-width="68px" @submit.native.prevent>
-			<el-form-item size="large" prop="name">
-				<el-input v-model="labelForm.name" placeholder="请输入标签名称" clearable  style="width: 200px;" @keyup.enter="searchFun"/>
+		<el-form :model="queryParams" ref="queryForm" :inline="true"  label-width="68px" @submit.native.prevent>
+			<el-form-item  prop="name">
+				<el-input v-model="queryParams.name" placeholder="请输入标签名称" clearable  style="width: 200px;" @keyup.enter="searchFun"/>
 			</el-form-item>
 			<el-form-item>
 				<div>
-					<el-button type="primary" size="large" icon="Search" @click="searchFun">搜索</el-button>
-					<el-button icon="refresh" size="large" @click="resetQuery">重置</el-button>
+					<el-button type="primary"  icon="Search" @click="searchFun">搜索</el-button>
+					<el-button icon="refresh" @click="resetQuery">重置</el-button>
 				</div>
 			</el-form-item>
-			<div>
-				<el-button type="primary" size="large" icon="Plus" @click="addFun">添加标签</el-button>
-			</div>
+			<el-row class="mb8">
+				<el-button type="primary" plain @click="addFun" v-hasPermi="['system:label:add']">添加标签</el-button>
+			</el-row>
 		</el-form>
 		 <el-table :data="labelList" style="width: 100%">
 		    <el-table-column prop="name" align="center" label="标签名称" />
 		    <el-table-column label="操作" align="center"  class-name="small-padding fixed-width">
 		       <template #default="scope">
-		          <el-button link type="primary"  @click="handleUpdate(scope.row)">修改</el-button>
-		          <el-button link type="primary"  @click="handleDelete(scope.row)">删除</el-button>
-				   <el-button link type="primary"  @click="handleBindScale(scope.row)">绑定量表</el-button>
+		          <el-button link type="primary"  v-hasPermi="['system:label:edit']"  @click="handleUpdate(scope.row)">修改</el-button>
+		          <el-button link type="primary"  v-hasPermi="['system:label:remove']"  @click="handleDelete(scope.row)">删除</el-button>
+				   <el-button link type="primary" v-hasPermi="['system:label:edit']"  @click="handleBindScale(scope.row)">绑定量表</el-button>
 		       </template>
 		    </el-table-column>
 		  </el-table>
@@ -61,9 +61,7 @@
 	const queryParams=ref({
 		pageNum: 1,
 		pageSize: 10,
-		dictName: undefined,
-		dictType: undefined,
-		status: undefined
+		name: undefined,
 	  })
 	  
 	const opening=reactive({
@@ -72,9 +70,6 @@
 	const labelId=ref("")
 	const total = ref(0); 
 	const drawerNum=ref(0)
-	const labelForm=ref({
-	  name: ''
-	})
 	const addform=ref({
 		name:''
 	})
@@ -85,8 +80,8 @@
 	const rowDdataId=ref('')
 	//获取列表数据
 	function getList(){
-		//let name=labelForm.value
-		getLabelList(labelForm.value).then(res=>{
+		//let name=queryParams.value
+		getLabelList(queryParams.value).then(res=>{
 			console.log(res)
 			labelList.value=res.rows
 			total.value=res.total
