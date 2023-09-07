@@ -1,27 +1,27 @@
 <template>
 	<div class="app-container">
 		<el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
-			<el-form-item size="large" prop="name">
+			<el-form-item  prop="name">
 				<el-input v-model="queryParams.name" placeholder="请输入量表名称" clearable 
 					@keyup.enter="handleQuery"   style="width: 200px"/>
 			</el-form-item>
 			<el-form-item>
-				<el-button type="primary" size="large" icon="Search" @click="handleQuery">搜索</el-button>
-				<el-button icon="refresh" size="large" @click="resetQuery">重置</el-button>
+				<el-button type="primary"  icon="Search" @click="handleQuery">搜索</el-button>
+				<el-button icon="refresh"  @click="resetQuery">重置</el-button>
 			</el-form-item>
 		</el-form>
 
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
-				<el-button type="primary" plain icon="Plus" size="large" @click="handleAdd"
+				<el-button type="primary" plain  @click="handleAdd"
 					>添加量表</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-button type="danger" plain icon="el-icon-delete" size="large" :disabled="multiple"
+				<el-button type="danger" plain  
 					@click="handleDelete" v-hasPermi="['system:scale:remove']">删除</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-button type="warning" plain icon="el-icon-download" size="large" @click="handleExport"
+				<el-button type="warning" plain  @click="handleExport"
 					v-hasPermi="['system:scale:export']">导出</el-button>
 			</el-col>
 		</el-row>
@@ -43,6 +43,13 @@
 				        </el-popover>
 				      </template>
 			</el-table-column>
+			<el-table-column label="状态" align="center" prop="status" >
+				<template #default="scope">
+					<p v-show="scope.row.status=='0'">未发布</p>
+					<p v-show="scope.row.status=='1'">已发布</p>
+					<p v-show="scope.row.status=='2'">已撤回</p>
+				</template>
+			</el-table-column>
 			<el-table-column label="量表适合最大年龄" align="center" prop="maxage" />
 			<el-table-column label="量表适合最小年龄" align="center" prop="minage" />
 			<el-table-column label="量表总分" align="center" prop="scorenum" />
@@ -52,8 +59,32 @@
 						>查看</el-button>
 					<el-button  type='primary' link  @click="handleUpdate(scope.row)"
 						>修改</el-button>
-					<el-button  type='primary' link  @click="handleDelete(scope.row)"
-						>删除</el-button>
+					
+					<el-button  type='primary' class="custom-btn-more" link  @click="handleMore(scope.row)">
+						<el-popover effect="light" trigger="click"
+							 placement="left" width="90px"
+							 popper-style="text-align:center;min-width:90px;">
+							<template #default>
+								<div class="custom-btn-more-div">
+									<el-button  type='primary' link  v-if="scope.row.status=='1'" @click="handleStatus(scope.row)">撤回</el-button>
+									<el-button  type='primary' link  v-else @click="handleStatus(scope.row)">发布</el-button>
+								</div>
+								
+								<div class="custom-btn-more-div">
+									<el-button  type='primary' link  @click="handleDelete(scope.row)"
+										>删除</el-button>
+								</div>
+							</template>
+							<template #reference>
+							  <div>
+								  <span>•</span>
+								  <span>•</span>
+								  <span>•</span>
+							  </div>
+							</template>
+						</el-popover>
+						
+					</el-button>
 				</template>
 			</el-table-column>
 		</el-table>
@@ -234,6 +265,20 @@
 				this.queryParams.pageNum = 1;
 				this.getList();
 			},
+			/* 量表的撤回发布 */
+			handleStatus(e){
+				this.form.id=e.id
+				if(e.status=="1"){
+					this.form.status='2'
+				}else{
+					this.form.status='1'
+				}
+				updateScale(this.form).then(res=>{
+					this.$modal.msgSuccess("修改成功");
+					this.getList();
+				})
+				
+			},
 			/** 重置按钮操作 */
 			resetQuery() {
 				this.resetForm("queryForm");
@@ -292,7 +337,11 @@
 			/** 删除按钮操作 */
 			handleDelete(row) {
 				const ids = row.id || this.ids;
-				this.$modal.confirm('是否确认删除心理量表名为"' + row.name + '"的数据项？').then(function() {
+				if(!ids.length){
+					this.$modal.msgError("请选择要删除的量表");
+					return false 
+				}
+				this.$modal.confirm('是否确认删除选中量表？').then(function() {
 					return delScale(ids);
 				}).then(() => {
 					this.getList();
