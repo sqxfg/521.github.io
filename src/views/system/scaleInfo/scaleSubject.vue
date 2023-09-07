@@ -141,7 +141,6 @@
 	function BatchDeleteFun(){
 		
 		const ids_=ids.value
-		console.log(ids,"1232")
 		if(!ids.value.length){
 				proxy.$modal.msgError("请选择删除项");
 		}else{
