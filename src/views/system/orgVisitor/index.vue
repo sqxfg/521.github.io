@@ -115,7 +115,7 @@
 		</div>
 		<addUser :rightDrawer="rightDrawer" :type="type" ref="addUser" :sexList="sexList" :treeList="treeList"
 			:row="row"></addUser>
-		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :strId="strId"></moveUser>
+		<!-- <moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :strId="strId"></moveUser> -->
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail"></checkDetail>
 		<checkVisitor :dialogVisible="true"></checkVisitor>
 	</div>
@@ -124,7 +124,7 @@
 <script>
 	import SearchDrawer from "@/components/orgVisitor/SearchDrawer"
 	import addUser from "./components/add"
-	import moveUser from "./components/moveUser"
+	// import moveUser from "./components/moveUser"
 	import checkDetail from "./components/checkDetail"
 	import Dialog from "./components/Dialog"
 	import checkVisitor from "./components/checkVisitor"
@@ -178,7 +178,7 @@
 			checkDetail,
 			addUser,
 			Dialog,
-			moveUser,
+			// moveUser,
 			checkVisitor
 		},
 		methods: {
