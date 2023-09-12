@@ -115,7 +115,7 @@
 		</div>
 		<addUser :rightDrawer="rightDrawer" :type="type" ref="addUser" :sexList="sexList" :treeList="treeList"
 			:row="row"></addUser>
-		<!-- <moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :strId="strId"></moveUser> -->
+		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :strId="strId"></moveUser>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail"></checkDetail>
 		<checkVisitor :dialogVisible="true"></checkVisitor>
 	</div>
