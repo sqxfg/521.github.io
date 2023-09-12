@@ -44,7 +44,6 @@ onMounted(() => {
 	.custom-btn-more{
 		font-size: 22px !important;
 		letter-spacing: 2px;
-		
 	}
 	.custom-btn-more-div{
 		padding: 5px 0;
