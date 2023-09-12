@@ -290,3 +290,61 @@ export function warningDelete(ids){
 }
 
 /* 量表预警 分值管理    结束 */
+/*  推荐量表维护  接口   ----------------------------------- 开始  */
+
+/* 推荐量表维护  添加 */
+export function addRecommendScale(data){
+	return request({
+		url:'/system/recommend',
+		method:'post',
+		data:data
+	})
+}
+/* 推荐量表维护 列表 */
+export function getRecommendScaleList(query){
+	return request({
+		url:'/system/recommend/list',
+		method:'get',
+		params: query
+	})
+}
+/* 推荐量表维护  修改 */
+export function RecommendScaleUpdate(data){
+	return request({
+		url:'/system/recommend',
+		method:'put',
+		data:data
+	})
+}
+/* 推荐量表维护  删除 */
+export function RecommendScaleRemove(ids){
+	return request({
+		url:'/system/recommend/'+ids,
+		method:'delete',
+	})
+}
+//推荐量表维护绑定提交
+export function bindRecommendScaleSubmit(data){
+	return request({
+		url:'/system/recommend/addScaleIds',
+		method:'post',
+		data:data
+	})
+}
+
+/* 获取数据信心     量表维护 */
+export function getRecommendScale(id){
+	return request({
+		url:'/system/recommend/'+ id,
+		method:'get',
+	})
+}
+/* 量表推荐    绑定量表 获取量表数据 */
+export function getRemdBindScaleList(query){
+	return request({
+		url:'/system/recommend/scaleDatalisList',
+		method:'get',
+		params: query
+	})
+}
+/*  推荐量表维护  接口 ========================================== 结束  */
