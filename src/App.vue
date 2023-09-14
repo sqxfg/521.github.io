@@ -26,6 +26,9 @@ onMounted(() => {
 		
 		/* position: absolute !important; */
 	}
+	.el_tab_search{
+		position: absolute !important;
+	}
 	.custom-drawer-footer{
 		display: flex;
 		justify-content: start;

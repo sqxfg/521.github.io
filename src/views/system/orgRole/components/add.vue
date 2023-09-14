@@ -1,18 +1,20 @@
 <template>
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" @open="openDrawer">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
+		@open="openDrawer">
 		<template #header>
-			<span class="_title">{{!type?'添加角色':'编辑角色'}}</span>
+			<span class="_title">{{!type?'添加角色':type=='1'?'编辑角色':'查看角色'}}</span>
 		</template>
 		<el-form label-width="100px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="roleName" label="※角色名称 : ">
-				<el-input v-model="formVal.roleName" placeholder="请输入角色名称" class="_input" />
+				<el-input v-model="formVal.roleName" placeholder="请输入角色名称" class="_input" :disabled='isDisabled' />
 			</el-form-item>
 			<el-form-item prop="remark" label="备注 : ">
 				<el-input v-model="formVal.remark" placeholder="请输入..." class="_textarea" maxlength="200"
-					type="textarea" />
+					:disabled='isDisabled' type="textarea" />
 			</el-form-item>
 			<!-- ID回显  -->
-			<el-tree :data="treeList" show-checkbox node-key="id" ref="tree"  :default-checked-keys="row.roleMenuId">
+			<el-tree :data="treeList" show-checkbox node-key="id" ref="tree" :default-checked-keys="row.roleMenuId"
+				>
 			</el-tree>
 		</el-form>
 		<div class="_btns">
@@ -27,12 +29,14 @@
 		validateRoleName
 	} from "@/utils/reg.js"
 	import {
-		addRole,editRoletUser
+		addRole,
+		editRoletUser
 	} from "@/api/system/orgRole";
 	export default {
 		data() {
 			return {
 				
+				isDisabled: false,
 				isShow: false, //添加是否弹出
 				formVal: {
 					roleName: "",
@@ -54,6 +58,7 @@
 				if (!this.row) {
 					this.$refs.formVal.resetFields();
 				}
+				this.getRow(this.row)
 			},
 			beforeClose() {
 				this.$parent.rightDrawer = false
@@ -107,10 +112,40 @@
 					}
 				});
 			},
-
+			changeTree(data,isChange){
+				if(isChange){
+					data.forEach(item=>{
+						item.disabled=isChange
+						if(item.children&&item.children.length>0){
+							this.changeTree(item.children,isChange)
+						}
+					})
+				}
+				data.forEach(item=>{
+					item.disabled=isChange
+					if(item.children&&item.children.length>0){
+						this.changeTree(item.children,isChange)
+					}
+				})
+			},
 			cancel(formName) {
 				this.$refs[formName].resetFields();
 				this.$parent.rightDrawer = false
+			},
+			getRow(val) {
+				this.$nextTick(() => {
+					if (val && (this.type == "1" || this.type == "2")) {
+				
+						this.formVal = JSON.parse(JSON.stringify(val))
+					} else {
+						this.$refs.tree.setCheckedKeys([])
+					}
+					if (this.type == "2") {
+						this.changeTree(this.treeList,true)
+					}else{
+						this.changeTree(this.treeList,false)
+					}
+				})
 			},
 		},
 
@@ -118,15 +153,7 @@
 			rightDrawer(val) {
 				this.isShow = val
 			},
-			row(val) {
-				this.$nextTick(() => {
-					if (val && this.type == "1") {
-						this.formVal = JSON.parse(JSON.stringify(val))
-					}else{
-						this.$refs.tree.setCheckedKeys([])
-					}
-				})
-			}
+			
 		},
 
 	}

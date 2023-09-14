@@ -2,8 +2,9 @@
 	<div class="app-container">
 		<el-form label-width="120px" class="_form" @submit.native.prevent>
 			<el-form-item prop="orgName">
-				<el-input v-model="data.orgName" placeholder="请输入单位名称" size="large" class="_input" @blur="searchVal" />
+				<el-input v-model="data.searchValue" placeholder="请输入单位名称/姓名/手机号" size="large" class="_input" @blur="searchVal" />
 			</el-form-item>
+			
 			<!-- icon -->
 			<div class="_icon" @click="open">
 				<el-icon>
@@ -21,13 +22,7 @@
 				<el-button size="large" type="primary" @click="addUser(' ','0')">添加单位</el-button>
 			</div>
 		</el-form>
-		<!-- 点击导出 -->
-		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
-
-		<!-- 点击ICON -->
-		<SearchDrawer @getCondition="getCondition($event)" :natureList="natureList" :drawer="drawer" :type="'isOrg'"
-			ref="SearchDrawer">
-		</SearchDrawer>
+		
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
 				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
@@ -57,7 +52,7 @@
 					</template>
 				</el-table-column>
 				<el-table-column prop="userNum" label="单位人数" show-overflow-tooltip />
-				<el-table-column label="操作" width="250">
+				<el-table-column label="操作" width="300">
 					<template #default="scope">
 						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row.orgId,'2')">
 							添加下级
@@ -88,7 +83,13 @@
 		<addUser :rightDrawer="rightDrawer" :type="type" :row="row" ref="addUser" :natureList="natureList"></addUser>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :natureList="natureList" :detailRow="detailRow">
 		</checkDetail>
-
+		<!-- 点击导出 -->
+		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
+		
+		<!-- 点击ICON -->
+		<SearchDrawer @getCondition="getCondition($event)" :natureList="natureList" :drawer="drawer" :type="'isOrg'"
+			ref="SearchDrawer">
+		</SearchDrawer>
 	</div>
 </template>
 
@@ -258,6 +259,10 @@
 
 </style>
 <style scoped>
+	._input {
+		width: 300px;
+		height: 40px;
+	}
 	.closeBtn {
 		width: 15px;
 		height: 15px;

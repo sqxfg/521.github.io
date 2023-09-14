@@ -7,21 +7,21 @@
 		</template>
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="phonenumber" label="※手机号 : ">
-				<el-input v-model="formVal.phonenumber" type="number" placeholder="请输入手机号" class="_input" />
+				<el-input v-model="formVal.phonenumber"  oninput="value=value.replace(/[^\d]/g,'')" placeholder="请输入手机号" class="_input" />
 			</el-form-item>
 			<el-form-item prop="nickName" label="※姓名 : ">
 				<el-input v-model="formVal.nickName" placeholder="请输入姓名" class="_input" />
 			</el-form-item>
 
 			<el-form-item prop="RoleIds" label="※分配角色 : ">
-				<el-select placeholder="请选择分配的角色" v-model="formVal.RoleIds" @change="changeRole">
+				<el-select placeholder="请选择分配的角色" v-model="formVal.RoleIds" @change="changeRole" multiple size="large">
 					<el-option :label="item.roleName" :value="item.roleId" v-for="(item,index) of rowsList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 			<!-- 等同院系年级班级 -->
 			<el-form-item prop="postIds" label="※分配数据权限 : ">
-				<el-cascader v-model="formVal.postIds" :options="tableData" collapse-tags :props="props"
+				<el-cascader v-model="formVal.postIds" :options="tableData" collapse-tags :props="props" size="large"
 					@change="handleChange" clearable placeholder="请选择数据权限"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="attendantId" label="坐席工号 : " v-if="isAttendantId">
@@ -135,20 +135,30 @@
 				this.formVal.postIds = arr
 			},
 			changeRole(e) {
-				var obj = {}
-				obj = this.rowsList.find(function(i) {
-					return i.roleId === e
-				});
-				if (e == "109") {
+				var obj = []
+				
+				this.rowsList.forEach(item=>{
+					e.forEach(p=>{
+						if(item.roleId==p){
+							obj.push(item)
+						}
+					})
+				})
+				console.log(obj,"??");
+				
+				if (e.indexOf("128")>-1) {
 					this.isIntroduce = true
-				} else {
+				}else{
 					this.isIntroduce = false
-				}
-				if (obj.paging == 0) {
-					this.isAttendantId = true
-				} else {
-					this.isAttendantId = false
-				}
+				} 
+				this.isAttendantId = false
+				obj.forEach(item=>{
+					if (item.paging == 0) {
+						this.isAttendantId = true
+					} else {
+						this.isAttendantId = false
+					}
+				})
 			},
 			beforeClose() {
 				this.$parent.rightDrawer = false
@@ -216,8 +226,11 @@
 			},
 
 			cancel(formName) {
-				this.$refs[formName].resetFields();
-				this.$parent.rightDrawer = false
+				this.$nextTick(()=>{
+					this.$refs[formName].resetFields();
+					this.$parent.rightDrawer = false
+				})
+				
 			},
 			getRow(val) {
 				this.$nextTick(() => {
@@ -339,8 +352,5 @@
 		width: 250px !important;
 	}
 
-	:deep(.el-input__wrapper) {
-		height: 40px !important;
-		width: 250px;
-	}
+	
 </style>

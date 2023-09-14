@@ -1,20 +1,25 @@
 <template>
 
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
-		size="32%" @open="openDrawer">
+		size="30%" @open="openDrawer">
 		<template #header>
-			<span class="_title">{{type=='0'?'添加单位':'编辑单位'}}</span>
+			<span class="_title">{{type=='0'||type=='2'?'添加单位':'编辑单位'}}</span>
 		</template>
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<UniversalTitle :Title="'账号信息'"></UniversalTitle>
 			<el-form-item prop="userName" label="※用户名 : ">
-				<el-input class="_inputWidth" v-model="formVal.userName" placeholder="请输入用户名" size="large"  />
+				<el-input class="_inputWidth" v-model="formVal.userName" placeholder="请输入用户名" size="large"
+					onkeyup="value=value.replace(/[^\x00-\xff]/g, '')" />
 			</el-form-item>
 			<el-form-item prop="nickName" label="使用人姓名 : ">
-				<el-input class="_inputWidth" v-model="formVal.nickName" placeholder="请输入使用人姓名" size="large" maxlength="50" />
+				<el-input class="_inputWidth" v-model="formVal.nickName" placeholder="请输入使用人姓名" size="large"
+					maxlength="50" />
 			</el-form-item>
-			<el-form-item prop="phonenumber" label="手机号 : ">
+			<el-form-item prop="phonenumber" label="※手机号 : ">
 				<el-input class="_inputWidth" v-model="formVal.phonenumber" placeholder="请输入手机号" size="large" />
+				<div style="color: #aaa; font-size:12px;">
+					手机号可作为登录账号登录该系统
+				</div>
 			</el-form-item>
 			<UniversalTitle :Title="'单位信息'"></UniversalTitle>
 			<el-form-item prop="parentId" label="※上级单位 : ">
@@ -38,29 +43,32 @@
 			<el-form-item prop="educational" label="※教育学制 : " v-if="stageVal">
 				<el-select placeholder="请选择教育学制" v-model="formVal.educational" size="large">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of educationalList"
-						:key="index" />
+						:disabled="item.disabled" :key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="orgName" label="※单位名称 : ">
 				<el-input class="_inputWidth" v-model="formVal.orgName" placeholder="请输入单位名称" size="large" />
 			</el-form-item>
 			<el-form-item prop="areaCode" label="※单位地址 : ">
-				<el-cascader placeholder="请选择单位地址" v-model="formVal.areaCode" :options="options" @change="handleChange">
+				<el-cascader placeholder="请选择单位地址" v-model="formVal.areaCode" :options="options" @change="handleChange"
+					size="large">
 				</el-cascader>
 			</el-form-item>
 			<el-form-item prop="areaAddress" label="详细地址 : ">
-				<el-input class="_inputWidth" v-model="formVal.areaAddress" placeholder="请输入详细地址" type="textarea" size="large"
-					maxlength="50" />
+				<el-input class="_inputWidth" v-model="formVal.areaAddress" placeholder="请输入详细地址" type="textarea"
+					size="large" maxlength="50" />
 			</el-form-item>
 
 			<el-form-item prop="introduce" label="单位简介 : ">
-				<el-input class="_inputWidth" v-model="formVal.introduce" placeholder="请大概描述您单位的简介" type="textarea" size="large"
-					maxlength="50" />
+				<el-input class="_inputWidth" v-model="formVal.introduce" placeholder="请大概描述您单位的简介" type="textarea"
+					size="large" maxlength="50" />
 			</el-form-item>
 			<el-form-item prop="contractPeriod" label="※合同期限 : ">
-				<el-date-picker v-model="formVal.contractPeriod" type="daterange" range-separator="~"  
-					format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间" size="large"
-					end-placeholder="结束时间" placeholder="请选择合同期限(起止日期)" />
+				<div style="width: 250px;">
+					<el-date-picker v-model="formVal.contractPeriod" type="daterange" range-separator="~"
+						format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间" size="large"
+						end-placeholder="结束时间" placeholder="请选择合同期限(起止日期)" style="width: 100%;" />
+				</div>
 			</el-form-item>
 			<el-form-item prop="subordinateLimitation" label="是否开启附属单位管理 : ">
 				<el-switch v-model="formVal.subordinateLimitation"
@@ -85,7 +93,6 @@
 		validateOrgName,
 		validateAddress,
 		validateContracrDate,
-		validateAnotherUserName
 	} from "@/utils/reg.js"
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	import city from "@/assets/city/code.json"
@@ -118,7 +125,7 @@
 					introduce: "",
 					contractPeriod: "",
 					subordinateLimitation: true,
-					
+
 				},
 				orgNatureVal: false, //教育阶段是否展示
 				stageVal: false,
@@ -127,18 +134,17 @@
 				orgTree: "", //上级单位列表
 				isDisabled: false, //是否禁用上级单位选项框
 				rules: {
+
+
+
 					userName: [{
 						required: true,
 						validator: validateNickName,
 						trigger: 'blur'
 					}],
-					nickName: [{
-						required: true,
-						validator: validateAnotherUserName,
-						trigger: 'blur'
-					}],
-					telNum: [{
-						required: true,
+					
+					phonenumber: [{
+						required: false,
 						validator: validateTelNum,
 						trigger: 'blur'
 					}],
@@ -203,6 +209,8 @@
 				} else {
 					this.stageVal = false
 				}
+
+
 			},
 			handleChange(value) {
 				let areaRegion = []
@@ -231,7 +239,10 @@
 				this.$refs.formVal.resetFields();
 				this.$parent.rightDrawer = false
 				this.isDisabled = false
-				// this.$parent.getList()
+
+				this.orgNatureVal = false
+				this.stageVal = false
+
 			},
 			// 添加/编辑框
 			submitForm(formName) {
@@ -297,6 +308,13 @@
 				return obj
 			},
 			openDrawer() {
+				this.$nextTick(() => {
+					if (this.type == '0' || this.type == 2) {
+						this.$refs.formVal.resetFields();
+						this.formVal.educational=""
+						this.formVal.stage=""
+					}
+				})
 				this.getRow(this.row)
 			},
 			getRow(val) {
@@ -310,8 +328,11 @@
 						} else {
 							this.formVal.subordinateLimitation = false
 						}
+						if (this.formVal.orgNature == '0') {
+							this.orgNatureVal = true
+							this.stageVal = true
+						}
 						this.formVal.parentId = val.parentId
-						console.log();
 					} else if (val && this.type == "2") { //添加下级
 						this.formVal.parentId = val
 						this.isDisabled = true
@@ -337,8 +358,9 @@
 			//学制
 			getData("org_educational").then(res => {
 				this.educationalList = res.data
+
 			})
-			
+
 			//上级组织
 			getOrgTree(localStorage.getItem("orgId")).then(res => {
 				console.log(res.data, "res.data");
@@ -396,6 +418,4 @@
 	:deep(.el-tooltip__trigger) {
 		width: 250px !important;
 	}
-	
-	
 </style>

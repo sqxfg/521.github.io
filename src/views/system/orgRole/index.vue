@@ -2,7 +2,7 @@
 	<div class="app-container">
 		<el-form label-width="120px" class="_form" @submit.native.prevent>
 			<el-form-item>
-				<el-input v-model="data.roleName" placeholder="请输入角色名称" class="_select" @blur="searchVal" />
+				<el-input v-model="data.roleName" placeholder="请输入角色名称" size="large" @blur="searchVal" />
 			</el-form-item>
 			<div class="btn_position">
 				<el-button class="_btn" type="primary" @click="addOrg('')" size="large">新增角色</el-button>
@@ -28,7 +28,7 @@
 				<el-table-column prop="remark" label="备注" show-overflow-tooltip />
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<!-- <el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">查看</el-button> -->
+						<el-button size="small" type="primary" :text="true" @click="addOrg(scope.row,'2')">查看</el-button>
 						<el-button size="small" type="primary" :text="true" @click="addOrg(scope.row,'1')">编辑
 						</el-button>
 						<el-button size="small" type="primary" :text="true" @click="delect(scope.row)">删除
@@ -227,9 +227,7 @@
 		align-items: center;
 	}
 
-	:deep(.el-overlay) {
-		position: absolute !important;
-	}
+	
 
 	:deep(.asterisk-left) {
 		margin-top: 10px !important;

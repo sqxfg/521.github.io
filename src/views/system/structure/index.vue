@@ -84,7 +84,6 @@
 				tableData: "",
 				rightDrawer: false,
 				dialogData: {}, //对话框内容
-				drawerTitle: "", //右侧抽屉标题
 				type: "",
 				row: "",
 				loading: true,
@@ -210,9 +209,7 @@
 		align-items: center;
 	}
 
-	:deep(.el-overlay) {
-		position: absolute !important;
-	}
+	
 
 	:deep(.asterisk-left) {
 		margin-top: 10px !important;

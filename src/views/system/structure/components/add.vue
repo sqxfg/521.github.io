@@ -59,11 +59,10 @@
 		<el-form-item>
 			<el-button type="primary" v-if="isAdd" @click="addElement" class=" " size="large">添加</el-button>
 		</el-form-item>
-		<div class="_btns">
+		<div class="_btns" v-if="type!='3'">
 			<el-button type="primary" @click="cancel('formVal')" class=" cancel" size="large">取消</el-button>
-			<el-button v-if="drawerTitle=='0'" @click="submitForm('formVal','0')" type="primary" class="" size="large">
+			<el-button  @click="submitForm('formVal','0')" type="primary" class="" size="large">
 				保存</el-button>
-			<el-button v-else @click="submitForm('formVal','1')" type="primary" size="large">保存</el-button>
 		</div>
 
 	</el-drawer>
@@ -166,8 +165,14 @@
 				
 				delectStructureType(typeId).then(res => {
 					if (res.code == "200") this.getArchitecture()
+					setTimeout(()=>{
+						if (this.formVal.EidtVal.length <=20 ) {
+							this.isAdd = true
+						}
+					},100)
+					
 				})
-
+				
 			},
 			openDrawer() {
 				this.getRow(this.row)

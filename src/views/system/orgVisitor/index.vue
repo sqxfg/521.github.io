@@ -80,7 +80,7 @@
 							启用
 						</div>
 						<div v-else>
-							停用
+							禁用
 						</div>
 					</template>
 				</el-table-column>

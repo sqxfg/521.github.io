@@ -45,7 +45,7 @@ export function validateAnotherUserName(rule, value, callback) {
 }		 
 // //用户名
 export function validateNickName(rule, value, callback) {
-	let reg = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{7,}$/
+	let reg = /^(?![0-9]+$)[0-9A-Za-z]{6,}$/
 	if (!reg.test(value)) {
 		callback(new Error('用户名必须包含字母且大于6位数'));
 	}
