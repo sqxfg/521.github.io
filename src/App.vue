@@ -42,3 +42,13 @@ onMounted(() => {
 		top: 10% !important;
 	}
 </style>
+<style lang="scss">
+	/* 更多按钮样式 */
+	.custom-btn-more{
+		font-size: 22px !important;
+		letter-spacing: 2px;
+	}
+	.custom-btn-more-div{
+		padding: 5px 0;
+	}
+</style>
