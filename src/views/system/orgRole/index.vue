@@ -2,10 +2,10 @@
 	<div class="app-container">
 		<el-form label-width="120px" class="_form" @submit.native.prevent>
 			<el-form-item>
-				<el-input v-model="data.roleName" placeholder="请输入角色名称" size="large" @blur="searchVal" />
+				<el-input v-model="data.roleName" placeholder="请输入角色名称"   @blur="searchVal" />
 			</el-form-item>
 			<div class="btn_position">
-				<el-button class="_btn" type="primary" @click="addOrg('')" size="large">新增角色</el-button>
+				<el-button class="_btn" type="primary" @click="addOrg('')"  >新增角色</el-button>
 			</div>
 		</el-form>
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
@@ -29,7 +29,7 @@
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
 						<el-button size="small" type="primary" :text="true" @click="addOrg(scope.row,'2')">查看</el-button>
-						<el-button size="small" type="primary" :text="true" @click="addOrg(scope.row,'1')">编辑
+						<el-button size="small" type="primary" :text="true" @click="addOrg(scope.row,'1')" v-if="scope.row.roleId!='121'">编辑
 						</el-button>
 						<el-button size="small" type="primary" :text="true" @click="delect(scope.row)">删除
 						</el-button>
@@ -52,7 +52,7 @@
 			<span>共计关联了{{userList.length}}个账号</span>
 			<template #footer>
 				<span class="">
-					<el-button type="primary" @click="understand" size="large">
+					<el-button type="primary" @click="understand"  >
 						知道了
 					</el-button>
 				</span>
@@ -248,10 +248,7 @@
 
 
 
-	._select {
-		height: 40px;
-	}
-
+	
 	.btn_position {
 		position: absolute;
 		right: 4%;
@@ -264,9 +261,7 @@
 		align-items: center;
 	}
 
-	:deep(.el-select .el-input) {
-		height: 40px;
-	}
+	
 
 	:deep(.el-form-item__content) {
 		margin-left: 0px !important;

@@ -1,10 +1,10 @@
 <template>
-	<el-dialog custom-class="custom-dialog-modal" v-model="isShow" :title="dialogData.dialogTitle" width="30%" @closed="beforeClose">
+	<el-dialog class="custom-dialog-modal" v-model="isShow" :title="dialogData.dialogTitle" width="30%" @closed="beforeClose">
 		<span>{{dialogData.dialogContent}}</span>
 		<template #footer>
 			<span class="dialog-footer">
-				<el-button v-if="!dialogData.hiddenCancel" @click="beforeClose" size="large">取消</el-button>
-				<el-button type="primary" @click="submit"  size="large">
+				<el-button v-if="!dialogData.hiddenCancel" @click="beforeClose"    >取消</el-button>
+				<el-button type="primary" @click="submit"     >
 					{{dialogData.btnContent}}
 				</el-button>
 			</span>
@@ -15,7 +15,8 @@
 <script>
 	import {
 		delectOrganizational,
-		changeStatus 
+		changeStatus,
+		 resetPwd
 	} from "@/api/system/orgAnizational";
 	export default {
 		data() {
@@ -58,7 +59,20 @@
 						}
 					})
 				}else if(this.dialogData.isChange){
-					console.log("重置");
+					let data = {
+						userId: this.dialogData.userId,
+						password: "123456"
+					}
+					resetPwd(data).then(res => {
+						if (res.code == "200") {
+							this.$message({
+								message: `${this.dialogData.btnContent}成功`,
+								type: 'success'
+							});
+							this.$parent.dialogVisible = false
+							this.$parent.getList()
+						}
+					})
 				}else{
 					console.log("导出");
 				}

@@ -2,18 +2,18 @@
 	<div class="app-container">
 		<el-form label-width="120px" class="_form">
 			<el-form-item>
-				<el-input v-model="data.strName" placeholder="请输入组织名称" class="_select" @blur="searchVal"/>
+				<el-input v-model="data.strName" placeholder="请输入组织名称"  @blur="searchVal"/>
 			</el-form-item>
 			<el-form-item style="margin-left: 30px;">
-				<el-select placeholder="请选择组织类型" v-model="data.typeName" class="_select" @change="searchVal">
+				<el-select placeholder="请选择组织类型" v-model="data.typeName"  @change="searchVal">
 					<el-option label="请选择" value="" />
 					<el-option :label="item.typeName" :value="item.typeName" v-for="(item,index) of architectureList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 			<div class="btn_position">
-				<el-button class="" type="primary" size="large" @click="add('','0')">添加组织</el-button>
-				<el-button class=" " type="primary" size="large" @click="add('','3')">编辑组织类型</el-button>
+				<el-button class="" type="primary"     @click="add('','0')">添加组织</el-button>
+				<el-button class=" " type="primary"     @click="add('','3')">编辑组织类型</el-button>
 			</div>
 		</el-form>
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
@@ -235,9 +235,7 @@
 		margin-top: 10px;
 	}
 
-	._select {
-		height: 40px;
-	}
+	
 
 
 
@@ -253,9 +251,7 @@
 		align-items: center;
 	}
 
-	:deep(.el-select .el-input) {
-		height: 40px;
-	}
+	
 
 	:deep(.el-form-item__content) {
 		margin-left: 0px !important;

@@ -7,9 +7,10 @@
 
 			<!-- icon -->
 			<div class="_icon" @click="open">
-				<el-icon>
+				<el-button size="" type="primary" ><el-icon>
 					<Operation />
-				</el-icon>筛选
+				</el-icon>筛选</el-button>
+				
 			</div>
 			<div class="conditions" v-if="isShowCondition">已选择<span class="numColor">{{conditionNum}}</span> 个筛选条件
 				<el-icon @click="closeBtn()">
@@ -17,7 +18,7 @@
 				</el-icon>
 			</div>
 			<div class="btn_position">
-				<el-button class="_btn" type="primary" @click="addUser('')" size="large">添加用户</el-button>
+				<el-button class="_btn" type="primary" @click="addUser('')"  >添加用户</el-button>
 			</div>
 		</el-form>
 		<!-- 点击导出 -->
@@ -236,8 +237,7 @@
 
 <style scoped>
 	._input {
-		width: 250px;
-		height: 40px;
+		width: 200px;
 	}
 
 
@@ -315,9 +315,7 @@
 		align-items: center;
 	}
 
-	:deep(.el-select .el-input) {
-		height: 40px;
-	}
+	
 
 	:deep(.el-form-item__content) {
 		margin-left: 0px !important;

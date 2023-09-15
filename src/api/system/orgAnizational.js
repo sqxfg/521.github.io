@@ -54,5 +54,12 @@ export function journalList(query) {
     params: query
   })
 }
-
+// 重置密码
+export function resetPwd(data) {
+	return request({
+		url: '/system/orgUser/resetPwd',
+		method: 'put',
+		data: data
+	})
+}
 

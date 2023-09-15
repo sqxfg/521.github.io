@@ -18,8 +18,8 @@
 			</el-tree>
 		</el-form>
 		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel" size="large">取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')" size="large">保存</el-button>
+			<el-button type="primary" @click="cancel('formVal')" class=" cancel"  >取消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')"  >保存</el-button>
 		</div>
 	</el-drawer>
 </template>
@@ -177,7 +177,6 @@
 
 	._input {
 		width: 250px;
-		height: 40px;
 
 	}
 
@@ -202,7 +201,6 @@
 	}
 
 	:deep(.el-input__wrapper) {
-		height: 40px !important;
 		width: 250px;
 	}
 </style>

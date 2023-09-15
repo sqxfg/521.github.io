@@ -20,7 +20,7 @@
 				</el-form-item>
 				<el-form-item>
 					<el-button type="primary" v-if="item.increaseType!=0" @click="delecElement(item.typeId)"
-						class=" cancel" size="large">删除
+						class=" cancel"    >删除
 					</el-button>
 				</el-form-item>
 			</div>
@@ -57,11 +57,11 @@
 		</el-form>
 
 		<el-form-item>
-			<el-button type="primary" v-if="isAdd" @click="addElement" class=" " size="large">添加</el-button>
+			<el-button type="primary" v-if="isAdd" @click="addElement" class=" "    >添加</el-button>
 		</el-form-item>
 		<div class="_btns" v-if="type!='3'">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel" size="large">取消</el-button>
-			<el-button  @click="submitForm('formVal','0')" type="primary" class="" size="large">
+			<el-button type="primary" @click="cancel('formVal')" class=" cancel"    >取消</el-button>
+			<el-button  @click="submitForm('formVal','0')" type="primary" class=""    >
 				保存</el-button>
 		</div>
 
@@ -305,7 +305,6 @@
 
 	._input {
 		width: 250px;
-		height: 40px;
 	}
 
 	:deep(.asterisk-left) {
@@ -341,7 +340,6 @@
 	}
 
 	:deep(.el-input__wrapper) {
-		height: 40px !important;
 		width: 250px;
 	}
 </style>

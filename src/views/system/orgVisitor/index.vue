@@ -2,13 +2,14 @@
 	<div class="app-container">
 		<el-form label-width="120px" class="_form" @submit.native.prevent>
 			<el-form-item>
-				<el-input v-model="data.searchValue" placeholder="请输入账号/姓名" class="_select" @blur="searchVal" />
+				<el-input v-model="data.searchValue" placeholder="请输入账号/姓名"  @blur="searchVal" />
 			</el-form-item>
 			<!-- icon -->
 			<div class="_icon" @click="open">
-				<el-icon>
+				<el-button size="" type="primary" ><el-icon>
 					<Operation />
-				</el-icon>筛选
+				</el-icon>筛选</el-button>
+				
 			</div>
 			<div class="conditions" v-if="isShowCondition">已选择<span class="numColor">{{conditionNum}}</span> 个筛选条件
 				<el-icon @click="closeBtn()">
@@ -16,9 +17,9 @@
 				</el-icon>
 			</div>
 			<div class="btn_position">
-				<el-button class="_btn" type="primary" size="large" @click="addUser('')">添加人员</el-button>
+				<el-button class="_btn" type="primary"   @click="addUser('')">添加人员</el-button>
 				<el-dropdown style="margin-left: 12px;">
-					<el-button type="primary" size="large">
+					<el-button type="primary"  >
 						更多操作<el-icon class="el-icon--right">
 							<arrow-down />
 						</el-icon>
@@ -84,13 +85,13 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column label="操作" width="300">
+				<el-table-column label="操作" width="150">
 					<template #default="scope">
 						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
 						</el-button>
 
 						<el-dropdown>
-							<el-button size="small" type="primary" :text="true">更多</el-button>
+							<el-button size="small" type="primary" :text="true">• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
 									<el-dropdown-item @click="moveUser(scope.row.strId)">人员转移</el-dropdown-item>
@@ -297,7 +298,7 @@
 					}
 
 				} else {
-					if (true) {
+					if (val.status == 0) {
 						this.dialogData = {
 							dialogTitle: "禁用账号",
 							dialogContent: `你确定要禁用${val.visitorName}的账号吗？   `,
@@ -307,19 +308,18 @@
 							status: 1,
 						}
 						return false
-						this.dialogData = {
-							dialogTitle: "启用账号",
-							dialogContent: `你确定要启用${val.orgName}的账号吗？  `,
-							btnContent: "启用",
-							isNo: true,
-							visitorId: val.visitorId,
-							status: 0,
-						}
+					}
+					
+					this.dialogData = {
+						dialogTitle: "启用账号",
+						dialogContent: `你确定要启用${val.visitorName}的账号吗？  `,
+						btnContent: "启用",
+						isNo: true,
+						visitorId: val.visitorId,
+						status: 0,
 					}
 
-
 				}
-
 			},
 			closeBtn() {
 				this.$refs.SearchDrawer.reset()
@@ -431,9 +431,7 @@
 
 
 
-	._select {
-		height: 40px;
-	}
+	
 
 	.btn_position {
 		position: absolute;

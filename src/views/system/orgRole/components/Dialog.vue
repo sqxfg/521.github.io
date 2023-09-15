@@ -3,8 +3,8 @@
 		<span>{{dialogData.dialogContent}}</span>
 		<template #footer>
 			<span class="dialog-footer">
-				<el-button v-if="!dialogData.hiddenCancel" type="primary" @click="beforeClose" size="large">取消</el-button>
-				<el-button type="primary" @click="submit" size="large">
+				<el-button v-if="!dialogData.hiddenCancel" type="primary" @click="beforeClose"  >取消</el-button>
+				<el-button type="primary" @click="submit"  >
 					{{dialogData.btnContent}}
 				</el-button>
 			</span>

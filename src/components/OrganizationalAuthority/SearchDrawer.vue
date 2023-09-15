@@ -5,29 +5,29 @@
 			<el-form label-width="120px" :model="formVal" ref="formVal">
 				<div v-if="type=='isOrg'" class="_search">
 					<el-form-item prop="searchValue">
-						<el-input v-model="formVal.searchValue" size="large" placeholder="请输入单位名称/姓名/手机号"
+						<el-input v-model="formVal.searchValue"    placeholder="请输入单位名称/姓名/手机号"
 							class="_input" />
 					</el-form-item>
 					<el-form-item prop="orgNature">
-						<el-select placeholder="请选择单位性质" size="large" v-model="formVal.orgNature">
+						<el-select placeholder="请选择单位性质"    v-model="formVal.orgNature">
 							<el-option :label="item.dictLabel" :value="item.dictValue"
 								v-for="(item,index) of natureList" :key="index" />
 						</el-select>
 					</el-form-item>
 
 					<el-form-item prop="areaRegion">
-						<el-cascader placeholder="请选择单位地址" size="large" v-model="formVal.areaRegion" :options="options"
+						<el-cascader placeholder="请选择单位地址"    v-model="formVal.areaRegion" :options="options"
 							@change="handleChange">
 						</el-cascader>
 					</el-form-item>
 					<el-form-item prop="createTime">
-						<el-date-picker size="large" v-model="formVal.createTime" type="datetimerange"
+						<el-date-picker    v-model="formVal.createTime" type="daterange"
 							format="YYYY/MM/DD" value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期"
 							end-placeholder="结束日期" align="right">
 						</el-date-picker>
 					</el-form-item>
 					<el-form-item prop="status">
-						<el-select placeholder="请选择启/禁用状态" size="large" v-model="formVal.status">
+						<el-select placeholder="请选择启/禁用状态"    v-model="formVal.status">
 							<el-option label="启用" value="0" />
 							<el-option label="禁用" value="1" />
 						</el-select>
@@ -35,13 +35,13 @@
 				</div>
 				<div v-if="type=='isUser'" class="_search _isUser">
 					<el-form-item prop="roleName" class="_isUser_item">
-						<el-select placeholder="请选择分配角色" size="large" v-model="formVal.roleName">
+						<el-select placeholder="请选择分配角色"    v-model="formVal.roleName">
 							<el-option :label="item.roleName" :value="item.roleName" v-for="(item,index) of rowsList"
 								:key="index" />
 						</el-select>
 					</el-form-item>
 					<el-form-item prop="createTime">
-						<el-date-picker size="large" v-model="formVal.createTime" type="datetimerange"
+						<el-date-picker    v-model="formVal.createTime" type="datetimerange"
 							format="YYYY/MM/DD" value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期"
 							end-placeholder="结束日期" align="right">
 						</el-date-picker>
@@ -49,8 +49,8 @@
 				</div>
 			</el-form>
 			<div class="_Btns">
-				<el-button type="primary" icon="Search" size="large" @click="search">搜索</el-button>
-				<el-button type="primary" @click="reset" size="large">重置</el-button>
+				<el-button type="primary" icon="Search"    @click="search">搜索</el-button>
+				<el-button type="primary" @click="reset"   >重置</el-button>
 			</div>
 		</el-drawer>
 	</div>
@@ -193,8 +193,7 @@
 	}
 
 	._input {
-		width: 300px;
-		height: 40px;
+		width: 200px;
 	}
 
 	._btn {
@@ -210,13 +209,7 @@
 		margin-bottom: 0px !important;
 	}
 
-	:deep(.el-tooltip__trigger) {
-		height: 40px !important;
-	}
-
-	:deep(.el-select .el-input .el-tooltip__trigger .el-input__wrapper) {
-		height: 40px !important;
-	}
+	
 
 	:deep(.el-form-item__content) {
 		margin-left: 0px !important;

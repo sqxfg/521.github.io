@@ -5,13 +5,13 @@
 			<el-form label-width="120px" :model="formVal" ref="formVal">
 				<div v-if="type=='isRegister'" class="_search">
 					<el-form-item prop="sex">
-						<el-select placeholder="请选择性别" v-model="formVal.sex" size="large">
+						<el-select placeholder="请选择性别" v-model="formVal.sex"  >
 							<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of sexList"
 								:key="index" />
 						</el-select>
 					</el-form-item>
 					<el-form-item prop="strId">
-						<el-select placeholder="请选择所属组织" size="large" v-model="formVal.strId">
+						<el-select placeholder="请选择所属组织"   v-model="formVal.strId">
 							<el-option :label="item.label" :value="item.id" v-for="(item,index) of treeList"
 								:key="index" />
 						</el-select>
@@ -19,13 +19,13 @@
 
 
 					<el-form-item prop="createTime">
-						<el-date-picker size="large" v-model="formVal.createTime" type="datetimerange"
+						<el-date-picker   v-model="formVal.createTime" type="daterange"
 							format="YYYY/MM/DD" value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期"
 							end-placeholder="结束日期" align="right">
 						</el-date-picker>
 					</el-form-item>
 					<el-form-item prop="status">
-						<el-select placeholder="请选择启/禁用状态" size="large" v-model="formVal.status">
+						<el-select placeholder="请选择启/禁用状态"   v-model="formVal.status">
 							<el-option label="启用" value="0" />
 							<el-option label="禁用" value="1" />
 						</el-select>
@@ -34,8 +34,8 @@
 
 			</el-form>
 			<div class="_Btns">
-				<el-button type="primary" size="large" @click="search" icon="Search">查询</el-button>
-				<el-button type="primary" size="large" @click="reset">重置</el-button>
+				<el-button type="primary"   @click="search" icon="Search">查询</el-button>
+				<el-button type="primary"   @click="reset">重置</el-button>
 			</div>
 		</el-drawer>
 	</div>
@@ -149,7 +149,6 @@
 
 	._input {
 		width: 300px;
-		height: 40px;
 	}
 
 	._btn {
@@ -168,13 +167,9 @@
 		margin-bottom: 0px !important;
 	}
 
-	:deep(.el-tooltip__trigger) {
-		height: 40px !important;
-	}
+	
 
-	:deep(.el-select .el-input .el-tooltip__trigger .el-input__wrapper) {
-		height: 40px !important;
-	}
+	
 
 	:deep(.el-form-item__content) {
 		margin-left: 0px !important;

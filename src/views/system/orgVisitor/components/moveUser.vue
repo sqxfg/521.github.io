@@ -125,7 +125,6 @@
 
 	._input {
 		width: 250px;
-		height: 40px;
 
 	}
 
@@ -143,8 +142,5 @@
 
 
 
-	:deep(.el-input__wrapper) {
-		height: 40px !important;
-		width: 250px;
-	}
+	
 </style>

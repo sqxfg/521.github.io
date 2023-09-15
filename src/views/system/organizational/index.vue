@@ -2,14 +2,15 @@
 	<div class="app-container">
 		<el-form label-width="120px" class="_form" @submit.native.prevent>
 			<el-form-item prop="orgName">
-				<el-input v-model="data.searchValue" placeholder="请输入单位名称/姓名/手机号" size="large" class="_input" @blur="searchVal" />
+				<el-input v-model="data.searchValue" placeholder="请输入单位名称/姓名/手机号"     class="_input" @blur="searchVal" />
 			</el-form-item>
 			
 			<!-- icon -->
 			<div class="_icon" @click="open">
-				<el-icon>
+				<el-button size="" type="primary" ><el-icon>
 					<Operation />
-				</el-icon>筛选
+				</el-icon>筛选</el-button>
+				
 			</div>
 
 			<div class="conditions" v-if="isShowCondition">已选择<span class="numColor">{{conditionNum}}</span> 个筛选条件
@@ -18,8 +19,8 @@
 				</el-icon>
 			</div>
 			<div class="btn_position">
-				<el-button size="large" type="primary" @click="exportList">导出列表</el-button>
-				<el-button size="large" type="primary" @click="addUser(' ','0')">添加单位</el-button>
+				<el-button size="" type="primary" @click="exportList">导出列表</el-button>
+				<el-button     type="primary" @click="addUser(' ','0')">添加单位</el-button>
 			</div>
 		</el-form>
 		
@@ -62,7 +63,7 @@
 						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
 						</el-button>
 						<el-dropdown>
-							<el-button size="small" type="primary" :text="true">更多</el-button>
+							<el-button size="small" type="primary" :text="true">• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
 									<el-dropdown-item v-if="scope.row.status==1" @click="NoUse(scope.row)">启用
@@ -70,7 +71,7 @@
 									<el-dropdown-item v-else @click="NoUse(scope.row)">禁用</el-dropdown-item>
 									<el-dropdown-item v-if="scope.row.status==1" @click="delect(scope.row)">删除
 									</el-dropdown-item>
-									<!-- <el-dropdown-item @click="changePassWord">重置密码</el-dropdown-item> -->
+									<el-dropdown-item @click="changePassWord(scope.row)">重置密码</el-dropdown-item>
 								</el-dropdown-menu>
 							</template>
 						</el-dropdown>
@@ -169,15 +170,17 @@
 				// 	isDelect: true,
 				// }
 			},
-			// changePassWord(val) {
-			// 	this.dialogVisible = true
-			// 	this.dialogData = {
-			// 		dialogTitle: "重置密码",
-			// 		dialogContent: `你确定要重置${val.userName}的账密码吗？重置后密码将修改为123456 `,
-			// 		btnContent: "重置密码",
-			// 		isChange: true
-			// 	}
-			// },
+			changePassWord(val) {
+				console.log(val,"？？");
+				this.dialogVisible = true
+				this.dialogData = {
+					dialogTitle: "重置密码",
+					dialogContent: `你确定要重置${val.orgName}的账密码吗？重置后密码将修改为123456 `,
+					btnContent: "重置密码",
+					isChange: true,
+					userId:val.userId
+				}
+			},
 			addUser(row, type) {
 				this.rightDrawer = true
 				this.type = type
@@ -260,8 +263,7 @@
 </style>
 <style scoped>
 	._input {
-		width: 300px;
-		height: 40px;
+		width: 200px;
 	}
 	.closeBtn {
 		width: 15px;

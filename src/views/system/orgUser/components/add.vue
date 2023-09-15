@@ -14,14 +14,14 @@
 			</el-form-item>
 
 			<el-form-item prop="RoleIds" label="※分配角色 : ">
-				<el-select placeholder="请选择分配的角色" v-model="formVal.RoleIds" @change="changeRole" multiple size="large">
+				<el-select placeholder="请选择分配的角色" v-model="formVal.RoleIds" @change="changeRole" multiple  >
 					<el-option :label="item.roleName" :value="item.roleId" v-for="(item,index) of rowsList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 			<!-- 等同院系年级班级 -->
 			<el-form-item prop="postIds" label="※分配数据权限 : ">
-				<el-cascader v-model="formVal.postIds" :options="tableData" collapse-tags :props="props" size="large"
+				<el-cascader v-model="formVal.postIds" :options="tableData" collapse-tags :props="props"   
 					@change="handleChange" clearable placeholder="请选择数据权限"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="attendantId" label="坐席工号 : " v-if="isAttendantId">
@@ -38,8 +38,8 @@
 			</el-form-item>
 		</el-form>
 		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel" size="large">取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')" size="large">保存</el-button>
+			<el-button type="primary" @click="cancel('formVal')" class=" cancel"  >取消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')"  >保存</el-button>
 		</div>
 	</el-drawer>
 </template>
@@ -327,7 +327,6 @@
 
 	._input {
 		width: 250px;
-		height: 40px;
 
 	}
 
