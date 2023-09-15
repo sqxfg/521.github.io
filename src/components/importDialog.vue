@@ -72,8 +72,10 @@ const {proxy} =getCurrentInstance()
 	  upload.value.open = false;
 	  upload.value.isUploading = false;
 	  proxy.$refs["uploadRef"].handleRemove(file);
-	  proxy.$alert("<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" + response.msg + "</div>", "导入结果", { dangerouslyUseHTMLString: true });
-	  //getList();
+	  proxy.$alert("<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" + response.msg + "</div>", "导入结果", { dangerouslyUseHTMLString: true }).then(()=>{
+		 handleClose();
+	  });
+	  //handleClose();
 	};
 	const handleClose=()=>{
 		emits('update:outerVisible',!outerVisible)
