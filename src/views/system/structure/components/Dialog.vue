@@ -1,5 +1,5 @@
 <template>
-	<el-dialog custom-class="custom-dialog-modal" v-model="isShow" :title="dialogData.dialogTitle" width="30%" @closed="beforeClose">
+	<el-dialog class="custom-dialog-modal" v-model="isShow" :title="dialogData.dialogTitle" width="30%" @closed="beforeClose">
 		<span>{{dialogData.dialogContent}}</span>
 		<template #footer>
 			<span class="dialog-footer">

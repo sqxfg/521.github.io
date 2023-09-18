@@ -6,14 +6,15 @@
 			</el-form-item>
 			<el-form-item style="margin-left: 30px;">
 				<el-select placeholder="请选择组织类型" v-model="data.typeName"  @change="searchVal">
-					<el-option label="请选择" value="" />
-					<el-option :label="item.typeName" :value="item.typeName" v-for="(item,index) of architectureList"
+					<el-option label="请选择" value="请选择" />
+					<el-option :label="item.typeName" v-show="item.typeName" :value="item.typeName" v-for="(item,index) of architectureList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 			<div class="btn_position">
-				<el-button class="" type="primary"     @click="add('','0')">添加组织</el-button>
-				<el-button class=" " type="primary"     @click="add('','3')">编辑组织类型</el-button>
+				<!-- v-hasPermi="['system:structure:add']" -->
+				<el-button class="" type="primary"     @click="add('','0')" >添加组织</el-button>
+				<el-button class=" " type="primary"     @click="add('','3')" >编辑组织类型</el-button>
 			</div>
 		</el-form>
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
@@ -43,11 +44,14 @@
 				
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="add(scope.row.strId,'2')">添加下级
+						<!-- v-hasPermi="['system:structure:add']" -->
+						<el-button size="small" type="primary" :text="true" @click="add(scope.row.strId,'2')" >添加下级
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="add(scope.row,'1')">编辑
+						<!-- v-hasPermi="['system:structure:edit']" -->
+						<el-button size="small" type="primary" :text="true" @click="add(scope.row,'1')" >编辑
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="delect(scope.row)">删除
+						<!-- v-hasPermi="['system:structure:remove']" -->
+						<el-button size="small" type="primary" :text="true" @click="delect(scope.row)" >删除 
 						</el-button>
 					</template>
 				</el-table-column>
@@ -148,6 +152,7 @@
 				data.orgId = getStorage("orgId")
 				getStructureTree(getStorage("orgId")).then(res => {
 					this.treeList = res.data
+					console.log(this.treeList,"？？");
 				})
 				getUserTree(data).then(res => {
 					this.userTreeList = res.data

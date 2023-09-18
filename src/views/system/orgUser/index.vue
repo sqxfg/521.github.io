@@ -18,6 +18,7 @@
 				</el-icon>
 			</div>
 			<div class="btn_position">
+				<!-- v-hasPermi="['system:orgUser:add']" -->
 				<el-button class="_btn" type="primary" @click="addUser('')"  >添加用户</el-button>
 			</div>
 		</el-form>
@@ -55,16 +56,18 @@
 			<el-table-column prop="createTime" label="创建时间" show-overflow-tooltip />
 			<el-table-column prop="remark" label="备注" show-overflow-tooltip />
 			<el-table-column label="操作" width="300">
-				<template #default="scope">
-					<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
+				<template #default="scope"> 
+				<!-- v-hasPermi="['system:orgUser:edit']" -->
+					<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')" >编辑
 					</el-button>
 					<el-button size="small" type="primary" v-if="scope.row.status==1" :text="true"
 						@click="NoUse(scope.row)">启用</el-button>
 					<el-button size="small" type="primary" v-else :text="true" @click="NoUse(scope.row)">禁用
 					</el-button>
 					<el-button size="small" type="primary" v-if="scope.row.status==1" :text="true"
-						@click="delect(scope.row)">删除
+						@click="delect(scope.row)" >删除
 					</el-button>
+					<!-- v-hasPermi="['system:orgUser:remove']" -->
 					<el-button size="small" type="primary" :text="true" @click="changePassWord(scope.row)">重置密码
 					</el-button>
 				</template>
@@ -167,10 +170,11 @@
 				this.dialogVisible = true
 				this.dialogData = {
 					dialogTitle: "重置密码",
-					dialogContent: `你确定要重置${val.userName}的账密码吗？重置后密码将修改为123456 `,
+					dialogContent: `你确定要重置${val.nickName}的账密码吗？重置后密码将修改为手机号后六位`,
 					btnContent: "重置密码",
 					isChange: true,
-					userId: val.userId
+					userId: val.userId,
+					pasWord:val.phonenumber
 				}
 			},
 			addUser(row, type) {
@@ -250,9 +254,7 @@
 		margin-top: 10px !important;
 	}
 
-	:deep(.el-dialog:not(.is-fullscreen)) {
-		margin-top: 30vh !important;
-	}
+	
 
 	.closeBtn {
 		width: 15px;

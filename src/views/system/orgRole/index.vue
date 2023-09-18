@@ -197,9 +197,7 @@
 		width: 40px !important;
 	}
 
-	:deep(.el-dialog:not(.is-fullscreen)) {
-		margin-top: 20vh !important;
-	}
+	
 
 	.closeBtn {
 		width: 15px;

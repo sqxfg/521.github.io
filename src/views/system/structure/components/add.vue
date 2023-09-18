@@ -141,12 +141,8 @@
 					addStructureType(data).then(res => {
 						if (res.code == "200") this.getArchitecture()
 					})
-
-
-					if (this.formVal.EidtVal.length == 20) {
-						this.isAdd = false
-						return false
-					}
+					console.log(this.formVal.EidtVal.length);
+				
 				}, 500)
 
 			},
@@ -219,6 +215,9 @@
 							this.$parent.getList()
 						}
 					}
+					setTimeout(()=>{
+						this.$parent.getTree()
+					},500)
 				});
 
 			},
@@ -231,7 +230,10 @@
 			getRow(val) {
 				this.$nextTick(() => {
 					if (this.type == '3') {
-						this.isAdd = true
+						console.log(this.formVal.EidtVal.length);
+						if(this.formVal.EidtVal.length==20||this.formVal.EidtVal.length>20){
+							this.isAdd=false
+						}
 					} else {
 						this.formVal.orgId = getStorage("orgId")
 						// 0 添加 1编辑 2下级 
@@ -263,6 +265,10 @@
 				structureType(data).then(res => {
 					this.$nextTick(() => {
 						this.formVal.EidtVal = res.data
+						if (this.formVal.EidtVal.length == 20) {
+							this.isAdd = false
+							return false
+						}
 					})
 				})
 			}

@@ -13,11 +13,11 @@
 					:disabled='isDisabled' type="textarea" />
 			</el-form-item>
 			<!-- ID回显  -->
-			<el-tree :data="treeList" show-checkbox node-key="id" ref="tree" :default-checked-keys="row.roleMenuId"
+			<el-tree :data="treeList" show-checkbox node-key="id" ref="tree" :default-checked-keys="roleMenuId"
 				>
 			</el-tree>
 		</el-form>
-		<div class="_btns">
+		<div class="_btns" v-if="type!=2">
 			<el-button type="primary" @click="cancel('formVal')" class=" cancel"  >取消</el-button>
 			<el-button type="primary" @click="submitForm('formVal')"  >保存</el-button>
 		</div>
@@ -43,6 +43,7 @@
 					remark: "",
 					menuIds: ""
 				},
+				roleMenuId:[],
 				rules: {
 					roleName: [{
 						required: true,
@@ -58,6 +59,7 @@
 				if (!this.row) {
 					this.$refs.formVal.resetFields();
 				}
+				this.$refs.tree.setCheckedKeys([])
 				this.getRow(this.row)
 			},
 			beforeClose() {
@@ -135,7 +137,8 @@
 			getRow(val) {
 				this.$nextTick(() => {
 					if (val && (this.type == "1" || this.type == "2")) {
-				
+						this.roleMenuId=this.row.roleMenuId
+						console.log(this.roleMenuId);
 						this.formVal = JSON.parse(JSON.stringify(val))
 					} else {
 						this.$refs.tree.setCheckedKeys([])

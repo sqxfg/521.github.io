@@ -50,8 +50,8 @@
 			<el-form-item prop="orgName" label="※单位名称 : ">
 				<el-input class="_inputWidth" v-model="formVal.orgName" placeholder="请输入单位名称"     />
 			</el-form-item>
-			<el-form-item prop="areaCode" label="※单位地址 : ">
-				<el-cascader placeholder="请选择单位地址" v-model="formVal.areaCode" :options="options" @change="handleChange"
+			<el-form-item prop="AreaCode" label="※单位地址 : ">
+				<el-cascader placeholder="请选择单位地址" v-model="formVal.AreaCode" :options="options" @change="handleChange"
 					   >
 				</el-cascader>
 			</el-form-item>
@@ -64,15 +64,15 @@
 				<el-input class="_inputWidth" v-model="formVal.introduce" placeholder="请大概描述您单位的简介" type="textarea"
 					    maxlength="50" />
 			</el-form-item>
-			<el-form-item prop="contractPeriod" label="※合同期限 : ">
+			<el-form-item prop="ContracrDate" label="※合同期限 : ">
 				<div style="width: 250px;">
-					<el-date-picker v-model="formVal.contractPeriod" type="daterange" range-separator="~"
+					<el-date-picker v-model="formVal.ContracrDate" type="daterange" range-separator="~"
 						format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间"    
 						end-placeholder="结束时间" placeholder="请选择合同期限(起止日期)" style="width: 100%;" />
 				</div>
 			</el-form-item>
-			<el-form-item prop="subordinateLimitation" label="是否开启附属单位管理 : ">
-				<el-switch v-model="formVal.subordinateLimitation"
+			<el-form-item prop="isOpen" label="是否开启附属单位管理 : ">
+				<el-switch v-model="formVal.isOpen"
 					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
 			</el-form-item>
 		</el-form>
@@ -120,12 +120,12 @@
 					orgName: "",
 					stage: "",
 					educational: "",
-					areaCode: "",
+					AreaCode: "",
 					areaRegion: "",
 					areaAddress: "",
 					introduce: "",
-					contractPeriod: "",
-					subordinateLimitation: true,
+					ContracrDate: "",
+					isOpen: true,
 
 				},
 				orgNatureVal: false, //教育阶段是否展示
@@ -143,9 +143,8 @@
 						validator: validateNickName,
 						trigger: 'blur'
 					}],
-					
 					phonenumber: [{
-						required: false,
+						required: true,
 						validator: validateTelNum,
 						trigger: 'blur'
 					}],
@@ -174,12 +173,12 @@
 						validator: validateOrgName,
 						trigger: 'change'
 					}],
-					areaCode: [{
+					AreaCode: [{
 						required: true,
 						validator: validateAddress,
 						trigger: 'change'
 					}],
-					contractPeriod: [{
+					ContracrDate: [{
 						required: true,
 						validator: validateContracrDate,
 						trigger: 'change'
@@ -200,6 +199,8 @@
 					this.orgNatureVal = true
 				} else {
 					this.orgNatureVal = false
+					this.stageVal = false
+					
 				}
 
 			},
@@ -249,9 +250,9 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
-						this.formVal.areaCode = this.formVal.areaCode.join("-")
+						this.formVal.areaCode = this.formVal.AreaCode.join("-")
 
-						if (this.formVal.subordinateLimitation) {
+						if (this.formVal.isOpen) {
 							this.formVal.subordinateLimitation = 0
 						} else {
 							this.formVal.subordinateLimitation = 1
@@ -263,9 +264,9 @@
 						user.roleIds = [localStorage.getItem("roleId")]
 						this.formVal.user = user
 						if (this.type == 1) {
-							if (this.formVal.contractPeriod.length > 1) {
-								this.formVal.contractPeriod = this.formVal.contractPeriod[0] + "~" + this.formVal
-									.contractPeriod[1]
+							if (this.formVal.ContracrDate.length > 1) {
+								this.formVal.contractPeriod = this.formVal.ContracrDate[0] + "~" + this.formVal
+									.ContracrDate[1]
 							}
 							editOrgAnizational(this.formVal).then(res => {
 								if (res.code == "200") {
@@ -278,8 +279,8 @@
 								}
 							})
 						} else {
-							this.formVal.contractPeriod = this.formVal.contractPeriod[0] + "~" +
-								this.formVal.contractPeriod[1]
+							this.formVal.contractPeriod = this.formVal.ContracrDate[0] + "~" +
+								this.formVal.ContracrDate[1]
 							orgAnizational(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
@@ -322,12 +323,12 @@
 				this.$nextTick(() => {
 					if (val && this.type == "1") {
 						this.formVal = JSON.parse(JSON.stringify(val))
-						this.formVal.areaCode = this.formVal.areaCode.split("-")
-						this.formVal.contractPeriod = this.formVal.contractPeriod.split("~")
+						this.formVal.AreaCode = this.formVal.areaCode.split("-")
+						this.formVal.ContracrDate = this.formVal.contractPeriod.split("~")
 						if (this.formVal.subordinateLimitation == "0") {
-							this.formVal.subordinateLimitation = true
+							this.formVal.isOpen = true
 						} else {
-							this.formVal.subordinateLimitation = false
+							this.formVal.isOpen = false
 						}
 						if (this.formVal.orgNature == '0') {
 							this.orgNatureVal = true

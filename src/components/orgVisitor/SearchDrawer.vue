@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<el-drawer modal-class="custom-drawer-modal el_tab_search" v-model="isShow" direction="ttb" :modal="true" class="_drawer"
+		<el-drawer modal-class=" el_tab_search" v-model="isShow" direction="ttb" :modal="true" class="_drawer"
 			size="20%" @closed="beforeClose">
 			<el-form label-width="120px" :model="formVal" ref="formVal">
 				<div v-if="type=='isRegister'" class="_search">

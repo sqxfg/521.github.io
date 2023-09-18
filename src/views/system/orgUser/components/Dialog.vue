@@ -1,5 +1,5 @@
 <template>
-	<el-dialog custom-class="custom-dialog-modal" v-model="isShow" :title="dialogData.dialogTitle" width="30%" @closed="beforeClose">
+	<el-dialog class="custom-dialog-modal" v-model="isShow" :title="dialogData.dialogTitle" width="30%" @closed="beforeClose">
 		<span>{{dialogData.dialogContent}}</span>
 		<template #footer>
 			<span class="">
@@ -31,7 +31,6 @@
 			},
 			//头部操作栏
 			submit() {
-				console.log(this.dialogData.isNo, "？？");
 
 				if (this.dialogData.isDelect) {
 					delectRoletUser(this.dialogData.userId).then(res => {
@@ -63,7 +62,7 @@
 					//重置密码
 					let data={
 						userId: this.dialogData.userId,
-						password:"123456"
+						password:this.dialogData.pasWord.substring(this.dialogData.pasWord.length-6)
 					}
 					resetPwd(data).then(res => {
 						if (res.code == "200") {

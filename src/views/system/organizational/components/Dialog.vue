@@ -59,9 +59,10 @@
 						}
 					})
 				}else if(this.dialogData.isChange){
+					
 					let data = {
 						userId: this.dialogData.userId,
-						password: "123456"
+						password: this.dialogData.pasWord.substring(this.dialogData.pasWord.length-6)
 					}
 					resetPwd(data).then(res => {
 						if (res.code == "200") {

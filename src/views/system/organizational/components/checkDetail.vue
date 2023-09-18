@@ -22,7 +22,7 @@
 			<UniversalTitle :Title="'单位信息'"></UniversalTitle>
 			<el-form label-width="100px" class="_everyForm" label-position="left">
 				<el-form-item label="单位性质 :">
-					<div v-for="(item ,index) in LabelList">
+					<div v-for="(item ,index) in natureList">
 						<div v-if="item.dictValue==detailRow.orgNature">
 							{{item.dictLabel}}
 						</div>
@@ -96,7 +96,7 @@
 		components: {
 			UniversalTitle,
 		},
-		props: ["checkDetail", "detailRow", "LabelList"],
+		props: ["checkDetail", "detailRow", "natureList"],
 		methods: {
 			beforeClose() {
 				this.$parent.checkDetail = false

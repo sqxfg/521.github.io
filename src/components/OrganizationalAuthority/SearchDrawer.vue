@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<el-drawer modal-class="custom-drawer-modal el_tab_search" v-model="isShow" direction="ttb" :modal="true" class="_drawer"
+		<el-drawer modal-class=" el_tab_search" v-model="isShow" direction="ttb" :modal="true" class="_drawer"
 			size="20%" @closed="beforeClose">
 			<el-form label-width="120px" :model="formVal" ref="formVal">
 				<div v-if="type=='isOrg'" class="_search">
@@ -76,6 +76,7 @@
 					roleName: "", //分配角色
 					createTime: "", //创建时间
 				},
+				areaRegion:"",
 				beginTime: "", //开始时间
 				endTime: "", //结束时间
 				conditionNum: "", //筛选条件个数
@@ -106,7 +107,7 @@
 						})
 					}
 				})
-				this.formVal.areaRegion = areaRegion.join("-")
+				this.areaRegion = areaRegion.join("-")
 			},
 			beforeClose() {
 				this.conditionNum = 0
@@ -142,7 +143,7 @@
 				}
 				if (this.type == 'isOrg') {
 					this.$parent.data.searchValue = this.formVal.searchValue
-					this.$parent.data.areaRegion = this.formVal.areaRegion
+					this.$parent.data.areaRegion = this.areaRegion
 					this.$parent.data.orgNature = this.formVal.orgNature
 					this.$parent.data.status = this.formVal.status
 				} else {

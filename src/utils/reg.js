@@ -56,6 +56,7 @@ export function validateNickName(rule, value, callback) {
 }
 //角色名称
 export function validateRoleName(rule, value, callback) {
+	
 	if (!value) {
 		callback(new Error('请输入角色名称'));
 	}else if(value.length>30){
@@ -76,7 +77,8 @@ export function validateUserName(rule, value, callback) {
 }
 //分配角色
 export function validateRole(rule, value, callback) {
-	if (!value) {
+	console.log(value,"???")
+	if (value.length<1) {
 		callback(new Error('请选择分配的角色'));
 	}
 	return callback();

@@ -16,8 +16,9 @@
 					<Close />
 				</el-icon>
 			</div>
-			<div class="btn_position">
-				<el-button class="_btn" type="primary"   @click="addUser('')">添加人员</el-button>
+			<div class="btn_position"> 
+			<!-- v-hasPermi="['system:orgVisitor:add']" -->
+				<el-button class="_btn" type="primary"   @click="addUser('')" >添加人员</el-button>
 				<el-dropdown style="margin-left: 12px;">
 					<el-button type="primary"  >
 						更多操作<el-icon class="el-icon--right">
@@ -87,7 +88,8 @@
 				</el-table-column>
 				<el-table-column label="操作" width="150">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
+						<!-- v-hasPermi="['system:orgVisitor:edit']" -->
+						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')" >编辑
 						</el-button>
 
 						<el-dropdown>
@@ -98,7 +100,8 @@
 									<el-dropdown-item v-if="scope.row.status=='1'" @click="NoUse(scope.row)">启用
 									</el-dropdown-item>
 									<el-dropdown-item v-else @click="NoUse(scope.row)">禁用</el-dropdown-item>
-									<el-dropdown-item v-if="scope.row.status=='1'" @click="delect(scope.row)">删除
+									<!-- v-hasPermi="['system:orgVisitor:remove']" -->
+									<el-dropdown-item v-if="scope.row.status=='1'" @click="delect(scope.row)" >删除
 									</el-dropdown-item>
 									<el-dropdown-item @click="changePassWord(scope.row,'')">重置密码</el-dropdown-item>
 								</el-dropdown-menu>
@@ -269,7 +272,7 @@
 						dialogContent: `你确定要重置${val.visitorName}的账密码吗？重置后密码将修改为123456 `,
 						btnContent: "重置密码",
 						visitorId: val.visitorId,
-						isChange: true
+						isChange: true,
 					}
 				}
 

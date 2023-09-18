@@ -2,7 +2,7 @@
 	<div class="app-container">
 		<el-form label-width="120px" class="_form" @submit.native.prevent>
 			<el-form-item prop="orgName">
-				<el-input v-model="data.searchValue" placeholder="请输入单位名称/姓名/手机号"     class="_input" @blur="searchVal" />
+				<el-input v-model="data.searchValue"  placeholder="请输入单位名称/姓名/手机号"     class="_input" @blur="searchVal" />
 			</el-form-item>
 			
 			<!-- icon -->
@@ -19,8 +19,9 @@
 				</el-icon>
 			</div>
 			<div class="btn_position">
-				<el-button size="" type="primary" @click="exportList">导出列表</el-button>
-				<el-button     type="primary" @click="addUser(' ','0')">添加单位</el-button>
+				<el-button  type="primary" @click="exportList">导出列表</el-button>
+				<!-- v-hasPermi="['system:organizational:add']" -->
+				<el-button  type="primary" @click="addUser(' ','0')" >添加单位</el-button>
 			</div>
 		</el-form>
 		
@@ -55,12 +56,14 @@
 				<el-table-column prop="userNum" label="单位人数" show-overflow-tooltip />
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row.orgId,'2')">
+						<!--  v-hasPermi="['system:organizational:add']" -->
+						<el-button size="small" type="primary" v-if="scope.row.status==0" :text="true" @click="addUser(scope.row.orgId,'2')">
 							添加下级
 						</el-button>
 						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">查看
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
+						<!-- v-hasPermi="['system:organizational:edit']" -->
+						<el-button size="small" type="primary" :text="true"  @click="addUser(scope.row,'1')">编辑
 						</el-button>
 						<el-dropdown>
 							<el-button size="small" type="primary" :text="true">• • •</el-button>
@@ -69,7 +72,8 @@
 									<el-dropdown-item v-if="scope.row.status==1" @click="NoUse(scope.row)">启用
 									</el-dropdown-item>
 									<el-dropdown-item v-else @click="NoUse(scope.row)">禁用</el-dropdown-item>
-									<el-dropdown-item v-if="scope.row.status==1" @click="delect(scope.row)">删除
+									<!-- v-hasPermi="['system:organizational:remove']" -->
+									<el-dropdown-item v-if="scope.row.status==1"  @click="delect(scope.row)">删除
 									</el-dropdown-item>
 									<el-dropdown-item @click="changePassWord(scope.row)">重置密码</el-dropdown-item>
 								</el-dropdown-menu>
@@ -171,14 +175,14 @@
 				// }
 			},
 			changePassWord(val) {
-				console.log(val,"？？");
 				this.dialogVisible = true
 				this.dialogData = {
 					dialogTitle: "重置密码",
-					dialogContent: `你确定要重置${val.orgName}的账密码吗？重置后密码将修改为123456 `,
+					dialogContent: `你确定要重置${val.orgName}的账号密码吗？重置后密码将修改为账号后六位`,
 					btnContent: "重置密码",
 					isChange: true,
-					userId:val.userId
+					userId:val.userId,
+					pasWord:val.phonenumber
 				}
 			},
 			addUser(row, type) {
