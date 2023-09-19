@@ -1,87 +1,91 @@
 <template>
 	<div class="login">
-		<div class="login-view">
-			<h3 class="title">心理生态云平台</h3>
-			<el-tabs v-model="activeName" class="demo-tabs" @tab-change="tabshandleClick">
+		<div class="login-view left-view">
+			<div class="left-view-list">
+				<h3 class="title">心理生态云平台</h3>
+				<el-tabs v-model="activeName" class="demo-tabs" @tab-change="tabshandleClick">
 				<el-tab-pane label="手机号登录" name="first">
-					<el-form ref="loginRefMobile" :rules="loginRulesMobile" :model="loginFormMobile" class="login-form">
-						<el-form-item prop="phonenumber" class="phone-view">
-							<el-select v-model="phoneCodeVal" class="m-2" placeholder="Select" size="large"
-								style="width: 80px;">
-								<el-option :value="+86" />
-							</el-select>
-							<el-input class="phone-ipt" v-model="loginFormMobile.phonenumber" type="text" size="large"
-								style="width: calc(100% - 80px);" auto-complete="off" placeholder="请输入手机号">
-								<template #prefix><svg-icon icon-class="phone"
-										class="el-input__icon input-icon" /></template>
-							</el-input>
-						</el-form-item>
-						<el-form-item>
-							<slider-vfc @statu="slide" />
-						</el-form-item>
-						<el-form-item>
-							<el-input class="phone-ipt" v-model="loginFormMobile.code" type="text" size="large"
-								style="width: calc(100% - 100px);" auto-complete="off" placeholder="请输入验证码">
-							</el-input>
-							<el-button @click="getCodeFun" class="codeBtn">{{btnCodeText}}</el-button>
-						</el-form-item>
-						<el-form-item>
-							<div class="agreeDiv">
-								<el-checkbox v-model="checked0"></el-checkbox>
-								<p class="agreeText">我已阅读并接收《道图心里用户服务协议》、《道图心理用户隐私协议》</p>
-
-							</div>
-
-						</el-form-item>
-						<el-form-item style="width:100%;">
-							<el-button :loading="loading" size="large" type="primary" style="width:100%;"
-								@click.prevent="mobileLogin">
-								<span v-if="!loading">登 录</span>
-								<span v-else>登 录 中...</span>
-							</el-button>
-						</el-form-item>
-					</el-form>
-				</el-tab-pane>
-
-				<el-tab-pane label="账号密码登录" name="second">
-					<el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form">
-						<el-form-item prop="username">
-							<el-input v-model="loginForm.username" type="text" size="large" auto-complete="off"
-								placeholder="请输入您的用户名或手机号">
-								<template #prefix><svg-icon icon-class="user"
-										class="el-input__icon input-icon" /></template>
-							</el-input>
-						</el-form-item>
-						<el-form-item prop="password">
-							<el-input v-model="loginForm.password" type="password" size="large" auto-complete="off"
-								placeholder="密码" @keyup.enter="handleLogin">
-								<template #prefix><svg-icon icon-class="password"
-										class="el-input__icon input-icon" /></template>
-							</el-input>
-						</el-form-item>
-						<el-form-item>
-							<slider-vfc @statu="slide" />
-						</el-form-item>
-						<el-form-item>
-							<div class="agreeDiv">
-								<el-checkbox v-model="checked0"></el-checkbox>
-								<p class="agreeText">我已阅读并接收《道图心里用户服务协议》、《道图心理用户隐私协议》</p>
-							</div>
-						</el-form-item>
-						<!-- <el-checkbox v-model="loginForm.rememberMe" style="margin:0px 0px 25px 0px;">记住密码</el-checkbox> -->
-						<el-form-item style="width:100%;">
-							<el-button :loading="loading" size="large" type="primary" style="width:100%;"
-								@click.prevent="handleLogin">
-								<span v-if="!loading">登 录</span>
-								<span v-else>登 录 中...</span>
-							</el-button>
-							<div style="float: right;" v-if="register">
-								<router-link class="link-type" :to="'/register'">立即注册</router-link>
-							</div>
-						</el-form-item>
-					</el-form>
-				</el-tab-pane>
-			</el-tabs>
+						<el-form ref="loginRefMobile" :rules="loginRulesMobile" :model="loginFormMobile" class="login-form">
+							<el-form-item prop="phonenumber" class="phone-view">
+								<el-select v-model="phoneCodeVal" class="m-2" placeholder="Select" size="large"
+									style="width: 80px;">
+									<el-option :value="+86" />
+								</el-select>
+								<el-input class="phone-ipt" v-model="loginFormMobile.phonenumber" type="text" size="large"
+									style="width: calc(100% - 80px);" auto-complete="off" placeholder="请输入手机号">
+									<template #prefix><svg-icon icon-class="phone"
+											class="el-input__icon input-icon" /></template>
+								</el-input>
+							</el-form-item>
+							<el-form-item>
+								<slider-vfc @statu="slide" />
+							</el-form-item>
+							<el-form-item>
+								<el-input class="phone-ipt" v-model="loginFormMobile.code" type="text" size="large"
+									style="width: calc(100% - 100px);" auto-complete="off" placeholder="请输入验证码">
+								</el-input>
+								<el-button @click="getCodeFun" class="codeBtn">{{btnCodeText}}</el-button>
+							</el-form-item>
+							<el-form-item>
+								<div class="agreeDiv">
+									<el-checkbox v-model="checked0"></el-checkbox>
+									<p class="agreeText">我已阅读并接收《道图心里用户服务协议》、《道图心理用户隐私协议》</p>
+				
+								</div>
+				
+							</el-form-item>
+							<el-form-item style="width:100%;">
+								<el-button :loading="loading" size="large" type="primary" style="width:100%;"
+									@click.prevent="mobileLogin">
+									<span v-if="!loading">马 上 登 录</span>
+									<span v-else>登 录 中...</span>
+								</el-button>
+							</el-form-item>
+						</el-form>
+					</el-tab-pane>
+				
+					<el-tab-pane label="账号密码登录" name="second">
+						<el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form">
+							<el-form-item prop="username">
+								<el-input v-model="loginForm.username" type="text" size="large" auto-complete="off"
+									placeholder="请输入您的用户名或手机号">
+									<template #prefix><svg-icon icon-class="user"
+											class="el-input__icon input-icon" /></template>
+								</el-input>
+							</el-form-item>
+							<el-form-item prop="password">
+								<el-input v-model="loginForm.password" type="password" size="large" auto-complete="off"
+									placeholder="密码" @keyup.enter="handleLogin">
+									<template #prefix><svg-icon icon-class="password"
+											class="el-input__icon input-icon" /></template>
+								</el-input>
+							</el-form-item>
+							<el-form-item>
+								<slider-vfc @statu="slide" />
+							</el-form-item>
+							<el-form-item>
+								<div class="agreeDiv">
+									<el-checkbox v-model="checked0"></el-checkbox>
+									<p class="agreeText">我已阅读并接收《道图心里用户服务协议》、《道图心理用户隐私协议》</p>
+								</div>
+							</el-form-item>
+							<!-- <el-checkbox v-model="loginForm.rememberMe" style="margin:0px 0px 25px 0px;">记住密码</el-checkbox> -->
+							<el-form-item style="width:100%;">
+								<el-button :loading="loading" size="large" type="primary" style="width:100%;"
+									@click.prevent="handleLogin">
+									<span v-if="!loading">马 上 登 录</span>
+									<span v-else>登 录 中...</span>
+								</el-button>
+								<div style="float: right;" v-if="register">
+									<router-link class="link-type" :to="'/register'">立即注册</router-link>
+								</div>
+							</el-form-item>
+						</el-form>
+					</el-tab-pane>
+				</el-tabs>
+			</div>
+			
+				
 			<!-- 弹窗-->
 			<el-dialog v-model="showDialog" title="提示" width="25%" align-center top="45%">
 				<span>请先同意《道图心里用户服务协议》、《道图心理用户隐私协议》</span>
@@ -99,6 +103,16 @@
 				<span>Copyright © 2018-2023 ruoyi.vip All Rights Reserved.</span>
 			</div>
 		</div>
+		<div class="right-view">
+			<div class="img-div">
+				<!-- <img style="width: 200px; height: 100px"  src="../assets/images/loginImage.png" /> -->
+				<el-image :src="imageUrl" fit="contain"></el-image>
+			</div>
+			<div class="tip-div">
+				<div class="tip-title">关于心理生态云平台的介绍</div>
+				<div class="tip-content">关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介绍关于心理生态云平台的介绍关于心理生态云平台的介绍关于心理生态云平台的介绍</div>
+			</div>
+		</div>
 	</div>
 </template>
 
@@ -111,12 +125,14 @@
 	import useUserStore from '@/store/modules/user'
 	import {ElMessage} from 'element-plus'
 	import {removeMenuRoute,removeMenuStatus} from "@/utils/auth"
-	const phoneCodeVal = "+86"
-	const userStore = useUserStore()
-	const router = useRouter();
+	import imageUrl from "../assets/images/loginImage.png";
 	const {
 		proxy
 	} = getCurrentInstance();
+	const phoneCodeVal = "+86"
+	const userStore = useUserStore()
+	const router = useRouter();
+	
 	const activeName = ref('first')
 	const checked0 = ref(false)
 	const showDialog = ref(false) //模态框显示状态
@@ -345,21 +361,84 @@
 	getCookie();
 </script>
 
-<style lang='scss' scoped>
+<style lang='scss' >
 	.login {
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		height: 100%;
-		background-image: url("../assets/images/login-background.jpg");
+		/* background-image: url("../assets/images/login-background.jpg"); */
 		background-size: cover;
+		
+		.left-view{
+			width: 45%;
+			.title {
+				margin: 0px auto 30px auto;
+				text-align: left;
+				color: #333;
+				font-size: 26px;
+				font-weight: 600;
+			}
+			
+			.left-view-list{
+				max-width: 450px;
+				margin:0 auto;
+				.el-tabs__item{
+					font-size: 16px;
+					.login-form{
+						
+					}
+				}
+			}
+			
+		}
+		.right-view{
+			width: 55%;
+			background-color: #3794FE;
+			height: 100%;
+			opacity: 0.6;
+			position: relative;
+			.img-div{
+				position: initial;
+				height: 100%;
+				width: 100%;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				
+				.el-image{
+					max-width: 550px;
+					margin-top: -15vh;
+					min-width: 200px;
+					width: 50%;
+				}
+			}
+			.tip-div{
+				position: absolute;
+				bottom: 6vh;
+				width:100%;
+				
+				.tip-title{
+					font-size: 24px;
+					color: #fff;
+					font-weight: 600;
+					text-align: center;
+					padding: 5vh 0;
+				}
+				.tip-content{
+					width: 80%;
+					margin: 0 auto;
+					font-size: 14px;
+					color: #fff;
+					text-align: center;
+					line-height: 30px;
+					letter-spacing: 1px;
+				}
+			}
+		}
 	}
 
-	.title {
-		margin: 0px auto 30px auto;
-		text-align: center;
-		color: #707070;
-	}
+	
 
 	.agreeDiv {
 		display: flex;
@@ -372,6 +451,7 @@
 			width: calc(100% - 20px);
 			margin: 0 10px;
 			line-height: 20px;
+			color: #74798C;
 		}
 	}
 
