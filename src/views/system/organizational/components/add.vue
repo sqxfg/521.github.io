@@ -126,7 +126,6 @@
 					introduce: "",
 					ContracrDate: "",
 					isOpen: true,
-
 				},
 				orgNatureVal: false, //教育阶段是否展示
 				stageVal: false,
@@ -202,7 +201,7 @@
 					this.stageVal = false
 					
 				}
-
+				this.formVal.stage=""
 			},
 			changeStage(e) {
 				let obj = this.changeVal(this.stageList, e)

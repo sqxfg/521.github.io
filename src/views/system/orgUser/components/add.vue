@@ -25,7 +25,7 @@
 				<el-cascader v-model="formVal.postIds" :options="tableData" collapse-tags :props="props"
 					@change="handleChange" clearable placeholder="请选择数据权限"></el-cascader>
 			</el-form-item>
-			<el-form-item prop="attendantId" label="坐席工号 : " v-if="isAttendantId">
+			<el-form-item prop="attendantId" label="※坐席工号 : " v-if="isAttendantId">
 				<el-input v-model="formVal.attendantId" placeholder="请输入坐席工号" class="_input" />
 			</el-form-item>
 
@@ -212,7 +212,7 @@
 								}
 							})
 						} else {
-
+							
 							RoletUser(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
@@ -241,7 +241,6 @@
 				this.$nextTick(() => {
 					if (val && this.type == "1") {
 						this.formVal = JSON.parse(JSON.stringify(val))
-						console.log(this.formVal);
 						let roleIdArr = []
 						if (this.formVal.roles.length > 0) {
 							this.formVal.roles.forEach(item => {
