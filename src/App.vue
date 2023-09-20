@@ -1,11 +1,14 @@
 <template>
-  <router-view />
+  <router-view :key="key"/>
 </template>
 
 <script setup>
 import useSettingsStore from '@/store/modules/settings'
 import { handleThemeStyle } from '@/utils/theme'
-
+const route = useRoute();
+const key = computed(() => {
+  return route.path + Math.random();
+});
 onMounted(() => {
   nextTick(() => {
     // 初始化主题样式
