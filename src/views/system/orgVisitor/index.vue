@@ -196,23 +196,33 @@
 			//单选操作
 			selectVal(rows, row) {
 				let selected = rows.length && rows.indexOf(row) !== -1
+				let tableCheckedVal=this.tableCheckedVal
 				if (selected == true) {
 					// 如果没有row的ID就添加
-					if (this.tableCheckedVal.indexOf(row.roleId) < 0) {
-						this.tableCheckedVal.push(row.roleId)
+					if (tableCheckedVal.indexOf(row.visitorId) < 0) {
+						tableCheckedVal.push(row.visitorId)
 					}
 				} else {
 					// 如果有row的ID就删除
-					if (this.tableCheckedVal.indexOf(row.roleId) > -1) {
-						this.tableCheckedVal.splice(this.tableCheckedVal.indexOf(row.roleId), 1)
+					console.log(row.visitorId);
+					if (tableCheckedVal.indexOf(row.visitorId) > -1) {
+						tableCheckedVal.splice(tableCheckedVal.indexOf(row.visitorId), 1)
 					}
+					this.tableCheckedVal=tableCheckedVal
+					console.log(this.tableCheckedVal,"单选");
 				}
 			},
 			//全选
 			getSelectAllVal(val) {
-				val.forEach(item => {
-					this.tableCheckedVal.push(item.roleId)
-				})
+				if(val.length>0){
+					val.forEach(item => {
+						this.tableCheckedVal.push(item.visitorId)
+					})
+				}else{
+					this.tableCheckedVal=[]
+				}
+				
+				console.log(this.tableCheckedVal,"全选");
 			},
 			//序号Index 翻页递增  currentPage 当前页, pagesize 当前页显示条数
 			indexMethod(index) {
@@ -359,7 +369,7 @@
 					this.$nextTick(() => {
 						this.tableData.forEach((item, index) => {
 							this.tableCheckedVal.forEach((p, j) => {
-								if (item.roleId == p) {
+								if (item.visitorId == p) {
 									this.$refs.TABLE.toggleRowSelection(item,
 										true); //这步操作是让  页面显示选中的数据
 								}

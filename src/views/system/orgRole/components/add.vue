@@ -59,6 +59,9 @@
 				if (!this.row) {
 					this.$refs.formVal.resetFields();
 				}
+				if(this.type=='2'){
+					this.isDisabled=true
+				}
 				this.$refs.tree.setCheckedKeys([])
 				this.getRow(this.row)
 			},

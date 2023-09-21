@@ -186,6 +186,7 @@
 				}
 			},
 			addUser(row, type) {
+				
 				this.rightDrawer = true
 				this.type = type
 				this.row = row
