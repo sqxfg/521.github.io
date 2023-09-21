@@ -15,18 +15,21 @@
 										</app-link>
 									</div>
 									<div class="leader-list-rt">
-										<div v-for="(child,i) in route.children" :key="i" class="leader-item-div">
-											<template v-if="route.alwaysShow && !child.hidden" >
-												<app-link v-if="child.meta && child.pathTo"  @click="firstFun(route)" :to="child.pathTo">
-													<!-- <a :href="child.pathTo" v-if="child.meta && child.pathTo" @click="firstFun(route)" target="_top"> -->
-													<div class="class111" >
-														<!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> -->
-														<p>{{child.meta.title}}</p>
-													</div>
-													<!-- </a> -->
-												</app-link>
-											</template>
-										</div>
+										<template v-for="(child,i) in route.children" :key="i">
+											<div  class="leader-item-div" v-if="!child.hidden">
+												<template v-if="route.alwaysShow" >
+													<app-link v-if="child.meta && child.pathTo"  @click="firstFun(route)" :to="child.pathTo">
+														<!-- <a :href="child.pathTo" v-if="child.meta && child.pathTo" @click="firstFun(route)" target="_top"> -->
+														<div class="class111" >
+															<!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> -->
+															<p>{{child.meta.title}}</p>
+														</div>
+														<!-- </a> -->
+													</app-link>
+												</template>
+											</div>
+										</template>
+										
 									</div>
 								</div>
 							</template>
