@@ -15,7 +15,8 @@
 				<!--:background-color="sideTheme.sliderBg"  sideTheme.textColor-->
 				<el-scrollbar :class="sideTheme.class" wrap-class="scrollbar-wrapper">
 					<el-menu 
-						:default-active="activeMenu" :collapse="isCollapse" 
+						:default-active="activeMenu" 
+						:collapse="isCollapse" 
 						@open="openMenu"  
 						@select="handleSelect" 
 						@close="CloseEvent" 
@@ -66,7 +67,6 @@
 	const permissionStore = usePermissionStore()
 	const sidebarRouters = computed(() => permissionStore.sidebarRouters);
 	const defaultRoutes = computed(() => permissionStore.defaultRoutes);
-	console.log(sidebarRouters.value,"11111---sidebarRouters",defaultRoutes)
 	const showLogo = computed(() => settingsStore.sidebarLogo);
 	const sidebarSo = computed(() => appStore.sidebar)
 	const emit = defineEmits()
@@ -147,7 +147,7 @@
 	}
 </script>
 <style>
-	 .el-overlay{
+	 .sidebar-div .el-overlay{
 		top:50px !important;
 	}
 </style>
