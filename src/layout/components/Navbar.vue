@@ -1,8 +1,28 @@
 <template>
   <div class="navbar" :style="{ backgroundColor:sideTheme.sliderBg}">
-    <hamburger id="hamburger-container"  :is-active="appStore.sidebar.opened" class="hamburger-container" @toggleClick="toggleSideBar" />
-    <breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-if="!settingsStore.topNav" />
-    <top-nav id="topmenu-container" class="topmenu-container" v-if="settingsStore.topNav" />
+    <div class="left-menu">
+	  <div class="orgModel" v-if="!adminStatus">
+		 <el-dropdown @command="handleCommandOrg" trigger="click">
+		     <span  :style="{ color:sideTheme.bgColor}" style="font-size: 17px;">
+		       {{orgName}}
+		     </span>
+		     <template #dropdown>
+		       <el-dropdown-menu>
+		         <el-dropdown-item command="a">单位信息</el-dropdown-item>
+				 <app-link to="/user/profile">
+				   <el-dropdown-item command="b">切换账号</el-dropdown-item>
+				</app-link>
+				<app-link to="/user/profile">
+				  <el-dropdown-item command="c">切换角色</el-dropdown-item>
+				</app-link>
+		       </el-dropdown-menu>
+		     </template>
+		   </el-dropdown>
+	  </div>
+	  <hamburger id="hamburger-container"  :is-active="appStore.sidebar.opened" class="hamburger-container" @toggleClick="toggleSideBar" />
+	  <breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-if="!settingsStore.topNav" />
+	  <top-nav id="topmenu-container" class="topmenu-container" v-if="settingsStore.topNav" />
+    </div>
     <div class="right-menu">
       <template v-if="appStore.device !== 'mobile'">
         <header-search id="header-search" class="right-menu-item" :style="{ color:sideTheme.textColor}" />
@@ -64,7 +84,7 @@ import useUserStore from '@/store/modules/user'
 import useSettingsStore from '@/store/modules/settings'
 import AppLink from './Sidebar/Link.vue'
 import variables from '@/assets/styles/variables.module.scss'
-import  { removeMenuRoute,removeMenuStatus } from "@/utils/auth.js"
+import  {getStorage, removeMenuRoute,removeMenuStatus } from "@/utils/auth.js"
 const appStore = useAppStore()
 const userStore = useUserStore()
 const settingsStore = useSettingsStore()
@@ -74,6 +94,12 @@ let sliderObj={
 	textColor:'',
 	bgColor:''
 }
+const orgName=computed(()=>{
+	if(getStorage("orgName")){
+		return getStorage("orgName")
+	}
+})
+const adminStatus=computed(()=>userStore.adminStatus)
 const sideTheme = computed(() => {
 	switch (settingsStore.sideTheme){
 		case "theme-dark":
@@ -101,6 +127,9 @@ const sideTheme = computed(() => {
 });
 function toggleSideBar() {
   appStore.toggleSideBar()
+}
+function handleCommandOrg(command){
+	
 }
 
 function handleCommand(command) {
@@ -143,7 +172,8 @@ function setLayout() {
   position: relative;
   background: #fff;
   box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
-
+  display: flex;
+  justify-content: space-between;
   .hamburger-container {
     line-height: 46px;
     height: 100%;
@@ -170,7 +200,14 @@ function setLayout() {
     display: inline-block;
     vertical-align: top;
   }
-
+  .left-menu{
+	  display: flex;
+	  align-items: center;
+	  padding-left: 20px;
+	  .orgModel{
+		  display: flex;
+	  }
+  }
   .right-menu {
     float: right;
     height: 100%;
