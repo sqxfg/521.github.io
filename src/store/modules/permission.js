@@ -93,8 +93,10 @@ const usePermissionStore = defineStore(
 									elc.pathTo=elc.path;
 								}else{
 									elc.pathTo=item.path+'/'+el.path+'/'+elc.path;
+									
 								}
 							})
+							el.pathTo=item.path+'/'+el.path+'/'+el.children[0].path;
 						}
 					})
 				}
