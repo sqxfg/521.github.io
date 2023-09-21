@@ -11,6 +11,8 @@ const useUserStore = defineStore(
       avatar: '',
       roles: [],
       permissions: [],
+	  adminStatus:'',
+	  organInfo:{}
     }),
     actions: {
       // 登录
@@ -53,6 +55,14 @@ const useUserStore = defineStore(
 			setStorage("orgId",user.orgId)
 			setStorage("orgNature",user.org.orgNature)
 			setStorage("userName",user.userName)
+			if(res.orgList && res.orgList.length){
+				setStorage("orgName",res.orgList[0].orgName)
+				res.orgList.forEach((item,index)=>{
+					if(item.orgId==getStorage("orgId")){
+						this.organInfo=item;
+					}
+				})
+			}
             if (res.roles && res.roles.length > 0) { // 验证返回的roles是否是一个非空数组
               this.roles = res.roles
               this.permissions = res.permissions
@@ -61,7 +71,7 @@ const useUserStore = defineStore(
             }
             this.name = user.userName
             this.avatar = avatar;
-			
+			this.adminStatus=user.admin
             resolve(res)
           }).catch(error => {
             reject(error)
