@@ -254,15 +254,15 @@
 		display: flex;
 		width: 100%;
 		flex-wrap: wrap;
-
+		justify-content: space-between;
 
 		.leader-list {
-			width: 49%;
+			width: calc(50% - 7.5px);
 			display: flex;
 			background-color: #ECF4FF;
 			margin-top: 15px;
-			max-height: 135px;
-			height: 135px;
+			min-height: 90px;
+			//height: 110px;
 			justify-content: space-between;
 
 			.leader-list-lf {
@@ -279,12 +279,17 @@
 				flex-wrap: wrap;
 				justify-content: flex-start;
 				align-items: center;
+				padding:8px 0;
 				.leader-item-div {
 					padding: 5px;
 					display: flex;
 					align-items: center;
 					justify-content: center;
 					height: 35px;
+				}
+				.leader-item-div:hover{
+					color: #666;
+					
 				}
 			}
 
