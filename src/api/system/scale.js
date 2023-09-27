@@ -348,3 +348,126 @@ export function getRemdBindScaleList(query){
 	})
 }
 /*  推荐量表维护  接口 ========================================== 结束  */
+
+/*    趣味量表   接口  ==========================================开始 */
+	export function interesttestList(query){
+		return request({
+		  url: '/system/interesttest/list',
+		  method: 'get',
+		  params: query
+		})
+	}
+	// 趣味量表添加
+	export function addInteresttest(data) {
+	  return request({
+	    url: '/system/interesttest',
+	    method: 'post',
+	    data: data
+	  })
+	}
+	// 趣味量表修改
+	export function updateInteresttest(data) {
+	  return request({
+	    url: '/system/interesttest',
+	    method: 'put',
+	    data: data
+	  })
+	}
+	// 趣味量表删除
+	export function delInteresttest(id) {
+	  return request({
+	    url: '/system/interesttest/'+id,
+	    method: 'delete'
+	  })
+	}
+	
+/*  趣味量表 题目选项  列表 */	
+	export function getTestTopicList(query){
+		return request({
+		  url: '/system/interesttest/getTestTopicList',
+		  method: 'get',
+		  params: query
+		})
+	}
+/* 趣味量表   子选项列表    修改   /interesttest/editInterestingTopic */	
+
+export function editInterestingTopic(data) {
+	  return request({
+	    url: '/system/interesttest/editInterestingTopic',
+	    method: 'post',
+	    data: data
+	  })
+	}
+
+/*  答案选项下列表 //interesttest/getTestScoreListNoPage */
+	export function getTestAnswerSelectList(query){
+		return request({
+		  url: '/system/interesttest/getTestScoreListNoPage',
+		  method: 'get',
+		  params: query
+		})
+	}
+	/* 查询 题目列表的下拉选 /interesttest/getTestTopicListNoPage */
+	export function getTestTopicSelectList(query){
+		return request({
+		  url: '/system/interesttest/getTestTopicListNoPage',
+		  method: 'get',
+		  params: query
+		})
+	}
+	/* 新增趣味量表题目 /interesttest/addInterestingTopic */
+	export function addInterestingTopic(data) {
+	  return request({
+	    url: '/system/interesttest/addInterestingTopic',
+	    method: 'post',
+	    data: data
+	  })
+	}
+	/*新增趣味量表-保存结果分析 /interesttest/addTestScore */
+	export function addTestScore(data) {
+	  return request({
+	    url: '/system/interesttest/addTestScore',
+	    method: 'post',
+	    data: data
+	  })
+	}
+	/* 删除  趣味测评的题目  和跳题/interesttest/deleteInterestingTopic/{ids} */
+	export function deleteInterestingTopic(ids) {
+	  return request({
+	    url: '/system/interesttest/deleteInterestingTopic/'+ids,
+	    method: 'delete'
+	  })
+	}
+	/* 跳题   结果管理  获取列表 */
+	export function getTestScoreList(query){
+		return request({
+		  url: '/system/interesttest/getTestScoreList',
+		  method: 'get',
+		  params: query
+		})
+	}
+	/* 跳题   结果管理  列表 删除*/
+	export function deleteTestScore(id) {
+	  return request({
+	    url: '/system/interesttest/deleteTestScore/'+id,
+	    method: 'delete'
+	  })
+	}
+	/*跳题   结果管理  列表 修改 /interesttest/editTestScore */
+	export function editTestScore(data) {
+	  return request({
+	    url: '/system/interesttest/editTestScore',
+	    method: 'put',
+	    data: data
+	  })
+	}
+	/* 跳题   修改    获取行数据数据 */
+	export function getInterestingTopicById(query){
+		return  request({
+			url: '/system/interesttest/getInterestingTopicById',
+			method: 'get',
+			params: query
+		})
+	}
+	
+/*    趣味量表   接口  ==========================================结束 */
