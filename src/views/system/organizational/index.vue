@@ -1,30 +1,49 @@
 <template>
 	<div class="app-container">
-		<el-form label-width="120px" class="_form" @submit.native.prevent>
-			<el-form-item prop="orgName">
-				<el-input v-model="data.searchValue"  placeholder="请输入单位名称/姓名/手机号"     class="_input" @blur="searchVal" />
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+			label-width="68px">
+			<el-form-item prop="searchValue">
+				<el-input v-model="queryParams.searchValue" placeholder="请输入单位名称/姓名/手机号" class="_input" />
 			</el-form-item>
-			
-			<!-- icon -->
-			<div class="_icon" @click="open">
-				<el-button size="" type="primary" ><el-icon>
-					<Operation />
-				</el-icon>筛选</el-button>
-				
-			</div>
+			<el-form-item prop="orgNature">
+				<el-select placeholder="请选择单位性质" v-model="queryParams.orgNature">
+					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of natureList"
+						:key="index" />
+				</el-select>
+			</el-form-item>
 
-			<div class="conditions" v-if="isShowCondition">已选择<span class="numColor">{{conditionNum}}</span> 个筛选条件
-				<el-icon @click="closeBtn()">
-					<Close />
-				</el-icon>
-			</div>
-			<div class="btn_position">
-				<el-button  type="primary" @click="exportList">导出列表</el-button>
-				<!-- v-hasPermi="['system:organizational:add']" -->
-				<el-button  type="primary" @click="addUser(' ','0')" >添加单位</el-button>
-			</div>
+			<el-form-item prop="address">
+				<el-cascader placeholder="请选择单位地址" v-model="queryParams.address" :options="options"
+					@change="handleChange">
+				</el-cascader>
+			</el-form-item>
+			<el-form-item prop="createTime">
+				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD"
+					value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期"
+					align="right">
+				</el-date-picker>
+			</el-form-item>
+			<el-form-item prop="status">
+				<el-select placeholder="请选择启/停用状态" v-model="queryParams.status">
+					<el-option label="启用" value="0" />
+					<el-option label="停用" value="1" />
+				</el-select>
+			</el-form-item>
+			<el-form-item>
+				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
+				<el-button icon="refresh" @click="reset">重置</el-button>
+			</el-form-item>
 		</el-form>
-		
+		<el-row :gutter="10" class="mb8">
+			<el-col :span="1.5"> 
+				<el-button type="primary" plain @click="addUser(' ','0')" >添加单位</el-button>
+			</el-col>
+			<el-col :span="1.5">
+				<el-button type="warning" plain @click="exportList">导出列表</el-button>
+			</el-col>
+
+			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+		</el-row>
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
 				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
@@ -57,13 +76,14 @@
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
 						<!--  v-hasPermi="['system:organizational:add']" -->
-						<el-button size="small" type="primary" v-if="scope.row.status==0" :text="true" @click="addUser(scope.row.orgId,'2')">
+						<el-button size="small" type="primary" v-if="scope.row.status==0" :text="true"
+							@click="addUser(scope.row.orgId,'2')">
 							添加下级
 						</el-button>
 						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">查看
 						</el-button>
 						<!-- v-hasPermi="['system:organizational:edit']" -->
-						<el-button size="small" type="primary" :text="true"  @click="addUser(scope.row,'1')">编辑
+						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
 						</el-button>
 						<el-dropdown>
 							<el-button size="small" type="primary" :text="true">• • •</el-button>
@@ -73,7 +93,7 @@
 									</el-dropdown-item>
 									<el-dropdown-item v-else @click="NoUse(scope.row)">禁用</el-dropdown-item>
 									<!-- v-hasPermi="['system:organizational:remove']" -->
-									<el-dropdown-item v-if="scope.row.status==1"  @click="delect(scope.row)">删除
+									<el-dropdown-item v-if="scope.row.status==1" @click="delect(scope.row)">删除
 									</el-dropdown-item>
 									<el-dropdown-item @click="changePassWord(scope.row)">重置密码</el-dropdown-item>
 								</el-dropdown-menu>
@@ -90,17 +110,13 @@
 		</checkDetail>
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
-		
-		<!-- 点击ICON -->
-		<SearchDrawer @getCondition="getCondition($event)" :natureList="natureList" :drawer="drawer" :type="'isOrg'"
-			ref="SearchDrawer">
-		</SearchDrawer>
+
+
 	</div>
 </template>
 
 <script>
-	import SearchDrawer from "@/components/OrganizationalAuthority/SearchDrawer"
-
+	import city from "@/assets/city/code.json"
 	import addUser from "./components/add"
 	import checkDetail from "./components/checkDetail"
 	import Dialog from "./components/Dialog"
@@ -114,16 +130,20 @@
 		data() {
 
 			return {
-				data: {
+				options: city,
+				showSearch: true,
+				queryParams: {
 					orgName: "",
 					pageNum: 1,
 					pageSize: 10,
 					orgNature: "",
-					contractPeriod: "",
 					areaCode: [],
 					status: "",
-					searchValue: ""
+					searchValue: "",
+					address: "",
+					areaRegion:""
 				}, //列表接口数据
+				createTime:"",
 				isNo: false,
 				dialogVisible: false,
 				drawer: false, //筛选是否弹出
@@ -134,7 +154,6 @@
 				dialogData: {}, //对话框内容
 				type: "", //右侧弹出框标题
 				checkDetail: false,
-				searchValue: "",
 				loading: true,
 				natureList: [],
 				row: "",
@@ -143,13 +162,25 @@
 			};
 		},
 		components: {
-			SearchDrawer,
 			checkDetail,
 			addUser,
 			Dialog
 		},
 		methods: {
-			searchVal() {
+			search() {
+				if (this.createTime) {
+					this.beginTime = this.createTime[0]
+					this.endTime = this.createTime[1]
+					this.dateRange[0] = this.beginTime
+					this.dateRange[1] = this.endTime
+				}
+				this.getList()
+			},
+			reset() {
+				this.$refs.queryForm.resetFields()
+				this.queryParams.areaRegion=""
+				this.dateRange = []
+				this.createTime = ""
 				this.getList()
 			},
 			//列表操作栏
@@ -181,12 +212,12 @@
 					dialogContent: `你确定要重置${val.orgName}的账号密码吗？重置后密码将修改为账号后六位`,
 					btnContent: "重置密码",
 					isChange: true,
-					userId:val.userId,
-					pasWord:val.phonenumber
+					userId: val.userId,
+					pasWord: val.phonenumber
 				}
 			},
 			addUser(row, type) {
-				
+
 				this.rightDrawer = true
 				this.type = type
 				this.row = row
@@ -219,16 +250,6 @@
 				}
 
 			},
-			closeBtn() {
-				this.$refs.SearchDrawer.reset()
-				this.conditionNum = 0
-				this.isShowCondition = false
-			},
-			open() {
-				this.drawer = !this.drawer;
-			},
-			
-			
 			//点击导出
 			exportList() {
 				this.dialogVisible = true
@@ -239,14 +260,32 @@
 				}
 
 			},
-			//接收子组件
-			getCondition(data) {
-				this.isShowCondition = data[1]
-				this.conditionNum = data[0]
+			handleChange(value) {
+				let areaRegion = []
+				this.options.forEach(item => {
+					if (value[0] == item.value) {
+						areaRegion.push(item.label)
+					}
+					if (value[1]) {
+						item.children.forEach(ITEM => {
+							if (value[1] == ITEM.value) {
+								areaRegion.push(ITEM.label)
+							}
+							if (value[2]) {
+								ITEM.children.forEach(P => {
+									if (value[2] == P.value) {
+										areaRegion.push(P.label)
+									}
+								})
+							}
+						})
+					}
+				})
+				this.queryParams.areaRegion = areaRegion.join("-")
 			},
 			getList() {
 				this.loading = true
-				getOrganizational(this.addDateRange(this.data, this.dateRange)).then(res => {
+				getOrganizational(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.data
 					setTimeout(() => {
 						this.loading = false
@@ -270,6 +309,7 @@
 	._input {
 		width: 200px;
 	}
+
 	.closeBtn {
 		width: 15px;
 		height: 15px;

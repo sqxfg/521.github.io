@@ -191,7 +191,6 @@
 			UniversalTitle,
 		},
 		methods: {
-
 			changeOrgNature(e) {
 				let obj = this.changeVal(this.natureList, e)
 				if (obj.dictValue == 0) {

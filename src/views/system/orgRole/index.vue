@@ -1,18 +1,27 @@
 <template>
 	<div class="app-container">
-		<el-form label-width="120px" class="_form" @submit.native.prevent>
-			<el-form-item>
-				<el-input v-model="data.roleName" placeholder="请输入角色名称"   @blur="searchVal" />
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+			label-width="68px">
+			<el-form-item prop="roleName">
+				<el-input v-model="queryParams.roleName" placeholder="请输入角色名称" />
 			</el-form-item>
-			<div class="btn_position">
-				<el-button class="_btn" type="primary" @click="addOrg('')"  >新增角色</el-button>
-			</div>
+			<el-form-item>
+				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
+				<el-button icon="refresh" @click="reset">重置</el-button>
+			</el-form-item>
+
 		</el-form>
+		<el-row :gutter="10" class="mb8">
+			<el-col :span="1.5">
+				<el-button class="_btn" plain type="primary" @click="addOrg('')">新增角色</el-button>
+			</el-col>
+			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+		</el-row>
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="roleId"
-				ref="tableData" border stripe > 
-			
+				ref="tableData" border stripe>
+
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
 				<el-table-column prop="roleName" label="角色名称" show-overflow-tooltip />
@@ -28,8 +37,10 @@
 				<el-table-column prop="remark" label="备注" show-overflow-tooltip />
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="addOrg(scope.row,'2')">查看</el-button>
-						<el-button size="small" type="primary" :text="true" @click="addOrg(scope.row,'1')" v-if="scope.row.roleId!='121'">编辑
+						<el-button size="small" type="primary" :text="true" @click="addOrg(scope.row,'2')">查看
+						</el-button>
+						<el-button size="small" type="primary" :text="true" @click="addOrg(scope.row,'1')"
+							v-if="scope.row.roleId!='121'">编辑
 						</el-button>
 						<el-button size="small" type="primary" :text="true" @click="delect(scope.row)">删除
 						</el-button>
@@ -37,14 +48,13 @@
 				</el-table-column>
 			</el-table>
 		</div>
-		<el-pagination class="_pagination" @size-change="handleSizeChange" @current-change="handleCurrentChange"
-			:current-page="data.pageNum" :page-sizes="[10, 100, 200, 300]" background :page-size="data.pageSize"
-			layout="total, sizes, prev, pager, next, jumper" :total="total">
-		</el-pagination>
+		<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+			v-model:limit="queryParams.pageSize" @pagination="getList" />
 		<addUser :rightDrawer="rightDrawer" :treeList="treeList" :row="row" :type="type" ref="addUser"></addUser>
 		<!-- 关联账号弹出框 -->
 		<el-dialog title="关联账号" v-model="showDialogNum" width="30%">
-			<el-table :data="userList" style="width: 100%; margin-bottom: 20px" row-key="id" border stripe height="300px">
+			<el-table :data="userList" style="width: 100%; margin-bottom: 20px" row-key="id" border stripe
+				height="300px">
 				<el-table-column prop="nickName" label="姓名" show-overflow-tooltip width="150" />
 				<el-table-column prop="userName" label="用户名" show-overflow-tooltip width="150" />
 				<el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip />
@@ -52,7 +62,7 @@
 			<span>共计关联了{{userList.length}}个账号</span>
 			<template #footer>
 				<span class="">
-					<el-button type="primary" @click="understand"  >
+					<el-button type="primary" @click="understand">
 						知道了
 					</el-button>
 				</span>
@@ -72,13 +82,14 @@
 	export default {
 		data() {
 			return {
+				showSearch:true,
 				userList: [
 
 				],
 				showDialogNum: false,
 				dialogVisible: false,
 				tableData: [],
-				data: {
+				queryParams: {
 					pageNum: 1,
 					pageSize: 10,
 					searchValue: "",
@@ -92,7 +103,7 @@
 				treeList: "",
 				row: "",
 				type: "",
-				
+
 			};
 		},
 		components: {
@@ -101,7 +112,13 @@
 			addUser
 		},
 		methods: {
-		
+			search() {
+				this.getList()
+			},
+			reset() {
+				this.$refs.queryForm.resetFields()
+				this.getList()
+			},
 			//关联账号弹出框
 			understand() {
 				this.showDialogNum = false
@@ -112,17 +129,9 @@
 			},
 			// 表格序号
 			indexMethod(index) {
-				return (this.data.pageNum - 1) * this.data.pageSize + index + 1;
+				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
-			//分页页码发生变化
-			handleCurrentChange(val) {
-				this.data.pageNum = val
-				this.getList()
-			},
-			handleSizeChange(val) {
-				this.data.pageSize = val
-				this.getList()
-			},
+
 			searchVal() {
 				this.getList()
 			},
@@ -150,25 +159,23 @@
 			},
 
 			addOrg(row, type) {
-				
+
 				this.rightDrawer = true
 				this.type = type
 				this.row = row
 			},
 
-			goDetail() {
-				console.log("查看");
-			},
+			
 
 			getList() {
 				this.loading = true
-				getOrgRole(this.addDateRange(this.data, this.dateRange)).then(res => {
+				getOrgRole(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
-					
+
 
 				})
 			},
@@ -197,7 +204,7 @@
 		width: 40px !important;
 	}
 
-	
+
 
 	.closeBtn {
 		width: 15px;
@@ -225,7 +232,7 @@
 		align-items: center;
 	}
 
-	
+
 
 	:deep(.asterisk-left) {
 		margin-top: 10px !important;
@@ -246,7 +253,7 @@
 
 
 
-	
+
 	.btn_position {
 		position: absolute;
 		right: 4%;
@@ -259,7 +266,7 @@
 		align-items: center;
 	}
 
-	
+
 
 	:deep(.el-form-item__content) {
 		margin-left: 0px !important;
