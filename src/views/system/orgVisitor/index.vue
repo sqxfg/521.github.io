@@ -1,26 +1,45 @@
 <template>
 	<div class="app-container">
-		<el-form label-width="120px" class="_form" @submit.native.prevent>
-			<el-form-item>
-				<el-input v-model="data.searchValue" placeholder="请输入账号/姓名"  @blur="searchVal" />
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+			label-width="68px">
+			<el-form-item prop="searchValue">
+				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" />
 			</el-form-item>
-			<!-- icon -->
-			<div class="_icon" @click="open">
-				<el-button size="" type="primary" ><el-icon>
-					<Operation />
-				</el-icon>筛选</el-button>
-				
-			</div>
-			<div class="conditions" v-if="isShowCondition">已选择<span class="numColor">{{conditionNum}}</span> 个筛选条件
-				<el-icon @click="closeBtn()">
-					<Close />
-				</el-icon>
-			</div>
-			<div class="btn_position"> 
-			<!-- v-hasPermi="['system:orgVisitor:add']" -->
-				<el-button class="_btn" type="primary"   @click="addUser('')" >添加人员</el-button>
+			<el-form-item prop="sex">
+				<el-select placeholder="请选择性别" v-model="queryParams.sex">
+					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of sexList"
+						:key="index" />
+				</el-select>
+			</el-form-item>
+			<el-form-item prop="strId">
+				<el-select placeholder="请选择所属组织" v-model="queryParams.strId">
+					<el-option :label="item.label" :value="item.id" v-for="(item,index) of treeList" :key="index" />
+				</el-select>
+			</el-form-item>
+			<el-form-item prop="createTime">
+				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
+					range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
+				</el-date-picker>
+			</el-form-item>
+			<el-form-item prop="status">
+				<el-select placeholder="请选择启/停用状态" v-model="queryParams.status">
+					<el-option label="启用" value="0" />
+					<el-option label="停用" value="1" />
+				</el-select>
+			</el-form-item>
+			<el-form-item>
+				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
+				<el-button icon="refresh" @click="reset">重置</el-button>
+			</el-form-item>
+
+		</el-form>
+		<el-row :gutter="10" class="mb8">
+			<el-col :span="1.5">
+				<el-button class="_btn" type="primary" plain @click="addUser('')">添加人员</el-button>
+			</el-col>
+			<el-col :span="1.5">
 				<el-dropdown style="margin-left: 12px;">
-					<el-button type="primary"  >
+					<el-button type="warning" plain>
 						更多操作<el-icon class="el-icon--right">
 							<arrow-down />
 						</el-icon>
@@ -31,19 +50,19 @@
 							<el-dropdown-item>数据导出</el-dropdown-item>
 							<el-dropdown-item @click="delect('',true)">批量删除</el-dropdown-item>
 							<el-dropdown-item>批量人员转移</el-dropdown-item>
-							<el-dropdown-item @click="NoUse('',true)">批量禁用</el-dropdown-item>
+							<el-dropdown-item @click="NoUse('',true)">批量停用</el-dropdown-item>
 							<el-dropdown-item @click="changePassWord('',true)">批量重置密码</el-dropdown-item>
 						</el-dropdown-menu>
 					</template>
 				</el-dropdown>
-			</div>
-		</el-form>
+			</el-col>
+
+			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+		</el-row>
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 		<!-- 点击ICON -->
-		<SearchDrawer @getCondition="getCondition($event)" :sexList="sexList" :drawer="drawer" :treeList="treeList"
-			:type="'isRegister'" ref="SearchDrawer">
-		</SearchDrawer>
+
 		<div>
 			<el-table v-loading="loading" :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="id" border
 				stripe ref="TABLE" reserve-selection="true" @select-all="getSelectAllVal" @select="selectVal">
@@ -82,14 +101,14 @@
 							启用
 						</div>
 						<div v-else>
-							禁用
+							停用
 						</div>
 					</template>
 				</el-table-column>
 				<el-table-column label="操作" width="150">
 					<template #default="scope">
 						<!-- v-hasPermi="['system:orgVisitor:edit']" -->
-						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')" >编辑
+						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
 						</el-button>
 
 						<el-dropdown>
@@ -99,9 +118,9 @@
 									<el-dropdown-item @click="moveUser(scope.row.strId)">人员转移</el-dropdown-item>
 									<el-dropdown-item v-if="scope.row.status=='1'" @click="NoUse(scope.row)">启用
 									</el-dropdown-item>
-									<el-dropdown-item v-else @click="NoUse(scope.row)">禁用</el-dropdown-item>
+									<el-dropdown-item v-else @click="NoUse(scope.row)">停用</el-dropdown-item>
 									<!-- v-hasPermi="['system:orgVisitor:remove']" -->
-									<el-dropdown-item v-if="scope.row.status=='1'" @click="delect(scope.row)" >删除
+									<el-dropdown-item v-if="scope.row.status=='1'" @click="delect(scope.row)">删除
 									</el-dropdown-item>
 									<el-dropdown-item @click="changePassWord(scope.row,'')">重置密码</el-dropdown-item>
 								</el-dropdown-menu>
@@ -112,10 +131,9 @@
 
 				</el-table-column>
 			</el-table>
-			<el-pagination class="_pagination" @size-change="handleSizeChange" @current-change="handleCurrentChange"
-				:current-page="data.pageNum" :page-sizes="[10, 100, 200, 300]" background :page-size="data.pageSize"
-				layout="total, sizes, prev, pager, next, jumper" :total="total">
-			</el-pagination>
+			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+				v-model:limit="queryParams.pageSize" @pagination="getList" />
+
 		</div>
 		<addUser :rightDrawer="rightDrawer" :type="type" ref="addUser" :sexList="sexList" :treeList="treeList"
 			:row="row"></addUser>
@@ -126,7 +144,6 @@
 </template>
 
 <script>
-	import SearchDrawer from "@/components/orgVisitor/SearchDrawer"
 	import addUser from "./components/add"
 	// import moveUser from "./components/moveUser"
 	// import checkDetail from "./components/checkDetail"
@@ -145,8 +162,8 @@
 	export default {
 		data() {
 			return {
-				data: {
-					pageNum: "",
+				showSearch: true,
+				queryParams: {
 					pageSize: "",
 					searchValue: "",
 					pageNum: 1,
@@ -155,14 +172,13 @@
 					status: "",
 					strId: "",
 				}, //列表接口数据
+				createTime: "",
 				isNo: false,
 				isShowMore: false,
 				dialogVisible: false,
-				drawer: false, //筛选是否弹出
 				tableData: [],
 				rightDrawer: false,
 				moveUserShow: false,
-				isShowCondition: "",
 				conditionNum: "",
 				dialogData: {}, //对话框内容
 				checkDetail: false,
@@ -178,7 +194,6 @@
 			};
 		},
 		components: {
-			SearchDrawer,
 			// checkDetail,
 			addUser,
 			Dialog,
@@ -186,7 +201,19 @@
 			checkVisitor
 		},
 		methods: {
-			searchVal() {
+			search() {
+				if (this.createTime) {
+					this.beginTime = this.createTime[0]
+					this.endTime = this.createTime[1]
+					this.dateRange[0] = this.beginTime
+					this.dateRange[1] = this.endTime
+				}
+				this.getList()
+			},
+			reset() {
+				this.$refs.queryForm.resetFields()
+				this.dateRange = []
+				this.createTime = ""
 				this.getList()
 			},
 			moveUser(id) {
@@ -196,7 +223,7 @@
 			//单选操作
 			selectVal(rows, row) {
 				let selected = rows.length && rows.indexOf(row) !== -1
-				let tableCheckedVal=this.tableCheckedVal
+				let tableCheckedVal = this.tableCheckedVal
 				if (selected == true) {
 					// 如果没有row的ID就添加
 					if (tableCheckedVal.indexOf(row.visitorId) < 0) {
@@ -204,40 +231,31 @@
 					}
 				} else {
 					// 如果有row的ID就删除
-					console.log(row.visitorId);
+
 					if (tableCheckedVal.indexOf(row.visitorId) > -1) {
 						tableCheckedVal.splice(tableCheckedVal.indexOf(row.visitorId), 1)
 					}
-					this.tableCheckedVal=tableCheckedVal
-					console.log(this.tableCheckedVal,"单选");
+					this.tableCheckedVal = tableCheckedVal
+
 				}
 			},
 			//全选
 			getSelectAllVal(val) {
-				if(val.length>0){
+				if (val.length > 0) {
 					val.forEach(item => {
 						this.tableCheckedVal.push(item.visitorId)
 					})
-				}else{
-					this.tableCheckedVal=[]
+				} else {
+					this.tableCheckedVal = []
 				}
-				
-				console.log(this.tableCheckedVal,"全选");
+
+
 			},
 			//序号Index 翻页递增  currentPage 当前页, pagesize 当前页显示条数
 			indexMethod(index) {
-				return (this.data.pageNum - 1) * this.data.pageSize + index + 1;
+				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
 
-			//分页页码发生变化
-			handleCurrentChange(val) {
-				this.data.pageNum = val
-				this.getList()
-			},
-			handleSizeChange(val) {
-				this.data.pageSize = val
-				this.getList()
-			},
 			//列表操作栏
 			delect(val, isBatch) {
 				this.dialogVisible = true
@@ -303,9 +321,9 @@
 				if (isBatch) {
 					if (true) {
 						this.dialogData = {
-							dialogTitle: "禁用账号",
-							dialogContent: `你已选择${this.tableCheckedVal.length}个账号，是否要禁用这些人员的账号数据？禁用后将不可再登录该系统   `,
-							btnContent: "禁用"
+							dialogTitle: "停用账号",
+							dialogContent: `你已选择${this.tableCheckedVal.length}个账号，是否要停用这些人员的账号数据？停用后将不可再登录该系统   `,
+							btnContent: "停用"
 						}
 						return false
 					}
@@ -313,16 +331,16 @@
 				} else {
 					if (val.status == 0) {
 						this.dialogData = {
-							dialogTitle: "禁用账号",
-							dialogContent: `你确定要禁用${val.visitorName}的账号吗？   `,
-							btnContent: "禁用",
+							dialogTitle: "停用账号",
+							dialogContent: `你确定要停用${val.visitorName}的账号吗？   `,
+							btnContent: "停用",
 							isNo: true,
 							visitorId: val.visitorId,
 							status: 1,
 						}
 						return false
 					}
-					
+
 					this.dialogData = {
 						dialogTitle: "启用账号",
 						dialogContent: `你确定要启用${val.visitorName}的账号吗？  `,
@@ -334,14 +352,7 @@
 
 				}
 			},
-			closeBtn() {
-				this.$refs.SearchDrawer.reset()
-				this.conditionNum = 0
-				this.isShowCondition = false
-			},
-			open() {
-				this.drawer = !this.drawer;
-			},
+
 			//点击导出
 			exportList() {
 				this.dialogVisible = true
@@ -352,14 +363,10 @@
 				}
 
 			},
-			//接收子组件
-			getCondition(data) {
-				this.isShowCondition = data[1]
-				this.conditionNum = data[0]
-			},
+
 			getList() {
 				this.loading = true
-				getOrgVisitor(this.addDateRange(this.data, this.dateRange)).then(res => {
+				getOrgVisitor(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
 					setTimeout(() => {
@@ -444,7 +451,7 @@
 
 
 
-	
+
 
 	.btn_position {
 		position: absolute;
