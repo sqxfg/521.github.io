@@ -160,4 +160,10 @@ watch(() => props.modelValue, (v) => {
 .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="monospace"]::before {
   content: "等宽字体";
 }
+.ql-snow .ql-picker.ql-header{
+width: 70px;	
+}
+.ql-snow .ql-picker.ql-size {
+	width: 70px;	
+}
 </style>
