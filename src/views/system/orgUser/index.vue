@@ -91,6 +91,7 @@
 	import Dialog from "./components/Dialog"
 	import {
 		getListUser,
+		getRoletUser
 	} from "@/api/system/orgUser";
 	export default {
 		data() {
@@ -132,10 +133,9 @@
 		methods: {
 			search() {
 				if (this.createTime) {
-					this.beginTime = this.createTime[0]
-					this.endTime = this.createTime[1]
-					this.dateRange[0] = this.beginTime
-					this.dateRange[1] = this.endTime
+					
+					this.dateRange[0] = this.createTime[0]
+					this.dateRange[1] = this.createTime[1]
 				}
 				this.getList()
 			},
@@ -228,6 +228,10 @@
 		},
 		mounted() {
 			this.getList()
+			getRoletUser().then(res => {
+				this.rowsList = res.data
+				this.$parent.rowsList = res.data
+			})
 		}
 
 	};

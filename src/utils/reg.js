@@ -1,4 +1,40 @@
 // 校验规则
+//评价内容
+export function validateDescribe (rule, value, callback) {
+	if (!value) {
+		callback(new Error('请输入评价描述'));
+	}
+	return callback();
+}
+//数据来源
+export function validateSource (rule, value, callback) {
+	if (!value) {
+		callback(new Error('请选择数据来源'));
+	}
+	return callback();
+}
+//预警程度
+export function validateWarning (rule, value, callback) {
+	if (!value) {
+		callback(new Error('请选择预警程度'));
+	}
+	return callback();
+}
+//人员
+export function validatePersonnel (rule, value, callback) {
+	if (!value) {
+		callback(new Error('请选择人员'));
+	}
+	return callback();
+}
+//咨询维度
+export function validateDimension (rule, value, callback) {
+	if (value.length<1) {
+		callback(new Error('请选择维度'));
+	}
+	return callback();
+}
+
 //身份证
 export function validateIdNumber (rule, value, callback) {
 	
@@ -77,7 +113,6 @@ export function validateUserName(rule, value, callback) {
 }
 //分配角色
 export function validateRole(rule, value, callback) {
-	console.log(value,"???")
 	if (value.length<1) {
 		callback(new Error('请选择分配的角色'));
 	}
@@ -85,7 +120,6 @@ export function validateRole(rule, value, callback) {
 };
 //数据权限
 export function validateDataPower(rule, value, callback) {
-	console.log(value);
 	if (!value) {
 		callback(new Error('请选择数据权限'));
 	}
