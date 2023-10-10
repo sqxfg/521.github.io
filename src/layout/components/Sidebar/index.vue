@@ -116,7 +116,7 @@
 		background-color: #fff;
 	}
 	.class150{
-		width: 150px;
+		width: 180px;
 	}
 	.class0{
 		width: 0px;
