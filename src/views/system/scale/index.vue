@@ -1,6 +1,6 @@
 <template>
 	<div class="app-container">
-		<el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
+		<el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px"  @submit.native.prevent>
 			<el-form-item  prop="name">
 				<el-input v-model="queryParams.name" placeholder="请输入量表名称" clearable 
 					@keyup.enter="handleQuery"   style="width: 200px"/>
@@ -20,9 +20,13 @@
 				<el-button type="danger" plain  
 					@click="handleDelete" v-hasPermi="['system:scale:remove']">删除</el-button>
 			</el-col>
-			<el-col :span="1.5">
+			<!-- <el-col :span="1.5">
 				<el-button type="warning" plain  @click="handleExport"
 					v-hasPermi="['system:scale:export']">导出</el-button>
+			</el-col> -->
+			<el-col :span="1.5">
+				<el-button type="warning" plain  @click="handleImport"
+					v-hasPermi="['system:scale:export']">导入量表</el-button>
 			</el-col>
 		</el-row>
 		<el-row>
@@ -60,7 +64,7 @@
 					<el-button  type='primary' link  @click="handleUpdate(scope.row)"
 						>修改</el-button>
 					
-					<el-button  type='primary' class="custom-btn-more" link  @click="handleMore(scope.row)">
+					<el-button  type='primary' class="custom-btn-more" link  >
 						<el-popover effect="light" trigger="click"
 							 placement="left" width="90px"
 							 popper-style="text-align:center;min-width:90px;">
@@ -93,7 +97,7 @@
 		</el-row>	
 		<!-- 添加或修改心理量表管理对话框 -->
 		<el-drawer :title="title" v-model="open" size="600px" modal-class="custom-drawer-modal" >
-			<el-form ref="form" class="addScaleForm"  :model="form"   label-width="140px">
+			<el-form ref="form" class="addScaleForm"  :model="form" :rules="addformRules"  label-width="140px">
 				<el-form-item label="量表名称" required  prop="name">
 					<el-input v-model="form.name"  placeholder="请输入量表名称" />
 				</el-form-item>
@@ -158,19 +162,50 @@
 				<el-button @click="cancel">取 消</el-button>
 			</div>
 		</el-drawer>
+		<importDialog v-if="openImportDialog" 
+			v-model:outerVisible="openImportDialog"
+			ref="ImportDialogRef"
+			:action="actionUrl"
+			:downLoadUrl="downLoadUrl"
+			@childEvent="getList"
+			:upload="uploadData" :BtnText="importTitle">
+		</importDialog>
 	</div>
 </template>
 
 <script>
-	import {listScale,getScale,delScale,addScale,updateScale,getLabelList} from "@/api/system/scale";
+	import {listScale,getScale,delScale,addScale,updateScale,getLabelList} from "@/api/system/scale"
+	import importDialog from "@/components/importDialog"
+	import {getToken} from "@/utils/auth"
 	export default {
 		name: "Scale",
+		components:{
+			importDialog
+		},
 		data() {
 			return {
 				labelList: [], //量表标签列表
 				labelVal:'',//label选择框
 				// 遮罩层
 				loading: true,
+				openImportDialog:false,
+				importTitle:"导入量表",
+				uploadData:{
+					// 是否显示弹出层（用户导入）
+					open: false,
+					// 弹出层标题（用户导入）
+					title: "",
+					// 是否禁用上传
+					isUploading: false,
+					// 是否更新已经存在的用户数据
+					updateSupport: 0,
+					// 设置上传的请求头部
+					headers: { Authorization: "Bearer " + getToken() },
+					// 上传的地址
+					url: import.meta.env.VITE_APP_BASE_API + "/system/scale/importData"
+				},
+				actionUrl:import.meta.env.VITE_APP_BASE_API + "/system/scale/importData",
+				downLoadUrl:"system/scale/importTemplate",//模板下载地址
 				// 选中数组
 				ids: [],
 				// 非单个禁用
@@ -196,7 +231,18 @@
 				// 表单参数
 				form: {},
 				// 表单校验
-				rules: {}
+				addformRules: {
+					name: [{ required: true, message: "不能为空", trigger: "blur" }],
+					labelId: [{ required: true, message: "不能为空", trigger: "blur" }],
+					instruction: [{ required: true, message: "不能为空", trigger: "blur" }],
+					introduce: [{ required: true, message: "不能为空", trigger: "blur" }],
+					readingnotes: [{ required: true, message: "不能为空", trigger: "blur" }],
+					scaleexplain: [{ required: true, message: "不能为空", trigger: "blur" }],
+					minage: [{ required: true, message: "不能为空", trigger: "blur" }],
+					maxage: [{ required: true, message: "不能为空", trigger: "blur" }],
+					scorenum: [{ required: true, message: "不能为空", trigger: "blur" }],
+					scaletype: [{ required: true, message: "不能为空", trigger: "blur" }],
+				}
 			};
 		},
 		created() {
@@ -204,6 +250,9 @@
 			this.getLabelList()
 		},
 		methods: {
+			/* handleChangeChild(outerVisible){
+				this.getList();
+			}, */
 			/** 查询心理量表管理列表 */
 			getList() {
 				this.$nextTick(() => {
@@ -347,6 +396,10 @@
 					this.getList();
 					this.$modal.msgSuccess("删除成功");
 				}).catch(() => {});
+			},
+			/* 导入按钮操作 */
+			handleImport(){
+				this.openImportDialog=true;
 			},
 			/** 导出按钮操作 */
 			handleExport() {
