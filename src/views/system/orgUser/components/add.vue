@@ -139,10 +139,8 @@
 					this.formVal.postIds = ""
 				}
 
-				console.log(this.formVal.postIds);
 			},
 			changeRole(e) {
-				console.log(e, "？");
 				var obj = []
 				this.rowsList.forEach(item => {
 					e.forEach(p => {
@@ -308,10 +306,7 @@
 			getStructure(this.data).then(res => {
 				this.tableData = res.data
 				this.change(this.tableData)
-				console.log(this.tableData);
 			})
-
-
 		}
 
 	}
