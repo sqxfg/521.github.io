@@ -31,7 +31,7 @@
 		     v-model:limit="queryParams.pageSize"
 		     @pagination="getList"
 		  />
-		  <el-drawer :title="title" v-model="open" size="500px" modal-class="custom-drawer-modal">
+		<el-drawer :title="title" v-model="open" size="500px" modal-class="custom-drawer-modal">
 		  	<el-form ref="form" :model="addform"  label-width="80px">
 		  		<el-form-item label="标签名称" prop="name">
 		  			<el-input v-model="addform.name" placeholder="请输入标签名称" />
@@ -44,7 +44,7 @@
 				</el-button>
 				<el-button @click="cancel">取 消</el-button>
 			</div>
-			</el-drawer>
+		</el-drawer>
 			<bind-scale 
 				v-if="opening.value"
 				v-model:opening="opening.value"
