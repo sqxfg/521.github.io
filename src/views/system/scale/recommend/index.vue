@@ -22,8 +22,8 @@
 			</el-col>
 		</el-row>
 		<el-row>
-		<el-table v-loading="loading" :data="scaleList" @selection-change="handleSelectionChange">
-			<el-table-column type="selection" width="55" align="center" />
+		<el-table v-loading="loading" :data="scaleList" @selection-change="handleSelectionChange" :row-key="getRowKeys">
+			<el-table-column type="selection" width="55" align="center" :reserve-selection="true" />
 			<!-- <el-table-column label="" align="center" hidden prop="id" /> -->
 			<el-table-column label="量表名称" align="center" prop="name" />
 			<el-table-column label="单位性质" align="center" prop="orgnatureLabel" >
@@ -155,6 +155,9 @@
 					this.total = response.total;
 					this.loading = false;
 				});
+			},
+			getRowKeys(row){
+				return row.id
 			},
 			getDicts(){
 				getDicts("org_nature").then(res=>{

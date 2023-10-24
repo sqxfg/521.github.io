@@ -30,8 +30,8 @@
 			</el-col>
 		</el-row>
 		<el-row>
-		<el-table v-loading="loading" :data="scaleList" @selection-change="handleSelectionChange">
-			<el-table-column type="selection" width="55" align="center" />
+		<el-table v-loading="loading" :data="scaleList" @selection-change="handleSelectionChange" :row-key="getRowKeys">
+			<el-table-column type="selection" width="55" align="center"  :reserve-selection="true"/>
 			<!-- <el-table-column label="" align="center" hidden prop="id" /> -->
 			<el-table-column label="量表名称" align="center" prop="name" />
 			<el-table-column label="量表标签" align="center" prop="labelName" />
@@ -253,6 +253,9 @@
 			/* handleChangeChild(outerVisible){
 				this.getList();
 			}, */
+			getRowKeys(row){
+				return row.id
+			},
 			/** 查询心理量表管理列表 */
 			getList() {
 				this.$nextTick(() => {
@@ -342,7 +345,7 @@
 			/* 查看详情按钮 */
 			handleLook(row){
 				const tableId = row.id;
-				this.$router.push({ path: "scaleInfo", query: { pageNum: this.queryParams.pageNum,id:tableId } });
+				this.$router.push({ path: "scaleInfo", query: {pageNum: this.queryParams.pageNum,id:tableId} });
 			},
 			/** 新增按钮操作 */
 			handleAdd() {
