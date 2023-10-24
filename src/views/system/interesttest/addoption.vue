@@ -21,9 +21,8 @@
 
 <script setup>
 	import {getTestTopicList} from "@/api/system/scale.js"
-	import testoptionList from"./testoptionsList.vue"
+	import testoptionList from "./testoptionsList"
 	import ResultsManager from "./ResultsManager"
-	import scoreStatistics from "./scoreStatistics"
 	const { proxy } = getCurrentInstance();
 	const props=defineProps({
 		open:{

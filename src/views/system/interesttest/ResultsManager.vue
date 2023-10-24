@@ -43,7 +43,7 @@
 	 />
 	 <!-- 添加子题目-->
 	 <el-drawer :title="title" v-model="open" @close="handleClose" size="550px" modal-class="custom-drawer-modal">
-		<el-form ref="formAdd" :model="addform" :rules="addrules" class="el-form" label-width="100px">
+		<el-form ref="addformRef" :model="addform" :rules="addrules" class="el-form" label-width="100px">
 			<el-form-item label="答案顺序:" prop="resultOrder" required >
 				<el-input v-model="addform.resultOrder" placeholder="请输入答案顺序" clearable />
 			</el-form-item>
@@ -159,10 +159,10 @@
 			analyse:undefined,
 			id:undefined,
 		}
-		proxy.resetForm("formAdd");
+		proxy.resetForm("addformRef");
 	}
 	const submitForm=()=>{
-		proxy.$refs["formAdd"].validate(valid => {
+		proxy.$refs["addformRef"].validate(valid => {
 			if(valid){
 				if(!addform.value.id){
 					addTestScore(addform.value).then(res=>{

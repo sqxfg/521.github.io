@@ -96,9 +96,8 @@
 <script setup>
 	import {interesttestList,addInteresttest,updateInteresttest,delInteresttest} from "@/api/system/scale"
 	import { getToken } from "@/utils/auth";
-import { watchEffect } from "vue";
-	import { reactive } from "vue";
-	import addoption from "./addoption"
+	import { watchEffect, reactive} from "vue";
+	import addoption from "./addoption.vue"
 	const { proxy } = getCurrentInstance();
 	const {test_type}=proxy.useDict("test_type")
 	console.log(test_type)
