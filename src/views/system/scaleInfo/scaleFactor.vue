@@ -62,9 +62,9 @@
 		<!-- 导入弹出框 -->
 		<el-dialog v-model="outerVisible" title="导入因子" style="margin-top: 20vh!important;width: 550px;">
 		    <template #default>
-				<div>导入说明：</div>
-				<p>1.先下载模板文档</p>
-				<p>2.编辑填写量表因子信息后再导入模板</p>
+				<div class="tipsTitle">导入说明：</div>
+				<p class="tipsText">1.先下载模板文档</p>
+				<p class="tipsText">2.编辑填写量表因子信息后再导入模板</p>
 				<el-upload
 				 ref="uploadRef"
 				    class="upload-demo"
@@ -83,7 +83,7 @@
 		    </template>
 		    <template #footer>
 		      <div class="dialog-footer">
-		        <el-button @click="downLoadFun">下载模板</el-button>
+		        <el-button @click="downLoadFun" :loading="loading">下载模板</el-button>
 		        <el-button type="primary" @click="importFun"> 导入因子</el-button>
 		      </div>
 		    </template>
@@ -101,6 +101,7 @@
 	     default: null
 	   }
 	});
+	const loading=ref(false)
 	const upload = reactive({
 	  // 是否显示弹出层（用户导入）
 	  open: false,
@@ -276,4 +277,11 @@
 </script>
 
 <style>
+	.tipsTitle{
+		font-size: 16px;
+	}
+	.tipsText{
+		font-size: 15px;
+		padding: 5px 0;
+	}
 </style>
