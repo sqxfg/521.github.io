@@ -25,7 +25,7 @@
     </div>
     <div class="right-menu">
       <template v-if="appStore.device !== 'mobile'">
-        <header-search id="header-search" class="right-menu-item" :style="{ color:sideTheme.textColor}" />
+       <!-- <header-search id="header-search" class="right-menu-item" :style="{ color:sideTheme.textColor}" /> -->
 
         <!-- <el-tooltip content="源码地址" effect="dark" placement="bottom">
           <ruo-yi-git id="ruoyi-git" class="right-menu-item hover-effect" />
@@ -35,7 +35,7 @@
           <ruo-yi-doc id="ruoyi-doc" class="right-menu-item hover-effect" />
         </el-tooltip> -->
 
-        <screenfull id="screenfull" class="right-menu-item hover-effect" :style="{ color:sideTheme.textColor}"/>
+       <!-- <screenfull id="screenfull" class="right-menu-item hover-effect" :style="{ color:sideTheme.textColor}"/> -->
 
         <!-- <el-tooltip content="布局大小" effect="dark" placement="bottom">
           <size-select id="size-select" class="right-menu-item hover-effect" />
