@@ -19,19 +19,26 @@
 				  
 			  </el-image>
 			</el-descriptions-item>
-			<el-descriptions-item label="正文:">{{info.text}}</el-descriptions-item>
+			<el-descriptions-item label="正文:">
+				<!-- <el-input type="textarea" disabled :value="info.text"></el-input> -->
+				<div class="intriduce" v-html="info.text"></div>
+			</el-descriptions-item>
 			<template v-if="info.type=='2'">	
 				<el-descriptions-item label="视频:">
 					<video width="300"  :poster="info.coverSrc"  :src="info.url" controls></video>
 				</el-descriptions-item>
-				<el-descriptions-item label="视频介绍:">{{info.introduce}}</el-descriptions-item>
+				<el-descriptions-item label="视频介绍:">
+					<div class="intriduce" v-html="info.introduce"></div>
+				</el-descriptions-item>
 			</template>	
 			<template v-if="info.type=='1'">
 				<el-descriptions-item label="音频:">
 					<!-- <audio  :src="info.url" controls></audio> -->
 					<video width="300"  :poster="info.coverSrc"  :src="info.url" controls></video>
 				</el-descriptions-item>
-				<el-descriptions-item label="音频介绍:">{{info.introduce}}</el-descriptions-item>
+				<el-descriptions-item label="音频介绍:">
+					<div class="intriduce" v-html="info.introduce"></div>
+				</el-descriptions-item>
 			</template>
 			
 		</el-descriptions>
@@ -101,5 +108,10 @@ import { watchEffect } from "vue";
 <style scoped>
 .el-descriptions {
   margin-top: 20px;
+}
+.intriduce{
+	width: 80vw;
+	display: flex;
+	flex-wrap: wrap;
 }
 </style>

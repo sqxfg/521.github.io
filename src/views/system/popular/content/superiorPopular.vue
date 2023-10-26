@@ -166,6 +166,20 @@
 		openInfo.value=true
 		tableRowId.value=e.id
 	}
+	//时间选择监听
+	const pickerChange=(val)=>{
+		if(val){
+			queryParams.value.params={
+				beginTime:val[0],
+				endTime:val[1]
+			}
+		}else{
+			queryParams.value.params={
+				beginTime:'',
+				endTime:''
+			}
+		}
+	}
 	const handleCloseInfo=()=>{
 		openInfo.value=false
 	}

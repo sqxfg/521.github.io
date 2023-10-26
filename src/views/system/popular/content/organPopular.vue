@@ -22,9 +22,9 @@
 					@change="pickerChange"
 				      v-model="pickerVal"
 				      type="daterange"
-					   value-format="YYYY-MM-DD"
-				      start-placeholder="发布开始时间"
-				      end-placeholder="发布结束时间"
+					 value-format="YYYY-MM-DD"
+				      start-placeholder="最新发布开始时间"
+				      end-placeholder="最新发布结束时间"
 				    />
 			</el-form-item>
 			<el-form-item prop="status" >
@@ -107,7 +107,7 @@
 								<el-button  type='primary' link v-hasPermi="['popular:content:cancelShelf']" v-else @click="handleStatus(scope.row)">上架</el-button>
 							</div>
 		        			<div class="custom-btn-more-div">
-		        				<el-button link type="primary"  v-hasPermi="['popular:content:remove']"  @click="handleDelete(scope.row)">删除</el-button>
+		        				<el-button link type="primary"  v-hasPermi="['popular:content:remove']" v-if="scope.row.status!='1'" @click="handleDelete(scope.row)">删除</el-button>
 		        			</div>
 		        		</template>
 		        		<template #reference>
@@ -142,8 +142,8 @@
 					<el-input v-model="addform.title" placeholder="请输入标题" clearable />
 				</el-form-item>
 				<el-form-item label="标签:" prop="labelIds_" required >
-					<el-select v-model="addform.labelIds_" multiple placeholder="请选择标签" style="width: 100%;">
-						<el-option v-for="item in labelList" :key="item.id" :label="item.name"
+					<el-select v-model="addform.labelIds_" multiple placeholder="请选择标签" :multiple-limit='5' style="width: 100%;">
+						<el-option v-for="item in labelList" :key="item.id" :label="item.name" 
 							:value="item.id" />
 					</el-select>
 				</el-form-item>
@@ -158,7 +158,7 @@
 						<el-checkbox v-for="(item,index) in sys_software_brand"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
 					</el-checkbox-group>
 				</el-form-item>
-				<el-form-item label="封面:" prop="coverSrc" >
+				<el-form-item label="封面:" prop="coverSrc" required>
 					<el-upload :action="upload.url" accept="image/#"
 						:before-upload="handleUploadImgBefore" 
 						class="avatar-uploader"
@@ -170,26 +170,26 @@
 					</el-upload>
 				</el-form-item>
 				<div v-if="radioVal=='1'">
-					<el-form-item label="音频文件:" prop="fileName">
+					<el-form-item label="音频文件:" prop="fileName" required>
 						<uploadALY ref="uploadALYRef" 
 							v-model:ImageUrl="addform.coverSrc" v-model:btntitle='btnTitle' 
 								@sendVideoId="getVideoId" v-model:videoIds="videoId" v-model:typeVal="radioVal"
 							v-model:filename="addform.fileName" v-model:Title="addform.title"> 
 						</uploadALY>
 					</el-form-item>
-					<el-form-item label="音频介绍:" prop="introduce"  >
+					<el-form-item label="音频介绍:" prop="introduce" required >
 						<el-input v-model="addform.introduce" type="textarea" placeholder="请输入音频介绍" clearable />
 					</el-form-item>
 				</div>
 				<div v-if="radioVal=='2'">
-					<el-form-item label="视频文件:" prop="fileName" >
+					<el-form-item label="视频文件:" prop="fileName" required>
 						<uploadALY ref="uploadALYRef"
 							v-model:ImageUrl="addform.coverSrc" v-model:btntitle='btnTitle' 
 								@sendVideoId="getVideoId" v-model:videoIds="videoId" v-model:typeVal="radioVal"
 							v-model:filename="addform.fileName" v-model:Title="addform.title"> 
 						</uploadALY>
 					</el-form-item>
-					<el-form-item label="视频介绍:" prop="introduce"  >
+					<el-form-item label="视频介绍:" prop="introduce"  required>
 						<el-input v-model="addform.introduce" type="textarea" placeholder="请输入视频介绍" clearable />
 					</el-form-item>
 				</div>
@@ -205,6 +205,7 @@
 				<el-form-item label="是否加入精选:" prop="handpicks" >
 					<el-switch v-model="addform.handpicks" active-text="是" inactive-text="否" @change="switchChange"/>
 				</el-form-item>
+				<p style="color: #999;font-size: 12px;margin-top: -5px;">加入精选后可在小程序首页“心理精选”栏目中看到。</p>
 			</el-form>
 			<div slot="footer" class="dialog-footer" style="margin-top: 100px;">
 				<el-button :loading="loading" type="primary" @click="submitForm">
@@ -300,7 +301,6 @@
 		url: import.meta.env.VITE_APP_BASE_API + "/file/upload"
 	})
 	const videoId=ref()
-	
 	const getVideoId=(val)=>{
 		sys_file_type.value.forEach(item=>{
 			if(item.value=='0'){
@@ -347,10 +347,18 @@
 	}
 	//时间选择监听
 	const pickerChange=(val)=>{
-		queryParams.value.params={
-			beginTime:val[0],
-			endTime:val[1]
+		if(val){
+			queryParams.value.params={
+				beginTime:val[0],
+				endTime:val[1]
+			}
+		}else{
+			queryParams.value.params={
+				beginTime:'',
+				endTime:''
+			}
 		}
+		
 	}
 	//编辑
 	const handleUpdate=(e)=>{
@@ -488,14 +496,19 @@
 		
 	}
 	const handleClose=()=>{
+		reset();
 		open.value=false;
+		radioVal.value=''
 	}
 	const cancel=() =>{
 		open.value = false;
+		radioVal.value=''
 		reset();
 	}
 	const submitForm=()=>{
 		/*  */
+		addform.value.text=addform.value.text.replace(/\"/g, "'");
+		addform.value.text=addform.value.text.replace(/\t/g,"&nbsp;&nbsp;&nbsp;&nbsp;");
 		proxy.$refs['addformRef'].validate(valid=>{
 			addform.value.handpick=addform.value.handpicks?'1':'0'
 			if(addform.value.orgNatures){

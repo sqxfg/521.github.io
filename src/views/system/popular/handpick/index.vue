@@ -23,16 +23,16 @@
 				      v-model="pickerVal"
 				      type="daterange"
 					   value-format="YYYY-MM-DD"
-				      start-placeholder="发布开始时间"
-				      end-placeholder="发布结束时间"
+				      start-placeholder="最新移入开始时间"
+				      end-placeholder="最新移入结束时间"
 				    />
 			</el-form-item>
-			<el-form-item prop="status" >
+			<!-- <el-form-item prop="status" >
 				<el-select v-model="queryParams.status"  placeholder="请选择上架状态">
 					<el-option v-for="item in sys_popular_science_status" :key="item.value" :label="item.label"
 						:value="item.value" />
 				</el-select>
-			</el-form-item>
+			</el-form-item> -->
 			<el-form-item prop="top" >
 				<el-select v-model="queryParams.top"  placeholder="请选择置顶状态">
 					<el-option v-for="item in popular_science_top" :key="item.value" :label="item.label"
@@ -75,7 +75,7 @@
 			</el-table-column>	
 		   <el-table-column prop="source" align="center" label="来源" >
 			</el-table-column>   
-		   <el-table-column prop="publishTime" align="center" label="移入时间" />	
+		   <el-table-column prop="moveTime" align="center" label="移入时间" />	
 		   <el-table-column prop="createTime" align="center" label="创建时间" />	
 		   <el-table-column prop="top" align="center" label="是否置顶">
 			   <template #default="scope">
@@ -102,7 +102,7 @@
 			 <el-form ref="addformRef" :inline="true" :model="addform"  class="el-form" label-width="100px" @submit.native.prevent>
 				<p style="padding: 10px;font-size: 14px;color: #999;">先检索您的筛选条件,系统会根据您的筛选条件匹配数据</p>
 				<el-form-item  prop="title">
-					<el-input v-model="addform.title" placeholder="请输入标题名称" clearable   @keyup.enter="handleAddQuery"
+					<el-input v-model="addform.title" placeholder="请输入标题名称" clearable    @keyup.enter="handleAddQuery"
 						   style="width: 400px"/>
 				</el-form-item>
 				<el-form-item>
@@ -253,6 +253,10 @@
 	}
 	//添加精选的查询事件
 	const handleAddQuery=()=>{
+		if(!addform.value.title){
+			 proxy.$modal.msgError("请输入关键词");
+			 return  false
+		}
 		getAddhandpickList()
 	}
 	//删除

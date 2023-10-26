@@ -103,26 +103,29 @@
 		proxy.resetForm("addformRef");
 	}
 	const handleSwitchChange=(el)=>{
-		console.log(el,"el==========")
 		let data={
 			labelId:el.labelId, //标签ID
 			orgId:getStorage('orgId') //单位ID
 		}
 		if(el.enable=='0'){
-			proxy.$modal.confirm('确认禁用改标签？').then(function () {
+			proxy.$modal.confirm('确认禁用该标签？').then(function () {
 			  return labelDisabled(data)
 			}).then(() => {
 			  getList();
 			  proxy.$modal.msgSuccess("禁用成功");
-			}).catch(() => {});
+			}).catch(() => {
+				 getList();
+			});
 			
 		}else{
-			proxy.$modal.confirm('确认启用改标签？').then(function () {
+			proxy.$modal.confirm('确认启用该标签？').then(function () {
 			  return labelEnable(el.id)
 			}).then(() => {
 			  getList();
 			  proxy.$modal.msgSuccess("启用成功");
-			}).catch(() => {});
+			}).catch(() => {
+				 getList();
+			});
 		}
 		
 	}
