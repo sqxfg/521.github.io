@@ -7,6 +7,7 @@ export function getVideoUploadAuth(query) {
     data: query
   })
 }
+
 //本地上传图片
 export function locationFileUpload(data){
 	return request({
