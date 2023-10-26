@@ -4,7 +4,7 @@ export function getVideoUploadAuth(query) {
   return request({
     url: '/file/createUploadVideo',
     method: 'post',
-    params: query
+    data: query
   })
 }
 //本地上传图片
