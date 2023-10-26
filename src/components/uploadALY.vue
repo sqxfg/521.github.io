@@ -147,7 +147,23 @@
 	}
 	//上传video 之前 获取video 信息
 	const handleUploadVideoBefore=(file)=>{
-		console.log(file,"000file")
+		let fileType=[]
+		if(typeVal.value=='1'){
+			fileType=audioType.value;
+		}
+		if(typeVal.value=='2'){
+			fileType=videoType.value
+		}
+		const fileName = file.name.split('.');
+		const fileExt = fileName[fileName.length - 1];
+		const isTypeOk = fileType.indexOf(fileExt) >= 0;
+		
+		if (!isTypeOk) {
+		  proxy.$modal.msgError(`文件格式不正确, 请上传${fileType.join("/")}格式文件!`);
+		  return false;
+		}else{
+			loading.value=true
+		}
 		videoFile.value=file;
 		videoName.value=file.name;
 		emits('update:btntitle',"修改文件")
