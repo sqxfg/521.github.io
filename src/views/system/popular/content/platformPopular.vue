@@ -407,7 +407,7 @@
 			addform.value=res.data
 			addform.value.labelIds_=labelIdStr.split(",")
 			addform.value.orgNatures=orgNatureStr.split(",")
-			addform.value.handpick=addform.value.handpicks='1'?true:false
+			addform.value.handpicks=res.data.handpick=='1'?true:false
 			open.value=true;
 			addform.value.id=rowId
 			if(addform.value.type=="1"){
