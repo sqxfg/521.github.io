@@ -178,11 +178,11 @@
 						<el-icon v-else class="avatar-uploader-icon"><Plus /></el-icon> 
 					</el-upload>
 				</el-form-item>
-				<div v-if="radioVal=='1'">
+				<div v-if="addform.type=='1'">
 					<el-form-item label="音频文件:" prop="fileName" required>
 						<uploadALY ref="uploadALYRef" 
-							v-model:ImageUrl="addform.coverSrc" v-model:btntitle='btnTitle' 
-							@sendVideoId="getVideoId" v-model:videoIds="videoId" v-model:typeVal="radioVal"
+							v-model:ImageUrl="addform.coverSrc" v-model:btntitle='btnTitle' v-model:FileName="addform.fileName"
+							@sendVideoId="getVideoId" v-model:videoIds="videoId" v-model:typeVal="addform.type"
 							v-model:filename="addform.fileName" v-model:Title="addform.title"> 
 						</uploadALY>
 					</el-form-item>
@@ -190,11 +190,11 @@
 						<el-input v-model="addform.introduce" type="textarea" placeholder="请输入音频介绍" clearable />
 					</el-form-item>
 				</div>
-				<div v-if="radioVal=='2'">
+				<div v-if="addform.type=='2'">
 					<el-form-item label="视频文件:" prop="fileName" required>
 						<uploadALY ref="uploadALYRef"
-							v-model:ImageUrl="addform.coverSrc" v-model:btntitle='btnTitle' 
-							@sendVideoId="getVideoId" v-model:videoIds="videoId" v-model:typeVal="radioVal"
+							v-model:ImageUrl="addform.coverSrc" v-model:btntitle='btnTitle' v-model:FileName="addform.fileName"
+							@sendVideoId="getVideoId" v-model:videoIds="videoId" v-model:typeVal="addform.type"
 							v-model:filename="addform.fileName" v-model:Title="addform.title"> 
 						</uploadALY>
 					</el-form-item>
@@ -202,10 +202,12 @@
 						<el-input v-model="addform.introduce"  type="textarea" placeholder="请输入视频介绍" clearable />
 					</el-form-item>
 				</div>
+				<template v-if="addform.type=='0'">
+					<el-form-item label="正文:" prop="text" >
+						<Editor v-model="addform.text" :min-height="192"></Editor>
+					</el-form-item>
+				</template>
 				
-				<el-form-item label="正文:" prop="text" >
-					<Editor v-model="addform.text" :min-height="192"></Editor>
-				</el-form-item>
 				<el-form-item label="单位性质:" prop="orgNatures" >
 					<el-checkbox-group v-model="addform.orgNatures" @change="orgNatureChange">
 						<el-checkbox v-for="(item,index) in org_nature"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
@@ -408,6 +410,12 @@
 			addform.value.handpick=addform.value.handpicks='1'?true:false
 			open.value=true;
 			addform.value.id=rowId
+			if(addform.value.type=="1"){
+				btnTitle.value="选择音频文件"
+			}
+			if(addform.value.type=="2"){
+				btnTitle.value="选择视频文件"
+			}
 		})
 	}
 	//查看详情
@@ -527,8 +535,11 @@
 	}
 	const submitForm=()=>{
 		/*  */
-		addform.value.text=addform.value.text.replace(/\"/g, "'");
-		addform.value.text=addform.value.text.replace(/\t/g,"&nbsp;&nbsp;&nbsp;&nbsp;");
+		if(addform.value.text){
+			addform.value.text=addform.value.text.replace(/\"/g, "'");
+			addform.value.text=addform.value.text.replace(/\t/g,"&nbsp;&nbsp;&nbsp;&nbsp;");
+		}
+		
 		proxy.$refs['addformRef'].validate(valid=>{
 			addform.value.handpick=addform.value.handpicks?'1':'0'
 			if(addform.value.orgNatures){
@@ -541,7 +552,6 @@
 			}
 			if(valid){
 				if(radioVal.value=='1'||radioVal.value=="2"){
-					console.log("ssssss*/****",videoId.value)
 					addform.value.url=videoId.value;
 					console.log(addform.value,"9")
 					addform.value.orgId=getStorage("orgId")

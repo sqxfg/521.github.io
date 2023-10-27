@@ -25,7 +25,7 @@
 			</el-descriptions-item>
 			<template v-if="info.type=='2'">	
 				<el-descriptions-item label="视频:">
-					<video width="300"  :poster="info.coverSrc"  :src="info.url" controls></video>
+					<video width="300"  :poster="info.coverSrc"  :src="info.playUrl" controls></video>
 				</el-descriptions-item>
 				<el-descriptions-item label="视频介绍:">
 					<div class="intriduce" v-html="info.introduce"></div>
@@ -34,7 +34,7 @@
 			<template v-if="info.type=='1'">
 				<el-descriptions-item label="音频:">
 					<!-- <audio  :src="info.url" controls></audio> -->
-					<video width="300"  :poster="info.coverSrc"  :src="info.url" controls></video>
+					<video width="300"  :poster="info.coverSrc"  :src="info.playUrl" controls></video>
 				</el-descriptions-item>
 				<el-descriptions-item label="音频介绍:">
 					<div class="intriduce" v-html="info.introduce"></div>
