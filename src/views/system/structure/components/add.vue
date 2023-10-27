@@ -27,7 +27,7 @@
 		</el-form>
 		<el-form v-else label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="superiorsId" label="※上级组织 : ">
-				<el-select placeholder="请选择上级组织" v-model="formVal.superiorsId" :disabled="isDisabled">
+				<el-select placeholder="请选择上级组织" v-model="formVal.superiorsId" :disabled="isDisabled" filterable> 
 					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
 						:key="index" />
 				</el-select>

@@ -46,8 +46,9 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="strId" label="※所属组织 : ">
-				<el-select placeholder="请选择所属组织" v-model="formVal.strId">
-					<el-option :label="item.label" :value="item.id" v-for="(item,index) of treeList" :key="index" />
+				<el-select v-model="formVal.strId" placeholder="请选择所属组织"  filterable>
+					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
+						:key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="joinTask" v-if="!type">
@@ -61,13 +62,14 @@
 			</el-form-item>
 		</el-form>
 		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel"  >取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')"  >保存</el-button>
+			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
 		</div>
 	</el-drawer>
 </template>
 
 <script>
+	
 	import {
 		validateUserName,
 		validateTelNum,
@@ -103,9 +105,10 @@
 			}
 
 			return {
+				
 				isShow: false, //添加是否弹出
 				numType: false, //账号类型是否设置为手机号/身份证
-				
+				tableData: [],
 				nationList: "",
 				formVal: {
 					visitorName: "",
@@ -168,11 +171,12 @@
 				},
 			}
 		},
-		props: ["rightDrawer", "type", "treeList","row","sexList"],
+		props: ["rightDrawer", "type", "treeList", "row", "sexList"],
 		components: {
 			UniversalTitle,
 		},
 		methods: {
+			
 			openDrawer() {
 				if (!this.row) {
 					this.$refs['formVal'].resetFields();
@@ -186,7 +190,7 @@
 			},
 			getRow(val) {
 				this.$nextTick(() => {
-					
+
 					if (val && this.type == "1") {
 						this.formVal = JSON.parse(JSON.stringify(val))
 					}
@@ -224,7 +228,7 @@
 					}
 				});
 			},
-
+			
 			cancel(formName) {
 				this.$parent.rightDrawer = false
 				this.$refs[formName].resetFields();

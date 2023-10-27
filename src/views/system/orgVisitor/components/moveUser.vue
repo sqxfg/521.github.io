@@ -4,14 +4,16 @@
 			<span class="_title">人员转移</span>
 		</template>
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-			<el-form-item prop="strId" label="所属组织 : ">
+			<el-form-item prop="oldStrId" label="所属组织 : ">
 				<el-select placeholder="请选择所属组织" v-model="formVal.strId" disabled>
-					<el-option :label="item.label" :value="item.id" v-for="(item,index) of treeList" :key="index" />
+					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
+						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="strId" label="※转移后组织 : ">
-				<el-select placeholder="请选择所属组织" v-model="formVal.strId">
-					<el-option :label="item.label" :value="item.id" v-for="(item,index) of treeList" :key="index" />
+			<el-form-item prop="newStrId" label="※转移后组织 : ">
+				<el-select placeholder="请选择所属组织" v-model="formVal.newStrId">
+					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
+						:key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="joinTask">
@@ -25,15 +27,15 @@
 			</el-form-item>
 		</el-form>
 		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel" size="large">取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')" size="large">保存</el-button>
+			<el-button type="primary" @click="cancel('formVal')" class=" cancel" >取消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')" >保存</el-button>
 		</div>
 	</el-drawer>
 </template>
 
 <script>
 	import {
-		validateAffiliatedOrg
+		validateSelectRegular
 	} from "@/utils/reg.js"
 	import {
 		addRole,
@@ -45,21 +47,21 @@
 				isShow: false, //添加是否弹出
 				formVal: {
 					strId: "",
-					joinTask: ""
+					newStrId:""
 				},
 				rules: {
-					after: [{
+					newStrId: [{
 						required: true,
-						validator: validateAffiliatedOrg,
+						validator: validateSelectRegular,
 						trigger: 'change'
 					}],
 				}
 			}
 		},
-		props: ["moveUserShow", "treeList","strId"],
+		props: ["moveUserShow", "treeList","row"],
 		methods: {
 			openDrawer() {
-				this.formVal.strId=this.strId
+				this.formVal.strId=this.row.strId
 			},
 			beforeClose() {
 				this.$parent.moveUserShow = false

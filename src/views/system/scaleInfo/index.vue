@@ -39,6 +39,7 @@ import scaleExpression from "./scaleExpression.vue"
 import scaleNorm from "./scaleNorm.vue"
 import scaleWarning from "./scaleWarning.vue"
 const route = useRoute();
+const router = useRouter();
 const { proxy } = getCurrentInstance();
 const  tableId = route.query && route.query.id;
 const activeName = ref("scaleInfo");
@@ -50,8 +51,13 @@ const scaleInfo = ref({});
 
 
 function close() {
-  const obj = { path: "scale", query: { t: Date.now(), pageNum: route.query.pageNum } };
-  proxy.$tab.closeOpenPage(obj);
+	if(route.query.type){
+		router.go(-1)
+	}else{
+		const obj = { path: "scale", query: { t: Date.now(), pageNum: route.query.pageNum } };
+		proxy.$tab.closeOpenPage(obj);
+	}
+ 
 }
 
 (() => {

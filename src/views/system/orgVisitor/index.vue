@@ -12,8 +12,9 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="strId">
-				<el-select placeholder="请选择所属组织" v-model="queryParams.strId">
-					<el-option :label="item.label" :value="item.id" v-for="(item,index) of treeList" :key="index" />
+				<el-select placeholder="请选择所属组织" v-model="queryParams.strId" filterable>
+					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
+						:key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="createTime">
@@ -38,7 +39,7 @@
 				<el-button class="_btn" type="primary" plain @click="addUser('')">添加人员</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-dropdown style="margin-left: 12px;">
+				<el-dropdown  size="small">
 					<el-button type="warning" plain>
 						更多操作<el-icon class="el-icon--right">
 							<arrow-down />
@@ -65,8 +66,8 @@
 
 		<div>
 			<el-table v-loading="loading" :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="id" border
-				stripe ref="TABLE" reserve-selection="true" @select-all="getSelectAllVal" @select="selectVal">
-				<el-table-column type="selection" width="55" />
+				stripe ref="TABLE"  @selection-change="getSelectChange">
+				<el-table-column type="selection" width="55" reserve-selection="true"/>
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
 				<el-table-column prop="phonenumber" label="人员账号" show-overflow-tooltip />
@@ -88,8 +89,8 @@
 				<el-table-column prop="strId" label="所属组织" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-for="(item ,index) in treeList">
-							<div v-if="item.id==scope.row.strId">
-								{{item.label}}
+							<div v-if="item.strId==scope.row.strId">
+								{{item.strName}}
 							</div>
 						</div>
 					</template>
@@ -111,11 +112,11 @@
 						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
 						</el-button>
 
-						<el-dropdown>
+						<el-dropdown size="small">
 							<el-button size="small" type="primary" :text="true">• • •</el-button>
 							<template #dropdown>
-								<el-dropdown-menu>
-									<el-dropdown-item @click="moveUser(scope.row.strId)">人员转移</el-dropdown-item>
+								<el-dropdown-menu >
+									<el-dropdown-item @click="moveUser(scope.row)">人员转移</el-dropdown-item>
 									<el-dropdown-item v-if="scope.row.status=='1'" @click="NoUse(scope.row)">启用
 									</el-dropdown-item>
 									<el-dropdown-item v-else @click="NoUse(scope.row)">停用</el-dropdown-item>
@@ -137,22 +138,22 @@
 		</div>
 		<addUser :rightDrawer="rightDrawer" :type="type" ref="addUser" :sexList="sexList" :treeList="treeList"
 			:row="row"></addUser>
-		<!-- <moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :strId="strId"></moveUser> -->
-		<!-- <checkDetail :checkDetail="checkDetail" ref="checkDetail"></checkDetail> -->
+		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :row="row"></moveUser>
 		<checkVisitor :dialogVisible="true"></checkVisitor>
 	</div>
 </template>
 
 <script>
 	import addUser from "./components/add"
-	// import moveUser from "./components/moveUser"
-	// import checkDetail from "./components/checkDetail"
+	import moveUser from "./components/moveUser"
 	import Dialog from "./components/Dialog"
 	import checkVisitor from "./components/checkVisitor"
 	import {
 		getOrgVisitor,
-		getStructureTree,
 	} from "@/api/system/orgVisitor";
+	import {
+		getStructureTree,
+	} from "@/api/system/structure";
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
@@ -179,9 +180,7 @@
 				tableData: [],
 				rightDrawer: false,
 				moveUserShow: false,
-				conditionNum: "",
 				dialogData: {}, //对话框内容
-				checkDetail: false,
 				total: 0, //列表条数
 				tableCheckedVal: [],
 				type: "", //编辑还是添加
@@ -189,15 +188,14 @@
 				row: "",
 				loading: true,
 				sexList: "",
-				strId: "",
+				row: "",
 				dateRange: []
 			};
 		},
 		components: {
-			// checkDetail,
 			addUser,
 			Dialog,
-			// moveUser,
+			moveUser,
 			checkVisitor
 		},
 		methods: {
@@ -214,40 +212,13 @@
 				this.createTime = ""
 				this.getList()
 			},
-			moveUser(id) {
-				this.strId = id
+			moveUser(row) {
+				this.row = row
 				this.moveUserShow = true
 			},
-			//单选操作
-			selectVal(rows, row) {
-				let selected = rows.length && rows.indexOf(row) !== -1
-				let tableCheckedVal = this.tableCheckedVal
-				if (selected == true) {
-					// 如果没有row的ID就添加
-					if (tableCheckedVal.indexOf(row.visitorId) < 0) {
-						tableCheckedVal.push(row.visitorId)
-					}
-				} else {
-					// 如果有row的ID就删除
-
-					if (tableCheckedVal.indexOf(row.visitorId) > -1) {
-						tableCheckedVal.splice(tableCheckedVal.indexOf(row.visitorId), 1)
-					}
-					this.tableCheckedVal = tableCheckedVal
-
-				}
-			},
 			//全选
-			getSelectAllVal(val) {
-				if (val.length > 0) {
-					val.forEach(item => {
-						this.tableCheckedVal.push(item.visitorId)
-					})
-				} else {
-					this.tableCheckedVal = []
-				}
-
-
+			getSelectChange(val) {
+				this.tableCheckedVal=val
 			},
 			//序号Index 翻页递增  currentPage 当前页, pagesize 当前页显示条数
 			indexMethod(index) {
@@ -301,18 +272,12 @@
 						isChange: true,
 					}
 				}
-
 			},
 			addUser(row, type) {
 				this.rightDrawer = true
 				this.type = type
 				this.row = row
 			},
-
-			goDetail() {
-				this.checkDetail = true
-			},
-
 			NoUse(val, isBatch) {
 				// isBatch 是否批量
 				this.dialogVisible = true
@@ -370,24 +335,15 @@
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
-					// 翻页回显示
-					this.$nextTick(() => {
-						this.tableData.forEach((item, index) => {
-							this.tableCheckedVal.forEach((p, j) => {
-								if (item.visitorId == p) {
-									this.$refs.TABLE.toggleRowSelection(item,
-										true); //这步操作是让  页面显示选中的数据
-								}
-							})
-						})
-					})
+				
 				})
 			},
 			getTree() {
 				let data = {}
 				data.orgId = getStorage("orgId")
-				getStructureTree(data).then(res => {
+				getStructureTree(getStorage("orgId")).then(res => {
 					this.treeList = res.data
+					
 				})
 				//性别
 				getData("sys_user_sex").then(res => {

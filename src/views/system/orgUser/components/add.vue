@@ -303,7 +303,7 @@
 
 		},
 		mounted() {
-			getStructure(this.data).then(res => {
+			getStructure().then(res => {
 				this.tableData = res.data
 				this.change(this.tableData)
 			})

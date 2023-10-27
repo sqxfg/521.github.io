@@ -85,7 +85,7 @@
 						<!-- v-hasPermi="['system:organizational:edit']" -->
 						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
 						</el-button>
-						<el-dropdown>
+						<el-dropdown size="small">
 							<el-button size="small" type="primary" :text="true">• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>

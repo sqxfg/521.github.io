@@ -1,4 +1,25 @@
 // 校验规则
+//万能下拉框提示
+export function validateSelectRegular(rule, value, callback) {
+	if (!value) {
+		callback(new Error('请选择内容'));
+	}
+	return callback();
+};
+//测评名称
+export function validateTaskName(rule, value, callback) {
+	if (!value) {
+		callback(new Error('请输入测评名称'));
+	}
+	return callback();
+};
+// 各种时间
+export function validateTime(rule, value, callback) {
+	if (!value) {
+		callback(new Error('请选择时间'));
+	}
+	return callback();
+};
 //评价内容
 export function validateDescribe (rule, value, callback) {
 	if (!value) {
