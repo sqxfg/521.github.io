@@ -5,17 +5,18 @@
 		</template>
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="oldStrId" label="所属组织 : ">
-				<el-select placeholder="请选择所属组织" v-model="formVal.strId" disabled>
+				<el-select placeholder="请选择所属组织" v-model="formVal.oldStrId" disabled>
 					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="newStrId" label="※转移后组织 : ">
-				<el-select placeholder="请选择所属组织" v-model="formVal.newStrId">
+			<el-form-item prop="strId" label="※转移后组织 : ">
+				<el-select placeholder="请选择所属组织" v-model="formVal.strId">
 					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
+			<!-- 存在测评时展示 -->
 			<el-form-item prop="joinTask">
 				<div class="_radios">
 					<div class="_text _margin_0_auto">当前组织内有测评任务，新添加人员是否加入此次测评任务？</div>
@@ -37,20 +38,20 @@
 	import {
 		validateSelectRegular
 	} from "@/utils/reg.js"
+	
 	import {
-		addRole,
-		editRoletUser
-	} from "@/api/system/orgRole";
+		editorgVisitor,
+	} from "@/api/system/orgVisitor";
 	export default {
 		data() {
 			return {
 				isShow: false, //添加是否弹出
 				formVal: {
+					oldStrId:"",
 					strId: "",
-					newStrId:""
 				},
 				rules: {
-					newStrId: [{
+					strId: [{
 						required: true,
 						validator: validateSelectRegular,
 						trigger: 'change'
@@ -61,7 +62,7 @@
 		props: ["moveUserShow", "treeList","row"],
 		methods: {
 			openDrawer() {
-				this.formVal.strId=this.row.strId
+				this.formVal.oldStrId=this.row.strId
 			},
 			beforeClose() {
 				this.$parent.moveUserShow = false
@@ -70,14 +71,14 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
-						addRole(this.formVal).then(res => {
+						this.formVal.visitorId=this.row.visitorId 
+						editorgVisitor(this.formVal).then(res => {
 							if (res.code == "200") {
 								this.$message({
-									message: '添加成功',
+									message: '转移成功',
 									type: 'success'
 								});
 								this.$refs.formVal.resetFields()
-								this.$refs.tree.setCheckedKeys([]) //取消树的选中
 								this.$parent.moveUserShow = false
 								this.$parent.getList()
 							}

@@ -324,9 +324,7 @@
 					dialogContent: "您是否要导出列表中的所有单位数据 ? ",
 					btnContent: "导出"
 				}
-
 			},
-
 			getList() {
 				this.loading = true
 				getOrgVisitor(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
