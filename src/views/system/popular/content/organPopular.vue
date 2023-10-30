@@ -293,7 +293,6 @@
 		author: [{ required: true, message: "作者不能为空", trigger: "blur" }],
 		source: [{ required: true, message: "来源不能为空", trigger: "blur" }],
 		coverSrc: [{ required: true, message: "封面不能为空", trigger: "blur" }],
-		text: [{ required: true, message: "正文不能为空", trigger: "blur" }]
 	}
 	const loading=ref(false)
 	const labelList=ref([])
