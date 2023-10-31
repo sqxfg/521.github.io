@@ -25,7 +25,7 @@
 			</el-descriptions-item>
 			<template v-if="info.type=='2'">	
 				<el-descriptions-item label="视频:">
-					<video width="300"  :poster="info.coverSrc"  :src="info.playUrl" controls></video>
+					<video width="300"   :src="info.playUrl" controls></video>
 				</el-descriptions-item>
 				<el-descriptions-item label="视频介绍:">
 					<div class="intriduce" v-html="info.introduce"></div>
@@ -75,6 +75,7 @@ import { watchEffect } from "vue";
 			console.log(res,"9990000")
 			info.value=res.data
 			//options.value.src=res.data.url
+			srcList.value=[]
 			srcList.value.push(res.data.coverSrc)
 		})
 	}
@@ -103,9 +104,15 @@ import { watchEffect } from "vue";
 			display:flex;
 		}
 	}
+	.el-image-viewer__canvas{
+		img{
+			width: 50%;
+		}
+	}
 	
 </style>
 <style scoped>
+	
 .el-descriptions {
   margin-top: 20px;
 }

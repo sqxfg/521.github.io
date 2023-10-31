@@ -13,8 +13,8 @@
 			</el-form-item>
 			<el-form-item prop="labelId" >
 				<el-select v-model="queryParams.labelId"  placeholder="请选择标签">
-					<el-option v-for="item in labelList" :key="item.id" :label="item.name"
-						:value="item.id" />
+					<el-option v-for="item in labelList" :key="item.labelId" :label="item.name"
+						:value="item.labelId" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="pickerVal">
@@ -97,7 +97,7 @@
 		      <template #default="scope">
 				<el-button link type="primary"   @click="handleLook(scope.row)">查看</el-button>
 				
-		        <el-button link type="primary"  v-hasPermi="['popular:content:edit']"  @click="handleUpdate(scope.row)">编辑</el-button>
+		        <el-button link type="primary"  v-hasPermi="['popular:content:edit']" v-if="adminStatus"  @click="handleUpdate(scope.row)">编辑</el-button>
 		        <el-button  type='primary' class="custom-btn-more" link  >
 		        	<el-popover effect="light" trigger="click"
 		        		 placement="left" width="90px"
@@ -202,7 +202,7 @@
 						<el-input v-model="addform.introduce"  type="textarea" placeholder="请输入视频介绍" clearable />
 					</el-form-item>
 				</div>
-				<template v-if="addform.type=='0'">
+				<template v-if="addform.type=='0'" required>
 					<el-form-item label="正文:" prop="text" >
 						<Editor v-model="addform.text" :min-height="192"></Editor>
 					</el-form-item>
@@ -237,7 +237,7 @@
 	import {getLabelList} from "@/api/system/scale"
 	import {getStorage} from '@/utils/auth'
 	import {getPopularList,addPopularContent,popularDelete,popularGrounding,getPopularInfo,editPopular,popularEnable,popularDisabled,
-		popularOffShelf,popularCancelTop,popularSetTop} from "@/api/system/popularScience"
+		popularSelectLabelList,popularOffShelf,popularCancelTop,popularSetTop} from "@/api/system/popularScience"
 	import popularInfo from "./popularInfo.vue"
 	import { getToken } from "@/utils/auth";
 	import Editor from "@/components/Editor"
@@ -306,6 +306,9 @@
 		author: [{ required: true, message: "作者不能为空", trigger: "blur" }],
 		source: [{ required: true, message: "来源不能为空", trigger: "blur" }],
 		coverSrc: [{ required: true, message: "封面不能为空", trigger: "blur" }],
+		text: [{ required: true, message: "正文不能为空", trigger: "blur" }],
+		introduce: [{ required: true, message: "介绍不能为空", trigger: "blur" }],
+		fileName: [{ required: true, message: "请选择文件", trigger: "blur" }],
 	}
 	const loading=ref(false)
 	const labelList=ref([])
@@ -593,8 +596,9 @@
 	}
 	/* 获取量表标签 */
 	const getLabelLists=()=>{
-		getLabelList().then(res=>{
-			labelList.value=res.rows;
+		let orgId=getStorage("orgId")
+		popularSelectLabelList(orgId).then(res=>{
+			labelList.value=res.data;
 		})
 	}
 	getList()
