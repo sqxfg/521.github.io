@@ -1,0 +1,51 @@
+import request from '@/utils/request'
+//获取测评列表
+export function getTestTask(data) {
+	return request({
+		url: '/testtask/testtask/list',
+		method: 'get',
+		params: data
+	})
+}
+//获取负责人
+export function getContactName(data) {
+	return request({
+		url: '/system/orgUser/headUserList',
+		method: 'get',
+		params: data
+	})
+}
+
+//获取组织列表
+export function getLevelList(data) {
+	return request({
+		url: '/system/structure/levelList',
+		method: 'get',
+		params: data
+	})
+}
+
+// 创建测评
+export function createTestTask(data) {
+	return request({
+		url: '/testtask/testtask',
+		method: 'POST',
+		data: data
+	})
+}
+//删除
+export function delectTestTask(taskId) {
+	return request({
+		url: '/testtask/testtask/'+taskId,
+		method: 'delete',
+	})
+}
+
+//禁用/启用测评
+export function changeStatus(data) {
+	return request({
+		url: '/testtask/testtask',
+		method: 'put',
+		data: data
+	})
+}
