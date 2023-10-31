@@ -393,8 +393,8 @@
 			}
 		}else{
 			queryParams.value.params={
-				beginTime:'',
-				endTime:''
+				beginTime:undefined,
+				endTime:undefined
 			}
 		}
 	}
