@@ -85,10 +85,7 @@
 						})
 					}
 				});
-
-
 			},
-
 			cancel(formName) {
 				this.$refs[formName].resetFields();
 				this.$parent.moveUserShow = false
