@@ -178,10 +178,18 @@
 	//方法区域========================================================
 	//时间选择监听
 	const pickerChange=(val)=>{
-		queryParams.value.params={
-			beginTime:val[0],
-			endTime:val[1]
+		if(val){
+			queryParams.value.params={
+				beginTime:val[0],
+				endTime:val[1]
+			}
+		}else{
+			queryParams.value.params={
+				beginTime:'',
+				endTime:''
+			}
 		}
+		
 	}
 	const inputClear=()=>{
 		proxy.resetForm("queryFormRef");
@@ -220,7 +228,7 @@
 		open.value=true
 	}
 	const handleSwitchChange=(el)=>{
-		console.log(el,"el==========")
+		el.handpickval=el.handpick=='1'?'0':'1'
 		handpickIds.value.push(el)
 	}
 	const cancel=()=>{
@@ -232,7 +240,7 @@
 		console.log(Arr,"ooo")
 		let sendData=[]
 		 Arr.forEach(item=>{
-			sendData.push({id:item.id,orgId:item.orgId})
+			sendData.push({id:item.id,orgId:item.orgId,handpick:item.handpickval})
 		})
 		console.log(sendData,"ssss")
 		let array=JSON.stringify(sendData)
@@ -241,6 +249,7 @@
 			 open.value=false;
 			 handpickIds.value=[]
 			reset()
+			getList()
 		})
 	}
 	const handleLook=(e)=>{

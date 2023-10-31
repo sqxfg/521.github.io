@@ -193,7 +193,7 @@
 						<el-input v-model="addform.introduce" type="textarea" placeholder="请输入视频介绍" clearable />
 					</el-form-item>
 				</div>
-				<template v-if="addform.type=='0'">
+				<template v-if="addform.type=='0'" required>
 					<el-form-item label="正文:" prop="text" >
 						<Editor v-model="addform.text" :min-height="192"></Editor>
 					</el-form-item>
@@ -228,7 +228,7 @@
 <script setup>
 	import {getLabelList} from "@/api/system/scale"
 	import {getStorage,getToken} from '@/utils/auth'
-	import {getPopularList,addPopularContent,popularDelete,popularGrounding,getPopularInfo,editPopular,
+	import {getPopularList,addPopularContent,popularDelete,popularGrounding,getPopularInfo,editPopular,popularSelectLabelList,
 		popularOffShelf,popularCancelTop,popularSetTop} from "@/api/system/popularScience"
 	import popularInfo from "./popularInfo.vue"
 	import Editor from "@/components/Editor"
@@ -293,6 +293,9 @@
 		author: [{ required: true, message: "作者不能为空", trigger: "blur" }],
 		source: [{ required: true, message: "来源不能为空", trigger: "blur" }],
 		coverSrc: [{ required: true, message: "封面不能为空", trigger: "blur" }],
+		text: [{ required: true, message: "正文不能为空", trigger: "blur" }],
+		introduce: [{ required: true, message: "介绍不能为空", trigger: "blur" }],
+		fileName: [{ required: true, message: "请选择文件", trigger: "blur" }],
 	}
 	const loading=ref(false)
 	const labelList=ref([])
@@ -575,8 +578,12 @@
 	}
 	/* 获取量表标签 */
 	const getLabelLists=()=>{
-		getLabelList().then(res=>{
+		let orgId=getStorage("orgId")
+		/* getLabelList(orgId).then(res=>{
 			labelList.value=res.rows;
+		}) */
+		popularSelectLabelList(orgId).then(res=>{
+			labelList.value=res.data;
 		})
 	}
 	getList()

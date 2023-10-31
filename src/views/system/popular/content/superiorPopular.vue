@@ -114,7 +114,7 @@
 
 <script setup>
 	import {getLabelList} from "@/api/system/scale"
-	import {getPopularList,addPopularContent,popularDelete,popularGrounding,getPopularInfo,editPopular,
+	import {getPopularList,addPopularContent,popularDelete,popularGrounding,getPopularInfo,editPopular,popularSelectLabelList,
 		popularOffShelf,popularCancelTop,popularSetTop} from "@/api/system/popularScience"
 	import popularInfo from "./popularInfo.vue"
 	import { getToken } from "@/utils/auth";
@@ -248,6 +248,14 @@
 			
 		})
 	}
+	/* 获取量表标签 */
+	const getLabelLists=()=>{
+		let orgId=getStorage("orgId")
+		popularSelectLabelList(orgId).then(res=>{
+			labelList.value=res.data;
+		})
+	}
+	getLabelLists()
 	getList()
 </script>
 
