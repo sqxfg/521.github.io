@@ -5,7 +5,7 @@
 			<el-upload action="#" accept="" :before-upload="handleUploadVideoBefore" class="avatar-uploader"  :show-file-list="false">
 				<el-button type="primary" plain>{{btntitle}}</el-button>
 				<template #tip>
-					<span style="margin-left: 15px;"> {{videoName}}</span>
+					<span style="margin-left: 15px;"> {{videoName?videoName:FileName}}</span>
 				</template>
 			</el-upload>
 		</div> 
@@ -21,7 +21,7 @@
 					  <span v-else >上传中</span>
 				</el-button>
 				<template #tip>
-					<span style="margin-left: 15px;"> {{videoName}}</span>
+					<span style="margin-left: 15px;"> {{videoName?videoName:FileName}}</span>
 				</template>
 			</el-upload>
 		</div> 
@@ -50,7 +50,8 @@
 		ImageUrl:String,
 		Title:String,
 		videoIds:String,
-		typeVal:String
+		typeVal:String,
+		FileName:String
 	})
 	const upload=reactive({
 		// 设置上传的请求头部
@@ -59,7 +60,7 @@
 		url: import.meta.env.VITE_APP_BASE_API + "/file/upload"
 	})
 	const emits= defineEmits()
-	const {btntitle,ImageUrl,Title,videoIds,typeVal}=toRefs(props)
+	const {btntitle,ImageUrl,Title,videoIds,typeVal,FileName}=toRefs(props)
 	/* 获取阿里云 上传实例 */
 	const initUploader = () => {
 		return new AliyunUpload.Vod({
