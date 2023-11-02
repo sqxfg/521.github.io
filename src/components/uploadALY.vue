@@ -101,8 +101,8 @@
 	function handleUploadError(err) {
 	  proxy.$modal.msgError("上传文件失败");
 	}
-	const videoType=ref(['AVI', 'ASF','WMV','AVS','FLV','MKV','MOV','3GP','mp4','MP4','MPG','MPEG','DAT','OGM','VOB','RM','RMVB','TS','TP','IFO','NSV']) 
-	const audioType=ref(['mp3','MP3','AAC','WAV','WMA','CDA','FLAC','M4A','MID','MKA','MP2','MPA','MPC','APE','OFR','OGG','RA','WV','TTA','AC3','DTS'])
+	const videoType=ref(['AVI','avi', 'ASF','asf','WMV','wmv','AVS','avs','FLV','flv','MKV','mkv','MOV','mov','3GP','3gp','mp4','MP4','MPG','mpg','MPEG','mpeg','DAT','dat','OGM','ogm','VOB','vob','RM','rm','RMVB','rmvb','TS','ts','TP','tp','IFO','ifo','NSV','nsv']) 
+	const audioType=ref(['mp3','MP3','AAC','aac','WAV','wav','WMA','wma','CDA','cda','FLAC','flac','M4A','m4a','MID','mid','MKA','mka','MP2','mp2','MPA','mpa','MPC','mpc','APE','ape','OFR','ofr','OGG','ogg','RA','ra','WV','wv','TTA','tta','AC3','ac3','DTS','dts'])
 	const handleUploadBefore=(file)=>{
 		console.log(file,"oooo")
 		let fileType=[]
