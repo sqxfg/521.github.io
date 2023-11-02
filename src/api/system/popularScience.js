@@ -79,6 +79,7 @@ export function popularSetTop(id){
 		method:'get'
 	})
 }
+
 /* 科普精选===============================================================================================================开始 */
 export function getHandpickList(query){
 	return request({
@@ -170,6 +171,13 @@ export function labelEnable(id){
 	return request({
 		url:'/popular/labelSet/'+id,
 		method:'delete'
+	})
+}
+//科普设置 下拉框  科普标签列表
+export function popularSelectLabelList(orgId){
+	return request({
+		url:'/popular/labelSet/getSelectLabelList/'+orgId,
+		method:'get'
 	})
 }
 /* 科普精选===============================================================================================================结束 */
