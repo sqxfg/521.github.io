@@ -1,0 +1,358 @@
+<template>
+	<div>
+		<el-form label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules"
+			style="margin-top: 50px;">
+			<el-form-item prop=" taskType" label="测评类型 : ">
+				<el-radio-group v-model="formVal.taskType" @input="checkEvaluation">
+					<el-radio label="0">团体测评</el-radio>
+					<el-radio label="1">个体测评</el-radio>
+				</el-radio-group>
+			</el-form-item>
+			<el-form-item prop="visType" label="测评群体 : ">
+				<el-radio-group v-model="formVal.visType">
+					<el-radio label="0">单位内部人员</el-radio>
+					<el-radio label="1">附属单位</el-radio>
+					<el-radio label="2">社会游客人员</el-radio>
+				</el-radio-group>
+			</el-form-item>
+			<el-form-item prop="taskName" label="※测评名称 : "
+				v-if="formVal. taskType==0||(formVal.taskType==1&&formVal.visType!=0)">
+				<el-input class="_inputWidth" v-model="formVal.taskName" placeholder="请输入测评名称" maxlength="50" />
+			</el-form-item>
+			<el-form-item prop="contractPeriod" label="※测评时间 : ">
+				<div style="width: 250px;">
+					<el-date-picker v-model="formVal.contractPeriod" type="daterange" range-separator="~"
+						format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间" end-placeholder="结束时间"
+						placeholder="请选择测评时间(起止日期)" style="width: 100%;" />
+				</div>
+			</el-form-item>
+			<el-form-item prop="subordinateLimitation" label="是否补充信息 : ">
+				<el-switch v-model="formVal.subordinateLimitation"
+					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changeStatus" />
+				<el-radio-group v-model="formVal.templateType" @input="checkTemplate" v-if="showRadios">
+					<el-radio label="0" style="margin-left: 10px;">简易信息模板</el-radio>
+					<el-radio label="1">自定义信息模板</el-radio>
+				</el-radio-group>
+			</el-form-item>
+			<el-form-item prop="subordinateLimitation" label="测评报告自动推送 : ">
+				<el-switch v-model="formVal.subordinateLimitation"
+					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
+			</el-form-item>
+			<el-form-item prop="subordinateLimitation" label="选择量表 : ">
+				<div v-for="item of tableCheckedVal" style="display: flex;  align-items: center;">
+					<el-button type="warning" :text="true">{{item.name}}</el-button>
+					<el-icon @click="delectScale(item)">
+						<CloseBold />
+					</el-icon>
+				</div>
+				<el-button type="primary" :text="true" @click="checkScale" v-if="tableCheckedVal.length!=3">请选择量表
+				</el-button>
+
+				<!-- <el-button type="primary" :text="true" @click="lookScale" v-if="formVal.visType!=2">查看推荐量表</el-button> -->
+			</el-form-item>
+
+			<el-form-item prop="contactName" label="※负责人 : ">
+				<el-select placeholder="请选择负责人" v-model="formVal.contactName">
+					<el-option :label="item.nickName" :value="item.nickName" v-for="(item,index) of contactNameList"
+						:key="index" />
+				</el-select>
+			</el-form-item>
+			<el-form-item prop="orgIds" label="※选择下属企业 : " v-if="formVal.visType=='1'">
+				<el-select placeholder="请选择下属企业" v-model="formVal.orgIds">
+					<el-option :label="item.orgName" :value="item.orgId" v-for="(item,index) of orgTree" :key="index" />
+				</el-select>
+			</el-form-item>
+			<el-form-item prop="visType" label="※关联人员类型 : " v-if="formVal.visType=='1'">
+				<el-select placeholder="请选择人员类型" v-model="formVal.visType">
+					<el-option :label="item.typeName" :value="item.typeName" v-for="(item,index) of typeNameList"
+						:key="index" />
+				</el-select>
+			</el-form-item>
+			<el-form-item prop="educational" label="测评对象 : " v-if="formVal.visType=='0'">
+				<el-button type="primary" :text="true" @click="checkPerson">请选择测评对象</el-button>
+				<div class="_personList" v-if="checkboxListPersonStr.length>0">
+					<el-tooltip class="item" effect="dark" :content="checkboxListPersonStr.toString()"
+						placement="top-start">
+						{{checkboxListPersonStr.toString()}}&nbsp;
+					</el-tooltip>
+				</div>
+
+			</el-form-item>
+
+		</el-form>
+		<div class="_btns">
+			<el-button type="primary" @click="cancel()" class=" cancel">取消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')" class="">保存</el-button>
+		</div>
+		<recommendScale :recommendScale="recommendScale"></recommendScale>
+		<checkVisitor :checkVisitor="checkVisitor" ref="checkVisitor" :taskType="formVal.taskType"></checkVisitor>
+		<customTemplate :showTemplate="showTemplate" :templateType="formVal.templateType"></customTemplate>
+	</div>
+</template>
+
+<script>
+	import {
+		validateTime,
+		validateTaskName,
+		validateSelectRegular
+	} from "@/utils/reg.js"
+	import { getTenantName } from '@/utils/auth'
+	import {
+		getOrgTree
+	} from "@/api/system/orgAnizational";
+	import recommendScale from "./components/recommendScale"
+	import checkVisitor from "./components/checkVisitor"
+	import customTemplate from "./components/customTemplate"
+	import {
+		createTestTask,
+		getContactName
+	} from "@/api/system/orgTesttask";
+	import {
+		getPersonneTypeList,
+	} from "@/api/system/orgVisitor";
+	import {
+		fieldList
+	} from "@/api/system/organ"
+	export default {
+		data() {
+			return {
+				formVal: {
+					pageNum: 1,
+					pageSize: 1000,
+					taskType: "0",
+					taskName: "",
+					visType: "0",
+					contactName: "", //负责人
+					dateStart: "",
+					dateEnd: "",
+					contractPeriod: "",
+					templateIds: "", //模板id
+					strIds: [], //测评对象 组织
+					visitorIds: "", //测评对象 人员
+					scaleIds: "", //量表id
+					orgNature: "",
+					orgTree: "", //下属企业
+					templateType: "", //模板类型 简单 /自定义
+				},
+				showRadios: true,
+				contactNameList: "", //负责人列表
+				showTemplate: false,
+				tableCheckedVal: "", //量表名字展示数组
+				checkboxListPersonStr: [], //测评对象展示数组
+				orgTree: "",
+				recommendScale: false,
+				checkVisitor: false,
+				rules: {
+					contractPeriod: [{
+						required: true,
+						validator: validateTime,
+						trigger: 'change'
+					}],
+					taskName: [{
+						required: true,
+						validator: validateTaskName,
+						trigger: 'blur'
+					}],
+					contactName: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'change'
+					}],
+					orgIds: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'change'
+					}],
+					orgNature: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'change'
+					}],
+
+				},
+			}
+		},
+		components: {
+			recommendScale,
+			checkVisitor,
+			customTemplate
+		},
+
+		methods: {
+
+			delectScale(item) {
+				this.tableCheckedVal.forEach((p, i) => {
+					if (p.id == item.id) {
+						this.tableCheckedVal.splice(i, 1)
+					}
+				})
+			},
+			changeStatus(e) {
+				if (e) {
+					this.showRadios = true
+				} else {
+					this.showRadios = false
+				}
+			},
+			checkTemplate(e) {
+				let index = e.target._value
+				this.showTemplate = true
+				this.formVal.templateType = index
+			},
+			checkEvaluation(e) {
+				//重置表单
+				this.$refs.formVal.resetFields();
+				this.checkboxListPersonStr = []
+				this.$refs.checkVisitor.closeBtn()
+			},
+
+			checkPerson() {
+				this.checkVisitor = true
+			},
+			checkScale() {
+				localStorage.setItem("formVal", JSON.stringify(this.formVal))
+				localStorage.setItem("checkboxListPersonStr", JSON.stringify(this.checkboxListPersonStr))
+
+				this.$router.push({
+					path: "checkScale",
+					query: {
+						tableCheckedVal: JSON.stringify(this.tableCheckedVal)
+					}
+				});
+
+			},
+			// 创建测评
+			submitForm(formName) {
+				this.$refs[formName].validate((valid) => {
+					if (this.formVal.contractPeriod) {
+						this.formVal.dateStart = this.formVal.contractPeriod[0]
+						this.formVal.dateEnd = this.formVal.contractPeriod[1]
+					}
+					if (!this.formVal.templateType) {
+						this.$message.error('请选择信息模板!');
+						return false
+					}
+					if (this.tableCheckedVal.length > 0) {
+						let arr = []
+						this.tableCheckedVal.forEach(item => {
+							arr.push(item.id)
+						})
+						this.formVal.scaleIds = arr.join(",")
+					} else {
+						// 提示
+						this.$message.error('请选择量表!');
+						return false
+					}
+					if (this.checkboxListPersonStr.length == 0&&this.formVal.visType==0) {
+						this.$message.error('请选择测评对象!');
+						return false
+					}
+					
+					if(this.formVal.visType==1||this.formVal.visType==2){
+						this.formVal.strIds=[]
+						this.formVal.visitorIds=[]
+					}
+					this.formVal.tenantName = getTenantName()
+					this.formVal.taskRange = this.checkboxListPersonStr.toString()
+					this.formVal.orgId = localStorage.getItem("orgId")
+					this.formVal.orgNature = localStorage.getItem("orgNature")
+					createTestTask(this.formVal).then(res => {
+						if (res.code == "200") {
+							this.$message({
+								message: '创建成功',
+								type: 'success'
+							});
+							// 创建成功后清除 formVal字段缓存
+							setTimeout(() => {
+								this.cancel()
+							})
+						}
+					})
+				})
+
+			},
+			lookScale() {
+				this.recommendScale = true
+			},
+
+
+			cancel() {
+				const obj = {
+					path: "orgTesttask",
+				};
+				this.$tab.closeOpenPage(obj);
+				localStorage.removeItem("formVal");
+				localStorage.removeItem("checkboxListPersonStr");
+			},
+			getList() {
+				this.formVal.enter = this.formVal.templateType
+				fieldList(this.formVal).then(res => {
+					this.tableList = res.rows
+				})
+			},
+			getContactName() {
+				let data = {
+					pageNum: 1,
+					pageSize: 1000,
+					orgId: localStorage.getItem("orgId")
+				}
+				getContactName(data).then(res => {
+					this.contactNameList = res.rows
+				})
+			}
+		},
+
+		mounted() {
+			//上级组织
+			getOrgTree(localStorage.getItem("orgId")).then(res => {
+				this.orgTree = res.data
+			})
+			if (localStorage.getItem("formVal")) {
+				this.formVal = JSON.parse(localStorage.getItem("formVal"))
+			}
+			if (localStorage.getItem("checkboxListPersonStr")) {
+				this.checkboxListPersonStr = JSON.parse(localStorage.getItem("checkboxListPersonStr"))
+			}
+			this.getContactName()
+			if (this.$route.query.tableCheckedVal) {
+				this.tableCheckedVal = JSON.parse(this.$route.query.tableCheckedVal)
+			}
+			let data = {
+				typeKey: "org_members",
+				pageNum: 1,
+				pageSize: 10,
+				orgId: localStorage.getItem("orgId")
+			}
+			getPersonneTypeList(data).then(res => {
+				this.typeNameList = res.data
+				
+			})
+		},
+
+	}
+</script>
+
+<style scoped>
+	._personList {
+		width: 300px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	._btns {
+
+		display: flex;
+		position: absolute;
+		bottom: 10%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+
+
+	._input {
+		width: 250px;
+
+	}
+</style>

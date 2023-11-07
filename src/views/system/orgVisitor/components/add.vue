@@ -33,10 +33,10 @@
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="visType" label="人员类型 : " v-if="false">
+			<el-form-item prop="visType" label="人员类型 : ">
 
 				<el-select placeholder="请选择人员类型" v-model="formVal.visType">
-					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of nationList"
+					<el-option :label="item.typeName" :value="item.typeName" v-for="(item,index) of typeNameList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
@@ -46,7 +46,7 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="strId" label="※所属组织 : ">
-				<el-select v-model="formVal.strId" placeholder="请选择所属组织"  filterable>
+				<el-select v-model="formVal.strId" placeholder="请选择所属组织" filterable>
 					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
 						:key="index" />
 				</el-select>
@@ -69,7 +69,6 @@
 </template>
 
 <script>
-	
 	import {
 		validateUserName,
 		validateTelNum,
@@ -82,7 +81,9 @@
 		editorgVisitor,
 		orgVisitor,
 	} from "@/api/system/orgVisitor";
-
+	import {
+		getPersonneTypeList,
+	} from "@/api/system/orgVisitor";
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
@@ -105,7 +106,7 @@
 			}
 
 			return {
-				
+
 				isShow: false, //添加是否弹出
 				numType: false, //账号类型是否设置为手机号/身份证
 				tableData: [],
@@ -123,6 +124,7 @@
 					joinTask: "",
 				},
 				structureTypeList: "",
+				typeNameList: "",
 				rules: {
 					visitorName: [{
 						required: true,
@@ -176,7 +178,7 @@
 			UniversalTitle,
 		},
 		methods: {
-			
+
 			openDrawer() {
 				if (!this.row) {
 					this.$refs['formVal'].resetFields();
@@ -228,7 +230,7 @@
 					}
 				});
 			},
-			
+
 			cancel(formName) {
 				this.$parent.rightDrawer = false
 				this.$refs[formName].resetFields();
@@ -242,12 +244,21 @@
 			},
 		},
 		mounted() {
-			
+
 			//民族
 			getData("org_nation").then(res => {
 				this.nationList = res.data
 			})
-
+			let data = {
+				typeKey: "org_members",
+				pageNum: 1,
+				pageSize: 10,
+				orgId: localStorage.getItem("orgId")
+			}
+			getPersonneTypeList(data).then(res => {
+				this.typeNameList = res.data
+				
+			})
 		}
 
 	}
