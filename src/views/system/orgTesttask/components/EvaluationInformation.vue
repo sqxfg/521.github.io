@@ -11,11 +11,11 @@
 					{{detailRow.taskName}}
 				</el-form-item>
 				<el-form-item label="测评群体 :">
-					<div v-for="(p,index) of visType">
-						<span v-if="index==detailRow.visType">{{p}}</span>
+					<div v-for="(p,index) of groupList">
+						<span v-if="p.dictValue==detailRow.taskGroup">{{p.dictLabel}}</span>
 					</div>
 				</el-form-item>
-				<el-form-item label="信息补充模板 :">
+				<el-form-item label="信息补充模板 :" v-if="detailRow.supplement==0">
 					<div v-if="detailRow.templateType==0">
 						简易模板
 					</div>
@@ -27,7 +27,7 @@
 					{{detailRow.scaleName}}
 				</el-form-item>
 				<el-form-item label="报告自动推送 :">
-					是否自动推送
+					没写
 				</el-form-item>
 				<el-form-item label="咨询师 :">
 					{{detailRow.contactName}}
@@ -36,6 +36,7 @@
 					还没写
 				</el-form-item>
 				<el-form-item label="下属企业 :">
+					没写
 					<div>
 						<div class="_img">图片</div>
 						<div>
@@ -50,7 +51,7 @@
 					{{detailRow.taskRange}}
 				</el-form-item>
 				<el-form-item label="测评二维码 :">
-					二维码
+					没写
 				</el-form-item>
 
 			</el-form>
@@ -59,7 +60,7 @@
 			<UniversalTitle :Title="'设置信息'"></UniversalTitle>
 			<el-form label-width="130px" class="_everyForm" label-position="left">
 				<el-form-item label="本次测评客服 :">
-					{{serviceTel}}
+					{{customerService}}
 					<el-button size="small" type="primary" :text="true" @click="setUp">设置
 					</el-button>
 				</el-form-item>
@@ -67,10 +68,10 @@
 					11400-3434-22
 				</el-form-item>
 				<el-form-item label="在线咨询 :">
-					<el-switch v-model="isOpen" style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changeOnLine"/>
+					<el-switch v-model="consultation" style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changeOnLine"/>
 				</el-form-item>
 				<el-form-item label="量表介绍 :">
-					<el-switch v-model="isOpen" style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changeIntrduce"/>
+					<el-switch v-model="scaleIntroduce" style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changeIntrduce"/>
 
 				</el-form-item>
 			</el-form>
@@ -78,7 +79,7 @@
 				<template #header>
 					<span class="_title">设置</span>
 				</template>
-				<el-input v-model="serviceTel" placeholder="请设置本次服务电话" class="_input" />
+				<el-input v-model="customerService" placeholder="请设置本次服务电话" class="_input" />
 				<div class="_btns">
 					<el-button type="primary" @click="cancel" class=" cancel">取消</el-button>
 					<el-button type="primary" @click="submitForm">确定</el-button>
@@ -91,9 +92,11 @@
 
 <script>
 	import {
-		getOrgTree,
-		journalList
-	} from "@/api/system/orgAnizational";
+		getData,
+	} from "@/api/dictionaryTable";
+	import {
+		changeStatus,
+	} from "@/api/system/orgTesttask";
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	export default {
 		data() {
@@ -101,10 +104,11 @@
 				isShow: false,
 				orgTree: "",
 				activities: "",
-				isOpen: true,
+				scaleIntroduce: true,
+				consultation: true,
 				isSet: false,
-				serviceTel: "11",
-				visType:["单位内部人员","附属单位","社会游客人员"],
+				customerService: "",
+				groupList:"",
 			}
 		},
 		components: {
@@ -114,20 +118,45 @@
 		methods: {
 			//是否开启在线咨询
 			changeOnLine(e){
-				console.log(e,"？？true false");
+				let data = {
+					consultation: e?'0':'1',
+					taskId: this.detailRow.taskId
+				}
+				this.change(data)
 			},
 			//是否开启介绍
-			changeIntrduce(){
+			changeIntrduce(e){
+				let data = {
+					scaleIntroduce: e?'0':'1',
+					taskId: this.detailRow.taskId
+				}
+				this.change(data)
+			},
+			change(data,isSet){
 				
+				changeStatus(data).then(res => {
+					if (res.code == "200") {
+						this.$message({
+							message: `设置成功`,
+							type: 'success'
+						});
+						if(isSet){
+							this.isSet=false
+						}
+					}
+				})
 			},
 			cancel(){
 				this.isSet = false
 			},
 			submitForm(){
-				console.log(this.detailRow,"确定修改");
+				let data = {
+					customerService: this.customerService,
+					taskId: this.detailRow.taskId
+				}
+				this.change(data,true)
 			},
 			setUp() {
-				console.log(this.detailRow,"确定修改");
 				this.isSet = true
 			},
 			beforeClose() {
@@ -140,16 +169,12 @@
 			}
 		},
 		mounted() {
-			getOrgTree(localStorage.getItem("orgId")).then(res => {
-				this.orgTree = res.data
+			
+			//测评群体
+			getData("task_group").then(res => {
+				this.groupList = res.data
 			})
-			let data = {
-				operName: localStorage.getItem("userName"),
-				title: "单位管理"
-			}
-			journalList(data).then(res => {
-				this.activities = res.rows
-			})
+			
 
 		}
 	}
