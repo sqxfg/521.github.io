@@ -8,6 +8,37 @@ export function getOrgVisitor(data) {
 		params: data
 	})
 }
+// 查询人员列表
+export function getPersonneTypeList(data) {
+	return request({
+		url: '/system/orgVisitor/personneType/list',
+		method: 'get',
+		params: data
+	})
+}
+//删除人员类型
+export function delectPersonneType(typeId) {
+	return request({
+		url: '/system/orgVisitor/personneType/' + typeId,
+		method: 'delete',
+	})
+}
+//编辑人员类型
+export function editPersonneType(data) {
+	return request({
+		url: '/system/orgVisitor/personneType',
+		method: 'PUT',
+		data: data
+	})
+}
+// 添加人员类型 
+export function personneType(data) {
+	return request({
+		url: '/system/orgVisitor/personneType',
+		method: 'POST',
+		data: data
+	})
+}
 // //禁用/启用用户
 export function changeStatus(data) {
 	return request({

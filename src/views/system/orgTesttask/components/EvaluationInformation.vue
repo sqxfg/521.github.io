@@ -10,7 +10,7 @@
 				<el-form-item label="测评名称 :" v-if="detailRow.taskType=='0'">
 					{{detailRow.taskName}}
 				</el-form-item>
-				<el-form-item label="测评群体 :">
+				<el-form-item label="测评群体 :" v-if="detailRow.taskGroup==0">
 					<div v-for="(p,index) of groupList">
 						<span v-if="p.dictValue==detailRow.taskGroup">{{p.dictLabel}}</span>
 					</div>
@@ -32,10 +32,10 @@
 				<el-form-item label="咨询师 :">
 					{{detailRow.contactName}}
 				</el-form-item>
-				<el-form-item label="人员类型 :">
+				<el-form-item label="人员类型 :" v-if="detailRow.visType==1">
 					还没写
 				</el-form-item>
-				<el-form-item label="下属企业 :">
+				<el-form-item label="下属企业 :" v-if="detailRow.visType==1">
 					没写
 					<div>
 						<div class="_img">图片</div>

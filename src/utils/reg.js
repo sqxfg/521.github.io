@@ -1,4 +1,11 @@
 // 校验规则
+//万能输入框提示
+export function validateInputRegular(rule, value, callback) {
+	if (!value) {
+		callback(new Error('请输入内容'));
+	}
+	return callback();
+};
 //万能下拉框提示
 export function validateSelectRegular(rule, value, callback) {
 	if (!value) {

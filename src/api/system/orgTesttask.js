@@ -7,6 +7,15 @@ export function getTestTask(data) {
 		params: data
 	})
 }
+
+//报告明细
+export function taskTesterList(data) {
+	return request({
+		url: '/testtask/testtask/taskTesterList',
+		method: 'get',
+		params: data
+	})
+}
 //获取负责人
 export function getContactName(data) {
 	return request({

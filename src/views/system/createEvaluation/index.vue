@@ -8,15 +8,13 @@
 					<el-radio label="1">个体测评</el-radio>
 				</el-radio-group>
 			</el-form-item>
-			<el-form-item prop="visType" label="测评群体 : ">
-				<el-radio-group v-model="formVal.visType">
-					<el-radio label="0">单位内部人员</el-radio>
-					<el-radio label="1">附属单位</el-radio>
-					<el-radio label="2">社会游客人员</el-radio>
+			<el-form-item prop="taskGroup" label="测评群体 : ">
+				<el-radio-group v-model="formVal.taskGroup">
+					<el-radio :label="item.dictValue" v-for="item of groupList">{{item.dictLabel}}</el-radio>
 				</el-radio-group>
 			</el-form-item>
 			<el-form-item prop="taskName" label="※测评名称 : "
-				v-if="formVal. taskType==0||(formVal.taskType==1&&formVal.visType!=0)">
+				v-if="formVal. taskType==0||(formVal.taskType==1&&formVal.taskGroup!=0)">
 				<el-input class="_inputWidth" v-model="formVal.taskName" placeholder="请输入测评名称" maxlength="50" />
 			</el-form-item>
 			<el-form-item prop="contractPeriod" label="※测评时间 : ">
@@ -26,10 +24,10 @@
 						placeholder="请选择测评时间(起止日期)" style="width: 100%;" />
 				</div>
 			</el-form-item>
-			<el-form-item prop="subordinateLimitation" label="是否补充信息 : ">
-				<el-switch v-model="formVal.subordinateLimitation"
+			<el-form-item prop="supplement " label="是否补充信息 : ">
+				<el-switch v-model="formVal.supplement "
 					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changeStatus" />
-				<el-radio-group v-model="formVal.templateType" @input="checkTemplate" v-if="showRadios">
+				<el-radio-group v-model="formVal.templateType" @input="checkTemplate" v-if="formVal.showRadios">
 					<el-radio label="0" style="margin-left: 10px;">简易信息模板</el-radio>
 					<el-radio label="1">自定义信息模板</el-radio>
 				</el-radio-group>
@@ -38,7 +36,7 @@
 				<el-switch v-model="formVal.subordinateLimitation"
 					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
 			</el-form-item>
-			<el-form-item prop="subordinateLimitation" label="选择量表 : ">
+			<el-form-item  label="选择量表 : ">
 				<div v-for="item of tableCheckedVal" style="display: flex;  align-items: center;">
 					<el-button type="warning" :text="true">{{item.name}}</el-button>
 					<el-icon @click="delectScale(item)">
@@ -57,18 +55,18 @@
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="orgIds" label="※选择下属企业 : " v-if="formVal.visType=='1'">
+			<el-form-item prop="orgIds" label="※选择下属企业 : " v-if="formVal.taskGroup=='1'">
 				<el-select placeholder="请选择下属企业" v-model="formVal.orgIds">
 					<el-option :label="item.orgName" :value="item.orgId" v-for="(item,index) of orgTree" :key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="visType" label="※关联人员类型 : " v-if="formVal.visType=='1'">
+			<el-form-item prop="visType" label="※关联人员类型 : " v-if="formVal.taskGroup=='1'">
 				<el-select placeholder="请选择人员类型" v-model="formVal.visType">
 					<el-option :label="item.typeName" :value="item.typeName" v-for="(item,index) of typeNameList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="educational" label="测评对象 : " v-if="formVal.visType=='0'">
+			<el-form-item prop="educational" label="测评对象 : " v-if="formVal.taskGroup=='0'">
 				<el-button type="primary" :text="true" @click="checkPerson">请选择测评对象</el-button>
 				<div class="_personList" v-if="checkboxListPersonStr.length>0">
 					<el-tooltip class="item" effect="dark" :content="checkboxListPersonStr.toString()"
@@ -96,6 +94,9 @@
 		validateTaskName,
 		validateSelectRegular
 	} from "@/utils/reg.js"
+	import {
+		getData,
+	} from "@/api/dictionaryTable";
 	import { getTenantName } from '@/utils/auth'
 	import {
 		getOrgTree
@@ -121,20 +122,24 @@
 					pageSize: 1000,
 					taskType: "0",
 					taskName: "",
-					visType: "0",
+					taskGroup: "0",
+					visType:"",
 					contactName: "", //负责人
 					dateStart: "",
 					dateEnd: "",
 					contractPeriod: "",
 					templateIds: "", //模板id
 					strIds: [], //测评对象 组织
-					visitorIds: "", //测评对象 人员
+					visitorIds: [], //测评对象 人员
 					scaleIds: "", //量表id
 					orgNature: "",
-					orgTree: "", //下属企业
+					orgIds: "", //下属企业
 					templateType: "", //模板类型 简单 /自定义
+					supplement :true,//是否开启模板
+					subordinateLimitation:true,
+					showRadios: true,
 				},
-				showRadios: true,
+				groupList:"",
 				contactNameList: "", //负责人列表
 				showTemplate: false,
 				tableCheckedVal: "", //量表名字展示数组
@@ -142,6 +147,7 @@
 				orgTree: "",
 				recommendScale: false,
 				checkVisitor: false,
+				typeNameList:"",
 				rules: {
 					contractPeriod: [{
 						required: true,
@@ -168,7 +174,11 @@
 						validator: validateSelectRegular,
 						trigger: 'change'
 					}],
-
+					visType:[{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'change'
+					}]
 				},
 			}
 		},
@@ -189,9 +199,9 @@
 			},
 			changeStatus(e) {
 				if (e) {
-					this.showRadios = true
+					this.formVal.showRadios = true
 				} else {
-					this.showRadios = false
+					this.formVal.showRadios = false
 				}
 			},
 			checkTemplate(e) {
@@ -243,14 +253,21 @@
 						this.$message.error('请选择量表!');
 						return false
 					}
-					if (this.checkboxListPersonStr.length == 0&&this.formVal.visType==0) {
+					if (this.checkboxListPersonStr.length == 0&&this.formVal.taskGroup==0) {
 						this.$message.error('请选择测评对象!');
 						return false
 					}
 					
-					if(this.formVal.visType==1||this.formVal.visType==2){
+					if(this.formVal.taskGroup==1||this.formVal.taskGroup==2){
 						this.formVal.strIds=[]
 						this.formVal.visitorIds=[]
+					}
+					
+					 
+					if(this.formVal.supplement){
+						this.formVal.supplement=0
+					}else{
+						this.formVal.supplement=1
 					}
 					this.formVal.tenantName = getTenantName()
 					this.formVal.taskRange = this.checkboxListPersonStr.toString()
@@ -306,6 +323,10 @@
 			//上级组织
 			getOrgTree(localStorage.getItem("orgId")).then(res => {
 				this.orgTree = res.data
+			})
+			//测评群体
+			getData("task_group").then(res => {
+				this.groupList = res.data
 			})
 			if (localStorage.getItem("formVal")) {
 				this.formVal = JSON.parse(localStorage.getItem("formVal"))
