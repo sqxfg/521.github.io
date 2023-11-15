@@ -1,0 +1,96 @@
+<template>
+
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose">
+		<template #header>
+			<span class="_title">人员补测</span>
+		</template>
+		<el-form label-width="140px" :model="formVal" ref="formVal" :rules="rules">
+			<div class="fontStyle">单次测评只能补测一次</div>
+			<el-form-item prop="checkList" label="※补测类型 : ">
+				<el-checkbox-group v-model="formVal.checkList">
+					<el-checkbox label="0">测评无效人员</el-checkbox>
+					<el-checkbox label="1">测评未完成人员</el-checkbox>
+				</el-checkbox-group>
+			</el-form-item>
+			<div class="fontStyle">当前测评无效人员有34人； 未完成测评人员有12人</div>
+			<el-form-item prop="visitorName" label="※补测结束时间 : ">
+				<el-date-picker v-model="formVal.visitorName" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
+					align="right" placeholder="请选择补测结束时间">
+				</el-date-picker>
+			</el-form-item>
+		</el-form>
+		<div class="_btns">
+			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
+		</div>
+	</el-drawer>
+</template>
+
+<script>
+	import {
+		validateSelectRegular,
+	} from "@/utils/reg.js"
+
+	export default {
+		data() {
+			return {
+				isShow: false, //添加是否弹出
+				formVal: {
+					visitorName: "",
+					checkList: []
+				},
+				rules: {
+					visitorName: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'change'
+					}],
+				},
+
+			}
+		},
+		props: ["showRepairTest", ],
+
+		methods: {
+			beforeClose() {
+				this.$parent.showRepairTest = false
+				this.$refs.formVal.resetFields();
+			},
+
+			// 添加/编辑框
+			submitForm(formName) {
+				this.$refs[formName].validate((valid) => {
+					if (this.formVal.checkList.length == 0) {
+						this.$notify.error({
+							message: '请选择补测类型',
+							duration: 2000
+						});
+						return false
+					}
+				});
+			},
+
+			cancel(formName) {
+				this.$parent.showRepairTest = false
+				this.$refs[formName].resetFields();
+			},
+
+
+		},
+		watch: {
+			showRepairTest(val) {
+				this.isShow = val
+			},
+		},
+
+
+	}
+</script>
+
+<style scoped>
+	.fontStyle {
+		color: red;
+		font-size: 14px;
+		margin-bottom: 5px;
+	}
+</style>

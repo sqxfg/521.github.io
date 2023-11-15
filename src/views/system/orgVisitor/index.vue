@@ -63,14 +63,13 @@
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 		<!-- 点击ICON -->
-
 		<div>
 			<el-table v-loading="loading" :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="id" border
 				stripe ref="TABLE"  @selection-change="getSelectChange">
 				<el-table-column type="selection" width="55" reserve-selection="true"/>
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
-				<el-table-column prop="phonenumber" label="人员账号" show-overflow-tooltip />
+				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
 				<el-table-column prop="visitorName" label="姓名" show-overflow-tooltip />
 				<el-table-column prop="sex" label="性别" show-overflow-tooltip>
 					<template #default="scope">
