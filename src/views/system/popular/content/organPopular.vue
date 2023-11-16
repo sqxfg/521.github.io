@@ -143,8 +143,8 @@
 				</el-form-item>
 				<el-form-item label="标签:" prop="labelIds_" required >
 					<el-select v-model="addform.labelIds_" multiple placeholder="请选择标签" :multiple-limit='5' style="width: 100%;">
-						<el-option v-for="item in labelList" :key="item.id" :label="item.name" 
-							:value="item.id" />
+						<el-option v-for="item in labelList" :key="item.labelId" :label="item.name" 
+							:value="item.labelId" />
 					</el-select>
 				</el-form-item>
 				<el-form-item label="来源:" prop="source" required >
