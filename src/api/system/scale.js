@@ -50,6 +50,13 @@ export function addScaleLabel(data){
 		data:data
 	})
 }
+/* 刷新缓存  /scale/refreshCache*/
+export function refreshCache(){
+	return request({
+		url:'/system/scale/refreshCache',
+		method:'delete'
+	})
+}
 //量表绑定提交
 export function bindScaleSubmit(data){
 	return request({
