@@ -28,6 +28,10 @@
 				<el-button type="warning" plain  @click="handleImport"
 					v-hasPermi="['system:scale:export']">导入量表</el-button>
 			</el-col>
+			<el-col :span="1.5">
+				<el-button type="danger" plain  
+					@click="handleRefresh" v-hasPermi="['system:scale:refresh']">刷新缓存</el-button>
+			</el-col>
 		</el-row>
 		<el-row>
 		<el-table v-loading="loading" :data="scaleList" @selection-change="handleSelectionChange" :row-key="getRowKeys">
@@ -39,10 +43,10 @@
 				 <template #default="scope">
 				        <el-popover effect="light" trigger="hover" placement="top" width="300">
 				          <template #default>
-				            <div>{{ scope.row.instruction }}</div>
+				            <div v-html="scope.row.instruction"></div>
 				          </template>
 				          <template #reference>
-				            <div class="instructionDiv">{{ scope.row.instruction }}</div>
+				            <div class="instructionDiv" v-html="scope.row.instruction"></div>
 				          </template>
 				        </el-popover>
 				      </template>
@@ -174,7 +178,7 @@
 </template>
 
 <script>
-	import {listScale,getScale,delScale,addScale,updateScale,getLabelList} from "@/api/system/scale"
+	import {listScale,getScale,delScale,addScale,updateScale,getLabelList,refreshCache} from "@/api/system/scale"
 	import importDialog from "@/components/importDialog"
 	import {getToken} from "@/utils/auth"
 	export default {
@@ -316,6 +320,11 @@
 			handleQuery() {
 				this.queryParams.pageNum = 1;
 				this.getList();
+			},
+			handleRefresh(){
+				refreshCache().then(res=>{
+						this.$modal.msgSuccess(res.msg);
+				})
 			},
 			/* 量表的撤回发布 */
 			handleStatus(e){
