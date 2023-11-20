@@ -1,33 +1,28 @@
 <template>
 	<div>
 		<el-form :model="searchForm" ref="searchFormRef" :inline="true"  label-width="68px">
-			<el-form-item size="large" prop="name">
+			<el-form-item   prop="name">
 				<el-input v-model="searchForm.content" placeholder="请输入题目内容" clearable  style="width: 200px;" @keyup.enter="handleQuery"/>
 				<el-input v-model="searchForm.scaleid" placeholder="" clearable  style="width: 200px;display: none;"/>
 			</el-form-item>
 			<el-form-item>
 				<div>
-					<el-button type="primary" size="large" icon="Search" @click="handleQuery">搜索</el-button>
-					<el-button icon="refresh" size="large" @click="resetQuery">重置</el-button>
+					<el-button type="primary"   icon="Search" @click="handleQuery">搜索</el-button>
+					<el-button icon="refresh"   @click="resetQuery">重置</el-button>
 				</div>
 			</el-form-item>
 		</el-form>
-		<div>
+		<!-- <div>
 			<el-button type="primary" size="default"  @click="addFun">添加</el-button>
 			<el-button type="primary" size="default" @click="BatchDeleteFun">批量删除</el-button>
-		</div>
+		</div> -->
 		 <el-table :data="tableData" style="width: 100%" @selection-change="handleSelectionChange">
 			<el-table-column type="selection" width="50" align="center" />
 		    <el-table-column prop="questionnumber" label="题号" width="100"  align="center"/>
 		    <el-table-column prop="content" label="题目内容"   align="center"></el-table-column>
 		    <el-table-column prop="ownoption" label="选项#隔开"  align="center"></el-table-column>
 			<el-table-column prop="ownvalue" label="分值#隔开"  align="center"></el-table-column>
-			<el-table-column  label="操作" align="center">
-				<template  #default="scope">
-					<el-button link type="primary" @click="handleUpdate(scope.row)" >编辑</el-button>
-					<el-button link type="primary"  @click="handleDelete(scope.row)">删除</el-button>
-				</template>
-			</el-table-column>
+			
 		  </el-table>
 		  <pagination
 		     v-show="total > 0"

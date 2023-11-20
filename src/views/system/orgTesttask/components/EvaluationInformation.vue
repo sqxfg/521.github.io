@@ -50,7 +50,7 @@
 				<el-form-item label="测评对象 :">
 					{{detailRow.taskRange}}
 				</el-form-item>
-				<el-form-item label="测评二维码 :">
+				<el-form-item label="测评二维码 :" v-if="detailRow.taskGroup==2">
 					没写
 				</el-form-item>
 

@@ -4,8 +4,8 @@
 		<template #header>
 			<span class="_title">延长测评时间</span>
 		</template>
-		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal">
-			<el-form-item prop="extendDay;" label="※延长天数 : ">
+		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+			<el-form-item prop="extendDay" label="※延长天数 : ">
 				<el-input v-model="formVal.extendDay" placeholder="请输入天数" class="_input" />天
 			</el-form-item>
 		</el-form>
@@ -18,7 +18,7 @@
 
 <script>
 	import {
-		validateIdNumber
+		validateInputRegular
 	} from "@/utils/reg.js"
 
 	import {
@@ -33,7 +33,13 @@
 				formVal: {
 					extendDay: ""
 				},
-
+				rules: {
+					extendDay: [{
+						required: true,
+						validator: validateInputRegular,
+						trigger: 'blur'
+					}],
+				}
 			}
 		},
 		props: ["Extension", "taskId"],
@@ -41,31 +47,36 @@
 		methods: {
 
 			beforeOpen() {
-				this.$nextTick(()=>{
-					this.formVal.extendDay=""
+				this.$nextTick(() => {
+					this.formVal.extendDay = ""
 				})
 			},
 			beforeClose() {
 				this.$parent.Extension = false
-				this.formVal.extendDay=""
+				this.formVal.extendDay = ""
 			},
 
 			// 添加/编辑框
 			submitForm(formName) {
-				let data = {
-					extendDay: this.formVal.extendDay,
-					taskId: this.taskId
-				}
-				changeStatus(data).then(res => {
-					if (res.code == "200") {
-						this.$message({
-							message: `延长成功`,
-							type: 'success'
-						});
-						this.$parent.Extension = false
-						this.$parent.getList()
+				this.$refs[formName].validate((valid) => {
+					if (valid) {
+						let data = {
+							extendDay: this.formVal.extendDay,
+							taskId: this.taskId
+						}
+						changeStatus(data).then(res => {
+							if (res.code == "200") {
+								this.$message({
+									message: `延长成功`,
+									type: 'success'
+								});
+								this.$parent.Extension = false
+								this.$parent.getList()
+							}
+						})
 					}
 				})
+				
 
 			},
 

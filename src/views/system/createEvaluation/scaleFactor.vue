@@ -1,33 +1,24 @@
 <template>
 	<div>
 		<el-form :model="searchForm" ref="searchFormRef" :inline="true"  label-width="68px">
-			<el-form-item size="large" prop="name">
+			<el-form-item   prop="name">
 				<el-input v-model="searchForm.factor" placeholder="请输入因子名称" clearable  style="width: 200px;" @keyup.enter="handleQuery"/>
 				<el-input v-model="searchForm.scaleid" placeholder="" clearable  style="width: 200px;display: none;"/>
 			</el-form-item>
 			<el-form-item>
 				<div>
-					<el-button type="primary" size="large" icon="Search" @click="handleQuery">搜索</el-button>
-					<el-button icon="refresh" size="large" @click="resetQuery">重置</el-button>
+					<el-button type="primary"   icon="Search" @click="handleQuery">搜索</el-button>
+					<el-button icon="refresh"   @click="resetQuery">重置</el-button>
 				</div>
 			</el-form-item>
 		</el-form>
-		<div>
-			<el-button type="primary" size="default"  @click="addFun">添加</el-button>
-			<el-button type="primary" size="default" @click="BatchDeleteFun">批量删除</el-button>
-			<el-button type="primary" size="default" @click="BatchImportFun">批量导入</el-button>
-		</div>
+		
 		 <el-table :data="tableData" style="width: 100%" @selection-change="handleSelectionChange">
 			<el-table-column type="selection" width="50" align="center" />
 		    <el-table-column prop="factor" label="因子名称"   align="center"></el-table-column>
 		    <el-table-column prop="includenumber" label="包含题目(all指的全部题目)"  align="center"></el-table-column>
 			<el-table-column prop="sort" label="序号"  align="center"></el-table-column>
-			<el-table-column  label="操作" align="center">
-				<template  #default="scope">
-					<el-button link type="primary" @click="handleUpdate(scope.row)" >编辑</el-button>
-					<el-button link type="primary"  @click="handleDelete(scope.row)">删除</el-button>
-				</template>
-			</el-table-column>
+			
 		  </el-table>
 		  <pagination
 		     v-show="total > 0"
@@ -36,58 +27,8 @@
 		     v-model:limit="searchForm.pageSize"
 		     @pagination="getList"
 		  />
-		<el-drawer :title="title" v-model="open" size="600px" >
-			<el-form ref="formRef" class="addScaleForm" :rules="rules" :model="addForm" label-width="100px" >
-				<el-form-item label="因子名称" required  prop="factor">
-					<el-input v-model="addForm.factor"   placeholder="请输入因子名称" />
-				</el-form-item>
-				<el-form-item label="包含题目" prop="includenumber" required >
-					<el-input v-model="addForm.includenumber"  placeholder="请输入因子包含计算题目" />
-				</el-form-item>
-				<el-form-item label="排序" prop="sort"  >
-					<el-input v-model="addForm.sort"  placeholder="请输入展示排序序号" />
-				</el-form-item>
-				<el-form-item label="因子类型" prop="istotalscore" >
-					<el-radio-group v-model="addForm.istotalscore" class="ml-4">
-						<el-radio label="0" size="large">总分类型</el-radio>
-						<el-radio label="1" size="large">非总分类型</el-radio>
-					</el-radio-group>
-				</el-form-item>
-			</el-form>
-			<div slot="footer" class="dialog-footer" style="margin-top: 30px;">
-				<el-button type="primary" @click="submitForm">确 定</el-button>
-				<el-button @click="cancelfun">取 消</el-button>
-			</div>
-		</el-drawer>  
-		<!-- 导入弹出框 -->
-		<el-dialog v-model="outerVisible" title="导入因子" style="margin-top: 20vh!important;width: 550px;">
-		    <template #default>
-				<div class="tipsTitle">导入说明：</div>
-				<p class="tipsText">1.先下载模板文档</p>
-				<p class="tipsText">2.编辑填写量表因子信息后再导入模板</p>
-				<el-upload
-				 ref="uploadRef"
-				    class="upload-demo"
-				   :headers="upload.headers"
-				   :action="upload.url + '?scaleid=' + props.rowId"
-				   :disabled="upload.isUploading"
-				   :on-progress="handleFileUploadProgress"
-				   :on-success="handleFileSuccess"
-				   :auto-upload="false"
-				  >
-				    <el-button type="primary">选择文件</el-button>
-				      <div class="el-upload__tip">
-				      <span>仅允许导入xls、xlsx格式文件。</span>
-				      </div>
-				  </el-upload>
-		    </template>
-		    <template #footer>
-		      <div class="dialog-footer">
-		        <el-button @click="downLoadFun" :loading="loading">下载模板</el-button>
-		        <el-button type="primary" @click="importFun"> 导入因子</el-button>
-		      </div>
-		    </template>
-		  </el-dialog>
+	
+		
 	</div>
 </template>
 

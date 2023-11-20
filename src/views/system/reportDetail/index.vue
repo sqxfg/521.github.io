@@ -64,8 +64,8 @@
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
-				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
-				<el-table-column prop="visName" label="姓名" show-overflow-tooltip />
+				<el-table-column prop="visName" label="人员账号" show-overflow-tooltip />
+				<el-table-column prop="nickName" label="姓名" show-overflow-tooltip />
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
 				<el-table-column prop="sex" label="性别" align="center">
 					<template #default="scope">

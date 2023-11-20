@@ -11,10 +11,16 @@
 			<el-table-column type="selection" width="55" reserve-selection />
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
-			<el-table-column prop="scorenum" label="题目数量" show-overflow-tooltip />
+			<el-table-column prop="subjectNum" label="题目数量" show-overflow-tooltip />
 			<el-table-column prop="name" label="量表名称" show-overflow-tooltip />
 			<el-table-column prop="labelName" label="量表标签" show-overflow-tooltip />
-			<el-table-column prop="instruction" label="量表介绍" show-overflow-tooltip />
+			<el-table-column prop="instruction" label="量表介绍" show-overflow-tooltip>
+				<template #default="scope">
+					<div v-html="scope.row.instruction">
+
+					</div>
+				</template>
+			</el-table-column>
 			<el-table-column prop="status" label="显示状态" show-overflow-tooltip>
 				<template #default="scope">
 					<p v-show="scope.row.status=='0'">未发布</p>
