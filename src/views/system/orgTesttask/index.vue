@@ -26,15 +26,16 @@
 		components: {
 			team,individual
 		},
+		mounted() {
+			
+		}
 	}
 </script>
 <style>
 	
 </style>
 <style scoped>
-	:deep(.el-tabs__content){
-		height: 780px ;
-	}
+	
 	.el-tabs {
 		--el-tabs-header-height: 80px;
 	}
