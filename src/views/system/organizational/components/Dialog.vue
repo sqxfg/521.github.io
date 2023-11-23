@@ -16,7 +16,7 @@
 	import {
 		delectOrganizational,
 		changeStatus,
-		 resetPwd
+		 resetPwd,
 	} from "@/api/system/orgAnizational";
 	export default {
 		data() {
@@ -74,8 +74,6 @@
 							this.$parent.getList()
 						}
 					})
-				}else{
-					console.log("导出");
 				}
 			},
 		},

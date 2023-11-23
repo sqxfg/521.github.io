@@ -1,5 +1,7 @@
 import request from '@/utils/request'
 
+
+
 // 查询人员列表
 export function getOrgVisitor(data) {
 	return request({
@@ -14,6 +16,23 @@ export function getPersonneTypeList(data) {
 		url: '/system/orgVisitor/personneType/list',
 		method: 'get',
 		params: data
+	})
+}
+
+//批量密码人员类型
+export function resetPwdAll(data) {
+	return request({
+		url: '/system/orgVisitor/resetPwdAll/' ,
+		method: 'put',
+		data: data
+	})
+}
+//批量密码人员类型
+export function changeStatusAll(data) {
+	return request({
+		url: '/system/orgVisitor/changeStatusAll/' ,
+		method: 'put',
+		data: data
 	})
 }
 //删除人员类型

@@ -250,12 +250,17 @@
 			},
 			//点击导出
 			exportList() {
-				this.dialogVisible = true
-				this.dialogData = {
-					dialogTitle: "数据导出",
-					dialogContent: "您是否要导出列表中的所有单位数据 ? ",
-					btnContent: "导出"
-				}
+				let d= new Date()
+				let str =""
+				str += d.getFullYear() +'-';//获取当前年份
+				str += d.getMonth() +1+'-';//获取当前月份(0--11)
+				str += d.getDate() +" ";
+				
+				this.download("system/organizational/export", {
+				  
+				}, `单位列表${str}.xlsx`).then(res=>{
+					console.log("成功");
+				})
 
 			},
 			handleChange(value) {

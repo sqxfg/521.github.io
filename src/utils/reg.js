@@ -6,7 +6,7 @@ export function validateInputRegular(rule, value, callback) {
 	}
 	return callback();
 };
-//万能下拉框提示
+//万能下拉框提示 
 export function validateSelectRegular(rule, value, callback) {
 	if (!value) {
 		callback(new Error('请选择内容'));

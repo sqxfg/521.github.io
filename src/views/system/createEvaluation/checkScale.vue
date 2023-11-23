@@ -95,8 +95,8 @@
 			getSelectAllVal(val) {
 				val.forEach(item => {
 					let p = {
-						id: row.id,
-						name: row.name
+						id: item.id,
+						name: item.name
 					}
 					this.tableCheckedVal.push(p)
 				})

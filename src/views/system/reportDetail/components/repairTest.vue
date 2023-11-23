@@ -14,8 +14,8 @@
 			</el-form-item>
 			<div class="fontStyle">当前测评无效人员有34人； 未完成测评人员有12人</div>
 			<el-form-item prop="visitorName" label="※补测结束时间 : ">
-				<el-date-picker v-model="formVal.visitorName" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
-					align="right" placeholder="请选择补测结束时间">
+				<el-date-picker v-model="formVal.visitorName" value-format="YYYY-MM-DD HH:mm:ss"
+					:disabled-date="disabledDate" type="datetime" align="right" placeholder="请选择补测结束时间">
 				</el-date-picker>
 			</el-form-item>
 		</el-form>
@@ -52,6 +52,9 @@
 		props: ["showRepairTest", ],
 
 		methods: {
+			disabledDate(time) {
+				return time.getTime() < Date.now() - 8.64e7;
+			},
 			beforeClose() {
 				this.$parent.showRepairTest = false
 				this.$refs.formVal.resetFields();
@@ -59,12 +62,10 @@
 
 			// 添加/编辑框
 			submitForm(formName) {
+				console.log(this.formVal, "this.formVal");
 				this.$refs[formName].validate((valid) => {
 					if (this.formVal.checkList.length == 0) {
-						this.$notify.error({
-							message: '请选择补测类型',
-							duration: 2000
-						});
+						this.$message.error('请选择信息模板!');
 						return false
 					}
 				});

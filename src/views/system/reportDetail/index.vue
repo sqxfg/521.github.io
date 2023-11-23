@@ -64,8 +64,8 @@
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
-				<el-table-column prop="visName" label="人员账号" show-overflow-tooltip />
-				<el-table-column prop="nickName" label="姓名" show-overflow-tooltip />
+				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
+				<el-table-column prop="visName" label="姓名" show-overflow-tooltip />
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
 				<el-table-column prop="sex" label="性别" align="center">
 					<template #default="scope">
@@ -100,7 +100,23 @@
 				<!-- <el-table-column prop="phonenumber" label="测评真伪" show-overflow-tooltip /> -->
 				<el-table-column prop="updateTime" label="测评完成时间" show-overflow-tooltip />
 				<el-table-column prop="testTime" label="测评用时" show-overflow-tooltip />
-				<el-table-column prop="health" label="心理健康状态" show-overflow-tooltip />
+				<el-table-column prop="warnStatus" label="心理健康状态" show-overflow-tooltip>
+					<!-- 报告状态(0.正常,.轻中重) -->
+					<template #default="scope">
+						<div v-if="scope.row.warnStatus==0">
+							正常
+						</div>
+						<div v-else-if="scope.row.warnStatus==1">
+							轻度
+						</div>
+						<div v-else-if="scope.row.warnStatus==2">
+							中度
+						</div>
+						<div v-else>
+							重度
+						</div>
+					</template>
+				</el-table-column>
 				<el-table-column prop="warnFactor" label="预警因子" show-overflow-tooltip />
 				<el-table-column label="操作" width="120">
 					<template #default="scope">
@@ -150,7 +166,7 @@
 					sex: "",
 					status: "",
 					strName: "",
-					searchValue:""
+					searchValue: ""
 				}, //列表接口数据
 				strName: "",
 				treeData: [],

@@ -23,6 +23,7 @@ export function changeStatus(data) {
 	})
 }
 
+
 //删除用户
 export function delectOrganizational(orgId) {
 	return request({

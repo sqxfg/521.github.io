@@ -39,7 +39,7 @@
 				<el-button class="_btn" type="primary" plain @click="addUser('')">添加人员</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-dropdown  size="small">
+				<el-dropdown size="small">
 					<el-button type="warning" plain>
 						更多操作<el-icon class="el-icon--right">
 							<arrow-down />
@@ -47,8 +47,8 @@
 					</el-button>
 					<template #dropdown>
 						<el-dropdown-menu>
-							<el-dropdown-item>数据导入</el-dropdown-item>
-							<el-dropdown-item>数据导出</el-dropdown-item>
+							<el-dropdown-item @click="importVal(1)">数据导入</el-dropdown-item>
+							<el-dropdown-item @click="importVal(0)">数据导出</el-dropdown-item>
 							<el-dropdown-item @click="delect('',true)">批量删除</el-dropdown-item>
 							<el-dropdown-item>批量人员转移</el-dropdown-item>
 							<el-dropdown-item @click="NoUse('',true)">批量停用</el-dropdown-item>
@@ -64,9 +64,9 @@
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 		<!-- 点击ICON -->
 		<div>
-			<el-table v-loading="loading" :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="id" border
-				stripe ref="TABLE"  @selection-change="getSelectChange">
-				<el-table-column type="selection" width="55" reserve-selection="true"/>
+			<el-table v-loading="loading" :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="visitorId"
+				border stripe ref="TABLE" @select="selectVal" @select-all="getSelectAllVal">
+				<el-table-column type="selection" width="55" reserve-selection />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
 				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
@@ -114,7 +114,7 @@
 						<el-dropdown size="small">
 							<el-button size="small" type="primary" :text="true">• • •</el-button>
 							<template #dropdown>
-								<el-dropdown-menu >
+								<el-dropdown-menu>
 									<el-dropdown-item @click="moveUser(scope.row)">人员转移</el-dropdown-item>
 									<el-dropdown-item v-if="scope.row.status=='1'" @click="NoUse(scope.row)">启用
 									</el-dropdown-item>
@@ -133,20 +133,29 @@
 			</el-table>
 			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
-
 		</div>
 		<addUser :rightDrawer="rightDrawer" :type="type" ref="addUser" :sexList="sexList" :treeList="treeList"
 			:row="row"></addUser>
 		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :row="row"></moveUser>
 		<checkVisitor :dialogVisible="true"></checkVisitor>
+		<importDialog 
+			v-model:outerVisible="openImportDialog"
+			ref="ImportDialogRef"
+			:action="actionUrl"
+			:downLoadUrl="downLoadUrl"
+			@childEvent="getList"
+			:upload="uploadData" :BtnText="importTitle">
+		</importDialog>
 	</div>
 </template>
 
 <script>
+	import importDialog from "@/components/importDialog"
 	import addUser from "./components/add"
 	import moveUser from "./components/moveUser"
 	import Dialog from "./components/Dialog"
 	import checkVisitor from "./components/checkVisitor"
+	import {getToken,getTenantName} from "@/utils/auth"
 	import {
 		getOrgVisitor,
 	} from "@/api/system/orgVisitor";
@@ -174,7 +183,6 @@
 				}, //列表接口数据
 				createTime: "",
 				isNo: false,
-				isShowMore: false,
 				dialogVisible: false,
 				tableData: [],
 				rightDrawer: false,
@@ -187,21 +195,59 @@
 				row: "",
 				loading: true,
 				sexList: "",
-				row: "",
-				dateRange: []
+				dateRange: [],
+				// 导入
+				openImportDialog:false,
+				importTitle:"人员导入",
+				uploadData:{
+					// 是否显示弹出层（用户导入）
+					open: false,
+					// 弹出层标题（用户导入）
+					title: "",
+					// 是否禁用上传
+					isUploading: false,
+					// 是否更新已经存在的用户数据
+					updateSupport: 0,
+					// 设置上传的请求头部
+					headers: { Authorization: "Bearer " + getToken() ,Tenantname:getTenantName()},
+					// 上传的地址
+					url: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData"
+				},
+				actionUrl:import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData",
+				downLoadUrl:"system/orgVisitor/importTemplate",//模板下载地址
 			};
 		},
 		components: {
 			addUser,
 			Dialog,
 			moveUser,
-			checkVisitor
+			checkVisitor,
+			importDialog
 		},
 		methods: {
+			importVal(e){
+				if(e==1){
+					console.log("导入");
+					this.openImportDialog=true;
+				}else{
+					console.log("导出");
+					let d= new Date()
+					let str =""
+					str += d.getFullYear() +'-';//获取当前年份
+					str += d.getMonth() +1+'-';//获取当前月份(0--11)
+					str += d.getDate() +" ";
+					let data={
+						visitorId:this.tableCheckedVal.join(",")
+					}
+					this.download("system/orgVisitor/export",{...data},  `人员列表${str}.xlsx`).then(res=>{
+						this.$refs.TABLE.clearSelection();
+					})
+				}
+			},
 			search() {
 				if (this.createTime) {
 					this.dateRange[0] = this.createTime[0]
-					this.dateRange[1] =  this.createTime[1]
+					this.dateRange[1] = this.createTime[1]
 				}
 				this.getList()
 			},
@@ -215,9 +261,32 @@
 				this.row = row
 				this.moveUserShow = true
 			},
+			//单选操作
+			selectVal(rows, row) {
+				let selected = rows.length && rows.indexOf(row) !== -1
+
+				if (selected == true) {
+					// 如果没有row的ID就添加
+					if (this.tableCheckedVal.indexOf(row.visitorId) < 0) {
+
+						this.tableCheckedVal.push(row.visitorId)
+					}
+				} else {
+					this.tableCheckedVal.forEach((item, index) => {
+						if (item == row.visitorId) {
+							this.tableCheckedVal.splice(index, 1)
+						}
+					})
+					// 如果有row的ID就删除
+
+				}
+			},
 			//全选
-			getSelectChange(val) {
-				this.tableCheckedVal=val
+			getSelectAllVal(val) {
+				val.forEach(item => {
+
+					this.tableCheckedVal.push(item.visitorId)
+				})
 			},
 			//序号Index 翻页递增  currentPage 当前页, pagesize 当前页显示条数
 			indexMethod(index) {
@@ -226,43 +295,54 @@
 
 			//列表操作栏
 			delect(val, isBatch) {
-				this.dialogVisible = true
 				if (isBatch) {
-					if (true) {
-						this.dialogData = {
-							dialogTitle: "数据删除",
-							dialogContent: `你是否要删除选中的${this.tableCheckedVal.length}人，删除后该人员数据及档案数据将清空，不可恢复。
-					您是否要进行删除？ `,
-							btnContent: "删除",
-						}
+					if (this.tableCheckedVal.length == 0) {
+						this.$message.error('请选择数据后再进行批量操作');
 						return false
 					}
+					this.dialogVisible = true
+					this.dialogData = {
+						dialogTitle: "数据删除",
+						dialogContent: `你是否要删除选中的${this.tableCheckedVal.length}人，删除后该人员数据及档案数据将清空，不可恢复。
+					您是否要进行删除？ `,
+						btnContent: "删除",
+						isBatch: isBatch,
+						visitorId: this.tableCheckedVal,
+						isDelect: true
+					}
+					return false
 
 				} else {
-					if (true) {
-						this.dialogData = {
-							dialogTitle: "数据删除",
-							dialogContent: `你是否要删除${val.visitorName}的信息，删除后该人员数据及档案数据将清空，不可恢复。
+					this.dialogVisible = true
+					this.dialogData = {
+						dialogTitle: "数据删除",
+						dialogContent: `你是否要删除${val.visitorName}的信息，删除后该人员数据及档案数据将清空，不可恢复。
 					您是否要进行删除？ `,
-							btnContent: "删除",
-							visitorId: val.visitorId,
-							isDelect: true
-						}
-						return false
+						btnContent: "删除",
+						visitorId: val.visitorId,
+						isDelect: true
 					}
+					return false
 
 				}
 			},
 			changePassWord(val, isBatch) {
-				this.dialogVisible = true
 				if (isBatch) {
+					if (this.tableCheckedVal.length == 0) {
+						this.$message.error('请选择数据后再进行批量操作');
+						return false
+					}
+					this.dialogVisible = true
 					this.dialogData = {
 						dialogTitle: "重置密码",
 						dialogContent: `您一共选中${this.tableCheckedVal.length}人，请确定是否要重置这些人员的账号数据。重置后密码将修改为123456`,
 						btnContent: "重置密码",
-
+						visitorId: this.tableCheckedVal,
+						isChange: true,
+						isBatch:isBatch
 					}
 				} else {
+					this.dialogVisible = true
 					this.dialogData = {
 						dialogTitle: "重置密码",
 						dialogContent: `你确定要重置${val.visitorName}的账密码吗？重置后密码将修改为123456 `,
@@ -279,18 +359,24 @@
 			},
 			NoUse(val, isBatch) {
 				// isBatch 是否批量
-				this.dialogVisible = true
 				if (isBatch) {
-					if (true) {
-						this.dialogData = {
-							dialogTitle: "停用账号",
-							dialogContent: `你已选择${this.tableCheckedVal.length}个账号，是否要停用这些人员的账号数据？停用后将不可再登录该系统   `,
-							btnContent: "停用"
-						}
+					if (this.tableCheckedVal.length == 0) {
+						this.$message.error('请选择数据后再进行批量操作');
 						return false
+					}
+					this.dialogVisible = true
+					this.dialogData = {
+						dialogTitle: "停用账号",
+						dialogContent: `你已选择${this.tableCheckedVal.length}个账号，是否要停用这些人员的账号数据？停用后将不可再登录该系统   `,
+						btnContent: "停用",
+						visitorId: this.tableCheckedVal,
+						status: 1,
+						isBatch: isBatch,
+						isNo: true,
 					}
 
 				} else {
+					this.dialogVisible = true
 					if (val.status == 0) {
 						this.dialogData = {
 							dialogTitle: "停用账号",
@@ -332,7 +418,20 @@
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
-				
+					this.$nextTick(() => {
+						console.log(this.tableCheckedVal,"this.tableCheckedValthis.tableCheckedVal");
+						if(this.tableCheckedVal.length==0){
+							this.$refs.TABLE.clearSelection();
+						}
+						this.tableData.forEach((item, index) => {
+							this.tableCheckedVal.forEach((p, j) => {
+								if (item.visitorId == p) {
+									this.$refs.TABLE.toggleRowSelection(item,
+										true); //这步操作是让  页面显示选中的数据
+								}
+							})
+						})
+					})
 				})
 			},
 			getTree() {
@@ -340,7 +439,6 @@
 				data.orgId = getStorage("orgId")
 				getStructureTree(getStorage("orgId")).then(res => {
 					this.treeList = res.data
-					
 				})
 				//性别
 				getData("sys_user_sex").then(res => {

@@ -10,7 +10,7 @@
 				<el-input v-model="formVal.visitorName" placeholder="请输入姓名" class="_input" />
 			</el-form-item>
 			<el-form-item prop="phonenumber" label="手机号 : ">
-				<el-input v-model="formVal.phonenumber" placeholder="请输入手机号" class="_input" />
+				<el-input v-model="formVal.phonenumber" placeholder="请输入手机号" class="_input" type="number"/>
 			</el-form-item>
 			<el-form-item prop="idNumber" label="身份证号 : ">
 				<el-input v-model="formVal.idNumber" placeholder="请输入身份证号" class="_input" maxlength="50" />

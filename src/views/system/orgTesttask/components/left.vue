@@ -67,9 +67,10 @@
 						<div v-else-if="scope.row.taskStatus==2">
 							已完成
 						</div>
-						<div v-else>
+						<div v-else-if="scope.row.taskStatus==3">
 							已停用
 						</div>
+						<div v-else>已结束</div>
 					</template>
 				</el-table-column>
 				<el-table-column prop="status" label="报告状态" show-overflow-tooltip>
@@ -100,10 +101,12 @@
 								<el-dropdown-menu>
 									<el-dropdown-item @click="testDetail(scope.row)">测评信息
 									</el-dropdown-item>
-									<el-dropdown-item v-if="scope.row.taskStatus==3" @click="delect(scope.row)">删除
+									
+									<el-dropdown-item v-if="scope.row.taskStatus!=3&&scope.row.taskStatus!=4" @click="NoUse(scope.row)"> 停用</el-dropdown-item>
+									<el-dropdown-item v-else @click="delect(scope.row)">删除
 									</el-dropdown-item>
-									<el-dropdown-item v-else @click="NoUse(scope.row)"> 停用</el-dropdown-item>
-									<el-dropdown-item @click="changeExtension(scope.row)" v-if="scope.row.taskStatus!=3&&!scope.row.extendDay">延长测评</el-dropdown-item>
+									<el-dropdown-item @click="changeExtension(scope.row)" v-if="scope.row.taskStatus==1&&!scope.row.extendDay">延长测评</el-dropdown-item>
+									<el-dropdown-item  v-if="scope.row.taskStatus==1"  @click="end(scope.row)"> 提前结束</el-dropdown-item>
 								</el-dropdown-menu>
 							</template>
 						</el-dropdown>
@@ -128,6 +131,7 @@
 </template>
 
 <script>
+	
 	import checkDetail from "./checkDetail"
 	import EvaluationInformation from "./EvaluationInformation"
 	import Dialog from "./Dialog"
@@ -139,7 +143,8 @@
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
 	import {
-		getTestTask
+		getTestTask,
+		changeStatus,
 	} from "@/api/system/orgTesttask";
 	export default {
 		data() {
@@ -220,6 +225,31 @@
 				}
 
 			},
+			end(row){
+				let d= new Date()
+				let str =""
+				str += d.getFullYear() +'-';//获取当前年份
+				str += d.getMonth() +1+'-';//获取当前月份(0--11)
+				str += d.getDate() +" ";
+				str += d.getHours() +":"
+				str += d.getMinutes() +":"
+				str += d.getSeconds() 
+				console.log(str); 
+				let data = {
+					taskStatus: "4",
+					taskId:row.taskId,
+					dateEnd:str
+				}
+				changeStatus(data).then(res => {
+					if (res.code == "200") {
+						this.$message({
+							message: `提前结束成功`,
+							type: 'success'
+						});
+						this.getList()
+					}
+				})
+			},
 			changeExtension(val) {
 				this.taskId = val.taskId
 				this.Extension = true
@@ -234,7 +264,6 @@
 				});
 			},
 			goReportDetail(row) {
-				console.log("row", row);
 				this.$router.push({
 					path: "reportDetail",
 					query: {

@@ -1,4 +1,12 @@
 import request from '@/utils/request'
+// 自主报告列表
+export function getSelfTaskList(data) {
+	return request({
+		url: '/testtask/taskReport/list',
+		method: 'get',
+		params: data
+	})
+}
 //获取测评列表
 export function getTestTask(data) {
 	return request({
