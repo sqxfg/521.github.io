@@ -10,9 +10,9 @@
 			</el-form-item>
 			<el-form-item prop="status">
 				<el-select placeholder="请选择预警状态" v-model="queryParams.status">
-					<el-option label="轻度" value="0" />
-					<el-option label="中度" value="1" />
-					<el-option label="重度" value="2" />
+					<el-option label="轻度" value="1" />
+					<el-option label="中度" value="2" />
+					<el-option label="重度" value="3" />
 				</el-select>
 			</el-form-item>
 			
@@ -59,12 +59,24 @@
 						</div>
 					</template>
 				</el-table-column>
+				<el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
+					<template #default="scope">
+						<!-- 0未转介，1已转介，2已解除） -->
+						<div v-if="scope.row.referStatus==0">
+							未转介
+						</div>
+						<div v-else-if="scope.row.referStatus==1">
+							已转介
+						</div>
+				
+					</template>
+				</el-table-column>
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
 						<el-button size="small" type="primary" :text="true" @click="goWarningProcessing(scope.row.orgId,'0')">
 							预警处理
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="goWarningProcessing(scope.row.orgId,'1')">
+						<el-button size="small" v-if="scope.row.referStatus==1" type="primary" :text="true" @click="goWarningProcessing(scope.row.orgId,'1')">
 							查看干预记录
 						</el-button>
 						<!-- 来自哪里跳哪里的详情 -->
@@ -119,7 +131,7 @@
 				dialogData: {}, //对话框内容
 				checkDetail: false,
 				searchValue: "",
-				loading: true,
+				loading: false,
 				detailRow: "",
 				dateRange: [], //日期筛选
 				Extension: false,
@@ -252,7 +264,7 @@
 			},
 		},
 		mounted() {
-			this.getList()
+			// this.getList()
 			getData("org_nature").then(res => {
 				this.natureList = res.data;
 			})

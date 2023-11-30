@@ -1,57 +1,70 @@
 <template>
-	<el-dialog v-model="isShow" title="人员选择" width="50%" @closed="beforeClose">
+	<el-dialog v-model="isShow" title="人员选择" width="50%" @closed="beforeClose" @open="beforeOpen">
 
 		<div class="orgVisitor">
 			<div class="left">
-				<el-tabs v-model="activeName" stretch type="card">
+				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	">
 					<el-tab-pane label="按组织选择" name="left">
-						<el-input v-model="orgName" placeholder="请输入组织名称/人员姓名" size="large" class="_input"
-							@blur="searchVal" clearable />
+						<el-input v-model="queryParams.strName" placeholder="请输入组织名称" @input="searchVal('0')" clearable
+							style="width: 95%;" />
 						<el-breadcrumb separator-icon="ArrowRight">
-							<el-breadcrumb-item v-for="(p,index) of list" @click="clickBreadcrumb(p,index)">
+							<el-breadcrumb-item v-for="(p,index) of breadList" @click="clickBreadcrumb(p,index)">
 								<div style="100px">
-									{{p.name}}
+									{{p.label}}
 								</div>
 							</el-breadcrumb-item>
 						</el-breadcrumb>
-						<div class="_personList">
-							<div v-for="p of 3">
-
-								<el-radio v-model="orgName" label="0">设计部</el-radio>
-							</div>
+						<div class="_personListLeft">
+							<el-tree :data="orgList" show-checkbox node-key="id" :props="defaultProps"
+								@node-click="textClick" @check-change="checkBoxClick" ref="tree"
+								:default-checked-keys="keysArr" />
 						</div>
 					</el-tab-pane>
 					<el-tab-pane label="按人员选择" name="right">
-						<el-input v-model="orgName" placeholder="搜索" size="large" class="_input" @blur="searchVal" clearable />
-						<div class="_personList">
-							<div v-for="p of 3">
+						<el-input v-model="queryParams.visitorName" placeholder="搜索" clearable @input="searchVal('1')"
+							style="width: 95%;" />
 
-								<el-radio v-model="orgName" label="0">设计部</el-radio>
-							</div>
+						
+						<div class="_personList" >
+							<el-checkbox-group v-model="checkList" class="_checkBox" @change="changeGroup">
+								<el-checkbox :label="item.visitorId+'-'+item.visitorName" v-for="item of tableData">
+									{{item.visitorName}}
+								</el-checkbox>
+							</el-checkbox-group>
 						</div>
-
 					</el-tab-pane>
 				</el-tabs>
 			</div>
 			<div class="right">
 				<div class="right_header">
-					已选 : 您已选择1个部门;1个员工 <el-icon @click="closeBtn">
+					已选 : 您已选择<span >{{checkboxListOrg.length}}个部门;</span>
+					{{checkboxListPerson.length}}个员工
+					<el-icon @click="closeBtn">
 						<Close />
 					</el-icon>
-					<span style="margin-left: 65px;">共计24人</span>
+					<!-- <span style="margin-left: 65px;">共计{{checkboxListPerson.length}}人</span> -->
 				</div>
 				<div class="_personList">
-					<div v-for="p of checkboxList1">
-
-						<el-radio v-model="orgName" label="0">{{p}}</el-radio>
+					<div v-for="p of checkboxListOrg" class="rightCheckedVal">
+						<el-radio v-model="radioCss" label="1">{{p.label}}</el-radio>
+						<el-icon @click="delectPerson(p.id,0)">
+							<CloseBold />
+						</el-icon>
+					</div>
+					<div v-for="p of checkboxListPerson" class="rightCheckedVal">
+						<el-radio v-model="radioCss" label="1">{{p.label}}</el-radio>
+						<el-icon @click="delectPerson(p.id,1)">
+							<CloseBold />
+						</el-icon>
 					</div>
 				</div>
+
 			</div>
 		</div>
 		<template #footer>
 			<span class="dialog-footer">
-					<el-button type="primary" @click="cancel('formVal')" class=" cancel" size="large">取消</el-button>
-					<el-button type="primary" @click="submitForm('formVal')" class="" size="large">确定</el-button>
+				<el-button type="primary" @click="cancel()" class=" cancel">取消</el-button>
+				<el-button type="primary" @click="submit" class="">确定</el-button>
 			</span>
 		</template>
 	</el-dialog>
@@ -59,105 +72,230 @@
 </template>
 
 <script>
+	import {
+		getOrgVisitor,
+	} from "@/api/system/orgVisitor";
+	import {
+		getLevelList,
+	} from "@/api/system/orgTesttask";
 	export default {
 		data() {
 			return {
 				orgName: "",
-				list: [{
-					name: "全部",
-					id: "1"
-				}, {
-					name: "全部",
-					id: "1"
-				}, {
-					name: "济南道图信息有限公司",
-					id: "1"
-				}, {
-					name: "济南道图信息有限公司",
-					id: "1"
-				}, {
-					name: "济南道图信息有限公司",
-					id: "1"
-				}, {
-					name: "济南道图信息有限公司",
-					id: "1"
-				}, {
-					name: "济南道图信息有限公司",
-					id: "1"
+				defaultProps: {
+					children: 'children',
+					label: 'label',
+				},
+				keysArr: [],
+				orgList: [],
+				breadList: [{
+					id: "",
+					label: "全部"
 				}],
-				checkboxList1: "",
-				checkList1: [],
-				checkList: [],
-				checkboxList: [{
-						id: "1",
-						name: "啊",
-					},
-					{
-						id: "2",
-						name: "哦",
-					},
-					{
-						id: "3",
-						name: "嗯",
-					},
-				],
-
-
-
+				radioCss: "1",
+				checkList: [], //人员选择
+				checkboxListPerson: [], //右侧展示拦
+				checkboxListOrg: [],
+				checkboxList: [],
 				activeName: "left",
 				isShow: false,
-				num: 0
+				num: 0,
+				queryParams: {
+					resource: "",
+					pageNum: 1,
+					pageSize: 10000,
+					strName: "",
+					strId: "",
+					visitorName: ""
+				},
+				tableData: [],
 			}
 		},
-		props: ["showVisitor", ],
+		props: ["showVisitor",],
 		methods: {
-			beforeClose() {
-				this.$parent.showVisitor = false
+			changeInputGroup(e) {
+				let personLable = []
+				let data = {
+					id: e.target._value.split('-')[0],
+					label: e.target._value.split('-')[1]
+				}
+				personLable.push(data)
+				this.checkboxListPerson = personLable
+				console.log(this.checkboxListPerson);
 			},
-			cancel(formName) {
-				console.log(this.$parent);
-				this.$parent.showVisitor = false
+			tab_click(e) {
+				this.checkboxListOrg = []
+				this.checkboxListPerson = []
+				this.$refs.tree.setCheckedNodes([])
+				this.checkList = []
+			},
+			
+			textClick(e) {
+				if (!e.isEnd) {
+					this.getLevelList(e.id, "")
+					let data = {
+						id: e.id,
+						label: e.label
+					}
+					this.breadList.push(data)
+				}
+
+			},
+			checkBoxClick(e, isCheck) {
+				if (isCheck) {
+					this.checkboxListOrg.push(e)
+					this.keysArr.push(e.id)
+				} else {
+					this.checkboxListOrg.forEach((item, index) => {
+						if (item.id == e.id) {
+							this.checkboxListOrg.splice(index, 1)
+							this.keysArr.splice(index, 1)
+						}
+						
+					})
+					
+				}
+				
+				console.log(this.checkboxListOrg.length);
+			},
+			searchVal(type) {
+				if (type == 0) {
+					this.getLevelList("", "1", type)
+				} else {
+					this.getList()
+				}
+			},
+			delectPerson(id, type) {
+				if (type == 0) {
+					this.checkboxListOrg.forEach((item, index) => {
+						if (item.id == id) {
+							this.checkboxListOrg.splice(index, 1)
+							this.keysArr.splice(index, 1)
+						}
+					})
+					this.$refs.tree.setCheckedKeys(this.keysArr)
+				} else {
+					this.checkboxListPerson.forEach((item, index) => {
+						if (item.id == id) {
+							this.checkboxListPerson.splice(index, 1)
+							this.checkList.splice(index, 1)
+						}
+					})
+				}
+			},
+			changeGroup(e) {
+				let personLable = []
+				e.forEach(item => {
+					let data = {
+						id: item.split('-')[0],
+						label: item.split('-')[1]
+					}
+					personLable.push(data)
+				})
+				this.checkboxListPerson = personLable
+			},
+			beforeClose() {
+				this.$parent.checkVisitor = false
+				this.queryParams.resource=""
+				this.checkboxListOrg = []
+				this.checkboxListPerson = []
+				
+					this.$refs.tree.setCheckedNodes([])
+					this.checkList = []
+			
+				
+			},
+			cancel() {
+				this.$parent.checkVisitor = false
+				
 			},
 			closeBtn() {
-				// 清除所有选中人员
-				console.log("清除所有选中人员");
+				this.checkboxListPerson = []
+				this.checkboxListOrg = []
+				this.checkList = []
+				if (this.$refs.tree) {
+					this.$refs.tree.setCheckedKeys([])
+				}
 			},
 			// *****************
 			submit() {
-				this.num++
-				this.list.push({
-					id: "2",
-					name: `济南道图有限公司`
+				console.log(this.$parent,"this.$parent");
+				let PersonArr = []
+				let OrgArr = []
+				let arr = []
+				this.checkboxListPerson.forEach(item => {
+					arr.push(item.label)
+					PersonArr.push(item.id)
 				})
+				this.checkboxListOrg.forEach(item => {
+					arr.push(item.label)
+					OrgArr.push(item.id)
+				})
+				this.$parent.checkboxListPersonStr = arr
+				
+				this.$parent.formVal.visitorIds = PersonArr
+				this.$parent.formVal.strIds = OrgArr
+				this.$parent.checkVisitor = false
 			},
 			clickBreadcrumb(item, index) {
-				console.log(this.list.length - index - 1);
+				let level = ""
+				if (index == 0) {
+					level = '1'
+				}
+				if (index != this.breadList.length - 1) {
+					this.getLevelList(item.id, level)
+					this.breadList.splice(index + 1, this.breadList.length - index - 1)
+				}
 
-				this.list.splice(index + 1, this.list.length - index - 1)
 			},
-			handleCheckedDatesChange(value) {
-				this.checkList1 = this.checkList
-				let arr = []
-				this.checkboxList.forEach(item => {
-					this.checkList.forEach(p => {
-						if (item.id == p) {
-							arr.push(item)
+			getList() {
+				getOrgVisitor(this.queryParams).then(res => {
+					this.tableData = res.rows
+				})
+			},
+			getVisitorList(strId) {
+				this.queryParams.strId = strId
+				getOrgVisitor(this.queryParams).then(res => {
+
+					let arr = []
+					res.rows.forEach(item => {
+						let DATA = {
+							id: item.visitorId,
+							label: item.visitorName,
+							isEnd: true
 						}
+						arr.push(DATA)
 					})
+					this.orgList = arr
 				})
-				this.checkboxList1 = arr
 			},
-			handleCheckAllChange(val) {
-				this.$nextTick(() => {
-					this.checkedBox = val ? this.checkboxList : [];
+			getLevelList(strId, level, type) {
+				let data = {
+					"superiorsId": strId,
+					"level": level,
+					"strName": this.queryParams.strName
+				}
+				getLevelList(data).then(res => {
+					let arr = []
+					res.data.forEach(item => {
+						let DATA = {
+							id: item.strId,
+							label: item.strName,
+						}
+						arr.push(DATA)
+					})
+					this.orgList = arr
+					if (arr.length == 0 && !type) {
+						//如果组织数组为空又不是搜索调用该方法时
+						this.getVisitorList(strId)
+					}
 				})
-				this.isIndeterminate = false;
 			},
-
 			// ***************
 		},
 		mounted() {
-
+			this.getList()
+			this.getLevelList("", "1")
 		},
 		watch: {
 			showVisitor(val) {
@@ -174,8 +312,21 @@
 	}
 </style>
 <style scoped>
-	._personList {
+	.rightCheckedVal {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 10px;
+	}
+
+	._personListLeft {
 		height: 465px;
+		overflow-y: auto;
+		padding: 20px;
+	}
+
+	._personList {
+		height: 570px;
 		overflow-y: auto;
 		padding: 20px;
 	}
@@ -189,6 +340,8 @@
 		line-height: 60px;
 		padding: 0 10px;
 		border: 1px solid #dcdfe6;
+		display: flex;
+		align-items: center;
 	}
 
 	.el-breadcrumb {
@@ -197,19 +350,9 @@
 		height: 50px;
 	}
 
-	:deep(.el-tabs__content) {
-		height: 600px !important;
-	}
-
-	:deep(.el-dialog:not(.is-fullscreen)) {
-		margin-top: 30vh !important;
-	}
-
-
-
-	.breadcrumb {
+	._checkBox {
 		display: flex;
-		overflow-x: auto;
+		flex-direction: column;
 	}
 
 	/* ------------ */

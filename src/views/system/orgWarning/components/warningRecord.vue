@@ -7,7 +7,7 @@
 		</template>
 
 		<div style="font-size: 13px;">
-
+			<!-- type 0 批量 1单个 -->
 			<div class="personNum" v-if="type==0">
 				<div>您已选择{{tableCheckedVal.length}}人进行心理预警处理</div>
 				<el-button size="small" type="primary" :text="true" @click="openPersonList">
@@ -15,55 +15,52 @@
 				</el-button>
 			</div>
 			<div v-if="showPerson" class="_personList">
-				<el-tooltip class="item" effect="dark" :content="arr.toString()" placement="top-start">
-					{{arr.toString()}}
+				<el-tooltip class="item" effect="dark" :content="personList.toString()" placement="top-start">
+					{{personList.toString()}}
 				</el-tooltip>
 			</div>
 		</div>
 		<el-form label-width="160px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-			<el-form-item prop="joinTask" label="※干预方式 : ">
+			<el-form-item prop="interveneWay" label="干预方式 : ">
 				<div class="_radios">
 					<div class="_margin_0_auto">
-						<el-radio v-model="formVal.joinTask" label="0">团体干预</el-radio>
-						<el-radio v-model="formVal.joinTask" label="1">个体干预</el-radio>
+						<el-radio v-model="formVal.interveneWay" label="0">团体干预</el-radio>
+						<el-radio v-model="formVal.interveneWay" label="1">个体干预</el-radio>
 					</div>
 				</div>
 			</el-form-item>
-			<el-form-item prop="visitorName" label="※干预人 : ">
-				<el-select placeholder="请选择干预人" v-model="formVal.sex">
-					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of sexList"
+			<el-form-item prop="userId" label="※干预人 : ">
+				<el-select placeholder="请选择干预人" v-model="formVal.userId">
+					<el-option :label="item.nickName" :value="item.userId" v-for="(item,index) of contactNameList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="remark" label="※干预记录 : ">
-				<el-input v-model="formVal.remark" placeholder="请输入..." class="_textarea" maxlength="200"
+			<el-form-item prop="interveneContent" label="※干预记录 : ">
+				<el-input v-model="formVal.interveneContent" placeholder="请输入..." class="_textarea" maxlength="200"
 					type="textarea" />
 			</el-form-item>
-			<el-form-item prop="joinTask" label="※预警情况 : ">
+			<el-form-item prop="interveneType" label="预警情况 : ">
 				<div class="_radios">
 					<div class="_margin_0_auto">
-						<el-radio v-model="formVal.joinTask" label="0">干预中</el-radio>
-						<el-radio v-model="formVal.joinTask" label="1">已解除</el-radio>
+						<el-radio v-model="formVal.interveneType" label="1">干预中</el-radio>
+						<el-radio v-model="formVal.interveneType" label="2">已解除</el-radio>
 					</div>
 				</div>
 			</el-form-item>
-			<el-form-item prop="birthday" label="※干预日期 : ">
-				<el-date-picker v-model="formVal.birthday" format="YYYY/MM/DD" value-format="YYYY-MM-DD" type="date"
-					placeholder="请选择干预日期" />
+			<el-form-item prop="interveneDate" label="※干预日期 : ">
+				<el-date-picker v-model="formVal.interveneDate" :disabled-date="disabledDate" format="YYYY/MM/DD"
+					value-format="YYYY-MM-DD" type="date" placeholder="请选择干预日期" />
 			</el-form-item>
 			<el-form-item prop="remark" label="※总结/原因 : ">
 				<el-input v-model="formVal.remark" placeholder="请输入..." class="_textarea" maxlength="200"
 					type="textarea" />
 			</el-form-item>
-			<el-form-item prop="remark" label="添加附件 : ">
-				<el-upload action="https://run.mocky.io/v3/9d059bf9-4660-45f2-925d-ce80ad6c4d15"
-					accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx" :before-upload="handleUploadImgBefore"
-					class="avatar-uploader" :headers="headers" :on-error="handleUploadError" list-type="picture-card"
-					limit="3" :on-success="handleUploadSuccess" :on-remove="handleRemove" :show-file-list="false">
-					<el-image v-if="ImageUrl" :src="ImageUrl" class="avatar" fit="cover" />
-					<el-icon v-else class="avatar-uploader-icon">
-						<Plus />
-					</el-icon>
+			<el-form-item label="添加附件 : ">
+				<el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx"
+					:before-upload="handleUploadImgBefore" class="avatar-uploader" :headers="headers" :limit="3"
+					:on-success="handleUploadSuccess" :on-exceed="on_exceed" :on-remove="handleRemove"
+					:file-list="fileList">
+					<el-button size="default">点击上传</el-button>
 					<template #tip>
 						<div class="el-upload__tip">
 							支持上传jpg/jpeg/png/pdf/excel/doc上传文件大小不能超过10M
@@ -82,18 +79,18 @@
 
 <script>
 	import {
-		validateSelectRegular ,
+		validateSelectRegular,
 		validateInputRegular
 	} from "@/utils/reg.js"
 
-	import {
-		editorgVisitor,
-		orgVisitor,
-	} from "@/api/system/orgVisitor";
+
 
 	import {
-		getData,
-	} from "@/api/dictionaryTable";
+		addRecord
+	} from "@/api/system/orgWarning";
+	import {
+		getContactName
+	} from "@/api/system/orgTesttask";
 	import {
 		getToken,
 		getTenantName
@@ -104,100 +101,140 @@
 				isShow: false, //添加是否弹出
 				headers: {
 					Authorization: "Bearer " + getToken(),
-					Tenantname:getTenantName()
+					Tenantname: getTenantName()
 				},
 				nationList: "",
+				contactNameList: "", //负责人
 				formVal: {
-					visitorName: "",
-					phonenumber: "",
-					sex: "",
-					idNumber: "",
-					birthday: "",
-					nation: "",
-					visType: "",
-					health: "",
-					strId: "",
-					joinTask: "",
+					interveneWay: "0",
+					userId: "",
+					interveneDate: "",
+					interveneType: "1",
+					interveneContent: ""
 				},
-				structureTypeList: "",
+				ImageUrl: "",
+				fileList: [],
+				uploadUrl: import.meta.env.VITE_APP_BASE_API + "/file/upload",
 				showPerson: false,
 				rules: {
-					visitorName: [{
+					userId: [{
 						required: true,
 						validator: validateSelectRegular,
 						trigger: 'blur'
 					}],
+					interveneDate: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'blur'
+					}],
+					interveneContent: [{
+						required: true,
+						validator: validateInputRegular,
+						trigger: 'blur'
+					}],
+					remark: [{
+						required: true,
+						validator: validateInputRegular,
+						trigger: 'blur'
+					}],
+
 				},
-				arr: ["李四", "李四", "李四", "李四", "李四", "李四", "李四", "李四", "李四", "李四", "李四", "李四", "李四", "李四", "李四", "李四", "李四",
-					"李四", "李四", "李四", "李四", "李四", "李四", "李四"
-				],
-				
+				personList:"",
+				dataJson:""
 			}
 		},
-		props: ["showWarning", "type", "row", "tableCheckedVal"],
+		props: ["showWarning", "type", "tableCheckedVal", "taskObj"],
 
 		methods: {
+
 			openPersonList() {
 				this.showPerson = !this.showPerson
 			},
-			handleUploadError(res, file) {},
-			handleUploadSuccess(res, file) {},
-			handleRemove(res, file) {},
+			handleRemove(file, fileList) {
+				this.fileList = fileList
+			},
+
+			handleUploadSuccess(res, file) {
+				if (res.code === 200) {
+					let data = {
+						name: res.data.name,
+						url: res.data.url
+					}
+
+					this.fileList.push(data)
+				}
+			},
+			on_exceed() {
+				this.$message.error('附件最多可上传3个!');
+			},
+
 			//文件上传前
 			handleUploadImgBefore(file) {
 				const is10M = file.size / 1024 / 1024 < 10;
 				if (!is10M) {
-					this.$message.error('上传头像图片大小不能超过 10MB!');
+					this.$message.error('上传附件大小不能超过 10MB!');
+					return false
 				}
 			},
 			openDrawer() {
-				if (!this.row) {
-					this.$refs['formVal'].resetFields();
+				this.$refs['formVal'].resetFields();
+				this.fileList = []
+				let personList=[]
+				let ids=[]
+				if(this.tableCheckedVal.length>0){
+					this.tableCheckedVal.forEach(item=>{
+						personList.push(item.split("&")[1]);
+						ids.push(item.split("&")[0])
+					})
 				}
-				this.getRow(this.row)
+				this.dataJson=ids
+				this.personList=personList
 			},
 
 			beforeClose() {
 				this.$parent.showWarning = false
 				this.$refs.formVal.resetFields();
 			},
-			getRow(val) {
-				this.$nextTick(() => {
-
-					if (val && this.type == "1") {
-						this.formVal = JSON.parse(JSON.stringify(val))
-					}
-				})
+			disabledDate(time) {
+				return time.getTime() < Date.now() - 8.64e7;
 			},
 			// 添加/编辑框
 			submitForm(formName) {
-				console.log(this.formVal.birthday);
+
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
-						if (this.type == 1) {
-							editorgVisitor(this.formVal).then(res => {
-								if (res.code == "200") {
-									this.$message({
-										message: '编辑成功',
-										type: 'success'
-									});
-									this.$parent.showWarning = false
-									this.$parent.getList()
-								}
-							})
-						} else {
-							orgVisitor(this.formVal).then(res => {
-								if (res.code == "200") {
-									this.$message({
-										message: '添加成功',
-										type: 'success'
-									});
-									this.$refs.formVal.resetFields()
-									this.$parent.showWarning = false
-									this.$parent.getList()
-								}
+						// 批量不传
+						if(this.type==0){
+							this.formVal.dataJson=this.dataJson
+						}else{
+							this.formVal.visId = this.taskObj.visId
+							this.formVal.taskId = this.taskObj.taskId
+						}
+						
+						let enclosure = []
+						let enclosureName = []
+						if (this.fileList.length > 0) {
+							this.fileList.forEach(item => {
+								enclosure.push(item.url)
+								enclosureName.push(item.name)
 							})
 						}
+						this.formVal.enclosure = enclosure.join(",")
+						this.formVal.enclosureName = enclosureName.join(",")
+						this.formVal.orgId = localStorage.getItem("orgId")
+
+						addRecord(this.formVal).then(res => {
+							if (res.code == "200") {
+								this.$message({
+									message: '添加成功',
+									type: 'success'
+								});
+								
+								this.$parent.showWarning = false
+								this.$parent.getList()
+							}
+						})
+
 					}
 				});
 			},
@@ -215,7 +252,14 @@
 			},
 		},
 		mounted() {
-
+			let data = {
+				pageNum: 1,
+				pageSize: 1000,
+				orgId: localStorage.getItem("orgId")
+			}
+			getContactName(data).then(res => {
+				this.contactNameList = res.rows
+			})
 
 
 		}

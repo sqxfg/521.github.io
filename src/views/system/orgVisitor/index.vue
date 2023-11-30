@@ -6,7 +6,7 @@
 				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" />
 			</el-form-item>
 			<el-form-item prop="sex">
-				<el-select placeholder="请选择性别" v-model="queryParams.sex">
+				<el-select placeholder="请选择性别" v-model="queryParams.sex"> 
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of sexList"
 						:key="index" />
 				</el-select>
@@ -73,15 +73,10 @@
 				<el-table-column prop="visitorName" label="姓名" show-overflow-tooltip />
 				<el-table-column prop="sex" label="性别" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-if="scope.row.sex==0">
-							男
+						<div v-for="item of sexList">
+							<div v-if="scope.row.sex==item.dictValue">{{item.dictLabel}}</div>
 						</div>
-						<div v-else-if="scope.row.sex==1">
-							女
-						</div>
-						<div v-else>
-							未知
-						</div>
+						
 					</template>
 				</el-table-column>
 				<el-table-column prop="createTime" label="创建时间" show-overflow-tooltip />
@@ -227,10 +222,8 @@
 		methods: {
 			importVal(e){
 				if(e==1){
-					console.log("导入");
 					this.openImportDialog=true;
 				}else{
-					console.log("导出");
 					let d= new Date()
 					let str =""
 					str += d.getFullYear() +'-';//获取当前年份

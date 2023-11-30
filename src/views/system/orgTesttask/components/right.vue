@@ -162,7 +162,7 @@
 			return {
 				showSearch: true,
 				queryParams: {
-					taskType: "1",
+					taskType: "0",
 					taskRange: "",
 					pageNum: 1,
 					pageSize: 10,
@@ -215,15 +215,12 @@
 					taskId:row.taskId,
 					dateEnd:str
 				}
-				changeStatus(data).then(res => {
-					if (res.code == "200") {
-						this.$message({
-							message: `提前结束成功`,
-							type: 'success'
-						});
-						this.getList()
-					}
-				})
+				this.$modal.confirm('是否提前结束此测评？').then(function() {
+					return changeStatus(data);
+				}).then(() => {
+					this.getList();
+					this.$modal.msgSuccess("提前结束成功");
+				}).catch(() => {});
 			},
 			search() {
 				if (this.createTime) {

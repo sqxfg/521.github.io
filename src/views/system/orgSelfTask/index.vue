@@ -4,7 +4,7 @@
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
 			<el-form-item prop="searchValue">
-				<el-input v-model="queryParams.searchValue" placeholder="单位人员账号/姓名" class="_input"  />
+				<el-input v-model="queryParams.searchValue" placeholder="单位人员账号/姓名" class="_input" />
 			</el-form-item>
 			<el-form-item prop="createTime">
 				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
@@ -14,8 +14,12 @@
 
 			<el-form-item prop="warnLevel">
 				<el-select placeholder="请选择预警状态" v-model="queryParams.warnLevel">
-					<el-option :label="item" :value="index" v-for="(item,index) of warnLevel"
-						:key="index" />
+					<el-option :label="item" :value="index" v-for="(item,index) of warnLevel" :key="index" />
+				</el-select>
+			</el-form-item>
+			<el-form-item prop="health">
+				<el-select placeholder="请选择健康状态" v-model="queryParams.health">
+					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of healthList" :key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item>
@@ -44,7 +48,13 @@
 					</template>
 				</el-table-column>
 				<el-table-column prop="createTime" label="测评时间" show-overflow-tooltip />
-
+				<el-table-column prop="health" label="健康状态" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-for="(item,index) of healthList">
+							<div v-if="scope.row.health==item.dictValue">{{item.dictLabel}}</div>
+						</div>
+					</template>
+				</el-table-column>
 				<el-table-column prop="status" label="报告预警" show-overflow-tooltip>
 					<template #default="scope">
 						<!-- 0正常 1轻度 2中度 3重度 -->
@@ -87,8 +97,10 @@
 					searchValue: "",
 					pageNum: 1,
 					pageSize: 10,
-					warnLevel:""
+					warnLevel: "",
+					health:""
 				}, //列表接口数据
+				healthList:"",
 				warnLevel: ["正常", " 轻度", " 中度", " 重度"],
 				createTime: "",
 				total: 0, //列表条数
@@ -105,7 +117,7 @@
 				if (this.createTime) {
 					this.dateRange[0] = this.createTime[0]
 					this.dateRange[1] = this.createTime[1]
-				}else{
+				} else {
 					this.dateRange = []
 				}
 				this.getList()
@@ -113,7 +125,7 @@
 			reset() {
 				this.$refs.queryForm.resetFields()
 				this.dateRange = []
-				
+
 				this.createTime = ""
 				this.getList()
 			},
@@ -129,6 +141,7 @@
 				this.queryParams.orgId = localStorage.getItem("orgId")
 				getSelfTaskList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
+					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -136,7 +149,9 @@
 			},
 		},
 		mounted() {
-
+			getData("sys_health").then(res => {
+				this.healthList = res.data
+			})
 			this.getList()
 			getData("org_nature").then(res => {
 				this.natureList = res.data;

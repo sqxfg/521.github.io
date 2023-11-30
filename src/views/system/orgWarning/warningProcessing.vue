@@ -14,7 +14,7 @@
 				</div>
 				<div class="title_btn">
 					<div>当前人员还未进行预警干预处理</div>
-					<el-button style="margin-top: 30px;" type="primary" plain @click="warningRecord('0')">预警处理
+					<el-button style="margin-top: 30px;" type="primary" plain @click="warningRecord('1')">预警处理
 					</el-button>
 				</div>
 			</div>
@@ -27,67 +27,95 @@
 				</div>
 				<div class="_timeline">
 					<el-timeline>
-						<el-timeline-item v-for="(activity, index) in activities" :key="index"
-							:timestamp="activity.operTime">
+						<el-timeline-item v-for="(activity, index) of InterveneList" :key="index"
+							:timestamp="activity.interveneDate">
 							<div>
 								<el-form class="_everyForm" label-position="left">
 									<el-form-item label="姓名 :">
-										组织
+										{{activity.visitorName}}
 									</el-form-item>
 									<el-form-item label="干预方式 :">
-										学习压力
-										学习压力
-
+										<div v-if="activity.interveneWay==0">
+											团体干预
+										</div>
+										<div v-else>
+											个体干预
+										</div>
 									</el-form-item>
 									<el-form-item label="预警情况 :">
-										服务站
+										<div v-if="activity.interveneType==1">
+											干预中
+										</div>
+										<div v-else>
+											已解除
+										</div>
 									</el-form-item>
-									<el-form-item label="附件 :">
-										否
-									</el-form-item>
+
 								</el-form>
 							</div>
 							<div>
-								干预记录 :
+								附件 :
+								<div style="display: flex;flex-direction: column;align-items: self-start; ">
+									<el-button size="small" type="primary" style="margin: 0;"
+										v-for="(item,index) of activity.enclosureName" :key="index" :text="true"
+										@click="downLoad(activity.enclosure[index])">{{item}}</el-button>
+								</div>
 							</div>
 							<div style="margin-top: 20px;">
-								总结/原因 :
+								干预记录 :{{activity.interveneContent}}
+							</div>
+							<div style="margin-top: 20px;">
+								总结/原因 :{{activity.remark}}
 							</div>
 						</el-timeline-item>
 					</el-timeline>
 				</div>
 			</div>
-			<warningRecord :showWarning="showWarning" ref="addUser"  :type="isOne"></warningRecord>
+			<warningRecord :showWarning="showWarning" ref="addUser" :type="isOne" :taskObj="taskObj"></warningRecord>
 		</div>
 		<div v-else>
 			<UniversalTitle :Title="'干预记录'"></UniversalTitle>
 			<div class="_timeline">
 				<el-timeline>
-					<el-timeline-item v-for="(activity, index) in activities" :key="index"
-						:timestamp="activity.operTime">
+					<el-timeline-item v-for="(activity, index) of InterveneList" :key="index"
+						:timestamp="activity.interveneDate">
 						<div>
 							<el-form class="_everyForm" label-position="left">
 								<el-form-item label="姓名 :">
-									组织
+									{{activity.visitorName}}
 								</el-form-item>
 								<el-form-item label="干预方式 :">
-									学习压力
-									学习压力
-
+									<div v-if="activity.interveneWay==0">
+										团体干预
+									</div>
+									<div v-else>
+										个体干预
+									</div>
 								</el-form-item>
 								<el-form-item label="预警情况 :">
-									服务站
+									<div v-if="activity.interveneType==1">
+										干预中
+									</div>
+									<div v-else>
+										已解除
+									</div>
 								</el-form-item>
-								<el-form-item label="附件 :">
-									否
-								</el-form-item>
+
 							</el-form>
 						</div>
 						<div>
-							干预记录 :
+							附件 :
+							<div style="display: flex;flex-direction: column;align-items: self-start; ">
+								<el-button size="small" type="primary" style="margin: 0;"
+									v-for="(item,index) of activity.enclosureName" :key="index" :text="true"
+									@click="downLoad(item,index)">{{item}}</el-button>
+							</div>
 						</div>
 						<div style="margin-top: 20px;">
-							总结/原因 :
+							干预记录 :{{activity.interveneContent}}
+						</div>
+						<div style="margin-top: 20px;">
+							总结/原因 :{{activity.remark}}
 						</div>
 					</el-timeline-item>
 				</el-timeline>
@@ -96,6 +124,7 @@
 		<div style="display: flex; justify-content: center;margin-top: 100px;">
 			<el-button @click="close()">返回</el-button>
 		</div>
+
 	</div>
 
 </template>
@@ -103,19 +132,24 @@
 <script>
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	import warningRecord from "./components/warningRecord"
-	import {
-		journalList
-	} from "@/api/system/orgAnizational";
 
+	import {
+		getInterveneList,
+	} from "@/api/system/orgWarning";
+	import {
+		getTenantName
+	} from '@/utils/auth'
 	export default {
 		data() {
 			return {
 				activities: "",
 				showWarning: false,
-				active: 2,
+				active: 1,
 				isOne: "", //单个处理
-				type:"",//预警处理 /查看
-				taskType:"",//团体还是个体
+				type: "", //预警处理 /查看
+				taskType: "", //团体还是个体
+				taskObj: {},
+				InterveneList: "",
 			}
 		},
 		components: {
@@ -124,7 +158,10 @@
 		},
 
 		methods: {
-			close(){
+			downLoad(item) {
+				window.open(item, '_self')
+			},
+			close() {
 				this.$router.go(-1)
 			},
 			warningRecord(type) {
@@ -134,20 +171,33 @@
 			lookReport() {
 				console.log("查看报告");
 			},
-		},
-		
-		mounted() {
-		this.taskType=this.$route.query.taskType
-		this.type=this.$route.query.type
-		
-			let data = {
-				operName: localStorage.getItem("userName"),
-				title: "单位管理"
-			}
-			journalList(data).then(res => {
-				this.activities = res.rows
-			})
+			getList() {
+				let data = {
+					taskId: this.taskObj.taskId,
+					visId: this.taskObj.visId,
+					tenantName: getTenantName()
+				}
+				getInterveneList(data).then(res => {
+					this.InterveneList = res.rows
+					this.InterveneList.forEach(item => {
+						if (item.enclosureName) {
+							item.enclosureName = item.enclosureName.split(",")
+							item.enclosure = item.enclosure.split(",")
+						}
 
+					})
+
+				})
+			}
+		},
+
+		mounted() {
+			this.active = parseInt(this.$route.query.interveneStatus) + 1
+			this.taskType = this.$route.query.taskType
+			this.type = this.$route.query.type
+			this.taskObj.visId = this.$route.query.visId
+			this.taskObj.taskId = this.$route.query.taskId
+			this.getList()
 		}
 	}
 </script>

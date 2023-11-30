@@ -4,8 +4,8 @@
 			style="margin-top: 50px;">
 			<el-form-item prop=" taskType" label="测评类型 : ">
 				<el-radio-group v-model="formVal.taskType" @input="checkEvaluation">
-					<el-radio label="0">团体测评</el-radio>
-					<el-radio label="1">个体测评</el-radio>
+					<el-radio label="1">团体测评</el-radio>
+					<el-radio label="0">个体测评</el-radio>
 				</el-radio-group>
 			</el-form-item>
 			<el-form-item prop="taskGroup" label="测评群体 : ">
@@ -91,7 +91,8 @@
 	import {
 		validateTime,
 		validateTaskName,
-		validateSelectRegular
+		validateSelectRegular,
+		validateMultipleRegular
 	} from "@/utils/reg.js"
 	import {
 		getData,
@@ -124,7 +125,7 @@
 					taskType: "0",
 					taskName: "",
 					taskGroup: "0",
-					VisType: "",
+					VisType: [],
 					visType:"",
 					contactName: "", //负责人
 					dateStart: "",
@@ -171,16 +172,18 @@
 						validator: validateSelectRegular,
 						trigger: 'change'
 					}],
+					VisType: [{
+						type: "array",
+						required: true,
+						validator: validateMultipleRegular,
+						trigger: 'change'
+					}],
 					orgNature: [{
 						required: true,
 						validator: validateSelectRegular,
 						trigger: 'change'
 					}],
-					visType: [{
-						required: true,
-						validator: validateSelectRegular,
-						trigger: 'change'
-					}],
+					
 				},
 			}
 		},

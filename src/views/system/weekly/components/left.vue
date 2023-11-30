@@ -7,8 +7,8 @@
 			</el-form-item>
 			<el-form-item prop="status">
 				<el-select placeholder="请选择状态" v-model="queryParams.status">
-					<el-option label="启用" value="0" />
-					<el-option label="禁用" value="1" />
+					<el-option label="待确认" value="0" />
+					<el-option label="待上级确认" value="1" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="searchValue">
@@ -27,7 +27,7 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5">
-				<el-button class="_btn" plain type="primary" @click="addUser('')">添加心理周报</el-button>
+				<el-button class="_btn" plain type="primary" @click="addWeekly()">添加心理周报</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="_btn" plain type="warning" @click="exportList('')">导出心理周报</el-button>
@@ -52,6 +52,7 @@
 						<el-button size="small" type="primary" :text="true" @click="goDetail()">
 							查看
 						</el-button>
+						<!-- 只有待确认状态下展示 -->
 						<el-button size="small" type="primary" :text="true" @click="confirm()">确认
 						</el-button>
 					</template>
@@ -119,9 +120,11 @@
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
-			addUser(row) {
-				this.checkDetail = true
-				console.log("添加");
+			addWeekly(row) {
+				this.$router.push({
+					path: "addWeekly",
+					name: "",
+				});
 			},
 			confirm(row) {
 				console.log("确认");
@@ -145,6 +148,7 @@
 		},
 		mounted() {
 			this.getList()
+
 		}
 	};
 </script>

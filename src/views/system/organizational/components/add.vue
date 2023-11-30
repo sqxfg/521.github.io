@@ -95,6 +95,9 @@
 		validateAddress,
 		validateContracrDate,
 	} from "@/utils/reg.js"
+	import {
+		getTenantName
+	} from '@/utils/auth'
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	import city from "@/assets/city/code.json"
 	import {
@@ -260,6 +263,7 @@
 						user.nickName = this.formVal.nickName
 						user.phonenumber = this.formVal.phonenumber
 						user.roleIds = [localStorage.getItem("roleId")]
+						this.formVal.tenantName = getTenantName()
 						this.formVal.user = user
 						if (this.type == 1) {
 							if (this.formVal.ContracrDate.length > 1) {

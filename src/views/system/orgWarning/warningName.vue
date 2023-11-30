@@ -8,7 +8,7 @@
 				<el-button class="" type="primary" plain @click="AgainReferral('0')">再次测评</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-button class="" type="warning" plain @click="addUser('','0')">导出预警名单</el-button>
+				<el-button class="" type="warning" plain @click="exportWarningName()">导出预警名单</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="" type="warning" plain @click="goWarningProcessing('isBatch')">批量处理</el-button>
@@ -20,28 +20,77 @@
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
 				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
-				@selection-change="getSelectChange">
+				@select="selectVal" @select-all="getSelectAllVal">
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
-				<el-table-column prop="orgName" label="人员账号" show-overflow-tooltip />
-				<el-table-column prop="userName" label="人员姓名" show-overflow-tooltip />
-				<el-table-column prop="phonenumber" label="性别" show-overflow-tooltip />
-				<el-table-column prop="nickName" label="干预状态" show-overflow-tooltip />
-				<el-table-column prop="areaRegion" label="所属组织" show-overflow-tooltip />
-				<el-table-column prop="createBy" label="量表名称" show-overflow-tooltip />
-				<el-table-column prop="createBy" label="轻度预警" show-overflow-tooltip />
-				<el-table-column prop="createBy" label="中度预警" show-overflow-tooltip />
-				<el-table-column prop="createBy" label="重度预警" show-overflow-tooltip />
+				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
+				<el-table-column prop="visName" label="人员姓名" show-overflow-tooltip />
+				<el-table-column prop="sex" label="性别" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-for="item of sexList">
+							<div v-if="scope.row.sex==item.dictValue">{{item.dictLabel}}</div>
+						</div>
+
+					</template>
+				</el-table-column>
+				<el-table-column prop="interveneStatus" label="干预状态" show-overflow-tooltip>
+					<template #default="scope">
+						<!-- 0未处理，1干预中，2已解除） -->
+						<div v-if="scope.row.interveneStatus==0">
+							未处理
+						</div>
+						<div v-else-if="scope.row.interveneStatus==1">
+							干预中
+						</div>
+						<div v-else-if="scope.row.interveneStatus==2">
+							已解除
+						</div>
+					</template>
+				</el-table-column>
+
+				<el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
+					<template #default="scope">
+						<!-- 0未转介，1已转介，2已解除） -->
+						<div v-if="scope.row.referStatus==0">
+							未转介
+						</div>
+						<div v-else-if="scope.row.referStatus==1">
+							已转介
+						</div>
+
+					</template>
+				</el-table-column>
+				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
+				<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip />
+				<el-table-column prop="warnStatus" label="轻度预警" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-if="scope.row.warnStatus==1"><el-icon color="#E6A23C" size="18"><WarningFilled /></el-icon></div>
+						<div v-else> </div>
+					</template>
+				</el-table-column>
+				<el-table-column prop="warnStatus" label="中度预警" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-if="scope.row.warnStatus==2"><el-icon color="#eb6100" size="18"><WarningFilled /></el-icon></div>
+						<div v-else> </div>
+					</template>
+				</el-table-column>
+				<el-table-column prop="warnStatus" label="重度预警" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-if="scope.row.warnStatus==3"><el-icon color="red" size="18"><WarningFilled /></el-icon></div>
+						<div v-else> </div>
+					</template>
+				</el-table-column>
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
 						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">
 							查看报告
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="goWarningProcessing('0')">
+						<el-button size="small" type="primary" :text="true" @click="goWarningProcessing('0',scope.row)">
 							预警处理
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="goWarningProcessing('1')">
+						<el-button size="small" type="primary" :text="true" v-if="scope.row.referStatus==1"
+							@click="goWarningProcessing('1')">
 							查看干预记录
 						</el-button>
 					</template>
@@ -50,19 +99,22 @@
 			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<AgainReferral :rightDrawer="rightDrawer" :rowsList="rowsList" :row="row" :type="type" ref="addUser">
+		<AgainReferral :rightDrawer="rightDrawer"   :type="AgainReferralType" ref="addUser">
 		</AgainReferral>
-		<warningRecord :showWarning="showWarning" ref="addUser" :row="row" :type="type"
+		<warningRecord :showWarning="showWarning" ref="addUser" :type="type"
 			:tableCheckedVal="tableCheckedVal"></warningRecord>
 	</div>
 </template>
 
 <script>
+	import {
+		getData,
+	} from "@/api/dictionaryTable";
+	import {
+		getWarnVisitorList,
+	} from "@/api/system/orgWarning";
 	import warningRecord from "./components/warningRecord"
 	import AgainReferral from "./components/Again_Referral"
-	import {
-		getOrganizational,
-	} from "@/api/system/orgAnizational";
 	export default {
 		data() {
 			return {
@@ -80,7 +132,7 @@
 				showWarning: false,
 				warningProcessing: false,
 				type: "",
-				row: "",
+				AgainReferralType:"",
 				tableCheckedVal: []
 			};
 		},
@@ -89,14 +141,37 @@
 			warningRecord
 		},
 		methods: {
+			
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
-			//表格勾选
-			getSelectChange(val) {
-				this.tableCheckedVal = val
+			
+			//单选操作
+			selectVal(rows, row) {
+				let selected = rows.length && rows.indexOf(row) !== -1
+			
+				if (selected == true) {
+					// 如果没有row的ID就添加
+					if (this.tableCheckedVal.indexOf(row.id+"-"+row.visId+"&"+row.visName) < 0) {
+			
+						this.tableCheckedVal.push(row.id+"-"+row.visId+"&"+row.visName)
+					}
+				} else {
+					this.tableCheckedVal.forEach((item, index) => {
+						if (item == row.id+"-"+row.visId+"&"+row.visName) {
+							this.tableCheckedVal.splice(index, 1)
+						}
+					})
+					// 如果有row的ID就删除
+				}
 			},
-			goWarningProcessing(type) {
+			//全选
+			getSelectAllVal(val) {
+				val.forEach(item => {
+					this.tableCheckedVal.push(item.id+"-"+item.visId+"&"+item.visName)
+				})
+			},
+			goWarningProcessing(type,row) {
 				if (type == 'isBatch') {
 					if (this.tableCheckedVal.length < 1) {
 						this.$message.error('请先选中人员,在进行批量操作');
@@ -108,20 +183,25 @@
 					this.$router.push({
 						path: "warningProcessing",
 						query: {
-							type: type
+							type: type,
+							interveneStatus:row.interveneStatus,
+							visId:row.visId,
+							taskId:row.id
 						}
 					});
 				}
 
 			},
 			AgainReferral(type) {
-				this.type = type
+				this.AgainReferralType = type
 				this.rightDrawer = true
 			},
 			getList() {
 				this.loading = true
-				getOrganizational(this.queryParams).then(res => {
-					this.tableData = res.data
+				this.queryParams.taskId = this.$route.query.taskId
+				getWarnVisitorList(this.queryParams).then(res => {
+					this.tableData = res.rows
+					this.total=res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -129,10 +209,30 @@
 			},
 			back() {
 				this.$router.go(-1)
+			},
+			exportWarningName(){
+				let d= new Date()
+				let str =""
+				str += d.getFullYear() +'-';//获取当前年份
+				str += d.getMonth() +1+'-';//获取当前月份(0--11)
+				str += d.getDate() +" ";
+				let data={
+					taskId:  this.$route.query.taskId
+				}
+				this.download("testtask/taskWarning/export",{...data},  `预警名单${str}.xlsx`).then(res=>{
+					this.$refs.TABLE.clearSelection();
+				})
 			}
+			
+			
+			
 		},
 		mounted() {
 			this.getList()
+			//性别
+			getData("sys_user_sex").then(res => {
+				this.sexList = res.data
+			})
 		}
 	}
 </script>

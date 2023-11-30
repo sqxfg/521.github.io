@@ -1,4 +1,11 @@
 // 校验规则
+////万能多选下拉框提示 
+export function validateMultipleRegular(rule, value, callback) {
+	if (value.length<1) {
+		callback(new Error('请选择内容'));
+	}
+	return callback();
+};
 //万能输入框提示
 export function validateInputRegular(rule, value, callback) {
 	if (!value) {
@@ -6,7 +13,7 @@ export function validateInputRegular(rule, value, callback) {
 	}
 	return callback();
 };
-//万能下拉框提示 
+//万能单选下拉框提示 
 export function validateSelectRegular(rule, value, callback) {
 	if (!value) {
 		callback(new Error('请选择内容'));
