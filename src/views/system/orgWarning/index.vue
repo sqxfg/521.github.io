@@ -9,7 +9,7 @@
 
 			</el-tab-pane>
 			<el-tab-pane label="综合预警" name="2">
-				<!-- <right></right> -->
+				<right></right>
 
 			</el-tab-pane>
 		</el-tabs>

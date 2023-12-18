@@ -19,9 +19,9 @@
 			</el-form-item>
 			<el-form-item prop="contractPeriod" label="※测评时间 : ">
 				<div style="width: 250px;">
-					<el-date-picker v-model="formVal.contractPeriod" :disabled-date="disabledDate" type="datetimerange" @change="haha"
-						range-separator="~" start-placeholder="开始时间" end-placeholder="结束时间" value-format="YYYY-MM-DD HH:mm:ss"
-						 />
+					<el-date-picker v-model="formVal.contractPeriod" :disabled-date="disabledDate" type="datetimerange"
+						@change="haha" range-separator="~" start-placeholder="开始时间" end-placeholder="结束时间"
+						value-format="YYYY-MM-DD HH:mm:ss" />
 				</div>
 			</el-form-item>
 			<el-form-item prop="supplement " label="补充信息 : ">
@@ -82,7 +82,8 @@
 			<el-button type="primary" @click="submitForm('formVal')" class="">保存</el-button>
 		</div>
 		<recommendScale :recommendScale="recommendScale"></recommendScale>
-		<checkVisitor :checkVisitor="checkVisitor" ref="checkVisitor" :taskType="formVal.taskType"></checkVisitor>
+		<checkVisitor :checkVisitor="checkVisitor" ref="checkVisitor" :taskType="formVal.taskType"
+			:strIds="formVal.strIds" :visitorIds="formVal.visitorIds"></checkVisitor> 
 		<customTemplate :showTemplate="showTemplate" :templateType="formVal.templateType"></customTemplate>
 	</div>
 </template>
@@ -126,7 +127,7 @@
 					taskName: "",
 					taskGroup: "0",
 					VisType: [],
-					visType:"",
+					visType: "",
 					contactName: "", //负责人
 					dateStart: "",
 					dateEnd: "",
@@ -183,7 +184,7 @@
 						validator: validateSelectRegular,
 						trigger: 'change'
 					}],
-					
+
 				},
 			}
 		},
@@ -194,8 +195,8 @@
 		},
 
 		methods: {
-			haha(e){
-				console.log(e,"??");
+			haha(e) {
+				console.log(e, "??");
 			},
 			disabledDate(time) {
 				return time.getTime() < Date.now() - 8.64e7;
@@ -249,104 +250,104 @@
 			// 创建测评
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
-						if (valid) {
-							if (this.formVal.contractPeriod) {
-								this.formVal.dateStart = this.formVal.contractPeriod[0]
-								this.formVal.dateEnd = this.formVal.contractPeriod[1]
-							}
-							if (!this.formVal.templateType) {
-								this.$message.error('请选择信息模板!');
-								return false
-							}
-							if (this.tableCheckedVal.length > 0) {
-								let arr = []
-								this.tableCheckedVal.forEach(item => {
-									arr.push(item.id)
-								})
-								this.formVal.scaleIds = arr.join(",")
-							} else {
-								// 提示
-								this.$message.error('请选择量表!');
-								return false
-							}
-							
-							if(this.formVal.VisType.length>0){
-								this.formVal.visType=this.formVal.VisType.join(",")
-							}
-							if (this.checkboxListPersonStr.length == 0 && this.formVal.taskGroup == 0) {
-								this.$message.error('请选择测评对象!');
-								return false
-							}
-
-							if (this.formVal.taskGroup == 1 || this.formVal.taskGroup == 2) {
-								this.formVal.strIds = []
-								this.formVal.visitorIds = []
-							}
-
-
-
-							this.formVal.tenantName = getTenantName()
-							this.formVal.taskRange = this.checkboxListPersonStr.toString()
-							this.formVal.orgId = localStorage.getItem("orgId")
-							this.formVal.orgNature = localStorage.getItem("orgNature")
-							createTestTask(this.formVal).then(res => {
-								if (res.code == "200") {
-									this.$message({
-										message: '创建成功',
-										type: 'success'
-									});
-									// 创建成功后清除 formVal字段缓存
-									setTimeout(() => {
-										this.cancel()
-									})
-								}
-							})
+					if (valid) {
+						if (this.formVal.contractPeriod) {
+							this.formVal.dateStart = this.formVal.contractPeriod[0]
+							this.formVal.dateEnd = this.formVal.contractPeriod[1]
 						}
+						if (!this.formVal.templateType) {
+							this.$message.error('请选择信息模板!');
+							return false
+						}
+						if (this.tableCheckedVal.length > 0) {
+							let arr = []
+							this.tableCheckedVal.forEach(item => {
+								arr.push(item.id)
+							})
+							this.formVal.scaleIds = arr.join(",")
+						} else {
+							// 提示
+							this.$message.error('请选择量表!');
+							return false
+						}
+
+						if (this.formVal.VisType.length > 0) {
+							this.formVal.visType = this.formVal.VisType.join(",")
+						}
+						if (this.checkboxListPersonStr.length == 0 && this.formVal.taskGroup == 0) {
+							this.$message.error('请选择测评对象!');
+							return false
+						}
+
+						if (this.formVal.taskGroup == 1 || this.formVal.taskGroup == 2) {
+							this.formVal.strIds = []
+							this.formVal.visitorIds = []
+						}
+
+
+
+						this.formVal.tenantName = getTenantName()
+						this.formVal.taskRange = this.checkboxListPersonStr.toString()
+						this.formVal.orgId = localStorage.getItem("orgId")
+						this.formVal.orgNature = localStorage.getItem("orgNature")
+						createTestTask(this.formVal).then(res => {
+							if (res.code == "200") {
+								this.$message({
+									message: '创建成功',
+									type: 'success'
+								});
+								// 创建成功后清除 formVal字段缓存
+								setTimeout(() => {
+									this.cancel()
+								})
+							}
+						})
+					}
 				})
-		},
-		lookScale() {
-			this.recommendScale = true
-		},
+			},
+			lookScale() {
+				this.recommendScale = true
+			},
 
 
-		cancel() {
-			const obj = {
-				path: "orgTesttask",
-			};
-			this.$tab.closeOpenPage(obj);
-			localStorage.removeItem("formVal");
-			localStorage.removeItem("checkboxListPersonStr");
-		},
-		getList() {
-			this.formVal.enter = this.formVal.templateType
-			fieldList(this.formVal).then(res => {
-				this.tableList = res.rows
-			})
-		},
-		getContactName() {
-			let data = {
-				pageNum: 1,
-				pageSize: 1000,
-				orgId: localStorage.getItem("orgId")
+			cancel() {
+				const obj = {
+					path: "orgTesttask",
+				};
+				this.$tab.closeOpenPage(obj);
+				localStorage.removeItem("formVal");
+				localStorage.removeItem("checkboxListPersonStr");
+			},
+			getList() {
+				this.formVal.enter = this.formVal.templateType
+				fieldList(this.formVal).then(res => {
+					this.tableList = res.rows
+				})
+			},
+			getContactName() {
+				let data = {
+					pageNum: 1,
+					pageSize: 1000,
+					orgId: localStorage.getItem("orgId")
+				}
+				getContactName(data).then(res => {
+					this.contactNameList = res.rows
+				})
+			},
+			getTask_group() {
+				//测评群体
+				getData("task_group").then(res => {
+					this.groupList = res.data
+				})
 			}
-			getContactName(data).then(res => {
-				this.contactNameList = res.rows
-			})
+
+
 		},
-		getTask_group() {
-			//测评群体
-			getData("task_group").then(res => {
-				this.groupList = res.data
-			})
-		}
+
+		mounted() {
 
 
-	},
-
-	mounted() {
-		
-
-		console.log();
+			console.log();
 			this.getTask_group()
 			//上级组织
 			getOrgTree(localStorage.getItem("orgId")).then(res => {

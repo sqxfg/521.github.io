@@ -4,6 +4,10 @@ import Cookies from 'js-cookie'
 
 import ElementPlus from 'element-plus'
 import locale from 'element-plus/lib/locale/lang/zh-cn' // 中文语言
+// 引入echarts
+import VChart from "vue-echarts";
+import {use} from  "echarts/core";
+import   "echarts";
 
 import '@/assets/styles/index.scss' // global css
 import '@/assets/fonts/fonts.css'  
@@ -11,6 +15,7 @@ import App from './App'
 import store from './store'
 import router from './router'
 import directive from './directive' // directive
+
 
 // 注册指令
 import plugins from './plugins' // plugins
@@ -20,7 +25,6 @@ import { download } from '@/utils/request'
 import 'virtual:svg-icons-register'
 import SvgIcon from '@/components/SvgIcon'
 import elementIcons from '@/components/SvgIcon/svgicon'
-
 import './permission' // permission control
 
 import { useDict } from '@/utils/dict'
@@ -66,6 +70,7 @@ app.component('ImageUpload', ImageUpload)
 app.component('ImagePreview', ImagePreview)
 app.component('RightToolbar', RightToolbar)
 app.component('Editor', Editor)
+app.component('VChart', VChart)
 
 //app.use(dragVerify)
 app.use(router)
@@ -84,6 +89,5 @@ app.use(ElementPlus, {
   // 支持 large、default、small
   size: Cookies.get('size') || 'default'
 })
-
 app.mount('#app')
 

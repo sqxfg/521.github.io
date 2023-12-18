@@ -4,7 +4,7 @@
 		<div class="orgVisitor">
 			<div class="left">
 				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	">
-					<el-tab-pane label="按组织选择" name="left" v-if="taskType==0">
+					<el-tab-pane label="按组织选择" name="left" v-if="taskType==1">
 						<el-input v-model="queryParams.strName" placeholder="请输入组织名称" @input="searchVal('0')" clearable
 							style="width: 95%;" />
 						<el-breadcrumb separator-icon="ArrowRight">
@@ -24,7 +24,7 @@
 						<el-input v-model="queryParams.visitorName" placeholder="搜索" clearable @input="searchVal('1')"
 							style="width: 95%;" />
 
-						<div class="_personList" v-if="taskType==1">
+						<div class="_personList" v-if="taskType==0">
 							<el-radio-group v-model="queryParams.resource" class="_checkBox" style="align-items: normal"
 								@input="changeInputGroup">
 								<el-radio :label="item.visitorId+'-'+item.visitorName"
@@ -43,7 +43,7 @@
 			</div>
 			<div class="right">
 				<div class="right_header">
-					已选 : 您已选择<span v-if="taskType==0">{{checkboxListOrg.length}}个部门;</span>
+					已选 : 您已选择<span v-if="taskType==1">{{checkboxListOrg.length}}个部门;</span>
 					{{checkboxListPerson.length}}个员工
 					<el-icon @click="closeBtn">
 						<Close />
@@ -117,7 +117,7 @@
 				tableData: [],
 			}
 		},
-		props: ["checkVisitor", "taskType"],
+		props: ["checkVisitor", "taskType","strIds","visitorIds"],
 		methods: {
 			changeInputGroup(e) {
 				let personLable = []
@@ -127,7 +127,6 @@
 				}
 				personLable.push(data)
 				this.checkboxListPerson = personLable
-				console.log(this.checkboxListPerson);
 			},
 			tab_click(e) {
 				this.checkboxListOrg = []
@@ -136,11 +135,12 @@
 				this.checkList = []
 			},
 			beforeOpen() {
-				if (this.taskType == 1) {
+				if (this.taskType == 0) {
 					this.activeName = "right"
 				} else {
 					this.activeName = "left"
 				}
+				console.log(this.strIds,this.visitorIds,"@@@");
 			},
 			textClick(e) {
 				if (!e.isEnd) {
@@ -168,7 +168,7 @@
 					
 				}
 				
-				console.log(this.checkboxListOrg.length);
+				
 			},
 			searchVal(type) {
 				if (type == 0) {
@@ -244,12 +244,10 @@
 					OrgArr.push(item.id)
 				})
 				this.$parent.checkboxListPersonStr = arr
-				if (PersonArr.length > 1 && this.taskType == 1) {
-					this.$message.error('只能选择一名人员！');
-					return false
-				}
+				
 				this.$parent.formVal.visitorIds = PersonArr
 				this.$parent.formVal.strIds = OrgArr
+				console.log(OrgArr,PersonArr,arr,"@@@");
 				this.$parent.checkVisitor = false
 			},
 			clickBreadcrumb(item, index) {

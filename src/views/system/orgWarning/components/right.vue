@@ -2,24 +2,28 @@
 	<div>
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
-			<el-form-item prop="orgName">
-				<el-input v-model="queryParams.orgName" placeholder="请输入人员名称/账号" class="_input" />
+			<el-form-item prop="searchValue">
+				<el-input v-model="queryParams.searchValue" placeholder="请输入人员名称/账号" class="_input" />
 			</el-form-item>
-			<el-form-item prop="orgName">
-				<el-input v-model="queryParams.orgName" placeholder="请输入量表名称" class="_input" />
+			<el-form-item prop="interveneStatus">
+				<el-select placeholder="请选择干预状态" v-model="queryParams.interveneStatus">
+					<!-- 0未干预，1干预中，2已解除 -->
+					<el-option label="未干预" value="0" />
+					<el-option label="干预中" value="1" />
+					<el-option label="已解除" value="2" />
+				</el-select>
 			</el-form-item>
-			<el-form-item prop="status">
-				<el-select placeholder="请选择预警状态" v-model="queryParams.status">
+			<el-form-item prop="warnStatus">
+				<el-select placeholder="请选择预警状态" v-model="queryParams.warnStatus">
 					<el-option label="轻度" value="1" />
 					<el-option label="中度" value="2" />
 					<el-option label="重度" value="3" />
 				</el-select>
 			</el-form-item>
-			
+
 			<el-form-item prop="createTime">
-				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD"
-					value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期"
-					align="right">
+				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
+					range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
 				</el-date-picker>
 			</el-form-item>
 			<el-form-item>
@@ -35,27 +39,48 @@
 				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
-				<el-table-column prop="orgName" label="人员账号" show-overflow-tooltip />
-				<el-table-column prop="userName" label="预警人员" show-overflow-tooltip />
-				<el-table-column prop="phonenumber" label="人员类型" show-overflow-tooltip />
-				<el-table-column prop="nickName" label="提交时间" show-overflow-tooltip />
-				<el-table-column prop="areaRegion" label="预警来源" show-overflow-tooltip />
-				<el-table-column prop="orgNature" label="预警状态" show-overflow-tooltip>
+				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
+				<el-table-column prop="visName" label="预警人员" show-overflow-tooltip />
+				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
+				<el-table-column prop="createTime" label="提交时间" show-overflow-tooltip />
+				<el-table-column prop="warnSource" label="预警来源" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-for="(item ,index) in natureList">
-							<div v-if="item.dictValue==scope.row.orgNature">
-								{{item.dictLabel}}
-							</div>
+						<!-- 0自主测评，1咨询记录 2谈话 -->
+						<div v-if="scope.row.warnSource==0">
+							自主测评
+						</div>
+						<div v-else-if="scope.row.warnSource==1">
+							咨询记录
+						</div>
+						<div v-else-if="scope.row.warnSource==2">
+							谈心谈话
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="status" label="干预状态" show-overflow-tooltip width="100">
+				<el-table-column prop="warnStatus" label="预警状态" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-if="scope.row.status==0">
-							启用
+						<!-- !-- 1轻度，2中度，3重度） -->
+						<div v-if="scope.row.warnStatus==1">
+							轻度
+						</div>
+						<div v-else-if="scope.row.warnStatus==2">
+							中度
+						</div>
+						<div v-else-if="scope.row.warnStatus==3">
+							重度
+						</div>
+					</template>
+				</el-table-column>
+				<el-table-column prop="interveneStatus" label="干预状态" show-overflow-tooltip width="100">
+					<template #default="scope">
+						<div v-if="scope.row.interveneStatus==0">
+							未干预
+						</div>
+						<div v-else-if="scope.row.interveneStatus==1">
+							干预中
 						</div>
 						<div v-else>
-							停用
+							已解除
 						</div>
 					</template>
 				</el-table-column>
@@ -68,21 +93,24 @@
 						<div v-else-if="scope.row.referStatus==1">
 							已转介
 						</div>
-				
+
 					</template>
 				</el-table-column>
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="goWarningProcessing(scope.row.orgId,'0')">
+						<el-button size="small" v-if="scope.row.warnSource==0" type="primary" :text="true" @click="goDetail(scope.row)">查看报告
+						</el-button>
+						<el-button size="small" v-else type="primary" :text="true" @click="goWarningProcessing(scope.row,'0')">
 							预警处理
 						</el-button>
-						<el-button size="small" v-if="scope.row.referStatus==1" type="primary" :text="true" @click="goWarningProcessing(scope.row.orgId,'1')">
+						<el-button size="small" v-if="scope.row.referStatus==1" type="primary" :text="true"
+							@click="goWarningProcessing(scope.row,'1')">
 							查看干预记录
 						</el-button>
 						<!-- 来自哪里跳哪里的详情 -->
 						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">查看详情
 						</el-button>
-
+						
 					</template>
 
 
@@ -92,66 +120,52 @@
 		</div>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :natureList="natureList" :detailRow="detailRow">
 		</checkDetail>
-		<!-- 点击导出 -->
-		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
-		<Extension :Extension="Extension"></Extension>
+	
 	</div>
 </template>
 <script>
 	import checkDetail from "./checkDetail"
-	import Dialog from "./Dialog"
-	import Extension from "./Extension"
+
 	import {
-		getData,
-	} from "@/api/dictionaryTable";
-	import {
-		getOrganizational,
-	} from "@/api/system/orgAnizational";
+		getMultipleWarnList,
+	} from "@/api/system/orgWarning";
 
 	export default {
 		data() {
-
 			return {
-				showSearch:true,
+				showSearch: true,
 				queryParams: {
-					orgName: "",
 					pageNum: 1,
+					interveneStatus: "",
 					pageSize: 10,
-					orgNature: "",
-					contractPeriod: "",
-					areaCode: [],
-					status: "",
+					warnStatus: "",
 					searchValue: ""
 				}, //列表接口数据
-				createTime:"",
+				createTime: "",
 				total: 0, //列表条数
-				isNo: false,
-				dialogVisible: false,
 				tableData: [],
-				dialogData: {}, //对话框内容
 				checkDetail: false,
-				searchValue: "",
 				loading: false,
-				detailRow: "",
 				dateRange: [], //日期筛选
-				Extension: false,
-				
+				detailRow:""
 			};
 		},
 		props: ["activeName"],
 		components: {
 			checkDetail,
-			Dialog,
-			Extension,
+			
 		},
 		methods: {
-			
-			goWarningProcessing(row,type) {
+
+			goWarningProcessing(row, type) {
 				// type 0 预警处理 1查看记录
 				this.$router.push({
 					path: "warningProcessing",
 					query: {
-						type: type
+						type: '0',
+						interveneStatus: row.interveneStatus,
+						visId: row.visId,
+						taskId: row.id
 					}
 				});
 			},
@@ -172,91 +186,16 @@
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
-			//列表操作栏
-			delect(val) {
-				this.dialogVisible = true
-
-				// if (true) {
-				this.dialogData = {
-					dialogTitle: "数据删除",
-					dialogContent: `你是否要删除${val.orgName}，删除后该单位数据将清空，不可恢复。您是否要进行删除？ `,
-					btnContent: "删除",
-					isDelect: true,
-					orgId: val.orgId
-				}
-				// 	return false
-				// }
-				// this.dialogData = {
-				// 	dialogTitle: "数据删除",
-				// 	dialogContent: `${val.orgName}单位下存在关联账号/存在人员数据不允许进行删除，请先清除账号/数据在进行操做。 `,
-				// 	btnContent: "知道了",
-				// 	hiddenCancel: true,
-				// 	isDelect: true,
-				// }
-			},
-			changeExtension(val) {
-				this.Extension = true
-			},
-			addUser(row) {
-				// this.rightDrawer = true
-				this.$router.push({
-					path: "createEvaluation",
-					query: {
-						activeName: this.activeName
-					}
-				})
-
-			},
+			
 
 			goDetail(row) {
 				this.checkDetail = true
 				this.detailRow = row
 			},
-			NoUse(val) {
-				this.dialogVisible = true
-				if (val.status == 0) {
-					this.dialogData = {
-						dialogTitle: "禁用账号",
-						dialogContent: `你确定要禁用${val.orgName}的账号吗？   `,
-						btnContent: "禁用",
-						isNo: true,
-						orgId: val.orgId,
-						status: 1,
-					}
-					return false
-				}
-				this.dialogData = {
-					dialogTitle: "启用账号",
-					dialogContent: `你确定要启用${val.orgName}的账号吗？  `,
-					btnContent: "启用",
-					isNo: true,
-					orgId: val.orgId,
-					status: 0,
-				}
-
-			},
-			
-
-
-			//点击导出
-			exportList() {
-				this.dialogVisible = true
-				this.dialogData = {
-					dialogTitle: "数据导出",
-					dialogContent: "您是否要导出列表中的所有单位数据 ? ",
-					btnContent: "导出"
-				}
-
-			},
-			//接收子组件
-			getCondition(data) {
-				this.isShowCondition = data[1]
-				this.conditionNum = data[0]
-			},
 			getList() {
 				this.loading = true
-				getOrganizational(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
-					this.tableData = res.data
+				getMultipleWarnList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
+					this.tableData = res.rows
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -264,11 +203,7 @@
 			},
 		},
 		mounted() {
-			// this.getList()
-			getData("org_nature").then(res => {
-				this.natureList = res.data;
-			})
-
+			this.getList()
 		}
 	};
 </script>

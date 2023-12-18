@@ -1,4 +1,13 @@
 import request from '@/utils/request'
+
+// 综合预警列表
+export function getMultipleWarnList(data) {
+	return request({
+		url: '/testtask/multipleWarn/list',
+		method: 'get',
+		params:data
+	})
+}
 //获取预警列表
 export function getWarnList(data) {
 	return request({

@@ -160,6 +160,7 @@
 		methods: {
 			downLoad(item) {
 				window.open(item, '_self')
+				console.log(item,"?");
 			},
 			close() {
 				this.$router.go(-1)
