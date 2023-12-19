@@ -1,4 +1,45 @@
 import request from '@/utils/request'
+
+// 获取个人咨询记录列表
+export function getRecordDetailsList(data) {
+	return request({
+		url: '/testtask/consultRecord/detailsList',
+		method: 'get',
+		params: data
+	})
+}
+// 获取个人评价记录列表
+export function getDetailsList(data) {
+	return request({
+		url: '/testtask/comments/detailsList',
+		method: 'get',
+		params: data
+	})
+}
+
+// 获取评价记录列表
+export function getCommentsList(data) {
+	return request({
+		url: '/testtask/comments/list',
+		method: 'get',
+		params: data
+	})
+}
+//删除
+export function deleteComments(id) {
+	return request({
+		url: '/testtask/comments/'+id,
+		method: 'delete',
+	})
+}
+// 添加评价 
+export function addComments(data) {
+	return request({
+		url: '/testtask/comments',
+		method: 'POST',
+		data: data
+	})
+}
 // 获取咨询记录列表
 export function getConsultRecordList(data) {
 	return request({

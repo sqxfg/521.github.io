@@ -66,7 +66,7 @@
 				</el-table-column>
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">
+						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row.visId)">
 							查看
 						</el-button>
 						<el-button size="small" type="primary" :text="true" @click="addRecord(scope.row.visId,'1')">
@@ -154,11 +154,12 @@
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
 
-			goDetail() {
+			goDetail(id) {
 				this.$router.push({
 					path: "/testTask/consult_talk_detail",
 					query: {
-						detailType: "0"
+						detailType: "0",
+						visId:id
 					}
 				});
 			},

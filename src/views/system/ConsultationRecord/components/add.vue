@@ -42,7 +42,7 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="handleText" label="咨询记录 : ">
-				<el-input v-model="formVal.handleText" placeholder="请输入..." class="_textarea" maxlength="200"
+				<el-input v-model="formVal.handleText" placeholder="请输入..." class="_textarea" maxlength="20000"
 					 type="textarea" />
 			</el-form-item>
 		</el-form>
