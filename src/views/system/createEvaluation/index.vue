@@ -14,7 +14,7 @@
 				</el-radio-group>
 			</el-form-item>
 			<el-form-item prop="taskName" label="※测评名称 : "
-				v-if="formVal. taskType==0||(formVal.taskType==1&&formVal.taskGroup!=0)">
+				v-if="formVal. taskType==1||(formVal.taskType==0&&formVal.taskGroup!=0)">
 				<el-input class="_inputWidth" v-model="formVal.taskName" placeholder="请输入测评名称" maxlength="50" />
 			</el-form-item>
 			<el-form-item prop="contractPeriod" label="※测评时间 : ">
@@ -221,7 +221,7 @@
 						arr.push(item)
 					}
 				})
-				if (e.target._value == 1) {
+				if (e.target._value == 0) {
 					this.groupList = arr
 				} else {
 					this.getTask_group()
