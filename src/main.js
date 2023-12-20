@@ -4,10 +4,7 @@ import Cookies from 'js-cookie'
 
 import ElementPlus from 'element-plus'
 import locale from 'element-plus/lib/locale/lang/zh-cn' // 中文语言
-// 引入echarts
-import VChart from "vue-echarts";
-import {use} from  "echarts/core";
-import   "echarts";
+
 
 import '@/assets/styles/index.scss' // global css
 import '@/assets/fonts/fonts.css'  
@@ -70,7 +67,6 @@ app.component('ImageUpload', ImageUpload)
 app.component('ImagePreview', ImagePreview)
 app.component('RightToolbar', RightToolbar)
 app.component('Editor', Editor)
-app.component('VChart', VChart)
 
 //app.use(dragVerify)
 app.use(router)
