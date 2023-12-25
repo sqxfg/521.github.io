@@ -386,17 +386,20 @@
 	}
 	//时间选择监听
 	const pickerChange=(val)=>{
+		console.log(val)
 		if(val){
-			queryParams.value.params={
-				beginTime:val[0],
-				endTime:val[1]
-			}
+			
+			//queryParams.value.params={
+			queryParams.value.params.beginTime=val[0]
+			queryParams.value.params.endTime=val[1]
+			//}
 		}else{
-			queryParams.value.params={
-				beginTime:undefined,
-				endTime:undefined
-			}
+			//queryParams.value.params={
+			queryParams.value.params.beginTime=undefined
+			queryParams.value.params.endTime=undefined
+			//}
 		}
+		console.log(queryParams.value.params.beginTime,"sss")
 	}
 	//编辑
 	const handleUpdate=(e)=>{
@@ -490,12 +493,13 @@
 	}
 	const handleQuery=()=>{
 		  queryParams.value.pageNum = 1;
+		  console.log(queryParams.value)
 		  getList();
 	}
 	const resetQuery=()=>{
 		//queryParams.value.params={
-			queryParams.value.params.beginTime=undefined
-			queryParams.value.params.endTime=undefined
+			queryParams.value.beginTime=undefined
+			queryParams.value.endTime=undefined
 		//}
 		  pickerVal.value=''
 		  proxy.resetForm("queryFormRef");
@@ -581,7 +585,7 @@
 		
 	}
 	const getList=()=>{
-		getPopularList(proxy.addDateRange(queryParams.value)).then(res=>{
+		getPopularList(queryParams.value).then(res=>{
 			tableList.value=res.rows
 			total.value=res.total
 			res.rows.forEach(item=>{
