@@ -10,7 +10,7 @@
 				<el-input v-model="formVal.visitorName" placeholder="请输入姓名" class="_input" />
 			</el-form-item>
 			<el-form-item prop="phonenumber" label="手机号 : ">
-				<el-input v-model="formVal.phonenumber" placeholder="请输入手机号" class="_input" />
+				<el-input v-model="formVal.phonenumber" placeholder="请输入手机号" class="_input" type="number" />
 			</el-form-item>
 			<el-form-item prop="idNumber" label="身份证号 : ">
 				<el-input v-model="formVal.idNumber" placeholder="请输入身份证号" class="_input" maxlength="50" />
@@ -42,7 +42,8 @@
 			</el-form-item>
 			<el-form-item prop="health" label="健康状态 : ">
 				<el-select placeholder="请选择健康状态" v-model="formVal.health">
-					<el-option label="健康" value="0" />
+					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of healthList"
+						:key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="strId" label="※所属组织 : ">
@@ -123,6 +124,7 @@
 					strId: "",
 					joinTask: "",
 				},
+				healthList: "",
 				structureTypeList: "",
 				typeNameList: "",
 				rules: {
@@ -245,6 +247,9 @@
 		},
 		mounted() {
 
+			getData("sys_health").then(res => {
+				this.healthList = res.data
+			})
 			//民族
 			getData("org_nation").then(res => {
 				this.nationList = res.data
@@ -257,7 +262,7 @@
 			}
 			getPersonneTypeList(data).then(res => {
 				this.typeNameList = res.data
-				
+
 			})
 		}
 

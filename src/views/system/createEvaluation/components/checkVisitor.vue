@@ -3,8 +3,8 @@
 
 		<div class="orgVisitor">
 			<div class="left">
-				<el-tabs v-model="activeName" stretch type="card">
-					<el-tab-pane label="按组织选择" name="left" v-if="taskType==0">
+				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	">
+					<el-tab-pane label="按组织选择" name="left" v-if="taskType==1">
 						<el-input v-model="queryParams.strName" placeholder="请输入组织名称" @input="searchVal('0')" clearable
 							style="width: 95%;" />
 						<el-breadcrumb separator-icon="ArrowRight">
@@ -23,7 +23,15 @@
 					<el-tab-pane label="按人员选择" name="right">
 						<el-input v-model="queryParams.visitorName" placeholder="搜索" clearable @input="searchVal('1')"
 							style="width: 95%;" />
-						<div class="_personList">
+
+						<div class="_personList" v-if="taskType==0">
+							<el-radio-group v-model="queryParams.resource" class="_checkBox" style="align-items: normal"
+								@input="changeInputGroup">
+								<el-radio :label="item.visitorId+'-'+item.visitorName"
+									v-for="(item,index) of tableData">{{item.visitorName}}</el-radio>
+							</el-radio-group>
+						</div>
+						<div class="_personList" v-else>
 							<el-checkbox-group v-model="checkList" class="_checkBox" @change="changeGroup">
 								<el-checkbox :label="item.visitorId+'-'+item.visitorName" v-for="item of tableData">
 									{{item.visitorName}}
@@ -35,7 +43,7 @@
 			</div>
 			<div class="right">
 				<div class="right_header">
-					已选 : 您已选择<span v-if="taskType==0">{{checkboxListOrgLength.length}}个部门;</span>
+					已选 : 您已选择<span v-if="taskType==1">{{checkboxListOrg.length}}个部门;</span>
 					{{checkboxListPerson.length}}个员工
 					<el-icon @click="closeBtn">
 						<Close />
@@ -94,29 +102,45 @@
 				checkList: [], //人员选择
 				checkboxListPerson: [], //右侧展示拦
 				checkboxListOrg: [],
-				checkboxListOrgLength: [],
 				checkboxList: [],
 				activeName: "left",
 				isShow: false,
 				num: 0,
 				queryParams: {
+					resource: "",
 					pageNum: 1,
 					pageSize: 10000,
 					strName: "",
 					strId: "",
-					visitorName:""
+					visitorName: ""
 				},
 				tableData: [],
 			}
 		},
-		props: ["checkVisitor", "taskType"],
+		props: ["checkVisitor", "taskType","strIds","visitorIds"],
 		methods: {
+			changeInputGroup(e) {
+				let personLable = []
+				let data = {
+					id: e.target._value.split('-')[0],
+					label: e.target._value.split('-')[1]
+				}
+				personLable.push(data)
+				this.checkboxListPerson = personLable
+			},
+			tab_click(e) {
+				this.checkboxListOrg = []
+				this.checkboxListPerson = []
+				this.$refs.tree.setCheckedNodes([])
+				this.checkList = []
+			},
 			beforeOpen() {
-				if (this.taskType == 1) {
+				if (this.taskType == 0) {
 					this.activeName = "right"
 				} else {
 					this.activeName = "left"
 				}
+				console.log(this.strIds,this.visitorIds,"@@@");
 			},
 			textClick(e) {
 				if (!e.isEnd) {
@@ -139,18 +163,17 @@
 							this.checkboxListOrg.splice(index, 1)
 							this.keysArr.splice(index, 1)
 						}
+						
 					})
+					
 				}
-				this.checkboxListOrg.forEach(item => {
-					if (!item.isEnd) {
-						this.checkboxListOrgLength.push(item)
-					}
-				})
+				
+				
 			},
 			searchVal(type) {
-				if(type==0){
-					this.getLevelList("", "1",type)
-				}else{
+				if (type == 0) {
+					this.getLevelList("", "1", type)
+				} else {
 					this.getList()
 				}
 			},
@@ -185,9 +208,18 @@
 			},
 			beforeClose() {
 				this.$parent.checkVisitor = false
+				this.queryParams.resource=""
+				this.checkboxListOrg = []
+				this.checkboxListPerson = []
+				if(this.taskType==0){
+					this.$refs.tree.setCheckedNodes([])
+					this.checkList = []
+				}
+				
 			},
 			cancel() {
 				this.$parent.checkVisitor = false
+				
 			},
 			closeBtn() {
 				this.checkboxListPerson = []
@@ -212,12 +244,10 @@
 					OrgArr.push(item.id)
 				})
 				this.$parent.checkboxListPersonStr = arr
-				if(PersonArr.length>1&&this.taskType == 1){
-					this.$message.error('只能选择一名人员！');
-					return false
-				}
+				
 				this.$parent.formVal.visitorIds = PersonArr
 				this.$parent.formVal.strIds = OrgArr
+				console.log(OrgArr,PersonArr,arr,"@@@");
 				this.$parent.checkVisitor = false
 			},
 			clickBreadcrumb(item, index) {
@@ -239,6 +269,7 @@
 			getVisitorList(strId) {
 				this.queryParams.strId = strId
 				getOrgVisitor(this.queryParams).then(res => {
+
 					let arr = []
 					res.rows.forEach(item => {
 						let DATA = {
@@ -251,11 +282,11 @@
 					this.orgList = arr
 				})
 			},
-			getLevelList(strId, level,type) {
+			getLevelList(strId, level, type) {
 				let data = {
 					"superiorsId": strId,
 					"level": level,
-					"strName":this.queryParams.strName
+					"strName": this.queryParams.strName
 				}
 				getLevelList(data).then(res => {
 					let arr = []
@@ -267,7 +298,7 @@
 						arr.push(DATA)
 					})
 					this.orgList = arr
-					if (arr.length == 0&&!type) {
+					if (arr.length == 0 && !type) {
 						//如果组织数组为空又不是搜索调用该方法时
 						this.getVisitorList(strId)
 					}

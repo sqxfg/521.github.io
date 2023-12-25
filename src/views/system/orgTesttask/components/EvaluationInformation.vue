@@ -50,7 +50,7 @@
 				<el-form-item label="测评对象 :">
 					{{detailRow.taskRange}}
 				</el-form-item>
-				<el-form-item label="测评二维码 :">
+				<el-form-item label="测评二维码 :" v-if="detailRow.taskGroup==2">
 					没写
 				</el-form-item>
 
@@ -60,7 +60,7 @@
 			<UniversalTitle :Title="'设置信息'"></UniversalTitle>
 			<el-form label-width="130px" class="_everyForm" label-position="left">
 				<el-form-item label="本次测评客服 :">
-					{{customerService}}
+					{{Service}}
 					<el-button size="small" type="primary" :text="true" @click="setUp">设置
 					</el-button>
 				</el-form-item>
@@ -79,7 +79,7 @@
 				<template #header>
 					<span class="_title">设置</span>
 				</template>
-				<el-input v-model="customerService" placeholder="请设置本次服务电话" class="_input" />
+				<el-input v-model="customerService" type="number" placeholder="请设置本次服务电话" class="_input" />
 				<div class="_btns">
 					<el-button type="primary" @click="cancel" class=" cancel">取消</el-button>
 					<el-button type="primary" @click="submitForm">确定</el-button>
@@ -108,6 +108,7 @@
 				consultation: true,
 				isSet: false,
 				customerService: "",
+				Service:"",
 				groupList:"",
 			}
 		},
@@ -140,6 +141,7 @@
 							message: `设置成功`,
 							type: 'success'
 						});
+						this.Service=this.customerService
 						if(isSet){
 							this.isSet=false
 						}

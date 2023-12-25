@@ -1,0 +1,278 @@
+<template>
+	<div class="app-container">
+		<div v-if="detailType==0">
+			<UniversalTitle :Title="'咨询记录'"></UniversalTitle>
+			<div class="_timeline">
+				<el-timeline>
+					<el-timeline-item v-for="(item, index) in RecordList" :key="index" :timestamp="item.createTime">
+						<div>
+							<el-form class="_everyForm" label-position="left">
+								<el-form-item label="咨询师 :">
+									{{item.createBy}}
+								</el-form-item>
+								<el-form-item label="咨询维度 :">
+									{{item.handleTypeVal}}
+								</el-form-item>
+								<el-form-item label="来源 :">
+									<div v-for="(p ,index) in consultingSource">
+										<div v-if="p.value==item.handleSource">
+											{{p.label}}
+										</div>
+									</div>
+								</el-form-item>
+								<el-form-item label="是否上报 :">
+									<div v-if="item.handleStatus==1">
+										是
+									</div>
+									<div v-else>
+										否
+									</div>
+								</el-form-item>
+							</el-form>
+						</div>
+						<div>
+							咨询记录 :{{item.handleText}}
+						</div>
+					</el-timeline-item>
+				</el-timeline>
+			</div>
+		</div>
+		<div v-else-if="detailType==1">
+			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
+				<el-form-item prop="commentsType">
+					<el-select placeholder="请选择评价维度" v-model="queryParams.commentsType">
+						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="item of labelList"/>
+					</el-select>
+				</el-form-item>
+				<el-form-item>
+					<el-button type="primary" icon="Search" @click="search">搜索</el-button>
+					<el-button icon="refresh" @click="reset">重置</el-button>
+				</el-form-item>
+			</el-form>
+			<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+				<el-col :span="1.5">
+					<el-button class="" type="primary" plain @click="addRecord()">添加评价记录</el-button>
+				</el-col>
+				<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+			</el-row>
+			<div>
+				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
+					border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+						width="100" />
+					<el-table-column prop="nickName" label="评价人账号" show-overflow-tooltip />
+					<el-table-column prop="visName" label="评价人姓名" show-overflow-tooltip />
+					<el-table-column prop="sex" label="性别" show-overflow-tooltip>
+						<template #default="scope">
+							<div v-for="item of sexList">
+								<div v-if="scope.row.sex==item.dictValue">{{item.dictLabel}}</div>
+							</div>
+						</template>
+					</el-table-column>
+					<el-table-column prop="nickName" label="所属组织" show-overflow-tooltip />
+					<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
+					<el-table-column prop="createTime" label="评价时间" show-overflow-tooltip />
+					<el-table-column prop="commentsTypeVal" label="评价维度" show-overflow-tooltip />
+					<el-table-column prop="commentsText" label="评价记录" show-overflow-tooltip />
+					<el-table-column label="操作" width="200">
+						<template #default="scope">
+							<el-button size="small" type="primary" :text="true" @click="delect(scope.row.id)">
+								删除
+							</el-button>
+						</template>
+					</el-table-column>
+				</el-table>
+				<pagination  :total="total" v-model:page="queryParams.pageNum"
+					v-model:limit="queryParams.pageSize" @pagination="getList" />
+			</div>
+			<el-dialog class="custom-dialog-modal" v-model="showDialog" title="删除" width="30%">
+				<span>你确定要删除该条评价记录吗？</span>
+				<template #footer>
+					<span class="dialog-footer">
+						<el-button @click="cancel">取消</el-button>
+						<el-button type="primary" @click="submit">
+							确定
+						</el-button>
+					</span>
+				</template>
+			</el-dialog>
+			<addRecord :rightDrawer="rightDrawer" type="1" :rowId="visId" ref="addRecord"></addRecord>
+		</div>
+		<div class="_btns">
+			<el-button type="primary" @click="back()" class=" cancel">返回</el-button>
+		</div>
+	</div>
+</template>
+
+<script>
+	import {
+		getDetailsList,
+		getRecordDetailsList,
+		deleteComments
+	} from "@/api/system/psychologicalWork";
+	import addRecord from "../evaluationRecord/components/add.vue"
+	import {
+		getData,
+	} from "@/api/dictionaryTable";
+	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
+	export default {
+		data() {
+			return {
+				rightDrawer:false,
+				
+				detailType: "",
+				visId: "",
+				queryParams: {
+					commentsType: "",
+					pageNum: 1,
+					pageSize: 10,
+				},
+				RecordList:"",
+				consultingSource: [{
+					label: "服务站咨询",
+					value: "0"
+				}, {
+					label: "线下咨询",
+					value: "1"
+				}, {
+					label: "预约咨询",
+					value: "2"
+				}],
+				total: 0,
+				tableData: [],
+				loading: true,
+				sexList:"",
+				labelList:"",
+				showDialog: false,
+				showSearch: true,
+			}
+		},
+
+		components: {
+			UniversalTitle,
+			addRecord
+		},
+		methods: {
+			back() {
+				this.$router.go(-1)
+			},
+			// 表格序号
+			indexMethod(index) {
+				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
+			},
+			// 评价
+			addRecord(id) {
+				// type 0是上边添加 1是针对某一行添加
+				this.rowId = id
+				this.rightDrawer = true
+			},
+			delect(id) {
+				this.$modal.confirm('是否确认删除选中评价？').then(function() {
+					return deleteComments(id);
+				}).then(() => {
+					this.loading = true
+					this.$message({
+						message: '删除成功',
+						type: 'success'
+					});
+					this.getList()
+					setTimeout(() => {
+						this.loading = false
+					}, 800)
+				}).catch(() => {});
+				
+			
+			},
+			search() {
+				this.getList()
+			},
+			reset() {
+				this.$refs.queryForm.resetFields()
+				this.getList()
+			},
+			// 咨询
+			getList() {
+				if (this.detailType == 0) {
+					getRecordDetailsList(this.queryParams).then(res => {
+						this.RecordList = res.rows
+						this.RecordList.forEach(item=>{
+							let arr=[]
+							item.handleType=item.handleType.split(",")
+							item.handleType.forEach(Item=>{
+								this.labelList.forEach(p=>{
+									if(Item==p.dictValue){
+										arr.push(p.dictLabel)
+									}
+									
+								})
+							})
+							item.handleTypeVal=arr.join(',')
+						})
+					})
+				} else if (this.detailType == 1) {
+					this.loading = true
+					this.queryParams.visId = this.visId
+					getDetailsList(this.queryParams).then(res => {
+						this.tableData = res.rows
+						
+						this.tableData.forEach(item=>{
+							let arr=[]
+							item.commentsType=item.commentsType.split(",")
+							item.commentsType.forEach(Item=>{
+								this.labelList.forEach(p=>{
+									if(Item==p.dictValue){
+										arr.push(p.dictLabel)
+									}
+									
+								})
+							})
+							item.commentsTypeVal=arr.join(',')
+						})
+						
+						setTimeout(() => {
+							this.loading = false
+						}, 800)
+					})
+				}
+				
+			}
+		},
+
+		mounted() {
+			this.detailType = this.$route.query.detailType
+			this.visId = this.$route.query.visId
+			this.getList()
+			getData("sys_dimension").then(res => {
+				this.labelList = res.data
+			})
+			getData("sys_user_sex").then(res => {
+				this.sexList = res.data
+			})
+		}
+	}
+</script>
+<style scoped>
+	._timeline {
+		height: 720px;
+		overflow-y: auto;
+		padding: 10px;
+	}
+
+	:deep(.el-drawer) {
+		height: 100% !important;
+	}
+
+
+
+	._everyForm {
+		display: flex;
+		justify-content: space-between;
+		width: 60%;
+		flex-wrap: wrap;
+	}
+
+	._bodyContent {
+		padding: 30px;
+
+	}
+</style>

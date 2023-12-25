@@ -16,7 +16,9 @@
 	import {
 		changeStatus,
 		resetPwd,
-		delectorgVisitor
+		delectorgVisitor,
+		resetPwdAll,
+		changeStatusAll
 	} from "@/api/system/orgVisitor";
 	export default {
 		data() {
@@ -32,49 +34,96 @@
 			//头部操作栏
 			submit() {
 				if (this.dialogData.isDelect) {
-					delectorgVisitor(this.dialogData.visitorId).then(res => {
+					let visitorId=""
+					if(this.dialogData.isBatch){
+						visitorId=this.dialogData.visitorId.join(",")
+					}else{
+						visitorId=this.dialogData.visitorId
+					}
+					delectorgVisitor(visitorId).then(res => {
 						if (res.code == "200") {
 							this.$message({
 								message: `${this.dialogData.btnContent}成功`,
 								type: 'success'
 							});
+							this.$parent.tableCheckedVal=[]
 							this.$parent.dialogVisible = false
 							this.$parent.getList()
 						}
 					})
 				} else if (this.dialogData.isNo) {
-					let data = {
-						status: this.dialogData.status,
-						visitorId: this.dialogData.visitorId
-					}
-					changeStatus(data).then(res => {
-						if (res.code == "200") {
-							this.$message({
-								message: `${this.dialogData.btnContent}成功`,
-								type: 'success'
-							});
-							this.$parent.dialogVisible = false
-							this.$parent.getList()
+					let visitorId=""
+					if(this.dialogData.isBatch){
+						let data={
+							visitorIds:this.dialogData.visitorId.join(",")
 						}
-					})
+						changeStatusAll(data).then(res => {
+							if (res.code == "200") {
+								this.$message({
+									message: `${this.dialogData.btnContent}成功`,
+									type: 'success'
+								});
+								this.$parent.dialogVisible = false
+								this.$parent.getList()
+								this.$parent.tableCheckedVal=[]
+							}
+						})
+					}else{
+						visitorId=this.dialogData.visitorId
+						let data = {
+							status: this.dialogData.status,
+							visitorId: visitorId
+						}
+						changeStatus(data).then(res => {
+							if (res.code == "200") {
+								this.$message({
+									message: `${this.dialogData.btnContent}成功`,
+									type: 'success'
+								});
+								this.$parent.dialogVisible = false
+								this.$parent.getList()
+							}
+						})
+					}
+					
 				} else if (this.dialogData.isChange) {
-					let data = {
-						visitorId: this.dialogData.visitorId,
-						password: "123456"
-					}
-					resetPwd(data).then(res => {
-						if (res.code == "200") {
-							this.$message({
-								message: `${this.dialogData.btnContent}成功`,
-								type: 'success'
-							});
-							this.$parent.dialogVisible = false
-							this.$parent.getList()
+					let visitorId=""
+					if(this.dialogData.isBatch){
+						let data={
+							visitorIds:this.dialogData.visitorId.join(",")
 						}
-					})
-				} else {
-					console.log("导出");
-				}
+						resetPwdAll(data).then(res => {
+							if (res.code == "200") {
+								this.$message({
+									message: `${this.dialogData.btnContent}成功`,
+									type: 'success'
+								});
+								this.$parent.tableCheckedVal=[]
+								this.$parent.dialogVisible = false
+								this.$parent.getList()
+							}
+						})
+						
+						
+					}else{
+						visitorId=this.dialogData.visitorId
+						let data = {
+							visitorId: visitorId,
+							password: "123456"
+						}
+						resetPwd(data).then(res => {
+							if (res.code == "200") {
+								this.$message({
+									message: `${this.dialogData.btnContent}成功`,
+									type: 'success'
+								});
+								this.$parent.dialogVisible = false
+								this.$parent.getList()
+							}
+						})
+					}
+					
+				} 
 
 			},
 		},

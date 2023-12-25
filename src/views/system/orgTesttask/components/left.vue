@@ -5,34 +5,27 @@
 			<el-form-item prop="taskName">
 				<el-input v-model="queryParams.taskName" placeholder="请输入活动名称" class="_input" />
 			</el-form-item>
-			<el-form-item prop="status">
-				<el-select placeholder="请选择报告状态" v-model="queryParams.status">
-					<el-option label="启用" value="0" />
-					<el-option label="禁用" value="1" />
-				</el-select>
-			</el-form-item>
+		
 			<el-form-item prop="taskStatus">
 				<el-select placeholder="请选择活动状态" v-model="queryParams.taskStatus">
 					<el-option label="未开始" value="0" />
 					<el-option label="进行中" value="1" />
 					<el-option label="已完成" value="2" />
 					<el-option label="已停用" value="3" />
+					<el-option label="已结束" value="4" />
 				</el-select>
 			</el-form-item>
-
-
-
+			<el-form-item prop="visType">
+				<el-select placeholder="请选择人员类型" v-model="queryParams.visType">
+					<el-option :label="item.typeName" :value="item.typeName" v-for="(item,index) of typeNameList"
+						:key="index" />
+				</el-select>
+			</el-form-item>
 			<el-form-item prop="createTime">
 				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
 					range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
 				</el-date-picker>
 			</el-form-item>
-			<!-- <el-form-item prop="visType">
-				<el-select placeholder="请选择人员类型" v-model="queryParams.visType">
-					<el-option :label="item.typeName" :value="item.typeName" v-for="(item,index) of typeNameList"
-						:key="index" />
-				</el-select>
-			</el-form-item> -->
 			<el-form-item>
 				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
 				<el-button icon="refresh" @click="reset">重置</el-button>
@@ -51,6 +44,7 @@
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="80" />
 				<el-table-column prop="taskName" label="测评活动" show-overflow-tooltip />
+				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
 				<el-table-column prop="taskRange" label="人员范围" show-overflow-tooltip />
 				<el-table-column prop="contactName" label="负责人" show-overflow-tooltip />
 				<el-table-column prop="scaleName" label="量表" show-overflow-tooltip />
@@ -73,19 +67,15 @@
 						<div v-else-if="scope.row.taskStatus==2">
 							已完成
 						</div>
-						<div v-else>
+						<div v-else-if="scope.row.taskStatus==3">
 							已停用
 						</div>
+						<div v-else>已结束</div>
 					</template>
 				</el-table-column>
 				<el-table-column prop="status" label="报告状态" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-if="scope.row.status==0">
-							启用
-						</div>
-						<div v-else>
-							停用
-						</div>
+						{{scope.row.endNum}}/{{scope.row.testNum}}
 					</template>
 				</el-table-column>
 				<el-table-column prop="repairState" label="补测状态" show-overflow-tooltip>
@@ -109,14 +99,14 @@
 							<el-button size="small" type="primary" :text="true">• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
-
 									<el-dropdown-item @click="testDetail(scope.row)">测评信息
 									</el-dropdown-item>
-									<el-dropdown-item v-if="scope.row.taskStatus==3" @click="delect(scope.row)">删除
+									
+									<el-dropdown-item v-if="scope.row.taskStatus!=3&&scope.row.taskStatus!=4" @click="NoUse(scope.row)"> 停用</el-dropdown-item>
+									<el-dropdown-item v-else @click="delect(scope.row)">删除
 									</el-dropdown-item>
-									<el-dropdown-item v-else @click="NoUse(scope.row)">禁用</el-dropdown-item>
-
-									<el-dropdown-item @click="changeExtension(scope.row)">延长测评</el-dropdown-item>
+									<el-dropdown-item @click="changeExtension(scope.row)" v-if="scope.row.taskStatus==1&&!scope.row.extendDay">延长测评</el-dropdown-item>
+									<el-dropdown-item  v-if="scope.row.taskStatus==1"  @click="end(scope.row)"> 提前结束</el-dropdown-item>
 								</el-dropdown-menu>
 							</template>
 						</el-dropdown>
@@ -141,6 +131,7 @@
 </template>
 
 <script>
+	
 	import checkDetail from "./checkDetail"
 	import EvaluationInformation from "./EvaluationInformation"
 	import Dialog from "./Dialog"
@@ -152,7 +143,8 @@
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
 	import {
-		getTestTask
+		getTestTask,
+		changeStatus,
 	} from "@/api/system/orgTesttask";
 	export default {
 		data() {
@@ -161,7 +153,7 @@
 				showSearch: true,
 				queryParams: {
 					taskName: "",
-					taskType: "0",
+					taskType: "1",
 					pageNum: 1,
 					pageSize: 10,
 					orgNature: "",
@@ -233,6 +225,29 @@
 				}
 
 			},
+			end(row){
+				let d= new Date()
+				let str =""
+				str += d.getFullYear() +'-';//获取当前年份
+				str += d.getMonth() +1+'-';//获取当前月份(0--11)
+				str += d.getDate() +" ";
+				str += d.getHours() +":"
+				str += d.getMinutes() +":"
+				str += d.getSeconds() 
+				console.log(str); 
+				let data = {
+					taskStatus: "4",
+					taskId:row.taskId,
+					dateEnd:str
+				}
+				this.$modal.confirm('是否提前结束此测评？').then(function() {
+					return changeStatus(data);
+				}).then(() => {
+					this.getList();
+					this.$modal.msgSuccess("提前结束成功");
+				}).catch(() => {});
+				
+			},
 			changeExtension(val) {
 				this.taskId = val.taskId
 				this.Extension = true
@@ -240,11 +255,13 @@
 			addUser(row) {
 				this.$router.push({
 					path: "createEvaluation",
-					name: ""
+					name: "",
+					query: {
+						taskType: "1"
+					}
 				});
 			},
 			goReportDetail(row) {
-				console.log("row", row);
 				this.$router.push({
 					path: "reportDetail",
 					query: {
@@ -279,6 +296,7 @@
 				this.loading = true
 				getTestTask(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
+					this.total=res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -291,7 +309,7 @@
 			let data = {
 				typeKey: "org_members",
 				pageNum: 1,
-				pageSize: 10,
+				pageSize: 100,
 				orgId: localStorage.getItem("orgId")
 			}
 			getPersonneTypeList(data).then(res => {

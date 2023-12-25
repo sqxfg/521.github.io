@@ -1,21 +1,18 @@
 <template>
 	<div>
 		<el-form :model="searchForm" ref="searchFormRef" :inline="true"  label-width="68px">
-			<el-form-item size="large" prop="name">
+			<el-form-item   prop="name">
 				<el-input v-model="searchForm.factorname" placeholder="请输入因子名称" clearable  style="width: 200px;" @keyup.enter="handleQuery"/>
 				<el-input v-model="searchForm.scaleid" placeholder="" clearable  style="width: 200px;display: none;"/>
 			</el-form-item>
 			<el-form-item>
 				<div>
-					<el-button type="primary" size="large" icon="Search" @click="handleQuery">搜索</el-button>
-					<el-button icon="refresh" size="large" @click="resetQuery">重置</el-button>
+					<el-button type="primary"   icon="Search" @click="handleQuery">搜索</el-button>
+					<el-button icon="refresh"   @click="resetQuery">重置</el-button>
 				</div>
 			</el-form-item>
 		</el-form>
-		<div>
-			<el-button type="primary" size="default"  @click="addFun">添加</el-button>
-			<el-button type="primary" size="default" @click="BatchDeleteFun">批量删除</el-button>
-		</div>
+		
 		 <el-table :data="tableData" style="width: 100%" @selection-change="handleSelectionChange">
 			<el-table-column type="selection" width="50" align="center" />
 		    <el-table-column prop="factorname" label="因子名称"   align="center"></el-table-column>
@@ -24,12 +21,7 @@
 			<el-table-column prop="fascopeorange" label="因子橙色预警值"  align="center"></el-table-column>
 			<el-table-column prop="fascopered" label="因子红色预警值"  align="center"></el-table-column>
 			<el-table-column prop="redtime" label="时间预警范围值(秒)"  align="center"></el-table-column>
-			<el-table-column  label="操作" align="center">
-				<template  #default="scope">
-					<el-button link type="primary" @click="handleUpdate(scope.row)" >编辑</el-button>
-					<el-button link type="primary"  @click="handleDelete(scope.row)">删除</el-button>
-				</template>
-			</el-table-column>
+			
 		  </el-table>
 		  <pagination
 		     v-show="total > 0"

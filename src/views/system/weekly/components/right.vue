@@ -2,13 +2,11 @@
 	<div>
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
-			<el-form-item prop="orgName">
-				<el-input v-model="queryParams.orgName" placeholder="请输入活动名称" class="_input" />
-			</el-form-item>
+			
 			<el-form-item prop="status">
 				<el-select placeholder="请选择状态" v-model="queryParams.status">
-					<el-option label="启用" value="0" />
-					<el-option label="禁用" value="1" />
+					<el-option label="待确认" value="0" />
+					<el-option label="待上级确认" value="1" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="createTime">
