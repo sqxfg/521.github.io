@@ -56,14 +56,14 @@
 					type="textarea" />
 			</el-form-item>
 			<el-form-item label="添加附件 : ">
-				<el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx"
+				<el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
 					:before-upload="handleUploadImgBefore" class="avatar-uploader" :headers="headers" :limit="3"
 					:on-success="handleUploadSuccess" :on-exceed="on_exceed" :on-remove="handleRemove"
 					:file-list="fileList">
 					<el-button size="default">点击上传</el-button>
 					<template #tip>
 						<div class="el-upload__tip">
-							支持上传jpg/jpeg/png/pdf/excel/doc上传文件大小不能超过10M
+							支持上传jpg/jpeg/png/pdf/xlsx/xls/doc上传文件大小不能超过10M
 						</div>
 					</template>
 				</el-upload>
@@ -143,7 +143,7 @@
 				dataJson:""
 			}
 		},
-		props: ["showWarning", "type", "tableCheckedVal", "taskObj"],
+		props: ["showWarning", "type", "tableCheckedVal", "taskObj","warnType"],
 
 		methods: {
 
@@ -181,7 +181,7 @@
 				this.fileList = []
 				let personList=[]
 				let ids=[]
-				if(this.tableCheckedVal.length>0){
+				if(this.tableCheckedVal){
 					this.tableCheckedVal.forEach(item=>{
 						personList.push(item.split("&")[1]);
 						ids.push(item.split("&")[0])
@@ -209,6 +209,11 @@
 						}else{
 							this.formVal.visId = this.taskObj.visId
 							this.formVal.taskId = this.taskObj.taskId
+						}
+						if(this.warnType){
+							this.formVal.warnType=this.warnType
+						}else{
+							this.formVal.warnType='0'
 						}
 						
 						let enclosure = []

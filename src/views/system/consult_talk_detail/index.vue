@@ -8,7 +8,7 @@
 						<div>
 							<el-form class="_everyForm" label-position="left">
 								<el-form-item label="咨询师 :">
-									{{item.createBy}}
+									{{item.userName}}
 								</el-form-item>
 								<el-form-item label="咨询维度 :">
 									{{item.handleTypeVal}}
@@ -193,7 +193,10 @@
 			// 咨询
 			getList() {
 				if (this.detailType == 0) {
+					this.queryParams.visId = this.$route.query.visId
 					getRecordDetailsList(this.queryParams).then(res => {
+					
+						
 						this.RecordList = res.rows
 						this.RecordList.forEach(item=>{
 							let arr=[]
@@ -211,7 +214,7 @@
 					})
 				} else if (this.detailType == 1) {
 					this.loading = true
-					this.queryParams.visId = this.visId
+					this.queryParams.visId = this.$route.query.visId
 					getDetailsList(this.queryParams).then(res => {
 						this.tableData = res.rows
 						
@@ -240,7 +243,7 @@
 
 		mounted() {
 			this.detailType = this.$route.query.detailType
-			this.visId = this.$route.query.visId
+			
 			this.getList()
 			getData("sys_dimension").then(res => {
 				this.labelList = res.data

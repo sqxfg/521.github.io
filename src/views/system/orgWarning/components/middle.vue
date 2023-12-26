@@ -112,7 +112,7 @@
 					</template>
 				</el-table-column>
 			</el-table>
-			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+			<pagination  :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail"  :detailRow="detailRow">
@@ -204,6 +204,7 @@
 				this.queryParams.taskType = 0
 				getWarnList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
+					this.total=res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)

@@ -276,10 +276,15 @@
 			},
 			//全选
 			getSelectAllVal(val) {
-				val.forEach(item => {
-
-					this.tableCheckedVal.push(item.visitorId)
-				})
+				
+				if (val.length == 0) {
+					this.tableCheckedVal = []
+				} else {
+					val.forEach(item => {
+						this.tableCheckedVal.push(item.visitorId)
+					})
+				}
+				console.log(this.tableCheckedVal,"this.tableCheckedVal");
 			},
 			//序号Index 翻页递增  currentPage 当前页, pagesize 当前页显示条数
 			indexMethod(index) {

@@ -15,8 +15,8 @@
 					filterable
 				  />
 			</el-form-item>
-			<el-form-item prop="handleType" label="※咨询维度 : ">
-				<el-select placeholder="请选择咨询维度" v-model="formVal.handleType" multiple>
+			<el-form-item prop="HandleType" label="※咨询维度 : ">
+				<el-select placeholder="请选择咨询维度" v-model="formVal.HandleType" multiple>
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of labelList"
 						:key="index" />
 				</el-select>
@@ -78,6 +78,7 @@
 				isShow: false, //添加是否弹出
 				formVal: {
 					handleType:"",
+					HandleType:"",
 					visId:[],
 					handleStatus:"0",
 					warnStatus:"",
@@ -93,7 +94,7 @@
 						validator: validateMultipleRegular,
 						trigger: 'blur'
 					}],
-					handleType: [{
+					HandleType: [{
 						type: "array",
 						required: true,
 						validator: validateDimension,
@@ -138,6 +139,9 @@
 			beforeClose() {
 				this.$refs.formVal.resetFields();
 				this.$parent.rightDrawer = false
+				
+				this.formVal.handleStatus='0'
+				this.showWarning= false //预警程度是否展示
 			},
 			// 添加/编辑框
 			submitForm(formName) {
@@ -146,7 +150,7 @@
 						if(this.type==1){
 							this.formVal.visId=this.rowId
 						}
-						this.formVal.handleType=this.formVal.handleType.join(',')
+						this.formVal.handleType=this.formVal.HandleType.join(',')
 						this.formVal.tenantName=getTenantName()
 						addConsultRecord(this.formVal).then(res => {
 							if (res.code == "200") {

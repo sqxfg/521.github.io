@@ -211,7 +211,7 @@
 				this.queryParams.resource=""
 				this.checkboxListOrg = []
 				this.checkboxListPerson = []
-				if(this.taskType==0){
+				if(this.taskType=='1'){
 					this.$refs.tree.setCheckedNodes([])
 					this.checkList = []
 				}

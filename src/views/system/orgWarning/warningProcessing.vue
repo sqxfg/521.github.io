@@ -34,6 +34,9 @@
 									<el-form-item label="姓名 :">
 										{{activity.visitorName}}
 									</el-form-item>
+									<el-form-item label="干预人 :">
+										{{activity.userName}}
+									</el-form-item>
 									<el-form-item label="干预方式 :">
 										<div v-if="activity.interveneWay==0">
 											团体干预
@@ -55,11 +58,12 @@
 							</div>
 							<div>
 								附件 :
-								<div style="display: flex;flex-direction: column;align-items: self-start; ">
+								<div v-if="activity.enclosureName.length>0" style="display: flex;flex-direction: column;align-items: self-start; ">
 									<el-button size="small" type="primary" style="margin: 0;"
 										v-for="(item,index) of activity.enclosureName" :key="index" :text="true"
 										@click="downLoad(activity.enclosure[index])">{{item}}</el-button>
 								</div>
+								<span v-else>暂无</span>
 							</div>
 							<div style="margin-top: 20px;">
 								干预记录 :{{activity.interveneContent}}
@@ -71,7 +75,7 @@
 					</el-timeline>
 				</div>
 			</div>
-			<warningRecord :showWarning="showWarning" ref="addUser" :type="isOne" :taskObj="taskObj"></warningRecord>
+			<warningRecord :showWarning="showWarning" ref="addUser" :type="isOne" :taskObj="taskObj" :warnType="warnType"></warningRecord>
 		</div>
 		<div v-else>
 			<UniversalTitle :Title="'干预记录'"></UniversalTitle>
@@ -150,6 +154,7 @@
 				taskType: "", //团体还是个体
 				taskObj: {},
 				InterveneList: "",
+				warnType:"",
 			}
 		},
 		components: {
@@ -187,15 +192,22 @@
 						}
 
 					})
-
+					if(this.InterveneList.length>0){
+						this.active = parseInt(this.InterveneList[0].interveneType) + 1
+					}else{
+						this.active =1
+					}
 				})
 			}
 		},
 
 		mounted() {
-			this.active = parseInt(this.$route.query.interveneStatus) + 1
+			
 			this.taskType = this.$route.query.taskType
 			this.type = this.$route.query.type
+			
+			this.warnType = this.$route.query.warnType
+			console.log(this.warnType,"this.warnType");
 			this.taskObj.visId = this.$route.query.visId
 			this.taskObj.taskId = this.$route.query.taskId
 			this.getList()

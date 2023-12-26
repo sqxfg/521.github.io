@@ -2,11 +2,11 @@
 	<div class="app-container">
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
-			<el-form-item prop="strName">
-				<el-input v-model="queryParams.strName" placeholder="请输入账号/姓名" />
+			<el-form-item prop="searchValue">
+				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" />
 			</el-form-item>
-			<el-form-item prop="typeName">
-				<el-select placeholder="请选择咨询来源" v-model="queryParams.typeName">
+			<el-form-item prop="handleSource">
+				<el-select placeholder="请选择咨询来源" v-model="queryParams.handleSource">
 					<el-option :label="item.label" :value="item.value" v-for="(item,index) of consultingSource"
 						:key="index" />
 				</el-select>
@@ -75,7 +75,7 @@
 					</template>
 				</el-table-column>
 			</el-table>
-			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+			<pagination  :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
 		<addRecord :rightDrawer="rightDrawer" :type="type" :consultingSource="consultingSource"
@@ -112,13 +112,12 @@
 					searchValue: "",
 					pageNum: 1,
 					pageSize: 10,
-					typeName: ""
+					handleSource: ""
 
 				}, //列表接口数据
 				total: 0, //列表条数
 				tableData: [],
 
-				searchValue: "",
 				loading: true,
 				rowId: "",
 				type: "",
@@ -174,6 +173,7 @@
 				this.loading = true
 				getConsultRecordList(this.queryParams).then(res => {
 					this.tableData = res.rows
+					this.total=res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -201,11 +201,8 @@
 			}
 		},
 		mounted() {
-
 			this.getTree()
 			this.getList()
-
-
 		}
 	};
 </script>
