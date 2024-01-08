@@ -43,7 +43,8 @@ const usePermissionStore = defineStore(
 			if(roles.menuId){
 				getRoutersParam(roles).then(res => {
 					if(!getMenuStatus("MenuStatus")){
-						location.reload()
+						//location.reload()
+						setTimeout("window.location.reload()", 1000)
 					} 
 					setMenuRoute('menuRoute',res.data)
 					if(res.data && res.data.length){
