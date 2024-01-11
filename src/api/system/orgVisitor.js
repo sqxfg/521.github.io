@@ -10,7 +10,7 @@ export function getOrgVisitor(data) {
 		params: data
 	})
 }
-// 查询人员列表
+// 查询人员类型列表
 export function getPersonneTypeList(data) {
 	return request({
 		url: '/system/orgVisitor/personneType/list',

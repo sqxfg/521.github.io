@@ -20,7 +20,7 @@
 			<el-form-item prop="contractPeriod" label="※测评时间 : ">
 				<div style="width: 250px;">
 					<el-date-picker v-model="formVal.contractPeriod" :disabled-date="disabledDate" type="datetimerange"
-						@change="haha" range-separator="~" start-placeholder="开始时间" end-placeholder="结束时间"
+						 range-separator="~" start-placeholder="开始时间" end-placeholder="结束时间"
 						value-format="YYYY-MM-DD HH:mm:ss" />
 				</div>
 			</el-form-item>
@@ -141,7 +141,6 @@
 					templateType: "", //模板类型 简单 /自定义
 					supplement: 0, //是否开启模板
 					subordinateLimitation: true,
-
 				},
 				groupList: "",
 				contactNameList: "", //负责人列表
@@ -195,9 +194,7 @@
 		},
 
 		methods: {
-			haha(e) {
-				console.log(e, "??");
-			},
+			
 			disabledDate(time) {
 				return time.getTime() < Date.now() - 8.64e7;
 			},
@@ -338,23 +335,32 @@
 				//测评群体
 				getData("task_group").then(res => {
 					this.groupList = res.data
+					let arr = []
+					this.groupList.forEach(item => {
+						if (item.dictValue != 1) {
+							arr.push(item)
+						}
+					})
+					if (this.formVal.taskType == 0) {
+						this.groupList = arr
+					} else {
+						this.groupList = res.data
+					}
 				})
 			}
+			
 
 
 		},
 
 		mounted() {
-
-
-			console.log();
-			this.getTask_group()
 			//上级组织
 			getOrgTree(localStorage.getItem("orgId")).then(res => {
 				this.orgTree = res.data
 			})
 
 			this.formVal.taskType = this.$route.query.taskType
+			this.getTask_group()
 			if (localStorage.getItem("formVal")) {
 				this.formVal = JSON.parse(localStorage.getItem("formVal"))
 			}

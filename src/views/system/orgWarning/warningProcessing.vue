@@ -202,12 +202,9 @@
 		},
 
 		mounted() {
-			
 			this.taskType = this.$route.query.taskType
 			this.type = this.$route.query.type
-			
 			this.warnType = this.$route.query.warnType
-			console.log(this.warnType,"this.warnType");
 			this.taskObj.visId = this.$route.query.visId
 			this.taskObj.taskId = this.$route.query.taskId
 			this.getList()

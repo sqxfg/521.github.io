@@ -64,9 +64,7 @@
 					<el-button size="small" type="primary" :text="true" @click="setUp">设置
 					</el-button>
 				</el-form-item>
-				<el-form-item label="默认测评客服 :">
-					11400-3434-22
-				</el-form-item>
+				
 				<el-form-item label="在线咨询 :">
 					<el-switch v-model="consultation" style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changeOnLine"/>
 				</el-form-item>

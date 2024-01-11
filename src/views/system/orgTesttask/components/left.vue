@@ -5,7 +5,7 @@
 			<el-form-item prop="taskName">
 				<el-input v-model="queryParams.taskName" placeholder="请输入活动名称" class="_input" />
 			</el-form-item>
-		
+
 			<el-form-item prop="taskStatus">
 				<el-select placeholder="请选择活动状态" v-model="queryParams.taskStatus">
 					<el-option label="未开始" value="0" />
@@ -101,12 +101,15 @@
 								<el-dropdown-menu>
 									<el-dropdown-item @click="testDetail(scope.row)">测评信息
 									</el-dropdown-item>
-									
-									<el-dropdown-item v-if="scope.row.taskStatus!=3&&scope.row.taskStatus!=4" @click="NoUse(scope.row)"> 停用</el-dropdown-item>
+
+									<el-dropdown-item v-if="scope.row.taskStatus!=3&&scope.row.taskStatus!=4"
+										@click="NoUse(scope.row)"> 停用</el-dropdown-item>
 									<el-dropdown-item v-else @click="delect(scope.row)">删除
 									</el-dropdown-item>
-									<el-dropdown-item @click="changeExtension(scope.row)" v-if="scope.row.taskStatus==1&&!scope.row.extendDay">延长测评</el-dropdown-item>
-									<el-dropdown-item  v-if="scope.row.taskStatus==1"  @click="end(scope.row)"> 提前结束</el-dropdown-item>
+									<el-dropdown-item @click="changeExtension(scope.row)"
+										v-if="scope.row.taskStatus==1&&!scope.row.extendDay">延长测评</el-dropdown-item>
+									<el-dropdown-item v-if="scope.row.taskStatus==1" @click="end(scope.row)"> 提前结束
+									</el-dropdown-item>
 								</el-dropdown-menu>
 							</template>
 						</el-dropdown>
@@ -131,7 +134,6 @@
 </template>
 
 <script>
-	
 	import checkDetail from "./checkDetail"
 	import EvaluationInformation from "./EvaluationInformation"
 	import Dialog from "./Dialog"
@@ -225,20 +227,20 @@
 				}
 
 			},
-			end(row){
-				let d= new Date()
-				let str =""
-				str += d.getFullYear() +'-';//获取当前年份
-				str += d.getMonth() +1+'-';//获取当前月份(0--11)
-				str += d.getDate() +" ";
-				str += d.getHours() +":"
-				str += d.getMinutes() +":"
-				str += d.getSeconds() 
-				console.log(str); 
+			end(row) {
+				let d = new Date()
+				let str = ""
+				str += d.getFullYear() + '-'; //获取当前年份
+				str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
+				str += d.getDate() + " ";
+				str += d.getHours() + ":"
+				str += d.getMinutes() + ":"
+				str += d.getSeconds()
+				console.log(str);
 				let data = {
 					taskStatus: "4",
-					taskId:row.taskId,
-					dateEnd:str
+					taskId: row.taskId,
+					dateEnd: str
 				}
 				this.$modal.confirm('是否提前结束此测评？').then(function() {
 					return changeStatus(data);
@@ -246,7 +248,7 @@
 					this.getList();
 					this.$modal.msgSuccess("提前结束成功");
 				}).catch(() => {});
-				
+
 			},
 			changeExtension(val) {
 				this.taskId = val.taskId
@@ -270,7 +272,9 @@
 				});
 			},
 			goDetail(row) {
-				this.checkDetail = true
+				this.$router.push({
+					path: "teamReport",
+				})
 			},
 			NoUse(val) {
 				this.dialogVisible = true
@@ -296,7 +300,7 @@
 				this.loading = true
 				getTestTask(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
-					this.total=res.total
+					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)

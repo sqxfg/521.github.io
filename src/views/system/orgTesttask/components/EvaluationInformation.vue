@@ -1,16 +1,16 @@
 <template>
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="测评信息" direction="rtl" size="100%"
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="测评信息" direction="rtl" size="100%" @open="open"
 		@closed="beforeClose" class="_bodyContent">
 		<div>
 			<UniversalTitle :Title="'测评信息'"></UniversalTitle>
 			<el-form label-width="130px" class="_everyForm" label-position="left">
 				<el-form-item label="测评类型 :">
-					{{detailRow.taskType=='0'?'团体测评':'个体测评'}}
+					{{detailRow.taskType=='1'?'团体测评':'个体测评'}}
 				</el-form-item>
-				<el-form-item label="测评名称 :" v-if="detailRow.taskType=='0'">
+				<el-form-item label="测评名称 :" v-if="detailRow.taskType=='1'">
 					{{detailRow.taskName}}
 				</el-form-item>
-				<el-form-item label="测评群体 :" v-if="detailRow.taskGroup==0">
+				<el-form-item label="测评群体 :" v-if="detailRow.taskGroup==0&&detailRow.taskType=='1'">
 					<div v-for="(p,index) of groupList">
 						<span v-if="p.dictValue==detailRow.taskGroup">{{p.dictLabel}}</span>
 					</div>
@@ -64,9 +64,7 @@
 					<el-button size="small" type="primary" :text="true" @click="setUp">设置
 					</el-button>
 				</el-form-item>
-				<el-form-item label="默认测评客服 :">
-					11400-3434-22
-				</el-form-item>
+				
 				<el-form-item label="在线咨询 :">
 					<el-switch v-model="consultation" style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changeOnLine"/>
 				</el-form-item>
@@ -117,6 +115,10 @@
 		},
 		props: ["EvaluationInformation", "detailRow"],
 		methods: {
+			open(){
+				this.scaleIntroduce=this.detailRow.scaleIntroduce
+				this.consultation=this.detailRow.consultation
+			},
 			//是否开启在线咨询
 			changeOnLine(e){
 				let data = {

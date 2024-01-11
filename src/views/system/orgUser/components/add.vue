@@ -22,8 +22,10 @@
 			</el-form-item>
 			<!-- 等同院系年级班级 -->
 			<el-form-item prop="postIds" label="※分配数据权限 : ">
-				<el-cascader v-model="formVal.postIds" :options="tableData" collapse-tags :props="props"
-					@change="handleChange" clearable placeholder="请选择数据权限"></el-cascader>
+				
+					<el-tree :data="tableData" show-checkbox node-key="strId" ref="tree" :default-checked-keys="roleMenuId"
+						>
+					</el-tree>
 			</el-form-item>
 			<el-form-item prop="attendantId" label="※坐席工号 : " v-if="isAttendantId">
 				<el-input v-model="formVal.attendantId" placeholder="请输入坐席工号" class="_input" />
@@ -77,6 +79,7 @@
 				isIntroduce: false, //显示咨询师介绍
 				isAttendantId: false, //显示坐席工号
 				isShow: false, //添加是否弹出
+					roleMenuId:[],
 				formVal: {
 					phonenumber: "",
 					nickName: "",
@@ -104,12 +107,12 @@
 						validator: validateRole,
 						trigger: 'change'
 					}],
-					postIds: [{
-						type: 'array',
-						required: true,
-						validator: validateDataPower,
-						trigger: 'change'
-					}],
+					// postIds: [{
+					// 	type: 'array',
+					// 	required: true,
+					// 	validator: validateDataPower,
+					// 	trigger: 'change'
+					// }],
 					attendantId: [{
 						required: true,
 						validator: validateJobNumber,
@@ -127,6 +130,7 @@
 		props: ["rightDrawer", "type", "rowsList", "row"],
 		methods: {
 			handleChange(value) {
+				console.log(value,"222");
 				let arr = []
 				value.forEach(item => {
 					item.forEach(p => {
@@ -149,24 +153,23 @@
 						}
 					})
 				})
-
 				if (e.indexOf("128") > -1) {
 					this.isIntroduce = true
 				} else {
 					this.isIntroduce = false
 				}
-				this.isAttendantId = false
 				obj.forEach(item => {
 					if (item.paging == 0) {
 						this.isAttendantId = true
-					} else {
-						this.isAttendantId = false
 					}
 				})
 			},
 			beforeClose() {
+				this.isIntroduce = false
+				this.isAttendantId = false
 				this.$parent.rightDrawer = false
 				this.$refs.formVal.resetFields();
+				this.$refs.tree.setCheckedKeys([])
 			},
 			openDrawer() {
 				if (!this.row) {
@@ -179,7 +182,17 @@
 			// 添加/编辑框
 			submitForm(formName) {
 				this.$refs[formName].validate((val) => {
+					
 					if (val) {
+						let checkedKeys = this.$refs.tree.getCheckedKeys();
+						if (checkedKeys.length == 0) {
+							this.$message({
+								message: '请选择权限',
+								type: 'error'
+							});
+							return false
+						}
+						this.formVal.postIds = checkedKeys
 						this.formVal.orgId = getStorage("orgId")
 						this.formVal.userName = this.formVal.phonenumber
 						if (this.formVal.roleIds.length == 0) {
@@ -210,7 +223,6 @@
 								}
 							})
 						} else {
-							
 							RoletUser(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
@@ -257,7 +269,8 @@
 						arr.forEach(item => {
 							newArr.push(this.changeCascader(item, this.tableData))
 						})
-						this.formVal.postIds = newArr
+						this.roleMenuId=arr
+						this.formVal.postIds = arr
 					}
 
 				})

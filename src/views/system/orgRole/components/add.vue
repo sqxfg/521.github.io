@@ -71,7 +71,7 @@
 			},
 			// 添加/编辑框
 			submitForm(formName) {
-
+			console.log(this.$refs.tree.getCheckedKeys(),"@@");
 				this.$refs[formName].validate((val) => {
 
 					if (val) {

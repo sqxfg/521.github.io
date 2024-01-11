@@ -155,6 +155,7 @@
 			delect(val) {
 				this.dialogVisible = true
 				if (true) {
+					console.log(val.userId);
 					this.dialogData = {
 						dialogTitle: "数据删除",
 						dialogContent: `你确定要删除${val.userName}的账号吗？`,

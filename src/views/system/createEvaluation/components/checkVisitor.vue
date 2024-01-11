@@ -269,7 +269,7 @@
 			getVisitorList(strId) {
 				this.queryParams.strId = strId
 				getOrgVisitor(this.queryParams).then(res => {
-
+				
 					let arr = []
 					res.rows.forEach(item => {
 						let DATA = {
@@ -289,6 +289,7 @@
 					"strName": this.queryParams.strName
 				}
 				getLevelList(data).then(res => {
+					console.log(res,data,"@@@@");
 					let arr = []
 					res.data.forEach(item => {
 						let DATA = {

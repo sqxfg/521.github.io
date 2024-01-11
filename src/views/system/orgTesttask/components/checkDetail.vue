@@ -4,7 +4,7 @@
 		<div style="display: flex;">
 			<div class="_tree">
 				<el-input v-model="queryParams.orgName" placeholder="请输入组织名称" class="_input" @input="searchVal" />
-				<el-tree :data="treeData" class="el_tree" @node-click="clickTree"	></el-tree>
+				<el-tree :data="treeData" class="el_tree" @node-click="clickTree"></el-tree>
 			</div>
 			<div class="_table">
 				<div class="_btn_flex">
@@ -24,7 +24,8 @@
 
 					<el-table-column label="操作" width="150">
 						<template #default="scope">
-							<el-button size="small" type="primary" :text="true" @click="addUser(scope.row.orgId,'2')">
+							<el-button size="small" type="primary" :text="true"
+								@click="lookReport(scope.row.orgId,'2')">
 								报告详情
 							</el-button>
 						</template>
@@ -66,14 +67,20 @@
 		props: ["checkDetail"],
 
 		methods: {
-			clickTree(e){
-				console.log(e,"点击数据");
+			lookReport() {
+				this.$router.push({
+					path: "teamReport",
+				})
+			},
+
+			clickTree(e) {
+				console.log(e, "点击数据");
 			},
 			// 表格序号
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
-		
+
 			beforeClose() {
 				this.$parent.checkDetail = false
 			},

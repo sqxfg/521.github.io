@@ -15,7 +15,7 @@
 			<el-form-item prop="idNumber" label="身份证号 : ">
 				<el-input v-model="formVal.idNumber" placeholder="请输入身份证号" class="_input" maxlength="50" />
 			</el-form-item>
-			<el-form-item prop="sex" label="性别 : ">
+			<el-form-item prop="sex" label="※性别 : ">
 				<el-select placeholder="请选择性别" v-model="formVal.sex">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of sexList"
 						:key="index" />
@@ -74,7 +74,8 @@
 		validateUserName,
 		validateTelNum,
 		validateAffiliatedOrg,
-		validateIdNumber
+		validateIdNumber,
+		validateSelectRegular
 	} from "@/utils/reg.js"
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 
@@ -133,6 +134,11 @@
 						validator: validateUserName,
 						trigger: 'blur'
 					}],
+					sex:[{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'blur'
+					}],
 					strId: [{
 						required: true,
 						validator: validateAffiliatedOrg,
@@ -154,6 +160,11 @@
 					visitorName: [{
 						required: true,
 						validator: validateUserName,
+						trigger: 'blur'
+					}],
+					sex:[{
+						required: true,
+						validator: validateSelectRegular,
 						trigger: 'blur'
 					}],
 					strId: [{
