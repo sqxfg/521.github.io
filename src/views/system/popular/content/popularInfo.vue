@@ -22,6 +22,7 @@
 			<el-descriptions-item label="正文:">
 				<!-- <el-input type="textarea" disabled :value="info.text"></el-input> -->
 				<div class="intriduce" v-html="info.text"></div>
+				<el-image  style="width: 300px;height: 300px;" :src="yyyy"/>
 			</el-descriptions-item>
 			<template v-if="info.type=='2'">	
 				<el-descriptions-item label="视频:">
@@ -61,8 +62,8 @@ import { watchEffect } from "vue";
 		fontSize: marginMap[size.value] || marginMap.default,
 	  }
 	})
-	
-
+	let base64="aHR0cHM6Ly9kdHhsLm9zcy1jbi1xaW5nZGFvLmFsaXl1bmNzLmNvbS8yMDIzLzExLzE3L+W+ruS/oeWbvueJh18yMDIzMTAyNjE0NTIyN18yMDIzMTExNzA4NTQxN0EwMDIucG5n"
+	let yyyy='data:image/png;base64,'+base64
 	const srcList =ref([]) 
 	const info=ref({})
 	const props=defineProps({
@@ -77,6 +78,10 @@ import { watchEffect } from "vue";
 			//options.value.src=res.data.url
 			srcList.value=[]
 			srcList.value.push(res.data.coverSrc)
+			let texts=''
+			texts=res.data.text.replace(/img/g, 'el-image/')
+			console.log(texts,"000")
+			//info.value.text=texts
 		})
 	}
 	const HandpickInfo=()=>{
