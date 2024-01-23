@@ -48,8 +48,8 @@
 			<el-button type="primary" plain @click="handleAddFun" v-hasPermi="['popular:content:add']">添加科普内容</el-button>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList" ></right-toolbar>
 		</el-row>
-		<el-table :data="tableList" style="width: 100%" @selection-change="handleSelectionChange">
-			 <el-table-column type="selection" width="50" align="center" />
+		<el-table :data="tableList" style="width: 100%" @selection-change="handleSelectionChange" :row-key="getRowKeys">
+			 <el-table-column type="selection" width="50" align="center" /><!-- :reserve-selection="true" -->
 			 <el-table-column type="index" width="50" align="center" label="序号"/>
 			<el-table-column prop="testOrder" align="center" label="内容类别">
 				<template #default='scope'>
@@ -233,6 +233,7 @@
 	import popularInfo from "./popularInfo.vue"
 	import Editor from "@/components/Editor"
 	import uploadALY from "@/components/uploadALY"
+	import { List } from "echarts"
 	const { proxy } = getCurrentInstance();
 	const {
 		sys_file_type,
@@ -297,6 +298,7 @@
 		introduce: [{ required: true, message: "介绍不能为空", trigger: "blur" }],
 		fileName: [{ required: true, message: "请选择文件", trigger: "blur" }],
 	}
+	const checkedList=ref([])
 	const loading=ref(false)
 	const labelList=ref([])
 	const upload=reactive({
@@ -370,7 +372,6 @@
 		reset()
 		let rowId=e.id
 		getPopularInfo(rowId).then(res=>{
-			console.log(res,"rrr")
 			let labelIdStr=res.data.labelIds;
 			let orgNatureStr=res.data.orgNature
 			addform.value=res.data
@@ -380,10 +381,8 @@
 			if(orgNatureStr){
 				addform.value.orgNatures=orgNatureStr.split(",")
 			}
-			
 			addform.value.handpicks=res.data.handpick=='1'?true:false
 			open.value=true;
-			addform.value.id=rowId
 			addform.value.id=rowId
 			if(addform.value.type=="1"){
 				btnTitle.value="选择音频文件"
@@ -504,8 +503,12 @@
 		}
 		
 	}
-	const handleSelectionChange=()=>{
-		
+	const getRowKeys=(row)=>{
+		return row.id
+	}
+	const handleSelectionChange=(arr)=>{
+		checkedList.value=arr
+		console.log(checkedList.value)
 	}
 	const handleClose=()=>{
 		reset();

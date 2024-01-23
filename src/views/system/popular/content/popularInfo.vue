@@ -19,10 +19,10 @@
 				  
 			  </el-image>
 			</el-descriptions-item>
-			<el-descriptions-item label="正文:">
+			<el-descriptions-item label="正文:" width="600px" label-class-name="my-label">
 				<!-- <el-input type="textarea" disabled :value="info.text"></el-input> -->
-				<div class="intriduce" v-html="info.text"></div>
-				<el-image  style="width: 300px;height: 300px;" :src="yyyy"/>
+				<div  class="intriduce" v-html="info.text" style="width: 550px;"></div>
+				<!-- <el-image  style="width: 300px;height: 300px;" :src="yyyy"/> -->
 			</el-descriptions-item>
 			<template v-if="info.type=='2'">	
 				<el-descriptions-item label="视频:">
@@ -79,7 +79,11 @@ import { watchEffect } from "vue";
 			srcList.value=[]
 			srcList.value.push(res.data.coverSrc)
 			let texts=''
-			texts=res.data.text.replace(/img/g, 'el-image/')
+			 if(res.data.text.indexOf("img")>-1){
+				 console.log("111")
+				res.data.text=res.data.text.replace(/<img/gi,'<img style="width:100%"')
+			} 
+		
 			console.log(texts,"000")
 			//info.value.text=texts
 		})
