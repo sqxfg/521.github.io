@@ -17,7 +17,6 @@ const useUserStore = defineStore(
     actions: {
       // 登录
       login(userInfo) {
-		  console.log(userInfo,"userInfo")
         const username = userInfo.username.trim()
         const password = userInfo.password
         const code = userInfo.code
@@ -54,6 +53,7 @@ const useUserStore = defineStore(
             const avatar = (user.avatar == "" || user.avatar == null) ? defAva : user.avatar;
 			setStorage("orgId",user.orgId)
 			setStorage("orgNature",user.org.orgNature)
+			setStorage("stage",user.org.stage)
 			setStorage("userName",user.userName)
 			if(res.orgList && res.orgList.length){
 				setStorage("orgName",res.orgList[0].orgName)
