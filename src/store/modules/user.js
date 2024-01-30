@@ -51,9 +51,10 @@ const useUserStore = defineStore(
           getInfo().then(res => {
             const user = res.user
             const avatar = (user.avatar == "" || user.avatar == null) ? defAva : user.avatar;
+			const stage= (user.stage == "" || user.stage == null) ? '' : user.stage;
 			setStorage("orgId",user.orgId)
 			setStorage("orgNature",user.org.orgNature)
-			setStorage("stage",user.org.stage)
+			setStorage("stage",stage)
 			setStorage("userName",user.userName)
 			if(res.orgList && res.orgList.length){
 				setStorage("orgName",res.orgList[0].orgName)
