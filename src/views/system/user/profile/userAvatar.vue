@@ -146,7 +146,7 @@ function closeDialog() {
 .user-info-head {
   position: relative;
   display: inline-block;
-  height: 120px;
+  height: 80px;
 }
 
 .user-info-head:hover:after {
@@ -163,7 +163,11 @@ function closeDialog() {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   cursor: pointer;
-  line-height: 110px;
+  line-height: 80px;
   border-radius: 50%;
+}
+.img-lg{
+	width: 80px;
+	height: 80px;
 }
 </style>
