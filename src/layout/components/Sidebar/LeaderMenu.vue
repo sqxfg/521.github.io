@@ -17,9 +17,9 @@
 									<div class="leader-list-rt">
 										<template v-for="(child,i) in route.children" :key="i">
 											<div  class="leader-item-div" v-if="!child.hidden">
-												<template v-if="route.alwaysShow" >
-													<app-link v-if="child.meta && child.pathTo"  @click="firstFun(route)" :to="child.pathTo">
-														<!-- <a :href="child.pathTo" v-if="child.meta && child.pathTo" @click="firstFun(route)" target="_top"> -->
+												<template v-if="route.alwaysShow">
+													<app-link v-if="child.meta && child.pathTo"  @click="firstFun(route)" :to="child.pathTo"> 
+														 <!-- <a :href="child.pathTo" v-if="child.meta && child.pathTo" @click="firstFun(route)" target="_top"> -->
 														<div class="class111" >
 															<!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> -->
 															<p>{{child.meta.title}}</p>
@@ -68,7 +68,6 @@
 	const settingsStore = useSettingsStore()
 	const permissionStore = usePermissionStore()
 	const sidebarRouters = computed(() => permissionStore.sidebarRouters);
-	console.log(sidebarRouters.value, "11111---sidebarRouters")
 	const showLogo = computed(() => settingsStore.sidebarLogo);
 	const sidebarSo = computed(() => appStore.sidebar)
 	const emit = defineEmits()
@@ -197,7 +196,6 @@
 	const menu = ref(null);
 
 	function CloseEvent(key, keyPath) {
-		console.log("handleSelect")
 		menu.value.open(keyPath)
 		if (appStore.sidebar.opened) {
 			appStore.sidebar.opened = !appStore.sidebar.opened

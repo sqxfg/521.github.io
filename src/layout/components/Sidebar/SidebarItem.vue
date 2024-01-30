@@ -102,7 +102,12 @@ function hasTitle(title){
 <style>
 	.ddd .el-sub-menu__title{
 		display: flex;
-		justify-content: center;
-		margin-left: -15px;
+		/* justify-content: center; */
+		/* margin-left: -15px; */
+		padding-left:calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding))!important;
 	}
+	.ddd .el-sub-menu{
+		padding-left:calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding))!important;
+	}
+	.ddd .el-menu-item{padding: 15px!important;}
 </style>
