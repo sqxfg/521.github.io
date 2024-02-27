@@ -26,10 +26,9 @@
 				  
 			  </el-image>
 			</el-descriptions-item>
-			<el-descriptions-item label="正文:" v-if="info.uploadWayLabel=='0'">
+			<el-descriptions-item label="正文:" v-if="info.uploadWay=='0'">
 				<!-- <el-input type="textarea" disabled :value="info.text"></el-input> -->
 				<div class="intriduce" v-html="info.text"></div>
-				<el-image  style="width: 300px;height: 300px;" :src="yyyy"/>
 			</el-descriptions-item>
 			<template v-if="info.uploadWay=='2'">	
 				<el-descriptions-item label="视频:">
@@ -39,7 +38,7 @@
 			<template v-if="info.uploadWay=='1'">
 				<el-descriptions-item label="音频:">
 					<!-- <audio  :src="info.url" controls></audio>   -->
-					<video width="300"  :poster="info.coverSrc"  :src="info.playUrl" controls></video>
+					<video width="300"  :poster="info.coverSrc"  :currentTime="videoCurrentTime"  @play="playHandle"  @timeupdate="timeupdate" @pause="pauseHandle"   :src="info.playUrl" controls></video>
 				</el-descriptions-item>
 			</template>
 			
@@ -84,11 +83,13 @@ import { watchEffect } from "vue";
 			srcList.value.push(res.data.coverSrc)
 			let texts=''
 			if(res.data.text){
-				texts=res.data.text.replace(/img/g, 'el-image/')
+				//texts=res.data.text.replace(/img/g, 'el-image/')
+				texts=res.data.text.replace(/#image/g, 'data:image')
+				texts=texts.replace(/<img/gi,'<img width="400" height="auto" ');
 			}
 			
 			console.log(texts,"000")
-			//info.value.text=texts
+			info.value.text=texts
 		})
 	}
 	const playHandle=(e)=>{

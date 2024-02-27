@@ -143,6 +143,7 @@
 				 	</el-select>
 				 </el-form-item>
 			 </el-form>
+			 <div style="position: relative;">
 			 <el-table :data="addTableList" ref="addtableRef" style="width: 100%" @selection-change="handleSelectionChange" :row-key="getRowKeys">
 			 	 <el-table-column type="selection" width="50" align="center"  :reserve-selection="true"/>
 			 	 <el-table-column type="index" width="50" align="center" label="序号"/>
@@ -172,6 +173,7 @@
 			     v-model:limit="addform.pageSize"
 			     @pagination="getAddTableList"
 			  />
+			  </div>
 			  <view class="view-btn">
 			  	<el-button type="primary"   @click="handleAddData">添加</el-button>
 			  	<el-button   @click="handleCancel">取消</el-button>
@@ -362,7 +364,19 @@
 		}).catch(() => {});
 	}
 	//删除
-	const handleDelete=()=>{
+	const handleDelete=(e)=>{
+		let status=e.status||'';
+		let id=e.id || ''
+		if(status=='0'){
+			proxy.$modal.msgError("请先上架再置顶！");
+			return
+		}
+		proxy.$modal.confirm("确定要删除该条训练吗？").then(function () {
+		  return deleteData(id)
+		}).then(() => {
+		  getListFun();
+		  proxy.$modal.msgSuccess("操作成功");
+		}).ca
 		
 	}
 	/* 获取量表标签 */
@@ -371,12 +385,12 @@
 		selectLabelList(orgId).then(res=>{
 			labelList.value=res.data;
 		})
+		
 	}
 	getLabelLists()
 	//添加时的列表数据
 	const getAddTableList=()=>{
 		getAddTable(addform.value).then(res=>{
-			console.log(res)
 			res.rows.forEach(item=>{
 				let labelNameStr=item.labelNames
 				if(labelNameStr){
