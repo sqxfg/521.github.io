@@ -475,6 +475,9 @@
 			if(res.data.url){
 				addform.value.url=res.data.url
 			}
+			if(res.data.text){
+				res.data.text=res.data.text.replace(/#image/g, 'data:image')
+			}
 			addform.value.moodRecord=res.data.moodRecord =='0'?true:false;
 			addform.value.feelRecord =res.data.feelRecord=='0'?true:false;
 			open.value=true;

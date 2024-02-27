@@ -26,11 +26,14 @@
 				  
 			  </el-image>
 			</el-descriptions-item>
-			<el-descriptions-item label="正文:" v-if="info.uploadWayLabel=='0'">
-				<!-- <el-input type="textarea" disabled :value="info.text"></el-input> -->
-				<div class="intriduce" v-html="info.text"></div>
-				<el-image  style="width: 300px;height: 300px;" :src="yyyy"/>
-			</el-descriptions-item>
+			<template v-if="info.uploadWay=='0'">
+				<el-descriptions-item label="正文:" >
+					
+					<!-- <el-input type="textarea" disabled :value="info.text"></el-input> -->
+					<div class="intriduce" v-html="info.texts"></div>
+				</el-descriptions-item>
+			</template>
+			
 			<template v-if="info.uploadWay=='2'">	
 				<el-descriptions-item label="视频:">
 					<video ref="videoRef"  width="300" :currentTime="videoCurrentTime" @play="playHandle"  @timeupdate="timeupdate" @pause="pauseHandle"  :src="info.playUrl" controls='true'></video>
@@ -80,6 +83,7 @@ import { watchEffect } from "vue";
 	const videoProcessTime=ref(0);
 	const {RowId,source,Open,videoCurrentTime} = toRefs(props)
 	const getInfoFun=()=>{
+		info.value=''
 		getInfo(RowId.value).then(res=>{
 			info.value=res.data
 			//options.value.src=res.data.url
@@ -87,10 +91,11 @@ import { watchEffect } from "vue";
 			srcList.value.push(res.data.coverSrc)
 			let texts=''
 			if(res.data.text){
-				texts=res.data.text.replace(/img/g, 'el-image/')
+				texts=res.data.text.replace(/#image/g, 'data:image')
+				texts=texts.replace(/<img/gi,'<img width="400" height="auto" ');
+				info.value.texts=texts
 			}
 			
-			console.log(texts,"000")
 			//info.value.text=texts
 		})
 	}
