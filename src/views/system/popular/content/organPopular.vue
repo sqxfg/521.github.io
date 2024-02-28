@@ -375,6 +375,9 @@
 			let labelIdStr=res.data.labelIds;
 			let orgNatureStr=res.data.orgNature
 			addform.value=res.data
+			if(res.data.text){
+				res.data.text=res.data.text.replace(/#image/gi,'data:image')
+			}
 			if(labelIdStr){
 				addform.value.labelIds_=labelIdStr.split(",")
 			}

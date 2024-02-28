@@ -82,6 +82,7 @@ import { watchEffect } from "vue";
 			 if(res.data.text.indexOf("img")>-1){
 				 console.log("111")
 				res.data.text=res.data.text.replace(/<img/gi,'<img style="width:100%"')
+				res.data.text=res.data.text.replace(/#image/gi,'data:image')
 			} 
 		
 			console.log(texts,"000")
