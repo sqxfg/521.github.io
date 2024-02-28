@@ -80,9 +80,11 @@ import { watchEffect } from "vue";
 			srcList.value.push(res.data.coverSrc)
 			let texts=''
 			 if(res.data.text.indexOf("img")>-1){
-				 console.log("111")
 				res.data.text=res.data.text.replace(/<img/gi,'<img style="width:100%"')
 				res.data.text=res.data.text.replace(/#image/gi,'data:image')
+				if(res.data.text.indexOf("!wm")>-1){
+					res.data.text=res.data.text.replace(/!wm/gi,'')
+				}
 			} 
 		
 			console.log(texts,"000")
