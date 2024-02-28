@@ -12,7 +12,7 @@ const props = defineProps({
 
     width: {
         type: Number,
-        default: 350
+        default: 450
     },
     height: {
         type: Number,
