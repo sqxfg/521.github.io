@@ -6,7 +6,7 @@
 			<p class="tipsText">1.先下载模板文档</p>
 			<p class="tipsText">2.编辑填写量表因子信息后再导入模板</p>
 			<el-upload
-			 ref="uploadRef"
+				ref="uploadRef"
 			    class="upload-demo"
 			   :headers="upload.headers"
 			   :action="action"
