@@ -1,6 +1,6 @@
 <template>
 	<div class="app-container">
-		<div class="noData" v-if="total<=0">
+		<div class="noData" v-if="total<=0"><!--   -->
 			<div class="noDataview"> 
 				<el-image class="el-image" :src="nodataUrl"></el-image>
 			</div>
@@ -191,7 +191,7 @@
 	import {getList,addData,editData,deleteData,getInfo,setUpData,setTopData,getAddTable} from "@/api/system/mentalTrainingOrg"
 	import {getStorage,getToken} from '@/utils/auth';
 	import info from "./info.vue"
-	import nodataUrl from "@/assets/images/noDataimg.png";
+	import nodataUrl from "@/assets/images/noDataImg.png";
 	
 	const addtableRef=ref('')
 	const { proxy } = getCurrentInstance();
@@ -442,6 +442,7 @@
 			font-weight: 700;
 			color: #666;
 			padding: 15px;
+			margin-top: 5vh;
 		}
 		.text{
 			color: #74798C;
