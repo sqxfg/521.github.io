@@ -268,7 +268,7 @@
 			let data = {
 				typeKey: "org_members",
 				pageNum: 1,
-				pageSize: 10,
+				pageSize: 1000,
 				orgId: localStorage.getItem("orgId")
 			}
 			getPersonneTypeList(data).then(res => {

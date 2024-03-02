@@ -1,6 +1,6 @@
 <template>
 
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" >
 		<template #header>
 			<span class="_title">人员补测</span>
 		</template>
@@ -8,11 +8,11 @@
 			<div class="fontStyle">单次测评只能补测一次</div>
 			<el-form-item prop="checkList" label="※补测类型 : ">
 				<el-checkbox-group v-model="formVal.checkList">
-					<el-checkbox label="0">测评无效人员</el-checkbox>
-					<el-checkbox label="1">测评未完成人员</el-checkbox>
+					<el-checkbox label="0" :disabled="validNum==0">测评无效人员</el-checkbox>
+					<el-checkbox label="1" :disabled="unfinishedNum==0">测评未完成人员</el-checkbox>
 				</el-checkbox-group>
 			</el-form-item>
-			<div class="fontStyle">当前测评无效人员有34人； 未完成测评人员有12人</div>
+			<div class="fontStyle">当前测评无效人员有{{validNum}}人； 未完成测评人员有{{unfinishedNum}}人</div>
 			<el-form-item prop="visitorName" label="※补测结束时间 : ">
 				<el-date-picker v-model="formVal.visitorName" value-format="YYYY-MM-DD HH:mm:ss"
 					:disabled-date="disabledDate" type="datetime" align="right" placeholder="请选择补测结束时间">
@@ -49,7 +49,7 @@
 
 			}
 		},
-		props: ["showRepairTest", ],
+		props: ["showRepairTest", "validNum", "unfinishedNum"],
 
 		methods: {
 			disabledDate(time) {
@@ -65,7 +65,7 @@
 				console.log(this.formVal, "this.formVal");
 				this.$refs[formName].validate((valid) => {
 					if (this.formVal.checkList.length == 0) {
-						this.$message.error('请选择信息模板!');
+						this.$message.error('请选择补测类型!');
 						return false
 					}
 				});

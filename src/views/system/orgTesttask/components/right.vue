@@ -108,7 +108,7 @@
 				</el-table-column>
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="lookReport(scope.row.orgId,'2')">
+						<el-button size="small" type="primary" :text="true" @click="lookReport(scope.row,'2')">
 							查看报告
 						</el-button>
 						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">测评信息
@@ -260,9 +260,14 @@
 				this.taskId = val.taskId
 				this.Extension = true
 			},
-			lookReport(){
+			lookReport(row){
+				console.log(row,"??");
 				this.$router.push({
 					path: "individualReport",
+					query: {
+						taskId: row.taskId,
+						visitorId:row.orgTaskTester[0].visId
+					}
 				})
 			},
 			addUser(row) {

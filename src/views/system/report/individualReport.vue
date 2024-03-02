@@ -3,28 +3,29 @@
 		<div class="_content">
 			<div class="_top">
 				<div class="scaleTitle">
-					青少年心理测评活动报告
+					{{templates.visitorName}} 的个体报告
 				</div>
 				<el-form class="_form information " label-position="left">
-					<el-form-item prop="userName" :label="item  " v-for="item of informationArr"
+					<el-form-item prop="userName" :label="item.label  " v-for="item of informationArr"
 						class="form_item_content">
 						<div class="item_content">
-							7777
+							{{item.value}}
 						</div>
 					</el-form-item>
 				</el-form>
 			</div>
-			<div class="_body">
+			<div class="_body" v-for="(item,index) of scaleData" :key="index">
+				<div class="scaleName">{{item.scaleName}}</div>
 				<div class="intriduce border">
 					<div class="topIcon">量表介绍</div>
-					<div class="textStyle">
-						《抑郁自评量表》（Self-RatingDepressionScale，SDS）是由美国杜克大学医学院的WilliamW.K.Zung于1965年编制的，是目前应用最广泛的抑郁自评量表之一，由20个陈述句组成，每一条目按1-4级评分。本量表为短程自评量表，评定时间跨度为最近一周，能有效地反映抑郁状态的有关症状及其严重程度和变化情况，可用于心理咨询中判断来访者的抑郁程度，也可特别应用于综合医院以发现抑郁症病人。
+					<div class="textStyle" v-html="item.instruction">
+
 					</div>
 				</div>
 				<div class="intriduce border">
 					<div class="topIcon">量表说明</div>
-					<div class="textStyle">
-						《抑郁自评量表》（Self-RatingDepressionScale，SDS）是由美国杜克大学医学院的WilliamW.K.Zung于1965年编制的，是目前应用最广泛的抑郁自评量表之一，由20个陈述句组成，每一条目按1-4级评分。本量表为短程自评量表，评定时间跨度为最近一周，能有效地反映抑郁状态的有关症状及其严重程度和变化情况，可用于心理咨询中判断来访者的抑郁程度，也可特别应用于综合医院以发现抑郁症病人。
+					<div class="textStyle" v-html="item.instruction">
+
 					</div>
 				</div>
 				<div class="intriduce border">
@@ -32,28 +33,37 @@
 					<div class="titleStyle">
 						<div class="_display_row">
 							<div>
-								预警程度:重度预警
+								预警程度:{{item.scaleWarnLevelName}}
 							</div>
 							<div>
-								效度判定:无效度判定
+								效度判定:{{item.validity}}
 							</div>
 						</div>
 						<div class="_display_row">
-							<div v-for="item of degree" class="everyOne">
-								<div class="icon" :style="{'background-color':item.color}"></div>
-								<div>{{item.value}}</div>
+							<div v-for="degreeItem of degree" class="everyOne">
+								<div class="icon" :style="{'background-color':degreeItem.color}"></div>
+								<div>{{degreeItem.value}}</div>
 							</div>
 						</div>
 					</div>
 					<div>
-						<el-table :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
-							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-							<el-table-column prop="value" label="因子名称" show-overflow-tooltip />
-							<el-table-column :label="item" show-overflow-tooltip v-for="(item,index) of factorList">
+						<el-table :data="item.factorData" style="width: 100%; margin-bottom: 20px" row-key="scaleId"
+							border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+							<el-table-column prop="factorName" label="因子名称" show-overflow-tooltip align="center" />
+							<el-table-column prop="originalScore" label="原始分" show-overflow-tooltip align="center" />
+							<el-table-column prop="factorScore" label="标准分" show-overflow-tooltip align="center">
 								<template #default="scope">
-									{{score}}
+									<div
+										:style="[{'background-color':scope.row.color},{'color':scope.row.color?'#fff':'#000'}]">
+										{{scope.row.factorScore}}
+									</div>
 								</template>
 							</el-table-column>
+							<el-table-column prop="scoreRegular" label="正常参考值" show-overflow-tooltip align="center" />
+							<el-table-column prop="scoreYellow" label="轻度参考值" show-overflow-tooltip align="center" />
+							<el-table-column prop="scoreOrange" label="中度参考值" show-overflow-tooltip align="center" />
+							<el-table-column prop="scoreRed" label="重度参考值" show-overflow-tooltip align="center" />
+
 						</el-table>
 					</div>
 					<div>
@@ -64,25 +74,25 @@
 					<div class="topIcon">因子分析</div>
 					<div class="titleStyle" style="justify-content: end;">
 						<div class="_display_row">
-							<div v-for="item of degree" class="everyOne">
-								<div class="icon" :style="{'background-color':item.color}"></div>
-								<div>{{item.value}}</div>
+							<div v-for="degreeItem of degree" class="everyOne">
+								<div class="icon" :style="{'background-color':degreeItem.color}"></div>
+								<div>{{degreeItem.value}}</div>
 							</div>
 						</div>
 					</div>
 					<div class="factorContent">
-						<div class="everyFactor" v-for="p of 1">
-							<div class="factorTitle">
-								<div class="margin_f_10">因子名称:冲动倾向</div>
-								<div class="margin_f_10">得分:13.0</div>
-								<div class="margin_f_10">因子结果:低分者</div>
+						<div class="everyFactor" v-for="p of item.factorAnalysis">
+							<div class="factorTitle" :style="{'background-color':p.color}">
+								<div class="margin_f_10">因子名称:{{p.factorName}}</div>
+								<div class="margin_f_10">得分:{{p.factorScore}}</div>
+								<div class="margin_f_10">因子结果:{{p.result}}</div>
 							</div>
 							<div class="factorText">
-								<div class="margin_t_10">因子分析 :</div>
+								<div class="margin_t_10 fontStyle">因子分析 :</div>
 								<div>
 									测验结果表明被测试者在最近一段时间内具有相当程度的孤立状态，与最亲近的人之间情绪表达的氛围很不好，沟通交流的渠道很不畅通。您会觉得那些值得依赖和信任的亲密他人总是在疏远自己，他们与自己相处的时间在逐渐减少，很不能满足自己的需要，或者很少能够找到亲密接近的他人，自己总是不被别人理解，时刻感觉到孤单。这种严重孤立的实际情况会使得您在生活中缺乏亲密感，很少与自己相爱的人在一起，对目前的生活状态很不满意，相对其他人而言，经常处在孤单的环境中。如果这种状况持续下去，会给您的工作和学习产生很大程度的影响，很可能时常感觉到自己形单影只，与关系密切的人产生隔阂，在需要的时候得不到亲切的关怀和帮助，情感的压力很大。
 								</div>
-								<div class="margin_t_10">指导建议 :</div>
+								<div class="margin_t_10 fontStyle">指导建议 :</div>
 								<div>
 									测验结果表明被测试者在最近一段时间内具有相当程度的孤立状态，与最亲近的人之间情绪表达的氛围很不好，沟通交流的渠道很不畅通。您会觉得那些值得依赖和信任的亲密他人总是在疏远自己，他们与自己相处的时间在逐渐减少，很不能满足自己的需要，或者很少能够找到亲密接近的他人，自己总是不被别人理解，时刻感觉到孤单。这种严重孤立的实际情况会使得您在生活中缺乏亲密感，很少与自己相爱的人在一起，对目前的生活状态很不满意，相对其他人而言，经常处在孤单的环境中。如果这种状况持续下去，会给您的工作和学习产生很大程度的影响，很可能时常感觉到自己形单影只，与关系密切的人产生隔阂，在需要的时候得不到亲切的关怀和帮助，情感的压力很大。
 								</div>
@@ -104,13 +114,38 @@
 						</div>
 					</div>
 					<div>
-						<el-table :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
-							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
-							:span-method="objectSpanMethod">
-							<el-table-column prop="value" label="分类" show-overflow-tooltip />
-							<el-table-column prop="value" label="题号" show-overflow-tooltip />
-							<el-table-column prop="value" label="题目" show-overflow-tooltip />
-							<el-table-column prop="value" label="选项" show-overflow-tooltip />
+						<el-table :data="item.factorAnswer" style="width: 100%; margin-bottom: 20px" row-key="orgId"
+							border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
+							>
+							<el-table-column prop="factorName" label="分类" show-overflow-tooltip />
+							<el-table-column prop="topicNumber" label="题号" show-overflow-tooltip>
+								<template #default="scope">
+									<div v-for=" p of scope.row.topicNumber" class="border_t spanRowView">
+
+										<div>{{p}}</div>
+									</div>
+								</template>
+							</el-table-column>
+							<el-table-column prop="topic" label="题目">
+								<template #default="scope">
+									<div v-for=" p of scope.row.topic" class="border_t spanRowView">
+										<el-tooltip class="item" effect="dark" :content="p.toString()"
+											placement="top-start">
+											{{p.toString()}}
+										</el-tooltip>
+									</div>
+								</template>
+							</el-table-column>
+							<el-table-column prop="answer" label="选项" show-overflow-tooltip>
+								<template #default="scope">
+									<div v-for=" p of scope.row.answer" class="border_t spanRowView">
+										<el-tooltip class="item" effect="dark" :content="p.toString()"
+											placement="top-start">
+											{{p.toString()}}
+										</el-tooltip>
+									</div>
+								</template>
+							</el-table-column>
 						</el-table>
 					</div>
 				</div>
@@ -161,42 +196,42 @@
 				</div>
 			</div>
 		</div>
+		<div class="_btns">
+			<el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button>
+		</div>
+		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
+			<span>请选择报告类型</span>
+			<div>
+				<el-radio-group v-model="reportTemplate">
+					<el-radio label="0">普通版</el-radio>
+					<el-radio label="1">简易版</el-radio>
+				</el-radio-group>
+			</div>
+			<template #footer>
+				<div class="dialog-footer">
+					<el-button @click="showDialog=false">取消</el-button>
+					<el-button type="primary" @click="exportsReport">
+						确定
+					</el-button>
+				</div>
+			</template>
+		</el-dialog>
 	</div>
 
 </template>
 
 <script>
+	import {
+		getWebSeparateData,
+	} from "@/api/system/orgTesttask";
+	import {
+		getTenantName
+	} from '@/utils/auth'
 	export default {
 		data() {
 			return {
-				tableData: [{
-					value: "原始分",
-
-				}, {
-					value: "标准分",
-
-				}, {
-					value: "标准分",
-
-				}, {
-					value: "标准分",
-
-				}, {
-					value: "标准分",
-
-				}, {
-					value: "标准分",
-
-				}],
-				factorList: ["冲动", "冲动2"],
-				score: [
-					["1", "2"],
-					["3", "4"]
-				],
-
-				informationArr: [
-					"测评负责人 :", "组织 :", "姓名 :", "测评用时 :", "年龄 :", "测评时间 :", "性别 :", "报告生成时间 :",
-				],
+				informationArr: [],
+				reportTemplate: "0",
 				degree: [{
 					color: "rgba(255, 199, 0, 1)",
 					value: "轻度预警"
@@ -206,37 +241,182 @@
 				}, {
 					color: "rgba(255, 0, 27, 1)",
 					value: "重度预警"
-				}, ]
-
+				}, ],
+				scaleData: "",
+				factorData: "",
+				factorAnalysis: "",
+				factorAnalysis: "",
+				templates: "",
+				showDialog: false,
+				factorNameArr: [],
 
 			}
 		},
 		methods: {
-			objectSpanMethod({
-				row,
-				column,
-				rowIndex,
-				columnIndex
-			}) {
-				if (columnIndex === 0) {
-					if (rowIndex % 2 === 0) {
-						return {
-							rowspan: 2,
-							colspan: 1
-						};
-					} else {
-						return {
-							rowspan: 0,
-							colspan: 0
-						};
-					}
+			
+			exportsReport() {
+				console.log(this.reportTemplate, "？？");
+			},
+			goExports() {
+				this.showDialog = true
+			},
+			dialogClosed() {
+				this.showDialog = false
+			},
+			getReport() {
+				this.taskId = this.$route.query.taskId
+				let data = {
+					taskId: this.taskId,
+					tenantName: getTenantName(),
+					visitorId: this.$route.query.visitorId
 				}
+				getWebSeparateData(data).then(res => {
+
+					this.scaleData = res.scaleData
+					this.factorData = res.factorData
+					this.factorAnalysis = res.factorAnalysis
+					this.factorAnswer = res.factorAnswer
+					this.scaleData.forEach(item => {
+						let factorDataArr = []
+						let factorAnalysisArr = []
+						let factorAnswerArr = []
+						this.factorData.forEach(p => {
+							let scoreOrange, scoreRed, scoreYellow = "";
+							if (p.scoreOrange) scoreOrange = p.scoreOrange.match(/\d+/g)
+							if (p.scoreRed) scoreRed = p.scoreRed.match(/\d+/g)
+							if (p.scoreYellow) scoreYellow = p.scoreYellow.match(/\d+/g)
+
+							if (scoreYellow && (p.factorScore >= Number(scoreYellow[0]) && p
+									.factorScore <= Number(
+										scoreYellow[1]))) {
+								p.color = "#FFC700"
+							} else if (scoreOrange && (p.factorScore >= Number(scoreOrange[0]) && p
+									.factorScore <=
+									Number(scoreOrange[1]))) {
+								p.color = "#EB6100"
+							} else if (scoreRed && (p.factorScore > Number(scoreRed[0]) || p
+									.factorScore ==
+									Number(scoreRed[0]))) {
+								p.color = "#FF0000"
+							}
+
+							if (p.scaleId == item.scaleId) {
+								factorDataArr.push(p)
+							}
+						})
+
+						this.factorAnalysis.forEach(p1 => {
+							if (p1.scaleId == item.scaleId) {
+								factorAnalysisArr.push(p1)
+							}
+							if (p1.factorWarn == "1") {
+								p1.color = "#FFC700"
+							} else if (p1.factorWarn == "2") {
+								p1.color = "#EB6100"
+							} else if (p1.factorWarn == "3") {
+								p1.color = "#FF0000"
+							}
+						})
+						this.factorAnswer.forEach(p2 => {
+							if (p2.scaleId == item.scaleId) {
+								factorAnswerArr.push(p2)
+							}
+
+						})
+						item.factorAnswer = factorAnswerArr
+						item.factorData = factorDataArr
+						item.factorAnalysis = factorAnalysisArr
+					})
+
+					this.scaleData.forEach(p => {
+
+						if (p.factorData[0]) {
+							if (p.factorData[0].scaleWarnLevel == "0") {
+								p.scaleWarnLevelName = "正常"
+							} else if (p.factorData[0].scaleWarnLevel == "1") {
+								p.scaleWarnLevelName = "轻度"
+							} else if (p.factorData[0].scaleWarnLevel == "2") {
+								p.scaleWarnLevelName = "中度"
+							} else if (p.factorData[0].scaleWarnLevel == "3") {
+								p.scaleWarnLevelName = "重度"
+							}
+						}
+
+
+					})
+
+
+					
+					console.log(this.scaleData, "this.scaleData);");
+					this.templates = res.templates
+					this.informationArr = [{
+						label: "测评负责人 :",
+						value: this.templates.contactName
+					}, {
+						label: "组织 :",
+						value: this.templates.strName
+					}, {
+						label: "姓名 :",
+						value: this.templates.visitorName
+					}, {
+						label: "测评用时 :",
+						value: this.templates.testTime + "秒"
+					}, {
+						label: "年龄  :",
+						value: this.templates.age
+					}, {
+						label: "测评时间 :",
+						value: this.templates.taskStartAndEndTime
+					}, {
+						label: "性别 :",
+						value: this.templates.sex
+					}, {
+						label: "报告生成时间 :",
+						value: this.templates.taskCreateTime
+					}]
+				})
 			}
 		},
+		mounted() {
+			this.getReport()
+		}
 	}
 </script>
 
 <style scoped>
+	.border_t {
+		border-bottom: 1px solid #ebeef5;
+	}
+
+	.spanRowView {
+		width: 100%;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		padding: 10px 0;
+	}
+
+	.fontStyle {
+		font-weight: bold;
+	}
+
+	._btns {
+		position: absolute;
+		right: 10%;
+		top: 4%;
+	}
+
+	.scaleName {
+		font-size: 16px;
+		font-weight: bold;
+		width: 100%;
+		height: 40px;
+		line-height: 40px;
+		text-align: center;
+		background: #FF919266;
+		margin-top: 20px;
+	}
+
 	.iconBox {
 		width: 15px;
 		height: 15px;
@@ -248,6 +428,7 @@
 		width: 45px;
 		align-items: center;
 		margin-top: 10px;
+
 	}
 
 	.articleTitle {
@@ -300,7 +481,7 @@
 
 	.factorTitle {
 		width: 100%;
-		background-color: #eb6100;
+		background-color: #FF919266;
 		border-radius: 30px;
 		color: #fff;
 		height: 30px;
@@ -413,10 +594,9 @@
 	}
 
 	._content {
-		width: 50vw;
+		width: 55vw;
 		padding: 10px;
 		background-color: #fff;
-		margin: 0 auto;
 		height: 94vh;
 		overflow-y: auto;
 	}
@@ -424,6 +604,8 @@
 	.allContent {
 		width: 100%;
 		background-color: #aaa;
+		display: flex;
+		justify-content: center;
 		display: flex;
 		justify-content: center;
 	}

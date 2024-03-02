@@ -158,6 +158,7 @@
 				this.loading = true
 				getCommentsList(this.queryParams).then(res => {
 					this.tableData = res.rows
+					this.total=res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)

@@ -41,7 +41,7 @@
 			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 				<el-form-item prop="commentsType">
 					<el-select placeholder="请选择评价维度" v-model="queryParams.commentsType">
-						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="item of labelList"/>
+						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="item of labelList" />
 					</el-select>
 				</el-form-item>
 				<el-form-item>
@@ -69,7 +69,15 @@
 							</div>
 						</template>
 					</el-table-column>
-					<el-table-column prop="nickName" label="所属组织" show-overflow-tooltip />
+					<el-table-column prop="strId" label="所属组织" show-overflow-tooltip>
+						<template #default="scope">
+							<div v-for="(item ,index) in treeList">
+								<div v-if="item.strId==scope.row.strId">
+									{{item.strName}}
+								</div>
+							</div>
+						</template>
+					</el-table-column>
 					<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
 					<el-table-column prop="createTime" label="评价时间" show-overflow-tooltip />
 					<el-table-column prop="commentsTypeVal" label="评价维度" show-overflow-tooltip />
@@ -82,8 +90,8 @@
 						</template>
 					</el-table-column>
 				</el-table>
-				<pagination  :total="total" v-model:page="queryParams.pageNum"
-					v-model:limit="queryParams.pageSize" @pagination="getList" />
+				<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+					@pagination="getList" />
 			</div>
 			<el-dialog class="custom-dialog-modal" v-model="showDialog" title="删除" width="30%">
 				<span>你确定要删除该条评价记录吗？</span>
@@ -110,6 +118,12 @@
 		getRecordDetailsList,
 		deleteComments
 	} from "@/api/system/psychologicalWork";
+	import {
+		getStructureTree,
+	} from "@/api/system/structure";
+	import {
+		getStorage
+	} from "@/utils/auth"
 	import addRecord from "../evaluationRecord/components/add.vue"
 	import {
 		getData,
@@ -118,8 +132,8 @@
 	export default {
 		data() {
 			return {
-				rightDrawer:false,
-				
+				rightDrawer: false,
+
 				detailType: "",
 				visId: "",
 				queryParams: {
@@ -127,7 +141,7 @@
 					pageNum: 1,
 					pageSize: 10,
 				},
-				RecordList:"",
+				RecordList: "",
 				consultingSource: [{
 					label: "服务站咨询",
 					value: "0"
@@ -138,11 +152,12 @@
 					label: "预约咨询",
 					value: "2"
 				}],
+				treeList: "",
 				total: 0,
 				tableData: [],
 				loading: true,
-				sexList:"",
-				labelList:"",
+				sexList: "",
+				labelList: "",
 				showDialog: false,
 				showSearch: true,
 			}
@@ -180,8 +195,8 @@
 						this.loading = false
 					}, 800)
 				}).catch(() => {});
-				
-			
+
+
 			},
 			search() {
 				this.getList()
@@ -195,21 +210,19 @@
 				if (this.detailType == 0) {
 					this.queryParams.visId = this.$route.query.visId
 					getRecordDetailsList(this.queryParams).then(res => {
-					
-						
 						this.RecordList = res.rows
-						this.RecordList.forEach(item=>{
-							let arr=[]
-							item.handleType=item.handleType.split(",")
-							item.handleType.forEach(Item=>{
-								this.labelList.forEach(p=>{
-									if(Item==p.dictValue){
+						this.RecordList.forEach(item => {
+							let arr = []
+							item.handleType = item.handleType.split(",")
+							item.handleType.forEach(Item => {
+								this.labelList.forEach(p => {
+									if (Item == p.dictValue) {
 										arr.push(p.dictLabel)
 									}
-									
+
 								})
 							})
-							item.handleTypeVal=arr.join(',')
+							item.handleTypeVal = arr.join(',')
 						})
 					})
 				} else if (this.detailType == 1) {
@@ -217,33 +230,35 @@
 					this.queryParams.visId = this.$route.query.visId
 					getDetailsList(this.queryParams).then(res => {
 						this.tableData = res.rows
-						
-						this.tableData.forEach(item=>{
-							let arr=[]
-							item.commentsType=item.commentsType.split(",")
-							item.commentsType.forEach(Item=>{
-								this.labelList.forEach(p=>{
-									if(Item==p.dictValue){
+						this.total = res.total
+						this.tableData.forEach(item => {
+							let arr = []
+							item.commentsType = item.commentsType.split(",")
+							item.commentsType.forEach(Item => {
+								this.labelList.forEach(p => {
+									if (Item == p.dictValue) {
 										arr.push(p.dictLabel)
 									}
-									
+
 								})
 							})
-							item.commentsTypeVal=arr.join(',')
+							item.commentsTypeVal = arr.join(',')
 						})
-						
+
 						setTimeout(() => {
 							this.loading = false
 						}, 800)
 					})
 				}
-				
+
 			}
 		},
 
 		mounted() {
 			this.detailType = this.$route.query.detailType
-			
+			getStructureTree(getStorage("orgId")).then(res => {
+				this.treeList = res.data
+			})
 			this.getList()
 			getData("sys_dimension").then(res => {
 				this.labelList = res.data

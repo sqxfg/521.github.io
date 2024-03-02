@@ -274,6 +274,9 @@
 			goDetail(row) {
 				this.$router.push({
 					path: "teamReport",
+					query: {
+						taskId: row.taskId,
+					}
 				})
 			},
 			NoUse(val) {

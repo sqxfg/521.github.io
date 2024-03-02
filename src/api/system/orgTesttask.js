@@ -1,4 +1,20 @@
 import request from '@/utils/request'
+//个体报告
+export function getWebSeparateData(data) {
+	return request({
+		url: '/testtask/taskReport/webSeparateData',
+		method: 'get',
+		params: data
+	})
+}
+//团体报告
+export function getWebGroupData(data) {
+	return request({
+		url: '/testtask/taskReport/webGroupData',
+		method: 'get',
+		params: data
+	})
+}
 // 自主报告列表
 export function getSelfTaskList(data) {
 	return request({

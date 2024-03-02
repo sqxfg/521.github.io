@@ -34,7 +34,7 @@
 					<el-button class="" type="primary" plain @click="back()">返回</el-button>
 				</el-col>
 				<el-col :span="1.5">
-					<el-button type="primary" plain @click="goRepairTest('')">补测</el-button>
+					<el-button type="primary" :disabled="isDisabled" plain @click="goRepairTest('')">补测</el-button>
 				</el-col>
 				<el-col :span="1.5">
 					<el-button type="warning" plain @click="AgainReferral('1',true)">批量转介</el-button>
@@ -96,31 +96,61 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip />
-				<!-- <el-table-column prop="phonenumber" label="测评真伪" show-overflow-tooltip /> -->
-				<el-table-column prop="updateTime" label="测评完成时间" show-overflow-tooltip />
-				<el-table-column prop="testTime" label="测评用时" show-overflow-tooltip />
-				<el-table-column prop="warnStatus" label="心理健康状态" show-overflow-tooltip>
-					<!-- 报告状态(0.正常,.轻中重) -->
+				<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-if="scope.row.warnStatus==0">
-							正常
-						</div>
-						<div v-else-if="scope.row.warnStatus==1">
-							轻度
-						</div>
-						<div v-else-if="scope.row.warnStatus==2">
-							中度
-						</div>
-						<div v-else>
-							重度
+						<div class="border_t spanRowView" v-for="item of scope.row.scaleName">{{item}}
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="warnFactor" label="预警因子" show-overflow-tooltip />
+				<!-- <el-table-column prop="phonenumber" label="测评真伪" show-overflow-tooltip /> -->
+				<el-table-column prop="updateTime" label="测评完成时间" show-overflow-tooltip>
+					<template #default="scope">
+						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList.length">
+							{{scope.row.updateTime}}秒
+
+						</div>
+					</template>
+				</el-table-column>
+				<el-table-column prop="testTime" label="测评用时" show-overflow-tooltip>
+					<template #default="scope">
+						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">{{item.testTime}}秒
+
+						</div>
+					</template>
+				</el-table-column>
+				<el-table-column prop="warnStatus" label="心理健康状态" show-overflow-tooltip>
+					<!-- 报告状态(0.正常,.轻中重) -->
+					<template #default="scope">
+						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+							<div v-if="item.warnLevel==0">
+								正常
+							</div>
+							<div v-else-if="item.warnLevel==1">
+								轻度
+							</div>
+							<div v-else-if="item.warnLevel==2">
+								中度
+							</div>
+							<div v-else-if="item.warnLevel==3">
+								重度
+							</div>
+						</div>
+
+					</template>
+				</el-table-column>
+				<el-table-column prop="warnFactor" label="预警因子" >
+					<template #default="scope">
+						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+							<el-tooltip class="item" effect="dark" :content="item.factorName.toString()" placement="top-start">
+								{{item.factorName.toString()}}
+							</el-tooltip>
+						</div>
+					</template>
+				</el-table-column>
 				<el-table-column label="操作" width="120">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row.orgId,'2')">
+						<el-button size="small" type="primary" :text="true" :disabled="!scope.row.updateTime"
+							@click="lookReport(scope.row,'2')">
 							报告详情
 						</el-button>
 					</template>
@@ -129,7 +159,7 @@
 			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<repairTest :showRepairTest="showRepairTest"></repairTest>
+		<repairTest :showRepairTest="showRepairTest" :validNum="validNum" :unfinishedNum="unfinishedNum"></repairTest>
 		<AgainReferral :rightDrawer="rightDrawer" :type="type" :isBatch="isBatch" :tableCheckedVal="tableCheckedVal">
 		</AgainReferral>
 	</div>
@@ -154,11 +184,8 @@
 		data() {
 			return {
 				showSearch: true,
-				isShow: false,
 				total: 0, //列表条数
-				tableData: [],
 				queryParams: {
-					visName: "",
 					pageNum: 1,
 					pageSize: 10,
 					visName: "",
@@ -178,6 +205,9 @@
 				isBatch: "",
 				taskTesterListData: [],
 				sexList: [],
+				isDisabled: true,
+				validNum: "",//无效人员
+				unfinishedNum: "",//未完成人员
 			}
 		},
 		components: {
@@ -185,13 +215,22 @@
 			AgainReferral
 		},
 		methods: {
+			lookReport(row) {
+				this.$router.push({
+					path: "individualReport",
+					query: {
+						taskId: row.taskId,
+						visitorId: row.visId
+					}
+				})
+			},
 			clickTree(e) {
 				this.queryParams.strName = e.strName
-				console.log(e, "点击数据");
 				this.getList()
 			},
 			goRepairTest() {
 				this.showRepairTest = true
+
 			},
 			searchVal() {
 				this.getTreeList()
@@ -281,6 +320,35 @@
 				this.queryParams.taskId = this.$route.query.taskId
 				taskTesterList(this.queryParams).then(res => {
 					this.taskTesterListData = res.rows
+					if (this.taskTesterListData.length > 0 && this.taskTesterListData[0].orgTesttask.taskStatus ==
+						"4") {
+						this.isDisabled = false
+					}
+					//无效人员数量
+					let validNum = 0;
+					let unfinishedNum = 0;
+					this.taskTesterListData.forEach(item => {
+						item.scaleName = item.scaleName.split(",")
+						if (item.status == '0') {
+							unfinishedNum++
+						}
+						if (item.orgTaskReportList.length > 0) {
+							for (let i = 0; i <= item.orgTaskReportList.length; i++) {
+								if (item.orgTaskReportList[i]) {
+									item.orgTaskReportList[i].factorName = item.orgTaskReportList[i]
+										.factorName.split(",").filter((p) => p != "")
+								}
+								// 0 有效 1无效
+								if (item.orgTaskReportList[i] && item.orgTaskReportList[i].valid == "0") {
+									validNum++
+									break
+								}
+							}
+						}
+					})
+
+					this.validNum = validNum
+					this.unfinishedNum = unfinishedNum
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -299,6 +367,17 @@
 	}
 </script>
 <style scoped>
+	.spanRowView{
+		width: 100%;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		padding: 10px 0;
+	}
+	.border_t {
+		border-bottom: 1px solid #ebeef5;
+	}
+
 	.el_tree {
 		width: 90%;
 		margin-top: 20px;
