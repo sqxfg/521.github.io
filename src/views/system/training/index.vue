@@ -19,7 +19,7 @@
 			</el-form-item>
 			<el-form-item prop="status" >
 				<el-select v-model="queryParams.status"  placeholder="请选择状态">
-					<el-option v-for="item in sys_popular_science_status" :key="item.value" :label="item.label"
+					<el-option v-for="item in sys_popular_science_enable" :key="item.value" :label="item.label"
 						:value="item.value" />
 				</el-select>
 			</el-form-item>
@@ -77,7 +77,7 @@
 			</el-table-column>  
 		   <el-table-column prop="statusLabel" align="center" label="状态" >
 		   </el-table-column>  
-		  <el-table-column prop="statusLabel" align="center" label="状态" >
+		  <el-table-column prop="statusLabel" align="center" label="发布终端" >
 			<template #default="scope">
 				<div v-for="item in scope.row.softwareBrandArr">
 					{{item}}
@@ -127,8 +127,8 @@
 		    @pagination="getListFun"
 		 />
 		 <!-- 添加-->
-		 <el-drawer :title="title" v-model="open" @close="handleClose" size="700px" modal-class="custom-drawer-modal">
-		 	<el-form ref="addformRef" :model="addform" :rules="addrules" class="el-form" label-width="100px">
+		 <el-drawer ref="addDrawerRef" :lock-scroll="false" @opened="scrollToTop" :append-to-body="true"  :title="title" v-model="open"  @close="handleClose"  size="700px" modal-class="custom-drawer-modal">
+			<el-form ref="addformRef" :model="addform" :rules="addrules" class="el-form" label-width="100px">
 		 		<el-form-item label="标题:" prop="title" required >
 		 			<el-input v-model="addform.title" placeholder="请输入标题" clearable />
 		 		</el-form-item>
@@ -144,7 +144,7 @@
 					</el-upload>
 				</el-form-item>
 				<el-form-item label="训练要求:" prop="trainingRequire"  required>
-					<el-input v-model="addform.trainingRequire " type="textarea" placeholder="请输入训练要求" clearable />
+					<el-input v-model="addform.trainingRequire " type="textarea"  placeholder="请输入训练要求" clearable />
 				</el-form-item>
 				<el-form-item label="训练说明:" prop="trainingExplain"  required>
 					<el-input v-model="addform.trainingExplain" type="textarea" placeholder="请输入训练说明" clearable />
@@ -156,8 +156,8 @@
 				</el-form-item>
 				
 				<el-form-item label="上传类别:" prop="type" required  style="display: flex;align-items: center;">
-					<el-radio-group v-model="addform.type">
-						<el-radio v-for="(item,index) in sys_mental_training_type"  size="large" :label="item.value" >{{item.label}}</el-radio>
+					<el-radio-group v-model="addform.type"> 
+						<el-radio v-for="(item,index) in sys_mental_training_type" v-show="index<1"  size="large" :label="item.value" >{{item.label}}</el-radio>
 					</el-radio-group>
 				</el-form-item>
 				
@@ -168,7 +168,7 @@
 				</el-form-item>
 				<div v-if="addform.uploadWay=='1'">
 					<el-form-item label="音频文件:" prop="fileName" required>
-						<uploadALY ref="uploadALYRef" 
+						<uploadALY ref="uploadALYRef"  v-model="addform.fileName"
 							v-model:ImageUrl="addform.coverSrc" v-model:btntitle='btnTitle'  v-model:FileName="addform.fileName"
 								@sendVideoId="getVideoId" v-model:videoIds="videoId" v-model:typeVal="addform.uploadWay"
 							v-model:filename="addform.fileName" v-model:Title="addform.title"> 
@@ -190,8 +190,8 @@
 						<el-input v-model="addform.introduce" type="textarea" placeholder="请输入视频介绍" clearable />
 					</el-form-item> -->
 				</div>
-				<template v-if="addform.uploadWay=='0'" required>
-					<el-form-item label="文章内容:" prop="text" >
+				<template v-if="addform.uploadWay=='0'" >
+					<el-form-item label="文章内容:" prop="text" required>
 						<Editor v-model="addform.text" :min-height="192"></Editor>
 					</el-form-item>
 				</template>
@@ -207,7 +207,7 @@
 					</el-checkbox-group>
 				</el-form-item>
 				<template v-if="orgNatureArr.includes('0')">
-					<el-form-item label="教育阶段:" prop="stage" >
+					<el-form-item label="教育阶段:" prop="stage"  required>
 						<el-select v-model="addform.stage"  placeholder="请选择教育阶段">
 							<el-option v-for="item in org_stage" :key="item.value" :label="item.label"
 								:value="item.value" />
@@ -254,10 +254,11 @@
 		popular_science_type,
 		sys_software_brand,
 		popular_science_top,
+		sys_popular_science_enable,
 		org_stage,
 		sys_popular_science_status,
 		sys_mental_training_type,
-		org_nature}=proxy.useDict("sys_mental_training_type","org_stage","sys_file_type","popular_science_type","sys_software_brand","org_nature","popular_science_top","sys_popular_science_status")
+		org_nature}=proxy.useDict("sys_popular_science_enable","sys_mental_training_type","org_stage","sys_file_type","popular_science_type","sys_software_brand","org_nature","popular_science_top","sys_popular_science_status")
 	const queryParams=ref({
 		pageNum: 1,
 		pageSize: 10,
@@ -278,7 +279,7 @@
 		trainingRequire:undefined,// 训练要求
 		trainingExplain:undefined,// 训练说明
 		labelIds:undefined,// 标签ID多个用，分隔
-		type:undefined,// 类型 0 内容型训练、1流程性训练
+		type:'0',// 类型 0 内容型训练、1流程性训练
 		uploadWay:undefined,// 上传方式 0 文章、1音频、2视频
 		coverSrc:undefined,// 封面图片
 		softwareBrand:undefined,// 终端类型，多个以，分隔
@@ -293,13 +294,16 @@
 	const addrules={
 		type: [{ required: true, message: "训练类型不能为空", trigger: "blur" }],
 		title: [{ required: true, message: "标题不能为空", trigger: "blur" }],
+		text: [{ required: true, message: "文章内容不能为空", trigger: "blur" }],
 		labelIds: [{ required: true, message: "标签不能为空", trigger: "blur" }],
 		trainingRequire: [{ required: true, message: "训练要求不能为空", trigger: "blur" }],
 		trainingExplain: [{ required: true, message: "训练说明不能为空", trigger: "blur" }],
 		coverSrc: [{ required: true, message: "封面不能为空", trigger: "blur" }],
 		uploadWay: [{ required: true, message: "上传方式不能为空", trigger: "blur" }],
 		softwareBrand: [{ required: true, message: "发布终端不能为空", trigger: "blur" }],
+		stage:[{required: true, message: "教育阶段不能为空", trigger: "blur" }],
 		orgNature: [{ required: true, message: "单位性质不能为空", trigger: "blur" }],
+		fileName:[{required: true, message: "文件名称不能为空", trigger: "blur" }]
 	}
 	const upload=reactive({
 		// 设置上传的请求头部
@@ -307,6 +311,7 @@
 		// 上传的地址
 		url: import.meta.env.VITE_APP_BASE_API + "/file/upload"
 	})
+	const addDrawerRef=ref({})
 	const videoCurrentTime=ref(0)
 	const openInfo=ref(false)
 	const InfoSource=ref("content")
@@ -325,6 +330,11 @@
 		reset();
 		open.value=false;
 	}
+	const scrollToTop=()=>{
+		console.log(proxy,"7777",window)
+		//proxy.$refs.addDrawerRef.value.fullscreen=true
+	}
+	
 	const orgNatureChange=(val)=>{
 		orgNatureArr.value=val
 	}
@@ -333,13 +343,11 @@
 		  getListFun();
 	}
 	const resetQuery=()=>{
-		//queryParams.value.params={
-			queryParams.value.beginTime=undefined
-			queryParams.value.endTime=undefined
-		//}
 		  pickerVal.value=''
 		  proxy.resetForm("queryFormRef");
 		  queryParams.value.pageNum = 1;
+		  queryParams.value.beginTime=null
+		  queryParams.value.endTime=null
 		  getListFun();
 	}
 	const videoId=ref()
@@ -365,19 +373,20 @@
 		if(val==2){
 			btnTitle.value='选择视频文件'
 		}
+		addform.value.fileName=''
 	}
 	//时间选择监听
 	const pickerChange=(val)=>{
 		if(val){
-			queryParams.value.params={
-				beginTime:val[0],
-				endTime:val[1]
-			}
+			//queryParams.value.params={
+			queryParams.value.beginTime=val[0]
+			queryParams.value.endTime=val[1]
+			//}
 		}else{
-			queryParams.value.params={
-				beginTime:undefined,
-				endTime:undefined
-			}
+			//queryParams.value.params={
+			queryParams.value.beginTime=undefined
+			queryParams.value.endTime=undefined
+			//}
 		}
 		
 	}
@@ -404,7 +413,7 @@
 	//置顶
 	const handleSetTop=(e)=>{
 		let status=e.status||'';
-		if(status=='0'){
+		if(status=='1'){
 			proxy.$modal.msgError("请先启用再置顶！");
 			return
 		}
@@ -439,7 +448,7 @@
 	//删除
 	const handleDelete=(e)=>{
 		let rowId=e.id
-		proxy.$modal.confirm('确认删除此科普？').then(function () {
+		proxy.$modal.confirm('确认删除此心理训练？').then(function () {
 		  return deleteData(rowId)
 		}).then(() => {
 		  getListFun();
@@ -457,6 +466,7 @@
 	//编辑
 	const handleUpdate=(e)=>{
 		reset()
+		title.value="编辑训练"
 		let rowId=e.id
 		getInfo(rowId).then(res=>{
 			console.log(res,"rrr")
@@ -496,21 +506,21 @@
 		reset();
 	}
 	const submitForm=()=>{
-		console.log(addform.value,"ppppp")
 		if(addform.value.text){
 			addform.value.text=addform.value.text.replace(/\"/g, "'");
 			addform.value.text=addform.value.text.replace(/\t/g,"&nbsp;&nbsp;&nbsp;&nbsp;");
 		}
 		proxy.$refs['addformRef'].validate(valid=>{
-			addform.value.labelIds=addform.value.labelIds.toString();
-			addform.value.orgNature=addform.value.orgNature.toString();
-			addform.value.softwareBrand=addform.value.softwareBrand.toString();
-			addform.value.moodRecord=addform.value.moodRecord?'0':'1'
-			addform.value.feelRecord=addform.value.feelRecord?'0':'1'
-			if(addform.value.uploadWay=='1'||addform.value.uploadWay=="2"){
-				addform.value.url=videoId.value;
+			if (valid) {
+				addform.value.labelIds=addform.value.labelIds.toString();
+				addform.value.orgNature=addform.value.orgNature.toString();
+				addform.value.softwareBrand=addform.value.softwareBrand.toString();
+				addform.value.moodRecord=addform.value.moodRecord?'0':'1'
+				addform.value.feelRecord=addform.value.feelRecord?'0':'1'
+				if(addform.value.uploadWay=='1'||addform.value.uploadWay=="2"){
+					addform.value.url=videoId.value;
+				}
 			}
-			
 			console.log(addform.value)
 			if(addform.value.id){//修改编辑
 				editData(addform.value).then(res=>{
@@ -535,7 +545,7 @@
 			trainingRequire:undefined,// 训练要求
 			trainingExplain:undefined,// 训练说明
 			labelIds:undefined,// 标签ID多个用，分隔
-			type:undefined,// 类型 0 内容型训练、1流程性训练
+			type:'0',// 类型 0 内容型训练、1流程性训练
 			uploadWay:undefined,// 上传方式 0 文章、1音频、2视频
 			coverSrc:undefined,// 封面图片
 			softwareBrand:undefined,// 终端类型，多个以，分隔
