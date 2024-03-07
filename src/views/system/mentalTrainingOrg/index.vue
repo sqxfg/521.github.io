@@ -136,8 +136,8 @@
 		<!-- 添加弹窗 -->
 		 <el-drawer :title="title" v-model="open" @close="handleClose"  size="92vw" modal-class="custom-drawer-modal">
 			 <el-form ref="addformRef" :model="addform">
-				 <el-form-item prop="labelId" >
-				 	<el-select v-model="queryParams.labelId"  placeholder="请选择标签">
+				 <el-form-item prop="labelId">
+				 	<el-select style="width:350px;" @change="handleSelectChange" @blur="handleSelectBlur" v-model="queryParams.labelId" :multiple="true"  placeholder="请选择标签">
 				 		<el-option v-for="item in labelList" :key="item.labelId" :label="item.name"
 				 			:value="item.labelId" />
 				 	</el-select>
@@ -242,20 +242,29 @@
 	//时间选择监听
 	const pickerChange=(val)=>{
 		if(val){
-			queryParams.value.params={
-				beginTime:val[0],
-				endTime:val[1]
-			}
+			//queryParams.value.params={
+			queryParams.value.beginTime=val[0]
+			queryParams.value.endTime=val[1]
+			//}
 		}else{
-			queryParams.value.params={
-				beginTime:undefined,
-				endTime:undefined
-			}
+			//queryParams.value.params={
+			queryParams.value.beginTime=undefined
+			queryParams.value.endTime=undefined
+			//}
 		}
 		
 	}
 	const getRowKeys=(row)=>{
 		return row.id
+	}
+	const handleSelectChange=(e)=>{
+		
+		addform.value.labelSelectIds=e.toString()
+		console.log(addform.value,"ererer")
+		getAddTableList()
+	}
+	const handleSelectBlur=(e)=>{
+		
 	}
 	//关闭详情
 	const handleInfoClose=()=>{
