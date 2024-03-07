@@ -101,7 +101,7 @@
 			        		 popper-style="text-align:center;min-width:90px;">
 			        		<template #default>
 			        			<div class="custom-btn-more-div">
-			        				<el-button  type='primary' link v-hasPermi="['system:mentalTrainingOrg:cancelTop']" v-if="scope.row.top=='1'" @click="handleSetTop(scope.row)">取消置顶</el-button>
+			        				<el-button  type='primary' link v-hasPermi="['system:mentalTrainingOrg:setTop']" v-if="scope.row.top=='1'" @click="handleSetTop(scope.row)">取消置顶</el-button>
 			        				<el-button  type='primary' link v-hasPermi="['system:mentalTrainingOrg:setTop']" v-else @click="handleSetTop(scope.row)">置顶</el-button>
 			        			</div>
 								<div class="custom-btn-more-div">
@@ -109,7 +109,7 @@
 									<el-button  type='primary' link v-hasPermi="['system:mentalTrainingOrg:setStatus']" v-else @click="handleStatus(scope.row)">上架</el-button>
 								</div>
 			        			<div class="custom-btn-more-div">
-			        				<el-button link type="primary"  v-hasPermi="['system:mentalTrainingOrg:remove']" v-if="scope.row.status!='0'" @click="handleDelete(scope.row)">删除</el-button>
+			        				<el-button link type="primary"  v-hasPermi="['system:mentalTrainingOrg:remove']" v-if="scope.row.status!='1'" @click="handleDelete(scope.row)">删除</el-button>
 			        			</div>
 			        		</template>
 			        		<template #reference>
@@ -224,7 +224,7 @@
 		title: undefined,
 		uploadWay: undefined,//上传方式 0 文章、1音频、2视频
 		type:undefined,// 类型 0 内容型训练、1流程性训练
-		status:undefined,// 状态(0，启用,1，禁用）
+		status:undefined,// 状态(状态(0，未上架,1，上架中2，已下架））
 		labelId:undefined,
 		softwareBrand:undefined,//终端类型
 		top:undefined,//置顶(1,是 0,否）
@@ -234,7 +234,7 @@
 	const addform=ref({
 		pageNum:1,
 		pageSize:10,
-		labelSelectIds:'',// 单位心理训练ID
+		labels:'',// 单位心理训练ID
 		orgId:getStorage("orgId"),// 单位ID
 		orgNature:getStorage("orgNature"),
 		stage:getStorage("stage")?getStorage("stage"):''
@@ -259,7 +259,7 @@
 	}
 	const handleSelectChange=(e)=>{
 		
-		addform.value.labelSelectIds=e.toString()
+		addform.value.labels=e.toString()
 		console.log(addform.value,"ererer")
 		getAddTableList()
 	}
