@@ -1,6 +1,6 @@
 <template>
 	<div class="app-container">
-		<div class="noData" v-if="total<=0"><!--   -->
+		<!-- <div class="noData" v-if="totalStatus">
 			<div class="noDataview"> 
 				<el-image class="el-image" :src="nodataUrl"></el-image>
 			</div>
@@ -11,8 +11,8 @@
 				所有训练活动均由平台添加，所有服务客户可引用平台添加的所有训练活动进行使用客户自己暂无添加训练的任何权限，后续开放式将会以公告的方式通知到您~
 			</div>
 			<el-button class="el-button-add" type="primary" plain @click="handleAddFun" >添加训练</el-button>
-		</div>
-		<div class="dataview" v-else>
+		</div> -->
+		<div class="dataview" >
 			<el-form :model="queryParams" ref="queryFormRef" :inline="true" v-show="showSearch" label-width="68px"  @submit.native.prevent>
 				<el-form-item  prop="title">
 					<el-input v-model="queryParams.title" placeholder="请输入标题" clearable 
@@ -216,6 +216,7 @@
 	const checkedList=ref([])
 	const videoCurrentTime=ref(0)
 	const showSearch=ref(true)
+	const totalStatus=ref(false)
 	/* 获取量表标签 */
 	const labelList=ref([])
 	const queryParams=ref({
@@ -323,7 +324,9 @@
 	//搜索
 	const handleQuery=()=>{
 		queryParams.value.pageNum = 1;
+		
 		getListFun();
+		totalStatus.value=false;
 	}
 	//重置
 	const resetQuery=()=>{
@@ -376,8 +379,8 @@
 	const handleDelete=(e)=>{
 		let status=e.status||'';
 		let id=e.id || ''
-		if(status=='0'){
-			proxy.$modal.msgError("请先上架再置顶！");
+		if(status=='1'){
+			proxy.$modal.msgError("请先下架架再删除！");
 			return
 		}
 		proxy.$modal.confirm("确定要删除该条训练吗？").then(function () {
@@ -408,6 +411,7 @@
 			})
 			addTableList.value=res.rows;
 			addTotal.value=res.total;
+			
 		})
 	}
 	getAddTableList()
@@ -422,6 +426,11 @@
 				}
 			})
 			total.value=res.total;
+			if(res.rows.length){
+				totalStatus.value=false;
+			}else{
+				totalStatus.value=true;
+			}
 		})
 	}
 	getListFun()
