@@ -6,10 +6,10 @@
 					青少年心理测评活动报告
 				</div>
 				<el-form class="_form information " label-position="left">
-					<el-form-item prop="userName" :label="item  " v-for="item of informationArr"
+					<el-form-item prop="userName" :label="item.label  " v-for="item of informationArr"
 						class="form_item_content">
 						<div class="item_content">
-							7777
+							{{item.value}}
 						</div>
 					</el-form-item>
 				</el-form>
@@ -235,6 +235,13 @@
 </template>
 
 <script>
+	import {
+		getWebGroupData,
+		getWebSeparateData
+	} from "@/api/system/orgTesttask";
+	import {
+		getTenantName
+	} from '@/utils/auth'
 	export default {
 		data() {
 			return {
@@ -264,10 +271,13 @@
 				],
 
 				informationArr: [
-					"测评负责人 :", "测评名称 :", "组织 :", "姓名 :", "测评用时 :", "年龄 :", "测评时间 :", "性别 :", "报告生成时间 :",
+
 				],
-
-
+				templates: "",
+				taskId: "",
+				visitorId: "",
+				scaleData: "",
+				factorData: ""
 
 			}
 		},
@@ -291,8 +301,57 @@
 						};
 					}
 				}
+			},
+			getReport() {
+				this.taskId = this.$route.query.taskId
+				this.visitorId = this.$route.query.visitorId
+
+				let data = {
+					taskId: this.taskId,
+					tenantName: getTenantName(),
+					visitorId: this.visitorId
+				}
+				getWebGroupData(data).then(res => {
+					console.log(res, "？？");
+					this.scaleData = res.scaleData
+					this.factorData = res.factorData
+					this.templates = res.templates
+				})
+
+				this.informationArr = [{
+					label: "测评负责人 :",
+					value: this.templates.contactName
+				}, {
+					label: "组织 :",
+					value: this.templates.strName
+				}, , {
+					label: "测评名称 :",
+					value: this.templates.strName
+				}, {
+					label: "姓名 :",
+					value: this.templates.visitorName
+				}, {
+					label: "测评用时 :",
+					value: this.templates.testTime
+				}, {
+					label: "年龄  :",
+					value: this.templates.age
+				}, {
+					label: "测评时间 :",
+					value: this.templates.taskStartAndEndTime
+				}, {
+					label: "性别 :",
+					value: this.templates.sex
+				}, {
+					label: "报告生成时间 :",
+					value: this.templates.taskCreateTime
+				}]
 			}
+
 		},
+		mounted() {
+			this.getReport()
+		}
 	}
 </script>
 

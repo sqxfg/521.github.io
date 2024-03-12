@@ -1,4 +1,14 @@
 import request from '@/utils/request'
+
+
+// 补测
+export function repairTask(data) {
+	return request({
+		url: '/testtask/testtask/repair',
+		method: 'POST',
+		data: data
+	})
+}
 //个体报告
 export function getWebSeparateData(data) {
 	return request({

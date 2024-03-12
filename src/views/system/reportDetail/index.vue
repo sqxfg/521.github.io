@@ -159,7 +159,7 @@
 			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<repairTest :showRepairTest="showRepairTest" :validNum="validNum" :unfinishedNum="unfinishedNum"></repairTest>
+		<repairTest :showRepairTest="showRepairTest" :validNum="validNum" :unfinishedNum="unfinishedNum" :taskId="queryParams.taskId"></repairTest>
 		<AgainReferral :rightDrawer="rightDrawer" :type="type" :isBatch="isBatch" :tableCheckedVal="tableCheckedVal">
 		</AgainReferral>
 	</div>
@@ -173,6 +173,7 @@
 	} from "@/utils/auth"
 	import {
 		taskTesterList,
+		
 	} from "@/api/system/orgTesttask";
 	import {
 		getData,

@@ -311,7 +311,12 @@
 			},
 		},
 		mounted() {
-
+			let array = [{key: 'apple', value: 1}, {key: 'banana', value: 2}, {key: 'orange', value: 3}];
+			let obj = array.reduce((acc, {key, value}) => {
+				console.log(acc, key,value)
+			  acc[key] = value; // 或者使用其他适当的值
+			  return acc;
+			}, {});
 			this.getList()
 			let data = {
 				typeKey: "org_members",
