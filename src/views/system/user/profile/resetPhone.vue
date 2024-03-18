@@ -50,7 +50,7 @@
 			default: null
 		}
 	})
-	const sliderWidth=ref(350)
+	const sliderWidth=ref(350);
 	const {proxy} = getCurrentInstance();
 	const {openResetPhone}=toRefs(props);
 	const emit= defineEmits(['update:openResetPhone'])
