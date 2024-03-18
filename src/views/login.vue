@@ -61,7 +61,7 @@
 								</el-input>
 							</el-form-item>
 							<el-form-item>
-								<slider-vfc @statu="slide" />
+								<slider-vfc @statu="slide" :width="sliderWidth"/>
 							</el-form-item>
 							<el-form-item>
 								<div class="agreeDiv">
