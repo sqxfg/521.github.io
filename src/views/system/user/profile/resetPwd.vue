@@ -63,6 +63,9 @@ function submit() {
     if (valid) {
       updateUserPwd(user.oldPassword, user.newPassword).then(response => {
         proxy.$modal.msgSuccess("修改成功");
+		setTimeout(()=>{
+			emit('update:pwDialog',false) 
+		},1000)
       });
     }
   });
