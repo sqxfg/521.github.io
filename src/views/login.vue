@@ -24,7 +24,7 @@
 								<el-input class="phone-ipt" v-model="loginFormMobile.code" type="text" size="large"
 									style="width: calc(100% - 100px);" auto-complete="off" placeholder="请输入验证码">
 								</el-input>
-								<el-button @click="getCodeFun" class="codeBtn">{{btnCodeText}}</el-button>
+								<el-button @click="getCodeFun" class="codeBtn" :disabled="disabledBtn">{{btnCodeText}}</el-button>
 							</el-form-item>
 							<el-form-item>
 								<div class="agreeDiv">
@@ -139,6 +139,7 @@
 	//验证状态
 	const isPassing = ref(false)
 	const btnCodeText = ref("获取验证码")
+	const disabledBtn = ref(false)
 	const loginFormMobile = ref({
 		phonenumber: "",
 		username: '',
@@ -221,8 +222,10 @@
 				btnCodeText.value = "已发送"
 				const timer = setInterval(() => {
 					if (countDown > 0) {
+						disabledBtn.value=true
 						btnCodeText.value = `${countDown}s 后重试`;
 					} else {
+						disabledBtn.value=false
 						btnCodeText.value = '获取验证码';
 						clearInterval(timer);
 					}
