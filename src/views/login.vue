@@ -18,7 +18,7 @@
 								</el-input>
 							</el-form-item>
 							<el-form-item>
-								<slider-vfc @statu="slide" />
+								<slider-vfc @statu="slide"  :width="sliderWidth"/>
 							</el-form-item>
 							<el-form-item>
 								<el-input class="phone-ipt" v-model="loginFormMobile.code" type="text" size="large"
@@ -132,7 +132,7 @@
 	const phoneCodeVal = "+86"
 	const userStore = useUserStore()
 	const router = useRouter();
-	
+	const sliderWidth=ref(450)
 	const activeName = ref('first')
 	const checked0 = ref(false)
 	const showDialog = ref(false) //模态框显示状态
@@ -145,7 +145,6 @@
 		code: "",
 		uuid: ""
 	});
-
 	const loginForm = ref({
 		username: "admin",
 		password: "admin123",
@@ -153,6 +152,7 @@
 		code: "",
 		uuid: ""
 	});
+	
 	const loginRulesMobile = {
 		phonenumber: [{
 			validator: isMobilePhone,
@@ -206,7 +206,7 @@
 				if (vfcStatu.statu === 'success') {
 					console.log('验证成功')
 					isPassing.value = true;
-				} else if (vfcStatu.statu === 'tail') {
+				} else if (vfcStatu.statu === 'fail') {
 					isPassing.value = false;
 					console.log('验证失败')
 				}
