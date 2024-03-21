@@ -59,3 +59,10 @@ export function getAddTable(query) {
     params: query
   })
 }
+/* 详情页面数据echarts */
+export function getEchartsData(id,type,orgId){
+	return request({
+		url:'/system/mentalTrainingOrg/stats/'+id+'/'+type+'/'+orgId,
+		method:"get"
+	})
+}

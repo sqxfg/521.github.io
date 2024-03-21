@@ -54,3 +54,26 @@ export function selectLabelList(orgId){
 		method:'get'
 	})
 }
+/* 详情页面数据echarts */
+export function getEchartsData(id,type){
+	return request({
+		url:'/system/training/stats/'+id+'/'+type,
+		method:"get"
+	})
+}
+/* 详情页 table 列表数据  引用单位   /mentalTrainingOrg/orgList   */
+export function getTableOrgList(query){
+	return request({
+		url:'/system/mentalTrainingOrg/orgList',
+		method:"get",
+		params:query
+	})
+}
+/* 详情页 table 列表数据  训练人数   /mentalTrainingOrg/orgList   */
+export function getTableTainnerList(query){
+	return request({
+		url:'/system/mentalTrainingVisitorRecord/trainingList',
+		method:"get",
+		params:query
+	})
+}
