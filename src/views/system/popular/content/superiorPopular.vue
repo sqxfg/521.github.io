@@ -117,7 +117,7 @@
 	import {getPopularList,addPopularContent,popularDelete,popularGrounding,getPopularInfo,editPopular,popularSelectLabelList,
 		popularOffShelf,popularCancelTop,popularSetTop} from "@/api/system/popularScience"
 	import popularInfo from "./popularInfo.vue"
-	import { getToken } from "@/utils/auth";
+	import { getToken,getStorage } from "@/utils/auth";
 	import Editor from "@/components/Editor"
 	import uploadALY from "@/components/uploadALY"
 	import variables from '@/assets/styles/variables.module.scss'
@@ -126,7 +126,12 @@
 	})
 	console.log(barWidth,"barWidth")
 	const { proxy } = getCurrentInstance();
-	const {popular_science_type,sys_software_brand,org_nature}=proxy.useDict("popular_science_type","sys_software_brand","org_nature")
+	const {popular_science_type,
+		sys_software_brand,
+		org_nature,
+		sys_popular_science_status,
+		popular_science_top
+	}=proxy.useDict("sys_popular_science_status","popular_science_type","sys_software_brand","org_nature","popular_science_top")
 	const queryParams=ref({
 		pageNum: 1,
 		pageSize: 10,
@@ -140,6 +145,7 @@
 		orgId:undefined,//单位ID
 		params:{beginTime:undefined,endTime:undefined},//{beginTime:发布开始时间，endTime：发布结束时间}
 	})
+	const pickerVal = ref('')
 	const InfoSource=ref("content")
 	const tableRowId=ref()
 	const openInfo=ref(false)

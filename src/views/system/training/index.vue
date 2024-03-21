@@ -237,7 +237,7 @@
 		 </el-drawer>
 		 <!-- 详情 -->
 		 <el-drawer title="训练详情" v-model="openInfo" @close="handleClose" size="92vw" modal-class="custom-drawer-modal custom-drawer-modal1">
-		 	<info v-model:RowId="tableRowId" v-model:Open="infoOpen" v-model:videoCurrentTime="videoCurrentTime" v-model:source="InfoSource"></info>
+		 	<info v-model:RowId="tableRowId"  v-model:videoCurrentTime="videoCurrentTime" v-model:source="InfoSource"></info>
 		 </el-drawer>
 	</div>
 </template>
@@ -248,6 +248,7 @@
 	import {getStorage,getToken} from '@/utils/auth'
 	import Editor from "@/components/Editor"
 	import uploadALY from "@/components/uploadALY"
+import { nextTick } from "vue"
 	const { proxy } = getCurrentInstance();
 	const {
 		sys_file_type,
@@ -275,7 +276,6 @@
 	const addform=ref({
 		id:undefined,
 		title:undefined, //标题
-		fileName:undefined,//文件名（只有音视频上传时才有）
 		trainingRequire:undefined,// 训练要求
 		trainingExplain:undefined,// 训练说明
 		labelIds:undefined,// 标签ID多个用，分隔
@@ -287,7 +287,7 @@
 		stage:undefined,// 教育阶段
 		moodRecord:undefined,// 心情记录 0开启1关闭
 		feelRecord:undefined,// 感受记录 0开启1关闭
-		url:undefined,// 音视频路径
+		url:null,// 音视频路径
 		text:undefined,// 文章内容
 		fileName:undefined,//文件名（只有音视频上传时才有）
 	})
@@ -362,6 +362,7 @@
 		console.log(addform.value,"ooooo")
 	}
 	const handleAddFun=()=>{
+		title.value="添加训练"
 		reset()
 		open.value=true;
 	}
@@ -459,6 +460,7 @@
 	const handleLook=(e)=>{
 		openInfo.value=true
 		tableRowId.value=e.id
+		//proxy.$router.push({ path: "traininginfo" });
 	}
 	const handleCloseInfo=()=>{
 		openInfo.value=false
@@ -470,72 +472,74 @@
 		let rowId=e.id
 		getInfo(rowId).then(res=>{
 			console.log(res,"rrr")
-			let labelIdStr=res.data.labelIds;
-			let orgNatureStr=res.data.orgNature
-			addform.value=res.data
-			if(labelIdStr){
-				addform.value.labelIds=labelIdStr.split(",")
+			let labelIdarr=[]
+			let orgNatureArr=[]
+			let softwareBrandArr=[]
+			if(res.data.labelIds){
+				res.data.labelIds=res.data.labelIds.split(",")
 			}
-			if(orgNatureStr){
-				addform.value.orgNature=orgNatureStr.split(",")
+			if(res.data.orgNature){
+				res.data.orgNature=res.data.orgNature.split(",")
 			}
 			if(res.data.softwareBrand){
-				addform.value.softwareBrand=res.data.softwareBrand.split(",")
-			}
-			if(res.data.url){
-				addform.value.url=res.data.url
+				res.data.softwareBrand=res.data.softwareBrand.split(",")
 			}
 			if(res.data.text){
 				res.data.text=res.data.text.replace(/#image/g, 'data:image')
 			}
-			addform.value.moodRecord=res.data.moodRecord =='0'?true:false;
-			addform.value.feelRecord =res.data.feelRecord=='0'?true:false;
+			console.log(addform.value,"addform.value")
+			res.data.moodRecord =res.data.moodRecord =='0'?true:false;
+			res.data.feelRecord =res.data.feelRecord=='0'?true:false;
 			open.value=true;
 			addform.value.id=rowId
-			addform.value.id=rowId
-			if(addform.value.type=="1"){
+			addform.value=res.data
+			if(addform.value.uploadWay=="1"){
 				btnTitle.value="选择音频文件"
 			}
-			if(addform.value.type=="2"){
+			if(addform.value.uploadWay=="2"){
 				btnTitle.value="选择视频文件"
 			}
+			
 		})
+		
 	}
 	const cancel=() =>{
 		open.value = false;
 		reset();
 	}
 	const submitForm=()=>{
+		console.log(addform.value,"33333333")
 		if(addform.value.text){
 			addform.value.text=addform.value.text.replace(/\"/g, "'");
 			addform.value.text=addform.value.text.replace(/\t/g,"&nbsp;&nbsp;&nbsp;&nbsp;");
 		}
 		proxy.$refs['addformRef'].validate(valid=>{
 			if (valid) {
-				addform.value.labelIds=addform.value.labelIds.toString();
+				 addform.value.labelIds=addform.value.labelIds.toString();
 				addform.value.orgNature=addform.value.orgNature.toString();
 				addform.value.softwareBrand=addform.value.softwareBrand.toString();
 				addform.value.moodRecord=addform.value.moodRecord?'0':'1'
-				addform.value.feelRecord=addform.value.feelRecord?'0':'1'
-				if(addform.value.uploadWay=='1'||addform.value.uploadWay=="2"){
+				addform.value.feelRecord=addform.value.feelRecord?'0':'1' 
+				/* if(addform.value.uploadWay=='1'||addform.value.uploadWay=="2"){
 					addform.value.url=videoId.value;
-				}
+				} */
+				if(addform.value.id){//修改编辑
+				console.log(addform.value)
+					editData(addform.value).then(res=>{
+						proxy.$modal.msgSuccess("修改成功");
+						open.value = false;
+						getListFun();
+					})
+					
+				}else{//添加
+					addData(addform.value).then(res=>{
+						proxy.$modal.msgSuccess("添加成功");
+						open.value = false;
+						getListFun();
+					})
+				}	
 			}
-			console.log(addform.value)
-			if(addform.value.id){//修改编辑
-				editData(addform.value).then(res=>{
-					proxy.$modal.msgSuccess("修改成功");
-					open.value = false;
-					getListFun();
-				})
-				
-			}else{//添加
-				addData(addform.value).then(res=>{
-					proxy.$modal.msgSuccess("添加成功");
-					open.value = false;
-					getListFun();
-				})
-			}	
+			
 		})
 	}
 	const reset=()=>{

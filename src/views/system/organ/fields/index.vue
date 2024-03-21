@@ -139,6 +139,7 @@
 	const { proxy } = getCurrentInstance();
 	const {control_type}=proxy.useDict("control_type")
 	const queryParams=ref({
+		hostId:getStorage("orgId"),
 		pageNum: 1,
 		pageSize: 10,
 		name: undefined,

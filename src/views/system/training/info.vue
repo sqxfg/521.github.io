@@ -1,5 +1,6 @@
 <template>
 	<div class="popularinfo" style="width:$base-leaderbar-width;">
+		<div class="infoTip">基本信息</div>
 		<el-descriptions
 		    :column="1"
 		    :size="size"
@@ -47,15 +48,73 @@
 			</template>
 			
 		</el-descriptions>
+		<div class="infoTip">数据信息</div>
+		<div class="dataType">
+			<div class="dataTypeItem" @click="handleDataType(1)">
+				<span>引用单位：</span><span class="dataNum">{{orgNum}}</span>
+			</div>
+			<div class="dataTypeItem" @click="handleDataType(2)">
+				<span>总训练人数：</span><span class="dataNum">{{trainnerNum}}</span>
+			</div>
+		</div>
+		<div class="tabList">
+			<div style="color: #333;">青少年心理训练动态图</div>	
+			<div @click="tabClick(i)" v-for="(item,i) in tabList" :key="i">{{item}}</div>
+		</div>
+		<v-chart class="chart" v-if="echartY.length" :option="optionData" autoresize />
+		<el-dialog
+		    v-model="DialogVisible"
+		    :title="dialogTitle"
+		    width="50vw"
+		    destroy-on-close
+		    left
+			@close="dialogClose"
+		  >
+		    <div >
+				<el-form :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px"  @submit.native.prevent>
+					<el-form-item  prop="orgName">
+						<el-input v-model="queryParams.keyword" placeholder="请输入标题" clearable 
+							@keyup.enter="handleQuery" @clear="handleIptClear"  style="width: 200px"/>
+					</el-form-item>
+					<el-form-item prop="sex" v-if="dataTypeIndex==2">
+						<el-select v-model="queryParams.sex"  placeholder="请选择标签" :clearable="true"
+						 @clear="handleSelectClear" @change="handleSelectChange">
+							<el-option v-for="item in sys_user_sex" :key="item.value" :label="item.label"
+								:value="item.value" />
+						</el-select>
+					</el-form-item>
+				</el-form>	
+				<el-table :data="tableList" style="width: 100%" v-if="dataTypeIndex==1">
+					 <el-table-column type="index" width="50" align="center" label="序号"/>
+					 <el-table-column prop="orgName" align="center" label="单位名称" />
+					 <el-table-column prop="userName" align="center" label="账号" />
+				</el-table>
+				<el-table :data="tableList" style="width: 100%" v-if="dataTypeIndex==2">
+					 <el-table-column type="index" width="50" align="center" label="序号"/>
+					 <el-table-column prop="name" align="center" label="姓名" />
+					 <el-table-column prop="sexLabel" align="center" label="性别" />
+					 <el-table-column prop="orgName" align="center" label="单位名称" />
+					 <el-table-column prop="loginName" align="center" label="账号" />
+				</el-table>
+		    </div>
+			<template #footer>
+				<div class="dialog-footer" style="display: flex;justify-content: center;">
+					<el-button  type="primary" @click="DialogVisible = false">知道了</el-button>
+				</div>
+			</template>
+		  </el-dialog>
 	</div>
 </template>
 
 <script setup >
-import {getInfo} from "@/api/system/mentalTraining" 
+import {getInfo,getEchartsData,getTableOrgList,getTableTainnerList} from "@/api/system/mentalTraining" 
+import {getStorage,getToken} from '@/utils/auth'
 import { toRefs } from '@vueuse/core';
+import { onMounted } from "vue";
 const { proxy } = getCurrentInstance();
 const emit=defineEmits();
-const {sys_mental_training_type}=proxy.useDict("sys_mental_training_type")
+const {sys_mental_training_type,sys_user_sex}=proxy.useDict("sys_mental_training_type","sys_user_sex")
+console.log(sys_user_sex)
 import { watchEffect } from "vue";
 	const size = ref('')
 		const blockMargin = computed(() => {
@@ -69,23 +128,83 @@ import { watchEffect } from "vue";
 		fontSize: marginMap[size.value] || marginMap.default,
 	  }
 	})
-	let base64="aHR0cHM6Ly9kdHhsLm9zcy1jbi1xaW5nZGFvLmFsaXl1bmNzLmNvbS8yMDIzLzExLzE3L+W+ruS/oeWbvueJh18yMDIzMTAyNjE0NTIyN18yMDIzMTExNzA4NTQxN0EwMDIucG5n"
-	let yyyy='data:image/png;base64,'+base64
+	const queryParams=ref({
+		orgName:'',// 单位名称
+		mentalTrainingId:'',// 心理训练ID
+		keyword:'',// 搜索关键字
+		sex:'',// 性别
+		orgId:'',// 单位ID（平台端不传）
+	})
+	const tabList=ref(["七天","15天","一个月","半年","一年"])
+	const dialogTitle=ref("")
+	const dataTypeIndex=ref(0)
+	const DialogVisible=ref(false);
+	const echartX=ref([]);
+	const echartY=ref([]);
+	const orgNum=ref(0)
+	const trainnerNum=ref(0)
 	const srcList =ref([]) 
 	const info=ref({})
 	const props=defineProps({
-		Open:Boolean,
 		RowId:String,
 		source:String,
 		videoCurrentTime:Number
 	})
+	const tableList=ref([]);
 	const timer=ref({})
 	const videoProcessTime=ref(0);
-	const {RowId,source,Open,videoCurrentTime} = toRefs(props)
+	const {RowId,source,videoCurrentTime} = toRefs(props);
+	const typeVal=ref(0)// 0七天 1 半个月 2 一个月 3 半年 4 一年
+	function handleDataType(e){
+		console.log(e,"erere")
+		if(e==1){
+			dialogTitle.value=`引用单位 ${orgNum.value} 个`
+		}else{
+			dialogTitle.value=`训练总人数${trainnerNum.value}人`
+		}
+		dataTypeIndex.value=e;
+		DialogVisible.value=true;
+		getTableList()
+	}
+	function tabClick(i){
+		typeVal.value=i;
+		getData();
+	}
+	function getTableList(){
+		if(dataTypeIndex.value==1){
+			console.log(queryParams.value)
+			getTableOrgList(queryParams.value).then(res=>{
+				tableList.value=res.rows;
+			})
+		}else{
+			getTableTainnerList(queryParams.value).then(res=>{
+				tableList.value=res.rows;
+			})
+		}
+	}
+	function dialogClose(){
+		queryParams.value.keyword='';
+		queryParams.value.sex='';
+	}
+	function handleQuery(){
+		console.log(queryParams.value)
+		getTableList()
+	}
+	function handleIptClear(){
+		getTableList()
+	}
+	function handleSelectClear(){
+		getTableList()
+	}
+	function handleSelectChange(){
+		getTableList()
+	}
+	
 	const getInfoFun=()=>{
 		info.value=''
 		getInfo(RowId.value).then(res=>{
 			info.value=res.data
+			queryParams.value.mentalTrainingId=res.data.id;
 			//options.value.src=res.data.url
 			srcList.value=[]
 			srcList.value.push(res.data.coverSrc)
@@ -99,6 +218,44 @@ import { watchEffect } from "vue";
 			//info.value.text=texts
 		})
 	}
+	const optionData=ref({
+		/* title:{
+			text:'青少年心理训练动态图'
+		}, */
+		legend: {
+		    data: ['训练人数'],
+			show:false
+		  },
+		tooltip: {
+		    trigger: 'axis'
+		},
+		xAxis:{
+			type:'category',
+			data:[]//echartX
+		},
+		yAxis:{
+			type:'value'
+		},
+		series:[{
+			  name: '训练人数',
+			type:'line',
+			 smooth: true,
+			data:[]//echartY
+		}]
+	})
+	
+	const getData=()=>{
+		getEchartsData(RowId.value,typeVal.value).then(res=>{
+			console.log(res)
+			orgNum.value=res.data.orgNum;
+			trainnerNum.value=res.data.participants;
+			optionData.value.xAxis.data=res.data.date
+			optionData.value.series[0].data=res.data.data
+			//echartX.value=res.data.date;
+			echartY.value=res.data.data;
+		})
+	}
+	getData()
 	const playHandle=(e)=>{
 		//setIntervalFun()
 	}
@@ -122,6 +279,7 @@ import { watchEffect } from "vue";
 		if(source.value=="content"){
 			getInfoFun()
 		}
+		getData()
 		
 	})
 </script>
@@ -137,13 +295,50 @@ import { watchEffect } from "vue";
 			width: 50%;
 		}
 	}
-	
+	.el-scrollbar__wrap{
+		max-height: 60vh!important;
+		overflow-y: auto;
+	}
+	.infoTip{
+		font-size: 16px;
+		font-weight: 800;
+		color: #333;
+	}
+	.tabList{
+		display: flex;
+		width: 50vw;
+		justify-content: center;
+		margin-top: 30px;
+		div{
+			color: #008DFF;
+			padding: 0 15px;
+			cursor: pointer;
+		}
+	}
+	.chart{
+		width: 50vw;
+		height: 400px;
+	}
+	.dataType{
+		display: flex;
+		color: #555;
+		margin-top: 30px;
+		.dataNum{
+			color: #008DFF;
+			cursor: pointer;
+		}
+		.dataTypeItem:last-child{
+			margin-left: 40px;
+		}
+		
+	}
 </style>
 <style scoped>
 	
 .el-descriptions {
   margin-top: 20px;
 }
+
 .intriduce{
 	width: 80vw;
 	display: flex;

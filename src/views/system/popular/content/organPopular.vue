@@ -327,6 +327,7 @@
 		if(val==2){
 			btnTitle.value='选择视频文件'
 		}
+		addform.value.fileName=''
 	}
 	const switchChange=(val)=>{}
 	const reset=()=>{
@@ -369,6 +370,7 @@
 	}
 	//编辑
 	const handleUpdate=(e)=>{
+		title.value="编辑科普内容";
 		reset()
 		let rowId=e.id
 		getPopularInfo(rowId).then(res=>{
@@ -486,6 +488,7 @@
 		  getList();
 	}
 	const handleAddFun=()=>{
+		title.value="添加科普内容";
 		reset()
 		open.value=true;
 	}
