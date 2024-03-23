@@ -139,11 +139,11 @@
 			handleLook(row) {
 				const tableId = row.id;
 				this.$router.push({
-					path: "scaleInfoIndex",
+					path: "/scale/scaleInfo",
 					query: {
 						pageNum: this.queryParams.pageNum,
 						id: tableId,
-						type: 'createTask'
+						isCreateTask:"1",
 					}
 				});
 			},
