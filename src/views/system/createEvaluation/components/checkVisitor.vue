@@ -21,7 +21,7 @@
 						</div>
 					</el-tab-pane>
 					<el-tab-pane label="按人员选择" name="right">
-						<el-input v-model="queryParams.visitorName" placeholder="搜索" clearable @input="searchVal('1')"
+						<el-input v-model="queryParams.searchValue" placeholder="搜索" clearable @input="searchVal('1')"
 							style="width: 95%;" />
 
 						<div class="_personList" v-if="taskType==0">
@@ -112,7 +112,7 @@
 					pageSize: 10000,
 					strName: "",
 					strId: "",
-					visitorName: ""
+					searchValue: ""
 				},
 				tableData: [],
 			}

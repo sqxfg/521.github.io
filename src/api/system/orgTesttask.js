@@ -9,6 +9,8 @@ export function repairTask(data) {
 		data: data
 	})
 }
+
+
 //个体报告
 export function getWebSeparateData(data) {
 	return request({

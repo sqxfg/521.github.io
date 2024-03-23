@@ -2,21 +2,22 @@
 ////万能多选下拉框提示 
 export function validateMultipleRegular(rule, value, callback) {
 	if (value.length<1) {
-		callback(new Error('请选择内容'));
+		callback(new Error('请选择'+rule.regName));
 	}
 	return callback();
 };
 //万能输入框提示
 export function validateInputRegular(rule, value, callback) {
+	
 	if (!value) {
-		callback(new Error('请输入内容'));
+		callback(new Error('请输入'+rule.regName));
 	}
 	return callback();
 };
 //万能单选下拉框提示 
 export function validateSelectRegular(rule, value, callback) {
 	if (!value) {
-		callback(new Error('请选择内容'));
+		callback(new Error('请选择'+rule.regName));
 	}
 	return callback();
 };
@@ -109,6 +110,7 @@ export function validateOrganization(rule, value, callback) {
 }
  //使用人姓名
 export function validateAnotherUserName(rule, value, callback) {
+	console.log(value,rule,callback,"？？");
 	if (!value) {
 		callback(new Error('请输入使用人姓名'));
 	}
@@ -138,6 +140,7 @@ export function validateRoleName(rule, value, callback) {
 }
 //姓名
 export function validateUserName(rule, value, callback) {
+	console.log(rule,value,callback,"callback");
 	if (!value) {
 		callback(new Error('请输入姓名'));
 	}else if(value.length>50){

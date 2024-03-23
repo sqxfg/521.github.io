@@ -1,28 +1,30 @@
 <template>
-
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
-		size="30%" @open="openDrawer">
-		<template #header>
-			<span class="_title">模板</span>
-		</template>
-		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-			<el-form-item prop="userName" label="※模板名称 : ">
-				<el-input class="_inputWidth" v-model="formVal.userName" placeholder="请输入模板名称" />
-			</el-form-item>
-
-			<el-form-item prop="nickName" label="※请选择字段 : ">
-				以下所有字段引用字段库中的所有字段及分类。请在以下字段中选择此模板包含的字段信息
-			</el-form-item>
-			<el-checkbox-group v-model="checkList" class="_checkBox">
-				<el-checkbox :label="item.id" v-for="item of tableList" 
-					>{{item.name}}</el-checkbox>
-			</el-checkbox-group>
-		</el-form>
-		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')" class="">保存</el-button>
-		</div>
-	</el-drawer>
+	<div>
+		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
+			size="30%">
+			<template #header>
+				<span class="_title">模板</span>
+			</template>
+			<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+				<el-form-item prop="userName" label="※模板名称 : ">
+					<el-input class="_inputWidth" v-model="formVal.userName" placeholder="请输入模板名称" />
+				</el-form-item>
+		
+				<el-form-item prop="nickName" label="※请选择字段 : ">
+					以下所有字段引用字段库中的所有字段及分类。请在以下字段中选择此模板包含的字段信息
+				</el-form-item>
+				<el-checkbox-group v-model="checkList" class="_checkBox">
+					<el-checkbox :label="item.id" v-for="item of tableList" 
+						>{{item.name}}</el-checkbox>
+				</el-checkbox-group>
+			</el-form>
+			<div class="_btns">
+				<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
+				<el-button type="primary" @click="submitForm('formVal')" class="">保存</el-button>
+			</div>
+		</el-drawer>
+	</div>
+	
 </template>
 
 <script>
@@ -46,7 +48,8 @@
 					userName: [{
 						required: true,
 						validator: validateInputRegular,
-						trigger: 'blur'
+						trigger: 'blur',
+						regName:"模板名称"
 					}],
 				},
 			}

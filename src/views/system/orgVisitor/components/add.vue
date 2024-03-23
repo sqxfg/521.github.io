@@ -137,7 +137,8 @@
 					sex:[{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'blur'
+						trigger: 'blur',
+						regName:"性别"
 					}],
 					strId: [{
 						required: true,
@@ -165,7 +166,8 @@
 					sex:[{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'blur'
+						trigger: 'blur',
+						regName:"性别"
 					}],
 					strId: [{
 						required: true,
@@ -213,9 +215,9 @@
 			},
 			// 添加/编辑框
 			submitForm(formName) {
-				console.log(this.formVal.birthday);
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
+						this.formVal.orgId=localStorage.getItem("orgId")
 						if (this.type == 1) {
 							editorgVisitor(this.formVal).then(res => {
 								if (res.code == "200") {

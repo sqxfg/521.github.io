@@ -41,7 +41,7 @@
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="handleText" label="咨询记录 : ">
+			<el-form-item prop="handleText" label="※咨询记录 : ">
 				<el-input v-model="formVal.handleText" placeholder="请输入..." class="_textarea" maxlength="20000"
 					 type="textarea" />
 			</el-form-item>
@@ -92,7 +92,8 @@
 						type: "array",
 						required: true,
 						validator: validateMultipleRegular,
-						trigger: 'blur'
+						trigger: 'blur',
+						regName:"人员"
 					}],
 					HandleType: [{
 						type: "array",
@@ -113,7 +114,8 @@
 					handleText: [{
 						required: true,
 						validator: validateInputRegular,
-						trigger: 'change'
+						trigger: 'change',
+						regName:"咨询记录"
 					}],
 					
 
