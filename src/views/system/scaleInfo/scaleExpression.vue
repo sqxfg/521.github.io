@@ -12,7 +12,7 @@
 				</div>
 			</el-form-item>
 		</el-form>
-		<div>
+		<div v-if="props.isCreateTask!='1'">
 			<el-button type="primary" size="default"  @click="addFun">添加</el-button>
 			<el-button type="primary" size="default" @click="BatchDeleteFun">批量删除</el-button>
 		</div>
@@ -114,6 +114,10 @@
 	   rowId: {
 	     type: String,
 	     default: null
+	   },
+	   isCreateTask:{
+		   type: String,
+		   default: null
 	   }
 	});
 	const outerVisible=ref(false)
@@ -147,6 +151,7 @@
 	const single = ref(true);
 	const multiple = ref(true);
 	const tableData=ref([])
+
 	//watchEffect(() => {
 	function getList(){
 		searchForm.value.scaleid=props.rowId;
