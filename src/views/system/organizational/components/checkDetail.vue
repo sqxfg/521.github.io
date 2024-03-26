@@ -14,7 +14,7 @@
 					{{detailRow.phonenumber }}
 				</el-form-item>
 				<el-form-item label="创建者 :">
-					{{detailRow.createBy }}
+					{{detailRow.createBy}}
 				</el-form-item>
 			</el-form>
 		</div>
