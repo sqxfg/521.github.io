@@ -12,7 +12,10 @@ import App from './App'
 import store from './store'
 import router from './router'
 import directive from './directive' // directive
-
+// 引入echarts
+import VChart from "vue-echarts";
+import {use} from  "echarts/core";
+import   "echarts";
 
 // 注册指令
 import plugins from './plugins' // plugins
@@ -70,6 +73,7 @@ app.component('ImageUpload', ImageUpload)
 app.component('ImagePreview', ImagePreview)
 app.component('RightToolbar', RightToolbar)
 app.component('Editor', Editor)
+app.component('VChart', VChart)
 //app.use(dragVerify)
 app.use(router)
 app.use(store)
