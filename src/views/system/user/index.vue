@@ -2,7 +2,7 @@
    <div class="app-container">
       <el-row :gutter="20">
          <!--部门数据-->
-         <el-col :span="4" :xs="24">
+        <!-- <el-col :span="4" :xs="24">
             <div class="head-container">
                <el-input
                   v-model="deptName"
@@ -25,7 +25,7 @@
                   @node-click="handleNodeClick"
                />
             </div>
-         </el-col>
+         </el-col> -->
          <!--用户数据-->
          <el-col :span="20" :xs="24">
             <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
@@ -108,7 +108,7 @@
                      v-hasPermi="['system:user:remove']"
                   >删除</el-button>
                </el-col>
-               <el-col :span="1.5">
+              <!-- <el-col :span="1.5">
                   <el-button
                      type="info"
                      plain
@@ -116,7 +116,7 @@
                      @click="handleImport"
                      v-hasPermi="['system:user:import']"
                   >导入</el-button>
-               </el-col>
+               </el-col> -->
                <el-col :span="1.5">
                   <el-button
                      type="warning"
@@ -131,7 +131,7 @@
 
             <el-table v-loading="loading" :data="userList" @selection-change="handleSelectionChange">
                <el-table-column type="selection" width="50" align="center" />
-               <el-table-column label="用户编号" align="center" key="userId" prop="userId" v-if="columns[0].visible" />
+               <!-- <el-table-column label="用户编号" align="center" key="userId" prop="userId" v-if="columns[0].visible" /> -->
                <el-table-column label="用户名称" align="center" key="userName" prop="userName" v-if="columns[1].visible" :show-overflow-tooltip="true" />
                <el-table-column label="用户昵称" align="center" key="nickName" prop="nickName" v-if="columns[2].visible" :show-overflow-tooltip="true" />
                <el-table-column label="部门" align="center" key="deptName" prop="dept.deptName" v-if="columns[3].visible" :show-overflow-tooltip="true" />
@@ -331,7 +331,7 @@
 
 <script setup name="User">
 import { getToken } from "@/utils/auth";
-import { changeUserStatus, listUser, resetUserPwd, delUser, getUser, updateUser, addUser, deptTreeSelect } from "@/api/system/user";
+import { changeUserStatus, listUser, resetUserPwd, delUser, getUser, updateUser, addUser, deptTreeSelect,listUserAdmin } from "@/api/system/user";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
@@ -417,7 +417,7 @@ function getDeptTree() {
 /** 查询用户列表 */
 function getList() {
   loading.value = true;
-  listUser(proxy.addDateRange(queryParams.value, dateRange.value)).then(res => {
+  listUserAdmin(proxy.addDateRange(queryParams.value, dateRange.value)).then(res => {
     loading.value = false;
     userList.value = res.rows;
     total.value = res.total;
@@ -592,6 +592,9 @@ function submitForm() {
           getList();
         });
       } else {
+		 form.value.orgId = '100';
+		 form.value.tenantName = 'master';
+		 form.value.userType = '11';
         addUser(form.value).then(response => {
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;
@@ -602,6 +605,6 @@ function submitForm() {
   });
 };
 
-getDeptTree();
+// getDeptTree();
 getList();
 </script>
