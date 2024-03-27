@@ -134,6 +134,7 @@
 	function back() {
 		router.go(-1);
 	}
+	
 	function nameUpdate(){
 		nameStatus.value=false;
 	}
