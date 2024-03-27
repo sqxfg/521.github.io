@@ -214,7 +214,6 @@
 								type: 'error'
 							});
 							return false
-
 						}
 						let arr = []
 						let uploadName=[]
