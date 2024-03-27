@@ -24,7 +24,6 @@
 			   :preview-src-list="srcList"
 			    :initial-index="0"
 			   :src="info.coverSrc" fit="cover">
-				  
 			  </el-image>
 			</el-descriptions-item>
 			<template v-if="info.uploadWay=='0'">
