@@ -5,19 +5,19 @@
         <scale-info-tab  :info="scaleInfo" />
       </el-tab-pane>
       <el-tab-pane label="量表题目管理" name="scaleSubject">
-        <scaleSubject  :rowId="tableId"></scaleSubject>
+        <scaleSubject  :rowId="tableId" :isCreateTask="isCreateTask"></scaleSubject>
       </el-tab-pane>
       <el-tab-pane label="量表因子管理" name="scaleFactor">
-		  <scaleFactor :rowId="tableId"></scaleFactor>
+		  <scaleFactor :rowId="tableId" :isCreateTask="isCreateTask"></scaleFactor>
       </el-tab-pane>
 	  <el-tab-pane label="量表表达式管理" name="scaleExpression">
-		  <scaleExpression :rowId="tableId"></scaleExpression>
+		  <scaleExpression :rowId="tableId" :isCreateTask="isCreateTask"></scaleExpression>
 	  </el-tab-pane>
 	  <el-tab-pane label="量表常模管理" name="scaleNorm">
-		  <scaleNorm :rowId="tableId"></scaleNorm>
+		  <scaleNorm :rowId="tableId" :isCreateTask="isCreateTask"></scaleNorm>
 	  </el-tab-pane>
 	  <el-tab-pane label="量表预警分值管理" name="scaleWarning">
-		  <scaleWarning :rowId="tableId"></scaleWarning>
+		  <scaleWarning :rowId="tableId" :isCreateTask="isCreateTask"></scaleWarning>
 	  </el-tab-pane>
     </el-tabs>
 	
@@ -48,10 +48,11 @@ const tables = ref([]);
 const columns = ref([]);
 const dictOptions = ref([]);
 const scaleInfo = ref({});
+const  isCreateTask = route.query.isCreateTask ;
 
 
 function close() {
-	if(route.query.type){
+	if(isCreateTask=='1'){
 		router.go(-1)
 	}else{
 		const obj = { path: "scale", query: { t: Date.now(), pageNum: route.query.pageNum } };
