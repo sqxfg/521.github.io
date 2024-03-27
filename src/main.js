@@ -17,6 +17,8 @@ import VChart from "vue-echarts";
 import {use} from  "echarts/core";
 import   "echarts";
 
+
+
 // 注册指令
 import plugins from './plugins' // plugins
 import { download } from '@/utils/request'
