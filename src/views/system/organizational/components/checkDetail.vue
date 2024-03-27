@@ -5,16 +5,16 @@
 			<UniversalTitle :Title="'账号信息'"></UniversalTitle>
 			<el-form label-width="100px" class="_everyForm" label-position="left">
 				<el-form-item label="用户名 :">
-					{{detailRow.nickName}}
-				</el-form-item>
-				<el-form-item label="使用人姓名 :">
 					{{detailRow.userName}}
 				</el-form-item>
+				<el-form-item label="使用人姓名 :">
+					{{detailRow.nickName}}
+				</el-form-item>
 				<el-form-item label="手机号 :">
-					{{detailRow. phonenumber }}
+					{{detailRow.phonenumber }}
 				</el-form-item>
 				<el-form-item label="创建者 :">
-					{{detailRow. createBy }}
+					{{detailRow.createBy}}
 				</el-form-item>
 			</el-form>
 		</div>
@@ -55,7 +55,7 @@
 
 				</el-form-item>
 				<el-form-item label="合同期限 :">
-					{{detailRow.contractPeriod }}
+					{{detailRow.contractPeriod}}
 
 				</el-form-item>
 				<el-form-item label="单位简介 :">

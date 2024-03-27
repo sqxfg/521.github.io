@@ -48,7 +48,8 @@
 					repairDate: [{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'change'
+						trigger: 'change',
+						regName:"补测结束时间"
 					}],
 				},
 

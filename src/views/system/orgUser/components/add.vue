@@ -60,12 +60,13 @@
 		validateCounselorIntroduce,
 		validateDataPower
 	} from "@/utils/reg.js"
-
+	import {
+		getTenantName
+	} from '@/utils/auth'
 	import {
 		getStructure,
 	} from "@/api/system/structure";
 	import {
-
 		RoletUser,
 		editRoletUser
 	} from "@/api/system/orgUser";
@@ -94,7 +95,8 @@
 					nickName: [{
 						required: true,
 						validator: validateUserName,
-						trigger: 'blur'
+						trigger: 'blur',
+						name:"名字"
 					}],
 					phonenumber: [{
 						required: true,
@@ -182,7 +184,7 @@
 			// 添加/编辑框
 			submitForm(formName) {
 				this.$refs[formName].validate((val) => {
-					
+					this.formVal.tenantName=getTenantName()
 					if (val) {
 						let checkedKeys = this.$refs.tree.getCheckedKeys();
 						if (checkedKeys.length == 0) {

@@ -1,5 +1,5 @@
 <template>
-	<el-dialog v-model="isShow" title="人员选择" width="50%" @closed="beforeClose" @open="beforeOpen">
+	<el-dialog v-model="isShow" title="人员选择" width="50%" @closed="beforeClose" >
 
 		<div class="orgVisitor">
 			<div class="left">
@@ -195,7 +195,7 @@
 				this.checkboxListPerson = personLable
 			},
 			beforeClose() {
-				this.$parent.checkVisitor = false
+				this.$parent.showVisitor = false
 				this.queryParams.resource=""
 				this.checkboxListOrg = []
 				this.checkboxListPerson = []
@@ -206,7 +206,7 @@
 				
 			},
 			cancel() {
-				this.$parent.checkVisitor = false
+				this.$parent.showVisitor = false
 				
 			},
 			closeBtn() {
@@ -231,11 +231,10 @@
 					arr.push(item.label)
 					OrgArr.push(item.id)
 				})
-				this.$parent.checkboxListPersonStr = arr
-				
-				this.$parent.formVal.visitorIds = PersonArr
-				this.$parent.formVal.strIds = OrgArr
-				this.$parent.checkVisitor = false
+				this.$parent.queryParams.followStudent = arr
+				// this.$parent.queryParams.visitorIds = PersonArr
+				// this.$parent.queryParams.strIds = OrgArr
+				this.$parent.showVisitor = false
 			},
 			clickBreadcrumb(item, index) {
 				let level = ""
@@ -256,7 +255,6 @@
 			getVisitorList(strId) {
 				this.queryParams.strId = strId
 				getOrgVisitor(this.queryParams).then(res => {
-
 					let arr = []
 					res.rows.forEach(item => {
 						let DATA = {
