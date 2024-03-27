@@ -173,7 +173,6 @@
 		},
 		mounted() {
 			this.getList()
-
 		}
 	};
 </script>

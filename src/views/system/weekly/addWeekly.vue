@@ -156,6 +156,7 @@
 				}else{
 					day=day
 				}
+				
 				this.queryParams.tenantName = getTenantName()
 				this.queryParams.escalationTime=year+"-"+month+"-"+day
 				this.queryParams.orgId = getStorage("orgId")
