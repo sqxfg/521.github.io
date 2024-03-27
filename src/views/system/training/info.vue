@@ -69,7 +69,7 @@
 		    left
 			@close="dialogClose"
 		  >
-		    <div >
+		    <div class="trainInfoTable">
 				<el-form :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px"  @submit.native.prevent>
 					<el-form-item  prop="orgName">
 						<el-input v-model="queryParams.keyword" placeholder="请输入标题" clearable 
@@ -328,12 +328,13 @@ import { watchEffect } from "vue";
 		}
 		
 	}
-</style>
-<style scoped>
-	.el-scrollbar__wrap{
+	.trainInfoTable .el-scrollbar__wrap{
 		max-height: 60vh!important;
 		overflow-y: auto;
 	}
+</style>
+<style scoped>
+	
 .el-descriptions {
   margin-top: 20px;
 }
