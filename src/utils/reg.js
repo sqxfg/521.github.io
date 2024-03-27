@@ -110,7 +110,6 @@ export function validateOrganization(rule, value, callback) {
 }
  //使用人姓名
 export function validateAnotherUserName(rule, value, callback) {
-	console.log(value,rule,callback,"？？");
 	if (!value) {
 		callback(new Error('请输入使用人姓名'));
 	}
