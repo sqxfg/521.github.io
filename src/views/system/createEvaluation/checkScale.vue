@@ -119,22 +119,47 @@
 
 
 				}
-				this.$router.push({
-					path: "createEvaluation",
-					query: {
-						pageNum: this.queryParams.pageNum,
-						tableCheckedVal: JSON.stringify(arr)
-					}
-				});
+				if(this.$route.query.backType==0){
+					this.$router.push({
+						path: "createEvaluation",
+						query: {
+							pageNum: this.queryParams.pageNum,
+							tableCheckedVal: JSON.stringify(arr)
+						}
+					});
+				}else{
+					this.$router.push({
+						path: "againTest",
+						query: {
+							tableCheckedVal: JSON.stringify(arr),
+							taskId:this.$route.query.taskId
+						}
+					});
+				}
+				
 			},
 			cancel() {
-				this.$router.push({
-					path: "createEvaluation",
-					query: {
-						pageNum: this.queryParams.pageNum,
-						tableCheckedVal: JSON.stringify(JSON.parse(this.$route.query.tableCheckedVal))
-					}
-				});
+				let tableCheckedVal=this.$route.query.tableCheckedVal.length==0?this.$route.query.tableCheckedVal:JSON.stringify(JSON.parse(this.$route.query.tableCheckedVal))
+				if(this.$route.query.backType==0){
+					this.$router.push({
+						path: "createEvaluation",
+						query: {
+							pageNum: this.queryParams.pageNum,
+							tableCheckedVal: tableCheckedVal
+						}
+					});
+				}else{
+					
+					
+					this.$router.push({
+						path: "againTest",
+						query: {
+							tableCheckedVal: tableCheckedVal,
+							taskId:this.$route.query.taskId
+							
+						}
+					});
+				}
 			},
 			handleLook(row) {
 				const tableId = row.id;

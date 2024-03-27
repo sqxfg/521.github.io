@@ -36,12 +36,9 @@
 					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
 			</el-form-item>
 			<el-form-item label="选择量表 : ">
-				<div v-for="item of tableCheckedVal" style="display: flex;  align-items: center;">
-					<el-button type="warning" :text="true">{{item.name}}</el-button>
-					<el-icon @click="delectScale(item)">
-						<CloseBold />
-					</el-icon>
-				</div>
+				<el-tag v-for="tag in tableCheckedVal" :key="tag.name" closable @close="delectScale(tag)">
+					{{tag.name}}
+				</el-tag>
 				<el-button type="primary" :text="true" @click="checkScale" v-if="tableCheckedVal.length!=3">请选择量表
 				</el-button>
 
@@ -242,7 +239,8 @@
 				this.$router.push({
 					path: "checkScale",
 					query: {
-						tableCheckedVal: JSON.stringify(this.tableCheckedVal)
+						tableCheckedVal: JSON.stringify(this.tableCheckedVal),
+						backType:"0"
 					}
 				});
 
