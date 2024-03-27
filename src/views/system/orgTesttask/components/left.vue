@@ -153,7 +153,6 @@
 	} from "@/api/system/orgTesttask";
 	export default {
 		data() {
-
 			return {
 				showSearch: true,
 				queryParams: {
