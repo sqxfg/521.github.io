@@ -82,6 +82,9 @@
 	import {
 		getWarnList,
 	} from "@/api/system/orgWarning";
+	import {
+			getStorage
+		} from "@/utils/auth"
 	export default {
 		data() {
 			return {
@@ -95,6 +98,7 @@
 					areaCode: [],
 					status: "",
 					searchValue: "",
+					orgId : getStorage("orgId")
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数

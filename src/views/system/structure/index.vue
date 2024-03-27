@@ -39,7 +39,7 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="orgNum" label="人员数量" show-overflow-tooltip />
+				<el-table-column prop="visitorNum" label="人员数量" show-overflow-tooltip />
 				<el-table-column prop="headUser" label="负责人" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-for="(item ,index) in userTreeList">
@@ -153,6 +153,7 @@
 
 			getList() {
 				this.loading = true
+				this.queryParams.orgId = getStorage("orgId")
 				getStructure(this.queryParams).then(res => {
 					this.tableData = res.data
 					setTimeout(() => {

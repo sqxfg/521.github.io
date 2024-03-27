@@ -142,6 +142,9 @@
 		getData,
 	} from "@/api/dictionaryTable";
 	import {
+		getStorage
+	} from "@/utils/auth"
+	import {
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
 	import {
@@ -163,7 +166,8 @@
 					areaCode: [],
 					taskStatus: "",
 					status: "",
-					visType: ""
+					visType: "",
+					orgId : getStorage("orgId")
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数

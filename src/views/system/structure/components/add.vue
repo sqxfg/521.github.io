@@ -200,6 +200,7 @@
 								}
 							})
 						} else if (this.type == "1") {
+							
 							editStructure(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
@@ -238,6 +239,7 @@
 						this.formVal.orgId = getStorage("orgId")
 						// 0 添加 1编辑 2下级 
 						if (val && this.type == "1") {
+							this.isDisabled=true
 							this.formVal = JSON.parse(JSON.stringify(val))
 							if (this.formVal.upgrade && this.formVal.upgrade == "0") {
 								this.formVal.upgrade = true

@@ -8,67 +8,65 @@
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<UniversalTitle :Title="'账号信息'"></UniversalTitle>
 			<el-form-item prop="userName" label="※用户名 : ">
-				<el-input class="_inputWidth" v-model="formVal.userName" placeholder="请输入用户名"    
+				<el-input class="_inputWidth" v-model="formVal.userName" placeholder="请输入用户名"
 					onkeyup="value=value.replace(/[^\x00-\xff]/g, '')" />
 			</el-form-item>
-			
+
 			<el-form-item prop="nickName" label="使用人姓名 : ">
-				<el-input class="_inputWidth" v-model="formVal.nickName" placeholder="请输入使用人姓名"    
-					maxlength="50" />
+				<el-input class="_inputWidth" v-model="formVal.nickName" placeholder="请输入使用人姓名" maxlength="50" />
 			</el-form-item>
 			<el-form-item prop="phonenumber" label="※手机号 : ">
-				<el-input class="_inputWidth" v-model="formVal.phonenumber" placeholder="请输入手机号"     />
+				<el-input class="_inputWidth" v-model="formVal.phonenumber" placeholder="请输入手机号" />
 				<div style="color: #aaa; font-size:12px;">
 					手机号可作为登录账号登录该系统
 				</div>
 			</el-form-item>
 			<UniversalTitle :Title="'单位信息'"></UniversalTitle>
-			<el-form-item prop="parentId" label="※上级单位 : ">
-				<el-select placeholder="请选择上级组织" v-model="formVal.parentId" :disabled="isDisabled"    >
+			<el-form-item prop="parentId" label="※上级单位 : " v-if="formVal.parentId!='0'">
+				<el-select placeholder="请选择上级组织" v-model="formVal.parentId" :disabled="isDisabled">
 					<el-option :label="item.orgName" :value="item.orgId" v-for="(item,index) of orgTree" :key="index" />
 				</el-select>
 			</el-form-item>
 
 			<el-form-item prop="orgNature" label="※单位性质 : ">
-				<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="changeOrgNature"    >
+				<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="changeOrgNature">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of natureList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="stage" label="※教育阶段 : " v-if="orgNatureVal">
-				<el-select placeholder="请选择教育阶段" v-model="formVal.stage" @change="changeStage"    >
+				<el-select placeholder="请选择教育阶段" v-model="formVal.stage" @change="changeStage">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of stageList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="educational" label="※教育学制 : " v-if="stageVal">
-				<el-select placeholder="请选择教育学制" v-model="formVal.educational"    >
+				<el-select placeholder="请选择教育学制" v-model="formVal.educational">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of educationalList"
 						:disabled="item.disabled" :key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="orgName" label="※单位名称 : ">
-				<el-input class="_inputWidth" v-model="formVal.orgName" placeholder="请输入单位名称"     />
+				<el-input class="_inputWidth" v-model="formVal.orgName" placeholder="请输入单位名称" />
 			</el-form-item>
 			<el-form-item prop="AreaCode" label="※单位地址 : ">
-				<el-cascader placeholder="请选择单位地址" v-model="formVal.AreaCode" :options="options" @change="handleChange"
-					   >
+				<el-cascader placeholder="请选择单位地址" v-model="formVal.AreaCode" :options="options" @change="handleChange">
 				</el-cascader>
 			</el-form-item>
 			<el-form-item prop="areaAddress" label="详细地址 : ">
 				<el-input class="_inputWidth" v-model="formVal.areaAddress" placeholder="请输入详细地址" type="textarea"
-					    maxlength="50" />
+					maxlength="50" />
 			</el-form-item>
 
 			<el-form-item prop="introduce" label="单位简介 : ">
 				<el-input class="_inputWidth" v-model="formVal.introduce" placeholder="请大概描述您单位的简介" type="textarea"
-					    maxlength="50" />
+					maxlength="50" />
 			</el-form-item>
 			<el-form-item prop="ContracrDate" label="※合同期限 : ">
 				<div style="width: 250px;">
 					<el-date-picker v-model="formVal.ContracrDate" type="daterange" range-separator="~"
-						format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间"    
-						end-placeholder="结束时间" placeholder="请选择合同期限(起止日期)" style="width: 100%;" />
+						format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间" end-placeholder="结束时间"
+						placeholder="请选择合同期限(起止日期)" style="width: 100%;" />
 				</div>
 			</el-form-item>
 			<el-form-item prop="isOpen" label="是否开启附属单位管理 : ">
@@ -77,8 +75,8 @@
 			</el-form-item>
 		</el-form>
 		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel"    >取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')" class=""    >保存</el-button>
+			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')" class="">保存</el-button>
 		</div>
 	</el-drawer>
 </template>
@@ -129,6 +127,7 @@
 					introduce: "",
 					ContracrDate: "",
 					isOpen: true,
+					orgId:""
 				},
 				orgNatureVal: false, //教育阶段是否展示
 				stageVal: false,
@@ -201,9 +200,9 @@
 				} else {
 					this.orgNatureVal = false
 					this.stageVal = false
-					
+
 				}
-				this.formVal.stage=""
+				this.formVal.stage = ""
 			},
 			changeStage(e) {
 				let obj = this.changeVal(this.stageList, e)
@@ -252,7 +251,6 @@
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
 						this.formVal.areaCode = this.formVal.AreaCode.join("-")
-
 						if (this.formVal.isOpen) {
 							this.formVal.subordinateLimitation = 0
 						} else {
@@ -315,8 +313,8 @@
 				this.$nextTick(() => {
 					if (this.type == '0' || this.type == 2) {
 						this.$refs.formVal.resetFields();
-						this.formVal.educational=""
-						this.formVal.stage=""
+						this.formVal.educational = ""
+						this.formVal.stage = ""
 					}
 				})
 				this.getRow(this.row)
@@ -325,6 +323,7 @@
 				this.$nextTick(() => {
 					if (val && this.type == "1") {
 						this.formVal = JSON.parse(JSON.stringify(val))
+						console.log(this.formVal,"this.formVal");
 						this.formVal.AreaCode = this.formVal.areaCode.split("-")
 						this.formVal.ContracrDate = this.formVal.contractPeriod.split("~")
 						if (this.formVal.subordinateLimitation == "0") {

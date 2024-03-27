@@ -159,7 +159,9 @@
 		getTestTask,
 		changeStatus
 	} from "@/api/system/orgTesttask";
-
+	import {
+		getStorage
+	} from "@/utils/auth"
 	export default {
 		data() {
 
@@ -175,7 +177,8 @@
 					status: "",
 					visType: "",
 					taskStatus: "",
-					searchValue: ""
+					searchValue: "",
+					orgId: getStorage("orgId")
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数

@@ -168,7 +168,6 @@
 							this.queryParams.followStudent=this.queryParams.followStudent.join(",")
 						}
 						this.queryParams.reportCode=this.weekNumber+"-"+this.queryParams.code
-						console.log(this.queryParams,"this.queryParams");
 						addSummaryReport(this.queryParams).then(res => {
 							if (res.code == "200") {
 								this.$message({

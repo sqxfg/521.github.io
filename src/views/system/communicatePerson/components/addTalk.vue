@@ -208,7 +208,6 @@
 						let talkContent = this.queryParams.communicateText.replace(/<[^>]*>/g, '') //去标签
 							.replace(/&nbsp;/gi, '') //去nbsp
 							.replace(/\s+/g, '') //去空格
-							console.log(this.queryParams.communicateText,"this.queryParams.communicateText");
 						if (talkContent == "") {
 							this.$message({
 								message: '请输入谈话内容',
@@ -224,6 +223,7 @@
 							uploadName.push(item.fileName)
 						})
 						this.queryParams.uploadFile = arr.join("#")
+						this.queryParams.orgId = getStorage("orgId")
 						this.queryParams.uploadName = uploadName.join("#")
 						addCommunicate(this.queryParams).then(res => {
 							this.beforeClose()

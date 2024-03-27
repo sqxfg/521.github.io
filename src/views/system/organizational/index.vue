@@ -121,6 +121,9 @@
 	import checkDetail from "./components/checkDetail"
 	import Dialog from "./components/Dialog"
 	import {
+		getTenantName
+	} from '@/utils/auth'
+	import {
 		getData,
 	} from "@/api/dictionaryTable";
 	import {
@@ -193,7 +196,7 @@
 				this.dialogVisible = true
 				this.dialogData = {
 					dialogTitle: "重置密码",
-					dialogContent: `你确定要重置${val.orgName}的账号密码吗？重置后密码将修改为账号后六位`,
+					dialogContent: `你确定要重置${val.orgName}的账号密码吗？重置后密码将修改为手机号后六位`,
 					btnContent: "重置密码",
 					isChange: true,
 					userId: val.userId,
@@ -274,6 +277,8 @@
 			},
 			getList() {
 				this.loading = true
+				this.queryParams.ancestors=localStorage.getItem("orgId")=="100"?'':localStorage.getItem("orgId")
+				
 				getOrganizational(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.data
 					setTimeout(() => {

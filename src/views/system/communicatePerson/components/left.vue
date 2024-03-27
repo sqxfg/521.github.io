@@ -165,6 +165,7 @@
 			getList() {
 				this.loading = true
 				this.queryParams.tenantName = getTenantName()
+				this.queryParams.orgId = getStorage("orgId")
 				getCommunicateList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
