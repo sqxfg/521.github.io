@@ -130,6 +130,7 @@
 				});
 			},
 			confirm(row) {
+				
 				console.log("确认");
 			},
 			goDetail(row) {
