@@ -126,7 +126,6 @@
 		mounted() {
 			this.taskId = this.$route.query.taskId
 			this.formVal = useAgainTestStore().againTestVal
-			console.log(this.formVal, "this.taskId");
 			if (!this.formVal.showChangeBtn) {
 				this.tableCheckedVal = []
 				return false
