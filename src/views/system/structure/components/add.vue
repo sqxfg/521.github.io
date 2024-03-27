@@ -247,7 +247,6 @@
 								this.formVal.upgrade = false
 							}
 							this.getArchitecture()
-
 						} else if (val && this.type == "2") { //添加下级
 							this.formVal.superiorsId = val
 							this.isDisabled = true
