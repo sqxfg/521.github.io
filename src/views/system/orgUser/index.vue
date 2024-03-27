@@ -62,17 +62,17 @@
 			<el-table-column label="操作" width="300">
 				<template #default="scope">
 					<!-- v-hasPermi="['system:orgUser:edit']" -->
-					<el-button size="small" type="primary" link" @click="addUser(scope.row,'1')">编辑
+					<el-button size="small" type="primary" link @click="addUser(scope.row,'1')">编辑
 					</el-button>
-					<el-button size="small" type="primary" v-if="scope.row.status==1" link"
+					<el-button size="small" type="primary" v-if="scope.row.status==1" link
 						@click="NoUse(scope.row)">启用</el-button>
-					<el-button size="small" type="primary" v-else link" @click="NoUse(scope.row)">禁用
+					<el-button size="small" type="primary" v-else link @click="NoUse(scope.row)">禁用
 					</el-button>
-					<el-button size="small" type="primary" v-if="scope.row.status==1" link"
+					<el-button size="small" type="primary" v-if="scope.row.status==1" link
 						@click="delect(scope.row)">删除
 					</el-button>
 					<!-- v-hasPermi="['system:orgUser:remove']" -->
-					<el-button size="small" type="primary" link" @click="changePassWord(scope.row)">重置密码
+					<el-button size="small" type="primary" link @click="changePassWord(scope.row)">重置密码
 					</el-button>
 				</template>
 			</el-table-column>

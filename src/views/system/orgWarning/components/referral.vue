@@ -10,7 +10,7 @@
 			<div style="font-size: 13px;">
 				<div class="personNum" v-if="isBatch">
 					<div>您已选择{{checkedVal.length}}人进行转介</div>
-					<el-button size="small" type="primary" link" @click="openPersonList">
+					<el-button size="small" type="primary" link @click="openPersonList">
 						{{showPerson?'折叠':'展开'}}
 					</el-button>
 				</div>

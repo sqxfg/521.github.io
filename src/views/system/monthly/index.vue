@@ -61,11 +61,11 @@
 				
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" link" @click="goDetail(scope.row)">
+						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
 							查看
 						</el-button>
 						<!-- 只有待确认状态下展示 -->
-						<el-button size="small" type="primary" :disabled="scope.row.reportStatus==1||scope.row.reportStatus==3" link" @click="confirm()">确认
+						<el-button size="small" type="primary" :disabled="scope.row.reportStatus==1||scope.row.reportStatus==3" link @click="confirm()">确认
 						</el-button>
 					</template>
 				</el-table-column>

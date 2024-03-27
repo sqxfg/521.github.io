@@ -109,13 +109,13 @@
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
 						<el-button size="small" type="primary" :disabled="scope.row.orgTaskTester[0].status==0"
-							link" @click="lookReport(scope.row,'2')">
+							link @click="lookReport(scope.row,'2')">
 							查看报告
 						</el-button>
-						<el-button size="small" type="primary" link" @click="goDetail(scope.row)">测评信息
+						<el-button size="small" type="primary" link @click="goDetail(scope.row)">测评信息
 						</el-button>
 						<el-dropdown size="small">
-							<el-button size="small" type="primary" link">• • •</el-button>
+							<el-button size="small" type="primary" link>• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
 

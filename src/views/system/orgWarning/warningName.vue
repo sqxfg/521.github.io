@@ -95,13 +95,13 @@
 				</el-table-column>
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" link" @click="goDetail(scope.row)">
+						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
 							查看报告
 						</el-button>
-						<el-button size="small" type="primary" link" @click="goWarningProcessing('0',scope.row)">
+						<el-button size="small" type="primary" link @click="goWarningProcessing('0',scope.row)">
 							预警处理
 						</el-button>
-						<el-button size="small" type="primary" link" v-if="scope.row.referStatus==1"
+						<el-button size="small" type="primary" link v-if="scope.row.referStatus==1"
 							@click="goWarningProcessing('1')">
 							查看干预记录
 						</el-button>

@@ -43,7 +43,7 @@
 			附件 :
 			<div v-if="detailRow.uploadName" style="display: flex;flex-direction: column;align-items: self-start; ">
 				<el-button size="small" type="primary" style="margin: 0;"
-					v-for="(item,index) of detailRow.uploadName.split('#')" :key="index" link"
+					v-for="(item,index) of detailRow.uploadName.split('#')" :key="index" link
 					@click="downLoad(index)">{{item}}</el-button>
 			</div>
 			<span v-else>暂无</span>

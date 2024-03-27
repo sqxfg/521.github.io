@@ -103,11 +103,11 @@
 				<el-table-column label="操作" width="150">
 					<template #default="scope">
 						<!-- v-hasPermi="['system:orgVisitor:edit']" -->
-						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
+						<el-button size="small" type="primary" link @click="addUser(scope.row,'1')">编辑
 						</el-button>
 
 						<el-dropdown size="small">
-							<el-button size="small" type="primary" :text="true">• • •</el-button>
+							<el-button size="small" type="primary" link>• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
 									<el-dropdown-item @click="moveUser(scope.row)">人员转移</el-dropdown-item>

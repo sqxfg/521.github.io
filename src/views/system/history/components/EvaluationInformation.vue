@@ -40,9 +40,9 @@
 					<div>
 						<div class="_img">图片</div>
 						<div>
-							<el-button size="small" type="primary" link" @click="goDetail(scope.row)">查看
+							<el-button size="small" type="primary" link @click="goDetail(scope.row)">查看
 							</el-button>
-							<el-button size="small" type="primary" link" @click="goDetail(scope.row)">下载
+							<el-button size="small" type="primary" link @click="goDetail(scope.row)">下载
 							</el-button>
 						</div>
 					</div>
@@ -61,7 +61,7 @@
 			<el-form label-width="130px" class="_everyForm" label-position="left">
 				<el-form-item label="本次测评客服 :">
 					{{customerService}}
-					<el-button size="small" type="primary" link" @click="setUp">设置
+					<el-button size="small" type="primary" link @click="setUp">设置
 					</el-button>
 				</el-form-item>
 				

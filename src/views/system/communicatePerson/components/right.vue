@@ -50,14 +50,14 @@
 				<el-table-column prop="areaRegion" label="谈话内容" show-overflow-tooltip />
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" link" @click="goDetail()">
+						<el-button size="small" type="primary" link @click="goDetail()">
 							查看
 						</el-button>
-						<el-button size="small" type="primary" link" @click="operateBtn('0')">干预
+						<el-button size="small" type="primary" link @click="operateBtn('0')">干预
 						</el-button>
-						<el-button size="small" type="primary" link" @click="operateBtn('1')">上报
+						<el-button size="small" type="primary" link @click="operateBtn('1')">上报
 						</el-button>
-						<el-button size="small" type="primary" link" @click="operateBtn('2')">调整
+						<el-button size="small" type="primary" link @click="operateBtn('2')">调整
 						</el-button>
 					</template>
 				</el-table-column>

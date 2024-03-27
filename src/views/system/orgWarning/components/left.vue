@@ -55,10 +55,10 @@
 				<el-table-column prop="untreatedNum" label="未处理" show-overflow-tooltip />
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" link" @click="goWarningName(scope.row.taskId)">
+						<el-button size="small" type="primary" link @click="goWarningName(scope.row.taskId)">
 							预警名单
 						</el-button>
-						<el-button size="small" type="primary" link" @click="goDetail(scope.row)">团体报告
+						<el-button size="small" type="primary" link @click="goDetail(scope.row)">团体报告
 						</el-button>
 					</template>
 				</el-table-column>

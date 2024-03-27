@@ -10,7 +10,7 @@
 			<!-- type 0 批量 1单个 -->
 			<div class="personNum" v-if="type==0">
 				<div>您已选择{{tableCheckedVal.length}}人进行心理预警处理</div>
-				<el-button size="small" type="primary" link" @click="openPersonList">
+				<el-button size="small" type="primary" link @click="openPersonList">
 					{{showPerson?'折叠':'展开'}}
 				</el-button>
 			</div>

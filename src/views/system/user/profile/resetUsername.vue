@@ -4,12 +4,12 @@
 			@close="close">
 			<el-form ref="loginRefMobile" :rules="loginRulesMobile" :model="loginFormMobile" class="login-form">
 				<el-form-item prop="userName" class="user-view" label="新用户名:" label-width="90px">
-					<el-input class="phone-ipt" v-model="loginFormMobile.userName" type="text" size="large"
+					<el-input class="phone-ipt" v-model="loginFormMobile.userName" link size="large"
 						auto-complete="off" placeholder="请输入用户名">
 					</el-input>
 				</el-form-item>
 				<el-form-item prop="phonenumber" class="phone-view" label="手机号:" label-width="90px">
-					<el-input class="phone-ipt" v-model="loginFormMobile.phonenumber" type="text" size="large" readonly
+					<el-input class="phone-ipt" v-model="loginFormMobile.phonenumber" link size="large" readonly
 						 auto-complete="off" placeholder="请输入手机号">
 						<template #prefix><svg-icon icon-class="phone" class="el-input__icon input-icon" /></template>
 					</el-input>
@@ -18,7 +18,7 @@
 					<slider-vfc @statu="slide" v-model:width="sliderWidth"/>
 				</el-form-item>
 				<el-form-item label="短信验证:" label-width="90px">
-					<el-input class="phone-ipt" v-model="loginFormMobile.code" type="text" size="large"
+					<el-input class="phone-ipt" v-model="loginFormMobile.code" link size="large"
 						style="width: calc(100% - 100px);" auto-complete="off" placeholder="请输入验证码">
 					</el-input>
 					<el-button @click="getCodeFun" class="codeBtn">{{btnCodeText}}</el-button>

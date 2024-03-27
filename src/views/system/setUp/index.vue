@@ -4,7 +4,7 @@
 		<div class="everyDiv">
 			<div class="_display">
 				<UniversalTitle :Title="'人员类型设置'"></UniversalTitle> <el-button style="margin: 0 0 10px 10px;"
-					type="text" @click="setUp('0')">设置</el-button>
+					link @click="setUp('0')">设置</el-button>
 			</div>
 			<div class="text_style">用于区分人员类别，例如老师、学生、员工、主管等不同类别的人员属性。</div>
 			<div style="display: flex;" class="text_style marginT30">
@@ -17,7 +17,7 @@
 		<div class="everyDiv">
 			<div class="_display">
 				<UniversalTitle :Title="'人员档案完善模板'"></UniversalTitle> <el-button style="margin: 0 0 10px 10px;"
-					type="text" @click="setUp('1')">设置</el-button>
+					link @click="setUp('1')">设置</el-button>
 			</div>
 			<div class="text_style">用于完善人员档案，开启后您单位的所有人员可在小程序中进行档案完善。系统已给出人员类别对应完善的模板，您可以进行选择。</div>
 			<div class=" marginT30 _display">

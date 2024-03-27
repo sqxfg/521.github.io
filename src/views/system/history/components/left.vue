@@ -87,13 +87,13 @@
 				</el-table-column>
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" link" @click="goReportDetail(scope.row)">
+						<el-button size="small" type="primary" link @click="goReportDetail(scope.row)">
 							报告明细
 						</el-button>
-						<el-button size="small" type="primary" link" @click="goDetail(scope.row)">团体报告
+						<el-button size="small" type="primary" link @click="goDetail(scope.row)">团体报告
 						</el-button>
 						<el-dropdown size="small">
-							<el-button size="small" type="primary" link">• • •</el-button>
+							<el-button size="small" type="primary" link>• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
 									<el-dropdown-item @click="testDetail(scope.row)">测评信息
