@@ -8,6 +8,9 @@ $tiffany: #4AB7BD;
 $yellow: #FEC171;
 $panGreen: #30B08F;
 
+//内部导航宽度
+$base-leaderbar-width:180px;
+
 // 默认菜单主题风格
 $base-menu-color: #bfcbd9;
 $base-menu-color-active: #f4f4f5;
@@ -91,4 +94,5 @@ $base-sidebar-width: 0px;
   dangerColor: $--color-danger;
   infoColor: $--color-info;
   warningColor: $--color-warning;
+  leaderbarWidth:$base-leaderbar-width
 }
