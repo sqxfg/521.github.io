@@ -161,7 +161,6 @@
 					this.$refs.TABLE.clearSelection();
 				})
 			},
-
 			getList() {
 				this.loading = true
 				this.queryParams.tenantName = getTenantName()
