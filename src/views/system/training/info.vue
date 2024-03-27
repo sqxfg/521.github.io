@@ -58,7 +58,7 @@
 		</div>
 		<div class="tabList">
 			<div style="color: #333;">青少年心理训练动态图</div>	
-			<div @click="tabClick(i)" v-for="(item,i) in tabList" :key="i">{{item}}</div>
+			<div :class="typeVal==i?'tabed':''" @click="tabClick(i)" v-for="(item,i) in tabList" :key="i">{{item}}</div>
 		</div>
 		<v-chart class="chart"  :option="optionData" autoresize />
 		<el-dialog
@@ -312,6 +312,9 @@ import { watchEffect } from "vue";
 			color: #008DFF;
 			padding: 0 15px;
 			cursor: pointer;
+		}
+		.tabed{
+			color: coral;
 		}
 	}
 	.chart{
