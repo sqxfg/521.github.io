@@ -61,7 +61,7 @@
 			<div style="color: #333;">青少年心理训练动态图</div>	
 			<div @click="tabClick(i)" v-for="(item,i) in tabList" :key="i">{{item}}</div>
 		</div>
-		<v-chart class="chart" v-if="echartY.length" :option="optionData" autoresize />
+		<v-chart class="chart"  :option="optionData" autoresize />
 		<el-dialog
 		    v-model="DialogVisible"
 		    :title="dialogTitle"
