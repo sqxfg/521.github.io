@@ -196,7 +196,6 @@
 				});
 			},
 			lookReport(row) {
-				console.log(row, "??");
 				this.$router.push({
 					path: "individualReport",
 					query: {

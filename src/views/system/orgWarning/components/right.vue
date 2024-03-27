@@ -148,7 +148,6 @@
 				createTime: "",
 				total: 0, //列表条数
 				tableData: [],
-
 				loading: false,
 				dateRange: [], //日期筛选
 				detailRow: ""

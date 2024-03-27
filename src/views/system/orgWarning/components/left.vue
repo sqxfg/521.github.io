@@ -149,15 +149,7 @@
 					isDelect: true,
 					orgId: val.orgId
 				}
-				// 	return false
-				// }
-				// this.dialogData = {
-				// 	dialogTitle: "数据删除",
-				// 	dialogContent: `${val.taskName}单位下存在关联账号/存在人员数据不允许进行删除，请先清除账号/数据在进行操做。 `,
-				// 	btnContent: "知道了",
-				// 	hiddenCancel: true,
-				// 	isDelect: true,
-				// }
+				
 			},
 			changeExtension(val) {
 				this.Extension = true

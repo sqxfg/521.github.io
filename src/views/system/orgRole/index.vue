@@ -165,8 +165,6 @@
 				this.row = row
 			},
 
-			
-
 			getList() {
 				this.loading = true
 				this.queryParams.ancestors=localStorage.getItem("orgId")

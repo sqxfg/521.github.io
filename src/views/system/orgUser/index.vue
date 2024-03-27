@@ -226,7 +226,6 @@
 				})
 			},
 
-
 		},
 		mounted() {
 			this.getList()
