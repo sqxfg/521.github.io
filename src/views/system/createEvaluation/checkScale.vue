@@ -149,14 +149,11 @@
 						}
 					});
 				} else {
-
-
 					this.$router.push({
 						path: "againTest",
 						query: {
 							tableCheckedVal: tableCheckedVal,
 							taskId: this.$route.query.taskId
-
 						}
 					});
 				}
