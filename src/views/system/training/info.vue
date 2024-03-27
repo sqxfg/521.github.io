@@ -294,10 +294,7 @@ import { watchEffect } from "vue";
 			width: 50%;
 		}
 	}
-	.el-scrollbar__wrap{
-		max-height: 60vh!important;
-		overflow-y: auto;
-	}
+	
 	.infoTip{
 		font-size: 16px;
 		font-weight: 800;
@@ -333,7 +330,10 @@ import { watchEffect } from "vue";
 	}
 </style>
 <style scoped>
-	
+	.el-scrollbar__wrap{
+		max-height: 60vh!important;
+		overflow-y: auto;
+	}
 .el-descriptions {
   margin-top: 20px;
 }
