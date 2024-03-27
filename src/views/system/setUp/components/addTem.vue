@@ -1,21 +1,19 @@
 <template>
 	<div>
-		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
-			size="30%">
+		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true"
+			@closed="beforeClose" @open="open" size="30%">
 			<template #header>
 				<span class="_title">模板</span>
 			</template>
 			<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-				<el-form-item prop="userName" label="※模板名称 : ">
-					<el-input class="_inputWidth" v-model="formVal.userName" placeholder="请输入模板名称" />
+				<el-form-item prop="temName" label="※模板名称 : ">
+					<el-input class="_inputWidth" v-model="formVal.temName" placeholder="请输入模板名称" />
 				</el-form-item>
-		
 				<el-form-item prop="nickName" label="※请选择字段 : ">
 					以下所有字段引用字段库中的所有字段及分类。请在以下字段中选择此模板包含的字段信息
 				</el-form-item>
-				<el-checkbox-group v-model="checkList" class="_checkBox">
-					<el-checkbox :label="item.id" v-for="item of tableList" 
-						>{{item.name}}</el-checkbox>
+				<el-checkbox-group v-model="formVal.fieldIds" class="_checkBox" >
+					<el-checkbox :label="item.id" :name="item.name" v-for="item of tableList">{{item.name}}</el-checkbox>
 				</el-checkbox-group>
 			</el-form>
 			<div class="_btns">
@@ -24,7 +22,7 @@
 			</div>
 		</el-drawer>
 	</div>
-	
+
 </template>
 
 <script>
@@ -32,32 +30,52 @@
 		validateInputRegular,
 	} from "@/utils/reg.js"
 	import {
+		editTemplate,
+		addTemplate
+	} from "@/api/system/orgTesttask"
+	import {
 		fieldList
 	} from "@/api/system/organ"
-
+	import {
+		getStorage
+	} from "@/utils/auth"
 	export default {
 		data() {
 			return {
 				isShow: false, //添加是否弹出
 				formVal: {
-					userName: "",
-					nickName: "",
+					temName:"",
+					orgId: getStorage("orgId"),
+					fieldIds:[]
 				},
-				checkList: [],
+				tableList:[],
 				rules: {
-					userName: [{
+					temName: [{
 						required: true,
 						validator: validateInputRegular,
 						trigger: 'blur',
-						regName:"模板名称"
+						regName: "模板名称"
 					}],
 				},
 			}
 		},
-		props: ["showTem", "type"],
-		components: {},
+		props: ["showTem", "type","row"],
 		methods: {
-
+			open(){
+				this.formVal.hostId=getStorage("orgId")
+				fieldList(this.formVal).then(res => {
+					this.tableList = res.rows
+				})
+				this.$nextTick(() => {
+					if (this.row && this.type == "1") {
+						this.formVal = JSON.parse(JSON.stringify(this.row))
+						let arr=this.formVal.fieldIds.split("#")
+						arr=arr.filter(item=>item != "")
+						this.formVal.fieldIds=arr
+					}
+				console.log(this.formVal,"this.formVal");
+				})
+			},
 			beforeClose() {
 				this.$refs.formVal.resetFields();
 				this.$parent.showTem = false
@@ -66,13 +84,13 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
-						if(this.checkList.length<1){
+						if (this.formVal.fieldIds.length < 1) {
 							this.$message.error('请选择字段!');
 							return false
 						}
+						this.formVal.fieldIds=this.formVal.fieldIds.join("#")
 						if (this.type == 1) {
-
-							editOrgAnizational(this.formVal).then(res => {
+							editTemplate(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
 										message: '编辑成功',
@@ -83,7 +101,8 @@
 								}
 							})
 						} else {
-							orgAnizational(this.formVal).then(res => {
+							
+							addTemplate(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
 										message: '添加成功',
@@ -115,9 +134,7 @@
 		},
 		mounted() {
 
-			fieldList(this.formVal).then(res => {
-				this.tableList = res.rows
-			})
+			
 		}
 	}
 </script>

@@ -23,7 +23,7 @@
 				<el-tag v-for="tag in tableCheckedVal" :key="tag.name" closable @close="delectScale(tag)">
 					{{tag.name}}
 				</el-tag>
-				<el-button type="primary" v-if="formVal.showChangeBtn&&tableCheckedVal.length!=3" :text="true"
+				<el-button type="primary" v-if="formVal.showChangeBtn&&tableCheckedVal.length!=3" link"
 					@click="checkScale">请选择量表</el-button>
 			</el-form-item>
 		</el-form>

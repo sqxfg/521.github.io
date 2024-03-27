@@ -24,7 +24,7 @@
 
 					<el-table-column label="操作" width="150">
 						<template #default="scope">
-							<el-button size="small" type="primary" :text="true" @click="addUser(scope.row.orgId,'2')">
+							<el-button size="small" type="primary" link" @click="addUser(scope.row.orgId,'2')">
 								报告详情
 							</el-button>
 						</template>

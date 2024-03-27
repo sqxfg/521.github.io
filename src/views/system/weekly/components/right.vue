@@ -38,7 +38,7 @@
 				<el-table-column prop="areaRegion" label="学生情况汇总" show-overflow-tooltip />
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="goDetail()">
+						<el-button size="small" type="primary" link" @click="goDetail()">
 							查看
 						</el-button>
 					</template>

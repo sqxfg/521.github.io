@@ -39,10 +39,10 @@
 				<el-tag v-for="tag in tableCheckedVal" :key="tag.name" closable @close="delectScale(tag)">
 					{{tag.name}}
 				</el-tag>
-				<el-button type="primary" :text="true" @click="checkScale" v-if="tableCheckedVal.length!=3">请选择量表
+				<el-button type="primary" link" @click="checkScale" v-if="tableCheckedVal.length!=3">请选择量表
 				</el-button>
 
-				<!-- <el-button type="primary" :text="true" @click="lookScale" v-if="formVal.visType!=2">查看推荐量表</el-button> -->
+				<!-- <el-button type="primary" link" @click="lookScale" v-if="formVal.visType!=2">查看推荐量表</el-button> -->
 			</el-form-item>
 
 			<el-form-item prop="contactName" label="※负责人 : ">
@@ -63,7 +63,7 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="educational" label="测评对象 : " v-if="formVal.taskGroup=='0'">
-				<el-button type="primary" :text="true" @click="checkPerson">请选择测评对象</el-button>
+				<el-button type="primary" link" @click="checkPerson">请选择测评对象</el-button>
 				<div class="_personList" v-if="checkboxListPersonStr.length>0">
 					<el-tooltip class="item" effect="dark" :content="checkboxListPersonStr.toString()"
 						placement="top-start">

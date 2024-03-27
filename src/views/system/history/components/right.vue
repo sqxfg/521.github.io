@@ -88,10 +88,10 @@
 				</el-table-column>
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row.orgId,'2')">
+						<el-button size="small" type="primary" link" @click="addUser(scope.row.orgId,'2')">
 							查看报告
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">测评信息
+						<el-button size="small" type="primary" link" @click="goDetail(scope.row)">测评信息
 						</el-button>
 						
 					</template>

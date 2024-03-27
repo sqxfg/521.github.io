@@ -1,87 +1,90 @@
 <template>
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="设置" direction="rtl" size="100%"
-		@closed="beforeClose" class="_bodyContent" @open="beforeOpen">
-		<div v-if="setType==0">
-			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
-				label-width="68px">
-				<el-form-item prop="typeName">
-					<el-input v-model="queryParams.typeName" placeholder="请输入人员类型" class="_input" />
-				</el-form-item>
-				<el-form-item>
-					<el-button type="primary" icon="Search" @click="search">搜索</el-button>
-					<el-button icon="refresh" @click="reset">重置</el-button>
-				</el-form-item>
-			</el-form>
-			<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
-				<el-col :span="1.5">
-					<el-button class="_btn" plain type="primary" @click="addType('0')">添加类型</el-button>
-				</el-col>
-				<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
-			</el-row>
-			<div>
-				<el-table :data="typeNameList" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
-					border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
-						width="80" />
-					<el-table-column prop="typeName" label="人员类型" show-overflow-tooltip />
-					<el-table-column prop="remark" label="备注" show-overflow-tooltip />
+	<div>
+		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="设置" direction="rtl" size="100%"
+			@closed="beforeClose" class="_bodyContent" @open="beforeOpen">
+			<div v-if="setType==0">
+				<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+					label-width="68px">
+					<el-form-item prop="typeName">
+						<el-input v-model="queryParams.typeName" placeholder="请输入人员类型" class="_input" />
+					</el-form-item>
+					<el-form-item>
+						<el-button type="primary" icon="Search" @click="search">搜索</el-button>
+						<el-button icon="refresh" @click="reset">重置</el-button>
+					</el-form-item>
+				</el-form>
+				<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+					<el-col :span="1.5">
+						<el-button class="_btn" plain type="primary" @click="addType('0')">添加类型</el-button>
+					</el-col>
+					<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+				</el-row>
+				<div>
+					<el-table :data="typeNameList" v-loading="loading" style="width: 100%; margin-bottom: 20px"
+						row-key="orgId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+						<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+							width="80" />
+						<el-table-column prop="typeName" label="人员类型" show-overflow-tooltip />
+						<el-table-column prop="remark" label="备注" show-overflow-tooltip />
 
-					<el-table-column label="操作" width="250">
-						<template #default="scope">
-							<el-button size="small" type="primary" :text="true" @click="addType('1',scope.row)">
-								编辑
-							</el-button>
-							<el-button size="small" type="primary" :text="true" @click="delectType(scope.row.typeId)">删除
-							</el-button>
-						</template>
-					</el-table-column>
-				</el-table>
-				<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
-					v-model:limit="queryParams.pageSize" @pagination="getList" />
+						<el-table-column label="操作" width="250">
+							<template #default="scope">
+								<el-button size="small" type="primary" link @click="addType('1',scope.row)">
+									编辑
+								</el-button>
+								<el-button size="small" type="primary" link
+									@click="delectType(scope.row.typeId)">删除
+								</el-button>
+							</template>
+						</el-table-column>
+					</el-table>
+					<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+						v-model:limit="queryParams.pageSize" @pagination="getList" />
+				</div>
 			</div>
-		</div>
-		<div v-else>
-			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
-				label-width="68px">
-				<el-form-item prop="templateName">
-					<el-input v-model="queryParams.templateName" placeholder="请输入模板名称" class="_input" />
-				</el-form-item>
-				<el-form-item>
-					<el-button type="primary" icon="Search" @click="search">搜索</el-button>
-					<el-button icon="refresh" @click="reset">重置</el-button>
-				</el-form-item>
-			</el-form>
-			<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
-				<el-col :span="1.5">
-					<el-button class="_btn" plain type="primary" @click="addTem('')">添加模板</el-button>
-				</el-col>
-				<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
-			</el-row>
-			<div>
-				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
-					border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
-						width="80" />
-					<el-table-column prop="taskName" label="模板名称" show-overflow-tooltip />
-					<el-table-column prop="taskRange" label="字段数量" show-overflow-tooltip />
+			<div v-else>
+				<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+					label-width="68px">
+					<el-form-item prop="temName">
+						<el-input v-model="queryParams.temName" placeholder="请输入模板名称" class="_input" />
+					</el-form-item>
+					<el-form-item>
+						<el-button type="primary" icon="Search" @click="search">搜索</el-button>
+						<el-button icon="refresh" @click="reset">重置</el-button>
+					</el-form-item>
+				</el-form>
+				<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+					<el-col :span="1.5">
+						<el-button class="_btn" plain type="primary" @click="operateTem('0')">添加模板</el-button>
+					</el-col>
+					<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+				</el-row>
+				<div>
+					<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px"
+						row-key="temId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+						<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+							width="80" />
+						<el-table-column prop="temName" label="模板名称" show-overflow-tooltip />
+						<el-table-column prop="fieldIdNum" label="字段数量" show-overflow-tooltip />
 
-					<el-table-column label="操作" width="250">
-						<template #default="scope">
-							<el-button size="small" type="primary" :text="true" @click="goReportDetail()">
-								编辑
-							</el-button>
-							<el-button size="small" type="primary" :text="true" @click="goDetail()">删除
-							</el-button>
-						</template>
-					</el-table-column>
-				</el-table>
-				<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
-					v-model:limit="queryParams.pageSize" @pagination="getList" />
+						<el-table-column label="操作" width="250">
+							<template #default="scope">
+								<el-button size="small" type="primary" link @click="operateTem('1',scope.row)">
+									编辑
+								</el-button>
+								<el-button size="small" type="primary" link @click="delectTem(scope.row.temId)">删除
+								</el-button>
+							</template>
+						</el-table-column>
+					</el-table>
+					<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+						v-model:limit="queryParams.pageSize" @pagination="getList" />
+				</div>
 			</div>
-		</div>
-	</el-drawer>
+		</el-drawer>
+	</div>
 	<addType :rightDrawer="rightDrawer" :type="type" :row="row"></addType>
-	<addTem :showTem="showTem" :type="temType"></addTem>
+	<addTem :showTem="showTem" :type="temType" :row="row"></addTem>
 </template>
 
 <script>
@@ -90,14 +93,16 @@
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
-	
+	import {
+		getTemplateList,
+		deleteTemplate 
+	} from "@/api/system/orgTesttask";
 	import {
 		getPersonneTypeList,
 		delectPersonneType
 	} from "@/api/system/orgVisitor";
 	export default {
 		data() {
-
 			return {
 				isShow: false,
 				showSearch: true,
@@ -105,18 +110,18 @@
 					pageNum: 1,
 					pageSize: 10,
 					typeName: "",
-					templateName: "",
-					typeKey:"org_members",
-					orgId:""
+					temName: "",
+					orgId: ""
 				}, //列表接口数据
+				tableData: [],
 				total: 0,
 				loading: true,
 				rightDrawer: false,
-				showTem:false,
-				type:"",
-				temType:"",
-				typeNameList:"",
-				row:""
+				showTem: false,
+				type: "",
+				temType: "",
+				typeNameList: "",
+				row: ""
 			};
 		},
 		components: {
@@ -125,15 +130,15 @@
 		},
 		props: ["showSetUp", "setType"],
 		methods: {
-			beforeOpen(){
+			beforeOpen() {
 				this.getList()
 			},
-			addType(type,row) {
+			addType(type, row) {
 				this.rightDrawer = true
-				this.type=type
-				this.row=row
+				this.type = type
+				this.row = row
 			},
-			delectType(typeId){
+			delectType(typeId) {
 				delectPersonneType(typeId).then(res => {
 					if (res.code == "200") {
 						this.$message({
@@ -144,9 +149,21 @@
 					}
 				})
 			},
-			addTem(type) {
+			delectTem(id) {
+				deleteTemplate(id).then(res => {
+					if (res.code == "200") {
+						this.$message({
+							message: `删除成功`,
+							type: 'success'
+						});
+						this.getList()
+					}
+				})
+			},
+			operateTem(type, row) {
 				this.showTem = true
-				this.temType=type
+				this.temType = type
+				this.row = row
 			},
 			beforeClose() {
 				this.$refs.queryForm.resetFields();
@@ -172,24 +189,31 @@
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
 			getList() {
+				this.queryParams.orgId = localStorage.getItem("orgId")
 				this.loading = true
 				if (this.setType == '0') {
-					this.queryParams.orgId=localStorage.getItem("orgId")
+					this.queryParams.typeKey = "org_members";
 					getPersonneTypeList(this.queryParams).then(res => {
 						this.typeNameList = res.data
+						this.total = res.total
 						setTimeout(() => {
 							this.loading = false
 						}, 800)
 					})
 				} else {
-					setTimeout(() => {
-						this.loading = false
-					}, 800)
+					getTemplateList(this.queryParams).then(res => {
+						this.tableData = res.rows
+						this.total = res.total
+						setTimeout(() => {
+							this.loading = false
+						}, 800)
+					})
+
+
 				}
 			},
 		},
-		mounted() {
-		},
+		mounted() {},
 		watch: {
 			showSetUp(val) {
 				this.isShow = val

@@ -19,7 +19,7 @@
 				</el-form-item>
 				<UniversalTitle :Title="'周报内容'"></UniversalTitle>
 				<el-form-item prop="educational" label="特别关注对象 : ">
-					<el-button type="primary" :text="true" @click="checkPerson">请选择特别关注对象</el-button>
+					<el-button type="primary" link" @click="checkPerson">请选择特别关注对象</el-button>
 					<div class="_personList" v-if="queryParams.followStudent.length>0">
 						<el-tooltip class="item" effect="dark" :content="queryParams.followStudent.toString()"
 							placement="top-start">

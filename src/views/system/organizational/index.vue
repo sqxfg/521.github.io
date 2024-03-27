@@ -76,17 +76,17 @@
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
 						<!--  v-hasPermi="['system:organizational:add']" -->
-						<el-button size="small" type="primary" v-if="scope.row.status==0" :text="true"
+						<el-button size="small" type="primary" v-if="scope.row.status==0" link"
 							@click="addUser(scope.row.orgId,'2')">
 							添加下级
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">查看
+						<el-button size="small" type="primary" link" @click="goDetail(scope.row)">查看
 						</el-button>
 						<!-- v-hasPermi="['system:organizational:edit']" -->
-						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
+						<el-button size="small" type="primary" link" @click="addUser(scope.row,'1')">编辑
 						</el-button>
 						<el-dropdown size="small">
-							<el-button size="small" type="primary" :text="true">• • •</el-button>
+							<el-button size="small" type="primary" link">• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
 									<el-dropdown-item v-if="scope.row.status==1" @click="NoUse(scope.row)">启用

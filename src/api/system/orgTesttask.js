@@ -1,6 +1,36 @@
 import request from '@/utils/request'
 
-
+// 删除模板
+export function deleteTemplate(id) {
+	return request({
+		url: '/testtask/template/'+id,
+		method: 'delete',
+	})
+}
+// 编辑模板
+export function editTemplate(data) {
+	return request({
+		url: '/testtask/template',
+		method: 'PUT',
+		data: data
+	})
+}
+// 添加模板
+export function addTemplate(data) {
+	return request({
+		url: '/testtask/template',
+		method: 'POST',
+		data: data
+	})
+}
+// 设置模板列表
+export function getTemplateList(data) {
+	return request({
+		url: '/testtask/template/list',
+		method: 'get',
+		params: data
+	})
+}
 // 补测
 export function repairTask(data) {
 	return request({

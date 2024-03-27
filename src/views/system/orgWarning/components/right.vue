@@ -98,19 +98,19 @@
 				</el-table-column>
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
-						<el-button size="small" v-if="scope.row.warnSource==0" type="primary" :text="true"
+						<el-button size="small" v-if="scope.row.warnSource==0" type="primary" link"
 							@click="goDetail(scope.row.visId,'')">查看报告
 						</el-button>
-						<el-button size="small" v-else type="primary" :text="true"
+						<el-button size="small" v-else type="primary" link"
 							@click="goWarningProcessing(scope.row,'0')">
 							预警处理
 						</el-button>
-						<el-button size="small" v-if="scope.row.referStatus==1" type="primary" :text="true"
+						<el-button size="small" v-if="scope.row.referStatus==1" type="primary" link"
 							@click="goWarningProcessing(scope.row,'1')">
 							查看干预记录
 						</el-button>
 						<!-- 来自哪里跳哪里的详情 -->
-						<el-button size="small" type="primary" :text="true"
+						<el-button size="small" type="primary" link"
 							@click="goDetail(scope.row.visId,scope.row.warnSource)">查看详情
 						</el-button>
 

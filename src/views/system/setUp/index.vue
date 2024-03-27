@@ -32,8 +32,8 @@
 			</div>
 			<div class="text_style">游客模块开启后将会面向社会中所有的人员进行心理测评，同时收集所有人员数据进行统计</div>
 		</div>
+		<setUpList :showSetUp="showSetUp" :setType="setType"></setUpList>
 	</div>
-	<setUpList :showSetUp="showSetUp" :setType="setType"></setUpList>
 </template>
 
 <script>

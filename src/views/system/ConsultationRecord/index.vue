@@ -66,10 +66,10 @@
 				</el-table-column>
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row.visId)">
+						<el-button size="small" type="primary" link" @click="goDetail(scope.row.visId)">
 							查看
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="addRecord(scope.row.visId,'1')">
+						<el-button size="small" type="primary" link" @click="addRecord(scope.row.visId,'1')">
 							添加
 						</el-button>
 					</template>
