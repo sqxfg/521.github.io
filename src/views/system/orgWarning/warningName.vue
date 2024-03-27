@@ -5,7 +5,7 @@
 				<el-button class="" type="primary" plain @click="back()">返回</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-button class="" type="primary" plain @click="AgainTest()">再次测评</el-button>
+				<el-button class="" type="primary" plain @click="AgainReferral('0')">再次测评</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="" type="warning" plain @click="exportWarningName()">导出预警名单</el-button>
@@ -111,8 +111,8 @@
 			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<referral :rightDrawer="rightDrawer" :type="AgainReferralType" ref="addUser">
-		</referral>
+		<AgainReferral :rightDrawer="rightDrawer" :type="AgainReferralType" ref="addUser">
+		</AgainReferral>
 		<warningRecord :showWarning="showWarning" ref="addUser" :type="type" :tableCheckedVal="tableCheckedVal">
 		</warningRecord>
 	</div>
@@ -126,7 +126,7 @@
 		getWarnVisitorList,
 	} from "@/api/system/orgWarning";
 	import warningRecord from "./components/warningRecord"
-	import referral from "./components/referral"
+	import AgainReferral from "./components/Again_Referral"
 	export default {
 		data() {
 			return {
@@ -150,7 +150,7 @@
 			};
 		},
 		components: {
-			referral,
+			AgainReferral,
 			warningRecord
 		},
 		methods: {
@@ -211,16 +211,6 @@
 				}
 
 			},
-			// 再次测评
-			AgainTest(){
-				this.$router.push({
-					path: "againTest",
-					query: {
-						taskId:this.queryParams.taskId
-					}
-				});
-			},
-			// 转介
 			AgainReferral(type) {
 				this.AgainReferralType = type
 				this.rightDrawer = true
@@ -237,10 +227,7 @@
 				})
 			},
 			back() {
-				this.$router.push({
-					path: "orgWarning",
-				});
-				
+				this.$router.go(-1)
 			},
 			exportWarningName() {
 				let d = new Date()

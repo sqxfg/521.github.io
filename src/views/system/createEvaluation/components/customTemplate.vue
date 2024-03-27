@@ -5,9 +5,8 @@
 		<template #header>
 			<span class="_title">{{templateType==0 ?'简易信息模板':'自定义模板'}}</span>
 		</template>
-		<el-checkbox-group v-model="checkList" class="_checkBox">
-			<el-checkbox :label="item.id" v-for="item of tableList" :checked="item.enter=='0'"
-				:disabled="item.enter=='0'">{{item.name}}</el-checkbox>
+		<el-checkbox-group v-model="checkList" class="_checkBox"  >
+			<el-checkbox :label="item.id"  v-for="item of tableList" :checked="item.enter=='0'" :disabled="item.enter=='0'">{{item.name}}</el-checkbox>
 		</el-checkbox-group>
 		<!-- <div class="_btns">
 			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
@@ -23,9 +22,7 @@
 
 
 
-	import {
-		getStorage
-	} from "@/utils/auth"
+
 	export default {
 		data() {
 			return {
@@ -41,17 +38,17 @@
 		props: ["showTemplate", "templateType"],
 		components: {},
 		methods: {
-
+			
 			openDrawer() {
 				this.getList()
 			},
 
 			beforeClose() {
 				this.$parent.showTemplate = false
-
-				this.$parent.formVal.templateIds = this.checkList
+				
+				this.$parent.formVal.templateIds=this.checkList
 			},
-
+			
 			// 添加/编辑框
 			submitForm() {
 				console.log(this.checkList);
@@ -63,11 +60,10 @@
 				this.$parent.showTemplate = false
 			},
 			getList() {
-				this.formVal.hostId = getStorage("orgId")
-				if (this.templateType == 0) {
-					this.formVal.enter = 0
-				} else {
-					this.formVal.enter = ""
+				if(this.templateType==0){
+					this.formVal.enter =0
+				}else{
+					this.formVal.enter =""
 				}
 				fieldList(this.formVal).then(res => {
 					this.tableList = res.rows
@@ -80,7 +76,7 @@
 				this.isShow = val
 			},
 		},
-
+		
 
 	}
 </script>
@@ -88,7 +84,7 @@
 <style scoped>
 	/* --------添加弹出框--------------- */
 
-	._checkBox {
+	._checkBox{
 		display: flex;
 		flex-direction: column;
 	}

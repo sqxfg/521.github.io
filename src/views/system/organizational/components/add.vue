@@ -30,7 +30,7 @@
 			</el-form-item>
 
 			<el-form-item prop="orgNature" label="※单位性质 : ">
-				<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="changeOrgNature"    :disabled="isDisabled2">
+				<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="changeOrgNature"    >
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of natureList"
 						:key="index" />
 				</el-select>
@@ -128,7 +128,7 @@
 					areaAddress: "",
 					introduce: "",
 					ContracrDate: "",
-					isOpen: false,
+					isOpen: true,
 				},
 				orgNatureVal: false, //教育阶段是否展示
 				stageVal: false,
@@ -136,7 +136,6 @@
 				educationalList: "",
 				orgTree: "", //上级单位列表
 				isDisabled: false, //是否禁用上级单位选项框
-				isDisabled2: false, //是否禁用上级单位选项框
 				rules: {
 
 
@@ -243,7 +242,6 @@
 				this.$refs.formVal.resetFields();
 				this.$parent.rightDrawer = false
 				this.isDisabled = false
-				this.isDisabled2 = false
 
 				this.orgNatureVal = false
 				this.stageVal = false
@@ -305,8 +303,6 @@
 				this.$refs[formName].resetFields();
 				this.$parent.rightDrawer = false
 				this.isDisabled = false
-				this.isDisabled2 = false
-				
 			},
 			changeVal(list, e) {
 				var obj = {}
@@ -328,8 +324,6 @@
 			getRow(val) {
 				this.$nextTick(() => {
 					if (val && this.type == "1") {
-						this.isDisabled = true
-						this.isDisabled2 = true
 						this.formVal = JSON.parse(JSON.stringify(val))
 						this.formVal.AreaCode = this.formVal.areaCode.split("-")
 						this.formVal.ContracrDate = this.formVal.contractPeriod.split("~")
