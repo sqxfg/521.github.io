@@ -136,9 +136,6 @@
 				orgTree: "", //上级单位列表
 				isDisabled: false, //是否禁用上级单位选项框
 				rules: {
-
-
-
 					userName: [{
 						required: true,
 						validator: validateNickName,

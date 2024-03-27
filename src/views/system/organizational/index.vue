@@ -292,7 +292,6 @@
 			getData("org_nature").then(res => {
 				this.natureList = res.data;
 			})
-
 		}
 	};
 </script>

@@ -113,7 +113,6 @@
 				activities: "",
 				stageList: "",
 				educationalList: "",
-
 			}
 		},
 
