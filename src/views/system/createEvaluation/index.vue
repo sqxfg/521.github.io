@@ -162,21 +162,18 @@
 					contactName: [{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'change',
-						regName:"负责人"
+						trigger: 'change'
 					}],
 					orgIds: [{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'change',
-						regName:"下属企业"
+						trigger: 'change'
 					}],
 					VisType: [{
 						type: "array",
 						required: true,
 						validator: validateMultipleRegular,
-						trigger: 'change',
-						regName:"人员类型"
+						trigger: 'change'
 					}],
 					orgNature: [{
 						required: true,

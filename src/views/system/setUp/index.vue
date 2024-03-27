@@ -3,24 +3,17 @@
 		<el-alert title="※您可以根据单位的实际情况，对以下信息进行个性化设置。" type="success" show-icon />
 		<div class="everyDiv">
 			<div class="_display">
-				<UniversalTitle :Title="'人员类型设置'"></UniversalTitle> <el-button style="margin: 0 0 10px 10px;"
-					type="text" @click="setUp('0')">设置</el-button>
+				<UniversalTitle :Title="'人员类型设置'"></UniversalTitle> <el-button style="margin: 0 0 10px 10px;" type="text" @click="setUp('0')">设置</el-button>
 			</div>
 			<div class="text_style">用于区分人员类别，例如老师、学生、员工、主管等不同类别的人员属性。</div>
-			<div style="display: flex;" class="text_style marginT30">
-				<div >当前人员类别有：</div>
-				<el-tooltip effect="dark" :content="typeNameArr.toString()" placement="top-start">
-					<div class="typeName">{{typeNameArr.toString()}}</div>
-				</el-tooltip>
-			</div>
+			<div class="text_style marginT30" >当前人员类别有：老师、学生、员工；</div>
 		</div>
 		<div class="everyDiv">
 			<div class="_display">
-				<UniversalTitle :Title="'人员档案完善模板'"></UniversalTitle> <el-button style="margin: 0 0 10px 10px;"
-					type="text" @click="setUp('1')">设置</el-button>
+				<UniversalTitle :Title="'人员档案完善模板'"></UniversalTitle> <el-button style="margin: 0 0 10px 10px;" type="text" @click="setUp('1')">设置</el-button>
 			</div>
 			<div class="text_style">用于完善人员档案，开启后您单位的所有人员可在小程序中进行档案完善。系统已给出人员类别对应完善的模板，您可以进行选择。</div>
-			<div class=" marginT30 _display">
+			<div class=" marginT30 _display" >
 				<span>人员类别-学生 ：学生档案模板</span>
 				<span style="margin-left: 20px;">人员类别-老师 ：老师档案模板</span>
 			</div>
@@ -30,7 +23,7 @@
 				<UniversalTitle :Title="'游客模块设置'"></UniversalTitle> <el-switch v-model="isOpen"
 					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949; margin: 0 0 10px 10px;" />
 			</div>
-			<div class="text_style">游客模块开启后将会面向社会中所有的人员进行心理测评，同时收集所有人员数据进行统计</div>
+			<div class="text_style">游客模块开启后将会面向社会中所有的人员进行心里测评，同时收集所有人员数据进行统计</div>
 		</div>
 	</div>
 	<setUpList :showSetUp="showSetUp" :setType="setType"></setUpList>
@@ -38,18 +31,14 @@
 
 <script>
 	import setUpList from "./components/setUpList"
-	import {
-		getPersonneTypeList,
-	} from "@/api/system/orgVisitor";
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	export default {
 		data() {
 			return {
 				activeName: "left",
-				isOpen: true,
-				showSetUp: false,
-				setType: "",
-				typeNameArr: ""
+				isOpen:true,
+				showSetUp:false,
+				setType:""
 			}
 		},
 		components: {
@@ -57,26 +46,10 @@
 			setUpList
 		},
 		methods: {
-			setUp(type) {
-				this.setType = type
-				this.showSetUp = true
+			setUp(type){
+				this.setType=type
+				this.showSetUp=true
 			},
-		},
-		mounted() {
-			let data = {
-				typeKey: "org_members",
-				pageNum: 1,
-				pageSize: 1000,
-				orgId: localStorage.getItem("orgId")
-			}
-			getPersonneTypeList(data).then(res => {
-				let typeNameList = res.data
-				let arr = []
-				typeNameList.forEach(item => {
-					arr.push(item.typeName)
-				})
-				this.typeNameArr = arr
-			})
 		}
 	}
 </script>
@@ -84,31 +57,17 @@
 
 </style>
 <style scoped>
-	.typeName {
-		width: 150px;
-		white-space: nowrap;
-		/* 不换行 */
-		overflow: hidden;
-		/* 隐藏超出部分 */
-		text-overflow: ellipsis;
-		height: 20px;
-		/* 使用省略号代替 */
-	}
-
-	.everyDiv {
+	.everyDiv{
 		margin-top: 50px;
 	}
-
-	.marginT30 {
+	.marginT30{
 		margin-top: 30px;
 	}
-
-	.text_style {
+	.text_style{
 		color: #aaa;
 		font-size: 14px;
 	}
-
-	._display {
+	._display{
 		display: flex;
 		align-items: center;
 	}

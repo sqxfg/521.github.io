@@ -13,26 +13,17 @@
 </template>
 
 <script>
-	
-	
 	import team from "./components/left"
 	import individual from "./components/right"
 	export default {
 		data() {
 			return {
 				activeName: "left",
-				
 			}
 		},
 		components: {
 			team,individual
 		},
-		methods:{
-			
-		},
-		mounted() {
-			
-		}
 	}
 </script>
 <style>

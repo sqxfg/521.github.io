@@ -61,8 +61,8 @@
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id" border
-				:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
+				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
@@ -98,7 +98,7 @@
 				</el-table-column>
 				<el-table-column prop="status" label="报告状态" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-if="scope.row.orgTaskTester[0].status==0">
+						<div v-if="scope.row.status==0">
 							未完成
 						</div>
 						<div v-else>
@@ -108,8 +108,7 @@
 				</el-table-column>
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" :disabled="scope.row.orgTaskTester[0].status==0"
-							:text="true" @click="lookReport(scope.row,'2')">
+						<el-button size="small" type="primary" :text="true" @click="lookReport(scope.row,'2')">
 							查看报告
 						</el-button>
 						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">测评信息
@@ -118,16 +117,13 @@
 							<el-button size="small" type="primary" :text="true">• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
-
-									<el-dropdown-item v-if="scope.row.taskStatus!=3&&scope.row.taskStatus!=4"
-										@click="NoUse(scope.row)"> 停用</el-dropdown-item>
+									
+									<el-dropdown-item v-if="scope.row.taskStatus!=3&&scope.row.taskStatus!=4" @click="NoUse(scope.row)"> 停用</el-dropdown-item>
 									<el-dropdown-item v-else @click="delect(scope.row)">删除
 									</el-dropdown-item>
-
-									<el-dropdown-item @click="changeExtension(scope.row)"
-										v-if="scope.row.taskStatus==1&&!scope.row.extendDay">延长测评</el-dropdown-item>
-									<el-dropdown-item v-if="scope.row.taskStatus==1" @click="end(scope.row)">
-										提前结束</el-dropdown-item>
+									
+									<el-dropdown-item @click="changeExtension(scope.row)" v-if="scope.row.taskStatus==1&&!scope.row.extendDay">延长测评</el-dropdown-item>
+									<el-dropdown-item  v-if="scope.row.taskStatus==1"  @click="end(scope.row)"> 提前结束</el-dropdown-item>
 								</el-dropdown-menu>
 							</template>
 						</el-dropdown>
@@ -204,20 +200,20 @@
 			Extension
 		},
 		methods: {
-			end(row) {
-				let d = new Date()
-				let str = ""
-				str += d.getFullYear() + '-'; //获取当前年份
-				str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
-				str += d.getDate() + " ";
-				str += d.getHours() + ":"
-				str += d.getMinutes() + ":"
-				str += d.getSeconds()
-				console.log(str);
+			end(row){
+				let d= new Date()
+				let str =""
+				str += d.getFullYear() +'-';//获取当前年份
+				str += d.getMonth() +1+'-';//获取当前月份(0--11)
+				str += d.getDate() +" ";
+				str += d.getHours() +":"
+				str += d.getMinutes() +":"
+				str += d.getSeconds() 
+				console.log(str); 
 				let data = {
 					taskStatus: "4",
-					taskId: row.taskId,
-					dateEnd: str
+					taskId:row.taskId,
+					dateEnd:str
 				}
 				this.$modal.confirm('是否提前结束此测评？').then(function() {
 					return changeStatus(data);
@@ -264,13 +260,13 @@
 				this.taskId = val.taskId
 				this.Extension = true
 			},
-			lookReport(row) {
-				console.log(row, "??");
+			lookReport(row){
+				console.log(row,"??");
 				this.$router.push({
 					path: "individualReport",
 					query: {
 						taskId: row.taskId,
-						visitorId: row.orgTaskTester[0].visId
+						visitorId:row.orgTaskTester[0].visId
 					}
 				})
 			},
@@ -298,7 +294,7 @@
 					taskId: val.taskId,
 					status: 1,
 				}
-
+				
 			},
 
 
@@ -306,7 +302,7 @@
 				this.loading = true
 				getTestTask(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
-					this.total = res.total
+					this.total=res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -323,7 +319,7 @@
 			}
 			getPersonneTypeList(data).then(res => {
 				this.typeNameList = res.data
-
+				
 			})
 
 		}

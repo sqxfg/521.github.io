@@ -120,26 +120,22 @@
 					userId: [{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'blur',
-						regName:"干预人"
+						trigger: 'blur'
 					}],
 					interveneDate: [{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'blur',
-						regName:"干预日期"
+						trigger: 'blur'
 					}],
 					interveneContent: [{
 						required: true,
 						validator: validateInputRegular,
-						trigger: 'blur',
-						regName:"干预内容"
+						trigger: 'blur'
 					}],
 					remark: [{
 						required: true,
 						validator: validateInputRegular,
-						trigger: 'blur',
-						regName:"总结/原因"
+						trigger: 'blur'
 					}],
 
 				},

@@ -182,9 +182,7 @@
 						}, 800)
 					})
 				} else {
-					setTimeout(() => {
-						this.loading = false
-					}, 800)
+					
 				}
 			},
 		},

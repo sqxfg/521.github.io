@@ -1,7 +1,7 @@
 <template>
 	<div style="display: flex;" class="app-container">
 		<div class="_tree">
-			<el-input v-model="queryParams.strName" placeholder="请输入组织名称" class="_input" @input="searchVal" />
+			<el-input v-model="strName" placeholder="请输入组织名称" class="_input" @input="searchVal" />
 			<el-tree :data="treeData" class="el_tree" @node-click="clickTree"></el-tree>
 		</div>
 		<div class="_table">
@@ -118,7 +118,7 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="warnStatus" label="预警状态" show-overflow-tooltip>
+				<el-table-column prop="warnStatus" label="心理健康状态" show-overflow-tooltip>
 					<!-- 报告状态(0.正常,.轻中重) -->
 					<template #default="scope">
 						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
@@ -156,7 +156,7 @@
 					</template>
 				</el-table-column>
 			</el-table>
-			<pagination  :total="total" v-model:page="queryParams.pageNum"
+			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
 		<repairTest :showRepairTest="showRepairTest" :validNum="validNum" :unfinishedNum="unfinishedNum" :taskId="queryParams.taskId"></repairTest>
@@ -196,6 +196,7 @@
 					strName: "",
 					searchValue: ""
 				}, //列表接口数据
+				strName: "",
 				treeData: [],
 				loading: false,
 				tableCheckedVal: [],
@@ -310,7 +311,6 @@
 			},
 			reset() {
 				this.$refs.queryForm.resetFields()
-				this.queryParams.strName=""
 				this.getList()
 			},
 			search() {
@@ -321,7 +321,6 @@
 				this.queryParams.taskId = this.$route.query.taskId
 				taskTesterList(this.queryParams).then(res => {
 					this.taskTesterListData = res.rows
-					this.total= res.total
 					if (this.taskTesterListData.length > 0 && this.taskTesterListData[0].orgTesttask.taskStatus ==
 						"4") {
 						this.isDisabled = false

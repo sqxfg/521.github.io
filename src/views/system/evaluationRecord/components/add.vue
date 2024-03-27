@@ -76,8 +76,7 @@
 						type: "array",
 						required: true,
 						validator: validateMultipleRegular,
-						trigger: 'blur',
-						regName:"人员"
+						trigger: 'blur'
 					}],
 					commentsType: [{
 						type: "array",

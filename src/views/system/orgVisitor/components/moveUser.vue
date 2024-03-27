@@ -54,8 +54,7 @@
 					strId: [{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'change',
-						regName:"组织"
+						trigger: 'change'
 					}],
 				}
 			}

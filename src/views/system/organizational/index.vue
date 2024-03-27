@@ -17,8 +17,8 @@
 					@change="handleChange">
 				</el-cascader>
 			</el-form-item>
-			<el-form-item prop="dateRange">
-				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD"
+			<el-form-item prop="createTime">
+				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD"
 					value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期"
 					align="right">
 				</el-date-picker>
@@ -141,9 +141,9 @@
 					status: "",
 					searchValue: "",
 					address: "",
-					areaRegion:"",
-					dateRange:[]
+					areaRegion:""
 				}, //列表接口数据
+				createTime:"",
 				isNo: false,
 				dialogVisible: false,
 				drawer: false, //筛选是否弹出
@@ -158,6 +158,7 @@
 				natureList: [],
 				row: "",
 				detailRow: "",
+				dateRange: [], //日期筛选
 			};
 		},
 		components: {
@@ -167,12 +168,17 @@
 		},
 		methods: {
 			search() {
-				
+				if (this.createTime) {
+					this.dateRange[0] = this.createTime[0]
+					this.dateRange[1] = this.createTime[1]
+				}
 				this.getList()
 			},
 			reset() {
 				this.$refs.queryForm.resetFields()
 				this.queryParams.areaRegion=""
+				this.dateRange = []
+				this.createTime = ""
 				this.getList()
 			},
 			//列表操作栏
@@ -187,7 +193,15 @@
 					isDelect: true,
 					orgId: val.orgId
 				}
-				
+				// 	return false
+				// }
+				// this.dialogData = {
+				// 	dialogTitle: "数据删除",
+				// 	dialogContent: `${val.orgName}单位下存在关联账号/存在人员数据不允许进行删除，请先清除账号/数据在进行操做。 `,
+				// 	btnContent: "知道了",
+				// 	hiddenCancel: true,
+				// 	isDelect: true,
+				// }
 			},
 			changePassWord(val) {
 				this.dialogVisible = true
@@ -274,7 +288,7 @@
 			},
 			getList() {
 				this.loading = true
-				getOrganizational(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
+				getOrganizational(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.data
 					setTimeout(() => {
 						this.loading = false

@@ -47,7 +47,7 @@
 			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail"  :detailRow="detailRow">
+		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :natureList="natureList" :detailRow="detailRow">
 		</checkDetail>
 	
 
@@ -131,7 +131,7 @@
 			},
 		},
 		mounted() {
-			// this.getList()
+			this.getList()
 		}
 	};
 </script>

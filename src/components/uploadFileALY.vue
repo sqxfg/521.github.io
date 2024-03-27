@@ -117,7 +117,7 @@
 		//return false
 	}
 	function getInputURL(file) {
-	  let url = null;
+	  const url = null;
 	
 	  let URL=window||window.URL||window.webkitURL;
 	   console.log(file,window,"ppppp")

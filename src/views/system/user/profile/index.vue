@@ -21,7 +21,7 @@
 								<span class="mrlf15 textSpan" @click="nameUpdate">{{updateTitle}}</span>
 							</template>
 							<template v-else>
-								<span class="mrlf15 textSpan" @click="cancle">取消</span>
+								<span class="mrlf15 textSpan" @click="nameStatus=true">取消</span>
 								<span class="mrlf15 textSpan" @click="NameSubmit">保存</span>
 							</template>
 						</div>
@@ -133,7 +133,7 @@
 		</el-row>
 		<resetPwd  v-model:pwDialog="pwDialog.value" :password="state.user.password"/>
 		<resetPhone v-if="openResetPhone" v-model:openResetPhone="openResetPhone"></resetPhone>
-		<resetUsername v-if="openResetUsername" v-model:openResetUsername="openResetUsername" v-model:phoneNumer="phoneNumer"></resetUsername>
+		<resetUsername v-if="openResetUsername" v-model:openResetUsername="openResetUsername"></resetUsername>
 	</div>
 </template>
 
@@ -147,7 +147,7 @@
 	import useUserStore from '@/store/modules/user'
 	import {getUserProfile} from "@/api/system/user";
 	import { updateUserProfile } from "@/api/system/user";
-	import {getStorage,getTenantName}from "@/utils/auth"
+	import {getStorage}from "@/utils/auth"
 	import logo from '@/assets/logo/orgLogo.png'
 	import { ref } from "vue";
 	import { computed } from "vue";
@@ -171,12 +171,11 @@
 	const orgList=ref([])
 	const updateTitle=ref("编辑")
 	const nameStatus=ref(true)
-	const phoneNumer=ref('')
-	
 	function nameUpdate(){
 		nameStatus.value=false;
 	}
 	const getPwDialog=(val)=>{
+		console.log(val)
 		if(val=='3'){
 			pwDialog.value=!pwDialog.value
 		}
@@ -184,8 +183,7 @@
 	function NameSubmit() {
 	    if (state.user.nickName) {
 			const data={
-				nickName:state.user.nickName,
-				tenantName:getTenantName()
+				nickName:state.user.nickName
 			}
 	      updateUserProfile(data).then(response => {
 	        proxy.$modal.msgSuccess("修改成功");
@@ -199,7 +197,6 @@
 		}
 		if(val=="2"){
 			openResetUsername.value=true;
-			phoneNumer.value=state.user.phonenumber
 		}
 		if(val=='3'){
 			pwDialog.value=!pwDialog.value
@@ -224,9 +221,7 @@
 			state.postGroup = response.postGroup;
 		});
 	};
-	function cancle(){
-		getUser()
-	};
+
 	getUser();
 	
 	
