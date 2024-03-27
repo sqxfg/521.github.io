@@ -220,9 +220,10 @@
 			getMobileCode(loginFormMobile.value.phonenumber).then(res => {
 				let countDown = 60;
 				btnCodeText.value = "已发送"
+				disabledBtn.value=true
 				const timer = setInterval(() => {
 					if (countDown > 0) {
-						disabledBtn.value=true
+						
 						btnCodeText.value = `${countDown}s 后重试`;
 					} else {
 						disabledBtn.value=false
@@ -290,7 +291,6 @@
 	function handleLogin() {
 		if (isPassing.value&&checked0.value) {
 			proxy.$refs.loginRef.validate(valid => {
-				console.log(valid, "valid")
 				if (valid) {
 					loading.value = true;
 					// 勾选了需要记住密码设置在 cookie 中设置记住用户名和密码
