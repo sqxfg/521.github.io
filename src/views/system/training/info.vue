@@ -288,6 +288,9 @@ import { watchEffect } from "vue";
 		.el-descriptions__cell{
 			display:flex;
 		}
+		.el-descriptions__label{
+			min-width: 70px;
+		}
 	}
 	.el-image-viewer__canvas{
 		img{
