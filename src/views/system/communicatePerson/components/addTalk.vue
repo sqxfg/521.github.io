@@ -203,7 +203,6 @@
 			// 添加/编辑框
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
-
 					if (valid) {
 						let talkContent = this.queryParams.communicateText.replace(/<[^>]*>/g, '') //去标签
 							.replace(/&nbsp;/gi, '') //去nbsp
