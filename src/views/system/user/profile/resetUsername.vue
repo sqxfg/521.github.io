@@ -15,7 +15,7 @@
 					</el-input>
 				</el-form-item>
 				<el-form-item label="滑动验证:" label-width="90px">
-					<slider-vfc @statu="slide" />
+					<slider-vfc @statu="slide" v-model:width="sliderWidth"/>
 				</el-form-item>
 				<el-form-item label="短信验证:" label-width="90px">
 					<el-input class="phone-ipt" v-model="loginFormMobile.code" type="text" size="large"
@@ -68,6 +68,7 @@
 			default: null
 		}
 	})
+	const sliderWidth = ref(350);
 	const {
 		proxy
 	} = getCurrentInstance();
