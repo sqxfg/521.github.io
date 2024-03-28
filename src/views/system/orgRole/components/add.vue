@@ -60,6 +60,8 @@
 				}
 				if (this.type == '2') {
 					this.isDisabled = true
+				}else{
+					this.isDisabled = false
 				}
 				// this.$refs.tree.setCheckedKeys([])
 				this.getRow(this.row)

@@ -93,7 +93,7 @@
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">团体报告
 						</el-button>
 						<el-dropdown size="small">
-							<el-button size="small" type="primary" link>• • •</el-button>
+							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
 									<el-dropdown-item @click="testDetail(scope.row)">测评信息
@@ -241,6 +241,10 @@
 
 </style>
 <style scoped>
+	.ellipsis{
+		margin: 3px 0 0 12px;
+		
+	}
 	.closeBtn {
 		width: 15px;
 		height: 15px;

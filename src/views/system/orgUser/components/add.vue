@@ -32,7 +32,7 @@
 			</el-form-item>
 
 
-			<el-form-item prop="introduce" label="※咨询师介绍 : " v-if="isIntroduce">
+			<el-form-item prop="introduce" label="咨询师介绍 : " v-if="isIntroduce">
 				<el-input v-model="formVal.introduce" placeholder="请输入咨询师介绍" class="_textarea" type="textarea" />
 			</el-form-item>
 			<el-form-item prop="remark" label="备注 : ">
@@ -120,11 +120,11 @@
 						validator: validateJobNumber,
 						trigger: 'blur'
 					}],
-					introduce: [{
-						required: true,
-						validator: validateCounselorIntroduce,
-						trigger: 'blur'
-					}],
+					// introduce: [{
+					// 	required: true,
+					// 	validator: validateCounselorIntroduce,
+					// 	trigger: 'blur'
+					// }],
 				},
 				tableData: ""
 			}

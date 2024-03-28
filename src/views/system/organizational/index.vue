@@ -86,7 +86,7 @@
 						<el-button size="small" type="primary" link @click="addUser(scope.row,'1')">编辑
 						</el-button>
 						<el-dropdown size="small">
-							<el-button size="small" type="primary" link>• • •</el-button>
+							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
 									<el-dropdown-item v-if="scope.row.status==1" @click="NoUse(scope.row)">启用
@@ -299,6 +299,10 @@
 
 </style>
 <style scoped>
+	.ellipsis{
+		margin: 3px 0 0 12px;
+		
+	}
 	._input {
 		width: 200px;
 	}

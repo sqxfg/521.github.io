@@ -40,7 +40,7 @@
 						<el-button size="small" type="primary" link @click="addOrg(scope.row,'2')">查看
 						</el-button>
 						<el-button size="small" type="primary" link @click="addOrg(scope.row,'1')"
-							v-if="scope.row.roleId!='121'">编辑
+							>编辑
 						</el-button>
 						<el-button size="small" type="primary" link @click="delect(scope.row)">删除
 						</el-button>

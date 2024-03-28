@@ -107,7 +107,7 @@
 						</el-button>
 
 						<el-dropdown size="small">
-							<el-button size="small" type="primary" link>• • •</el-button>
+							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
 									<el-dropdown-item @click="moveUser(scope.row)">人员转移</el-dropdown-item>
@@ -460,6 +460,10 @@
 
 </style>
 <style scoped>
+	.ellipsis{
+		margin: 3px 0 0 12px;
+		
+	}
 	/* ------------------------- */
 	:deep(.is-text) {
 		width: 40px !important;
