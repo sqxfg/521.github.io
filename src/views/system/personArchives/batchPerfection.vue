@@ -1,0 +1,257 @@
+<template>
+	<div class="app-container">
+		<el-steps :space="800" :active="active" finish-status="success" align-center class="el-steps-style">
+			<el-step title="选择人员"></el-step>
+			<el-step title="下载模板"></el-step>
+			<el-step title="导入数据"></el-step>
+			<el-step title="完成"></el-step>
+		</el-steps>
+		<div v-if="active==1" class="div_content">
+			<div class="_content_">
+				<el-form label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+					<el-form-item prop="educational" label="组织架构范围 : ">
+						<el-button type="primary" link @click="checkPerson">点击选择组织架构范围</el-button>
+						<div class="_personList" v-if="checkboxListPersonStr.length>0">
+							<el-tooltip class="item" effect="dark" :content="checkboxListPersonStr.toString()"
+								placement="top-start">
+								{{checkboxListPersonStr.toString()}}&nbsp;
+							</el-tooltip>
+						</div>
+					</el-form-item>
+					<el-form-item prop="VisType" label="※请选择人员类型 : ">
+						<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable>
+							<el-option :label="item.typeName" :value="item.typeName"
+								v-for="(item,index) of typeNameList" :key="index" />
+						</el-select>
+					</el-form-item>
+					<el-form-item prop="orgIds" label="※请选择模板 : ">
+						<el-select placeholder="请选择模板" v-model="formVal.orgIds">
+							<el-option label="1" value="1" />
+						</el-select>
+					</el-form-item>
+				</el-form>
+
+				<checkVisitor :checkVisitor="checkVisitor"></checkVisitor>
+			</div>
+		</div>
+		<div v-else-if="active==2" class="div_content">
+			<div class="_content_ divStyle">
+				<div>系统已帮您筛选出{{valNum}}条数据，</div>
+				<div>批量导入模板已生成，请先下载导入模板</div>
+				<div style="margin: 10px 0;">
+					<el-button type="primary" link @click="downTemplate('0')">点击下载导入模板</el-button>
+				</div>
+				<div style="margin: 15px 0; font-weight: 600;font-size: 20px;">温馨提示</div>
+				<div>1、导入时模板带有※标识的字段为必填字段，否则信息将无法导入</div>
+				<div>2、导入时请先下载导入模板，模板中的数据已做预置处理建议不要修改</div>
+				<div>3、重复数据将无法导入</div>
+			</div>
+		</div>
+		<div v-else-if="active==3" class="div_content">
+			<el-upload :action="uploadUrl" accept=".xlsx,.excel,.doc,.docx" :before-upload="handleUploadImgBefore"
+				class="avatar-uploader" :headers="headers" :limit="1" :on-success="handleUploadSuccess"
+				:on-remove="handleRemove" :file-list="fileList">
+				<el-button size="default" v-if="fileList.length==0">点击上传</el-button>
+				<template #tip>
+					<div class="el-upload__tip">
+						上传文件大小不能超过10M
+					</div>
+				</template>
+			</el-upload>
+		</div>
+		<div v-else-if="active==4" class="div_content">
+			<div class="_content_ divStyle">
+				<div>您已成功导入{{successNum}}条数据，有{{failNum}}条数据导入失败，</div>
+				<div>点击下载失败数据查看具体原因。</div>
+				<div style="margin: 10px 0;">
+					<el-button type="primary" link @click="downTemplate('1')">下载失败数据</el-button>
+				</div>
+			</div>
+		</div>
+
+		<div class="_btns" v-if="active==4">
+			<el-button type="primary" v-if="active==4" @click="againImport('formVal')" class="">重新导入失败数据</el-button>
+			<el-button type="primary" v-if="active==4" @click="back('formVal')" class="">完成</el-button>
+		</div>
+		<div class="_btns" v-else>
+			<el-button type="primary" v-if="active!=1" @click="lastStep('formVal')" class="">上一步</el-button>
+			<el-button type="primary" v-if="active!=3" @click="submitForm('formVal')" class="">下一步</el-button>
+			<el-button type="primary" v-if="active==3" @click="importVal('formVal')" class="">导入数据</el-button>
+		</div>
+	</div>
+</template>
+
+<script>
+	import {
+		getPersonneTypeList,
+	} from "@/api/system/orgVisitor";
+	import {
+		getToken,
+		getTenantName
+	} from "@/utils/auth";
+	import {
+		validateSelectRegular,
+		validateMultipleRegular
+	} from "@/utils/reg.js"
+	import checkVisitor from "./components/checkVisitor"
+	export default {
+		data() {
+			return {
+				active: 1,
+				formVal: {
+					orgIds: "",
+					VisType: "",
+					visitorIds: "",
+					strIds: ""
+				},
+				valNum: "10",
+				failNum: "10",
+				successNum: "10",
+				checkboxListPersonStr: [],
+				typeNameList: "",
+				checkVisitor: false,
+				rules: {
+					VisType: [{
+						type: "array",
+						required: true,
+						validator: validateMultipleRegular,
+						trigger: 'blur',
+						regName:"人员类型"
+					}],
+					orgIds: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'change'
+					}],
+				},
+				fileList: [],
+				uploadUrl: import.meta.env.VITE_APP_BASE_API + "/file/upload",
+				headers: {
+					Authorization: "Bearer " + getToken(),
+					Tenantname: getTenantName()
+				},
+			}
+		},
+		components: {
+			checkVisitor
+		},
+		methods: {
+			// 第四步
+			againImport() {
+
+			},
+			back() {
+				this.$router.go(-1)
+			},
+			// 第三步
+			importVal() {
+				// 导入
+				this.active = parseInt(this.active) + 1
+			},
+			handleRemove(file, fileList) {
+				this.fileList = fileList
+			},
+
+			handleUploadSuccess(res, file) {
+				if (res.code === 200) {
+					let data = {
+						name: res.data.name,
+						url: res.data.url
+					}
+					this.fileList.push(data)
+				}
+			},
+
+
+			//文件上传前
+			handleUploadImgBefore(file) {
+				const is10M = file.size / 1024 / 1024 < 10;
+				if (!is10M) {
+					this.$message.error('大小不能超过 10MB!');
+					return false
+				}
+			},
+			// 第二步
+			downTemplate(downType) {
+				// 0 下载模板 1下载失败数据
+				if (downType == 0) {
+					let data = {
+						visitorId: ""
+					}
+					this.download("system/orgVisitor/export", {
+						...data
+					}, `档案完善模板.xlsx`)
+				} else {
+					let data = {
+						visitorId: ""
+					}
+					this.download("system/orgVisitor/export", {
+						...data
+					}, `档案完善模板.xlsx`)
+				}
+
+			},
+			// 第一步
+			checkPerson() {
+				this.checkVisitor = true
+			},
+			lastStep() {
+				this.active = parseInt(this.active) - 1
+			},
+			submitForm(formName) {
+				this.active = parseInt(this.active) + 1
+				// this.$refs[formName].validate((valid) => {
+				// 	if (valid) {
+				// 		if(this.checkboxListPersonStr.length<1){
+				// 			this.$message.error('请选择组织架构!');
+				// 			return false
+				// 		}
+				// 		this.active+=this.active
+				// 		console.log(this.formVal, "@");
+				// 	}
+				// })
+			}
+		},
+		mounted() {
+			let data = {
+				typeKey: "org_members",
+				pageNum: 1,
+				pageSize: 10,
+				orgId: localStorage.getItem("orgId")
+			}
+			getPersonneTypeList(data).then(res => {
+				this.typeNameList = res.data
+
+			})
+		}
+	}
+</script>
+
+<style scoped>
+	.divStyle {}
+
+	._personList {
+		width: 300px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+
+	._content_ {
+		width: 70%;
+		height: 100%;
+	}
+
+	.div_content {
+		width: 100%;
+		height: 550px;
+		display: flex;
+		justify-content: center;
+		margin-top: 30px;
+	}
+
+	.el-steps-style {
+		margin-top: 150px;
+	}
+</style>
