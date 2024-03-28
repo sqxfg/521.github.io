@@ -177,7 +177,6 @@
 					})
 					// 如果有row的ID就删除
 				}
-				console.log(this.tableCheckedVal, "单选");
 			},
 			//全选
 			getSelectAllVal(val) {
@@ -188,7 +187,6 @@
 						this.tableCheckedVal.push(item.id + "-" + item.visId + "&" + item.visName)
 					})
 				}
-				console.log(this.tableCheckedVal, "全选");
 			},
 			goWarningProcessing(type, row) {
 				if (type == 'isBatch') {

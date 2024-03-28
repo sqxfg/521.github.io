@@ -45,7 +45,7 @@
 					<template #dropdown>
 						<el-dropdown-menu>
 							<el-dropdown-item @click="importArchives">批量导出档案</el-dropdown-item>
-							<el-dropdown-item @click="sendArchives('1')">批量发送档案完善</el-dropdown-item>
+							<el-dropdown-item @click="sendArchives('','1')">批量发送档案完善</el-dropdown-item>
 						</el-dropdown-menu>
 					</template>
 				</el-dropdown>
@@ -73,7 +73,13 @@
 					</template>
 				</el-table-column>
 				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
-				<el-table-column prop="createTime" label="档案完善状态" show-overflow-tooltip />
+				<el-table-column prop="perfectType" label="档案完善状态" show-overflow-tooltip>
+					<template #default="scope">
+						<!-- 0未完善 1已完善 -->
+						<div v-if="scope.row.perfectType==0">未完善</div>
+						<div v-else-if="scope.row.perfectType==1">已完善</div>
+					</template>
+				</el-table-column>
 				<el-table-column prop="warnLevel" label="心理健康状态" show-overflow-tooltip>
 					<template #default="scope">
 						<!-- 0正常 1轻度 2中度 3重度 -->
@@ -99,9 +105,11 @@
 				</el-table-column>
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="goArchivesDetail(scope.row.visitorId)">查看电子档案
+						<el-button size="small" type="primary" link
+							@click="goArchivesDetail(scope.row.visitorId)">查看电子档案
 						</el-button>
-						<el-button size="small" type="primary" link @click="sendArchives('0')">发送档案完善
+						<el-button size="small" type="primary" link
+							@click="sendArchives(scope.row.visitorId,'0')">发送档案完善
 						</el-button>
 					</template>
 
@@ -116,7 +124,7 @@
 		<importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
 			:downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle">
 		</importDialog>
-		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true">
+		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @open="open">
 			<template #header>
 				<span class="_title">发送档案完善</span>
 			</template>
@@ -134,11 +142,9 @@
 				</div>
 			</div>
 			<el-form label-width="200px" :model="formVal" ref="formVal" :rules="rules">
-				<el-form-item prop="fileName" label="※请选择完善模板 : ">
-					<el-select placeholder="请选择完善模板" v-model="formVal.fileName">
-						<el-option label="轻度" value="1" />
-						<el-option label="中度" value="2" />
-						<el-option label="重度" value="3" />
+				<el-form-item prop="temId" label="※请选择完善模板 : ">
+					<el-select placeholder="请选择完善模板" v-model="formVal.temId">
+						<el-option :label="item.temName" :value="item.temId" v-for="item of TemList" />
 					</el-select>
 				</el-form-item>
 
@@ -159,6 +165,10 @@
 		getTenantName
 	} from "@/utils/auth"
 	import {
+		sendTem,
+		getTemplateList
+	} from "@/api/system/personArchives";
+	import {
 		getOrgVisitor,
 	} from "@/api/system/orgVisitor";
 	import {
@@ -173,30 +183,29 @@
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
-	
+
 	export default {
 		data() {
 			return {
 				formVal: {
-					fileName: ""
+					temId: ""
 				},
 				rules: {
-					fileName: [{
+					temId: [{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'blur'
+						trigger: 'change',
+						regName: "模板"
 					}],
 				},
 				showSearch: true,
 				queryParams: {
-				
 					searchValue: "",
 					pageNum: 1,
 					pageSize: 10,
 					status: "",
 					strId: "",
 				}, //列表接口数据
-				createTime: "",
 				warnLevel: ["正常", " 轻度", " 中度", " 重度"],
 				tableData: [],
 				total: 0, //列表条数
@@ -206,7 +215,6 @@
 				showPerson: false, //是否展开选中的人
 				btnType: '',
 				loading: true,
-				dateRange: [],
 				// 导入
 				openImportDialog: false,
 				importTitle: "人员导入",
@@ -229,6 +237,10 @@
 				},
 				actionUrl: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData",
 				downLoadUrl: "system/orgVisitor/importTemplate", //模板下载地址
+				TemList: "",
+				visitorId: "",
+				personList: [],
+				perIds: []
 			};
 		},
 		components: {
@@ -238,16 +250,41 @@
 			openPersonList() {
 				this.showPerson = !this.showPerson
 			},
+			open() {
+				this.$refs['formVal'].resetFields();
+				if (this.tableCheckedVal && this.tableCheckedVal.length > 0) {
+					this.tableCheckedVal.forEach(item => {
+						let arr = item.split("&")
+						this.personList.push(arr[1])
+						this.perIds.push(arr[0])
+					})
+				}
+				let data = {
+					pageNum: 1,
+					pageSize: 100,
+					orgId: localStorage.getItem("orgId")
+				}
+				getTemplateList(this.queryParams).then(res => {
+					this.TemList = res.rows
+				})
+			},
 			// 添加/编辑框
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
+					if (this.perIds.length > 0 && this.btnType == 1) {
+						this.formVal.perIds = this.perIds.join("#")
+					} else {
+						this.formVal.perIds = this.visitorId
+					}
+					this.formVal.orgId = getStorage("orgId")
 					if (valid) {
-						addRecord(this.formVal).then(res => {
+						sendTem(this.formVal).then(res => {
 							if (res.code == "200") {
 								this.$message({
 									message: '发送成功',
 									type: 'success'
 								});
+								this.$refs.TABLE.clearSelection();
 								this.isShow = false
 								this.getList()
 							}
@@ -272,9 +309,11 @@
 				})
 			},
 			// 发送档案
-			sendArchives(type) {
+			sendArchives(visitorId, type) {
+				this.visitorId = visitorId
 				this.btnType = type
 				// type 0单个1批量
+				console.log(this.tableCheckedVal, type, "?");
 				if (type == 1 && this.tableCheckedVal.length < 1) {
 					this.$message.error('请选择数据后再进行批量操作');
 					return false
@@ -297,51 +336,51 @@
 			},
 			// ***********************************//
 			search() {
-				if (this.createTime) {
-					this.dateRange[0] = this.createTime[0]
-					this.dateRange[1] = this.createTime[1]
-				}
+
 				this.getList()
 			},
 			reset() {
 				this.$refs.queryForm.resetFields()
 				this.getList()
 			},
-
-			//单选操作
 			selectVal(rows, row) {
 				let selected = rows.length && rows.indexOf(row) !== -1
 
 				if (selected == true) {
 					// 如果没有row的ID就添加
-					if (this.tableCheckedVal.indexOf(row.visitorId) < 0) {
+					if (this.tableCheckedVal.indexOf(row.visitorId + "&" + row.visitorName) < 0) {
 
-						this.tableCheckedVal.push(row.visitorId)
+						this.tableCheckedVal.push(row.visitorId + "&" + row.visitorName)
 					}
 				} else {
 					this.tableCheckedVal.forEach((item, index) => {
-						if (item == row.visitorId) {
+						if (item == row.visitorId + "&" + row.visitorName) {
 							this.tableCheckedVal.splice(index, 1)
 						}
 					})
 					// 如果有row的ID就删除
-
 				}
 			},
 			//全选
 			getSelectAllVal(val) {
-				val.forEach(item => {
-
-					this.tableCheckedVal.push(item.visitorId)
-				})
+				if (val.length == 0) {
+					this.tableCheckedVal = []
+				} else {
+					val.forEach(item => {
+						this.tableCheckedVal.push(item.visitorId + "&" + item.visitorName)
+					})
+				}
 			},
+
+
 			//序号Index 翻页递增  currentPage 当前页, pagesize 当前页显示条数
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
 			getList() {
 				this.loading = true
-				getOrgVisitor(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
+				this.queryParams.orgId = getStorage("orgId")
+				getOrgVisitor(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
 					setTimeout(() => {

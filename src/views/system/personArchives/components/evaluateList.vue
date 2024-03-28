@@ -5,7 +5,7 @@
 			ref="TABLE">
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
-			<el-table-column prop="visName" label="评价人员" show-overflow-tooltip width="300" />
+			<el-table-column prop="userName" label="评价人员" show-overflow-tooltip width="300" />
 			<el-table-column prop="createTime" label="评价时间" show-overflow-tooltip />
 			<el-table-column prop="commentsTypeVal" label="评价维度" show-overflow-tooltip />
 			<el-table-column prop="commentsText" label="评价描述" show-overflow-tooltip />
@@ -20,7 +20,7 @@
 		getData,
 	} from "@/api/dictionaryTable";
 	import {
-		getCommentsList
+		getDetailsList
 	} from "@/api/system/psychologicalWork";
 	import {
 		getTenantName,
@@ -52,7 +52,7 @@
 			getList() {
 				this.queryParams.visId=this.visId
 				//任务列表
-				getCommentsList(this.queryParams).then(res => {
+				getDetailsList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.tableData.forEach(item => {
 						let arr = []

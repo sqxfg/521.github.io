@@ -7,7 +7,7 @@
 			ref="TABLE">
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
-			<el-table-column prop="nickName" label="添加人" show-overflow-tooltip width="300" />
+			<el-table-column prop="createBy" label="添加人" show-overflow-tooltip width="300" />
 			<el-table-column prop="communicateDate" label="谈话时间" show-overflow-tooltip />
 			<el-table-column prop="reason" label="谈话原因" show-overflow-tooltip />
 			<el-table-column prop="communicateText" label="谈话内容" show-overflow-tooltip>

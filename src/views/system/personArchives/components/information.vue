@@ -44,7 +44,7 @@
 					</div>
 				</div>
 				<div class="Echart">
-					<v-chart class="chart" :option="option"  ></v-chart>
+					<v-chart class="chart" :option="option"></v-chart>
 				</div>
 			</div>
 
@@ -126,8 +126,8 @@
 					yAxis: {
 						name: "预警状态",
 						type: 'value',
-						min:0,
-						max:3,
+						min: 0,
+						max: 3,
 						axisLabel: {
 							formatter: function(value) {
 								var texts = [];
@@ -139,7 +139,7 @@
 									texts.push('中度');
 								} else if (value == 3) {
 									texts.push('重度');
-								} 
+								}
 								return texts;
 							}
 						}

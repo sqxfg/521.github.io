@@ -8,7 +8,7 @@
 			<el-table-column prop="enclosureName" label="测评名称" show-overflow-tooltip />
 			<el-table-column prop="interveneDate" label="干预时间" show-overflow-tooltip />
 
-			<el-table-column prop="userName" label="干预人" show-overflow-tooltip />
+			<el-table-column prop="createBy" label="干预人" show-overflow-tooltip />
 				
 			<el-table-column prop="interveneType" label="干预状态" show-overflow-tooltip >
 			<template #default="scope">

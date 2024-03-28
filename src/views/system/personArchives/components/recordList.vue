@@ -37,7 +37,7 @@
 <script>
 	import {
 		getRecordDetailsList,
-		getConsultRecordList
+	
 	} from "@/api/system/psychologicalWork";
 	import {
 		getData,
@@ -83,8 +83,7 @@
 			getList() {
 				this.queryParams.visId = this.visId
 				//任务列表
-				 // getRecordDetailsList
-				getConsultRecordList(this.queryParams).then(res => {
+				getRecordDetailsList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.tableData.forEach(item => {
 						let arr = []
