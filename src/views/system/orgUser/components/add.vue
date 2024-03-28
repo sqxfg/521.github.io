@@ -265,6 +265,12 @@
 						} else {
 							this.isAttendantId = false
 						}
+						if (this.formVal.introduce) {
+							this.isIntroduce = true
+						} else {
+							this.isIntroduce = false
+						}
+						
 						this.formVal.roleIds = []
 						let arr = this.formVal.structureIds.split(",")
 						let newArr = []
