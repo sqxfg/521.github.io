@@ -13,13 +13,12 @@
 					:disabled='isDisabled' type="textarea" />
 			</el-form-item>
 			<!-- ID回显  -->
-			<el-tree :data="treeList" show-checkbox node-key="id" ref="tree" :default-checked-keys="roleMenuId"
-				>
+			<el-tree :data="treeList" show-checkbox node-key="id" ref="tree" :default-checked-keys="roleMenuId">
 			</el-tree>
 		</el-form>
 		<div class="_btns" v-if="type!=2">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel"  >取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')"  >保存</el-button>
+			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
 		</div>
 	</el-drawer>
 </template>
@@ -35,7 +34,7 @@
 	export default {
 		data() {
 			return {
-				
+
 				isDisabled: false,
 				isShow: false, //添加是否弹出
 				formVal: {
@@ -43,7 +42,7 @@
 					remark: "",
 					menuIds: ""
 				},
-				roleMenuId:[],
+				roleMenuId: [],
 				rules: {
 					roleName: [{
 						required: true,
@@ -59,10 +58,10 @@
 				if (!this.row) {
 					this.$refs.formVal.resetFields();
 				}
-				if(this.type=='2'){
-					this.isDisabled=true
+				if (this.type == '2') {
+					this.isDisabled = true
 				}
-				this.$refs.tree.setCheckedKeys([])
+				// this.$refs.tree.setCheckedKeys([])
 				this.getRow(this.row)
 			},
 			beforeClose() {
@@ -71,7 +70,6 @@
 			},
 			// 添加/编辑框
 			submitForm(formName) {
-			console.log(this.$refs.tree.getCheckedKeys(),"@@");
 				this.$refs[formName].validate((val) => {
 
 					if (val) {
@@ -117,19 +115,19 @@
 					}
 				});
 			},
-			changeTree(data,isChange){
-				if(isChange){
-					data.forEach(item=>{
-						item.disabled=isChange
-						if(item.children&&item.children.length>0){
-							this.changeTree(item.children,isChange)
+			changeTree(data, isChange) {
+				if (isChange) {
+					data.forEach(item => {
+						item.disabled = isChange
+						if (item.children && item.children.length > 0) {
+							this.changeTree(item.children, isChange)
 						}
 					})
 				}
-				data.forEach(item=>{
-					item.disabled=isChange
-					if(item.children&&item.children.length>0){
-						this.changeTree(item.children,isChange)
+				data.forEach(item => {
+					item.disabled = isChange
+					if (item.children && item.children.length > 0) {
+						this.changeTree(item.children, isChange)
 					}
 				})
 			},
@@ -139,17 +137,17 @@
 			},
 			getRow(val) {
 				this.$nextTick(() => {
-					if (val && (this.type == "1" || this.type == "2")) {
-						this.roleMenuId=this.row.roleMenuId
-						console.log(this.roleMenuId);
+					if (val && this.type == "1") {
+						this.roleMenuId = this.row.roleMenuId
 						this.formVal = JSON.parse(JSON.stringify(val))
+						this.changeTree(this.treeList, false)
+					} else if (val && this.type == "2") {
+						this.formVal = JSON.parse(JSON.stringify(val))
+						this.roleMenuId = this.row.roleMenuId
+						this.changeTree(this.treeList, true)
 					} else {
 						this.$refs.tree.setCheckedKeys([])
-					}
-					if (this.type == "2") {
-						this.changeTree(this.treeList,true)
-					}else{
-						this.changeTree(this.treeList,false)
+						this.changeTree(this.treeList, false)
 					}
 				})
 			},
@@ -159,7 +157,7 @@
 			rightDrawer(val) {
 				this.isShow = val
 			},
-			
+
 		},
 
 	}
