@@ -377,7 +377,7 @@
 				orgId: localStorage.getItem("orgId")
 			}
 			getPersonneTypeList(data).then(res => {
-				this.typeNameList = res.data
+				this.typeNameList = res.rows
 
 			})
 		},
