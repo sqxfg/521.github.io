@@ -43,6 +43,9 @@
 
 		getOrganizational
 	} from "@/api/system/orgAnizational";
+	import {
+		getStorage
+	} from "@/utils/auth"
 	export default {
 		data() {
 			return {
@@ -84,12 +87,7 @@
 			beforeClose() {
 				this.$parent.checkDetail = false
 			},
-			getTreeList() {
-				getOrganizational(this.queryParams).then(res => {
-					this.treeData = res.data
-					this.changeVal(this.treeData)
-				})
-			},
+			
 			changeVal(val) {
 				val.forEach(item => {
 					item.id = item.orgId
@@ -101,8 +99,9 @@
 			},
 			getList() {
 				this.loading = true
-				getOrganizational(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
+				getOrganizational(this.queryParams).then(res => {
 					this.tableData = res.data
+					this.changeVal(this.tableData)
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -117,7 +116,6 @@
 		},
 		mounted() {
 			this.getList()
-			this.getTreeList()
 
 		}
 	}

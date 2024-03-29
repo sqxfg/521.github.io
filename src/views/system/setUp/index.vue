@@ -20,9 +20,11 @@
 						type="primary" link @click="setUp('1')">设置</el-button>
 			</div>
 			<div class="text_style">用于完善人员档案，开启后您单位的所有人员可在小程序中进行档案完善。系统已给出人员类别对应完善的模板，您可以进行选择。</div>
-			<div class=" marginT30 _display">
-				<span>人员类别-学生 ：学生档案模板</span>
-				<span style="margin-left: 20px;">人员类别-老师 ：老师档案模板</span>
+			<div style="display: flex;" class="text_style marginT30">
+				<div >当前模板有：</div>
+				<el-tooltip effect="dark" :content="temNameArr.toString()" placement="top-start">
+					<div class="typeName">{{temNameArr.toString()}}</div>
+				</el-tooltip>
 			</div>
 		</div>
 		<div class="everyDiv">
@@ -41,6 +43,9 @@
 	import {
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
+	import {
+		getTemplateList,
+	} from "@/api/system/orgTesttask";
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	export default {
 		data() {
@@ -49,7 +54,8 @@
 				isOpen: true,
 				showSetUp: false,
 				setType: "",
-				typeNameArr: ""
+				typeNameArr: "",
+				temNameArr:""
 			}
 		},
 		components: {
@@ -70,12 +76,20 @@
 				orgId: localStorage.getItem("orgId")
 			}
 			getPersonneTypeList(data).then(res => {
-				let typeNameList = res.data
+				let typeNameList = res.rows
 				let arr = []
 				typeNameList.forEach(item => {
 					arr.push(item.typeName)
 				})
 				this.typeNameArr = arr
+			})
+			getTemplateList(data).then(res => {
+				let tableData = res.rows
+				let arr = []
+				tableData.forEach(item => {
+					arr.push(item.temName)
+				})
+				this.temNameArr=arr
 			})
 		}
 	}

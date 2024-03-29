@@ -17,8 +17,8 @@
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="createTime">
-				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
+			<el-form-item prop="dateRange">
+				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
 					range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
 				</el-date-picker>
 			</el-form-item>
@@ -36,7 +36,7 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
-				<el-button class="_btn" type="primary" plain @click="addUser('')">添加人员</el-button>
+				<el-button class="_btn" type="primary" plain @click="addUser('0')">添加人员</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-dropdown size="small">
@@ -103,6 +103,8 @@
 				<el-table-column label="操作" width="150">
 					<template #default="scope">
 						<!-- v-hasPermi="['system:orgVisitor:edit']" -->
+						<el-button size="small" type="primary" link @click="addUser(scope.row,'2')">查看
+						</el-button>
 						<el-button size="small" type="primary" link @click="addUser(scope.row,'1')">编辑
 						</el-button>
 
@@ -166,7 +168,7 @@
 			return {
 				showSearch: true,
 				queryParams: {
-					
+					dateRange:[],
 					searchValue: "",
 					pageNum: 1,
 					pageSize: 10,
@@ -174,7 +176,6 @@
 					status: "",
 					strId: "",
 				}, //列表接口数据
-				createTime: "",
 				isNo: false,
 				dialogVisible: false,
 				tableData: [],
@@ -188,7 +189,6 @@
 				row: "",
 				loading: true,
 				sexList: "",
-				dateRange: [],
 				// 导入
 				openImportDialog: false,
 				importTitle: "人员导入",
@@ -242,10 +242,7 @@
 				}
 			},
 			search() {
-				if (this.createTime) {
-					this.dateRange[0] = this.createTime[0]
-					this.dateRange[1] = this.createTime[1]
-				}
+				
 				this.getList()
 			},
 			reset() {
@@ -347,7 +344,7 @@
 					this.dialogVisible = true
 					this.dialogData = {
 						dialogTitle: "重置密码",
-						dialogContent: `你确定要重置${val.visitorName}的账密码吗？重置后密码将修改为123456 `,
+						dialogContent: `你确定要重置${val.visitorName}的密码吗？重置后密码将修改为123456 `,
 						btnContent: "重置密码",
 						visitorId: val.visitorId,
 						isChange: true,
@@ -415,7 +412,7 @@
 			getList() {
 				this.loading = true
 				this.queryParams.orgId = getStorage("orgId")
-				getOrgVisitor(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
+				getOrgVisitor(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
 					setTimeout(() => {

@@ -38,9 +38,10 @@
 							</template>
 						</el-table-column>
 					</el-table>
-					<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
-						v-model:limit="queryParams.pageSize" @pagination="getList" />
+					
 				</div>
+				<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+					v-model:limit="queryParams.pageSize" @pagination="getList" />
 			</div>
 			<div v-else>
 				<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
@@ -120,8 +121,9 @@
 				showTem: false,
 				type: "",
 				temType: "",
-				typeNameList: "",
-				row: ""
+				typeNameList: [],
+				row: "",
+				
 			};
 		},
 		components: {
@@ -194,7 +196,7 @@
 				if (this.setType == '0') {
 					this.queryParams.typeKey = "org_members";
 					getPersonneTypeList(this.queryParams).then(res => {
-						this.typeNameList = res.data
+						this.typeNameList = res.rows
 						this.total = res.total
 						setTimeout(() => {
 							this.loading = false

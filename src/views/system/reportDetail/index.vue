@@ -167,7 +167,7 @@
 
 <script>
 	import repairTest from "./components/repairTest"
-	import AgainReferral from "../orgWarning/components/Again_Referral"
+	import AgainReferral from "../orgWarning/components/againTest"
 	import {
 		getStorage
 	} from "@/utils/auth"
@@ -230,7 +230,6 @@
 			},
 			goRepairTest() {
 				this.showRepairTest = true
-
 			},
 			searchVal() {
 				this.getTreeList()
