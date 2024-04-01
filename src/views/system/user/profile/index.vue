@@ -60,7 +60,6 @@
 						<span>所在企业</span>
 					</div>
 					<ul class="orgList">
-						
 						<li class="orgLi" v-for="(item,index) in orgList" :key="item.orgId">
 							<div class="el-avatar-div">
 							  <el-avatar :size="50" :src="item.orgLogo?item.orgLogo:logo" />
@@ -242,6 +241,10 @@
 			padding: 15px;
 			box-sizing: border-box;
 			text-align: center;
+			margin-right: 15px;
+			.orgLi:last-child{
+				margin-right: 0;
+			}
 			.el-avatar-div{
 				display: flex;
 				justify-content: center;
