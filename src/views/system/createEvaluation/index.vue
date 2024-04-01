@@ -51,13 +51,13 @@
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="orgIds" label="※选择下属企业 : " v-if="formVal.taskGroup=='1'">
-				<el-select placeholder="请选择下属企业" v-model="formVal.orgIds">
+			<el-form-item prop="OrgIds" label="※选择下属企业 : " v-if="formVal.taskGroup=='1'">
+				<el-select placeholder="请选择下属企业" v-model="formVal.OrgIds" multiple>
 					<el-option :label="item.orgName" :value="item.orgId" v-for="(item,index) of orgTree" :key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="VisType" label="※关联人员类型 : " v-if="formVal.taskGroup!='2'">
-				<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable>
+				<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable @change="changeVisType">
 					<el-option :label="item.typeName" :value="item.typeName" v-for="(item,index) of typeNameList"
 						:key="index" />
 				</el-select>
@@ -135,6 +135,7 @@
 					scaleIds: "", //量表id
 					orgNature: "",
 					orgIds: "", //下属企业
+					OrgIds:"",
 					templateType: "", //模板类型 简单 /自定义
 					supplement: 0, //是否开启模板
 					subordinateLimitation: true,
@@ -162,24 +163,24 @@
 					contactName: [{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'change'
+						trigger: 'change',
+						regName:"负责人"
 					}],
-					orgIds: [{
+					OrgIds: [{
+						type: "array",
 						required: true,
-						validator: validateSelectRegular,
-						trigger: 'change'
+						validator: validateMultipleRegular,
+						trigger: 'change',
+						regName:"下属企业"
 					}],
 					VisType: [{
 						type: "array",
 						required: true,
 						validator: validateMultipleRegular,
-						trigger: 'change'
+						trigger: 'change',
+						regName:"人员类型"
 					}],
-					orgNature: [{
-						required: true,
-						validator: validateSelectRegular,
-						trigger: 'change'
-					}],
+					
 
 				},
 			}
@@ -191,7 +192,9 @@
 		},
 
 		methods: {
-
+			changeVisType(e){
+				this.formVal.subordinateLimitation=!e.includes("学生")
+			},
 			disabledDate(time) {
 				return time.getTime() < Date.now() - 8.64e7;
 			},
@@ -268,6 +271,9 @@
 
 						if (this.formVal.VisType.length > 0) {
 							this.formVal.visType = this.formVal.VisType.join(",")
+						}
+						if (this.formVal.OrgIds.length > 0) {
+							this.formVal.orgIds = this.formVal.OrgIds.join(",")
 						}
 						if (this.checkboxListPersonStr.length == 0 && this.formVal.taskGroup == 0) {
 							this.$message.error('请选择测评对象!');

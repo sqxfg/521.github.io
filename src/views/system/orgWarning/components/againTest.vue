@@ -80,7 +80,6 @@
 				});
 			},
 			submitForm(formName) {
-				console.log(this.formVal, this.tableCheckedVal, "??");
 				this.$refs[formName].validate((val) => {
 					if (val) {
 						if (this.formVal.checkList.length == 0) {
@@ -125,7 +124,9 @@
 		},
 		mounted() {
 			this.taskId = this.$route.query.taskId
-			this.formVal = useAgainTestStore().againTestVal
+			if(Object.keys(useAgainTestStore().againTestVal).length>0){
+				this.formVal = useAgainTestStore().againTestVal
+			}
 			if (!this.formVal.showChangeBtn) {
 				this.tableCheckedVal = []
 				return false
@@ -136,7 +137,8 @@
 			if (this.tableCheckedVal.length > 0) {
 				this.formVal.showChangeBtn = true
 			}
-		}
+		},
+		
 	}
 </script>
 

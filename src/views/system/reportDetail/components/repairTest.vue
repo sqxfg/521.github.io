@@ -1,5 +1,4 @@
 <template>
-
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose">
 		<template #header>
 			<span class="_title">人员补测</span>
@@ -42,20 +41,20 @@
 				formVal: {
 					repairDate: "",
 					checkList: [],
-					repairState:""
+					repairState: ""
 				},
 				rules: {
 					repairDate: [{
 						required: true,
 						validator: validateSelectRegular,
 						trigger: 'change',
-						regName:"补测结束时间"
+						regName: "补测结束时间"
 					}],
 				},
 
 			}
 		},
-		props: ["showRepairTest", "validNum", "unfinishedNum","taskId"],
+		props: ["showRepairTest", "validNum", "unfinishedNum", "taskId"],
 
 		methods: {
 			disabledDate(time) {
@@ -69,22 +68,23 @@
 			// 添加/编辑框
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
-					if (this.formVal.checkList.length == 0) {
-						this.$message.error('请选择补测类型!');
-						return false
+					if (valid) {
+						if (this.formVal.checkList.length == 0) {
+							this.$message.error('请选择补测类型!');
+							return false
+						}
+						if (this.formVal.checkList.length == 2) {
+							this.formVal.repairState = "3"
+						} else {
+							this.formVal.repairState = this.formVal.checkList.join(",")
+						}
+						this.formVal.taskId = this.taskId
+						repairTask(this.formVal).then(res => {
+							this.$message.success('操作成功!');
+							this.beforeClose()
+							this.$parent.isDisabled = true
+						})
 					}
-					if(this.formVal.checkList.length==2){
-						this.formVal.repairState="3"
-					}else{
-						this.formVal.repairState=this.formVal.checkList.join(",")
-					}
-					this.formVal.taskId=this.taskId
-					console.log(this.formVal, "this.formVal");
-					repairTask(this.formVal).then(res=>{
-						this.$message.success('操作成功!');
-						this.beforeClose()
-						this.$parent.isDisabled=true
-					})
 				});
 			},
 

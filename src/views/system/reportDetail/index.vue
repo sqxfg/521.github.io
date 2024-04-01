@@ -37,7 +37,7 @@
 					<el-button type="primary" :disabled="isDisabled" plain @click="goRepairTest('')">补测</el-button>
 				</el-col>
 				<el-col :span="1.5">
-					<el-button type="warning" plain @click="AgainReferral('1',true)">批量转介</el-button>
+					<el-button type="warning" plain >批量转介</el-button>
 				</el-col>
 				<el-col :span="1.5">
 					<el-dropdown size="small">
@@ -59,7 +59,7 @@
 				<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 			</el-row>
 			<el-table :data="taskTesterListData" v-loading="loading" style="width: 100%; margin-bottom: 20px"
-				row-key="orgId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
+				row-key="id" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
 				@select="selectVal" @select-all="getSelectAllVal">
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
@@ -160,14 +160,12 @@
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
 		<repairTest :showRepairTest="showRepairTest" :validNum="validNum" :unfinishedNum="unfinishedNum" :taskId="queryParams.taskId"></repairTest>
-		<AgainReferral :rightDrawer="rightDrawer" :type="type" :isBatch="isBatch" :tableCheckedVal="tableCheckedVal">
-		</AgainReferral>
+		
 	</div>
 </template>
 
 <script>
 	import repairTest from "./components/repairTest"
-	import AgainReferral from "../orgWarning/components/againTest"
 	import {
 		getStorage
 	} from "@/utils/auth"
@@ -212,7 +210,6 @@
 		},
 		components: {
 			repairTest,
-			AgainReferral
 		},
 		methods: {
 			lookReport(row) {
@@ -266,18 +263,7 @@
 					this.tableCheckedVal.push(p)
 				})
 			},
-			AgainReferral(type, isBatch) {
-				if (isBatch) {
-					if (this.tableCheckedVal.length < 1) {
-						this.$message.error('请先选中人员,在进行批量操作');
-					} else {
-						this.type = type
-						this.rightDrawer = true
-						this.isBatch = isBatch
-
-					}
-				}
-			},
+			
 			// 表格序号
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
@@ -296,7 +282,6 @@
 				})
 			},
 			getTreeList() {
-				this.queryParams.strName = this.strName
 				getStructure(this.queryParams).then(res => {
 					this.treeData = res.data
 

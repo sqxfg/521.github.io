@@ -232,7 +232,8 @@
 					str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
 					str += d.getDate() + " ";
 					let data = {
-						visitorId: this.tableCheckedVal.join(",")
+						visitorId: this.tableCheckedVal.join(","),
+						orgId:getStorage("orgId")
 					}
 					this.download("system/orgVisitor/export", {
 						...data
@@ -334,20 +335,21 @@
 					this.dialogVisible = true
 					this.dialogData = {
 						dialogTitle: "重置密码",
-						dialogContent: `您一共选中${this.tableCheckedVal.length}人，请确定是否要重置这些人员的账号数据。重置后密码将修改为123456`,
+						dialogContent: `您一共选中${this.tableCheckedVal.length}人，请确定是否要重置这些人员的账号数据。重置后密码将修改为账号后六位`,
 						btnContent: "重置密码",
 						visitorId: this.tableCheckedVal,
 						isChange: true,
-						isBatch: isBatch
+						isBatch: isBatch,
 					}
 				} else {
 					this.dialogVisible = true
 					this.dialogData = {
 						dialogTitle: "重置密码",
-						dialogContent: `你确定要重置${val.visitorName}的密码吗？重置后密码将修改为123456 `,
+						dialogContent: `你确定要重置${val.visitorName}的密码吗？重置后密码将修改为账号后六位 `,
 						btnContent: "重置密码",
 						visitorId: val.visitorId,
 						isChange: true,
+						pasword:val.nickName.slice(-6)
 					}
 				}
 			},
@@ -400,15 +402,7 @@
 				}
 			},
 
-			//点击导出
-			exportList() {
-				this.dialogVisible = true
-				this.dialogData = {
-					dialogTitle: "数据导出",
-					dialogContent: "您是否要导出列表中的所有单位数据 ? ",
-					btnContent: "导出"
-				}
-			},
+			
 			getList() {
 				this.loading = true
 				this.queryParams.orgId = getStorage("orgId")

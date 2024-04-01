@@ -90,16 +90,22 @@
 					// 如果有row的ID就删除
 
 				}
+				console.log(this.tableCheckedVal,"this.tableCheckedVal");
 			},
 			//全选
 			getSelectAllVal(val) {
-				val.forEach(item => {
-					let p = {
-						id: item.id,
-						name: item.name
-					}
-					this.tableCheckedVal.push(p)
-				})
+				if (val.length == 0) {
+					this.tableCheckedVal = []
+				} else {
+					val.forEach(item => {
+						let p = {
+							id: item.id,
+							name: item.name
+						}
+						this.tableCheckedVal.push(p)
+					})
+				}
+				
 			},
 			submitForm() {
 				let arr = []
@@ -179,9 +185,7 @@
 
 			getList() {
 				this.loading = true;
-				if (JSON.parse(this.$route.query.tableCheckedVal)) {
-					this.tableCheckedVal = JSON.parse(this.$route.query.tableCheckedVal)
-				}
+				
 				listScale(this.queryParams).then(response => {
 					this.scaleList = response.rows;
 					this.total = response.total;
@@ -206,6 +210,9 @@
 		mounted() {
 
 			this.getList()
+			if (JSON.parse(this.$route.query.tableCheckedVal)) {
+				this.tableCheckedVal = JSON.parse(this.$route.query.tableCheckedVal)
+			}
 		}
 	}
 </script>

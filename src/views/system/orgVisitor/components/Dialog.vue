@@ -109,7 +109,7 @@
 						visitorId=this.dialogData.visitorId
 						let data = {
 							visitorId: visitorId,
-							password: "123456"
+							password: this.dialogData.pasword
 						}
 						resetPwd(data).then(res => {
 							if (res.code == "200") {

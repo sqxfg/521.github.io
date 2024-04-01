@@ -1,5 +1,6 @@
 <template>
 	<div class="allContent">
+		<el-button class="" type="primary" plain @click="back()">返回</el-button>
 		<div class="_content">
 			<div class="_top">
 				<div class="scaleTitle">
@@ -386,6 +387,9 @@
 
 
 
+			},
+			back() {
+				this.$router.go(-1)
 			},
 			getReport() {
 				this.taskId = this.$route.query.taskId
