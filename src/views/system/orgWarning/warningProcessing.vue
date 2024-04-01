@@ -8,7 +8,7 @@
 			</el-steps>
 			<div v-if="active==1">
 				<div class="_report">
-					<el-button size="small" type="primary" :text="true" @click="lookReport">
+					<el-button size="small" type="primary" link @click="lookReport">
 						查看人员报告
 					</el-button>
 				</div>
@@ -60,7 +60,7 @@
 								附件 :
 								<div v-if="activity.enclosureName.length>0" style="display: flex;flex-direction: column;align-items: self-start; ">
 									<el-button size="small" type="primary" style="margin: 0;"
-										v-for="(item,index) of activity.enclosureName" :key="index" :text="true"
+										v-for="(item,index) of activity.enclosureName" :key="index" link
 										@click="downLoad(activity.enclosure[index])">{{item}}</el-button>
 								</div>
 								<span v-else>暂无</span>
@@ -111,7 +111,7 @@
 							附件 :
 							<div style="display: flex;flex-direction: column;align-items: self-start; ">
 								<el-button size="small" type="primary" style="margin: 0;"
-									v-for="(item,index) of activity.enclosureName" :key="index" :text="true"
+									v-for="(item,index) of activity.enclosureName" :key="index" link
 									@click="downLoad(item,index)">{{item}}</el-button>
 							</div>
 						</div>

@@ -17,8 +17,8 @@
 					@change="handleChange">
 				</el-cascader>
 			</el-form-item>
-			<el-form-item prop="createTime">
-				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD"
+			<el-form-item prop="dateRange">
+				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD"
 					value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期"
 					align="right">
 				</el-date-picker>
@@ -76,17 +76,17 @@
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
 						<!--  v-hasPermi="['system:organizational:add']" -->
-						<el-button size="small" type="primary" v-if="scope.row.status==0" :text="true"
+						<el-button size="small" type="primary" v-if="scope.row.status==0" link
 							@click="addUser(scope.row.orgId,'2')">
 							添加下级
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">查看
+						<el-button size="small" type="primary" link @click="goDetail(scope.row)">查看
 						</el-button>
 						<!-- v-hasPermi="['system:organizational:edit']" -->
-						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
+						<el-button size="small" type="primary" link @click="addUser(scope.row,'1')">编辑
 						</el-button>
 						<el-dropdown size="small">
-							<el-button size="small" type="primary" :text="true">• • •</el-button>
+							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
 									<el-dropdown-item v-if="scope.row.status==1" @click="NoUse(scope.row)">启用
@@ -121,6 +121,9 @@
 	import checkDetail from "./components/checkDetail"
 	import Dialog from "./components/Dialog"
 	import {
+		getTenantName
+	} from '@/utils/auth'
+	import {
 		getData,
 	} from "@/api/dictionaryTable";
 	import {
@@ -141,9 +144,9 @@
 					status: "",
 					searchValue: "",
 					address: "",
-					areaRegion:""
+					areaRegion:"",
+					dateRange:[]
 				}, //列表接口数据
-				createTime:"",
 				isNo: false,
 				dialogVisible: false,
 				drawer: false, //筛选是否弹出
@@ -158,7 +161,6 @@
 				natureList: [],
 				row: "",
 				detailRow: "",
-				dateRange: [], //日期筛选
 			};
 		},
 		components: {
@@ -168,17 +170,12 @@
 		},
 		methods: {
 			search() {
-				if (this.createTime) {
-					this.dateRange[0] = this.createTime[0]
-					this.dateRange[1] = this.createTime[1]
-				}
+				
 				this.getList()
 			},
 			reset() {
 				this.$refs.queryForm.resetFields()
 				this.queryParams.areaRegion=""
-				this.dateRange = []
-				this.createTime = ""
 				this.getList()
 			},
 			//列表操作栏
@@ -193,21 +190,13 @@
 					isDelect: true,
 					orgId: val.orgId
 				}
-				// 	return false
-				// }
-				// this.dialogData = {
-				// 	dialogTitle: "数据删除",
-				// 	dialogContent: `${val.orgName}单位下存在关联账号/存在人员数据不允许进行删除，请先清除账号/数据在进行操做。 `,
-				// 	btnContent: "知道了",
-				// 	hiddenCancel: true,
-				// 	isDelect: true,
-				// }
+				
 			},
 			changePassWord(val) {
 				this.dialogVisible = true
 				this.dialogData = {
 					dialogTitle: "重置密码",
-					dialogContent: `你确定要重置${val.orgName}的账号密码吗？重置后密码将修改为账号后六位`,
+					dialogContent: `你确定要重置${val.orgName}的账号密码吗？重置后密码将修改为手机号后六位`,
 					btnContent: "重置密码",
 					isChange: true,
 					userId: val.userId,
@@ -288,7 +277,9 @@
 			},
 			getList() {
 				this.loading = true
-				getOrganizational(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
+				this.queryParams.ancestors=localStorage.getItem("orgId")=="100"?'':localStorage.getItem("orgId")
+				
+				getOrganizational(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.data
 					setTimeout(() => {
 						this.loading = false
@@ -301,7 +292,6 @@
 			getData("org_nature").then(res => {
 				this.natureList = res.data;
 			})
-
 		}
 	};
 </script>
@@ -309,6 +299,10 @@
 
 </style>
 <style scoped>
+	.ellipsis{
+		margin: 3px 0 0 12px;
+		
+	}
 	._input {
 		width: 200px;
 	}

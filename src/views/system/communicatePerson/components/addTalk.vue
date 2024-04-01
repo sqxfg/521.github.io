@@ -1,0 +1,371 @@
+<template>
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="添加谈话" direction="rtl" size="100%"
+		@closed="beforeClose" class="_bodyContent" @open="open">
+		<div style="width: 72%;">
+			<UniversalTitle :Title="'基本信息'"></UniversalTitle>
+			<el-form label-width="120px" class="queryForm" :model="queryParams" ref="formVal" :rules="rules">
+				<el-form-item prop="strId" label="※所属组织 :">
+					<el-select class="_inputWidth" placeholder="请选择所属组织" v-model="queryParams.strId" filterable
+						@change="changeStr">
+						<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
+							:key="index" />
+					</el-select>
+				</el-form-item>
+				<el-form-item prop="visId" label="※姓名 :">
+					<el-select class="_inputWidth" placeholder="请选择姓名" v-model="queryParams.visId" filterable @change="changeName"
+						>
+						<el-option :label="item.label" :value="item.value" v-for="(item,index) of personList"
+							:key="index" />
+					</el-select>
+				</el-form-item>
+
+				<el-form-item prop="sex" label="性别 :">
+					<el-select placeholder="请选择性别" v-model="queryParams.sex" class="_inputWidth" disabled>
+						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of sexList"
+							:key="index" />
+					</el-select>
+				</el-form-item>
+				<el-form-item prop="place" label="※谈话地点 :">
+					<el-input v-model="queryParams.place" placeholder="请输入谈话地点" class="_inputWidth" />
+				</el-form-item>
+				<el-form-item prop="reason" label="※谈话原因 :">
+					<el-input v-model="queryParams.reason" placeholder="请输入谈话原因" class="_inputWidth" />
+				</el-form-item>
+				<el-form-item prop="communicateDate" label="※谈话时间 :">
+					<el-date-picker v-model="queryParams.communicateDate" type="datetime" placeholder="请选择谈话时间"
+						align="right" class="_inputWidth" value-format="YYYY-MM-DD HH:mm:ss">
+					</el-date-picker>
+				</el-form-item>
+				<el-form-item prop="mentalityStatus" label="心理状况处理 : ">
+					<el-radio-group v-model="queryParams.mentalityStatus" @change="changeStatus">
+						<el-radio label="0">正常</el-radio>
+						<el-radio label="1">异常</el-radio>
+					</el-radio-group>
+				</el-form-item>
+				<div v-if="queryParams.mentalityStatus=='1'" style="margin-left: 20px;">
+					<el-radio-group v-model="queryParams.mentalityWarn">
+						<el-radio-button label="1">轻度</el-radio-button>
+						<el-radio-button label="2">中度</el-radio-button>
+						<el-radio-button label="3">重度</el-radio-button>
+					</el-radio-group>
+				</div>
+				<el-form-item prop="privacyStatus" label="隐私设置 : ">
+					<el-radio-group v-model="queryParams.privacyStatus" :disabled="isDisabled">
+						<el-radio label="1">否</el-radio>
+						<el-radio label="0">是</el-radio>
+					</el-radio-group>
+				</el-form-item>
+				<el-form-item prop="communicateText" label="谈话内容 : ">
+					<editor v-model="queryParams.communicateText" :min-height="192" />
+				</el-form-item>
+			</el-form>
+			<div class="_display _Dis">
+
+				<div class="_span">上传附件 :</div>
+				<el-upload :action="action" :file-list="fileList" accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx"
+					:before-upload="handleUploadFileBefore" class="avatar-uploader" :headers="headers"
+					:on-error="handleUploadError" :limit='3' :on-success="handleUploadSuccess" :on-remove="handleRemove"
+					:show-file-list="true">
+					<el-button size="small" type="primary">点击上传</el-button>
+					<template #tip>
+						<div class="el-upload__tip">
+							支持上传jpg/jpeg/png/pdf/excel/doc上传文件大小不能超过10M
+						</div>
+					</template>
+				</el-upload>
+			</div>
+
+
+		</div>
+		<div class="_btns">
+			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')" class="">保存</el-button>
+		</div>
+	</el-drawer>
+</template>
+
+<script>
+	import {
+		validateInputRegular,
+		validateSelectRegular,
+	} from "@/utils/reg.js"
+	import {
+		getData,
+	} from "@/api/dictionaryTable";
+	import {
+		getOrgTree
+	} from "@/api/system/orgAnizational";
+	import {
+		getStructureTree,
+	} from "@/api/system/structure";
+	import {
+		getStorage,
+		getTenantName,
+		getToken
+	} from "@/utils/auth"
+	import {
+		getOrgVisitor,
+	} from "@/api/system/orgVisitor";
+	import {
+		addCommunicate,
+	} from "@/api/system/psychologicalWork";
+
+
+	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
+	export default {
+		data() {
+			let text = "<p>&nbsp; &nbsp;学生目前的个人情况自述:</p>";
+			text += "<p><br /></p><p><br /></p><p><br /></p>";
+			text += "<p>&nbsp; &nbsp;老师了解的情况: </p><p>";
+			text += "&nbsp; &nbsp;(1) 是否校外住宿 :</p><p>";
+			text += "&nbsp; &nbsp;(2) 宿舍关系是否融洽 :</p>";
+			text += "<p>&nbsp; &nbsp;<span>(3) 目前对个人达学位要求的条件是否了解 :</span>";
+			text += "</p><p><span>&nbsp; &nbsp;<span>(4) 考研还是就业 :</span></span>";
+			text += "</p><p><span>&nbsp; &nbsp;<span>(5) 身边是否存在校园欺凌现象 :</span></span>";
+			text += "</p><p><span><span>&nbsp; &nbsp;(6) 心理健康状况 :</span></span>";
+			text += "</p><p><span><span>&nbsp; &nbsp;(7) 心理危机预警情况 :</span></span>";
+			text += "</p><p><span>&nbsp; &nbsp;老师解决的问题 :</span></p><p>";
+			text += "<span><br /></span></p><p><span><br /></span></p>";
+			text += "<p><span>&nbsp; &nbsp;补充说明:</span></p><p><span></span></p>";
+			return {
+				isShow: false,
+				headers: {
+					Authorization: "Bearer " + getToken()
+				},
+				queryParams: {
+					visId: "",
+					strId: "",
+					sex: "",
+					place: "",
+					reason: "",
+					communicateDate: "",
+					mentalityStatus: "0",
+					privacyStatus: "1",
+					communicateText: text,
+					mentalityWarn: "",
+					tenantname: getTenantName(),
+					orgId: getStorage("orgId"),
+					uploadFile: []
+				},
+				treeList: "",
+				sexList: "",
+				action: import.meta.env.VITE_APP_BASE_API + "/file/upload",
+				fileList: [],
+				isDisabled: false,
+				personList: [],
+				rules: {
+					visId: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'change',
+						regName: "姓名"
+					}],
+					strId: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'change',
+						regName: "组织"
+					}],
+					place: [{
+						required: true,
+						validator: validateInputRegular,
+						trigger: 'change',
+						regName: "谈话地点"
+					}],
+					communicateDate: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'change',
+						regName: "谈话时间"
+					}],
+					reason: [{
+						required: true,
+						validator: validateInputRegular,
+						trigger: 'blur',
+						regName: "谈话原因"
+					}],
+					communicateText: [{
+						required: true,
+						validator: validateInputRegular,
+						trigger: 'blur',
+						regName: "谈话内容"
+					}]
+				}
+			}
+		},
+
+		components: {
+			UniversalTitle,
+		},
+		props: ["addTalk", ],
+		methods: {
+			
+			// 添加/编辑框
+			submitForm(formName) {
+				this.$refs[formName].validate((valid) => {
+					if (valid) {
+						let talkContent = this.queryParams.communicateText.replace(/<[^>]*>/g, '') //去标签
+							.replace(/&nbsp;/gi, '') //去nbsp
+							.replace(/\s+/g, '') //去空格
+						if (talkContent == "") {
+							this.$message({
+								message: '请输入谈话内容',
+								type: 'error'
+							});
+							return false
+						}
+						let arr = []
+						let uploadName=[]
+						this.fileList.forEach(item => {
+							arr.push(item.url)
+							uploadName.push(item.fileName)
+						})
+						this.queryParams.uploadFile = arr.join("#")
+						this.queryParams.orgId = getStorage("orgId")
+						this.queryParams.uploadName = uploadName.join("#")
+						addCommunicate(this.queryParams).then(res => {
+							this.beforeClose()
+						})
+
+					}
+				});
+			},
+			changeStatus(e) {
+				if (e == '1') {
+					this.queryParams.privacyStatus = "1"
+					this.isDisabled = true
+					// 禁止隐私 显示状态
+				} else {
+					this.queryParams.mentalityWarn = ""
+					this.isDisabled = false
+				}
+			},
+			handleUploadError(res, file) {
+
+			},
+			handleUploadSuccess(res, file) {
+				console.log(file,"??");
+				let data = {
+					url: res.data.url,
+					uid: file.uid,
+					fileName:file.name
+				}
+				if (res.code == 200) {
+					this.fileList.push(data)
+				}
+			},
+			handleRemove(res, file) {
+				this.fileList.forEach((item, index) => {
+					if (item.uid == res.uid) {
+						this.fileList.splice(index, 1)
+					}
+				})
+			},
+			//文件上传前
+			handleUploadFileBefore(file) {
+				const is10M = file.size / 1024 / 1024 < 10;
+				if (!is10M) {
+					this.$message.error('上传附件大小不能超过 10MB!');
+				}
+			},
+			beforeClose() {
+				this.$parent.addTalk = false
+				this.$parent.getList()
+			},
+			cancel() {
+				this.beforeClose()
+			},
+			getTree() {
+
+				let data = {}
+				data.orgId = getStorage("orgId")
+				getStructureTree(getStorage("orgId")).then(res => {
+					this.treeList = res.data
+				})
+				//性别
+				getData("sys_user_sex").then(res => {
+					this.sexList = res.data
+				})
+
+			},
+			changeName(e){
+				this.queryParams.sex=""
+				this.visitorList.forEach(item=>{
+					if(item.visitorId==e){
+						this.queryParams.sex=item.sex
+					}
+				})
+			},
+			changeStr(e) {
+				this.queryParams.visId=""
+				this.queryParams.sex=""
+				this.getPerson(e)
+			},
+			getPerson(strId) {
+				let visData = {
+					strId: strId,
+					pageNum: 1,
+					pageSize: 10,
+				}
+				getOrgVisitor(visData).then(res => {
+					this.visitorList=res.rows
+					let arr = []
+					res.rows.forEach(item => {
+						let data = {}
+
+						data.value = item.visitorId
+						data.label = item.visitorName
+
+						arr.push(data)
+					})
+					this.personList = arr
+
+				})
+			},
+			open() {
+				this.getTree()
+				getOrgTree(localStorage.getItem("orgId")).then(res => {
+					this.orgTree = res.data
+				})
+			}
+
+		},
+		watch: {
+			addTalk(val) {
+				this.isShow = val
+			}
+		},
+
+	}
+</script>
+<style scoped>
+	._display {
+		display: flex;
+		font-size: 14px;
+		font-weight: 700;
+		color: #606266;
+	}
+
+	._display>span {
+		margin: 0 10px 0 28px;
+	}
+
+	._Dis {
+		margin: 60px 10px 0 14px;
+	}
+
+	._span {
+		margin: 0 18px 0 20px;
+	}
+
+	.queryForm {
+		display: flex;
+
+		flex-wrap: wrap;
+	}
+
+	._bodyContent {
+		padding: 30px;
+
+	}
+</style>

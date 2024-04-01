@@ -55,10 +55,10 @@
 				<el-table-column prop="untreatedNum" label="未处理" show-overflow-tooltip />
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="goWarningName(scope.row.taskId)">
+						<el-button size="small" type="primary" link @click="goWarningName(scope.row.taskId)">
 							预警名单
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">团体报告
+						<el-button size="small" type="primary" link @click="goDetail(scope.row)">团体报告
 						</el-button>
 					</template>
 				</el-table-column>
@@ -82,6 +82,9 @@
 	import {
 		getWarnList,
 	} from "@/api/system/orgWarning";
+	import {
+			getStorage
+		} from "@/utils/auth"
 	export default {
 		data() {
 			return {
@@ -95,6 +98,7 @@
 					areaCode: [],
 					status: "",
 					searchValue: "",
+					orgId : getStorage("orgId")
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
@@ -145,15 +149,7 @@
 					isDelect: true,
 					orgId: val.orgId
 				}
-				// 	return false
-				// }
-				// this.dialogData = {
-				// 	dialogTitle: "数据删除",
-				// 	dialogContent: `${val.taskName}单位下存在关联账号/存在人员数据不允许进行删除，请先清除账号/数据在进行操做。 `,
-				// 	btnContent: "知道了",
-				// 	hiddenCancel: true,
-				// 	isDelect: true,
-				// }
+				
 			},
 			changeExtension(val) {
 				this.Extension = true

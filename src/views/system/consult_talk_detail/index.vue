@@ -84,7 +84,7 @@
 					<el-table-column prop="commentsText" label="评价记录" show-overflow-tooltip />
 					<el-table-column label="操作" width="200">
 						<template #default="scope">
-							<el-button size="small" type="primary" :text="true" @click="delect(scope.row.id)">
+							<el-button size="small" type="primary" link @click="delect(scope.row.id)">
 								删除
 							</el-button>
 						</template>

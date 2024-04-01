@@ -3,10 +3,10 @@
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
 			<el-form-item prop="searchValue">
-				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" />
+				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名"  />
 			</el-form-item>
 			<el-form-item prop="sex">
-				<el-select placeholder="请选择性别" v-model="queryParams.sex"> 
+				<el-select placeholder="请选择性别" v-model="queryParams.sex">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of sexList"
 						:key="index" />
 				</el-select>
@@ -17,8 +17,8 @@
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="createTime">
-				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
+			<el-form-item prop="dateRange">
+				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
 					range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
 				</el-date-picker>
 			</el-form-item>
@@ -36,7 +36,7 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
-				<el-button class="_btn" type="primary" plain @click="addUser('')">添加人员</el-button>
+				<el-button class="_btn" type="primary" plain @click="addUser('0')">添加人员</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-dropdown size="small">
@@ -76,7 +76,7 @@
 						<div v-for="item of sexList">
 							<div v-if="scope.row.sex==item.dictValue">{{item.dictLabel}}</div>
 						</div>
-						
+
 					</template>
 				</el-table-column>
 				<el-table-column prop="createTime" label="创建时间" show-overflow-tooltip />
@@ -103,11 +103,13 @@
 				<el-table-column label="操作" width="150">
 					<template #default="scope">
 						<!-- v-hasPermi="['system:orgVisitor:edit']" -->
-						<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
+						<el-button size="small" type="primary" link @click="addUser(scope.row,'2')">查看
+						</el-button>
+						<el-button size="small" type="primary" link @click="addUser(scope.row,'1')">编辑
 						</el-button>
 
 						<el-dropdown size="small">
-							<el-button size="small" type="primary" :text="true">• • •</el-button>
+							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
 									<el-dropdown-item @click="moveUser(scope.row)">人员转移</el-dropdown-item>
@@ -133,13 +135,8 @@
 			:row="row"></addUser>
 		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :row="row"></moveUser>
 		<checkVisitor :dialogVisible="true"></checkVisitor>
-		<importDialog 
-			v-model:outerVisible="openImportDialog"
-			ref="ImportDialogRef"
-			:action="actionUrl"
-			:downLoadUrl="downLoadUrl"
-			@childEvent="getList"
-			:upload="uploadData" :BtnText="importTitle">
+		<importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
+			:downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle">
 		</importDialog>
 	</div>
 </template>
@@ -150,7 +147,10 @@
 	import moveUser from "./components/moveUser"
 	import Dialog from "./components/Dialog"
 	import checkVisitor from "./components/checkVisitor"
-	import {getToken,getTenantName} from "@/utils/auth"
+	import {
+		getToken,
+		getTenantName
+	} from "@/utils/auth"
 	import {
 		getOrgVisitor,
 	} from "@/api/system/orgVisitor";
@@ -168,7 +168,7 @@
 			return {
 				showSearch: true,
 				queryParams: {
-					pageSize: "",
+					dateRange:[],
 					searchValue: "",
 					pageNum: 1,
 					pageSize: 10,
@@ -176,7 +176,6 @@
 					status: "",
 					strId: "",
 				}, //列表接口数据
-				createTime: "",
 				isNo: false,
 				dialogVisible: false,
 				tableData: [],
@@ -190,11 +189,10 @@
 				row: "",
 				loading: true,
 				sexList: "",
-				dateRange: [],
 				// 导入
-				openImportDialog:false,
-				importTitle:"人员导入",
-				uploadData:{
+				openImportDialog: false,
+				importTitle: "人员导入",
+				uploadData: {
 					// 是否显示弹出层（用户导入）
 					open: false,
 					// 弹出层标题（用户导入）
@@ -204,12 +202,15 @@
 					// 是否更新已经存在的用户数据
 					updateSupport: 0,
 					// 设置上传的请求头部
-					headers: { Authorization: "Bearer " + getToken() ,Tenantname:getTenantName()},
+					headers: {
+						Authorization: "Bearer " + getToken(),
+						Tenantname: getTenantName()
+					},
 					// 上传的地址
 					url: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData"
 				},
-				actionUrl:import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData",
-				downLoadUrl:"system/orgVisitor/importTemplate",//模板下载地址
+				actionUrl: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData",
+				downLoadUrl: "system/orgVisitor/importTemplate", //模板下载地址
 			};
 		},
 		components: {
@@ -220,28 +221,28 @@
 			importDialog
 		},
 		methods: {
-			importVal(e){
-				if(e==1){
-					this.openImportDialog=true;
-				}else{
-					let d= new Date()
-					let str =""
-					str += d.getFullYear() +'-';//获取当前年份
-					str += d.getMonth() +1+'-';//获取当前月份(0--11)
-					str += d.getDate() +" ";
-					let data={
-						visitorId:this.tableCheckedVal.join(",")
+			
+			importVal(e) {
+				if (e == 1) {
+					this.openImportDialog = true;
+				} else {
+					let d = new Date()
+					let str = ""
+					str += d.getFullYear() + '-'; //获取当前年份
+					str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
+					str += d.getDate() + " ";
+					let data = {
+						visitorId: this.tableCheckedVal.join(",")
 					}
-					this.download("system/orgVisitor/export",{...data},  `人员列表${str}.xlsx`).then(res=>{
+					this.download("system/orgVisitor/export", {
+						...data
+					}, `人员列表${str}.xlsx`).then(res => {
 						this.$refs.TABLE.clearSelection();
 					})
 				}
 			},
 			search() {
-				if (this.createTime) {
-					this.dateRange[0] = this.createTime[0]
-					this.dateRange[1] = this.createTime[1]
-				}
+				
 				this.getList()
 			},
 			reset() {
@@ -276,7 +277,7 @@
 			},
 			//全选
 			getSelectAllVal(val) {
-				
+
 				if (val.length == 0) {
 					this.tableCheckedVal = []
 				} else {
@@ -284,7 +285,7 @@
 						this.tableCheckedVal.push(item.visitorId)
 					})
 				}
-				console.log(this.tableCheckedVal,"this.tableCheckedVal");
+				console.log(this.tableCheckedVal, "this.tableCheckedVal");
 			},
 			//序号Index 翻页递增  currentPage 当前页, pagesize 当前页显示条数
 			indexMethod(index) {
@@ -337,13 +338,13 @@
 						btnContent: "重置密码",
 						visitorId: this.tableCheckedVal,
 						isChange: true,
-						isBatch:isBatch
+						isBatch: isBatch
 					}
 				} else {
 					this.dialogVisible = true
 					this.dialogData = {
 						dialogTitle: "重置密码",
-						dialogContent: `你确定要重置${val.visitorName}的账密码吗？重置后密码将修改为123456 `,
+						dialogContent: `你确定要重置${val.visitorName}的密码吗？重置后密码将修改为123456 `,
 						btnContent: "重置密码",
 						visitorId: val.visitorId,
 						isChange: true,
@@ -410,15 +411,16 @@
 			},
 			getList() {
 				this.loading = true
-				getOrgVisitor(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
+				this.queryParams.orgId = getStorage("orgId")
+				getOrgVisitor(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
 					this.$nextTick(() => {
-						console.log(this.tableCheckedVal,"this.tableCheckedValthis.tableCheckedVal");
-						if(this.tableCheckedVal.length==0){
+						console.log(this.tableCheckedVal, "this.tableCheckedValthis.tableCheckedVal");
+						if (this.tableCheckedVal.length == 0) {
 							this.$refs.TABLE.clearSelection();
 						}
 						this.tableData.forEach((item, index) => {
@@ -455,6 +457,10 @@
 
 </style>
 <style scoped>
+	.ellipsis{
+		margin: 3px 0 0 12px;
+		
+	}
 	/* ------------------------- */
 	:deep(.is-text) {
 		width: 40px !important;

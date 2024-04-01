@@ -62,7 +62,7 @@
 					//重置密码
 					let data={
 						userId: this.dialogData.userId,
-						password:this.dialogData.phonenumber.substring(this.dialogData.phonenumber.length-6)
+						password:this.dialogData.pasWord.substring(this.dialogData.pasWord.length-6)
 					}
 					resetPwd(data).then(res => {
 						if (res.code == "200") {

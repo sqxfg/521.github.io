@@ -27,7 +27,7 @@
 		</el-row>
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="strId" border
+			<el-table :data="tableData" v-loading="loading" row-key="strId" style="width: 100%; margin-bottom: 20px"  border
 				stripe>
 				<el-table-column prop="strName" label="组织名称" show-overflow-tooltip />
 				<el-table-column prop="strType" label="组织类型" show-overflow-tooltip>
@@ -39,7 +39,7 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="orgNum" label="人员数量" show-overflow-tooltip />
+				<el-table-column prop="visitorNum" label="人员数量" show-overflow-tooltip />
 				<el-table-column prop="headUser" label="负责人" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-for="(item ,index) in userTreeList">
@@ -49,17 +49,16 @@
 						</div>
 					</template>
 				</el-table-column>
-				
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
 						<!-- v-hasPermi="['system:structure:add']" -->
-						<el-button size="small" type="primary" :text="true" @click="add(scope.row.strId,'2')" >添加下级
+						<el-button size="small" type="primary" link @click="add(scope.row.strId,'2')" >添加下级
 						</el-button>
 						<!-- v-hasPermi="['system:structure:edit']" -->
-						<el-button size="small" type="primary" :text="true" @click="add(scope.row,'1')" >编辑
+						<el-button size="small" type="primary" link @click="add(scope.row,'1')" >编辑
 						</el-button>
 						<!-- v-hasPermi="['system:structure:remove']" -->
-						<el-button size="small" type="primary" :text="true" @click="delect(scope.row)" >删除 
+						<el-button size="small" type="primary" link @click="delect(scope.row)" >删除 
 						</el-button>
 					</template>
 				</el-table-column>
@@ -92,7 +91,7 @@
 			return {
 				showSearch:true,
 				dialogVisible: false,
-				tableData: "",
+				tableData: [],
 				rightDrawer: false,
 				dialogData: {}, //对话框内容
 				type: "",
@@ -153,6 +152,7 @@
 
 			getList() {
 				this.loading = true
+				this.queryParams.orgId = getStorage("orgId")
 				getStructure(this.queryParams).then(res => {
 					this.tableData = res.data
 					setTimeout(() => {

@@ -107,7 +107,8 @@ function hasTitle(title){
 		padding-left:calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding))!important;
 	}
 	.ddd .el-sub-menu{
-		padding-left:calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding))!important;
+		/* padding-left:calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding))!important; */
+		padding-left: 15px!important;
 	}
 	.ddd .el-menu-item{padding: 15px!important;}
 </style>

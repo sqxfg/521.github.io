@@ -92,18 +92,19 @@
 						type: "array",
 						required: true,
 						validator: validateMultipleRegular,
-						trigger: 'blur'
+						trigger: 'blur',
+						regName:"人员"
 					}],
 					HandleType: [{
 						type: "array",
 						required: true,
 						validator: validateDimension,
-						trigger: 'blur'
+						trigger: 'blur',
 					}],
 					warnStatus: [{
 						required: true,
 						validator: validateWarning,
-						trigger: 'change'
+						trigger: 'change',
 					}],
 					handleSource: [{
 						required: true,
@@ -113,7 +114,8 @@
 					handleText: [{
 						required: true,
 						validator: validateInputRegular,
-						trigger: 'change'
+						trigger: 'change',
+						regName:"咨询记录"
 					}],
 					
 

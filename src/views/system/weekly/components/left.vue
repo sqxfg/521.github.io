@@ -2,20 +2,20 @@
 	<div>
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
-			<el-form-item prop="orgName">
-				<el-input v-model="queryParams.orgName" placeholder="请输入活动名称" class="_input" />
-			</el-form-item>
-			<el-form-item prop="status">
-				<el-select placeholder="请选择状态" v-model="queryParams.status">
-					<el-option label="待确认" value="0" />
-					<el-option label="待上级确认" value="1" />
-				</el-select>
-			</el-form-item>
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="请输入提交人/周报名称" class="_input" />
 			</el-form-item>
-			<el-form-item prop="createTime">
-				<el-date-picker v-model="createTime" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right"
+			<el-form-item prop="reportStatus">
+				<el-select placeholder="请选择状态" v-model="queryParams.reportStatus">
+					<!-- （1=待上级确认，2待确认，3已完成） -->
+					<el-option label="待上级确认" value="1" />
+					<el-option label="待确认" value="2" />
+					<el-option label="已完成" value="3" />
+				</el-select>
+			</el-form-item>
+			
+			<el-form-item prop="escalationTime">
+				<el-date-picker v-model="queryParams.escalationTime" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right"
 					placeholder="请选择提交时间">
 				</el-date-picker>
 			</el-form-item>
@@ -35,33 +35,46 @@
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
-				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id"
+				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe ref="TABLE">
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="80" />
-				<el-table-column prop="taskName" label="周报名称" show-overflow-tooltip />
-				<el-table-column prop="userName" label="提交人" show-overflow-tooltip />
-				<el-table-column prop="phonenumber" label="提交时间" show-overflow-tooltip />
-				<el-table-column prop="phonenumber" label="特别关注对象" show-overflow-tooltip />
-				<el-table-column prop="nickName" label="状态" show-overflow-tooltip />
-				<el-table-column prop="areaRegion" label="本周总结" show-overflow-tooltip />
+				<el-table-column prop="reportCode" label="周报名称" show-overflow-tooltip />
+				<el-table-column prop="createBy" label="提交人" show-overflow-tooltip />
+				<el-table-column prop="escalationTime" label="提交时间" show-overflow-tooltip />
+				<el-table-column prop="followStudent" label="特别关注对象" show-overflow-tooltip />
+				<el-table-column prop="reportStatus" label="状态" show-overflow-tooltip >
+					<template #default="scope">
+						<!-- （1=待上级确认，2待确认，3已完成） -->
+							<div v-if="scope.row.reportStatus==1">
+								待上级确认
+							</div>
+							<div v-else-if="scope.row.reportStatus==2">
+								待确认
+							</div>
+							<div v-else-if="scope.row.reportStatus==3">
+								已完成
+							</div>
+						</template>
+					</el-table-column>
+				<el-table-column prop="evaluation" label="本周总结" show-overflow-tooltip />
 
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="goDetail()">
+						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
 							查看
 						</el-button>
 						<!-- 只有待确认状态下展示 -->
-						<el-button size="small" type="primary" :text="true" @click="confirm()">确认
+						<el-button size="small" type="primary" :disabled="scope.row.reportStatus==1||scope.row.reportStatus==3" link @click="confirm()">确认
 						</el-button>
 					</template>
 				</el-table-column>
 			</el-table>
-			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+			<pagination  :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :natureList="natureList" :detailRow="detailRow">
+		<checkDetail :checkDetail="checkDetail" ref="checkDetail"  :detailRow="detailRow">
 		</checkDetail>
 
 
@@ -71,31 +84,30 @@
 <script>
 	import checkDetail from "./checkDetail"
 	import {
-		getOrganizational,
-	} from "@/api/system/orgAnizational";
+		getSummaryReportList
+	} from "@/api/system/psychologicalWork";
 	import {
-		getTestTask
-	} from "@/api/system/orgTesttask";
+		getStorage,
+		getTenantName
+	} from '@/utils/auth'
 	export default {
 		data() {
 
 			return {
 				showSearch: true,
+				loading:false,
 				queryParams: {
-					orgName: "",
 					pageNum: 1,
 					pageSize: 10,
-					orgNature: "",
-					contractPeriod: "",
-					areaCode: [],
-					status: "",
-				}, //列表接口数据
-				createTime: "",
+					searchValue: "",
+					escalationTime: "",
+					reportStatus:"",
+					reportType:"0"
+				},  //列表接口数据
 				total: 0, //列表条数
 				tableData: [],
 				checkDetail: false,
-				loading: true,
-				dateRange: [], //日期筛选
+				detailRow:""
 			};
 		},
 		components: {
@@ -104,16 +116,11 @@
 		},
 		methods: {
 			search() {
-				if (this.createTime) {
-					this.dateRange[0] = this.createTime[0]
-					this.dateRange[1] = this.createTime[1]
-				}
+				
 				this.getList()
 			},
 			reset() {
 				this.$refs.queryForm.resetFields()
-				this.dateRange = []
-				this.createTime = ""
 				this.getList()
 			},
 			// 表格序号
@@ -130,16 +137,34 @@
 				console.log("确认");
 			},
 			goDetail(row) {
+				this.detailRow=row
 				this.checkDetail = true
 			},
 			//点击导出
 			exportList() {
-				console.log("导出");
+				let d = new Date()
+				let str = ""
+				str += d.getFullYear() + '-'; //获取当前年份
+				str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
+				str += d.getDate() + " ";
+				let data = {
+					orgId: getStorage("orgId"),
+					tenantName:getTenantName(),
+					reportType:"0"
+				}
+				this.download("/testtask/summaryReport/export", {
+					...data
+				}, `班主任周报${str}.xlsx`).then(res => {
+					this.$refs.TABLE.clearSelection();
+				})
 			},
 			getList() {
 				this.loading = true
-				getOrganizational(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
-					this.tableData = res.data
+				this.queryParams.tenantName=getTenantName()
+				this.queryParams.orgId = getStorage("orgId")
+				getSummaryReportList(this.queryParams).then(res => {
+					this.tableData = res.rows
+					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -148,7 +173,6 @@
 		},
 		mounted() {
 			this.getList()
-
 		}
 	};
 </script>

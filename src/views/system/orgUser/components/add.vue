@@ -32,7 +32,7 @@
 			</el-form-item>
 
 
-			<el-form-item prop="introduce" label="※咨询师介绍 : " v-if="isIntroduce">
+			<el-form-item prop="introduce" label="咨询师介绍 : " v-if="isIntroduce">
 				<el-input v-model="formVal.introduce" placeholder="请输入咨询师介绍" class="_textarea" type="textarea" />
 			</el-form-item>
 			<el-form-item prop="remark" label="备注 : ">
@@ -60,12 +60,13 @@
 		validateCounselorIntroduce,
 		validateDataPower
 	} from "@/utils/reg.js"
-
+	import {
+		getTenantName
+	} from '@/utils/auth'
 	import {
 		getStructure,
 	} from "@/api/system/structure";
 	import {
-
 		RoletUser,
 		editRoletUser
 	} from "@/api/system/orgUser";
@@ -94,7 +95,8 @@
 					nickName: [{
 						required: true,
 						validator: validateUserName,
-						trigger: 'blur'
+						trigger: 'blur',
+						name:"名字"
 					}],
 					phonenumber: [{
 						required: true,
@@ -118,11 +120,11 @@
 						validator: validateJobNumber,
 						trigger: 'blur'
 					}],
-					introduce: [{
-						required: true,
-						validator: validateCounselorIntroduce,
-						trigger: 'blur'
-					}],
+					// introduce: [{
+					// 	required: true,
+					// 	validator: validateCounselorIntroduce,
+					// 	trigger: 'blur'
+					// }],
 				},
 				tableData: ""
 			}
@@ -182,7 +184,7 @@
 			// 添加/编辑框
 			submitForm(formName) {
 				this.$refs[formName].validate((val) => {
-					
+					this.formVal.tenantName=getTenantName()
 					if (val) {
 						let checkedKeys = this.$refs.tree.getCheckedKeys();
 						if (checkedKeys.length == 0) {
@@ -263,6 +265,12 @@
 						} else {
 							this.isAttendantId = false
 						}
+						if (this.formVal.introduce) {
+							this.isIntroduce = true
+						} else {
+							this.isIntroduce = false
+						}
+						
 						this.formVal.roleIds = []
 						let arr = this.formVal.structureIds.split(",")
 						let newArr = []

@@ -38,7 +38,7 @@
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
+			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id"
 				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
@@ -90,13 +90,13 @@
 				</el-table-column>
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="goReportDetail(scope.row)">
+						<el-button size="small" type="primary" link @click="goReportDetail(scope.row)">
 							报告明细
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">团体报告
+						<el-button size="small" type="primary" link @click="goDetail(scope.row)">团体报告
 						</el-button>
 						<el-dropdown size="small">
-							<el-button size="small" type="primary" :text="true">• • •</el-button>
+							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
 									<el-dropdown-item @click="testDetail(scope.row)">测评信息
@@ -142,6 +142,9 @@
 		getData,
 	} from "@/api/dictionaryTable";
 	import {
+		getStorage
+	} from "@/utils/auth"
+	import {
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
 	import {
@@ -150,7 +153,6 @@
 	} from "@/api/system/orgTesttask";
 	export default {
 		data() {
-
 			return {
 				showSearch: true,
 				queryParams: {
@@ -163,7 +165,8 @@
 					areaCode: [],
 					taskStatus: "",
 					status: "",
-					visType: ""
+					visType: "",
+					orgId : getStorage("orgId")
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
@@ -276,6 +279,7 @@
 					path: "teamReport",
 					query: {
 						taskId: row.taskId,
+						taskName:row.taskName
 					}
 				})
 			},
@@ -340,6 +344,10 @@
 
 </style>
 <style scoped>
+	.ellipsis{
+		margin: 3px 0 0 12px;
+		
+	}
 	.closeBtn {
 		width: 15px;
 		height: 15px;

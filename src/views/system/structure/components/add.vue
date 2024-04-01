@@ -57,7 +57,7 @@
 		</el-form>
 
 		<el-form-item>
-			<el-button type="primary" v-if="isAdd" @click="addElement" class=" "    >添加</el-button>
+			<el-button type="primary" v-if="isAdd" @click="addElement" class=" " >添加</el-button>
 		</el-form-item>
 		<div class="_btns" v-if="type!='3'">
 			<el-button type="primary" @click="cancel('formVal')" class=" cancel"    >取消</el-button>
@@ -102,9 +102,8 @@
 					strType: "",
 					headUser: "",
 					upgrade: false,
-					EidtVal: [
-
-					],
+					EidtVal: [],
+					
 				},
 				rules: {
 					superiorsId: [{
@@ -174,6 +173,13 @@
 				this.getRow(this.row)
 			},
 			beforeClose() {
+				if(this.type=="3"){
+					this.formVal.EidtVal.forEach(item=>{
+						if(item.typeName==null||item.typeName.trim().length==0){
+							this.delecElement(item.typeId)
+						}
+					})
+				}
 				this.$parent.rightDrawer = false
 				this.$refs.formVal.resetFields();
 				this.isDisabled = false
@@ -200,6 +206,7 @@
 								}
 							})
 						} else if (this.type == "1") {
+							
 							editStructure(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
@@ -238,6 +245,7 @@
 						this.formVal.orgId = getStorage("orgId")
 						// 0 添加 1编辑 2下级 
 						if (val && this.type == "1") {
+							this.isDisabled=true
 							this.formVal = JSON.parse(JSON.stringify(val))
 							if (this.formVal.upgrade && this.formVal.upgrade == "0") {
 								this.formVal.upgrade = true
@@ -245,7 +253,6 @@
 								this.formVal.upgrade = false
 							}
 							this.getArchitecture()
-
 						} else if (val && this.type == "2") { //添加下级
 							this.formVal.superiorsId = val
 							this.isDisabled = true

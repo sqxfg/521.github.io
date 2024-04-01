@@ -1,7 +1,11 @@
 <template>
 	<div class="app-container">
 		<el-row :gutter="20">
+			<el-col :span="1.5">
+				<el-button class="" type="primary" plain @click="back()">返回</el-button>
+			</el-col>
 			<el-col :span="18" :xs="24" :offset="3">
+				
 				<el-card class="box-card">
 					<div class="clearfix modalTitle">
 						<span class="border-left"></span>
@@ -21,7 +25,7 @@
 								<span class="mrlf15 textSpan" @click="nameUpdate">{{updateTitle}}</span>
 							</template>
 							<template v-else>
-								<span class="mrlf15 textSpan" @click="nameStatus=true">取消</span>
+								<span class="mrlf15 textSpan" @click="cancle">取消</span>
 								<span class="mrlf15 textSpan" @click="NameSubmit">保存</span>
 							</template>
 						</div>
@@ -84,56 +88,11 @@
 					</ul>
 				</el-card>
 			</el-col>
-			<!-- <el-col :span="18" :xs="24">
-            <el-card>
-               <template v-slot:header>
-                 <div class="clearfix">
-                   <span>基本资料</span>
-                 </div>
-               </template>
-               <el-tabs v-model="activeTab">
-                  <el-tab-pane label="基本资料" name="userinfo">
-                     <userInfo :user="state.user" />
-                  </el-tab-pane>
-                  <el-tab-pane label="修改密码" name="resetPwd">
-                     <resetPwd />
-                  </el-tab-pane>
-               </el-tabs>
-            </el-card>
-         </el-col> -->
-			<!-- <ul class="list-group list-group-striped">
-		    <li class="list-group-item">
-		       <svg-icon icon-class="user" />用户名称
-		       <div class="pull-right">{{ state.user.userName }}</div>
-		    </li>
-		    <li class="list-group-item">
-		       <svg-icon icon-class="phone" />手机号码
-		       <div class="pull-right">{{ state.user.phonenumber }}</div>
-		    </li>
-		    <li class="list-group-item">
-		       <svg-icon icon-class="email" />用户邮箱
-		       <div class="pull-right">{{ state.user.email }}</div>
-		    </li>
-		    <li class="list-group-item">
-		       <svg-icon icon-class="tree" />所属部门
-		       <div class="pull-right" v-if="state.user.dept">{{ state.user.dept.deptName }} / {{ state.postGroup }}</div>
-		    </li>
-		    <li class="list-group-item">
-		       <svg-icon icon-class="peoples" />所属角色
-		       <div class="pull-right">{{ state.roleGroup }}</div>
-		    </li>
-		    <li class="list-group-item">
-		       <svg-icon icon-class="date" />创建日期
-		       <div class="pull-right">{{ state.user.createTime }}</div>
-		    </li>
-		 </ul> -->
 		</el-row>
-		<el-row>
-			<uploadFileALY></uploadFileALY>
-		</el-row>
+		
 		<resetPwd  v-model:pwDialog="pwDialog.value" :password="state.user.password"/>
 		<resetPhone v-if="openResetPhone" v-model:openResetPhone="openResetPhone"></resetPhone>
-		<resetUsername v-if="openResetUsername" v-model:openResetUsername="openResetUsername"></resetUsername>
+		<resetUsername v-if="openResetUsername" v-model:openResetUsername="openResetUsername" v-model:phoneNumer="phoneNumer"></resetUsername>
 	</div>
 </template>
 
@@ -147,11 +106,10 @@
 	import useUserStore from '@/store/modules/user'
 	import {getUserProfile} from "@/api/system/user";
 	import { updateUserProfile } from "@/api/system/user";
-	import {getStorage}from "@/utils/auth"
+	import {getStorage,getTenantName}from "@/utils/auth"
 	import logo from '@/assets/logo/orgLogo.png'
 	import { ref } from "vue";
 	import { computed } from "vue";
-	import uploadFileALY from "@/components/uploadFileALY"
 	
 	const { proxy } = getCurrentInstance();
 	const activeTab = ref("userinfo");
@@ -168,14 +126,19 @@
 	const roleId=computed(()=>{
 		return getStorage("roleId")
 	})
+	const router = useRouter();
 	const orgList=ref([])
 	const updateTitle=ref("编辑")
 	const nameStatus=ref(true)
+	const phoneNumer=ref('')
+	function back() {
+		router.go(-1);
+	}
+	
 	function nameUpdate(){
 		nameStatus.value=false;
 	}
 	const getPwDialog=(val)=>{
-		console.log(val)
 		if(val=='3'){
 			pwDialog.value=!pwDialog.value
 		}
@@ -183,7 +146,8 @@
 	function NameSubmit() {
 	    if (state.user.nickName) {
 			const data={
-				nickName:state.user.nickName
+				nickName:state.user.nickName,
+				tenantName:getTenantName()
 			}
 	      updateUserProfile(data).then(response => {
 	        proxy.$modal.msgSuccess("修改成功");
@@ -197,6 +161,7 @@
 		}
 		if(val=="2"){
 			openResetUsername.value=true;
+			phoneNumer.value=state.user.phonenumber
 		}
 		if(val=='3'){
 			pwDialog.value=!pwDialog.value
@@ -216,12 +181,15 @@
 		getUserProfile().then(response => {
 			state.user = response.data;
 			state.user.passwords='******';
-			console.log(state.user)
 			state.roleGroup = response.roleGroup;
 			state.postGroup = response.postGroup;
 		});
 	};
-
+	function cancle(){
+		getUser()
+		nameStatus.value=true;
+		updateTitle.value="编辑";
+	};
 	getUser();
 	
 	

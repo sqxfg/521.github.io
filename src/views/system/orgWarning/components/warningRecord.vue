@@ -10,7 +10,7 @@
 			<!-- type 0 批量 1单个 -->
 			<div class="personNum" v-if="type==0">
 				<div>您已选择{{tableCheckedVal.length}}人进行心理预警处理</div>
-				<el-button size="small" type="primary" :text="true" @click="openPersonList">
+				<el-button size="small" type="primary" link @click="openPersonList">
 					{{showPerson?'折叠':'展开'}}
 				</el-button>
 			</div>
@@ -120,22 +120,26 @@
 					userId: [{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'blur'
+						trigger: 'blur',
+						regName:"干预人"
 					}],
 					interveneDate: [{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'blur'
+						trigger: 'blur',
+						regName:"干预日期"
 					}],
 					interveneContent: [{
 						required: true,
 						validator: validateInputRegular,
-						trigger: 'blur'
+						trigger: 'blur',
+						regName:"干预内容"
 					}],
 					remark: [{
 						required: true,
 						validator: validateInputRegular,
-						trigger: 'blur'
+						trigger: 'blur',
+						regName:"总结/原因"
 					}],
 
 				},

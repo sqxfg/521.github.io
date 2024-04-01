@@ -37,12 +37,12 @@
 				<el-table-column prop="remark" label="备注" show-overflow-tooltip />
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="addOrg(scope.row,'2')">查看
+						<el-button size="small" type="primary" link @click="addOrg(scope.row,'2')">查看
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="addOrg(scope.row,'1')"
-							v-if="scope.row.roleId!='121'">编辑
+						<el-button size="small" type="primary" link @click="addOrg(scope.row,'1')"
+							>编辑
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="delect(scope.row)">删除
+						<el-button size="small" type="primary" link @click="delect(scope.row)">删除
 						</el-button>
 					</template>
 				</el-table-column>
@@ -165,10 +165,9 @@
 				this.row = row
 			},
 
-			
-
 			getList() {
 				this.loading = true
+				this.queryParams.ancestors=localStorage.getItem("orgId")
 				getOrgRole(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total

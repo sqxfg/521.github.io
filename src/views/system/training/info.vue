@@ -24,7 +24,6 @@
 			   :preview-src-list="srcList"
 			    :initial-index="0"
 			   :src="info.coverSrc" fit="cover">
-				  
 			  </el-image>
 			</el-descriptions-item>
 			<template v-if="info.uploadWay=='0'">
@@ -59,9 +58,9 @@
 		</div>
 		<div class="tabList">
 			<div style="color: #333;">青少年心理训练动态图</div>	
-			<div @click="tabClick(i)" v-for="(item,i) in tabList" :key="i">{{item}}</div>
+			<div :class="typeVal==i?'tabed':''" @click="tabClick(i)" v-for="(item,i) in tabList" :key="i">{{item}}</div>
 		</div>
-		<v-chart class="chart" v-if="echartY.length" :option="optionData" autoresize />
+		<v-chart class="chart"  :option="optionData" autoresize />
 		<el-dialog
 		    v-model="DialogVisible"
 		    :title="dialogTitle"
@@ -70,7 +69,7 @@
 		    left
 			@close="dialogClose"
 		  >
-		    <div >
+		    <div class="trainInfoTable">
 				<el-form :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px"  @submit.native.prevent>
 					<el-form-item  prop="orgName">
 						<el-input v-model="queryParams.keyword" placeholder="请输入标题" clearable 
@@ -289,16 +288,16 @@ import { watchEffect } from "vue";
 		.el-descriptions__cell{
 			display:flex;
 		}
+		.el-descriptions__label{
+			min-width: 70px;
+		}
 	}
 	.el-image-viewer__canvas{
 		img{
 			width: 50%;
 		}
 	}
-	.el-scrollbar__wrap{
-		max-height: 60vh!important;
-		overflow-y: auto;
-	}
+	
 	.infoTip{
 		font-size: 16px;
 		font-weight: 800;
@@ -313,6 +312,9 @@ import { watchEffect } from "vue";
 			color: #008DFF;
 			padding: 0 15px;
 			cursor: pointer;
+		}
+		.tabed{
+			color: coral;
 		}
 	}
 	.chart{
@@ -331,6 +333,10 @@ import { watchEffect } from "vue";
 			margin-left: 40px;
 		}
 		
+	}
+	.trainInfoTable .el-scrollbar__wrap{
+		max-height: 60vh!important;
+		overflow-y: auto;
 	}
 </style>
 <style scoped>

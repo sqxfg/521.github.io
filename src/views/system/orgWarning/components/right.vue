@@ -98,38 +98,41 @@
 				</el-table-column>
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
-						<el-button size="small" v-if="scope.row.warnSource==0" type="primary" :text="true" @click="goDetail(scope.row.visId,'')">查看报告
+						<el-button size="small" v-if="scope.row.warnSource==0" type="primary" link
+							@click="goDetail(scope.row.visId,'')">查看报告
 						</el-button>
-						<el-button size="small" v-else type="primary" :text="true" @click="goWarningProcessing(scope.row,'0')">
+						<el-button size="small" v-else type="primary" link
+							@click="goWarningProcessing(scope.row,'0')">
 							预警处理
 						</el-button>
-						<el-button size="small" v-if="scope.row.referStatus==1" type="primary" :text="true"
+						<el-button size="small" v-if="scope.row.referStatus==1" type="primary" link
 							@click="goWarningProcessing(scope.row,'1')">
 							查看干预记录
 						</el-button>
 						<!-- 来自哪里跳哪里的详情 -->
-						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row.visId,scope.row.warnSource)">查看详情
+						<el-button size="small" type="primary" link
+							@click="goDetail(scope.row.visId,scope.row.warnSource)">查看详情
 						</el-button>
-						
+
 					</template>
 
 
 				</el-table-column>
 			</el-table>
-			<pagination  :total="total" v-model:page="queryParams.pageNum"
-				v-model:limit="queryParams.pageSize" @pagination="getList" />
+			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+				@pagination="getList" />
 		</div>
-		
-	
+
+
 	</div>
 </template>
 <script>
-	
-
 	import {
 		getMultipleWarnList,
 	} from "@/api/system/orgWarning";
-
+	import {
+		getStorage
+	} from "@/utils/auth"
 	export default {
 		data() {
 			return {
@@ -139,19 +142,19 @@
 					interveneStatus: "",
 					pageSize: 10,
 					warnStatus: "",
-					searchValue: ""
+					searchValue: "",
+					orgId : getStorage("orgId")
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
 				tableData: [],
-			
 				loading: false,
 				dateRange: [], //日期筛选
-				detailRow:""
+				detailRow: ""
 			};
 		},
 		props: ["activeName"],
-		
+
 		methods: {
 
 			goWarningProcessing(row, type) {
@@ -163,7 +166,7 @@
 						interveneStatus: row.interveneStatus,
 						visId: row.visId,
 						taskId: row.id,
-						warnType:"1"
+						warnType: "1"
 					}
 				});
 			},
@@ -184,13 +187,13 @@
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
-			
 
-			goDetail(id,warnSource) {
-				if(warnSource!=0){
-					let index=''
-					if(warnSource==1){
-						index=0
+
+			goDetail(id, warnSource) {
+				if (warnSource != 0) {
+					let index = ''
+					if (warnSource == 1) {
+						index = 0
 					}
 					this.$router.push({
 						path: "/testTask/consult_talk_detail",
@@ -200,13 +203,13 @@
 						}
 					});
 				}
-				
+
 			},
 			getList() {
 				this.loading = true
 				getMultipleWarnList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
-					this.total=res.total
+					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)

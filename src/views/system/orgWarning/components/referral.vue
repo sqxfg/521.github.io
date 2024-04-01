@@ -3,39 +3,14 @@
 	<el-drawer class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
 		size="25%" @open="beforeOpen">
 		<template #header>
-			<span class="_title">{{type==0?'再次测评':'转介'}}</span>
+			<span class="_title">{{'转介'}}</span>
 		</template>
-		<div v-if="type==0">
-			<el-form label-width="130px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-				<el-form-item prop="phonenumber" label="请选择预警范围 : ">
-					<el-checkbox-group v-model="checkList">
-						<el-checkbox label="轻度"></el-checkbox>
-						<el-checkbox label="中度"></el-checkbox>
-						<el-checkbox label="重度"></el-checkbox>
-					</el-checkbox-group>
-				</el-form-item>
-				<el-form-item prop="nickName" label="※测评有效期 : ">
-					<div style="width: 250px;">
-						<el-date-picker v-model="formVal.ContracrDate" type="daterange" range-separator="~"
-							format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间"
-							end-placeholder="结束时间" style="width: 100%;" />
-					</div>
-				</el-form-item>
-
-				<el-form-item prop="RoleIds" label="是否更换量表 : ">
-					<el-switch v-model="formVal.isOpen"
-						style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changesWitch" />
-				</el-form-item>
-				<el-form-item prop="subordinateLimitation" v-if="showChangeBtn">
-					<el-button type="primary" :text="true" @click="checkScale">请选择量表</el-button>
-				</el-form-item>
-			</el-form>
-		</div>
-		<div v-if="type==1">
+	
+		<div >
 			<div style="font-size: 13px;">
 				<div class="personNum" v-if="isBatch">
-					<div>您已选择{{tableCheckedVal.length}}人进行转介</div>
-					<el-button size="small" type="primary" :text="true" @click="openPersonList">
+					<div>您已选择{{checkedVal.length}}人进行转介</div>
+					<el-button size="small" type="primary" link @click="openPersonList">
 						{{showPerson?'折叠':'展开'}}
 					</el-button>
 				</div>
@@ -110,51 +85,29 @@
 					radioVal: ""
 				},
 				showChangeBtn: false,
-				rules: {
-					nickName: [{
-						required: true,
-						validator: validateUserName,
-						trigger: 'blur'
-					}],
-					phonenumber: [{
-						required: true,
-						validator: validateTelNum,
-						trigger: 'blur'
-					}],
-					RoleIds: [{
-						type: "array",
-						required: true,
-						validator: validateRole,
-						trigger: 'change'
-					}],
-				},
+				rules: {},
 				tableData: [],
 				arrName: [],
-				showPerson: false
+				showPerson: false,
+				tableCheckedVal: []
 			}
 		},
-		props: ["rightDrawer", "type", "rowsList", "row", "isBatch", "tableCheckedVal"],
+		props: ["rightDrawer",   "isBatch", "checkedVal"],
 		methods: {
+			
 			openPersonList() {
 				this.showPerson = !this.showPerson
 
 			},
-			changesWitch(e) {
-				if (e) {
-					this.showChangeBtn = true
-				} else {
-					this.showChangeBtn = false
-				}
-			},
+			
 			beforeClose() {
 				this.$parent.rightDrawer = false
-				if(this.type==0){
-					this.$refs.formVal.resetFields();
-				}
+				
 			},
 
 			// 添加/编辑框
 			submitForm(formName) {
+				// type0再测 1转介
 				this.$refs[formName].validate((val) => {
 					if (val) {
 						this.formVal.orgId = getStorage("orgId")
@@ -205,14 +158,17 @@
 				});
 			},
 			beforeOpen() {
-				this.tableCheckedVal.forEach(item => {
-					this.arrName.push(item.name)
-				})
+				if (this.checkedVal && this.checkedVal.length > 0) {
+					this.checkedVal.forEach(item => {
+						this.arrName.push(item.name)
+					})
+				}
+
 			},
 
 			cancel(formName) {
 				this.$nextTick(() => {
-					if(this.type==0){
+					if (this.type == 0) {
 						this.$refs.formVal.resetFields();
 					}
 					this.$parent.rightDrawer = false

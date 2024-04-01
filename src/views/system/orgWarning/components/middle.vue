@@ -101,13 +101,13 @@
 				</el-table-column>
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="goWarningProcessing('0',scope.row)">
+						<el-button size="small" type="primary" link @click="goWarningProcessing('0',scope.row)">
 							预警处理
 						</el-button>
-						<el-button size="small" v-if="scope.row.referStatus==1" type="primary" :text="true" @click="goWarningProcessing('1')">
+						<el-button size="small" v-if="scope.row.referStatus==1" type="primary" link @click="goWarningProcessing('1')">
 							查看干预记录
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">查看报告
+						<el-button size="small" type="primary" link  @click="lookReport(scope.row,'2')">查看报告
 						</el-button>
 					</template>
 				</el-table-column>
@@ -115,17 +115,18 @@
 			<pagination  :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail"  :detailRow="detailRow">
-		</checkDetail>
+		
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 		<Extension :Extension="Extension"></Extension>
 	</div>
 </template>
 <script>
-	import checkDetail from "./checkDetail"
 	import Dialog from "./Dialog"
 	import Extension from "./Extension"
+	import {
+			getStorage
+		} from "@/utils/auth"
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
@@ -143,7 +144,8 @@
 					scaleName:"",
 					pageNum: 1,
 					pageSize: 10,
-					searchValue: ""
+					searchValue: "",
+					orgId : getStorage("orgId")
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
@@ -151,7 +153,6 @@
 				dialogVisible: false,
 				tableData: [],
 				dialogData: {}, //对话框内容
-				checkDetail: false,
 				loading: true,
 				detailRow: "",
 				dateRange: [], //日期筛选
@@ -159,7 +160,6 @@
 			};
 		},
 		components: {
-			checkDetail,
 			Dialog,
 			Extension,
 		},
@@ -195,9 +195,14 @@
 					}
 				});
 			},
-			goDetail(row) {
-				this.checkDetail = true
-				this.detailRow = row
+			lookReport(row) {
+				this.$router.push({
+					path: "individualReport",
+					query: {
+						taskId: row.taskId,
+						visitorId: row.orgTaskTester[0].visId
+					}
+				})
 			},
 			getList() {
 				this.loading = true

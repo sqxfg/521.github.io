@@ -3,51 +3,51 @@
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
 		@open="openDrawer">
 		<template #header>
-			<span class="_title">{{!type?'添加人员':'编辑人员'}}</span>
+			<span class="_title">{{title}}</span>
 		</template>
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="numType?rules:rules1">
 			<el-form-item prop="visitorName" label="※姓名 : ">
-				<el-input v-model="formVal.visitorName" placeholder="请输入姓名" class="_input" />
+				<el-input v-model="formVal.visitorName" placeholder="请输入姓名" class="_input" :readonly="isRead"/>
 			</el-form-item>
 			<el-form-item prop="phonenumber" label="手机号 : ">
-				<el-input v-model="formVal.phonenumber" placeholder="请输入手机号" class="_input" type="number" />
+				<el-input v-model="formVal.phonenumber" placeholder="请输入手机号" class="_input" type="number" :readonly="isRead"/>
 			</el-form-item>
 			<el-form-item prop="idNumber" label="身份证号 : ">
-				<el-input v-model="formVal.idNumber" placeholder="请输入身份证号" class="_input" maxlength="50" />
+				<el-input v-model="formVal.idNumber" placeholder="请输入身份证号" class="_input" maxlength="50" :readonly="isRead"/>
 			</el-form-item>
 			<el-form-item prop="sex" label="※性别 : ">
-				<el-select placeholder="请选择性别" v-model="formVal.sex">
+				<el-select placeholder="请选择性别" v-model="formVal.sex" :disabled="isRead">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of sexList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 
-			<el-form-item prop="birthday" label="出生日期 : ">
-				<el-date-picker v-model="formVal.birthday" format="YYYY/MM/DD" value-format="YYYY-MM-DD" type="date"
+			<el-form-item prop="birthday" label="出生日期 : " >
+				<el-date-picker v-model="formVal.birthday" :disabled="isRead" format="YYYY/MM/DD" value-format="YYYY-MM-DD" type="date"
 					placeholder="请选择出生日期" />
 			</el-form-item>
-			<el-form-item prop="nation" label="民族 : ">
-				<el-select placeholder="请选择民族" v-model="formVal.nation">
+			<el-form-item prop="nation" label="民族 : " >
+				<el-select placeholder="请选择民族" v-model="formVal.nation" :disabled="isRead">
 
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of nationList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="visType" label="人员类型 : ">
+			<el-form-item prop="visType" label="人员类型 : " >
 
-				<el-select placeholder="请选择人员类型" v-model="formVal.visType">
+				<el-select placeholder="请选择人员类型" v-model="formVal.visType" :disabled="isRead">
 					<el-option :label="item.typeName" :value="item.typeName" v-for="(item,index) of typeNameList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="health" label="健康状态 : ">
-				<el-select placeholder="请选择健康状态" v-model="formVal.health">
+				<el-select placeholder="请选择健康状态" v-model="formVal.health" :disabled="isRead">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of healthList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="strId" label="※所属组织 : ">
-				<el-select v-model="formVal.strId" placeholder="请选择所属组织" filterable>
+				<el-select v-model="formVal.strId" placeholder="请选择所属组织" filterable :disabled="isRead">
 					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
 						:key="index" />
 				</el-select>
@@ -62,7 +62,7 @@
 				</div>
 			</el-form-item>
 		</el-form>
-		<div class="_btns">
+		<div class="_btns" v-if="type!=2">
 			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
 			<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
 		</div>
@@ -108,11 +108,12 @@
 			}
 
 			return {
-
+				isRead:false,
 				isShow: false, //添加是否弹出
 				numType: false, //账号类型是否设置为手机号/身份证
 				tableData: [],
 				nationList: "",
+				title:"",
 				formVal: {
 					visitorName: "",
 					phonenumber: "",
@@ -137,7 +138,8 @@
 					sex:[{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'blur'
+						trigger: 'blur',
+						regName:"性别"
 					}],
 					strId: [{
 						required: true,
@@ -165,7 +167,8 @@
 					sex:[{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'blur'
+						trigger: 'blur',
+						regName:"性别"
 					}],
 					strId: [{
 						required: true,
@@ -193,6 +196,14 @@
 		methods: {
 
 			openDrawer() {
+				if(this.type==0){
+					this.title='添加人员'
+				}else if(this.type==1){
+					this.title='编辑人员'
+				}else {
+					this.title='查看'
+					this.isRead=true
+				}
 				if (!this.row) {
 					this.$refs['formVal'].resetFields();
 				}
@@ -205,17 +216,19 @@
 			},
 			getRow(val) {
 				this.$nextTick(() => {
-
-					if (val && this.type == "1") {
-						this.formVal = JSON.parse(JSON.stringify(val))
+					if (val ) {
+						if(this.type == "1"||this.type == "2"){
+							this.formVal = JSON.parse(JSON.stringify(val))
+						}
+						console.log(val,"？");
 					}
 				})
 			},
 			// 添加/编辑框
 			submitForm(formName) {
-				console.log(this.formVal.birthday);
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
+						this.formVal.orgId=localStorage.getItem("orgId")
 						if (this.type == 1) {
 							editorgVisitor(this.formVal).then(res => {
 								if (res.code == "200") {

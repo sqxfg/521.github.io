@@ -11,8 +11,8 @@
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="createTime">
-				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
+			<el-form-item prop="dateRange">
+				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
 					range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
 				</el-date-picker>
 			</el-form-item>
@@ -31,7 +31,7 @@
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 
-		<el-table :data="tableData" v-loading="loading" style=" margin-bottom: 20px" border stripe>
+		<el-table :data="tableData" v-loading="loading" style=" margin-bottom: 20px" border stripe row-key="userId">
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
 			<el-table-column prop="nickName" label="姓名" show-overflow-tooltip />
@@ -62,17 +62,17 @@
 			<el-table-column label="操作" width="300">
 				<template #default="scope">
 					<!-- v-hasPermi="['system:orgUser:edit']" -->
-					<el-button size="small" type="primary" :text="true" @click="addUser(scope.row,'1')">编辑
+					<el-button size="small" type="primary" link @click="addUser(scope.row,'1')">编辑
 					</el-button>
-					<el-button size="small" type="primary" v-if="scope.row.status==1" :text="true"
+					<el-button size="small" type="primary" v-if="scope.row.status==1" link
 						@click="NoUse(scope.row)">启用</el-button>
-					<el-button size="small" type="primary" v-else :text="true" @click="NoUse(scope.row)">禁用
+					<el-button size="small" type="primary" v-else link @click="NoUse(scope.row)">禁用
 					</el-button>
-					<el-button size="small" type="primary" v-if="scope.row.status==1" :text="true"
+					<el-button size="small" type="primary" v-if="scope.row.status==1" link
 						@click="delect(scope.row)">删除
 					</el-button>
 					<!-- v-hasPermi="['system:orgUser:remove']" -->
-					<el-button size="small" type="primary" :text="true" @click="changePassWord(scope.row)">重置密码
+					<el-button size="small" type="primary" link @click="changePassWord(scope.row)">重置密码
 					</el-button>
 				</template>
 			</el-table-column>
@@ -112,14 +112,13 @@
 					pageNum: 1,
 					pageSize: 10,
 					searchValue: "",
-					roleName: ""
+					roleName: "",
+					dateRange:[]
 				}, //列表接口数据
-				createTime: "",
 				rowsList: "", //角色列表
 				row: "", //编辑回显对象
 				loading: true,
 				total: 0, //列表条数
-				dateRange: [], //日期筛选
 
 
 			};
@@ -177,7 +176,7 @@
 				this.dialogVisible = true
 				this.dialogData = {
 					dialogTitle: "重置密码",
-					dialogContent: `你确定要重置${val.nickName}的账密码吗？重置后密码将修改为手机号后六位`,
+					dialogContent: `你确定要重置${val.nickName}的密码吗？重置后密码将修改为手机号后六位`,
 					btnContent: "重置密码",
 					isChange: true,
 					userId: val.userId,
@@ -216,7 +215,8 @@
 
 			getList() {
 				this.loading = true
-				getListUser(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
+				this.queryParams.ancestors=localStorage.getItem("orgId")
+				getListUser(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
 					setTimeout(() => {
@@ -224,7 +224,6 @@
 					}, 800)
 				})
 			},
-
 
 		},
 		mounted() {

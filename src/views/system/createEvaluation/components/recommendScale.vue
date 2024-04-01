@@ -10,13 +10,13 @@
 							<span>学校</span> <span>中小学</span>
 						</div>
 						<div>
-							<el-button size="small" type="primary" :text="true">
+							<el-button size="small" type="primary" link>
 								青少年心理测评量表
 							</el-button>
-							<el-button size="small" type="primary" :text="true">
+							<el-button size="small" type="primary" link>
 								青少年心理测评量表
 							</el-button>
-							<el-button size="small" type="primary" :text="true">
+							<el-button size="small" type="primary" link>
 								青少年心理测评量表
 							</el-button>
 						</div>

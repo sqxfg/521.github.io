@@ -1,5 +1,39 @@
 import request from '@/utils/request'
 
+
+
+// 添加谈话
+export function addCommunicate(data) {
+	return request({
+		url: '/testtask/communicate',
+		method: 'POST',
+		data: data
+	})
+}
+//谈话列表
+export function getCommunicateList(data) {
+	return request({
+		url: '/testtask/communicate/list',
+		method: 'get',
+		params: data
+	})
+}
+// 添加周/月报
+export function addSummaryReport(data) {
+	return request({
+		url: '/testtask/summaryReport',
+		method: 'POST',
+		data: data
+	})
+}
+// 获取周报/月报列表
+export function getSummaryReportList(data) {
+	return request({
+		url: '/testtask/summaryReport/list',
+		method: 'get',
+		params: data
+	})
+}
 // 获取个人咨询记录列表
 export function getRecordDetailsList(data) {
 	return request({

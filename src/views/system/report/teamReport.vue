@@ -3,7 +3,7 @@
 		<div class="_content">
 			<div class="_top">
 				<div class="scaleTitle">
-					青少年心理测评活动报告
+					{{taskName}} 测评报告
 				</div>
 				<el-form class="_form information " label-position="left">
 					<el-form-item prop="userName" :label="item.label  " v-for="item of informationArr"
@@ -20,18 +20,17 @@
 					《抑郁自评量表》（Self-RatingDepressionScale，SDS）是由美国杜克大学医学院的WilliamW.K.Zung于1965年编制的，是目前应用最广泛的抑郁自评量表之一，由20个陈述句组成，每一条目按1-4级评分。本量表为短程自评量表，评定时间跨度为最近一周，能有效地反映抑郁状态的有关症状及其严重程度和变化情况，可用于心理咨询中判断来访者的抑郁程度，也可特别应用于综合医院以发现抑郁症病人。
 				</div>
 			</div>
-			<div class="_body">
-				<div class="scaleName">症状自评量表（SCL-90）</div>
+			<div class="_body" v-for="(item,index) of scaleData" :key="index">
+				<div class="scaleName">{{item.scaleName}}</div>
 				<div class="intriduce border">
 					<div class="topIcon">量表介绍</div>
-					<div class="textStyle">
-						《抑郁自评量表》（Self-RatingDepressionScale，SDS）是由美国杜克大学医学院的WilliamW.K.Zung于1965年编制的，是目前应用最广泛的抑郁自评量表之一，由20个陈述句组成，每一条目按1-4级评分。本量表为短程自评量表，评定时间跨度为最近一周，能有效地反映抑郁状态的有关症状及其严重程度和变化情况，可用于心理咨询中判断来访者的抑郁程度，也可特别应用于综合医院以发现抑郁症病人。
+					<div class="textStyle" v-html="item.instruction">
 					</div>
 				</div>
 				<div class="intriduce border">
 					<div class="topIcon">量表说明</div>
-					<div class="textStyle">
-						《抑郁自评量表》（Self-RatingDepressionScale，SDS）是由美国杜克大学医学院的WilliamW.K.Zung于1965年编制的，是目前应用最广泛的抑郁自评量表之一，由20个陈述句组成，每一条目按1-4级评分。本量表为短程自评量表，评定时间跨度为最近一周，能有效地反映抑郁状态的有关症状及其严重程度和变化情况，可用于心理咨询中判断来访者的抑郁程度，也可特别应用于综合医院以发现抑郁症病人。
+					<div class="textStyle" v-html="item.instruction">
+
 					</div>
 				</div>
 				<div class="intriduce border">
@@ -40,82 +39,106 @@
 						以下结果统计均以有效测评人数为准
 					</div>
 					<div>
-						<el-table :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
+						<el-table :data="item.allArr" style="width: 100%; margin-bottom: 20px" border
 							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-							<el-table-column prop="value" label="量表名称" show-overflow-tooltip />
-							<el-table-column prop="value" label="应测人数" show-overflow-tooltip />
-							<el-table-column prop="value" label="实测人数" show-overflow-tooltip />
-							<el-table-column prop="value" label="有效测评" show-overflow-tooltip />
-							<el-table-column prop="value" label="无效测评" show-overflow-tooltip />
-							<el-table-column prop="value" label="正常人数" show-overflow-tooltip />
-							<el-table-column prop="value" label="正常率" show-overflow-tooltip />
-							<el-table-column prop="value" label="预警人数" show-overflow-tooltip />
-							<el-table-column prop="value" label="预警率" show-overflow-tooltip />
+							<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip />
+							<el-table-column prop="testNum" label="应测人数" show-overflow-tooltip />
+							<el-table-column prop="endNum" label="实测人数" show-overflow-tooltip />
+							<el-table-column prop="effectiveNum" label="有效测评" show-overflow-tooltip />
+							<el-table-column prop="invalidNum" label="无效测评" show-overflow-tooltip />
+							<el-table-column prop="normalNum" label="正常人数" show-overflow-tooltip />
+							<el-table-column prop="normalProportion" label="正常率" show-overflow-tooltip>
+								<template #default="scope">
+									<div> 
+										{{scope.row.normalProportion}}%
+									</div>
+								</template>
+							</el-table-column>
+							<el-table-column prop="warnNum" label="预警人数" show-overflow-tooltip />
+							<el-table-column prop="warnProportion" label="预警率" show-overflow-tooltip>
+								<template #default="scope">
+									<div>
+										{{scope.row.warnProportion}}%
+									</div>
+								</template>
+							</el-table-column>
 						</el-table>
 					</div>
 					<div class="titleStyle">
 						男女生统计信息
 					</div>
 					<div>
-						<el-table :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
+						<el-table :data="item.sexArr" style="width: 100%; margin-bottom: 20px" border
 							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-							<el-table-column prop="value" label="量表名称" show-overflow-tooltip />
-							<el-table-column prop="value" label="男生人数" show-overflow-tooltip />
-							<el-table-column prop="value" label="男生占比" show-overflow-tooltip />
-							<el-table-column prop="value" label="男生正常人数" show-overflow-tooltip />
-							<el-table-column prop="value" label="男生预警人数" show-overflow-tooltip />
-							<el-table-column prop="value" label="女生人数" show-overflow-tooltip />
-							<el-table-column prop="value" label="女生占比" show-overflow-tooltip />
-							<el-table-column prop="value" label="女生正常人数" show-overflow-tooltip />
-							<el-table-column prop="value" label="女生预警人数" show-overflow-tooltip />
+							<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip />
+							<el-table-column prop="manNum" label="男生人数" show-overflow-tooltip />
+							<el-table-column prop="manProportion" label="男生占比" show-overflow-tooltip>
+								<template #default="scope">
+									<div>
+										{{scope.row.manProportion}}%
+									</div>
+								</template>  
+							</el-table-column> 
+							<el-table-column prop="manNormal" label="男生正常人数" show-overflow-tooltip />
+							<el-table-column prop="manWarn" label="男生预警人数" show-overflow-tooltip />
+							<el-table-column prop="womanNum" label="女生人数" show-overflow-tooltip />
+							<el-table-column prop="womanProportion" label="女生占比" show-overflow-tooltip>
+								<template #default="scope">
+									<div>
+										{{scope.row.womanProportion}}%
+									</div>
+								</template>
+							</el-table-column>
+							<el-table-column prop="womanNormal" label="女生正常人数" show-overflow-tooltip />
+							<el-table-column prop="womanWarn" label="女生预警人数" show-overflow-tooltip />
 						</el-table>
 					</div>
 					<div class="titleStyle">
 						无效测评处理建议：
 					</div>
 					<div class="titleStyle">
-						当某个学生的测试结果无效时，建议学校采取以下措施来进一步对该学生进行评估和支持：
-						1.帮助学生明确心理测评不是考试，答案没有对错之分，请同学们在答题时不要反复思考，也不要左顾右盼，更不必相互交流讨论，应该听从自己直觉的声音。心理普查中一定要根据你的第一反应来作答。
-						2.心理测验中忌讳猜测如何才能拿到高分。猜测会使心理测验的结果不正确，老师需要告诉学生应该坦诚自己真实的情绪，自己目前是什么感受，就根据自己的感受来认真答题，才能让心理测评得出最真实，最可靠的结果，否则测评报告就失去了它应有的意义。
-						3.重新安排测试。学校可以安排对该学生进行重新测试。重新测试可以帮助确定测试结果的准确性和可靠性，并排除测试过程中的可能误差。这可以通过与学生本人和相关专业人员（如心理咨询师、教育专家等）合作来完成。
-						4.个别评估。除了重新测试，学校可以考虑进行更为个别化的评估。这可能包括针对该学生的综合测评、观察、访谈等方式，以便更全面地了解该学生的能力、特点和需求。个别评估将帮助学校更好地制定教育计划和支持措施。
-						5.多元评估。为确保评估结果的全面性和客观性，学校可以采取多元评估的方式。除了量表测试，可以结合其他评估工具和方法，如实际表现评估、任务评估等，综合考虑学生的各方面能力和表现。这可以提供更全面和准确的评估结果，为制定适合学生的教育措施提供基础。
-						6.社交和情绪支持。测试无效的学生可能面临心理压力和情绪困扰。学校可以提供专业的心理咨询服务，帮助学生调适情绪，增强心理韧性。此外，可以鼓励学生参与社交活动，与同学建立良好的人际关系，提供社会支持。
-						7.施加外部奖惩。在与无效答题人员沟通得知，对方认为答题是无趣和没有意义的，则需要对其进行奖惩说明，以保障测试过程中保持较高的作答动机。如：在答题前向测试人员承诺，认真答题后会给与物质奖励或精神奖励；不认真答题将给与批评。
-						8.承诺与反馈。在与无效答题人员沟通开导后，要求对方写下“我会认真读题，准确答题”的签名承诺书，并告知对方答题结束后第一时间向班主任或心理老师汇报个人答题情况（反馈此次答题数量、答题感受、关注题目说明等）。
-						9.答题理解提升。为提升答题有效率的提升，不仅要从无效答题人员的答题动机方向进行引导，同时要考量该类人员的理解能力的因素，因此在与该类人员沟通时，要求对方陈述“答题引导语内容”，询问对方“对题目的理解”。若对方对题目的理解与常识认知不同，则需基于题目内容进行适当引导与解读。
-						通过多角度、多层次的支持和跟进措施，学校可以更全面地支持测试无效的学生。关键在于理解学生的个体差异和需求，提供适合他们的教育和支持，帮助他们获得更好的学习和发展。
-						备注：效度量表—A型行为类型问卷（TABP）、艾森克人格测验EPQ(成人版)、卡特尔16PF性格测试、明尼苏达多项人格测验（MMPI）、大学生人格问卷、中小学生心理健康量表。
-
+						暂无
 					</div>
 				</div>
-				<div class="intriduce border">
+				<div class="intriduce border" v-if="factorDate.length>0">
 					<div class="topIcon">阳性检测状况统计表</div>
 
 					<div>
-						<el-table :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
-							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
-							:span-method="objectSpanMethod">
+						<el-table :data="item.scoreArr" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
+							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 							<el-table-column prop="value" label="总分" show-overflow-tooltip />
-							<el-table-column prop="value" label="轻度预警" show-overflow-tooltip />
-							<el-table-column prop="value" label="中度预警" show-overflow-tooltip />
-							<el-table-column prop="value" label="重度预警" show-overflow-tooltip />
+							<el-table-column prop="value" label="轻度预警" show-overflow-tooltip>
+								<el-table-column prop="value" label="人数" show-overflow-tooltip />
+								<el-table-column prop="value" label="比例" show-overflow-tooltip />
+								<el-table-column prop="value" label="参考值" show-overflow-tooltip />
+							</el-table-column>
+							<el-table-column prop="value" label="中度预警" show-overflow-tooltip>
+								<el-table-column prop="value" label="人数" show-overflow-tooltip />
+								<el-table-column prop="value" label="比例" show-overflow-tooltip />
+								<el-table-column prop="value" label="参考值" show-overflow-tooltip />
+							</el-table-column>
+							<el-table-column prop="value" label="重度预警" show-overflow-tooltip>
+								<el-table-column prop="value" label="人数" show-overflow-tooltip />
+								<el-table-column prop="value" label="比例" show-overflow-tooltip />
+								<el-table-column prop="value" label="参考值" show-overflow-tooltip />
+							</el-table-column>
 						</el-table>
 					</div>
 				</div>
-				<div class="intriduce border">
+				<div class="intriduce border" v-if="item.scoreArr.length>0">
 					<div class="topIcon">总分统计分析</div>
 
 					<div>
-						<el-table :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
+						<el-table :data="item.scoreArr" style="width: 100%; margin-bottom: 20px" row-key="" border
 							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
-							:span-method="objectSpanMethod">
-							<el-table-column prop="value" label="总分" show-overflow-tooltip />
-							<el-table-column prop="value" label="正常" show-overflow-tooltip />
-							<el-table-column prop="value" label="轻度预警" show-overflow-tooltip />
-							<el-table-column prop="value" label="中度预警" show-overflow-tooltip />
-							<el-table-column prop="value" label="重度预警" show-overflow-tooltip />
-							<el-table-column prop="value" label="总计" show-overflow-tooltip />
+							:span-method="objectSpanMethodScore">
+							<el-table-column prop="factorName" label="" show-overflow-tooltip />
+							<el-table-column prop="header" label="" show-overflow-tooltip />
+							<el-table-column prop="factorRegular" label="正常" show-overflow-tooltip />
+							<el-table-column prop="factorYellow" label="轻度预警" show-overflow-tooltip />
+							<el-table-column prop="factorOrange" label="中度预警" show-overflow-tooltip />
+							<el-table-column prop="factorRed" label="重度预警" show-overflow-tooltip />
+							<el-table-column prop="factorNum" label="总计" show-overflow-tooltip />
 						</el-table>
 					</div>
 
@@ -127,20 +150,23 @@
 					</div>
 				</div>
 
-				<div class="intriduce border">
+				<div class="intriduce border" v-if="item.factorArr.length>0">
 					<div class="topIcon">因子统计分析</div>
 
 					<div>
-						<el-table :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
+						<el-table :data="item.factorArr" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
 							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
-							:span-method="objectSpanMethod">
-							<el-table-column prop="value" label="总分" show-overflow-tooltip />
-							<el-table-column prop="value" label="正常" show-overflow-tooltip />
-							<el-table-column prop="value" label="轻度预警" show-overflow-tooltip />
-							<el-table-column prop="value" label="中度预警" show-overflow-tooltip />
-							<el-table-column prop="value" label="重度预警" show-overflow-tooltip />
-							<el-table-column prop="value" label="总计" show-overflow-tooltip />
+							:span-method="objectSpanMethod(item.factorArr.length)">
+							<el-table-column prop="factorName" label="" show-overflow-tooltip />
+							<el-table-column prop="factorName" label="组织名称" show-overflow-tooltip />
+							<el-table-column prop="header" label="" show-overflow-tooltip />
+							<el-table-column prop="factorRegular" label="正常" show-overflow-tooltip />
+							<el-table-column prop="factorYellow" label="轻度预警" show-overflow-tooltip />
+							<el-table-column prop="factorOrange" label="中度预警" show-overflow-tooltip />
+							<el-table-column prop="factorRed" label="重度预警" show-overflow-tooltip />
+							<el-table-column prop="factorNum" label="总计" show-overflow-tooltip />
 						</el-table>
+						<!-- <report-table :tableData="item.factorArr" ></report-table> -->
 					</div>
 					<div>
 						说明一：不同量表之间因预警分值的不同，预警程度(纬度)不同;
@@ -153,31 +179,66 @@
 						不同表格因上述原因展示的预警程度(纬度)也不同。
 					</div>
 				</div>
-				<div class="intriduce border">
+				<div class="intriduce border" v-if="item.factorDateArr.length>0">
 					<div class="topIcon">测评情况</div>
 					<div class="textStyle">该量表主要测查测试群体在十个因子上的情况，十个因子各自的定义如下：</div>
 
-					<div>
-						<el-table :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
-							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
-							:span-method="objectSpanMethod">
-							<el-table-column prop="value" label="因子名称" show-overflow-tooltip />
-							<el-table-column prop="value" label="设计题目" show-overflow-tooltip />
-							<el-table-column prop="value" label="因子定义" show-overflow-tooltip />
+					<div >
+						<el-table :data="item.factorDateArr" style="width: 100%; margin-bottom: 20px" row-key="orgId"
+							border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+							<el-table-column prop="factor" label="因子名称" show-overflow-tooltip />
+							<el-table-column prop="includenumber" label="设计题目" show-overflow-tooltip>
+								<template #default="scope">
+									<div>
+										{{scope.row.includenumber.replace(/#/g, ',')}}
+									</div>
+								</template>
+							</el-table-column>
+							<el-table-column prop="includenumber" label="因子定义" show-overflow-tooltip />
 
 						</el-table>
 					</div>
 					<div class="textStyle">所有题目选项详情统计如下：</div>
 					<div>
-						<el-table :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
-							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
-							:span-method="objectSpanMethod">
-							<el-table-column prop="value" label="题号" show-overflow-tooltip />
-							<el-table-column prop="value" label="题目" show-overflow-tooltip />
-							<el-table-column prop="value" label="选项" show-overflow-tooltip />
-							<el-table-column prop="value" label="选项分数" show-overflow-tooltip />
-							<el-table-column prop="value" label="选项人数" show-overflow-tooltip />
-							<el-table-column prop="value" label="百分比" show-overflow-tooltip />
+						<el-table :data="item.subArr" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
+							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+							<el-table-column prop="questionNumber" label="题号" show-overflow-tooltip width="80" />
+							<el-table-column prop="subjectContent" label="题目" show-overflow-tooltip />
+							<el-table-column prop="optionName" label="选项">
+								<template #default="scope"> 
+									<div v-for=" p of scope.row.optionName" class="border_t spanRowView">
+										<el-tooltip class="item" effect="dark" :content="p.toString()"
+											placement="top-start">
+											{{p.toString()}}
+										</el-tooltip>
+									</div>
+								</template>
+							</el-table-column>
+
+							<el-table-column prop="optionScore" label="选项分数" width="80">
+								<template #default="scope">
+									<div v-for=" p of scope.row.optionScore" class="border_t spanRowView">
+										{{p}}
+									</div>
+								</template>
+							</el-table-column>
+							<el-table-column prop="optionNumber" label="选项人数" width="80">
+								<template #default="scope">
+									<div v-for=" p of scope.row.optionNumber" class="border_t spanRowView">
+										{{p}}
+
+									</div>
+								</template>
+							</el-table-column>
+
+							<el-table-column prop="optionProportion" label="百分比" width="80">
+								<template #default="scope">
+									<div v-for=" p of scope.row.optionProportion" class="border_t spanRowView">
+										{{p}}%
+									</div>
+								</template>
+							</el-table-column>
+
 						</el-table>
 					</div>
 				</div>
@@ -245,49 +306,24 @@
 	export default {
 		data() {
 			return {
-				tableData: [{
-					value: "原始分",
-
-				}, {
-					value: "标准分",
-
-				}, {
-					value: "标准分",
-
-				}, {
-					value: "标准分",
-
-				}, {
-					value: "标准分",
-
-				}, {
-					value: "标准分",
-
-				}],
-				factorList: ["冲动", "冲动2"],
-				score: [
-					["1", "2"],
-					["3", "4"]
-				],
-
-				informationArr: [
-
-				],
+				tableData: [],
+				informationArr: [],
 				templates: "",
 				taskId: "",
-				visitorId: "",
 				scaleData: "",
-				factorData: ""
-
+				factorDate: [],
+				taskName: ""
 			}
 		},
 		methods: {
-			objectSpanMethod({
+
+			objectSpanMethodScore({
 				row,
 				column,
 				rowIndex,
 				columnIndex
 			}) {
+
 				if (columnIndex === 0) {
 					if (rowIndex % 2 === 0) {
 						return {
@@ -302,60 +338,225 @@
 					}
 				}
 			},
+			objectSpanMethod(length) {
+				return ({
+					row,
+					column,
+					rowIndex,
+					columnIndex
+				}) => {
+					console.log(length,"???");
+					// 第一列的合并逻辑
+					if (columnIndex === 0) {
+						if (rowIndex === 0) {
+							// 第一行的第一列单元格占据所有行  length ?
+
+							return {
+								rowspan: length,
+								colspan: 1
+							};
+						}
+						return {
+							rowspan: 0,
+							colspan: 0
+						};
+					}
+
+					// 第二列的合并逻辑，每两行合并成一个单元格
+					if (columnIndex === 1) {
+						if (rowIndex % 2 === 0) { // 0, 2, 4... 行的第二列单元格占据两行
+							return {
+								rowspan: 2,
+								colspan: 1
+							};
+						}
+						return {
+							rowspan: 0,
+							colspan: 0
+						};
+					}
+
+					// 对于其他列，不进行合并
+					return {
+						rowspan: 1,
+						colspan: 1
+					};
+				}
+
+
+
+
+			},
 			getReport() {
 				this.taskId = this.$route.query.taskId
-				this.visitorId = this.$route.query.visitorId
-
+				this.taskName = this.$route.query.taskName
 				let data = {
 					taskId: this.taskId,
 					tenantName: getTenantName(),
-					visitorId: this.visitorId
 				}
 				getWebGroupData(data).then(res => {
-					console.log(res, "？？");
 					this.scaleData = res.scaleData
-					this.factorData = res.factorData
+
+					this.scaleData.forEach(item => {
+
+						let allObj = {};
+						let sexObj = {};
+						res.initGropeEvaluation.forEach(pp => {
+							let arr = []
+							let arr2 = []
+							if (pp.scaleId == item.scaleId) {
+								allObj.scaleName = item.scaleName
+								allObj.testNum = pp.testNum
+								allObj.endNum = pp.endNum
+								allObj.effectiveNum = pp.effectiveNum
+								allObj.invalidNum = pp.invalidNum
+								allObj.normalNum = pp.normalNum
+								allObj.normalProportion = pp.normalProportion
+								allObj.warnNum = pp.warnNum
+								allObj.warnProportion = pp.warnProportion
+								sexObj.scaleName = item.scaleName
+								sexObj.manNum = pp.manNum
+								sexObj.manProportion = pp.manProportion
+								sexObj.manNormal = pp.manNormal
+								sexObj.manWarn = pp.manWarn
+								sexObj.womanNum = pp.womanNum
+								sexObj.womanProportion = pp.womanProportion
+								sexObj.womanNormal = pp.womanNormal
+								sexObj.womanWarn = pp.womanWarn
+								arr.push(allObj)
+								arr2.push(sexObj)
+								item.allArr = arr
+								item.sexArr = arr2
+							}
+
+
+						})
+
+
+						let factorArr = [];
+						let scoreArr = []
+						res.factorStatistics.forEach(p => {
+							if (p.scaleId == item.scaleId) {
+								if (p.factorName == "总分") {
+									let allObj = {};
+									let proportionObj = {}
+									let arr = []
+									allObj.factorName = p.factorName
+									proportionObj.factorName = p.factorName
+									allObj.header = "总人数"
+									proportionObj.header = "总百分比"
+									allObj.factorRegular = p.factorRegular
+									proportionObj.factorRegular = p
+										.factorRegularProportion + "%"
+									allObj.factorYellow = p.factorYellow
+									proportionObj.factorYellow = p.factorYellowProportion +
+										"%"
+									allObj.factorOrange = p.factorOrange
+									proportionObj.factorOrange = p.factorOrangeProportion +
+										"%"
+									allObj.factorRed = p.factorRed
+									proportionObj.factorRed = p.factorRedProportion + "%"
+									allObj.factorNum = p.factorNum
+									proportionObj.factorNum = p.factorNum 
+									arr.push(allObj)
+									arr.push(proportionObj)
+									scoreArr = arr
+								} else {
+									let allObj = {};
+									let proportionObj = {}
+									let arr = []
+									allObj.factorName = p.factorName
+									proportionObj.factorName = p.factorName
+									allObj.header = "总人数"
+									proportionObj.header = "总百分比"
+									allObj.factorRegular = p.factorRegular
+									proportionObj.factorRegular = p
+										.factorRegularProportion + "%"
+									allObj.factorYellow = p.factorYellow
+									proportionObj.factorYellow = p.factorYellowProportion +
+										"%"
+									allObj.factorOrange = p.factorOrange
+									proportionObj.factorOrange = p.factorOrangeProportion +
+										"%"
+									allObj.factorRed = p.factorRed
+									proportionObj.factorRed = p.factorRedProportion + "%"
+									allObj.factorNum = p.factorNum
+									proportionObj.factorNum = p.factorNum
+									arr.push(allObj)
+									arr.push(proportionObj)
+									factorArr = arr
+								}
+							}
+						})
+						item.scoreArr = scoreArr ? scoreArr : [];
+						item.factorArr = factorArr ? factorArr.concat(factorArr) : [];
+						let subArr = []
+						res.subjectDate.forEach(sub => {
+							if (sub.scaleId == item.scaleId) {
+								subArr.push(sub)
+							}
+						})
+						subArr.sort((a, b) => a.questionNumber - b.questionNumber);
+						item.subArr = subArr
+						let factorDateArr = []
+						res.factorDate.forEach(key => {
+							if (key.scaleid == item.scaleId) {
+								factorDateArr.push(key)
+							}
+
+							item.factorDateArr = factorDateArr
+						})
+					})
+					console.log(this.scaleData, "this.scaleData");
+					this.factorDate = res.factorDate
 					this.templates = res.templates
+					this.informationArr = [{
+						label: "测评负责人 :",
+						value: this.templates.contactName
+					}, {
+						label: "报告生成时间 :",
+						value: this.templates.taskCreateTime
+					}, {
+						label: "单位名称 :",
+						value: this.templates.orgName
+					}, {
+						label: "测评时间 :",
+						value: this.templates.taskStartAndEndTime
+					}]
 				})
 
-				this.informationArr = [{
-					label: "测评负责人 :",
-					value: this.templates.contactName
-				}, {
-					label: "组织 :",
-					value: this.templates.strName
-				}, , {
-					label: "测评名称 :",
-					value: this.templates.strName
-				}, {
-					label: "姓名 :",
-					value: this.templates.visitorName
-				}, {
-					label: "测评用时 :",
-					value: this.templates.testTime
-				}, {
-					label: "年龄  :",
-					value: this.templates.age
-				}, {
-					label: "测评时间 :",
-					value: this.templates.taskStartAndEndTime
-				}, {
-					label: "性别 :",
-					value: this.templates.sex
-				}, {
-					label: "报告生成时间 :",
-					value: this.templates.taskCreateTime
-				}]
+
+
+			},
+			getLabel(field) {
+				// 假设columnsInfo包含了字段和对应的标签
+				return this.columnsInfo[field] || field;
 			}
 
+
 		},
+
 		mounted() {
 			this.getReport()
-		}
+		},
+
+
 	}
 </script>
 
 <style scoped>
+	.border_t {
+		border-bottom: 1px solid #ebeef5;
+	}
+
+	.spanRowView {
+		width: 100%;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		padding: 10px 0;
+	}
+
 	.scaleName {
 		font-size: 16px;
 		font-weight: bold;

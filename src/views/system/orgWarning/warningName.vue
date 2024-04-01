@@ -5,7 +5,7 @@
 				<el-button class="" type="primary" plain @click="back()">返回</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-button class="" type="primary" plain @click="AgainReferral('0')">再次测评</el-button>
+				<el-button class="" type="primary" plain @click="AgainTest()">再次测评</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="" type="warning" plain @click="exportWarningName()">导出预警名单</el-button>
@@ -95,13 +95,13 @@
 				</el-table-column>
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" :text="true" @click="goDetail(scope.row)">
+						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
 							查看报告
 						</el-button>
-						<el-button size="small" type="primary" :text="true" @click="goWarningProcessing('0',scope.row)">
+						<el-button size="small" type="primary" link @click="goWarningProcessing('0',scope.row)">
 							预警处理
 						</el-button>
-						<el-button size="small" type="primary" :text="true" v-if="scope.row.referStatus==1"
+						<el-button size="small" type="primary" link v-if="scope.row.referStatus==1"
 							@click="goWarningProcessing('1')">
 							查看干预记录
 						</el-button>
@@ -111,8 +111,8 @@
 			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<AgainReferral :rightDrawer="rightDrawer" :type="AgainReferralType" ref="addUser">
-		</AgainReferral>
+		<referral :rightDrawer="rightDrawer" :type="AgainReferralType" ref="addUser">
+		</referral>
 		<warningRecord :showWarning="showWarning" ref="addUser" :type="type" :tableCheckedVal="tableCheckedVal">
 		</warningRecord>
 	</div>
@@ -126,7 +126,7 @@
 		getWarnVisitorList,
 	} from "@/api/system/orgWarning";
 	import warningRecord from "./components/warningRecord"
-	import AgainReferral from "./components/Again_Referral"
+	import referral from "./components/referral"
 	export default {
 		data() {
 			return {
@@ -150,7 +150,7 @@
 			};
 		},
 		components: {
-			AgainReferral,
+			referral,
 			warningRecord
 		},
 		methods: {
@@ -177,7 +177,6 @@
 					})
 					// 如果有row的ID就删除
 				}
-				console.log(this.tableCheckedVal, "单选");
 			},
 			//全选
 			getSelectAllVal(val) {
@@ -188,7 +187,6 @@
 						this.tableCheckedVal.push(item.id + "-" + item.visId + "&" + item.visName)
 					})
 				}
-				console.log(this.tableCheckedVal, "全选");
 			},
 			goWarningProcessing(type, row) {
 				if (type == 'isBatch') {
@@ -211,6 +209,16 @@
 				}
 
 			},
+			// 再次测评
+			AgainTest(){
+				this.$router.push({
+					path: "againTest",
+					query: {
+						taskId:this.queryParams.taskId
+					}
+				});
+			},
+			// 转介
 			AgainReferral(type) {
 				this.AgainReferralType = type
 				this.rightDrawer = true
@@ -227,7 +235,10 @@
 				})
 			},
 			back() {
-				this.$router.go(-1)
+				this.$router.push({
+					path: "orgWarning",
+				});
+				
 			},
 			exportWarningName() {
 				let d = new Date()
