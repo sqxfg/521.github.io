@@ -44,7 +44,6 @@
 				</el-form-item>
 				<el-form-item label="单位名称 :">
 					{{detailRow. orgName }}
-
 				</el-form-item>
 				<el-form-item label="单位地址 :">
 					{{detailRow.areaRegion}}
@@ -124,15 +123,16 @@
 		methods: {
 			open() {
 
-				getOrgTree(localStorage.getItem("orgId")).then(res => {
-					this.orgTree = res.data
-				})
+				
 				let data = {
 					operName: localStorage.getItem("userName"),
 					title: "单位管理"
 				}
 				journalList(data).then(res => {
 					this.activities = res.rows
+				})
+				getOrgTree(localStorage.getItem("orgId")).then(res => {
+					this.orgTree = res.data
 				})
 				//教育阶段
 				getData("org_stage").then(res => {
