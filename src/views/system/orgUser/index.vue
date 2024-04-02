@@ -12,8 +12,9 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="dateRange">
-				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
-					range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
+				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD"
+					value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期"
+					align="right">
 				</el-date-picker>
 			</el-form-item>
 			<el-form-item>
@@ -39,11 +40,9 @@
 			<el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip />
 			<el-table-column prop="roleName" label="角色名称" show-overflow-tooltip>
 				<template #default="scope">
-					<div v-for="item of scope.row.roles">
-						<div v-if="item.roleName">
-							{{item.roleName}}
-						</div>
-					</div>
+					<span>
+						{{scope.row.userRoleIdsArr}}
+					</span>
 				</template>
 			</el-table-column>
 			<el-table-column prop="postNames" label="数据权限" show-overflow-tooltip />
@@ -68,8 +67,7 @@
 						@click="NoUse(scope.row)">启用</el-button>
 					<el-button size="small" type="primary" v-else link @click="NoUse(scope.row)">禁用
 					</el-button>
-					<el-button size="small" type="primary" v-if="scope.row.status==1" link
-						@click="delect(scope.row)">删除
+					<el-button size="small" type="primary" v-if="scope.row.status==1" link @click="delect(scope.row)">删除
 					</el-button>
 					<!-- v-hasPermi="['system:orgUser:remove']" -->
 					<el-button size="small" type="primary" link @click="changePassWord(scope.row)">重置密码
@@ -113,7 +111,7 @@
 					pageSize: 10,
 					searchValue: "",
 					roleName: "",
-					dateRange:[]
+					dateRange: []
 				}, //列表接口数据
 				rowsList: "", //角色列表
 				row: "", //编辑回显对象
@@ -132,7 +130,7 @@
 		methods: {
 			search() {
 				if (this.createTime) {
-					
+
 					this.dateRange[0] = this.createTime[0]
 					this.dateRange[1] = this.createTime[1]
 				}
@@ -215,10 +213,26 @@
 
 			getList() {
 				this.loading = true
-				this.queryParams.ancestors=localStorage.getItem("orgId")
+				this.queryParams.ancestors = localStorage.getItem("orgId")
 				getListUser(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
+					getRoletUser().then(res => {
+						this.rowsList = res.data
+						this.tableData.forEach(item => {
+							let arr = []
+							item.userRoleIds.split(",").forEach(p => {
+								this.rowsList.forEach(pp => {
+									if (pp.roleId == p) {
+										arr.push(pp.roleName)
+									}
+								})
+							})
+							item.userRoleIdsArr = arr.join(",")
+						})
+					})
+					
+
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -227,11 +241,8 @@
 
 		},
 		mounted() {
+
 			this.getList()
-			getRoletUser().then(res => {
-				this.rowsList = res.data
-				this.$parent.rowsList = res.data
-			})
 		}
 
 	};

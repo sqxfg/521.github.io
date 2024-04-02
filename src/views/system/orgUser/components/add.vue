@@ -22,10 +22,9 @@
 			</el-form-item>
 			<!-- 等同院系年级班级 -->
 			<el-form-item prop="postIds" label="※分配数据权限 : ">
-				
-					<el-tree :data="tableData" show-checkbox node-key="strId" ref="tree" :default-checked-keys="roleMenuId"
-						>
-					</el-tree>
+
+				<el-tree :data="tableData" show-checkbox node-key="strId" ref="tree" :default-checked-keys="roleMenuId">
+				</el-tree>
 			</el-form-item>
 			<el-form-item prop="attendantId" label="※坐席工号 : " v-if="isAttendantId">
 				<el-input v-model="formVal.attendantId" placeholder="请输入坐席工号" class="_input" />
@@ -80,7 +79,7 @@
 				isIntroduce: false, //显示咨询师介绍
 				isAttendantId: false, //显示坐席工号
 				isShow: false, //添加是否弹出
-					roleMenuId:[],
+				roleMenuId: [],
 				formVal: {
 					phonenumber: "",
 					nickName: "",
@@ -96,7 +95,7 @@
 						required: true,
 						validator: validateUserName,
 						trigger: 'blur',
-						name:"名字"
+						name: "名字"
 					}],
 					phonenumber: [{
 						required: true,
@@ -132,7 +131,7 @@
 		props: ["rightDrawer", "type", "rowsList", "row"],
 		methods: {
 			handleChange(value) {
-				console.log(value,"222");
+				console.log(value, "222");
 				let arr = []
 				value.forEach(item => {
 					item.forEach(p => {
@@ -160,9 +159,12 @@
 				} else {
 					this.isIntroduce = false
 				}
+				console.log(obj,"???");
 				obj.forEach(item => {
 					if (item.paging == 0) {
 						this.isAttendantId = true
+					} else {
+						this.isAttendantId = false
 					}
 				})
 			},
@@ -184,7 +186,7 @@
 			// 添加/编辑框
 			submitForm(formName) {
 				this.$refs[formName].validate((val) => {
-					this.formVal.tenantName=getTenantName()
+					this.formVal.tenantName = getTenantName()
 					if (val) {
 						let checkedKeys = this.$refs.tree.getCheckedKeys();
 						if (checkedKeys.length == 0) {
@@ -253,13 +255,9 @@
 				this.$nextTick(() => {
 					if (val && this.type == "1") {
 						this.formVal = JSON.parse(JSON.stringify(val))
-						let roleIdArr = []
-						if (this.formVal.roles.length > 0) {
-							this.formVal.roles.forEach(item => {
-								roleIdArr.push(item.roleId)
-							})
-							this.formVal.RoleIds = roleIdArr
-						}
+
+						this.formVal.RoleIds = this.formVal.userRoleIds.split(",").filter(element => element !== "");
+						
 						if (this.formVal.attendantId) {
 							this.isAttendantId = true
 						} else {
@@ -270,14 +268,14 @@
 						} else {
 							this.isIntroduce = false
 						}
-						
+
 						this.formVal.roleIds = []
 						let arr = this.formVal.structureIds.split(",")
 						let newArr = []
 						arr.forEach(item => {
 							newArr.push(this.changeCascader(item, this.tableData))
 						})
-						this.roleMenuId=arr
+						this.roleMenuId = arr
 						this.formVal.postIds = arr
 					}
 

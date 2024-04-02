@@ -16,8 +16,8 @@
 				</el-select>
 			</el-form-item>
 		
-			<el-form-item prop="createTime">
-				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
+			<el-form-item prop="dateRange">
+				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
 					range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
 				</el-date-picker>
 			</el-form-item>
@@ -145,9 +145,10 @@
 					pageNum: 1,
 					pageSize: 10,
 					searchValue: "",
-					orgId : getStorage("orgId")
+					orgId : getStorage("orgId"),
+					dateRange: [], //日期筛选
 				}, //列表接口数据
-				createTime: "",
+				
 				total: 0, //列表条数
 				isNo: false,
 				dialogVisible: false,
@@ -155,7 +156,7 @@
 				dialogData: {}, //对话框内容
 				loading: true,
 				detailRow: "",
-				dateRange: [], //日期筛选
+				
 				Extension: false,
 			};
 		},
@@ -169,15 +170,11 @@
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
 			search() {
-				if (this.createTime) {
-					this.dateRange[0] = this.createTime[0]
-					this.dateRange[1] = this.createTime[1]
-				}
+				
 				this.getList()
 			},
 			reset() {
 				this.$refs.queryForm.resetFields()
-				this.dateRange = []
 				this.createTime = ""
 				this.getList()
 			},
@@ -207,7 +204,7 @@
 			getList() {
 				this.loading = true
 				this.queryParams.taskType = 0
-				getWarnList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
+				getWarnList(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total=res.total
 					setTimeout(() => {

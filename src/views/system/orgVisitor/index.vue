@@ -13,7 +13,7 @@
 			</el-form-item>
 			<el-form-item prop="strId">
 				<el-select placeholder="请选择所属组织" v-model="queryParams.strId" filterable>
-					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
+					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of strTreeList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
@@ -36,7 +36,7 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
-				<el-button class="_btn" type="primary" plain @click="addUser('0')">添加人员</el-button>
+				<el-button class="_btn" type="primary" plain @click="addUser('','0')">添加人员</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-dropdown size="small">
@@ -82,7 +82,7 @@
 				<el-table-column prop="createTime" label="创建时间" show-overflow-tooltip />
 				<el-table-column prop="strId" label="所属组织" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-for="(item ,index) in treeList">
+						<div v-for="(item ,index) in strTreeList">
 							<div v-if="item.strId==scope.row.strId">
 								{{item.strName}}
 							</div>
@@ -155,7 +155,8 @@
 		getOrgVisitor,
 	} from "@/api/system/orgVisitor";
 	import {
-		getStructureTree,
+		getStructure,
+		getStructureTree 
 	} from "@/api/system/structure";
 	import {
 		getData,
@@ -186,6 +187,7 @@
 				tableCheckedVal: [],
 				type: "", //编辑还是添加
 				treeList: "",
+				strTreeList:'',
 				row: "",
 				loading: true,
 				sexList: "",
@@ -431,8 +433,11 @@
 			getTree() {
 				let data = {}
 				data.orgId = getStorage("orgId")
-				getStructureTree(getStorage("orgId")).then(res => {
+				getStructure(getStorage("orgId")).then(res => {
 					this.treeList = res.data
+				})
+				getStructureTree(getStorage("orgId")).then(res => {
+					this.strTreeList = res.data
 				})
 				//性别
 				getData("sys_user_sex").then(res => {

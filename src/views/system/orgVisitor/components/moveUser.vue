@@ -11,10 +11,8 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="strId" label="※转移后组织 : ">
-				<el-select placeholder="请选择所属组织" v-model="formVal.strId">
-					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
-						:key="index" />
-				</el-select>
+				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
+					clearable   placeholder="请选择所属组织" v-model="formVal.StrId"></el-cascader>
 			</el-form-item>
 			<!-- 存在测评时展示 -->
 			<el-form-item prop="joinTask">
@@ -49,9 +47,10 @@
 				formVal: {
 					oldStrId:"",
 					strId: "",
+					StrId:""
 				},
 				rules: {
-					strId: [{
+					StrId: [{
 						required: true,
 						validator: validateSelectRegular,
 						trigger: 'change',
@@ -72,6 +71,7 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
+						this.formVal.strId=this.formVal.StrId.slice(-1).join(",")
 						this.formVal.visitorId=this.row.visitorId 
 						editorgVisitor(this.formVal).then(res => {
 							if (res.code == "200") {

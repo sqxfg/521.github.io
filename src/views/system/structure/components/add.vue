@@ -26,11 +26,11 @@
 			</div>
 		</el-form>
 		<el-form v-else label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-			<el-form-item prop="superiorsId" label="※上级组织 : ">
-				<el-select placeholder="请选择上级组织" v-model="formVal.superiorsId" :disabled="isDisabled" filterable> 
-					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
-						:key="index" />
-				</el-select>
+			<el-form-item prop="SuperiorsId" label="※上级组织 : ">
+				<el-cascader
+				    :options="treeList"
+				    :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
+				    clearable :disabled="isDisabled"  placeholder="请选择上级组织" v-model="formVal.SuperiorsId"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="strName" label="※组织名称 : ">
 				<el-input v-model="formVal.strName" placeholder="请输入组织名称" class="_input" />
@@ -98,6 +98,7 @@
 				isDisabled: false,
 				formVal: {
 					superiorsId: "",
+					SuperiorsId:"",
 					strName: "",
 					strType: "",
 					headUser: "",
@@ -106,7 +107,7 @@
 					
 				},
 				rules: {
-					superiorsId: [{
+					SuperiorsId: [{
 						required: true,
 						validator: validateOrganization,
 						trigger: 'blur'
@@ -140,7 +141,7 @@
 					addStructureType(data).then(res => {
 						if (res.code == "200") this.getArchitecture()
 					})
-					console.log(this.formVal.EidtVal.length);
+					
 				
 				}, 500)
 
@@ -193,6 +194,7 @@
 						}else{
 							this.formVal.upgrade="0"
 						}
+						this.formVal.superiorsId=this.formVal.SuperiorsId.slice(-1).join(",")
 						if (this.type == 0 || this.type == 2) {
 							
 							structure(this.formVal).then(res => {
@@ -252,9 +254,10 @@
 							} else {
 								this.formVal.upgrade = false
 							}
+							this.formVal.SuperiorsId = val.superiorsId
 							this.getArchitecture()
 						} else if (val && this.type == "2") { //添加下级
-							this.formVal.superiorsId = val
+							this.formVal.SuperiorsId = val
 							this.isDisabled = true
 						}
 						this.isAdd = false

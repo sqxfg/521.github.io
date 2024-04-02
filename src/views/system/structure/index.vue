@@ -64,7 +64,7 @@
 				</el-table-column>
 			</el-table>
 		</div>
-		<addOrg :rightDrawer="rightDrawer" ref="addOrg" :type="type" :userTreeList="userTreeList" :treeList="treeList" :row="row">
+		<addOrg :rightDrawer="rightDrawer" ref="addOrg" :type="type" :userTreeList="userTreeList" :treeList="tableData" :row="row">
 		</addOrg>
 
 	</div>
@@ -97,7 +97,7 @@
 				type: "",
 				row: "",
 				loading: true,
-				treeList: "",
+			
 				userTreeList: "",
 				architectureList: "",
 				queryParams: {
@@ -163,9 +163,7 @@
 			getTree() {
 				let data = {}
 				data.orgId = getStorage("orgId")
-				getStructureTree(getStorage("orgId")).then(res => {
-					this.treeList = res.data
-				})
+				
 				getUserTree(data).then(res => {
 					this.userTreeList = res.data
 				})

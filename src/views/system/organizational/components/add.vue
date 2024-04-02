@@ -22,12 +22,12 @@
 				</div>
 			</el-form-item>
 			<UniversalTitle :Title="'单位信息'"></UniversalTitle>
-			<el-form-item prop="parentId" label="※上级单位 : " v-if="formVal.parentId!='0'">
-				<el-select placeholder="请选择上级组织" v-model="formVal.parentId" :disabled="isDisabled">
-					<el-option :label="item.orgName" :value="item.orgId" v-for="(item,index) of orgTree" :key="index" />
-				</el-select>
+			<el-form-item prop="ParentId" label="※上级单位 : " v-if="formVal.ParentId!='0'">
+				<el-cascader
+				    :options="parentIdList"
+				    :props="{ checkStrictly: true,  value:'orgId',label:'orgName'}"
+				    clearable :disabled="isDisabled"  placeholder="请选择上级单位" v-model="formVal.ParentId"></el-cascader>
 			</el-form-item>
-
 			<el-form-item prop="orgNature" label="※单位性质 : ">
 				<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="changeOrgNature">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of natureList"
@@ -117,6 +117,7 @@
 					nickName: "",
 					phonenumber: "",
 					parentId: "",
+					ParentId:"",
 					orgNature: "",
 					orgName: "",
 					stage: "",
@@ -146,7 +147,7 @@
 						validator: validateTelNum,
 						trigger: 'blur'
 					}],
-					parentId: [{
+					ParentId: [{
 						required: true,
 						validator: validateSuperiorOrg,
 						trigger: 'change'
@@ -185,7 +186,7 @@
 				},
 			}
 		},
-		props: ["rightDrawer", "type", "row", "natureList"],
+		props: ["rightDrawer", "type", "row", "natureList","parentIdList"],
 		components: {
 			UniversalTitle,
 		},
@@ -260,6 +261,7 @@
 						user.roleIds = [localStorage.getItem("roleId")]
 						this.formVal.tenantName = getTenantName()
 						this.formVal.user = user
+						this.formVal.parentId=this.formVal.ParentId.slice(-1).join(",")
 						if (this.type == 1) {
 							if (this.formVal.ContracrDate.length > 1) {
 								this.formVal.contractPeriod = this.formVal.ContracrDate[0] + "~" + this.formVal
@@ -320,7 +322,6 @@
 				this.$nextTick(() => {
 					if (val && this.type == "1") {
 						this.formVal = JSON.parse(JSON.stringify(val))
-						console.log(this.formVal,"this.formVal");
 						this.formVal.AreaCode = this.formVal.areaCode.split("-")
 						this.formVal.ContracrDate = this.formVal.contractPeriod.split("~")
 						if (this.formVal.subordinateLimitation == "0") {
@@ -332,9 +333,9 @@
 							this.orgNatureVal = true
 							this.stageVal = true
 						}
-						this.formVal.parentId = val.parentId
+						this.formVal.ParentId = val.parentId
 					} else if (val && this.type == "2") { //添加下级
-						this.formVal.parentId = val
+						this.formVal.ParentId = val
 						this.isDisabled = true
 					}
 				})

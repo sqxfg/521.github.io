@@ -110,7 +110,7 @@
 							查看干预记录
 						</el-button>
 						<!-- 来自哪里跳哪里的详情 -->
-						<el-button size="small" type="primary" link
+						<el-button size="small" type="primary" link v-if="scope.row.warnSource!=0"
 							@click="goDetail(scope.row.visId,scope.row.warnSource)">查看详情
 						</el-button>
 

@@ -15,7 +15,7 @@
 							</el-breadcrumb-item>
 						</el-breadcrumb>
 						<div class="_personListLeft">
-							<el-tree :data="orgList" show-checkbox node-key="id" :props="defaultProps"
+							<el-tree :data="orgList"  show-checkbox node-key="id" :props="defaultProps"
 								@node-click="textClick" @check-change="checkBoxClick" ref="tree"
 								:default-checked-keys="keysArr" />
 						</div>
@@ -43,8 +43,9 @@
 			</div>
 			<div class="right">
 				<div class="right_header">
-					已选 : 您已选择<span v-if="taskType==1">{{checkboxListOrg.length}}个部门;</span>
-					{{checkboxListPerson.length}}个员工
+					已选 : 您已选择<span
+						v-if="taskType==1"><span v-if="checkboxListOrg.length>0">{{checkboxListOrg.length}}个部门;</span><span v-if="checkboxListPerson.length>0">{{checkboxListPerson.length}}个员工</span></span>
+
 					<el-icon @click="closeBtn">
 						<Close />
 					</el-icon>
@@ -117,7 +118,7 @@
 				tableData: [],
 			}
 		},
-		props: ["checkVisitor", "taskType","strIds","visitorIds"],
+		props: ["checkVisitor", "taskType", "strIds", "visitorIds"],
 		methods: {
 			changeInputGroup(e) {
 				let personLable = []
@@ -140,35 +141,40 @@
 				} else {
 					this.activeName = "left"
 				}
-				console.log(this.strIds,this.visitorIds,"@@@");
+				this.keysArr = []
 			},
 			textClick(e) {
-				if (!e.isEnd) {
+				if (!e.isEnd&&!e.isDisabled) {
 					this.getLevelList(e.id, "")
 					let data = {
 						id: e.id,
 						label: e.label
 					}
 					this.breadList.push(data)
+				}else{
+					return false
 				}
 
 			},
 			checkBoxClick(e, isCheck) {
 				if (isCheck) {
-					this.checkboxListOrg.push(e)
+					e.isDisabled=true
+					if (e.isEnd) {
+						this.checkboxListPerson.push(e)
+					} else {
+						this.checkboxListOrg.push(e)
+					}
 					this.keysArr.push(e.id)
 				} else {
+					e.isDisabled=false
 					this.checkboxListOrg.forEach((item, index) => {
 						if (item.id == e.id) {
 							this.checkboxListOrg.splice(index, 1)
 							this.keysArr.splice(index, 1)
 						}
-						
+
 					})
-					
 				}
-				
-				
 			},
 			searchVal(type) {
 				if (type == 0) {
@@ -208,18 +214,18 @@
 			},
 			beforeClose() {
 				this.$parent.checkVisitor = false
-				this.queryParams.resource=""
+				this.queryParams.resource = ""
 				this.checkboxListOrg = []
 				this.checkboxListPerson = []
-				if(this.taskType=='1'){
+				if (this.taskType == '1') {
 					this.$refs.tree.setCheckedNodes([])
 					this.checkList = []
 				}
-				
+
 			},
 			cancel() {
 				this.$parent.checkVisitor = false
-				
+
 			},
 			closeBtn() {
 				this.checkboxListPerson = []
@@ -244,10 +250,9 @@
 					OrgArr.push(item.id)
 				})
 				this.$parent.checkboxListPersonStr = arr
-				
+
 				this.$parent.formVal.visitorIds = PersonArr
 				this.$parent.formVal.strIds = OrgArr
-				console.log(OrgArr,PersonArr,arr,"@@@");
 				this.$parent.checkVisitor = false
 			},
 			clickBreadcrumb(item, index) {
@@ -267,15 +272,16 @@
 				})
 			},
 			getVisitorList(strId) {
+				
 				this.queryParams.strId = strId
 				getOrgVisitor(this.queryParams).then(res => {
-				
+
 					let arr = []
 					res.rows.forEach(item => {
 						let DATA = {
 							id: item.visitorId,
 							label: item.visitorName,
-							isEnd: true
+							isEnd: true,
 						}
 						arr.push(DATA)
 					})
@@ -283,24 +289,25 @@
 				})
 			},
 			getLevelList(strId, level, type) {
+				
 				let data = {
 					"superiorsId": strId,
 					"level": level,
 					"strName": this.queryParams.strName
 				}
 				getLevelList(data).then(res => {
-					console.log(res,data,"@@@@");
 					let arr = []
 					res.data.forEach(item => {
 						let DATA = {
 							id: item.strId,
 							label: item.strName,
+							isDisabled:false
 						}
 						arr.push(DATA)
 					})
 					this.orgList = arr
 					if (arr.length == 0 && !type) {
-						//如果组织数组为空又不是搜索调用该方法时
+						//如果组织数组为空又不是搜索调用该方法
 						this.getVisitorList(strId)
 					}
 				})

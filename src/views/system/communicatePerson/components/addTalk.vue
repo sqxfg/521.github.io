@@ -4,12 +4,9 @@
 		<div style="width: 72%;">
 			<UniversalTitle :Title="'基本信息'"></UniversalTitle>
 			<el-form label-width="120px" class="queryForm" :model="queryParams" ref="formVal" :rules="rules">
-				<el-form-item prop="strId" label="※所属组织 :">
-					<el-select class="_inputWidth" placeholder="请选择所属组织" v-model="queryParams.strId" filterable
-						@change="changeStr">
-						<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
-							:key="index" />
-					</el-select>
+				<el-form-item prop="StrId" label="※所属组织 : ">
+					<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
+						clearable   placeholder="请选择所属组织" v-model="queryParams.StrId"></el-cascader>
 				</el-form-item>
 				<el-form-item prop="visId" label="※姓名 :">
 					<el-select class="_inputWidth" placeholder="请选择姓名" v-model="queryParams.visId" filterable @change="changeName"
@@ -96,7 +93,7 @@
 		getOrgTree
 	} from "@/api/system/orgAnizational";
 	import {
-		getStructureTree,
+		getStructure,
 	} from "@/api/system/structure";
 	import {
 		getStorage,
@@ -135,6 +132,7 @@
 				queryParams: {
 					visId: "",
 					strId: "",
+					StrId:"",
 					sex: "",
 					place: "",
 					reason: "",
@@ -160,7 +158,7 @@
 						trigger: 'change',
 						regName: "姓名"
 					}],
-					strId: [{
+					StrId: [{
 						required: true,
 						validator: validateSelectRegular,
 						trigger: 'change',
@@ -204,6 +202,7 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
+						this.queryParams.strId=this.queryParams.StrId.slice(-1).join(",")
 						let talkContent = this.queryParams.communicateText.replace(/<[^>]*>/g, '') //去标签
 							.replace(/&nbsp;/gi, '') //去nbsp
 							.replace(/\s+/g, '') //去空格
@@ -244,7 +243,7 @@
 
 			},
 			handleUploadSuccess(res, file) {
-				console.log(file,"??");
+				
 				let data = {
 					url: res.data.url,
 					uid: file.uid,
@@ -279,7 +278,7 @@
 
 				let data = {}
 				data.orgId = getStorage("orgId")
-				getStructureTree(getStorage("orgId")).then(res => {
+				getStructure(getStorage("orgId")).then(res => {
 					this.treeList = res.data
 				})
 				//性别

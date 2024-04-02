@@ -105,7 +105,7 @@
 				</el-table-column>
 			</el-table>
 		</div>
-		<addUser :rightDrawer="rightDrawer" :type="type" :row="row" ref="addUser" :natureList="natureList"></addUser>
+		<addUser :rightDrawer="rightDrawer" :type="type" :row="row" ref="addUser" :parentIdList="tableData" :natureList="natureList"></addUser>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :natureList="natureList" :detailRow="detailRow">
 		</checkDetail>
 		<!-- 点击导出 -->
