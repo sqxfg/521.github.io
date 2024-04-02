@@ -35,8 +35,8 @@
 			</el-form-item>
 		</el-form>
 		<el-row :gutter="10" class="mb8">
-			<el-col :span="1.5"> 
-				<el-button type="primary" plain @click="addUser(' ','0')" >添加单位</el-button>
+			<el-col :span="1.5">
+				<el-button type="primary" plain @click="addUser(' ','0')">添加单位</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button type="warning" plain @click="exportList">导出列表</el-button>
@@ -105,7 +105,8 @@
 				</el-table-column>
 			</el-table>
 		</div>
-		<addUser :rightDrawer="rightDrawer" :type="type" :row="row" ref="addUser" :parentIdList="tableData" :natureList="natureList"></addUser>
+		<addUser :rightDrawer="rightDrawer" :type="type" :row="row" ref="addUser" :parentIdList="tableData"
+			:natureList="natureList"></addUser>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :natureList="natureList" :detailRow="detailRow">
 		</checkDetail>
 		<!-- 点击导出 -->
@@ -120,6 +121,9 @@
 	import addUser from "./components/add"
 	import checkDetail from "./components/checkDetail"
 	import Dialog from "./components/Dialog"
+	import {
+		getStorage
+	} from "@/utils/auth"
 	import {
 		getTenantName
 	} from '@/utils/auth'
@@ -144,8 +148,8 @@
 					status: "",
 					searchValue: "",
 					address: "",
-					areaRegion:"",
-					dateRange:[]
+					areaRegion: "",
+					dateRange: []
 				}, //列表接口数据
 				isNo: false,
 				dialogVisible: false,
@@ -170,12 +174,12 @@
 		},
 		methods: {
 			search() {
-				
+
 				this.getList()
 			},
 			reset() {
 				this.$refs.queryForm.resetFields()
-				this.queryParams.areaRegion=""
+				this.queryParams.areaRegion = ""
 				this.getList()
 			},
 			//列表操作栏
@@ -190,7 +194,7 @@
 					isDelect: true,
 					orgId: val.orgId
 				}
-				
+
 			},
 			changePassWord(val) {
 				this.dialogVisible = true
@@ -239,17 +243,21 @@
 			},
 			//点击导出
 			exportList() {
-				let d= new Date()
-				let str =""
-				str += d.getFullYear() +'-';//获取当前年份
-				str += d.getMonth() +1+'-';//获取当前月份(0--11)
-				str += d.getDate() +" ";
-				
+				let d = new Date()
+				let str = ""
+				str += d.getFullYear() + '-'; //获取当前年份
+				str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
+				str += d.getDate() + " ";
+				let data = {
+					orgId: getStorage("orgId")
+				}
+
 				this.download("system/organizational/export", {
-				  
-				}, `单位列表${str}.xlsx`).then(res=>{
+					...data
+				}, `单位列表${str}.xlsx`).then(res => {
 					console.log("成功");
 				})
+				
 
 			},
 			handleChange(value) {
@@ -277,8 +285,8 @@
 			},
 			getList() {
 				this.loading = true
-				this.queryParams.ancestors=localStorage.getItem("orgId")=="100"?'':localStorage.getItem("orgId")
-				
+				this.queryParams.ancestors = localStorage.getItem("orgId") == "100" ? '' : localStorage.getItem("orgId")
+
 				getOrganizational(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.data
 					setTimeout(() => {
@@ -299,10 +307,11 @@
 
 </style>
 <style scoped>
-	.ellipsis{
+	.ellipsis {
 		margin: 3px 0 0 12px;
-		
+
 	}
+
 	._input {
 		width: 200px;
 	}

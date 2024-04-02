@@ -39,7 +39,8 @@
 
 <script>
 	import {
-		getTenantName
+		getTenantName,
+		getStorage
 	} from '@/utils/auth'
 	import {
 		validateDescribe,
@@ -76,7 +77,8 @@
 						type: "array",
 						required: true,
 						validator: validateMultipleRegular,
-						trigger: 'blur'
+						trigger: 'blur',
+						regName:"人员"
 					}],
 					commentsType: [{
 						type: "array",
@@ -151,6 +153,7 @@
 			let data = {
 				pageNum: 1,
 				pageSize: 100000,
+				orgId:getStorage("orgId")
 			}
 			getOrgVisitor(data).then(res => {
 				this.visitorList = res.rows

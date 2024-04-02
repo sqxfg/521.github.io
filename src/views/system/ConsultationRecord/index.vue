@@ -171,6 +171,7 @@
 
 			getList() {
 				this.loading = true
+				this.queryParams.orgId=getStorage("orgId")
 				getConsultRecordList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total=res.total
@@ -192,6 +193,7 @@
 				let Data = {
 					pageNum: 1,
 					pageSize: 100000,
+					orgId:getStorage("orgId")
 				}
 				getOrgVisitor(Data).then(res => {
 					this.visitorList = res.rows

@@ -213,7 +213,7 @@
 
 			getList() {
 				this.loading = true
-				this.queryParams.ancestors = localStorage.getItem("orgId")
+				this.queryParams.orgId = localStorage.getItem("orgId")
 				getListUser(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total

@@ -1,5 +1,5 @@
 <template>
-	<el-dialog v-model="isShow" title="人员选择" width="50%" @closed="beforeClose" >
+	<el-dialog v-model="isShow" title="人员选择" width="50%" @closed="beforeClose" @open="beforeOpen">
 
 		<div class="orgVisitor">
 			<div class="left">
@@ -15,7 +15,7 @@
 							</el-breadcrumb-item>
 						</el-breadcrumb>
 						<div class="_personListLeft">
-							<el-tree :data="orgList" show-checkbox node-key="id" :props="defaultProps"
+							<el-tree :data="orgList"  show-checkbox node-key="id" :props="defaultProps"
 								@node-click="textClick" @check-change="checkBoxClick" ref="tree"
 								:default-checked-keys="keysArr" />
 						</div>
@@ -24,8 +24,14 @@
 						<el-input v-model="queryParams.visitorName" placeholder="搜索" clearable @input="searchVal('1')"
 							style="width: 95%;" />
 
-						
 						<div class="_personList" >
+							<el-radio-group v-model="queryParams.resource" class="_checkBox" style="align-items: normal"
+								@input="changeInputGroup">
+								<el-radio :label="item.visitorId+'-'+item.visitorName"
+									v-for="(item,index) of tableData">{{item.visitorName}}</el-radio>
+							</el-radio-group>
+						</div>
+						<div class="_personList">
 							<el-checkbox-group v-model="checkList" class="_checkBox" @change="changeGroup">
 								<el-checkbox :label="item.visitorId+'-'+item.visitorName" v-for="item of tableData">
 									{{item.visitorName}}
@@ -37,8 +43,9 @@
 			</div>
 			<div class="right">
 				<div class="right_header">
-					已选 : 您已选择<span >{{checkboxListOrg.length}}个部门;</span>
-					{{checkboxListPerson.length}}个员工
+					已选 : 您已选择<span
+						><span v-if="checkboxListOrg.length>0">{{checkboxListOrg.length}}个部门;</span><span v-if="checkboxListPerson.length>0">{{checkboxListPerson.length}}个员工</span></span>
+
 					<el-icon @click="closeBtn">
 						<Close />
 					</el-icon>
@@ -76,6 +83,9 @@
 		getOrgVisitor,
 	} from "@/api/system/orgVisitor";
 	import {
+		getStorage
+	} from "@/utils/auth"
+	import {
 		getLevelList,
 	} from "@/api/system/orgTesttask";
 	export default {
@@ -111,7 +121,7 @@
 				tableData: [],
 			}
 		},
-		props: ["showVisitor",],
+		props: ["showVisitor", "taskType", "strIds", "visitorIds"],
 		methods: {
 			changeInputGroup(e) {
 				let personLable = []
@@ -121,7 +131,6 @@
 				}
 				personLable.push(data)
 				this.checkboxListPerson = personLable
-				console.log(this.checkboxListPerson);
 			},
 			tab_click(e) {
 				this.checkboxListOrg = []
@@ -129,34 +138,46 @@
 				this.$refs.tree.setCheckedNodes([])
 				this.checkList = []
 			},
-			
+			beforeOpen() {
+				if (this.taskType == 0) {
+					this.activeName = "right"
+				} else {
+					this.activeName = "left"
+				}
+				this.keysArr = []
+			},
 			textClick(e) {
-				if (!e.isEnd) {
+				if (!e.isEnd&&!e.isDisabled) {
 					this.getLevelList(e.id, "")
 					let data = {
 						id: e.id,
 						label: e.label
 					}
 					this.breadList.push(data)
+				}else{
+					return false
 				}
 
 			},
 			checkBoxClick(e, isCheck) {
 				if (isCheck) {
-					this.checkboxListOrg.push(e)
+					e.isDisabled=true
+					if (e.isEnd) {
+						this.checkboxListPerson.push(e)
+					} else {
+						this.checkboxListOrg.push(e)
+					}
 					this.keysArr.push(e.id)
 				} else {
+					e.isDisabled=false
 					this.checkboxListOrg.forEach((item, index) => {
 						if (item.id == e.id) {
 							this.checkboxListOrg.splice(index, 1)
 							this.keysArr.splice(index, 1)
 						}
-						
+
 					})
-					
 				}
-				
-				console.log(this.checkboxListOrg.length);
 			},
 			searchVal(type) {
 				if (type == 0) {
@@ -196,18 +217,18 @@
 			},
 			beforeClose() {
 				this.$parent.showVisitor = false
-				this.queryParams.resource=""
+				this.queryParams.resource = ""
 				this.checkboxListOrg = []
 				this.checkboxListPerson = []
-				
+				if (this.taskType == '1') {
 					this.$refs.tree.setCheckedNodes([])
 					this.checkList = []
-			
-				
+				}
+
 			},
 			cancel() {
 				this.$parent.showVisitor = false
-				
+
 			},
 			closeBtn() {
 				this.checkboxListPerson = []
@@ -218,24 +239,7 @@
 				}
 			},
 			// *****************
-			submit() {
-				console.log(this.$parent,"this.$parent");
-				let PersonArr = []
-				let OrgArr = []
-				let arr = []
-				this.checkboxListPerson.forEach(item => {
-					arr.push(item.label)
-					PersonArr.push(item.id)
-				})
-				this.checkboxListOrg.forEach(item => {
-					arr.push(item.label)
-					OrgArr.push(item.id)
-				})
-				this.$parent.queryParams.followStudent = arr
-				// this.$parent.queryParams.visitorIds = PersonArr
-				// this.$parent.queryParams.strIds = OrgArr
-				this.$parent.showVisitor = false
-			},
+			submit() {				console.log(this.$parent,"this.$parent");				let PersonArr = []				let OrgArr = []				let arr = []				this.checkboxListPerson.forEach(item => {					arr.push(item.label)					PersonArr.push(item.id)				})				this.checkboxListOrg.forEach(item => {					arr.push(item.label)					OrgArr.push(item.id)				})				this.$parent.queryParams.followStudent = arr				// this.$parent.queryParams.visitorIds = PersonArr				// this.$parent.queryParams.strIds = OrgArr				this.$parent.showVisitor = false			},
 			clickBreadcrumb(item, index) {
 				let level = ""
 				if (index == 0) {
@@ -248,19 +252,22 @@
 
 			},
 			getList() {
+				this.queryParams.orgId=getStorage("orgId")
 				getOrgVisitor(this.queryParams).then(res => {
 					this.tableData = res.rows
 				})
 			},
 			getVisitorList(strId) {
+				
 				this.queryParams.strId = strId
 				getOrgVisitor(this.queryParams).then(res => {
+
 					let arr = []
 					res.rows.forEach(item => {
 						let DATA = {
 							id: item.visitorId,
 							label: item.visitorName,
-							isEnd: true
+							isEnd: true,
 						}
 						arr.push(DATA)
 					})
@@ -268,6 +275,7 @@
 				})
 			},
 			getLevelList(strId, level, type) {
+				
 				let data = {
 					"superiorsId": strId,
 					"level": level,
@@ -279,12 +287,13 @@
 						let DATA = {
 							id: item.strId,
 							label: item.strName,
+							isDisabled:false
 						}
 						arr.push(DATA)
 					})
 					this.orgList = arr
 					if (arr.length == 0 && !type) {
-						//如果组织数组为空又不是搜索调用该方法时
+						//如果组织数组为空又不是搜索调用该方法
 						this.getVisitorList(strId)
 					}
 				})

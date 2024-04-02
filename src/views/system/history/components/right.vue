@@ -37,13 +37,30 @@
 			</el-form-item>
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
-		
+			
+			<el-col :span="1.5">
+				<el-dropdown size="small">
+					<el-button type="warning" plain>
+						更多操作<el-icon class="el-icon--right">
+							<arrow-down />
+						</el-icon>
+					</el-button>
+					<template #dropdown>
+						<el-dropdown-menu>
+							<el-dropdown-item>导出报告</el-dropdown-item>
+							<el-dropdown-item>导出列表</el-dropdown-item>
+							<el-dropdown-item>导出原始数据</el-dropdown-item>
+							<el-dropdown-item>导出选项统计</el-dropdown-item>
+						</el-dropdown-menu>
+					</template>
+				</el-dropdown>
+			</el-col>
 
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
-				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id" border
+				:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
@@ -71,14 +88,15 @@
 						<div v-else-if="scope.row.taskStatus==2">
 							已完成
 						</div>
-						<div v-else>
+						<div v-else-if="scope.row.taskStatus==3">
 							已停用
 						</div>
+						<div v-else>已完成</div>
 					</template>
 				</el-table-column>
 				<el-table-column prop="status" label="报告状态" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-if="scope.row.status==0">
+						<div v-if="scope.row.orgTaskTester[0].status==0">
 							未完成
 						</div>
 						<div v-else>
@@ -88,15 +106,13 @@
 				</el-table-column>
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="addUser(scope.row.orgId,'2')">
+						<el-button size="small" type="primary" :disabled="scope.row.orgTaskTester[0].status==0"
+							link @click="lookReport(scope.row,'2')">
 							查看报告
 						</el-button>
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">测评信息
 						</el-button>
-						
 					</template>
-
-
 				</el-table-column>
 			</el-table>
 			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
@@ -105,26 +121,28 @@
 		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow"
 			ref="EvaluationInformation">
 		</EvaluationInformation>
-		
+
 	</div>
 </template>
 <script>
 	import EvaluationInformation from "./EvaluationInformation"
-	
 	import {
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
 	import {
 		getTestTask,
+		changeStatus
 	} from "@/api/system/orgTesttask";
-
+	import {
+		getStorage
+	} from "@/utils/auth"
 	export default {
 		data() {
 
 			return {
 				showSearch: true,
 				queryParams: {
-					taskType: "1",
+					taskType: "0",
 					taskRange: "",
 					pageNum: 1,
 					pageSize: 10,
@@ -133,15 +151,21 @@
 					status: "",
 					visType: "",
 					taskStatus: "",
-					searchValue: ""
+					searchValue: "",
+					orgId: getStorage("orgId")
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
+				isNo: false,
+				drawer: false, //筛选是否弹出
 				tableData: [],
-				dialogData: {}, //对话框内容
+				isShowCondition: "",
+				conditionNum: "",
 				EvaluationInformation: false,
 				searchValue: "",
 				loading: true,
+				natureList: [],
+				taskId: "",
 				detailRow: "",
 				dateRange: [], //日期筛选
 				typeNameList: ""
@@ -150,9 +174,30 @@
 		props: ["activeName"],
 		components: {
 			EvaluationInformation,
-			
 		},
 		methods: {
+			end(row) {
+				let d = new Date()
+				let str = ""
+				str += d.getFullYear() + '-'; //获取当前年份
+				str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
+				str += d.getDate() + " ";
+				str += d.getHours() + ":"
+				str += d.getMinutes() + ":"
+				str += d.getSeconds()
+				console.log(str);
+				let data = {
+					taskStatus: "4",
+					taskId: row.taskId,
+					dateEnd: str
+				}
+				this.$modal.confirm('是否提前结束此测评？').then(function() {
+					return changeStatus(data);
+				}).then(() => {
+					this.getList();
+					this.$modal.msgSuccess("提前结束成功");
+				}).catch(() => {});
+			},
 			search() {
 				if (this.createTime) {
 					this.dateRange[0] = this.createTime[0]
@@ -175,22 +220,39 @@
 			searchVal() {
 				this.getList()
 			},
-		
 			
 			
+			lookReport(row) {
+				this.$router.push({
+					path: "individualReport",
+					query: {
+						taskId: row.taskId,
+						visitorId: row.orgTaskTester[0].visId
+					}
+				})
+			},
+			addUser(row) {
+				this.$router.push({
+					path: "createEvaluation",
+					query: {
+						taskType: "0"
+					}
+				})
+
+			},
 
 			goDetail(row) {
 				this.EvaluationInformation = true
 				this.detailRow = row
 			},
-		
+			
 
 
 			getList() {
 				this.loading = true
 				getTestTask(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
-					this.total=res.total
+					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -206,8 +268,8 @@
 				orgId: localStorage.getItem("orgId")
 			}
 			getPersonneTypeList(data).then(res => {
-				this.typeNameList = res.data
-				
+				this.typeNameList = res.rows
+
 			})
 
 		}
@@ -218,6 +280,10 @@
 
 </style>
 <style scoped>
+	.ellipsis{
+		margin: 3px 0 0 12px;
+		
+	}
 	.closeBtn {
 		width: 15px;
 		height: 15px;

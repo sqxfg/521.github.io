@@ -5,7 +5,7 @@
 			<el-form-item prop="taskName">
 				<el-input v-model="queryParams.taskName" placeholder="请输入活动名称" class="_input" />
 			</el-form-item>
-		
+
 			<el-form-item prop="taskStatus">
 				<el-select placeholder="请选择活动状态" v-model="queryParams.taskStatus">
 					<el-option label="未开始" value="0" />
@@ -36,7 +36,7 @@
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
+			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id"
 				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
@@ -65,9 +65,10 @@
 						<div v-else-if="scope.row.taskStatus==2">
 							已完成
 						</div>
-						<div v-else>
+						<div v-else-if="scope.row.taskStatus==3">
 							已停用
 						</div>
+						<div v-else>已结束</div>
 					</template>
 				</el-table-column>
 				<el-table-column prop="status" label="报告状态" show-overflow-tooltip>
@@ -98,7 +99,6 @@
 								<el-dropdown-menu>
 									<el-dropdown-item @click="testDetail(scope.row)">测评信息
 									</el-dropdown-item>
-									
 								</el-dropdown-menu>
 							</template>
 						</el-dropdown>
@@ -115,30 +115,34 @@
 		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow"
 			ref="EvaluationInformation">
 		</EvaluationInformation>
+		<!-- 点击导出 -->
+
 	</div>
 </template>
 
 <script>
-	import EvaluationInformation from "./EvaluationInformation"
 	import checkDetail from "./checkDetail"
-	
+	import EvaluationInformation from "./EvaluationInformation"
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
 	import {
+		getStorage
+	} from "@/utils/auth"
+	import {
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
 	import {
-		getTestTask
+		getTestTask,
+		changeStatus,
 	} from "@/api/system/orgTesttask";
 	export default {
 		data() {
-
 			return {
 				showSearch: true,
 				queryParams: {
 					taskName: "",
-					taskType: "0",
+					taskType: "1",
 					pageNum: 1,
 					pageSize: 10,
 					orgNature: "",
@@ -146,16 +150,18 @@
 					areaCode: [],
 					taskStatus: "",
 					status: "",
-					visType: ""
+					visType: "",
+					orgId : getStorage("orgId")
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
+				isNo: false,
 				tableData: [],
 				checkDetail: false,
 				loading: true,
+				natureList: [],
 				detailRow: "",
 				dateRange: [], //日期筛选
-				Extension: false,
 				taskId: "",
 				EvaluationInformation: false,
 				typeNameList: ""
@@ -193,8 +199,10 @@
 
 
 			
+			
+			
+			
 			goReportDetail(row) {
-				console.log("row", row);
 				this.$router.push({
 					path: "reportDetail",
 					query: {
@@ -203,13 +211,20 @@
 				});
 			},
 			goDetail(row) {
-				this.checkDetail = true
+				this.$router.push({
+					path: "teamReport",
+					query: {
+						taskId: row.taskId,
+						taskName:row.taskName
+					}
+				})
 			},
+			
 			getList() {
 				this.loading = true
 				getTestTask(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
-					this.total=res.total
+					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -217,16 +232,21 @@
 			},
 		},
 		mounted() {
-
+			let array = [{key: 'apple', value: 1}, {key: 'banana', value: 2}, {key: 'orange', value: 3}];
+			let obj = array.reduce((acc, {key, value}) => {
+				console.log(acc, key,value)
+			  acc[key] = value; // 或者使用其他适当的值
+			  return acc;
+			}, {});
 			this.getList()
 			let data = {
 				typeKey: "org_members",
 				pageNum: 1,
-				pageSize: 10,
+				pageSize: 100,
 				orgId: localStorage.getItem("orgId")
 			}
 			getPersonneTypeList(data).then(res => {
-				this.typeNameList = res.data
+				this.typeNameList = res.rows
 				setTimeout(() => {
 					this.loading = false
 				}, 800)

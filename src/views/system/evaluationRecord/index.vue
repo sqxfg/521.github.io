@@ -156,6 +156,7 @@
 			},
 			getList() {
 				this.loading = true
+				this.queryParams.orgId=getStorage("orgId")
 				getCommentsList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total=res.total

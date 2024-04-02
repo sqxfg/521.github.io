@@ -167,7 +167,7 @@
 
 			getList() {
 				this.loading = true
-				this.queryParams.ancestors=localStorage.getItem("orgId")
+				this.queryParams.orgId=localStorage.getItem("orgId")
 				getOrgRole(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total

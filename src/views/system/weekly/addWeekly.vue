@@ -12,10 +12,9 @@
 					<el-option :label="item" :value="item" v-for="(item,index) of 5" :key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item label="※所属组织 :" prop="strId">
-				<el-select placeholder="请选择所属组织" v-model="queryParams.strId" filterable>
-					<el-option :label="item.orgName" :value="item.orgId" v-for="(item,index) of orgTree" :key="index" />
-				</el-select>
+			<el-form-item label="※所属组织 :" prop="StrId">
+				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
+					clearable   placeholder="请选择所属组织" v-model="queryParams.StrId"></el-cascader>
 			</el-form-item>
 			<UniversalTitle :Title="'周报内容'"></UniversalTitle>
 			<el-form-item prop="educational" label="特别关注对象 : ">
@@ -64,9 +63,10 @@
 		validateSelectRegular,
 	} from "@/utils/reg.js"
 	import checkVisitor from "./components/checkVisitor"
+	
 	import {
-		getOrgTree
-	} from "@/api/system/orgAnizational";
+		getStructure,
+	} from "@/api/system/structure";
 	import {
 		addSummaryReport
 	} from "@/api/system/psychologicalWork";
@@ -85,6 +85,7 @@
 					reportType:"0",
 					orgId:"",
 					strId:"",
+					StrId:"",
 					followStudent:"",
 					studentTrends:"",
 					psychologyAdvice:"",
@@ -94,6 +95,7 @@
 				}, //列表接口数据
 				weekNumber: "",
 				showVisitor: false,
+				treeList:[],
 				rules: {
 					code: [{
 						required: true,
@@ -101,7 +103,7 @@
 						trigger: 'blur',
 						regName:"编号"
 					}],
-					strId: [{
+					StrId: [{
 						required: true,
 						validator: validateSelectRegular,
 						trigger: 'blur',
@@ -168,6 +170,7 @@
 						}else{
 							this.queryParams.followStudent=this.queryParams.followStudent.join(",")
 						}
+						this.formVal.strId=this.formVal.StrId.slice(-1).join(",")
 						this.queryParams.reportCode=this.weekNumber+"-"+this.queryParams.code
 						addSummaryReport(this.queryParams).then(res => {
 							if (res.code == "200") {
@@ -185,8 +188,10 @@
 		},
 
 		mounted() {
-			getOrgTree(localStorage.getItem("orgId")).then(res => {
-				this.orgTree = res.data
+			let data = {}
+			data.orgId = getStorage("orgId")
+			getStructure(getStorage("orgId")).then(res => {
+				this.treeList = res.data
 			})
 			this.weekNumber = new Date().getFullYear() + "-" + parseInt(new Date().getMonth() + 1)
 		}

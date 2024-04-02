@@ -258,7 +258,7 @@
 						user.userName = this.formVal.userName
 						user.nickName = this.formVal.nickName
 						user.phonenumber = this.formVal.phonenumber
-						user.roleIds = [localStorage.getItem("roleId")]
+						user.roleIds = [localStorage.getItem("roleIds")]
 						this.formVal.tenantName = getTenantName()
 						this.formVal.user = user
 						this.formVal.parentId=this.formVal.ParentId.slice(-1).join(",")
@@ -316,6 +316,7 @@
 						this.formVal.stage = ""
 					}
 				})
+				this.getDatas()
 				this.getRow(this.row)
 			},
 			getRow(val) {
@@ -340,6 +341,24 @@
 					}
 				})
 
+			},
+			getDatas() {
+			
+			
+				//教育阶段
+				getData("org_stage").then(res => {
+					this.stageList = res.data
+				})
+				//学制
+				getData("org_educational").then(res => {
+					this.educationalList = res.data
+			
+				})
+			
+				//上级组织
+				getOrgTree(localStorage.getItem("orgId")).then(res => {
+					this.orgTree = res.data
+				})
 			}
 
 		},
@@ -349,25 +368,7 @@
 			},
 
 		},
-		mounted() {
-
-
-			//教育阶段
-			getData("org_stage").then(res => {
-				this.stageList = res.data
-			})
-			//学制
-			getData("org_educational").then(res => {
-				this.educationalList = res.data
-
-			})
-
-			//上级组织
-			getOrgTree(localStorage.getItem("orgId")).then(res => {
-				console.log(res.data, "res.data");
-				this.orgTree = res.data
-			})
-		}
+		
 	}
 </script>
 

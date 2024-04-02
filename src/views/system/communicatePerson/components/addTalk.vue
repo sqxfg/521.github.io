@@ -6,12 +6,12 @@
 			<el-form label-width="120px" class="queryForm" :model="queryParams" ref="formVal" :rules="rules">
 				<el-form-item prop="StrId" label="※所属组织 : ">
 					<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
-						clearable   placeholder="请选择所属组织" v-model="queryParams.StrId"></el-cascader>
+						clearable  class="_inputWidth" placeholder="请选择所属组织" v-model="queryParams.StrId"></el-cascader>
 				</el-form-item>
 				<el-form-item prop="visId" label="※姓名 :">
 					<el-select class="_inputWidth" placeholder="请选择姓名" v-model="queryParams.visId" filterable @change="changeName"
 						>
-						<el-option :label="item.label" :value="item.value" v-for="(item,index) of personList"
+						<el-option :label="item.label" :value="item.value" v-for="(item,index) of personList" 
 							:key="index" />
 					</el-select>
 				</el-form-item>
@@ -145,7 +145,7 @@
 					orgId: getStorage("orgId"),
 					uploadFile: []
 				},
-				treeList: "",
+				treeList: [],
 				sexList: "",
 				action: import.meta.env.VITE_APP_BASE_API + "/file/upload",
 				fileList: [],

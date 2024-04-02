@@ -1,16 +1,16 @@
 <template>
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="测评信息" direction="rtl" size="100%"
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="测评信息" direction="rtl" size="100%" @open="open"
 		@closed="beforeClose" class="_bodyContent">
 		<div>
 			<UniversalTitle :Title="'测评信息'"></UniversalTitle>
 			<el-form label-width="130px" class="_everyForm" label-position="left">
 				<el-form-item label="测评类型 :">
-					{{detailRow.taskType=='0'?'团体测评':'个体测评'}}
+					{{detailRow.taskType=='1'?'团体测评':'个体测评'}}
 				</el-form-item>
-				<el-form-item label="测评名称 :" v-if="detailRow.taskType=='0'">
+				<el-form-item label="测评名称 :" v-if="detailRow.taskType=='1'">
 					{{detailRow.taskName}}
 				</el-form-item>
-				<el-form-item label="测评群体 :" v-if="detailRow.taskGroup==0">
+				<el-form-item label="测评群体 :" v-if="detailRow.taskGroup==0&&detailRow.taskType=='1'">
 					<div v-for="(p,index) of groupList">
 						<span v-if="p.dictValue==detailRow.taskGroup">{{p.dictLabel}}</span>
 					</div>
@@ -23,20 +23,26 @@
 						自定义模板
 					</div>
 				</el-form-item>
+				<el-form-item label="测评活动时间 :" >
+					<div >
+						{{detailRow.dateStart}}-{{detailRow.dateEnd}}
+					</div>
+					
+				</el-form-item>
 				<el-form-item label="选择量表 :">
 					{{detailRow.scaleName}}
 				</el-form-item>
-				<el-form-item label="报告自动推送 :">
+				<!-- <el-form-item label="报告自动推送 :">
 					没写
-				</el-form-item>
+				</el-form-item> -->
 				<el-form-item label="咨询师 :">
 					{{detailRow.contactName}}
 				</el-form-item>
-				<el-form-item label="人员类型 :" v-if="detailRow.visType==1">
-					还没写
+				<el-form-item label="人员类型 :" v-if="detailRow.taskGroup!=2">
+					{{detailRow.visType}}
 				</el-form-item>
-				<el-form-item label="下属企业 :" v-if="detailRow.visType==1">
-					没写
+				<el-form-item label="下属企业 :" v-if="detailRow.taskGroup==1">
+					<!-- orgIds -->
 					<div>
 						<div class="_img">图片</div>
 						<div>
@@ -48,7 +54,12 @@
 					</div>
 				</el-form-item>
 				<el-form-item label="测评对象 :">
-					{{detailRow.taskRange}}
+					<div class="_personList" >
+						<el-tooltip class="item" effect="dark" :content="detailRow.taskRange"
+							placement="top-start">
+							{{detailRow.taskRange}}&nbsp;
+						</el-tooltip>
+					</div>
 				</el-form-item>
 				<el-form-item label="测评二维码 :" v-if="detailRow.taskGroup==2">
 					没写
@@ -60,7 +71,7 @@
 			<UniversalTitle :Title="'设置信息'"></UniversalTitle>
 			<el-form label-width="130px" class="_everyForm" label-position="left">
 				<el-form-item label="本次测评客服 :">
-					{{customerService}}
+					{{Service}}
 					<el-button size="small" type="primary" link @click="setUp">设置
 					</el-button>
 				</el-form-item>
@@ -77,7 +88,7 @@
 				<template #header>
 					<span class="_title">设置</span>
 				</template>
-				<el-input v-model="customerService" placeholder="请设置本次服务电话" class="_input" />
+				<el-input v-model="customerService" type="number" placeholder="请设置本次服务电话" class="_input" />
 				<div class="_btns">
 					<el-button type="primary" @click="cancel" class=" cancel">取消</el-button>
 					<el-button type="primary" @click="submitForm">确定</el-button>
@@ -106,6 +117,7 @@
 				consultation: true,
 				isSet: false,
 				customerService: "",
+				Service:"",
 				groupList:"",
 			}
 		},
@@ -114,6 +126,11 @@
 		},
 		props: ["EvaluationInformation", "detailRow"],
 		methods: {
+			open(){
+				this.scaleIntroduce=this.detailRow.scaleIntroduce=='0'?true:false
+				this.consultation=this.detailRow.consultation=='0'?true:false
+				console.log(this.detailRow,"?");
+			},
 			//是否开启在线咨询
 			changeOnLine(e){
 				let data = {
@@ -131,13 +148,13 @@
 				this.change(data)
 			},
 			change(data,isSet){
-				
 				changeStatus(data).then(res => {
 					if (res.code == "200") {
 						this.$message({
 							message: `设置成功`,
 							type: 'success'
 						});
+						this.Service=this.customerService
 						if(isSet){
 							this.isSet=false
 						}
@@ -159,6 +176,7 @@
 			},
 			beforeClose() {
 				this.$parent.EvaluationInformation = false
+				this.$parent.getList() 
 			},
 		},
 		watch: {
@@ -178,6 +196,12 @@
 	}
 </script>
 <style scoped>
+	._personList {
+		width: 300px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
 	._btns {
 		margin-top: 20px;
 	}

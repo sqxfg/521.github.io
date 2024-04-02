@@ -83,6 +83,9 @@
 		getOrgVisitor,
 	} from "@/api/system/orgVisitor";
 	import {
+		getStorage
+	} from "@/utils/auth"
+	import {
 		getLevelList,
 	} from "@/api/system/orgTesttask";
 	export default {
@@ -267,6 +270,7 @@
 
 			},
 			getList() {
+				this.queryParams.orgId=getStorage("orgId")
 				getOrgVisitor(this.queryParams).then(res => {
 					this.tableData = res.rows
 				})
