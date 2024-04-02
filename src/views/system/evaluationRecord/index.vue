@@ -7,10 +7,8 @@
 				<el-input v-model="queryParams.searchValue" placeholder="请输入人员账号/姓名" />
 			</el-form-item>
 			<el-form-item prop="strId">
-				<el-select placeholder="请选择所属组织" v-model="queryParams.strId" filterable>
-					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
-						:key="index" />
-				</el-select>
+				<el-cascader :options="structureTreeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
+					clearable   placeholder="请选择所属组织" v-model="queryParams.strId"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="sex">
 				<el-select placeholder="请选择性别" v-model="queryParams.sex">
@@ -93,6 +91,7 @@
 	} from "@/api/dictionaryTable";
 	import {
 		getStructureTree,
+		getStructure
 	} from "@/api/system/structure";
 	import {
 		getCommentsList
@@ -113,6 +112,7 @@
 				}, //列表接口数据
 				total: 0, //列表条数
 				tableData: [],
+				structureTreeList:[],
 				sexList: "",
 				treeList: "",
 				loading: true,
@@ -127,6 +127,9 @@
 		},
 		methods: {
 			search() {
+				if(this.queryParams.strId){
+					this.queryParams.strId=this.queryParams.strId.slice(-1).join(",")
+				}
 				this.getList()
 			},
 			reset() {
@@ -157,6 +160,7 @@
 			getList() {
 				this.loading = true
 				this.queryParams.orgId=getStorage("orgId")
+				
 				getCommentsList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total=res.total
@@ -170,6 +174,9 @@
 				data.orgId = getStorage("orgId")
 				getStructureTree(getStorage("orgId")).then(res => {
 					this.treeList = res.data
+				})
+				getStructure(getStorage("orgId")).then(res => {
+					this.structureTreeList = res.data
 				})
 				//性别
 				getData("sys_user_sex").then(res => {

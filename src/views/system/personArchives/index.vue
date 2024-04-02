@@ -7,10 +7,8 @@
 			</el-form-item>
 
 			<el-form-item prop="strId">
-				<el-select placeholder="请选择所属组织" v-model="queryParams.strId" filterable>
-					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
-						:key="index" />
-				</el-select>
+				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
+					clearable placeholder="请选择所属组织" v-model="queryParams.strId"></el-cascader>
 			</el-form-item>
 
 			<el-form-item prop="status">
@@ -65,7 +63,7 @@
 
 				<el-table-column prop="strId" label="所属组织" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-for="(item ,index) in treeList">
+						<div v-for="(item ,index) in strTreeList">
 							<div v-if="item.strId==scope.row.strId">
 								{{item.strName}}
 							</div>
@@ -173,6 +171,7 @@
 	} from "@/api/system/orgVisitor";
 	import {
 		getStructureTree,
+		getStructure
 	} from "@/api/system/structure";
 	import {
 		getStorage
@@ -210,7 +209,8 @@
 				tableData: [],
 				total: 0, //列表条数
 				tableCheckedVal: [],
-				treeList: "",
+				treeList: [],
+				strTreeList: "",
 				isShow: false,
 				showPerson: false, //是否展开选中的人
 				btnType: '',
@@ -336,7 +336,9 @@
 			},
 			// ***********************************//
 			search() {
-
+				if (this.queryParams.strId) {
+					this.queryParams.strId = this.queryParams.strId.slice(-1).join(",")
+				}
 				this.getList()
 			},
 			reset() {
@@ -405,6 +407,9 @@
 				let data = {}
 				data.orgId = getStorage("orgId")
 				getStructureTree(getStorage("orgId")).then(res => {
+					this.strTreeList = res.data
+				})
+				getStructure(getStorage("orgId")).then(res => {
 					this.treeList = res.data
 				})
 			}

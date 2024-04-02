@@ -12,10 +12,8 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="strId">
-				<el-select placeholder="请选择所属组织" v-model="queryParams.strId" filterable>
-					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of strTreeList"
-						:key="index" />
-				</el-select>
+				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
+					clearable   placeholder="请选择所属组织" v-model="queryParams.strId"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="dateRange">
 				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
@@ -180,13 +178,14 @@
 				isNo: false,
 				dialogVisible: false,
 				tableData: [],
+				structureTreeList:[],
 				rightDrawer: false,
 				moveUserShow: false,
 				dialogData: {}, //对话框内容
 				total: 0, //列表条数
 				tableCheckedVal: [],
 				type: "", //编辑还是添加
-				treeList: "",
+				treeList: [],
 				strTreeList:'',
 				row: "",
 				loading: true,
@@ -245,7 +244,9 @@
 				}
 			},
 			search() {
-				
+				if(this.queryParams.strId){
+					this.queryParams.strId=this.queryParams.strId.slice(-1).join(",")
+				}
 				this.getList()
 			},
 			reset() {
