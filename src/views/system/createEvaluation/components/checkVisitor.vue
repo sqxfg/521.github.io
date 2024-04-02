@@ -15,9 +15,14 @@
 							</el-breadcrumb-item>
 						</el-breadcrumb>
 						<div class="_personListLeft">
-							<el-tree :data="orgList"  show-checkbox node-key="id" :props="defaultProps"
+							<el-tree :data="orgList" show-checkbox node-key="id" :props="defaultProps"
 								@node-click="textClick" @check-change="checkBoxClick" ref="tree"
-								:default-checked-keys="keysArr" />
+								:default-checked-keys="keysArr">
+								<template #default="{ node, data }">
+									<el-button size="default" type="primary" link >{{ node.label }}
+									</el-button>
+								</template>
+							</el-tree>
 						</div>
 					</el-tab-pane>
 					<el-tab-pane label="按人员选择" name="right">
@@ -43,8 +48,9 @@
 			</div>
 			<div class="right">
 				<div class="right_header">
-					已选 : 您已选择<span
-						v-if="taskType==1"><span v-if="checkboxListOrg.length>0">{{checkboxListOrg.length}}个部门;</span><span v-if="checkboxListPerson.length>0">{{checkboxListPerson.length}}个员工</span></span>
+					已选 : 您已选择<span v-if="taskType==1"><span
+							v-if="checkboxListOrg.length>0">{{checkboxListOrg.length}}个部门;</span><span
+							v-if="checkboxListPerson.length>0">{{checkboxListPerson.length}}个员工</span></span>
 
 					<el-icon @click="closeBtn">
 						<Close />
@@ -147,21 +153,21 @@
 				this.keysArr = []
 			},
 			textClick(e) {
-				if (!e.isEnd&&!e.isDisabled) {
+				if (!e.isEnd && !e.isDisabled) {
 					this.getLevelList(e.id, "")
 					let data = {
 						id: e.id,
 						label: e.label
 					}
 					this.breadList.push(data)
-				}else{
+				} else {
 					return false
 				}
 
 			},
 			checkBoxClick(e, isCheck) {
 				if (isCheck) {
-					e.isDisabled=true
+					e.isDisabled = true
 					if (e.isEnd) {
 						this.checkboxListPerson.push(e)
 					} else {
@@ -169,7 +175,7 @@
 					}
 					this.keysArr.push(e.id)
 				} else {
-					e.isDisabled=false
+					e.isDisabled = false
 					this.checkboxListOrg.forEach((item, index) => {
 						if (item.id == e.id) {
 							this.checkboxListOrg.splice(index, 1)
@@ -270,13 +276,13 @@
 
 			},
 			getList() {
-				this.queryParams.orgId=getStorage("orgId")
+				this.queryParams.orgId = getStorage("orgId")
 				getOrgVisitor(this.queryParams).then(res => {
 					this.tableData = res.rows
 				})
 			},
 			getVisitorList(strId) {
-				
+
 				this.queryParams.strId = strId
 				getOrgVisitor(this.queryParams).then(res => {
 
@@ -293,7 +299,7 @@
 				})
 			},
 			getLevelList(strId, level, type) {
-				
+
 				let data = {
 					"superiorsId": strId,
 					"level": level,
@@ -305,7 +311,7 @@
 						let DATA = {
 							id: item.strId,
 							label: item.strName,
-							isDisabled:false
+							isDisabled: false
 						}
 						arr.push(DATA)
 					})

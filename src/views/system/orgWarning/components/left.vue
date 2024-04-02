@@ -55,7 +55,7 @@
 				<el-table-column prop="untreatedNum" label="未处理" show-overflow-tooltip />
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="goWarningName(scope.row.taskId)">
+						<el-button size="small" type="primary" link @click="goWarningName(scope.row)">
 							预警名单
 						</el-button>
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">团体报告
@@ -154,11 +154,12 @@
 			changeExtension(val) {
 				this.Extension = true
 			},
-			goWarningName(taskId) {
+			goWarningName(row) {
 				this.$router.push({
 					path: "warningName",
 					query:{
-						taskId:taskId,
+						taskId:row.taskId,
+						taskStatus:row.taskStatus
 					}
 				});
 			},

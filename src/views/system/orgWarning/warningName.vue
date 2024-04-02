@@ -5,7 +5,7 @@
 				<el-button class="" type="primary" plain @click="back()">返回</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-button class="" type="primary" plain @click="AgainTest()">再次测评</el-button>
+				<el-button class="" :disabled="taskStatus!='2'||taskStatus!='4'" type="primary" plain @click="AgainTest()">再次测评</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="" type="warning" plain @click="exportWarningName()">导出预警名单</el-button>
@@ -146,7 +146,8 @@
 				warningProcessing: false,
 				type: "",
 				AgainReferralType: "",
-				tableCheckedVal: []
+				tableCheckedVal: [],
+				taskStatus:""
 			};
 		},
 		components: {
@@ -260,6 +261,7 @@
 
 		},
 		mounted() {
+			this.taskStatus=this.$route.query.taskStatus
 			this.getList()
 			//性别
 			getData("sys_user_sex").then(res => {
