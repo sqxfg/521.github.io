@@ -38,20 +38,16 @@ const usePermissionStore = defineStore(
 	    this.pageSidebarRouters = routes
 	  },
 	  getRoutersParamFun(roles){
-		 // return new Promise(resolve => {
+		  //return new Promise(resolve => {
 		    // 向后端请求路由数据
 			if(roles.menuId){
 				getRoutersParam(roles).then(res => {
-					if(!getMenuStatus("MenuStatus")){
+					/* if(!getMenuStatus("MenuStatus")){
 						//location.reload()
-						setTimeout("window.location.reload()")
-					} 
+						//setTimeout("window.location.reload()",500)
+					} */
 					setMenuRoute('menuRoute',res.data)
-					if(res.data && res.data.length){
-						setMenuStatus('MenuStatus', true)
-					}else{
-						setMenuStatus('MenuStatus', false)
-					}
+					
 				  const sdata = JSON.parse(JSON.stringify(res.data))
 				  const rdata = JSON.parse(JSON.stringify(res.data))
 				  const defaultData = JSON.parse(JSON.stringify(res.data))
@@ -59,7 +55,12 @@ const usePermissionStore = defineStore(
 				  const defaultRoutes = filterAsyncRouter(defaultData)
 				  this.setPageSidebarRouters(pageSidebarRouters)
 				  this.pageSidebarRouters=JSON.parse(getMenuRoute("menuRoute"))
-				  
+				  if(res.data && res.data.length){
+				  	setMenuStatus('MenuStatus', true)
+				  }else{
+				  	setMenuStatus('MenuStatus', false)
+				  }
+				  console.log(getMenuStatus('MenuStatus'),"77777")
 			  })
 		  }else{
 		  	setMenuStatus('MenuStatus', false)
@@ -71,45 +72,45 @@ const usePermissionStore = defineStore(
         return new Promise(resolve => {
           // 向后端请求路由数据
           getRouters(roles).then(res => {
-            const sdata = JSON.parse(JSON.stringify(res.data))
-            const rdata = JSON.parse(JSON.stringify(res.data))
-            const defaultData = JSON.parse(JSON.stringify(res.data))
-            const sidebarRoutes = filterAsyncRouter(sdata)
-			sidebarRoutes.forEach((item,index)=>{
-				if(item.children&&item.children.length){
-					item.children.forEach((el,i)=>{
-						
-						if(i==0){
-							item.redirect='/'+el.path;
-						}
-						if(el.path.indexOf('http://') !== -1 || el.path.indexOf('https://')  !== -1){
-							el.pathTo=el.path;
-						}else{
-							el.pathTo=item.path+'/'+el.path;
-							
-						}
-						if(el.children&&el.children.length){
-							el.children.forEach((elc,ic)=>{
-								if(elc.path.indexOf('http://') !== -1 || elc.path.indexOf('https://') !== -1){
-									elc.pathTo=elc.path;
-								}else{
-									elc.pathTo=item.path+'/'+el.path+'/'+elc.path;
-									
-								}
-							})
-							el.pathTo=item.path+'/'+el.path+'/'+el.children[0].path;
-						}
-					})
-				}
-			})
-            const rewriteRoutes = filterAsyncRouter(rdata, false, true)
-            const defaultRoutes = filterAsyncRouter(defaultData)
-            const asyncRoutes = filterDynamicRoutes(dynamicRoutes)
-            asyncRoutes.forEach(route => { router.addRoute(route) })
-            this.setRoutes(rewriteRoutes)
-            this.setSidebarRouters(constantRoutes.concat(sidebarRoutes))
-            this.setDefaultRoutes(sidebarRoutes)
-            this.setTopbarRoutes(defaultRoutes)
+          const sdata = JSON.parse(JSON.stringify(res.data))
+          const rdata = JSON.parse(JSON.stringify(res.data))
+          const defaultData = JSON.parse(JSON.stringify(res.data))
+          const sidebarRoutes = filterAsyncRouter(sdata)
+          sdata.forEach((item,index)=>{
+          	if(item.children&&item.children.length){
+          		item.children.forEach((el,i)=>{
+          			
+          			if(i==0){
+          				item.redirect='/'+el.path;
+          			}
+          			if(el.path.indexOf('http://') !== -1 || el.path.indexOf('https://')  !== -1){
+          				el.pathTo=el.path;
+          			}else{
+          				el.pathTo=item.path+'/'+el.path;
+          				
+          			}
+          			if(el.children&&el.children.length){
+          				el.children.forEach((elc,ic)=>{
+          					if(elc.path.indexOf('http://') !== -1 || elc.path.indexOf('https://') !== -1){
+          						elc.pathTo=elc.path;
+          					}else{
+          						elc.pathTo=item.path+'/'+el.path+'/'+elc.path;
+          						
+          					}
+          				})
+          				el.pathTo=item.path+'/'+el.path+'/'+el.children[0].path;
+          			}
+          		})
+          	}
+          }) 
+          const rewriteRoutes = filterAsyncRouter(rdata, false, true)
+          const defaultRoutes = filterAsyncRouter(defaultData)
+          const asyncRoutes = filterDynamicRoutes(dynamicRoutes)
+          asyncRoutes.forEach(route => { router.addRoute(route) })
+		  this.setRoutes(rewriteRoutes)
+		  this.setSidebarRouters(constantRoutes.concat(sidebarRoutes))
+		  this.setDefaultRoutes(sidebarRoutes)
+		  this.setTopbarRoutes(defaultRoutes)
             resolve(rewriteRoutes)
           })
         })
