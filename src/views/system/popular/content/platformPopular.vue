@@ -13,8 +13,8 @@
 			</el-form-item>
 			<el-form-item prop="labelId" >
 				<el-select v-model="queryParams.labelId"  placeholder="请选择标签">
-					<el-option v-for="item in labelList" :key="item.labelId" :label="item.name"
-						:value="item.labelId" />
+					<el-option v-for="item in labelList" :key="item.id" :label="item.name"
+						:value="item.id" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="pickerVal">
