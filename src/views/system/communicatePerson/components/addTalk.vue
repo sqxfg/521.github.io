@@ -6,7 +6,7 @@
 			<el-form label-width="120px" class="queryForm" :model="queryParams" ref="formVal" :rules="rules">
 				<el-form-item prop="StrId" label="※所属组织 : ">
 					<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
-						clearable  class="_inputWidth" placeholder="请选择所属组织" v-model="queryParams.StrId"></el-cascader>
+						clearable  class="_inputWidth" placeholder="请选择所属组织" v-model="queryParams.StrId" @change="changeStr"></el-cascader>
 				</el-form-item>
 				<el-form-item prop="visId" label="※姓名 :">
 					<el-select class="_inputWidth" placeholder="请选择姓名" v-model="queryParams.visId" filterable @change="changeName"
@@ -202,7 +202,11 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
-						this.queryParams.strId=this.queryParams.StrId.slice(-1).join(",")
+						if(Array.isArray(this.queryParams.StrId)){
+							this.queryParams.strId=this.queryParams.StrId.slice(-1).join(",")
+						}else{
+							this.queryParams.strId=this.queryParams.StrId
+						}
 						let talkContent = this.queryParams.communicateText.replace(/<[^>]*>/g, '') //去标签
 							.replace(/&nbsp;/gi, '') //去nbsp
 							.replace(/\s+/g, '') //去空格
@@ -268,6 +272,7 @@
 				}
 			},
 			beforeClose() {
+				this.$refs['formVal'].resetFields();
 				this.$parent.addTalk = false
 				this.$parent.getList()
 			},
@@ -278,7 +283,7 @@
 
 				let data = {}
 				data.orgId = getStorage("orgId")
-				getStructure(getStorage("orgId")).then(res => {
+				getStructure(data).then(res => {
 					this.treeList = res.data
 				})
 				//性别
@@ -296,15 +301,17 @@
 				})
 			},
 			changeStr(e) {
+				let id=e.slice(-1).join(",")
 				this.queryParams.visId=""
 				this.queryParams.sex=""
-				this.getPerson(e)
+				this.getPerson(id)
 			},
 			getPerson(strId) {
 				let visData = {
 					strId: strId,
 					pageNum: 1,
-					pageSize: 10,
+					pageSize: 1000,
+					orgId:getStorage("orgId"),
 				}
 				getOrgVisitor(visData).then(res => {
 					this.visitorList=res.rows

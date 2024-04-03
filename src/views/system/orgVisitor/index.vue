@@ -434,7 +434,7 @@
 			getTree() {
 				let data = {}
 				data.orgId = getStorage("orgId")
-				getStructure(getStorage("orgId")).then(res => {
+				getStructure(data).then(res => {
 					this.treeList = res.data
 				})
 				getStructureTree(getStorage("orgId")).then(res => {

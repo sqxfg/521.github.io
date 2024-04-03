@@ -231,7 +231,11 @@
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
 						this.formVal.orgId = localStorage.getItem("orgId")
-						this.formVal.strId=this.formVal.StrId.slice(-1).join(",")
+						if(Array.isArray(this.formVal.StrId)){
+							this.formVal.strId=this.formVal.StrId.slice(-1).join(",")
+						}else{
+							this.formVal.strId=this.formVal.StrId
+						}
 						if (this.type == 1) {
 							editorgVisitor(this.formVal).then(res => {
 								if (res.code == "200") {

@@ -2,7 +2,7 @@
 
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" @open="openDrawer">
 		<template #header>
-			<span class="_title">{{type==0||type=='2'?'添加组织':'编辑类型'}}</span>
+			<span class="_title">{{type==0||type=='2'?'添加组织':'编辑'}}</span>
 		</template>
 		<el-form v-if="type=='3'" label-width="120px" class="_addInputs" :model="formVal" ref="formVal">
 			<el-form-item label="字段名称">
@@ -26,7 +26,7 @@
 			</div>
 		</el-form>
 		<el-form v-else label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-			<el-form-item prop="SuperiorsId" label="※上级组织 : ">
+			<el-form-item prop="SuperiorsId" label="※上级组织 : " v-if="formVal.superiorsId!='0'">
 				<el-cascader
 				    :options="treeList"
 				    :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
@@ -194,7 +194,11 @@
 						}else{
 							this.formVal.upgrade="0"
 						}
-						this.formVal.superiorsId=this.formVal.SuperiorsId.slice(-1).join(",")
+						if(Array.isArray(this.formVal.SuperiorsId)){
+							this.formVal.superiorsId=this.formVal.SuperiorsId.slice(-1).join(",")
+						}else{
+							this.formVal.superiorsId=this.formVal.SuperiorsId
+						}
 						if (this.type == 0 || this.type == 2) {
 							
 							structure(this.formVal).then(res => {

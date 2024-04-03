@@ -247,6 +247,7 @@
 			// 添加/编辑框
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
+					console.log(this.formVal.ParentId,Array.isArray(this.formVal.ParentId) ,"？？");
 					if (valid) {
 						this.formVal.areaCode = this.formVal.AreaCode.join("-")
 						if (this.formVal.isOpen) {
@@ -261,7 +262,11 @@
 						user.roleIds = [localStorage.getItem("roleIds")]
 						this.formVal.tenantName = getTenantName()
 						this.formVal.user = user
-						this.formVal.parentId=this.formVal.ParentId.slice(-1).join(",")
+						if(Array.isArray(this.formVal.ParentId)){
+							this.formVal.parentId=this.formVal.ParentId.slice(-1).join(",")
+						}else{
+							this.formVal.parentId=this.formVal.ParentId
+						}
 						if (this.type == 1) {
 							if (this.formVal.ContracrDate.length > 1) {
 								this.formVal.contractPeriod = this.formVal.ContracrDate[0] + "~" + this.formVal

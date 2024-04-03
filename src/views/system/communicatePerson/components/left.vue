@@ -5,11 +5,12 @@
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="请输入上报人/谈话对象" class="_input" />
 			</el-form-item>
-			<!-- <el-form-item prop="createTime">
-				<el-date-picker v-model="createTime" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right"
-					placeholder="请选择上报时间">
+			<el-form-item prop="dateRange">
+				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD"
+					value-format="YYYY-MM-DD" range-separator="至" start-placeholder="上报时间" end-placeholder="上报时间"
+					align="right" >
 				</el-date-picker>
-			</el-form-item> -->
+			</el-form-item>
 			<el-form-item prop="communicateDate">
 				<el-date-picker v-model="queryParams.communicateDate" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
 					align="right" placeholder="请选择谈话时间">
@@ -101,7 +102,8 @@
 					pageNum: 1,
 					pageSize: 10,
 					communicateDate: "",
-					mentalityStatus: ""
+					mentalityStatus: "",
+					dateRange:""
 				}, //列表接口数据
 				total: 0, //列表条数
 				tableData: [],
@@ -165,7 +167,7 @@
 				this.loading = true
 				this.queryParams.tenantName = getTenantName()
 				this.queryParams.orgId = getStorage("orgId")
-				getCommunicateList(this.queryParams).then(res => {
+				getCommunicateList(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
 					setTimeout(() => {

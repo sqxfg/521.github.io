@@ -409,7 +409,7 @@
 				getStructureTree(getStorage("orgId")).then(res => {
 					this.strTreeList = res.data
 				})
-				getStructure(getStorage("orgId")).then(res => {
+				getStructure(data).then(res => {
 					this.treeList = res.data
 				})
 			}

@@ -49,7 +49,8 @@
 <script>
 	import {
 		getStorage,
-		setStorage
+		setStorage,
+		getTenantName
 	} from '@/utils/auth'
 	import {
 		validateUserName,
@@ -59,9 +60,7 @@
 		validateCounselorIntroduce,
 		validateDataPower
 	} from "@/utils/reg.js"
-	import {
-		getTenantName
-	} from '@/utils/auth'
+	
 	import {
 		getStructure,
 	} from "@/api/system/structure";
@@ -159,7 +158,6 @@
 				} else {
 					this.isIntroduce = false
 				}
-				console.log(obj,"???");
 				obj.forEach(item => {
 					if (item.paging == 0) {
 						this.isAttendantId = true
@@ -322,7 +320,10 @@
 
 		},
 		mounted() {
-			getStructure().then(res => {
+			let data={
+				orgId:getStorage("orgId")
+			}
+			getStructure(data).then(res => {
 				this.tableData = res.data
 				this.change(this.tableData)
 			})

@@ -175,7 +175,7 @@
 				getStructureTree(getStorage("orgId")).then(res => {
 					this.treeList = res.data
 				})
-				getStructure(getStorage("orgId")).then(res => {
+				getStructure(data).then(res => {
 					this.structureTreeList = res.data
 				})
 				//性别
