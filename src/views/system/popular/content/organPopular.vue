@@ -588,12 +588,12 @@
 	/* 获取量表标签 */
 	const getLabelLists=()=>{
 		let orgId=getStorage("orgId")
-		/* getLabelList(orgId).then(res=>{
+		 getLabelList(orgId).then(res=>{
 			labelList.value=res.rows;
-		}) */
-		popularSelectLabelList(orgId).then(res=>{
+		}) 
+		/* popularSelectLabelList(orgId).then(res=>{
 			labelList.value=res.data;
-		})
+		}) */
 	}
 	getList()
 	getLabelLists()

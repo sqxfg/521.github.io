@@ -257,9 +257,12 @@
 	/* 获取量表标签 */
 	const getLabelLists=()=>{
 		let orgId=getStorage("orgId")
-		popularSelectLabelList(orgId).then(res=>{
+		getLabelList(orgId).then(res=>{
+			labelList.value=res.rows;
+		}) 
+		/* popularSelectLabelList(orgId).then(res=>{
 			labelList.value=res.data;
-		})
+		}) */
 	}
 	getLabelLists()
 	getList()
