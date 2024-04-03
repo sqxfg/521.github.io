@@ -1,6 +1,7 @@
 <template>
 
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" @open="openDrawer">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
+		@open="openDrawer">
 		<template #header>
 			<span class="_title">{{type==0||type=='2'?'添加组织':'编辑'}}</span>
 		</template>
@@ -20,17 +21,16 @@
 				</el-form-item>
 				<el-form-item>
 					<el-button type="primary" v-if="item.increaseType!=0" @click="delecElement(item.typeId)"
-						class=" cancel"    >删除
+						class=" cancel">删除
 					</el-button>
 				</el-form-item>
 			</div>
 		</el-form>
 		<el-form v-else label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="SuperiorsId" label="※上级组织 : " v-if="formVal.superiorsId!='0'">
-				<el-cascader
-				    :options="treeList"
-				    :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
-				    clearable :disabled="isDisabled"  placeholder="请选择上级组织" v-model="formVal.SuperiorsId"></el-cascader>
+				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName' }"
+					clearable :disabled="isDisabled" @change="changeStr" placeholder="请选择上级组织"
+					v-model="formVal.SuperiorsId"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="strName" label="※组织名称 : ">
 				<el-input v-model="formVal.strName" placeholder="请输入组织名称" class="_input" />
@@ -57,11 +57,11 @@
 		</el-form>
 
 		<el-form-item>
-			<el-button type="primary" v-if="isAdd" @click="addElement" class=" " >添加</el-button>
+			<el-button type="primary" v-if="isAdd" @click="addElement" class=" ">添加</el-button>
 		</el-form-item>
 		<div class="_btns" v-if="type!='3'">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel"    >取消</el-button>
-			<el-button  @click="submitForm('formVal','0')" type="primary" class=""    >
+			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
+			<el-button @click="submitForm('formVal','0')" type="primary" class="">
 				保存</el-button>
 		</div>
 
@@ -98,13 +98,13 @@
 				isDisabled: false,
 				formVal: {
 					superiorsId: "",
-					SuperiorsId:"",
+					SuperiorsId: "",
 					strName: "",
 					strType: "",
 					headUser: "",
 					upgrade: false,
 					EidtVal: [],
-					
+					level:""
 				},
 				rules: {
 					SuperiorsId: [{
@@ -132,17 +132,34 @@
 		},
 		props: ["rightDrawer", "type", "userTreeList", "treeList", "row"],
 		methods: {
+			changeStr(e) {
+				// 获取选中的对象数据
+				this.formVal.level = this.findSelectedData(this.treeList, e).level;
+			},
+			findSelectedData(options, value) {
+				// 递归查找选中的数据
+				for (let option of options) {
+					if (option.strId === value[0]) {
+						if (option.children && value.length > 1) {
+							return this.findSelectedData(option.children, value.slice(1));
+						} else {
+							return option;
+						}
+					}
+				}
+				return null;
+			},
 			addElement() {
 				setTimeout(() => {
 					let data = {
 						typeName: "",
-						orgId:getStorage("orgId")
+						orgId: getStorage("orgId")
 					}
 					addStructureType(data).then(res => {
 						if (res.code == "200") this.getArchitecture()
 					})
-					
-				
+
+
 				}, 500)
 
 			},
@@ -158,25 +175,25 @@
 				}, 500)
 			},
 			delecElement(typeId) {
-				
+
 				delectStructureType(typeId).then(res => {
 					if (res.code == "200") this.getArchitecture()
-					setTimeout(()=>{
-						if (this.formVal.EidtVal.length <=20 ) {
+					setTimeout(() => {
+						if (this.formVal.EidtVal.length <= 20) {
 							this.isAdd = true
 						}
-					},100)
-					
+					}, 100)
+
 				})
-				
+
 			},
 			openDrawer() {
 				this.getRow(this.row)
 			},
 			beforeClose() {
-				if(this.type=="3"){
-					this.formVal.EidtVal.forEach(item=>{
-						if(item.typeName==null||item.typeName.trim().length==0){
+				if (this.type == "3") {
+					this.formVal.EidtVal.forEach(item => {
+						if (item.typeName == null || item.typeName.trim().length == 0) {
 							this.delecElement(item.typeId)
 						}
 					})
@@ -189,18 +206,19 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
-						if(this.formVal.upgrade==false){
-							this.formVal.upgrade="1"
-						}else{
-							this.formVal.upgrade="0"
+						if (this.formVal.upgrade == false) {
+							this.formVal.upgrade = "1"
+						} else {
+							this.formVal.upgrade = "0"
 						}
-						if(Array.isArray(this.formVal.SuperiorsId)){
-							this.formVal.superiorsId=this.formVal.SuperiorsId.slice(-1).join(",")
-						}else{
-							this.formVal.superiorsId=this.formVal.SuperiorsId
+						if (Array.isArray(this.formVal.SuperiorsId)) {
+							this.formVal.superiorsId = this.formVal.SuperiorsId.slice(-1).join(",")
+						} else {
+							this.formVal.superiorsId = this.formVal.SuperiorsId
 						}
+						this.formVal.level= parseInt(parseInt(this.formVal.level)+1)
 						if (this.type == 0 || this.type == 2) {
-							
+
 							structure(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
@@ -212,7 +230,7 @@
 								}
 							})
 						} else if (this.type == "1") {
-							
+
 							editStructure(this.formVal).then(res => {
 								if (res.code == "200") {
 									this.$message({
@@ -228,9 +246,9 @@
 							this.$parent.getList()
 						}
 					}
-					setTimeout(()=>{
+					setTimeout(() => {
 						this.$parent.getTree()
-					},500)
+					}, 500)
 				});
 
 			},
@@ -244,24 +262,26 @@
 				this.$nextTick(() => {
 					if (this.type == '3') {
 						console.log(this.formVal.EidtVal.length);
-						if(this.formVal.EidtVal.length==20||this.formVal.EidtVal.length>20){
-							this.isAdd=false
+						if (this.formVal.EidtVal.length == 20 || this.formVal.EidtVal.length > 20) {
+							this.isAdd = false
 						}
 					} else {
 						this.formVal.orgId = getStorage("orgId")
 						// 0 添加 1编辑 2下级 
 						if (val && this.type == "1") {
-							this.isDisabled=true
+							this.isDisabled = true
 							this.formVal = JSON.parse(JSON.stringify(val))
 							if (this.formVal.upgrade && this.formVal.upgrade == "0") {
 								this.formVal.upgrade = true
 							} else {
 								this.formVal.upgrade = false
 							}
+							
 							this.formVal.SuperiorsId = val.superiorsId
 							this.getArchitecture()
 						} else if (val && this.type == "2") { //添加下级
-							this.formVal.SuperiorsId = val
+							this.formVal.SuperiorsId = val.strId
+							this.formVal.level = val.level
 							this.isDisabled = true
 						}
 						this.isAdd = false

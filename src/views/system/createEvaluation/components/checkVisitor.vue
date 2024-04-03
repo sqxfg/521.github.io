@@ -154,10 +154,12 @@
 			},
 			textClick(e) {
 				if (!e.isEnd && !e.isDisabled) {
-					this.getLevelList(e.id, "")
+					let level=parseInt(parseInt(e.level)+1)
+					this.getLevelList(e.id, level)
 					let data = {
 						id: e.id,
-						label: e.label
+						label: e.label,
+						level:level
 					}
 					this.breadList.push(data)
 				} else {
@@ -187,7 +189,7 @@
 			},
 			searchVal(type) {
 				if (type == 0) {
-					this.getLevelList("", "1", type)
+					this.getLevelList("", "0", type)
 				} else {
 					this.getList()
 				}
@@ -267,7 +269,9 @@
 			clickBreadcrumb(item, index) {
 				let level = ""
 				if (index == 0) {
-					level = '1'
+					level = index
+				}else{
+					level=item.level
 				}
 				if (index != this.breadList.length - 1) {
 					this.getLevelList(item.id, level)
@@ -282,7 +286,7 @@
 				})
 			},
 			getVisitorList(strId) {
-
+				this.queryParams.orgId = getStorage("orgId")
 				this.queryParams.strId = strId
 				getOrgVisitor(this.queryParams).then(res => {
 
@@ -303,7 +307,8 @@
 				let data = {
 					"superiorsId": strId,
 					"level": level,
-					"strName": this.queryParams.strName
+					"strName": this.queryParams.strName,
+					orgId: getStorage("orgId")
 				}
 				getLevelList(data).then(res => {
 					let arr = []
@@ -311,7 +316,8 @@
 						let DATA = {
 							id: item.strId,
 							label: item.strName,
-							isDisabled: false
+							isDisabled: false,
+							level:item.level
 						}
 						arr.push(DATA)
 					})
@@ -326,7 +332,7 @@
 		},
 		mounted() {
 			this.getList()
-			this.getLevelList("", "1")
+			this.getLevelList("", "0")
 		},
 		watch: {
 			checkVisitor(val) {

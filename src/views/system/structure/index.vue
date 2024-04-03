@@ -52,7 +52,7 @@
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
 						<!-- v-hasPermi="['system:structure:add']" -->
-						<el-button size="small" type="primary" link @click="add(scope.row.strId,'2')" >添加下级
+						<el-button size="small" type="primary" link @click="add(scope.row,'2')" >添加下级
 						</el-button>
 						<!-- v-hasPermi="['system:structure:edit']" -->
 						<el-button size="small" type="primary" link @click="add(scope.row,'1')" >编辑
