@@ -15,7 +15,7 @@
 				<!-- <div v-if="statusSlide=='true'" class="man-silderBar" style="background-color: #fff;" >
 					 <sidebar-main v-model:sendRouteData="MenuRoute"  class="sidebar-container2" ></sidebar-main>
 				</div> -->
-				<app-main></app-main>
+				<app-main :roleData="roleDatas"></app-main>
 			</div>
 			
 
@@ -43,6 +43,7 @@
 	import usePermissionStore from '@/store/modules/permission'
 	import {getRoutersParam } from '@/api/menu'
 	import { computed } from 'vue'
+	
 	//let statusSlide= ref(false)
 	//let routeData=sidebarSo.value.MenuRoute;
 	const settingsStore = useSettingsStore()
@@ -61,6 +62,7 @@
 		width,
 		height
 	} = useWindowSize();
+	const roleDatas=ref({})
 	const WIDTH = 992; // refer to Bootstrap's responsive design
 	watchEffect(() => {
 		if (device.value === 'mobile' && sidebar.value.opened) {
@@ -77,6 +79,10 @@
 			useAppStore().toggleDevice('desktop')
 		}
 	})
+	function fistFunClick(val){
+		roleDatas.value=val;
+		console.log("99999999999999999999999",val)
+	}
 	const clickStatus=ref(false)
 	function handleClickOutside() {
 		useAppStore().closeSideBar({

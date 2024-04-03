@@ -39,8 +39,6 @@
 			</div>
 		</el-drawer>
 	</div>
-
-
 </template>
 
 <script setup>
@@ -75,6 +73,7 @@
 		const barStatus = sidebarSo.value.opened
 		return barStatus
 	})
+	console.log(showLeader.value,"showLeader-----------")
 	let menuArr = []
 	const sideTheme = computed(() => {
 		switch (settingsStore.sideTheme) {
@@ -208,16 +207,23 @@
 	}
 
 	function firstFun(e) {
-		
+		if(e.menuId==getStorage("menuId")){
+			if (appStore.sidebar.opened) {
+				appStore.sidebar.opened = !appStore.sidebar.opened
+			}
+			return false
+		}
 		setStorage("menuId",e.menuId)
-		emit('firstFunClick');
+		
 		const roleData=ref({})
 		roleData.value={
 			  orgId: getStorage("orgId"),
 			  roleId:getStorage("roleId"),
 			  menuId:getStorage("menuId")
 		}
-		usePermissionStore().getRoutersParamFun(roleData.value)
+		emit('firstFunClick',roleData.value);
+		//emit("update:roleData",roleData.value)
+		//usePermissionStore().getRoutersParamFun(roleData.value)
 		 /* useAppStore().sendRoute({
 			MenuRoute: e.children
 		}); */

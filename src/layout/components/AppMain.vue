@@ -1,7 +1,7 @@
 <template>
   <section class="app-main">
-	<div v-if="statusSlide=='true'"  class="man-silderBar" style="background-color: #fff;" >
-		 <sidebar-main  class="sidebar-container2" ></sidebar-main>
+	 <div   class="man-silderBar" style="background-color: #fff;" > <!-- v-if="statusSlide=='true'" -->
+		 <sidebar-main v-model:statusSlide="statusSlide"  class="sidebar-container2" ></sidebar-main>
 	</div>
     <router-view v-slot="{ Component, route }">
       <transition name="fade-transform" mode="out-in">
@@ -20,15 +20,39 @@ import iframeToggle from "./IframeToggle/index"
 import useTagsViewStore from '@/store/modules/tagsView'
 import SidebarMain from './Sidebar/index.vue'
 import useAppStore from '@/store/modules/app'
-import {getMenuStatus} from "@/utils/auth"
+import {getMenuStatus,setStorage,getStorage} from "@/utils/auth"
+import { nextTick, onMounted, onUpdated } from "vue"
+import usePermissionStore from '@/store/modules/permission'
+import { getRoutersParam } from '@/api/menu'
+import { toRefs } from '@vueuse/core';
+const props=defineProps({
+		roleData:{
+			type:Object,
+			default:''
+		}
+	})
+const {roleData} = toRefs(props);
 const appStore = useAppStore()
 const sidebarSo = computed(() => appStore.sidebar)
 const tagsViewStore = useTagsViewStore();
-const statusSlide= ref(getMenuStatus("MenuStatus"))//localStorage.getItem("MenuStatus")
- watchEffect(() => {
-	statusSlide.value= getMenuStatus("MenuStatus")//localStorage.getItem("MenuStatus")
+const statusSlide= ref('true')//localStorage.getItem("MenuStatus")
+const emits=defineEmits()
+const pageSidebarRouters=ref([])
+watchEffect(() => {
+		console.log(roleData.value,"roleDataroleDataroleDataroleData")
+		if(roleData.value.menuId){
+			usePermissionStore().getRoutersParamFun(roleData.value)
+			 setTimeout(()=>{
+				 
+				statusSlide.value=getMenuStatus("MenuStatus")//localStorage.getItem("MenuStatus")
+			},500) 
+			console.log(statusSlide.value,"appmain")
+		}
 })
-
+	
+	
+	
+ 
 </script>
 
 <style lang="scss" scoped>

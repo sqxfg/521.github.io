@@ -135,7 +135,6 @@
 		//emit("sendRoute")
 	}
 	function openMenu(index){
-		console.log( typeof(index),"sdsdsds   openMenu")
 		menuArr=index.split(",")
 		console.log(menuArr,"menuArr")
 	}
@@ -145,6 +144,7 @@
 			appStore.sidebar.opened= !appStore.sidebar.opened
 		}
 	}
+	
 </script>
 <style>
 	 .sidebar-div .el-overlay{

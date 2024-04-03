@@ -31,12 +31,16 @@
 	import useSettingsStore from '@/store/modules/settings'
 	import usePermissionStore from '@/store/modules/permission'
 	import sidebarItem from './SidebarItem'
-	import { nextTick } from 'vue'
+	import { nextTick,watchEffect } from 'vue'
 	import  { getMenuRoute,getMenuStatus } from "@/utils/auth.js"
+	import { toRefs } from '@vueuse/core';
 	let props = defineProps({
-		sendRouteData: {
+		sendRouteDatas: {
 		  type: Array,
 		  default: []
+		},
+		statusSlide:{
+			type:String
 		}
 	})
 	let sliderObj = {
@@ -44,6 +48,7 @@
 		textColor: '',
 		class:''
 	}
+	const {sendRouteDatas} = toRefs(props);
 	const defaultOpeneds=['0']
 	var visible=ref(false);
 	let showLeader = ref(true);
@@ -99,14 +104,12 @@
 		return path;
 	})
 	showLeader.value=getMenuStatus('MenuStatus')
-	  watchEffect(() => {
-		  nextTick(()=>{
-		  	//alert("00000")
-		  })
+	watchEffect(() => {
+		console.log(sidebarSo.value.opened,"ccccc")
 		if(!sidebarSo.value.opened){
-			
 			pageSidebarRouters.value=JSON.parse(getMenuRoute("menuRoute"))//sidebarSo.value.MenuRoute;
 			showLeader.value=getMenuStatus('MenuStatus')//localStorage.getItem("MenuStatus")
+			console.log(pageSidebarRouters.value,"000000000")
 		}
 		
 	})
