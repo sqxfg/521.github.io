@@ -47,7 +47,7 @@
 
 			<el-form-item prop="contactName" label="※负责人 : ">
 				<el-select placeholder="请选择负责人" v-model="formVal.contactName">
-					<el-option :label="item.nickName" :value="item.nickName" v-for="(item,index) of contactNameList"
+					<el-option :label="item.userName" :value="item.userName" v-for="(item,index) of contactNameList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
@@ -140,8 +140,8 @@
 					supplement: 0, //是否开启模板
 					subordinateLimitation: true,
 				},
-				groupList: "",
-				contactNameList: "", //负责人列表
+				groupList: [],
+				contactNameList: [], //负责人列表
 				showTemplate: false,
 				tableCheckedVal: "", //量表名字展示数组
 				checkboxListPersonStr: [], //测评对象展示数组

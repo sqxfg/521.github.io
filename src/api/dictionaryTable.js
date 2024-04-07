@@ -6,3 +6,10 @@ export function getData(data) {
 		method: 'get',
 	})
 }
+// 根据省份编码获取数据源
+export function getDatabase(data) {
+	return request({
+		url: '/system/database/'+data,
+		method: 'get',
+	})
+}

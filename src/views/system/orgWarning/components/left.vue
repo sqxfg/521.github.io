@@ -138,19 +138,7 @@
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
 
-			//列表操作栏
-			delect(val) {
-				this.dialogVisible = true
-				// if (true) {
-				this.dialogData = {
-					dialogTitle: "数据删除",
-					dialogContent: `你是否要删除${val.taskName}，删除后该单位数据将清空，不可恢复。您是否要进行删除？ `,
-					btnContent: "删除",
-					isDelect: true,
-					orgId: val.orgId
-				}
-				
-			},
+		
 			changeExtension(val) {
 				this.Extension = true
 			},
