@@ -10,7 +10,7 @@
 							<template v-if="!route.hidden">
 								<div class="leader-list">
 									<div class="leader-list-lf">
-										<app-link @click="firstFun(route)" :to="route.path+route.redirect" target="_self">
+										<app-link @click="firstFun(route)" :to="route.path+route.redirect"  ><!-- :to="route.path+route.redirect" -->
 											<div v-if="route.meta">{{route.meta.title}}</div>
 										</app-link>
 									</div>
@@ -73,7 +73,7 @@
 		const barStatus = sidebarSo.value.opened
 		return barStatus
 	})
-	console.log(showLeader.value,"showLeader-----------")
+	console.log(showLeader.value,"showLeader-----------",sidebarRouters.value)
 	let menuArr = []
 	const sideTheme = computed(() => {
 		switch (settingsStore.sideTheme) {
@@ -205,7 +205,7 @@
 		console.log(key, keyPath);
 		//menuArr=keyPath
 	}
-
+	const roleData=ref({})
 	function firstFun(e) {
 		if(e.menuId==getStorage("menuId")){
 			if (appStore.sidebar.opened) {
@@ -215,7 +215,6 @@
 		}
 		setStorage("menuId",e.menuId)
 		
-		const roleData=ref({})
 		roleData.value={
 			  orgId: getStorage("orgId"),
 			  roleId:getStorage("roleId"),

@@ -15,10 +15,8 @@
 				<!-- <div v-if="statusSlide=='true'" class="man-silderBar" style="background-color: #fff;" >
 					 <sidebar-main v-model:sendRouteData="MenuRoute"  class="sidebar-container2" ></sidebar-main>
 				</div> -->
-				<app-main :roleData="roleDatas"></app-main>
+				<app-main  v-model:roleData="roleDatas"></app-main>
 			</div>
-			
-
 			<settings ref="settingRef" />
 		</div>
 	</div>

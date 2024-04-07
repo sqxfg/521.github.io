@@ -40,12 +40,12 @@ const emits=defineEmits()
 const pageSidebarRouters=ref([])
 watchEffect(() => {
 		console.log(roleData.value,"roleDataroleDataroleDataroleData")
+		
 		if(roleData.value.menuId){
-			usePermissionStore().getRoutersParamFun(roleData.value)
 			 setTimeout(()=>{
-				 
+				 usePermissionStore().getRoutersParamFun(roleData.value)
 				statusSlide.value=getMenuStatus("MenuStatus")//localStorage.getItem("MenuStatus")
-			},500) 
+			},50) 
 			console.log(statusSlide.value,"appmain")
 		}
 })
