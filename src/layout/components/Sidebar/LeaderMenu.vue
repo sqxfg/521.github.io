@@ -207,31 +207,23 @@
 	}
 	const roleData=ref({})
 	function firstFun(e) {
+		roleData.value={
+			  orgId: getStorage("orgId"),
+			  roleId:getStorage("roleId"),
+			  menuId:e.menuId
+		}
 		if(e.menuId==getStorage("menuId")){
 			if (appStore.sidebar.opened) {
 				appStore.sidebar.opened = !appStore.sidebar.opened
 			}
 			return false
 		}
-		setStorage("menuId",e.menuId)
-		
-		roleData.value={
-			  orgId: getStorage("orgId"),
-			  roleId:getStorage("roleId"),
-			  menuId:getStorage("menuId")
-		}
+		usePermissionStore().getRoutersParamFun(roleData.value)
 		emit('firstFunClick',roleData.value);
-		//emit("update:roleData",roleData.value)
-		//usePermissionStore().getRoutersParamFun(roleData.value)
-		 /* useAppStore().sendRoute({
-			MenuRoute: e.children
-		}); */
-		//useAppStore().getRouteData(roleData.value);
 		
 		if (appStore.sidebar.opened) {
 			appStore.sidebar.opened = !appStore.sidebar.opened
 		}
-		//emit("sendRoute")
 	}
 
 	function openMenu(index) {

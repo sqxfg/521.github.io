@@ -91,6 +91,7 @@
 	import variables from '@/assets/styles/variables.module.scss'
 	import {
 		getStorage,
+		removeStorage,
 		removeMenuRoute,
 		removeMenuStatus
 	} from "@/utils/auth.js"
@@ -165,6 +166,7 @@
 			userStore.logOut().then(() => {
 				removeMenuRoute("menuRoute")
 				removeMenuStatus("MenuStatus")
+				removeStorage("menuId")
 				location.href = '/index';
 			})
 		}).catch(() => {});

@@ -43,9 +43,9 @@ watchEffect(() => {
 		
 		if(roleData.value.menuId){
 			 setTimeout(()=>{
-				 usePermissionStore().getRoutersParamFun(roleData.value)
+				 /* usePermissionStore().getRoutersParamFun(roleData.value) */
 				statusSlide.value=getMenuStatus("MenuStatus")//localStorage.getItem("MenuStatus")
-			},50) 
+			},500) 
 			console.log(statusSlide.value,"appmain")
 		}
 })

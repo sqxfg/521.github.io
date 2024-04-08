@@ -64,6 +64,7 @@
 	const sidebarSo = computed(() => appStore.sidebar)
 	const routeDatas=ref([]);//Object.entries(numbers)
 	routeDatas.value=JSON.parse(getMenuRoute("menuRoute"))
+	console.log(pageSidebarRouters.value,"++++++++++")
 	const sideTheme = computed(() => {
 		switch (settingsStore.sideTheme) {
 			case "theme-dark":
