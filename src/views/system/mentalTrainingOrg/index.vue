@@ -180,7 +180,7 @@
 			  </view>
 		</el-drawer>
 		<!-- 详情 -->
-		<el-drawer title="训练详情" v-model="openInfo" @close="handleInfoClose" size="92vw" modal-class="custom-drawer-modal custom-drawer-modal1">
+		<el-drawer title="训练详情" destroy-on-close v-model="openInfo" @close="handleInfoClose" size="92vw" modal-class="custom-drawer-modal custom-drawer-modal1">
 			<info v-model:RowId="tableRowId" v-model:Open="openInfo" v-model:videoCurrentTime="videoCurrentTime" ></info>
 		</el-drawer>
 	</div>
