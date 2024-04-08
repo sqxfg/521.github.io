@@ -13,8 +13,8 @@
 			</el-form-item>
 			<el-form-item prop="labelId" >
 				<el-select v-model="queryParams.labelId"  placeholder="请选择标签">
-					<el-option v-for="item in labelList" :key="item.id" :label="item.name"
-						:value="item.id" />
+					<el-option v-for="item in labelList" :key="item.labelId" :label="item.name"
+						:value="item.labelId" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="pickerVal">
@@ -193,18 +193,21 @@
 						<el-input v-model="addform.introduce" type="textarea" placeholder="请输入视频介绍" clearable />
 					</el-form-item>
 				</div>
-				<template v-if="addform.type=='0'" required>
-					<el-form-item label="正文:" prop="text" >
-						<Editor v-model="addform.text" :min-height="192"></Editor>
+				<template v-if="addform.type=='0'" >
+					<el-form-item label="正文:" prop="text" required>
+						<Editor  v-model="addform.text" :min-height="192">33</Editor>
 					</el-form-item>
 				</template>
-			
-				
-				<!-- <el-form-item label="单位性质:" prop="orgNatures" >
-					<el-checkbox-group v-model="addform.orgNatures" @change="orgNatureChange">
-						<el-checkbox v-for="(item,index) in org_nature"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
+				<el-form-item label="发布终端:" prop="softwareBrand" required >
+					<el-checkbox-group v-model="addform.softwareBrand" style="margin-top: -4px;">
+						<el-checkbox v-for="(item,index) in sys_software_brand"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
 					</el-checkbox-group>
-				</el-form-item> -->
+				</el-form-item>
+				 <el-form-item label="单位性质:" prop="orgNature" v-if="org_nature_list.length">
+					<el-checkbox-group v-model="addform.orgNature" @change="orgNatureChange">
+						<el-checkbox v-for="(item,index) in org_nature_list"  size="large" :label="item.dictValue" >{{item.dictLabel}}</el-checkbox>
+					</el-checkbox-group>
+				</el-form-item>
 				<el-form-item label="是否加入精选:" prop="handpicks" >
 					<el-switch v-model="addform.handpicks" active-text="是" inactive-text="否" @change="switchChange"/>
 				</el-form-item>
@@ -219,8 +222,8 @@
 			</div>
 		</el-drawer>
 		<!-- 科普详情 -->
-		<el-drawer title="科普详情" v-model="openInfo" @close="handleClose" size="92vw" modal-class="custom-drawer-modal custom-drawer-modal1">
-			<popularInfo v-model:RowId="tableRowId" v-model:source="InfoSource"></popularInfo>
+		<el-drawer destroy-on-close title="科普详情"  v-model="openInfo" @close="handleCloseInfo" size="92vw" modal-class="custom-drawer-modal custom-drawer-modal1">
+			<popularInfo :info="dataInfo"  v-model:opened="openInfoStatus"  v-model:source="InfoSource"></popularInfo>
 		</el-drawer>
 	</div>
 </template>
@@ -229,7 +232,9 @@
 	import {getLabelList} from "@/api/system/scale"
 	import {getStorage,getToken} from '@/utils/auth'
 	import {getPopularList,addPopularContent,popularDelete,popularGrounding,getPopularInfo,editPopular,popularSelectLabelList,
-		popularOffShelf,popularCancelTop,popularSetTop} from "@/api/system/popularScience"
+		popularOffShelf,popularCancelTop,popularSetTop
+		} from "@/api/system/popularScience"
+	import {getOrgNatureList} from "@/api/system/dict/type"
 	import popularInfo from "./popularInfo.vue"
 	import Editor from "@/components/Editor"
 	import uploadALY from "@/components/uploadALY"
@@ -255,10 +260,12 @@
 		orgId:undefined,//单位ID
 		params:{beginTime:undefined,endTime:undefined},//{beginTime:发布开始时间，endTime：发布结束时间}
 	})
+	const dataInfo=ref({})
+	const org_nature_list=ref([])
 	const InfoSource=ref("content")
 	const pickerVal = ref('')
-	const tableRowId=ref()
 	const openInfo=ref(false)
+	const openInfoStatus=ref(true)
 	const uploadALYRef=ref()
 	const btnTitle=ref('')
 	const radioVal=ref('')
@@ -291,6 +298,7 @@
 		type: [{ required: true, message: "内容类别不能为空", trigger: "blur" }],
 		title: [{ required: true, message: "标题不能为空", trigger: "blur" }],
 		labelIds_: [{ required: true, message: "标签不能为空", trigger: "blur" }],
+		softwareBrand: [{ required: true, message: "发布终端不能为空", trigger: "blur" }],
 		author: [{ required: true, message: "作者不能为空", trigger: "blur" }],
 		source: [{ required: true, message: "来源不能为空", trigger: "blur" }],
 		coverSrc: [{ required: true, message: "封面不能为空", trigger: "blur" }],
@@ -347,7 +355,6 @@
 			handpick:0,//是否加入精选0否、1是 ---后台需要的字段
 			handpicks:0,//是否加入精选0否、1是---前端需要操作的数据
 			orgNature:undefined,//单位性质（只有平台添加的才有，多个以，分隔
-			orgNatures:undefined,//单位性质（只有平台添加的才有，多个以，分隔
 			id:undefined,
 			url:undefined
 		}
@@ -367,6 +374,9 @@
 			}
 		}
 		
+	}
+	function textChange(event, editor) {
+	  console.log('编辑器内容发生变化:', addform.value.text);
 	}
 	//编辑
 	const handleUpdate=(e)=>{
@@ -399,10 +409,23 @@
 	}
 	//查看详情
 	const handleLook=(e)=>{
-		openInfo.value=true
-		tableRowId.value=e.id
+		getPopularInfo(e.id).then(res=>{
+			 if(res.data.text){
+				if(res.data.text.indexOf("img")>-1){
+					res.data.text=res.data.text.replace(/<img/gi,'<img style="width:100%"')
+					res.data.text=res.data.text.replace(/#image/gi,'data:image')
+					if(res.data.text.indexOf("!wm")>-1){
+						res.data.text=res.data.text.replace(/!wm/gi,'')
+					}
+				} 
+			}
+			 dataInfo.value=res.data;
+			 openInfo.value=true;
+			 openInfoStatus.value=true;
+		})
 	}
 	const handleCloseInfo=()=>{
+		openInfoStatus.value=false;
 		openInfo.value=false
 	}
 	//删除
@@ -518,6 +541,7 @@
 	}
 	const handleClose=()=>{
 		reset();
+		console.log(proxy,"sdsdsd")
 		open.value=false;
 		radioVal.value=''
 	}
@@ -585,15 +609,22 @@
 			
 		})
 	}
+	const getOrgNature=()=>{
+		let orgId=getStorage("orgId");
+		getOrgNatureList(orgId).then(res=>{
+			org_nature_list.value=res.data
+		})
+	}
+	getOrgNature()
 	/* 获取量表标签 */
 	const getLabelLists=()=>{
 		let orgId=getStorage("orgId")
-		 getLabelList(orgId).then(res=>{
+		 /* getLabelList(orgId).then(res=>{
 			labelList.value=res.rows;
-		}) 
-		/* popularSelectLabelList(orgId).then(res=>{
-			labelList.value=res.data;
 		}) */
+		 popularSelectLabelList(orgId).then(res=>{
+			labelList.value=res.data;
+		})
 	}
 	getList()
 	getLabelLists()

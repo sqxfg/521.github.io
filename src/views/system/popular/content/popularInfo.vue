@@ -19,37 +19,47 @@
 				  
 			  </el-image>
 			</el-descriptions-item>
-			<el-descriptions-item label="正文:" width="600px" label-class-name="my-label">
+			<template v-if="info.type=='0'">
+			<el-descriptions-item  label="正文:" width="600px" label-class-name="my-label">
 				<!-- <el-input type="textarea" disabled :value="info.text"></el-input> -->
 				<div  class="intriduce" v-html="info.text" style="width: 550px;"></div>
 				<!-- <el-image  style="width: 300px;height: 300px;" :src="yyyy"/> -->
 			</el-descriptions-item>
+			</template>	
 			<template v-if="info.type=='2'">	
 				<el-descriptions-item label="视频:">
-					<video width="300"   :src="info.playUrl" controls></video>
+					<video width="300" v-if="source=='content'" autoplay  ref="myvideo" id="myvideo"   :src="info.playUrl" controls></video>
+					<video width="300" v-else ref="myvideo" autoplay id="myvideo"   :src="info.url" controls></video>
 				</el-descriptions-item>
 				<el-descriptions-item label="视频介绍:">
-					<div class="intriduce" v-html="info.introduce"></div>
+					<div class="intriduce"  v-html="info.introduce"></div>
 				</el-descriptions-item>
 			</template>	
 			<template v-if="info.type=='1'">
 				<el-descriptions-item label="音频:">
 					<!-- <audio  :src="info.url" controls></audio> -->
-					<video width="300"  :poster="info.coverSrc"  :src="info.playUrl" controls></video>
+					<video v-if="source=='content'" :src="info.playUrl"  width="300" autoplay ref="myvideo" id="myvideo"   :poster="info.coverSrc"  controls>
+					</video>
+					<video v-else width="300" :src="info.url" ref="myvideo" id="myvideo"  autoplay  :poster="info.coverSrc"  controls>
+					</video>
 				</el-descriptions-item>
 				<el-descriptions-item label="音频介绍:">
 					<div class="intriduce" v-html="info.introduce"></div>
 				</el-descriptions-item>
+				
 			</template>
-			
+			<el-descriptions-item label="精选:">
+				<div>{{info.handpick ? '否':'是'}}</div>
+			</el-descriptions-item>
 		</el-descriptions>
 	</div>
 </template>
 
 <script setup >
-import {getPopularInfo,getHandpickInfo} from "@/api/system/popularScience" 
 import { toRefs } from '@vueuse/core';
+import { onMounted } from "vue";
 import { watchEffect } from "vue";
+const { proxy } = getCurrentInstance();
 	const size = ref('')
 		const blockMargin = computed(() => {
 	    const marginMap = {
@@ -62,52 +72,26 @@ import { watchEffect } from "vue";
 		fontSize: marginMap[size.value] || marginMap.default,
 	  }
 	})
-	let base64="aHR0cHM6Ly9kdHhsLm9zcy1jbi1xaW5nZGFvLmFsaXl1bmNzLmNvbS8yMDIzLzExLzE3L+W+ruS/oeWbvueJh18yMDIzMTAyNjE0NTIyN18yMDIzMTExNzA4NTQxN0EwMDIucG5n"
-	let yyyy='data:image/png;base64,'+base64
+	//const myvideo=ref({})
 	const srcList =ref([]) 
-	const info=ref({})
 	const props=defineProps({
-		RowId:String,
-		source:String
+		source:String,
+		opened:Boolean,
+		info:{
+			type:Object
+		}
 	})
-	const {RowId,source} = toRefs(props)
-	const getInfo=()=>{
-		getPopularInfo(RowId.value).then(res=>{
-			console.log(res,"9990000")
-			info.value=res.data
-			//options.value.src=res.data.url
-			srcList.value=[]
-			srcList.value.push(res.data.coverSrc)
-			let texts=''
-			 if(res.data.text.indexOf("img")>-1){
-				res.data.text=res.data.text.replace(/<img/gi,'<img style="width:100%"')
-				res.data.text=res.data.text.replace(/#image/gi,'data:image')
-				if(res.data.text.indexOf("!wm")>-1){
-					res.data.text=res.data.text.replace(/!wm/gi,'')
-				}
+	const {source,opened,info} = toRefs(props);
+	console.log(source,"source")
+	/* watchEffect(()=>{
+		if(info.value.type!=0){
+			if(!opened.value){
+				proxy.$refs.myvideo.pause()
 			} 
+		}	
 		
-			console.log(texts,"000")
-			//info.value.text=texts
-		})
-	}
-	const HandpickInfo=()=>{
-		getHandpickInfo(RowId.value).then(res=>{
-			info.value=res.data
-			//options.value.src=res.data.url
-			srcList.value.push(res.data.coverSrc)
-		})
-	}
-	watchEffect(()=>{
-		console.log(RowId.value,"ssss000")
-		if(source.value=="handpick"){
-			HandpickInfo()
-		}
-		if(source.value=="content"){
-			getInfo()
-		}
 		
-	})
+	}) */
 </script>
 
 <style lang="scss">
