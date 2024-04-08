@@ -28,8 +28,6 @@
 			</el-descriptions-item>
 			<template v-if="info.uploadWay=='0'">
 				<el-descriptions-item label="正文:" >
-					
-					<!-- <el-input type="textarea" disabled :value="info.text"></el-input> -->
 					<div class="intriduce" v-html="info.texts"></div>
 				</el-descriptions-item>
 			</template>
@@ -42,7 +40,7 @@
 			<template v-if="info.uploadWay=='1'">
 				<el-descriptions-item label="音频:">
 					<!-- <audio  :src="info.url" controls></audio>   -->
-					<video width="300"  :poster="info.coverSrc"  :src="info.playUrl" controls></video>
+					<video ref="videoRef" width="300"  :poster="info.coverSrc"  :src="info.playUrl" controls></video>
 				</el-descriptions-item>
 			</template>
 			
@@ -217,6 +215,7 @@ import { watchEffect } from "vue";
 			//info.value.text=texts
 		})
 	}
+	getInfoFun()
 	const optionData=ref({
 		/* title:{
 			text:'青少年心理训练动态图'
@@ -273,14 +272,11 @@ import { watchEffect } from "vue";
 		videoCurrentTime.value=videoProcessTime.value
 		emit("update:videoCurrentTime",videoCurrentTime.value)
 	}
-	watchEffect(()=>{
-		console.log(RowId.value,"ssss000")
-		if(source.value=="content"){
-			getInfoFun()
-		}
+	/* watchEffect(()=>{
+		getInfoFun()
 		getData()
 		
-	})
+	}) */
 </script>
 
 <style lang="scss">
