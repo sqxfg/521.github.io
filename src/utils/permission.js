@@ -14,7 +14,6 @@ export function checkPermi(value) {
     const hasPermission = permissions.some(permission => {
       return all_permission === permission || permissionDatas.includes(permission)
     })
-
     if (!hasPermission) {
       return false
     }
