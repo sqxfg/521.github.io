@@ -10,6 +10,12 @@
                @keyup.enter="handleQuery"
             />
          </el-form-item>
+         <el-form-item label="反馈状态" prop="status">
+            <el-select placeholder="请选择反馈状态" clearable v-model="queryParams.status">
+               <el-option label="未回复" value="0" />
+               <el-option label="已回复" value="1" />
+            </el-select>
+         </el-form-item>
          <el-form-item label="反馈用户" prop="userName">
             <el-input
                v-model="queryParams.userName"
@@ -61,7 +67,7 @@
                :disabled="multiple"
                @click="handleDelete"
                v-hasPermi="['system:feedback:remove']"
-            >删除</el-button>
+            >批量删除</el-button>
          </el-col>
          <el-col :span="1.5">
             <el-button
@@ -79,27 +85,27 @@
          <el-table-column type="selection" width="55" align="center" />
          <el-table-column type="index" width="50" align="center" label="序号"/>
          <el-table-column label="反馈标题" align="center" prop="feedbackTitle" />
-         <el-table-column label="反馈内容" width="200" align="center" prop="feedbackContent" />
-         <el-table-column label="反馈状态" align="center" prop="status">
+         <el-table-column label="反馈内容" width="300" align="center" prop="feedbackContent" />
+         <el-table-column label="反馈状态" width="100" align="center" prop="status">
             <template #default="scope">
                <div v-if="scope.row.status == '0' ">未回复</div>
                <div v-if="scope.row.status == '1' ">已回复</div>
             </template>
          </el-table-column>
-         <el-table-column label="反馈用户" align="center" prop="userName" />
-         <el-table-column label="是否匿名" align="center" prop="isAnonymous">
+         <el-table-column label="反馈用户" width="100" align="center" prop="userName" />
+         <el-table-column label="是否匿名" width="100" align="center" prop="isAnonymous">
             <template #default="scope">
                <div v-if="scope.row.isAnonymous == '0' ">不匿名</div>
                <div v-if="scope.row.isAnonymous == '1' ">匿名</div>
             </template>
          </el-table-column>
-         <el-table-column label="联系电话" align="center" prop="phone" />
+         <el-table-column label="联系电话" width="150" align="center" prop="phone" />
          <el-table-column label="反馈时间" align="center" prop="feedbackTime" width="180">
             <template #default="scope">
                <span>{{ parseTime(scope.row.feedbackTime) }}</span>
             </template>
          </el-table-column>
-         <el-table-column label="回复内容" width="200" align="center" prop="replyContent" />
+         <el-table-column label="回复内容" width="300" align="center" prop="replyContent" />
          <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
             <template #default="scope">
                <el-button v-if="scope.row.status == '0' " link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:feedback:edit']">回复</el-button>
@@ -123,11 +129,17 @@
             <el-form-item label="反馈标题" prop="feedbackTitle">
                <el-input v-model="form.feedbackTitle" placeholder="请输入反馈标题" />
             </el-form-item>
-            <el-form-item label="反馈内容">
+            <el-form-item label="反馈内容" prop="feedbackContent">
                <el-input type="textarea" v-model="form.feedbackContent" placeholder="请输入反馈内容"/>
             </el-form-item>
             <el-form-item label="联系电话" prop="phone">
                <el-input v-model="form.phone" placeholder="请输入联系电话" />
+            </el-form-item>
+            <el-form-item label="是否匿名" prop="isAnonymous">
+               <el-radio-group v-model="form.isAnonymous">
+                  <el-radio label="0">不匿名</el-radio>
+                  <el-radio label="1">匿名</el-radio>
+               </el-radio-group>
             </el-form-item>
             <el-form-item label="回复内容">
                <el-input type="textarea" v-model="form.replyContent" placeholder="请输入回复内容"/>
@@ -213,7 +225,7 @@ function reset() {
     feedbackContent: null,
     status: null,
     userName: null,
-    isAnonymous: null,
+    isAnonymous: "1",
     phone: null,
     feedbackTime: null,
     replyContent: null,

@@ -164,8 +164,8 @@
             </el-form-item>
             <el-form-item label="是否同步" prop="isSync">
                <el-radio-group v-model="form.isSync">
-                  <el-radio key="N" label="N">否</el-radio>
-                  <el-radio key="Y" label="Y">是</el-radio>
+                  <el-radio label="N">否</el-radio>
+                  <el-radio label="Y">是</el-radio>
                </el-radio-group>
             </el-form-item>
             <el-form-item label="备注" prop="remark">
@@ -269,6 +269,7 @@ function reset() {
     listClass: "default",
     dictSort: 0,
     status: "0",
+    isSync: "N",
     remark: undefined
   };
   proxy.resetForm("dataRef");
