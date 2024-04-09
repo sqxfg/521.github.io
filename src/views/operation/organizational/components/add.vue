@@ -53,20 +53,30 @@
 				<el-form-item prop="nickName" label="※账号归属人 : ">
 					<el-input class="_inputWidth" v-model="formVal.nickName" placeholder="请输入账号归属人" />
 				</el-form-item>
+				<div class="textStyle">登录手机号用于登录平台系统，请确认后续细操作</div>
+				<el-form-item prop="roleIds" label="※功能角色 : " label-width="200px">
+					<el-select placeholder="请选择功能角色" v-model="formVal.roleIds" class="_inputWidth">
+						<el-option :label="item.roleName" :value="item.roleId" v-for="(item,index) of roleList"
+							:key="index" />
+					</el-select>
+				</el-form-item>
 				<el-form-item prop="subordinateLimitation" label="是否允许创建下属单位 : " label-width="200px">
 					<el-switch v-model="formVal.subordinateLimitation" @change="changeSwitch"
 						style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
 				</el-form-item>
-				<el-form-item prop="subordinateLevel" label="※允许创建下属层级 : " label-width="200px" v-if="showInput">
+				
+				<el-form-item prop="subordinateLevel" label="※允许创建下属体系 : " label-width="200px" v-if="showInput">
 					<el-select placeholder="请下属层级数量" v-model="formVal.subordinateLevel" class="_inputWidth">
 						<el-option :label="item" :value="item" v-for="(item,index) of quantityList" :key="index" />
 					</el-select>
 				</el-form-item>
+				<div class="textStyle" v-if="showInput">下属单位拥有和主账号同等权利的功能，所以看数据仅限于自己单位内部数据</div>
 				<el-form-item prop="subordinateNum" label="※允许创建下属个数 : " label-width="200px" v-if="showInput">
 					<el-select placeholder="请下属个数" v-model="formVal.subordinateNum" class="_inputWidth">
 						<el-option :label="item" :value="item" v-for="(item,index) of quantityList" :key="index" />
 					</el-select>
 				</el-form-item>
+				<div class="textStyle" v-if="showInput">单位个数与系统无关，每增加一个单位其总数+1。</div>
 				<el-form-item prop="specification" label="※人员账号生成规则 : " label-width="200px">
 					<el-select placeholder="请选择生成规则" v-model="formVal.specification" class="_inputWidth"
 						@change="changeRule">
@@ -74,6 +84,7 @@
 							:key="index" />
 					</el-select>
 				</el-form-item>
+				<div class="textStyle">账号生成规则为：【SDDT+年月日+序列】例如：SDDT202305071</div>
 				<el-form-item prop="namePrefix" label="※人员账号前缀 : " v-if="showRuleInput">
 					<el-input class="_inputWidth" v-model="formVal.namePrefix" placeholder="请输入人员账号前缀"
 						onkeyup="value=value.replace(/[^a-zA-Z]/g, '')" />
@@ -82,15 +93,20 @@
 					<el-switch v-model="formVal.reportsLimitation"
 						style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
 				</el-form-item>
+				<div class="textStyle">关闭后团体报告将在次日进行生成，开启后团体报告将实时生成</div>
+				
 				<!-- <el-form-item prop="isOpen" label="当前账号是否关联学校体系 : " label-width="200px" v-if="false">
 					<el-switch v-model="formVal.isOpen"
 						style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
-				</el-form-item> -->
-				<el-form-item prop="roleIds" label="※功能角色 : " label-width="200px">
-					<el-select placeholder="请选择功能角色" v-model="formVal.roleIds" class="_inputWidth" >
-						<el-option :label="item.roleName" :value="item.roleId" v-for="(item,index) of roleList"
-							:key="index" />
-					</el-select>
+				</el-form-item> 
+				<div class="textStyle">学校产权报告需展示两份，后台存储一份，学生实时一份；其他单位产权这进行实时展示个体时的报告</div>-->
+				<el-form-item prop="ContracrDate" label="※合同期限 : " label-width="200px">
+					<div>
+						<el-date-picker v-model="formVal.ContracrDate" type="daterange" range-separator="~"
+							class="_inputWidth" format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间"
+							end-placeholder="结束时间" placeholder="请选择合同期限(起止日期)" />
+					</div>
+
 				</el-form-item>
 			</el-form>
 		</div>
@@ -106,7 +122,8 @@
 	import {
 		validateInputRegular,
 		validateSelectRegular,
-		validateTelNum
+		validateTelNum,
+		validateContracrDate
 	} from "@/utils/reg.js"
 	import city from "@/assets/city/code.json"
 
@@ -137,7 +154,7 @@
 					orgName: "",
 					orgNature: "",
 					areaCode: "",
-					AreaCode:'',
+					AreaCode: '',
 					areaAddress: "",
 					stage: "",
 					educational: "",
@@ -152,11 +169,12 @@
 					reportsLimitation: false,
 					roleIds: "",
 					subordinateLevel: "",
-					parentId:"",
-					user:{}
+					parentId: "",
+					user: {},
+					contractPeriod: ""
 				},
 				natureList: "",
-				quantityList: ["3", "4", "5", "6", "7", "8", "9", "10", "不限"],
+				quantityList: ["3", "4", "5", "6", "7", "8", "9", "10", "100"],
 				ruleList: "",
 				orgNatureVal: false, //教育阶段是否展示
 				stageVal: false,
@@ -236,7 +254,13 @@
 						validator: validateSelectRegular,
 						trigger: 'blur',
 						regName: "功能角色"
-					}]
+					}],
+					ContracrDate: [{
+						required: true,
+						validator: validateContracrDate,
+						trigger: 'change',
+						regName: "合同期限"
+					}],
 				},
 			}
 		},
@@ -297,44 +321,53 @@
 					}
 				})
 				this.formVal.areaRegion = areaRegion.join("-")
-				getDatabase(value[0]).then(res=>{
-					this.formVal.tenantName=res.data.tenantName
+				getDatabase(value[0]).then(res => {
+					this.formVal.tenantName = res.data.tenantName
 				})
 			},
 
 			// 添加/编辑框
 			submitForm() {
-				
+
 				this.$refs['formVal'].validate((valid) => {
 					if (valid) {
 						this.$refs['formVal1'].validate((valid) => {
 							if (valid) {
-								
-								if(this.formVal.reportsLimitation){
-									this.formVal.reportsLimitation='0'
-								}else{
-									this.formVal.reportsLimitation='1'
+
+								if (this.formVal.reportsLimitation) {
+									this.formVal.reportsLimitation = '0'
+								} else {
+									this.formVal.reportsLimitation = '1'
 								}
-								if(this.formVal.subordinateLimitation){
-									this.formVal.subordinateLimitation='0'
-								}else{
-									this.formVal.subordinateLimitation='1'
+								if (this.formVal.subordinateLimitation) {
+									this.formVal.subordinateLimitation = '0'
+								} else {
+									this.formVal.subordinateLimitation = '1'
 								}
-								
-								this.formVal.areaCode=this.formVal.AreaCode.join("-")
-								
-								this.formVal.user.nickName=this.formVal.nickName
-								this.formVal.user.userName=""
-								this.formVal.user.phonenumber=this.formVal.phonenumber
-								addCustomer(this.formVal).then(res=>{
+
+								this.formVal.areaCode = this.formVal.AreaCode.join("-")
+
+								this.formVal.user.nickName = this.formVal.nickName
+								this.formVal.user.userName = ""
+								this.formVal.user.phonenumber = this.formVal.phonenumber
+								let roleIds = []
+								roleIds.push(this.formVal.roleIds)
+								this.formVal.user.roleIds = roleIds
+
+								if (this.formVal.ContracrDate.length > 1) {
+									this.formVal.contractPeriod = this.formVal.ContracrDate[0] + "~" + this
+										.formVal
+										.ContracrDate[1]
+								}
+								addCustomer(this.formVal).then(res => {
 									if (res.code == "200") {
 										this.$message({
 											message: '添加成功',
 											type: 'success'
 										});
-										setTimeout(()=>{
+										setTimeout(() => {
 											this.cancel()
-										},500)
+										}, 500)
 									}
 								})
 							}
@@ -394,6 +427,13 @@
 			flex-wrap: wrap;
 			align-items: center;
 			width: 1200px;
+		}
+
+		.textStyle {
+			color: #aaa;
+			font-size: 12px;
+			text-align: center;
+			width: 650px;
 		}
 	}
 </style>

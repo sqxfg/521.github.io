@@ -60,10 +60,7 @@
 									</el-dropdown-item>
 									<el-dropdown-item v-else
 										@click="changeStatus('禁用',scope.row,'1')">禁用</el-dropdown-item>
-									<!-- v-hasPermi="['system:organizational:remove']" -->
-									<el-dropdown-item v-if="scope.row.status==1"
-										@click="changeStatus('删除',scope.row,'2')">删除
-									</el-dropdown-item>
+
 									<el-dropdown-item
 										@click="changeStatus('重置密码',scope.row,'3')">重置密码</el-dropdown-item>
 								</el-dropdown-menu>
@@ -74,6 +71,8 @@
 
 				</el-table-column>
 			</el-table>
+			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
 	</div>
 </template>
@@ -85,10 +84,14 @@
 	} from "@/utils/auth"
 	import {
 		getData,
+		getDatabase
 	} from "@/api/dictionaryTable";
 	import {
 		getCustomer,
+		changeStatus,
+		resetPwd
 	} from "@/api/system/operation_customer";
+	
 	export default {
 		data() {
 			return {
@@ -100,21 +103,53 @@
 				}, //列表接口数据
 				tableData: [],
 				loading: true,
-
+				total:0
 			};
 		},
 
 		methods: {
 			changeStatus(title, item, index) {
-				// if(){
+				if (index == 1 || index == 0) {
+					this.$modal.confirm(`是否确认${title}选中单位？`).then(() => {
+						
+						getDatabase(item.areaCode.split("-")[0]).then(res => {
+							let data = {
+								status: index,
+								orgId: item.orgId,
+								userId: item.userId,
+								tenantName: res.data.tenantName
+							}
+							changeStatus(data).then(res => {
+								if (res.code == "200") {
+									this.$message({
+										message: `${title}成功`,
+										type: 'success'
+									});
+									this.getList();
+								}
+							})
+						})
+					}).catch(() => {});
+				} else {
+					getDatabase(item.areaCode.split("-")[0]).then(res => {
+						let data = {
+							password: item.phonenumber.substring(item.phonenumber.length - 6),
+							userId: item.userId,
+							tenantName: res.data.tenantName
+						}
+						resetPwd(data).then(res => {
+							if (res.code == "200") {
+								this.$message({
+									message: `${title}成功`,
+									type: 'success'
+								});
+								this.getList();
+							}
+						})
+					})
+					
+				}
 
-				// }
-				this.$modal.confirm(`是否确认${title}选中单位？`).then(function() {
-					return delScale(ids);
-				}).then(() => {
-					this.getList();
-					this.$modal.msgSuccess(`${title}成功`);
-				}).catch(() => {});
 			},
 			search() {
 
@@ -130,12 +165,15 @@
 					path: "addOrganizational",
 				});
 			},
-			editClient() {
+			editClient(row) {
 				this.$router.push({
 					path: "editOrganizational",
+					query: {
+						detail: JSON.stringify(row)
+					}
 				});
 			},
-			moveClient(){
+			moveClient() {
 				this.$router.push({
 					path: "newBuild_transfer",
 				});
@@ -143,6 +181,9 @@
 			goDetail(row) {
 				this.$router.push({
 					path: "organizationalDetail",
+					query: {
+						detail: JSON.stringify(row)
+					}
 				});
 			},
 
@@ -158,8 +199,8 @@
 				}
 
 				this.download("system/organizational/export", {
-					...data
-				}, `单位列表${str}.xlsx`).then(res => {
+					
+				}, `客户列表${str}.xlsx`).then(res => {
 					console.log("成功");
 				})
 
@@ -168,10 +209,10 @@
 
 			getList() {
 				this.loading = true
-				this.queryParams.ancestors = localStorage.getItem("orgId") == "100" ? '' : localStorage.getItem("orgId")
 
 				getCustomer(this.queryParams).then(res => {
-					this.tableData = res.data
+					this.tableData = res.rows
+					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)

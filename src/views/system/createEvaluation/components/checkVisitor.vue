@@ -19,7 +19,7 @@
 								@node-click="textClick" @check-change="checkBoxClick" ref="tree"
 								:default-checked-keys="keysArr">
 								<template #default="{ node, data }">
-									<el-button size="default" type="primary" link >{{ node.label }}
+									<el-button size="default" type="primary" link >{{ node.label }} 
 									</el-button>
 								</template>
 							</el-tree>
@@ -315,13 +315,15 @@
 					res.data.forEach(item => {
 						let DATA = {
 							id: item.strId,
-							label: item.strName,
+							label: item.strName ,
 							isDisabled: false,
-							level:item.level
+							level:item.level,
 						}
 						arr.push(DATA)
+						
 					})
 					this.orgList = arr
+				console.log(this.orgList,"this.orgList");
 					if (arr.length == 0 && !type) {
 						//如果组织数组为空又不是搜索调用该方法
 						this.getVisitorList(strId)

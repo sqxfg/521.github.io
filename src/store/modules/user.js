@@ -72,6 +72,8 @@ const useUserStore = defineStore(
 						setStorage("userName", user.userName)
 						if (res.orgList && res.orgList.length) {
 							setStorage("orgName", res.orgList[0].orgName)
+							// 是否开启 附属单位菜单
+							setStorage("subordinateLimitation", res.orgList[0].subordinateLimitation)
 							res.orgList.forEach((item, index) => {
 								if (item.orgId == getStorage("orgId")) {
 									this.organInfo = item;
@@ -110,7 +112,7 @@ const useUserStore = defineStore(
 						this.roles = []
 						this.permissions = []
 						localStorage.removeItem("roleIds")
-						console.log("？？@@@");
+						removeStorage('subordinateLimitation')
 						removeToken()
 						removeTenantName()
 						resolve()

@@ -1,111 +1,149 @@
 <template>
+	<div class="app-container">
+		<div>
+			<el-descriptions title="基本信息"></el-descriptions>
+			<el-form label-width="120px" :model="formVal" class="_addInputs" ref="formVal" :rules="rules">
 
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
-		size="30%" @open="openDrawer">
-		<template #header>
-			<span class="_title">{{type=='0'||type=='2'?'添加单位':'编辑单位'}}</span>
-		</template>
-		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-			<UniversalTitle :Title="'账号信息'"></UniversalTitle>
-			<el-form-item prop="userName" label="※用户名 : ">
-				<el-input class="_inputWidth" v-model="formVal.userName" placeholder="请输入用户名"
-					onkeyup="value=value.replace(/[^\x00-\xff]/g, '')" />
-			</el-form-item>
+				<el-form-item prop="orgName" label="※单位名称 : ">
+					<el-input class="_inputWidth" v-model="formVal.orgName" placeholder="请输入单位名称" />
+				</el-form-item>
+				<el-form-item prop="orgNature" label="※单位性质 : ">
+					<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="changeOrgNature"
+						class="_inputWidth" disabled>
+						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of natureList"
+							:key="index" />
+					</el-select>
+				</el-form-item>
+				<el-form-item prop="stage" label="※教育阶段 : " v-if="orgNatureVal">
+					<el-select placeholder="请选择教育阶段" v-model="formVal.stage" @change="changeStage" class="_inputWidth" disabled>
+						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of stageList"
+							:key="index" />
+					</el-select>
+				</el-form-item>
+				<el-form-item prop="educational" label="※教育学制 : " v-if="stageVal" >
+					<el-select placeholder="请选择教育学制" v-model="formVal.educational" class="_inputWidth" disabled>
+						<el-option :label="item.dictLabel" :value="item.dictValue"
+							v-for="(item,index) of educationalList" :key="index" />
+					</el-select>
+				</el-form-item>
+				<el-form-item prop="AreaCode" label="※单位地址 : ">
+					<el-cascader placeholder="请选择单位地址" v-model="formVal.AreaCode" :options="options" class="_inputWidth"
+						@change="handleChange">
+					</el-cascader>
+				</el-form-item>
+				<el-form-item prop="areaAddress" label="详细地址 : ">
+					<el-input class="_inputWidth" v-model="formVal.areaAddress" placeholder="请输入详细地址" type="textarea"
+						maxlength="50" />
+				</el-form-item>
 
-			<el-form-item prop="nickName" label="使用人姓名 : ">
-				<el-input class="_inputWidth" v-model="formVal.nickName" placeholder="请输入使用人姓名" maxlength="50" />
-			</el-form-item>
-			<el-form-item prop="phonenumber" label="※手机号 : ">
-				<el-input class="_inputWidth" v-model="formVal.phonenumber" placeholder="请输入手机号" />
-				<div style="color: #aaa; font-size:12px;">
-					手机号可作为登录账号登录该系统
-				</div>
-			</el-form-item>
-			<UniversalTitle :Title="'单位信息'"></UniversalTitle>
-			<el-form-item prop="ParentId" label="※上级单位 : " v-if="formVal.ParentId!='0'">
-				<el-cascader
-				    :options="parentIdList"
-				    :props="{ checkStrictly: true,  value:'orgId',label:'orgName'}"
-				    clearable :disabled="isDisabled"  placeholder="请选择上级单位" v-model="formVal.ParentId"></el-cascader>
-			</el-form-item>
-			<el-form-item prop="orgNature" label="※单位性质 : ">
-				<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="changeOrgNature">
-					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of natureList"
-						:key="index" />
-				</el-select>
-			</el-form-item>
-			<el-form-item prop="stage" label="※教育阶段 : " v-if="orgNatureVal">
-				<el-select placeholder="请选择教育阶段" v-model="formVal.stage" @change="changeStage">
-					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of stageList"
-						:key="index" />
-				</el-select>
-			</el-form-item>
-			<el-form-item prop="educational" label="※教育学制 : " v-if="stageVal">
-				<el-select placeholder="请选择教育学制" v-model="formVal.educational">
-					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of educationalList"
-						:disabled="item.disabled" :key="index" />
-				</el-select>
-			</el-form-item>
-			<el-form-item prop="orgName" label="※单位名称 : ">
-				<el-input class="_inputWidth" v-model="formVal.orgName" placeholder="请输入单位名称" />
-			</el-form-item>
-			<el-form-item prop="AreaCode" label="※单位地址 : ">
-				<el-cascader placeholder="请选择单位地址" v-model="formVal.AreaCode" :options="options" @change="handleChange">
-				</el-cascader>
-			</el-form-item>
-			<el-form-item prop="areaAddress" label="详细地址 : ">
-				<el-input class="_inputWidth" v-model="formVal.areaAddress" placeholder="请输入详细地址" type="textarea"
-					maxlength="50" />
-			</el-form-item>
+				<el-form-item prop="introduce" label="单位简介 : ">
+					<el-input class="_inputWidth" v-model="formVal.introduce" placeholder="请大概描述您单位的简介" type="textarea"
+						maxlength="50" />
+				</el-form-item>
+			</el-form>
+		</div>
+		<div>
+			<el-descriptions title="账号设置"></el-descriptions>
+			<el-form label-width="200px" :model="formVal" ref="formVal1" :rules="rules">
+				<el-form-item prop="phonenumber" label="※登陆手机号 : ">
+					<el-input class="_inputWidth" v-model="formVal.phonenumber" placeholder="请输入手机号" type="number" />
 
-			<el-form-item prop="introduce" label="单位简介 : ">
-				<el-input class="_inputWidth" v-model="formVal.introduce" placeholder="请大概描述您单位的简介" type="textarea"
-					maxlength="50" />
-			</el-form-item>
-			<el-form-item prop="ContracrDate" label="※合同期限 : ">
-				<div style="width: 250px;">
-					<el-date-picker v-model="formVal.ContracrDate" type="daterange" range-separator="~"
-						format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间" end-placeholder="结束时间"
-						placeholder="请选择合同期限(起止日期)" style="width: 100%;" />
-				</div>
-			</el-form-item>
-			<el-form-item prop="isOpen" label="是否开启附属单位管理 : ">
-				<el-switch v-model="formVal.isOpen"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
-			</el-form-item>
-		</el-form>
+				</el-form-item>
+
+				<el-form-item prop="nickName" label="※账号归属人 : ">
+					<el-input class="_inputWidth" v-model="formVal.nickName" placeholder="请输入账号归属人" />
+				</el-form-item>
+				<div class="textStyle">登录手机号用于登录平台系统，请确认后续细操作</div>
+				<el-form-item prop="roleIds" label="※功能角色 : " label-width="200px">
+					<el-select placeholder="请选择功能角色" v-model="formVal.roleIds" class="_inputWidth">
+						<el-option :label="item.roleName" :value="item.roleId" v-for="(item,index) of roleList"
+							:key="index" />
+					</el-select>
+				</el-form-item>
+				<el-form-item prop="subordinateLimitation" label="是否允许创建下属单位 : " label-width="200px">
+					<el-switch v-model="formVal.subordinateLimitation" @change="changeSwitch"
+						style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
+				</el-form-item>
+
+				<el-form-item prop="subordinateLevel" label="※允许创建下属体系 : " label-width="200px" v-if="showInput">
+					<el-select placeholder="请下属层级数量" v-model="formVal.subordinateLevel" class="_inputWidth">
+						<el-option :label="item" :value="item" v-for="(item,index) of quantityList" :key="index" />
+					</el-select>
+				</el-form-item>
+				<div class="textStyle" v-if="showInput">下属单位拥有和主账号同等权利的功能，所以看数据仅限于自己单位内部数据</div>
+				<el-form-item prop="subordinateNum" label="※允许创建下属个数 : " label-width="200px" v-if="showInput">
+					<el-select placeholder="请下属个数" v-model="formVal.subordinateNum" class="_inputWidth">
+						<el-option :label="item" :value="item" v-for="(item,index) of quantityList" :key="index" />
+					</el-select>
+				</el-form-item>
+				<div class="textStyle" v-if="showInput">单位个数与系统无关，每增加一个单位其总数+1。</div>
+				<el-form-item prop="specification" label="※人员账号生成规则 : " label-width="200px">
+					<el-select placeholder="请选择生成规则" v-model="formVal.specification" class="_inputWidth"
+						@change="changeRule">
+						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of ruleList"
+							:key="index" />
+					</el-select>
+				</el-form-item>
+				<div class="textStyle">账号生成规则为：【SDDT+年月日+序列】例如：SDDT202305071</div>
+				<el-form-item prop="namePrefix" label="※人员账号前缀 : " v-if="showRuleInput">
+					<el-input class="_inputWidth" v-model="formVal.namePrefix" placeholder="请输入人员账号前缀"
+						onkeyup="value=value.replace(/[^a-zA-Z]/g, '')" />
+				</el-form-item>
+				<el-form-item prop="reportsLimitation" label="团体报告是否进行即时生成 : " label-width="200px">
+					<el-switch v-model="formVal.reportsLimitation"
+						style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
+				</el-form-item>
+				<div class="textStyle">关闭后团体报告将在次日进行生成，开启后团体报告将实时生成</div>
+
+				<!-- <el-form-item prop="isOpen" label="当前账号是否关联学校体系 : " label-width="200px" v-if="false">
+					<el-switch v-model="formVal.isOpen"
+						style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
+				</el-form-item> 
+				<div class="textStyle">学校产权报告需展示两份，后台存储一份，学生实时一份；其他单位产权这进行实时展示个体时的报告</div>-->
+				<el-form-item prop="ContracrDate" label="※合同期限 : " label-width="200px">
+					<div>
+						<el-date-picker v-model="formVal.ContracrDate" type="daterange" range-separator="~"
+							class="_inputWidth" format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间"
+							end-placeholder="结束时间" placeholder="请选择合同期限(起止日期)" />
+					</div>
+
+				</el-form-item>
+			</el-form>
+		</div>
+
 		<div class="_btns">
 			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
 			<el-button type="primary" @click="submitForm('formVal')" class="">保存</el-button>
 		</div>
-	</el-drawer>
+	</div>
 </template>
 
 <script>
 	import {
-		validateNickName,
+		validateInputRegular,
+		validateSelectRegular,
 		validateTelNum,
-		validateSuperiorOrg,
-		validateNature,
-		validateStage,
-		validateEducational,
-		validateOrgName,
-		validateAddress,
-		validateContracrDate,
+		validateContracrDate
 	} from "@/utils/reg.js"
-	import {
-		getTenantName
-	} from '@/utils/auth'
-	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	import city from "@/assets/city/code.json"
-	import {
-		editOrgAnizational,
-		orgAnizational,
-		getOrgTree
-	} from "@/api/system/orgAnizational";
 
 	import {
+		editCustomer,
+	} from "@/api/system/operation_customer";
+	import {
+		getStructure,
+	} from "@/api/system/structure";
+	import {
+		getStorage,
+		setStorage,
+		getTenantName
+	} from '@/utils/auth'
+	import {
+		listRole,
+	} from "@/api/system/role";
+	import {
 		getData,
+		getDatabase
 	} from "@/api/dictionaryTable";
 	export default {
 		data() {
@@ -113,98 +151,126 @@
 				options: city,
 				isShow: false, //添加是否弹出
 				formVal: {
-					userName: "",
-					nickName: "",
-					phonenumber: "",
-					parentId: "",
-					ParentId:"",
-					orgNature: "",
-					orgName: "",
-					stage: "",
-					educational: "",
-					AreaCode: "",
-					areaRegion: "",
-					areaAddress: "",
-					introduce: "",
-					ContracrDate: "",
-					isOpen: true,
-					orgId:""
 				},
+				natureList: "",
+				quantityList: ["3", "4", "5", "6", "7", "8", "9", "10", "100"],
+				ruleList: "",
 				orgNatureVal: false, //教育阶段是否展示
 				stageVal: false,
 				stageList: "",
 				educationalList: "",
-				orgTree: "", //上级单位列表
-				isDisabled: false, //是否禁用上级单位选项框
+				showInput: false,
+				showRuleInput: false,
+				roleList: [],
 				rules: {
-					userName: [{
+					orgName: [{
 						required: true,
-						validator: validateNickName,
-						trigger: 'blur'
+						validator: validateInputRegular,
+						trigger: 'blur',
+						regName: "单位名称"
+					}],
+					orgNature: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'blur',
+						regName: "单位性质"
+					}],
+					AreaCode: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'blur',
+						regName: "单位地址"
+					}],
+					stage: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'blur',
+						regName: "教育阶段"
+					}],
+					educational: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'blur',
+						regName: "教育学制"
+					}],
+					subordinateNum: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'blur',
+						regName: "下属个数"
+					}],
+					subordinateLevel: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'blur',
+						regName: "下属层级"
+					}],
+					specification: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'blur',
+						regName: "生成规则"
+					}],
+					namePrefix: [{
+						required: true,
+						validator: validateInputRegular,
+						trigger: 'blur',
+						regName: "账号前缀"
+					}],
+					nickName: [{
+						required: true,
+						validator: validateInputRegular,
+						trigger: 'blur',
+						regName: "归属人"
 					}],
 					phonenumber: [{
 						required: true,
 						validator: validateTelNum,
-						trigger: 'blur'
+						trigger: 'blur',
 					}],
-					ParentId: [{
+					roleIds: [{
 						required: true,
-						validator: validateSuperiorOrg,
-						trigger: 'change'
-					}],
-					orgNature: [{
-						required: true,
-						validator: validateNature,
-						trigger: 'change'
-					}],
-					stage: [{
-						required: true,
-						validator: validateStage,
-						trigger: 'change'
-					}],
-					educational: [{
-						required: true,
-						validator: validateEducational,
-						trigger: 'change'
-					}],
-					orgName: [{
-						required: true,
-						validator: validateOrgName,
-						trigger: 'change'
-					}],
-					AreaCode: [{
-						required: true,
-						validator: validateAddress,
-						trigger: 'change'
+						validator: validateSelectRegular,
+						trigger: 'blur',
+						regName: "功能角色"
 					}],
 					ContracrDate: [{
 						required: true,
 						validator: validateContracrDate,
-						trigger: 'change'
+						trigger: 'change',
+						regName: "合同期限"
 					}],
-
 				},
 			}
 		},
-		props: ["rightDrawer", "type", "row", "natureList","parentIdList"],
-		components: {
-			UniversalTitle,
-		},
+
+
 		methods: {
+			changeRule(e) {
+				if (e == 1 || e == 0) {
+					this.showRuleInput = true
+				} else {
+					this.showRuleInput = false
+				}
+			},
+			changeSwitch(e) {
+				if (e) {
+					this.showInput = true
+				} else {
+					this.showInput = false
+				}
+			},
 			changeOrgNature(e) {
-				let obj = this.changeVal(this.natureList, e)
-				if (obj.dictValue == 0) {
+				if ("0" == e) {
 					this.orgNatureVal = true
 				} else {
 					this.orgNatureVal = false
 					this.stageVal = false
-
 				}
 				this.formVal.stage = ""
 			},
 			changeStage(e) {
-				let obj = this.changeVal(this.stageList, e)
-				if (obj.dictValue == 0 || obj.dictValue == 1) {
+				if (e == 0 || e == 1) {
 					this.stageVal = true
 				} else {
 					this.stageVal = false
@@ -234,122 +300,117 @@
 					}
 				})
 				this.formVal.areaRegion = areaRegion.join("-")
+				getDatabase(value[0]).then(res => {
+					this.formVal.tenantName = res.data.tenantName
+				})
 			},
-			beforeClose() {
-				this.$refs.formVal.resetFields();
-				this.$parent.rightDrawer = false
-				this.isDisabled = false
 
-				this.orgNatureVal = false
-				this.stageVal = false
-
-			},
 			// 添加/编辑框
-			submitForm(formName) {
-				this.$refs[formName].validate((valid) => {
-					console.log(this.formVal.ParentId,Array.isArray(this.formVal.ParentId) ,"？？");
+			submitForm() {
+
+				this.$refs['formVal'].validate((valid) => {
 					if (valid) {
-						this.formVal.areaCode = this.formVal.AreaCode.join("-")
-						if (this.formVal.isOpen) {
-							this.formVal.subordinateLimitation = 0
-						} else {
-							this.formVal.subordinateLimitation = 1
-						}
-						let user = {}
-						user.userName = this.formVal.userName
-						user.nickName = this.formVal.nickName
-						user.phonenumber = this.formVal.phonenumber
-						user.roleIds = [localStorage.getItem("roleIds")]
-						this.formVal.tenantName = getTenantName()
-						this.formVal.user = user
-						if(Array.isArray(this.formVal.ParentId)){
-							this.formVal.parentId=this.formVal.ParentId.slice(-1).join(",")
-						}else{
-							this.formVal.parentId=this.formVal.ParentId
-						}
-						if (this.type == 1) {
-							if (this.formVal.ContracrDate.length > 1) {
-								this.formVal.contractPeriod = this.formVal.ContracrDate[0] + "~" + this.formVal
-									.ContracrDate[1]
+						this.$refs['formVal1'].validate((valid) => {
+							if (valid) {
+								console.log(this.formVal.nickName,"this.formVal");
+								if (this.formVal.reportsLimitation) {
+									this.formVal.reportsLimitation = '0'
+								} else {
+									this.formVal.reportsLimitation = '1'
+								}
+								if (this.formVal.subordinateLimitation) {
+									this.formVal.subordinateLimitation = '0'
+								} else {
+									this.formVal.subordinateLimitation = '1'
+								}
+								this.formVal.areaCode = this.formVal.AreaCode.join("-")
+								this.formVal.user.nickName = this.formVal.nickName
+								this.formVal.user.userName = ""
+								this.formVal.user.phonenumber = this.formVal.phonenumber
+								this.formVal.user.userId = this.formVal.userId
+								
+								this.formVal.status = ""
+								let roleIds = []
+								roleIds.push(this.formVal.roleIds)
+								this.formVal.user.roleIds = roleIds
+								if (this.formVal.ContracrDate.length > 1) {
+									this.formVal.contractPeriod = this.formVal.ContracrDate[0] + "~" + this
+										.formVal
+										.ContracrDate[1]
+								}
+								console.log(this.formVal,"this.formVal");
+								editCustomer(this.formVal).then(res => {
+									if (res.code == "200") {
+										this.$message({
+											message: '编辑成功',
+											type: 'success'
+										});
+										setTimeout(() => {
+											this.cancel()
+										}, 500)
+									}
+								})
 							}
-							editOrgAnizational(this.formVal).then(res => {
-								if (res.code == "200") {
-									this.$message({
-										message: '编辑成功',
-										type: 'success'
-									});
-									this.$parent.rightDrawer = false
-									this.$parent.getList()
-								}
-							})
-						} else {
-							this.formVal.contractPeriod = this.formVal.ContracrDate[0] + "~" +
-								this.formVal.ContracrDate[1]
-							orgAnizational(this.formVal).then(res => {
-								if (res.code == "200") {
-									this.$message({
-										message: '添加成功',
-										type: 'success'
-									});
-									this.$refs.formVal.resetFields()
-									this.$parent.rightDrawer = false
-									this.$parent.getList()
-								}
-							})
-						}
-					}
-				});
-			},
-
-			cancel(formName) {
-				this.$refs[formName].resetFields();
-				this.$parent.rightDrawer = false
-				this.isDisabled = false
-			},
-			changeVal(list, e) {
-				var obj = {}
-				obj = list.find(function(i) {
-					return i.dictValue === e
-				});
-				return obj
-			},
-			openDrawer() {
-				this.$nextTick(() => {
-					if (this.type == '0' || this.type == 2) {
-						this.$refs.formVal.resetFields();
-						this.formVal.educational = ""
-						this.formVal.stage = ""
-					}
-				})
-				this.getDatas()
-				this.getRow(this.row)
-			},
-			getRow(val) {
-				this.$nextTick(() => {
-					if (val && this.type == "1") {
-						this.formVal = JSON.parse(JSON.stringify(val))
-						this.formVal.AreaCode = this.formVal.areaCode.split("-")
-						this.formVal.ContracrDate = this.formVal.contractPeriod.split("~")
-						if (this.formVal.subordinateLimitation == "0") {
-							this.formVal.isOpen = true
-						} else {
-							this.formVal.isOpen = false
-						}
-						if (this.formVal.orgNature == '0') {
-							this.orgNatureVal = true
-							this.stageVal = true
-						}
-						this.formVal.ParentId = val.parentId
-					} else if (val && this.type == "2") { //添加下级
-						this.formVal.ParentId = val
-						this.isDisabled = true
+						});
 					}
 				})
 
 			},
-			getDatas() {
-			
-			
+
+			cancel() {
+				this.$router.go(-1)
+			},
+
+			getList() {
+				this.formVal = JSON.parse(this.$route.query.detail)
+				this.formVal.AreaCode = this.formVal.areaCode.split("-")
+				if ("0" == this.formVal.orgNature) {
+					this.orgNatureVal = true
+				}
+				if (this.formVal.stage == 0 || this.formVal.stage == 1) {
+					this.stageVal = true
+				}
+				if (this.formVal.reportsLimitation== '0') {
+					this.formVal.reportsLimitation= true
+				} else {
+					this.formVal.reportsLimitation = false
+				}
+				if (this.formVal.subordinateLimitation== '0') {
+					this.formVal.subordinateLimitation = true
+				} else {
+					this.formVal.subordinateLimitation = false
+				}
+				if (this.formVal.subordinateLimitation) {
+					this.showInput = true
+				} else {
+					this.showInput = false
+				}
+				this.formVal.ContracrDate=this.formVal.contractPeriod.split("~")
+				if (this.formVal.specification=='0'||this.formVal.specification=='1') {
+					this.showRuleInput = true
+				} else {
+					this.showRuleInput = false
+				}
+				this.formVal.user={}
+				getDatabase(this.formVal.areaCode.split("-")[0]).then(res => {
+					this.formVal.tenantName = res.data.tenantName
+				})
+				this.formVal.roleIds = this.formVal.roleId.replace(/,/g, "")
+				console.log(this.formVal,"this.formVal");
+				let data = {
+					pageNum: 1,
+					pageSize: 100
+				}
+				listRole(data).then(res => {
+					this.roleList = res.rows
+				})
+				getData("num_rule").then(res => {
+					this.ruleList = res.data;
+					
+				})
+				getData("org_nature").then(res => {
+					this.natureList = res.data;
+				})
 				//教育阶段
 				getData("org_stage").then(res => {
 					this.stageList = res.data
@@ -357,72 +418,38 @@
 				//学制
 				getData("org_educational").then(res => {
 					this.educationalList = res.data
-			
+
 				})
-			
-				//上级组织
-				getOrgTree(localStorage.getItem("orgId")).then(res => {
-					this.orgTree = res.data
-				})
+
+
 			}
 
 		},
-		watch: {
-			rightDrawer(val) {
-				this.isShow = val
-			},
+		mounted() {
+			this.getList()
+		}
 
-		},
-		
 	}
 </script>
 
-<style scoped>
-	/* --------添加弹出框--------------- */
-
-	.cancel {
-		background-color: rgba(242, 242, 242, 1) !important;
-		color: #7F7F7F !important;
-		border: none;
-	}
-
-	._addInputs {
-		align-items: center;
-	}
-
-	._input {
-		width: 250px;
-		/* height: 40px; */
-
-	}
-
-	:deep(.el-form-item__label) {
-		width: 162px !important;
-	}
-
-
-
-	._title {
-		color: #000;
-		font-weight: bolder;
-	}
-
-	._btn {
-		background-color: rgba(0, 191, 191, 1);
-		color: white;
-		width: 110px;
-		height: 40px;
-		border-radius: 8%;
-	}
-
-	._btns {
-		margin-top: 20px;
+<style scoped lang="scss">
+	.app-container {
 		display: flex;
-		justify-content: center;
-	}
+		flex-direction: column;
+		justify-content: space-around;
 
+		._addInputs {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			width: 1200px;
+		}
 
-	:deep(.el-tooltip__trigger) {
-		width: 250px !important;
+		.textStyle {
+			color: #aaa;
+			font-size: 12px;
+			text-align: center;
+			width: 650px;
+		}
 	}
 </style>

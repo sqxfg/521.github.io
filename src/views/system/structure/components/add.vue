@@ -43,14 +43,14 @@
 				</el-select>
 
 			</el-form-item>
-			<el-form-item prop="headUser" label="※组织负责人 : " v-if="orgNature=='2'">
+			<el-form-item prop="headUser" label="※组织负责人 : " v-if="orgNature=='0'">
 
 				<el-select placeholder="请选择组织负责人" v-model="formVal.headUser">
 					<el-option :label="item.label" :value="item.id" v-for="(item,index) of userTreeList" :key="index" />
 				</el-select>
 				<!-- <div>当前负责人未关联管理员角色，请及时关联对应账号角色</div> -->
 			</el-form-item>
-			<el-form-item prop="upgrade" label="是否跟随平台进行升级 : " v-if="orgNature=='2'">
+			<el-form-item prop="upgrade" label="是否跟随平台进行升级 : " v-if="orgNature=='0'">
 				<el-switch v-model="formVal.upgrade"
 					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
 			</el-form-item>

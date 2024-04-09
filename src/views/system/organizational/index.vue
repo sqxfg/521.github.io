@@ -2,10 +2,10 @@
 	<div class="app-container">
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
-			<el-form-item prop="orgId">
+			<el-form-item prop="ancestors">
 				<el-cascader :options="parentList"
 					:props="{ checkStrictly: true,  value:'orgId',label:'orgName',emitPath:false}" clearable filterable
-					placeholder="请选择上级单位" v-model="queryParams.orgId"></el-cascader>
+					placeholder="请选择上级单位" v-model="queryParams.ancestors"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="请输入单位名称/姓名/手机号" class="_input" />
@@ -40,8 +40,14 @@
 			</el-form-item>
 		</el-form>
 		<el-row :gutter="10" class="mb8">
+			<el-col :span="1.5" v-hasPermi="['operation:organizational:back']">
+			<el-button class="" type="primary"  plain @click="cancel()">返回</el-button>
+			</el-col>
 			<el-col :span="1.5">
 				<el-button type="primary" plain @click="addUser(' ','0')">添加单位</el-button>
+			</el-col>
+			<el-col :span="1.5" v-hasPermi="['operation:organizational:newBuild_transfer']">
+				<el-button type="primary"  plain @click="moveOrg()">单位转移</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button type="warning" plain @click="exportList">导出列表</el-button>
@@ -87,8 +93,7 @@
 						</el-button>
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">查看
 						</el-button>
-						<!-- v-hasPermi="['system:organizational:edit']" -->
-						<el-button size="small" type="primary" link @click="addUser(scope.row,'1')">编辑
+						<el-button size="small" type="primary" link v-if="scope.row.orgId!=nowOrgId" @click="addUser(scope.row,'1')">编辑
 						</el-button>
 						<el-dropdown size="small">
 							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
@@ -116,7 +121,7 @@
 		</checkDetail>
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
-
+		<showMoveOrg :showMove="showMove"></showMoveOrg>
 
 	</div>
 </template>
@@ -124,13 +129,13 @@
 <script>
 	import city from "@/assets/city/code.json"
 	import addUser from "./components/add"
+	import showMoveOrg from "./components/showMoveOrg"
 	import checkDetail from "./components/checkDetail"
 	import Dialog from "./components/Dialog"
+	
 	import {
+		getTenantName,
 		getStorage
-	} from "@/utils/auth"
-	import {
-		getTenantName
 	} from '@/utils/auth'
 	import {
 		getData,
@@ -142,12 +147,11 @@
 		data() {
 
 			return {
+				showMove:false,
 				options: city,
 				showSearch: true,
 				queryParams: {
-					orgId: "",
-					pageNum: 1,
-					pageSize: 10,
+					ancestors: "",
 					orgNature: "",
 					areaCode: [],
 					status: "",
@@ -170,29 +174,37 @@
 				natureList: [],
 				row: "",
 				detailRow: "",
-				parentList: []
+				parentList: [],
+				tenantName:"",
+				nowOrgId:""
 			};
 		},
 		components: {
 			checkDetail,
 			addUser,
-			Dialog
+			Dialog,
+			showMoveOrg
 		},
 		methods: {
+			cancel() {
+				this.$router.go(-1)
+			},
 			search() {
-
 				this.getList()
 			},
 			reset() {
 				this.$refs.queryForm.resetFields()
+				if (this.$route.query.orgId) {
+					this.queryParams.ancestors = this.$route.query.orgId
+				} else {
+					this.queryParams.ancestors = localStorage.getItem("orgId") == "100" ? '' : localStorage.getItem("orgId")
+				}
 				this.queryParams.areaRegion = ""
 				this.getList()
 			},
 			//列表操作栏
 			delect(val) {
 				this.dialogVisible = true
-				console.log(val.orgId, "?");
-				// if (true) {
 				this.dialogData = {
 					dialogTitle: "数据删除",
 					dialogContent: `你是否要删除${val.orgName}，删除后该单位数据将清空，不可恢复。您是否要进行删除？ `,
@@ -213,8 +225,10 @@
 					pasWord: val.phonenumber
 				}
 			},
+			moveOrg(){
+				this.showMove = true
+			},
 			addUser(row, type) {
-
 				this.rightDrawer = true
 				this.type = type
 				this.row = row
@@ -291,16 +305,9 @@
 			},
 			getList() {
 				this.loading = true
-				this.queryParams.ancestors = localStorage.getItem("orgId") == "100" ? '' : localStorage.getItem("orgId")
-
 				getOrganizational(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.data
 					this.parentList = this.parentList.length > 0 ? this.parentList : this.tableData
-					if (this.$route.query.orgId) {
-						this.queryParams.orgId = this.$route.query.orgId
-					} else {
-						this.queryParams.orgId = localStorage.getItem("orgId")
-					}
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -308,8 +315,14 @@
 			},
 		},
 		mounted() {
+			if (this.$route.query.orgId) {
+				this.queryParams.ancestors = this.$route.query.orgId
+			} else {
+				this.queryParams.ancestors = localStorage.getItem("orgId") == "100" ? '' : localStorage.getItem("orgId")
+			}
+			this.nowOrgId=getStorage('orgId')
 			this.getList()
-			
+			this.tenantName=getTenantName()
 			getData("org_nature").then(res => {
 				this.natureList = res.data;
 			})

@@ -19,13 +19,7 @@ export function changeStatus(data) {
 }
 
 
-//删除客户
-export function delectCustomer(orgId) {
-	return request({
-		url: '/system/customer/'+orgId,
-		method: 'delete',
-	})
-}
+
 //编辑客户
 export function editCustomer(data) {
 	return request({
@@ -46,7 +40,7 @@ export function addCustomer(data) {
 // 重置密码
 export function resetPwd(data) {
 	return request({
-		url: '/system/orgUser/resetPwd',
+		url: '/system/customer/resetPwd',
 		method: 'put',
 		data: data
 	})

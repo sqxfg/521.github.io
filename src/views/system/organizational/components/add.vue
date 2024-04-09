@@ -22,7 +22,7 @@
 				</div>
 			</el-form-item>
 			<UniversalTitle :Title="'单位信息'"></UniversalTitle>
-			<el-form-item prop="ParentId" label="※上级单位 : " v-if="formVal.ParentId!='0'">
+			<el-form-item prop="ParentId" label="※上级单位 : " >
 				<el-cascader
 				    :options="parentIdList"
 				    :props="{ checkStrictly: true,  value:'orgId',label:'orgName'}"
@@ -106,6 +106,7 @@
 
 	import {
 		getData,
+		getDatabase
 	} from "@/api/dictionaryTable";
 	export default {
 		data() {
@@ -234,6 +235,9 @@
 					}
 				})
 				this.formVal.areaRegion = areaRegion.join("-")
+				getDatabase(value[0]).then(res => {
+					this.formVal.tenantName = res.data.tenantName
+				})
 			},
 			beforeClose() {
 				this.$refs.formVal.resetFields();
@@ -247,7 +251,6 @@
 			// 添加/编辑框
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
-					console.log(this.formVal.ParentId,Array.isArray(this.formVal.ParentId) ,"？？");
 					if (valid) {
 						this.formVal.areaCode = this.formVal.AreaCode.join("-")
 						if (this.formVal.isOpen) {
@@ -259,8 +262,7 @@
 						user.userName = this.formVal.userName
 						user.nickName = this.formVal.nickName
 						user.phonenumber = this.formVal.phonenumber
-						user.roleIds = [localStorage.getItem("roleIds")]
-						this.formVal.tenantName = getTenantName()
+						user.roleIds =this.$route.query.roleId?[this.$route.query.roleId.replace(/,/g, '')]: [localStorage.getItem("roleIds")]
 						this.formVal.user = user
 						if(Array.isArray(this.formVal.ParentId)){
 							this.formVal.parentId=this.formVal.ParentId.slice(-1).join(",")
@@ -340,6 +342,9 @@
 							this.stageVal = true
 						}
 						this.formVal.ParentId = val.parentId
+						getDatabase(this.formVal.areaCode.split("-")[0]).then(res => {
+							this.formVal.tenantName = res.data.tenantName
+						})
 					} else if (val && this.type == "2") { //添加下级
 						this.formVal.ParentId = val
 						this.isDisabled = true
@@ -361,7 +366,8 @@
 				})
 			
 				//上级组织
-				getOrgTree(localStorage.getItem("orgId")).then(res => {
+				let orgId=this.$route.query.roleId?this.$route.query.roleId:localStorage.getItem("orgId")
+				getOrgTree(orgId).then(res => {
 					this.orgTree = res.data
 				})
 			}
