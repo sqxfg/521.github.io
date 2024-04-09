@@ -331,7 +331,7 @@
 
 <script setup name="User">
 import { getToken } from "@/utils/auth";
-import { changeUserStatus, resetUserPwd, delUser, getUser, updateUser, addUser, deptTreeSelect,listUserAdmin } from "@/api/system/user";
+import { changeUserStatus,  resetUserPwd, delUser, getUser, updateUser, addUser, deptTreeSelect,listUserAdmin } from "@/api/system/user";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
