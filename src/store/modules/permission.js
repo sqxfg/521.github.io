@@ -4,7 +4,7 @@ import { getRouters,getRoutersParam } from '@/api/menu'
 import Layout from '@/layout/index'
 import ParentView from '@/components/ParentView'
 import InnerLink from '@/layout/components/InnerLink'
-import  {setMenuRoute,setMenuStatus, getMenuRoute,getMenuStatus } from "@/utils/auth"
+import  {setMenuRoute,setMenuStatus, getMenuRoute,getMenuStatus,setStorage } from "@/utils/auth"
 
 // 匹配views里面所有的.vue文件
 const modules = import.meta.glob('./../../views/**/*.vue')
@@ -38,29 +38,27 @@ const usePermissionStore = defineStore(
 	    this.pageSidebarRouters = routes
 	  },
 	  getRoutersParamFun(roles){
-		  //return new Promise(resolve => {
+		 // return new Promise(resolve => {
 		    // 向后端请求路由数据
 			if(roles.menuId){
 				getRoutersParam(roles).then(res => {
-					/* if(!getMenuStatus("MenuStatus")){
-						//location.reload()
-						//setTimeout("window.location.reload()",500)
-					} */
 					setMenuRoute('menuRoute',res.data)
-					
+					setStorage("menuId",roles.menuId)
 				  const sdata = JSON.parse(JSON.stringify(res.data))
 				  const rdata = JSON.parse(JSON.stringify(res.data))
 				  const defaultData = JSON.parse(JSON.stringify(res.data))
 				  const pageSidebarRouters = filterAsyncRouter(sdata)
 				  const defaultRoutes = filterAsyncRouter(defaultData)
+				  const asyncRoutes = filterDynamicRoutes(pageSidebarRouters)
+				  asyncRoutes.forEach(route => { router.addRoute(route) })
 				  this.setPageSidebarRouters(pageSidebarRouters)
 				  this.pageSidebarRouters=JSON.parse(getMenuRoute("menuRoute"))
+				  this.setDefaultRoutes(pageSidebarRouters)
 				  if(res.data && res.data.length){
 				  	setMenuStatus('MenuStatus', true)
 				  }else{
 				  	setMenuStatus('MenuStatus', false)
 				  }
-				  console.log(getMenuStatus('MenuStatus'),"77777")
 			  })
 		  }else{
 		  	setMenuStatus('MenuStatus', false)
@@ -105,7 +103,7 @@ const usePermissionStore = defineStore(
           }) 
           const rewriteRoutes = filterAsyncRouter(rdata, false, true)
           const defaultRoutes = filterAsyncRouter(defaultData)
-          const asyncRoutes = filterDynamicRoutes(dynamicRoutes)
+          const asyncRoutes = filterDynamicRoutes(sidebarRoutes)
           asyncRoutes.forEach(route => { router.addRoute(route) })
 		  this.setRoutes(rewriteRoutes)
 		  this.setSidebarRouters(constantRoutes.concat(sidebarRoutes))
@@ -174,6 +172,7 @@ function filterChildren(childrenMap, lastRouter = false) {
 // 动态路由遍历，验证是否具备权限
 export function filterDynamicRoutes(routes) {
   const res = []
+  console.log(routes,"dddddddddddddddddddddddddd0000077")
   routes.forEach(route => {
     if (route.permissions) {
       if (auth.hasPermiOr(route.permissions)) {

@@ -59,6 +59,7 @@
 					</template>
 				</template>
 			</el-table-column>
+			<el-table-column prop="orgName" align="center" label="发布单位" />
 		    <el-table-column prop="coverSrc" align="center" label="封面图片" >
 				<template #default="scope">
 					<div style="display: flex;align-items: center;height: 100%;justify-content: center;">
@@ -106,8 +107,8 @@
 		    @pagination="getList"
 		 />
 		<!-- 科普详情 -->
-		<el-drawer title="科普详情" v-model="openInfo" @close="handleClose"  size="92vw" modal-class="custom-drawer-modal custom-drawer-modal1">
-			<popularInfo v-model:RowId="tableRowId" v-model:source="InfoSource"></popularInfo>
+		<el-drawer destroy-on-close title="科普详情" v-model="openInfo" @close="handleCloseInfo"  size="92vw" modal-class="custom-drawer-modal custom-drawer-modal1">
+			<popularInfo :info="dataInfo"  v-model:opened="openInfoStatus" v-model:source="InfoSource"></popularInfo>
 		</el-drawer>
 	</div>
 </template>
@@ -145,10 +146,12 @@
 		orgId:undefined,//单位ID
 		params:{beginTime:undefined,endTime:undefined},//{beginTime:发布开始时间，endTime：发布结束时间}
 	})
+	const dataInfo=ref({})
 	const pickerVal = ref('')
 	const InfoSource=ref("content")
 	const tableRowId=ref()
 	const openInfo=ref(false)
+	const openInfoStatus=ref(true)
 	const uploadALYRef=ref()
 	const btnTitle=ref('')
 	const radioVal=ref('')
@@ -169,8 +172,21 @@
 	const switchChange=(val)=>{}
 	//查看详情
 	const handleLook=(e)=>{
-		openInfo.value=true
 		tableRowId.value=e.id
+		getPopularInfo(e.id).then(res=>{
+			 if(res.data.text){
+				if(res.data.text.indexOf("img")>-1){
+					res.data.text=res.data.text.replace(/<img/gi,'<img style="width:100%"')
+					res.data.text=res.data.text.replace(/#image/gi,'data:image')
+					if(res.data.text.indexOf("!wm")>-1){
+						res.data.text=res.data.text.replace(/!wm/gi,'')
+					}
+				} 
+			}
+			 dataInfo.value=res.data;
+			 openInfo.value=true;
+			 openInfoStatus.value=true;
+		})
 	}
 	//时间选择监听
 	const pickerChange=(val)=>{
@@ -187,7 +203,8 @@
 		}
 	}
 	const handleCloseInfo=()=>{
-		openInfo.value=false
+		openInfo.value=false;
+		openInfoStatus.value=false;
 	}
 	//禁用
 	const handleDisabled=(e)=>{
@@ -257,12 +274,12 @@
 	/* 获取量表标签 */
 	const getLabelLists=()=>{
 		let orgId=getStorage("orgId")
-		getLabelList(orgId).then(res=>{
+		/* getLabelList(orgId).then(res=>{
 			labelList.value=res.rows;
-		}) 
-		/* popularSelectLabelList(orgId).then(res=>{
-			labelList.value=res.data;
 		}) */
+		 popularSelectLabelList(orgId).then(res=>{
+			labelList.value=res.data;
+		})
 	}
 	getLabelLists()
 	getList()

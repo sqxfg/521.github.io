@@ -236,7 +236,7 @@
 		 	</div>
 		 </el-drawer>
 		 <!-- 详情 -->
-		 <el-drawer title="训练详情" v-model="openInfo" @close="handleClose" size="92vw" modal-class="custom-drawer-modal custom-drawer-modal1">
+		 <el-drawer title="训练详情" destroy-on-close v-model="openInfo" @close="handleClose" size="92vw" modal-class="custom-drawer-modal custom-drawer-modal1">
 		 	<info v-model:RowId="tableRowId"  v-model:videoCurrentTime="videoCurrentTime" v-model:source="InfoSource"></info>
 		 </el-drawer>
 	</div>
@@ -352,13 +352,15 @@ import { nextTick } from "vue"
 	}
 	const videoId=ref()
 	const getVideoId=(val)=>{
-		sys_file_type.value.forEach(item=>{
+		console.log(val,"00000000000000",sys_file_type.value)
+		/* sys_file_type.value.forEach(item=>{
 			if(item.value=='0'){
 				videoId.value=val;
 			}else{
-				addform.value.url=val
+			
 			}
-		})
+		}) */
+			addform.value.url=val
 		console.log(addform.value,"ooooo")
 	}
 	const handleAddFun=()=>{
@@ -515,7 +517,7 @@ import { nextTick } from "vue"
 		}
 		proxy.$refs['addformRef'].validate(valid=>{
 			if (valid) {
-				 addform.value.labelIds=addform.value.labelIds.toString();
+				addform.value.labelIds=addform.value.labelIds.toString();
 				addform.value.orgNature=addform.value.orgNature.toString();
 				addform.value.softwareBrand=addform.value.softwareBrand.toString();
 				addform.value.moodRecord=addform.value.moodRecord?'0':'1'
@@ -536,6 +538,11 @@ import { nextTick } from "vue"
 						proxy.$modal.msgSuccess("添加成功");
 						open.value = false;
 						getListFun();
+					}).catch(res=>{
+						console.log( addform.value.labelIds,"9999")
+						/* addform.value.labelIds=addform.value.labelIds.join(",");
+						addform.value.orgNature=addform.value.orgNature.join(",");
+						addform.value.softwareBrand=addform.value.softwareBrand.join(","); */
 					})
 				}	
 			}

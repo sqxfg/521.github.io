@@ -2,6 +2,11 @@
 	<div class="app-container">
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
+			<el-form-item prop="orgId">
+				<el-cascader :options="parentList"
+					:props="{ checkStrictly: true,  value:'orgId',label:'orgName',emitPath:false}" clearable filterable
+					placeholder="请选择上级单位" v-model="queryParams.orgId"></el-cascader>
+			</el-form-item>
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="请输入单位名称/姓名/手机号" class="_input" />
 			</el-form-item>
@@ -140,7 +145,7 @@
 				options: city,
 				showSearch: true,
 				queryParams: {
-					orgName: "",
+					orgId: "",
 					pageNum: 1,
 					pageSize: 10,
 					orgNature: "",
@@ -165,6 +170,7 @@
 				natureList: [],
 				row: "",
 				detailRow: "",
+				parentList: []
 			};
 		},
 		components: {
@@ -257,7 +263,7 @@
 				}, `单位列表${str}.xlsx`).then(res => {
 					console.log("成功");
 				})
-				
+
 
 			},
 			handleChange(value) {
@@ -289,6 +295,12 @@
 
 				getOrganizational(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.data
+					this.parentList = this.parentList.length > 0 ? this.parentList : this.tableData
+					if (this.$route.query.orgId) {
+						this.queryParams.orgId = this.$route.query.orgId
+					} else {
+						this.queryParams.orgId = localStorage.getItem("orgId")
+					}
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -297,6 +309,7 @@
 		},
 		mounted() {
 			this.getList()
+			
 			getData("org_nature").then(res => {
 				this.natureList = res.data;
 			})

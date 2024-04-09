@@ -58,3 +58,10 @@ export function optionselect() {
     method: 'get'
   })
 }
+/* 字典表单位性质的调取   根据上级单位 */
+export function getOrgNatureList(orgId){
+	return request({
+		url:'/system/dict/data/orgNatureDictList/'+orgId,
+		method:'get'
+	})
+}

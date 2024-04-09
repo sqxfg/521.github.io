@@ -11,6 +11,7 @@ import {
 	setTenantName,
 	removeTenantName,
 	setStorage,
+	removeStorage,
 	getStorage
 } from '@/utils/auth'
 import defAva from '@/assets/images/profile.jpg'
@@ -76,6 +77,8 @@ const useUserStore = defineStore(
 									this.organInfo = item;
 								}
 							})
+						}else{
+							removeStorage("orgName")
 						}
 						let roleIds = []; //创建单位所传
 						user.roles.forEach(item=>{

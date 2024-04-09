@@ -64,6 +64,7 @@
 	const sidebarSo = computed(() => appStore.sidebar)
 	const routeDatas=ref([]);//Object.entries(numbers)
 	routeDatas.value=JSON.parse(getMenuRoute("menuRoute"))
+	console.log(pageSidebarRouters.value,"++++++++++")
 	const sideTheme = computed(() => {
 		switch (settingsStore.sideTheme) {
 			case "theme-dark":
@@ -114,7 +115,7 @@
 		
 	})
 </script>
-<style>
+<style lang="scss">
 	.el-scrollbar{
 		background-color: #fff;
 	}
@@ -127,15 +128,26 @@
 	.el-scrollbar-div .custom-el-menu{
 		height: calc(100vh - 60px);
 	}
+	.firstMenu{
+		
+	}
 	.firstMenu> .custom-el-sub-menu>.el-sub-menu__title{
 			display:flex;
 			justify-content:center;
 			margin: 8px;
 			box-shadow: 2px 2px 15px 0px #E1E1E1;
+			background: #3794FE;
+			border-radius: 6px;
+			height: 48px;
+			 .c12{
+				color: #fff;
+			}
+			
 			
 		}
 		.firstMenu>.custom-el-sub-menu>.el-sub-menu__title>.el-sub-menu__icon-arrow{
-			display: none;
+			/* display: none; */
+			color: #fff;
 		}
 </style>
 <style lang="scss">

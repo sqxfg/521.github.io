@@ -85,7 +85,7 @@
 		   <el-table-column label="操作" align="center" width="200"  class-name="small-padding fixed-width">
 		      <template #default="scope">
 				<el-button link type="primary"   @click="handleLook(scope.row)">查看</el-button>
-		        <el-button link type="primary"  v-hasPermi="['popular:handpick:remove']"  @click="handleDelete(scope.row)">删除</el-button>
+		        <el-button  link type="primary"  v-hasPermi="['popular:handpick:remove']"  @click="handleDelete(scope.row)">删除</el-button>
 				<el-button  type='primary' link v-hasPermi="['popular:handpick:cancelTop']" v-if="scope.row.top=='1'" @click="handleCancelTop(scope.row)">取消置顶</el-button>
 				<el-button  type='primary' link v-hasPermi="['popular:handpick:setTop']" v-if="scope.row.top=='0'" @click="handleSetTop(scope.row)">置顶</el-button>
 			 </template>
@@ -129,15 +129,15 @@
 			</div>
 		 </el-drawer>
 		 <!-- 科普详情 -->
-		 <el-drawer title="科普详情"  v-model="openInfo"  @close="handleCloseInfo" size="92vw" modal-class="custom-drawer-modal custom-drawer-modal1">
-		 	<popularInfo v-model:RowId="tableRowId" v-model:source="InfoSource"></popularInfo>
+		 <el-drawer title="科普详情"  destroy-on-close  v-model="openInfo"  @close="handleCloseInfo" size="92vw" modal-class="custom-drawer-modal custom-drawer-modal1">
+		 	<popularInfo v-model:info="dataInfo" v-model:opened="openInfo" v-model:source="InfoSource"></popularInfo>
 		 </el-drawer>
 	</div>
 </template>
 
 <script setup>
 	import {getLabelList} from "@/api/system/scale"
-	import {getHandpickList,addPopularHandpick,handpickSetTop,handpickCancelTop,addhandpickList,handpickDelete} from "@/api/system/popularScience"
+	import {getHandpickList,addPopularHandpick,handpickSetTop,handpickCancelTop,addhandpickList,handpickDelete,getHandpickInfo} from "@/api/system/popularScience"
 	import {getStorage,getToken} from '@/utils/auth'
 	import popularInfo from "../content/popularInfo"
 	const { proxy } = getCurrentInstance();
@@ -165,6 +165,7 @@
 	})
 	const InfoSource=ref("handpick")
 	const openInfo=ref(false)
+	const openInfoStatus=ref(true)
 	const tableRowId=ref('')
 	const pickerVal = ref('')
 	const addHandpickList=ref([])
@@ -175,6 +176,7 @@
 	const tableList=ref([])
 	const handpickIds=ref([])
 	const loading=ref(false)
+	const dataInfo=ref({})
 	//方法区域========================================================
 	//时间选择监听
 	const pickerChange=(val)=>{
@@ -253,12 +255,25 @@
 		})
 	}
 	const handleLook=(e)=>{
-		tableRowId.value=e.id
-		openInfo.value=true;
+		getHandpickInfo(e.id).then(res=>{
+			if(res.data.text){
+				if(res.data.text.indexOf("img")>-1){
+					res.data.text=res.data.text.replace(/<img/gi,'<img style="width:100%"')
+					res.data.text=res.data.text.replace(/#image/gi,'data:image')
+					if(res.data.text.indexOf("!wm")>-1){
+						res.data.text=res.data.text.replace(/!wm/gi,'')
+					}
+				} 
+			}
+			dataInfo.value=res.data
+			openInfo.value=true;
+			openInfoStatus.value=true;
+		})
 		
 	}
 	const handleCloseInfo=()=>{
 		openInfo.value=false;
+		openInfoStatus.value=false;
 	}
 	//添加精选的查询事件
 	const handleAddQuery=()=>{
@@ -276,7 +291,9 @@
 		}).then(() => {
 		  getList();
 		  proxy.$modal.msgSuccess("删除成功");
-		}).catch(() => {});
+		}).catch(() => {
+			console.log(proxy.$tab.updatePage())
+		});
 	}
 	//置顶
 	const handleSetTop=(el)=>{
