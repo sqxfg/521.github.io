@@ -64,7 +64,7 @@
 								<slider-vfc @statu="slide" :width="sliderWidth"/>
 							</el-form-item>
 							<el-form-item>
-								<div class="agreeDiv">
+								<div class="agreeDiv" style="user-select: none;">
 									<el-checkbox v-model="checked0"></el-checkbox>
 									<p class="agreeText">我已阅读并接收《道图心里用户服务协议》、《道图心理用户隐私协议》</p>
 								</div>
@@ -108,7 +108,7 @@
 				<!-- <img style="width: 200px; height: 100px"  src="../assets/images/loginImage.png" /> -->
 				<el-image :src="imageUrl" fit="contain"></el-image>
 			</div>
-			<div class="tip-div">
+			<div class="tip-div" style="user-select: none;">
 				<div class="tip-title">关于心理生态云平台的介绍</div>
 				<div class="tip-content">关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介绍关于心理生态云平台的介绍关于心理生态云平台的介绍关于心理生态云平台的介绍</div>
 			</div>
@@ -220,9 +220,10 @@
 			getMobileCode(loginFormMobile.value.phonenumber).then(res => {
 				let countDown = 60;
 				btnCodeText.value = "已发送"
+				disabledBtn.value=true
 				const timer = setInterval(() => {
 					if (countDown > 0) {
-						disabledBtn.value=true
+						
 						btnCodeText.value = `${countDown}s 后重试`;
 					} else {
 						disabledBtn.value=false
@@ -290,7 +291,6 @@
 	function handleLogin() {
 		if (isPassing.value&&checked0.value) {
 			proxy.$refs.loginRef.validate(valid => {
-				console.log(valid, "valid")
 				if (valid) {
 					loading.value = true;
 					// 勾选了需要记住密码设置在 cookie 中设置记住用户名和密码
