@@ -188,6 +188,7 @@
 
 			},
 			openDrawer() {
+				console.log(this.type,"??");
 				this.getRow(this.row)
 			},
 			beforeClose() {
@@ -261,9 +262,11 @@
 			getRow(val) {
 				this.$nextTick(() => {
 					if (this.type == '3') {
-						console.log(this.formVal.EidtVal.length);
+						console.log(this.formVal.EidtVal,"this.formVal.EidtVal");
 						if (this.formVal.EidtVal.length == 20 || this.formVal.EidtVal.length > 20) {
 							this.isAdd = false
+						}else{
+							this.isAdd = true
 						}
 					} else {
 						this.formVal.orgId = getStorage("orgId")

@@ -20,7 +20,7 @@
 					<div class="flex-item">
 						<div class="flex-i-L">姓名</div>
 						<div class="flex-i-R">
-							<el-input v-model="state.user.nickName" request :disabled="nameStatus"  class="w-300" placeholder="Please Input" />
+							<el-input v-model="state.user.nickName" request :disabled="nameStatus"  class="w-300" placeholder="请输入姓名" />
 							<template v-if="nameStatus">
 								<span class="mrlf15 textSpan" @click="nameUpdate">{{updateTitle}}</span>
 							</template>
@@ -37,14 +37,14 @@
 					<div class="flex-item">
 						<div class="flex-i-L">登录手机号</div>
 						<div class="flex-i-R">
-							<el-input v-model="state.user.phonenumber" class="w-300" placeholder="Please Input" />
+							<el-input v-model="state.user.phonenumber" class="w-300" placeholder="请输入手机号" />
 							<span class="mrlf15 textSpan" @click="UpdateBtnFun(1)">更改</span>
 						</div>
 					</div>
 					<div class="flex-item">
 						<div class="flex-i-L">登录用户名</div>
 						<div class="flex-i-R">
-							<el-input v-model="state.user.userName" class="w-300" placeholder="Please Input" />
+							<el-input v-model="state.user.userName" class="w-300" placeholder="请输入用户名" />
 							<span class="mrlf15 textSpan" @click="UpdateBtnFun(2)">更改</span>
 						</div>
 					</div>
@@ -117,6 +117,7 @@
 		roleGroup: {},
 		postGroup: {}
 	});
+	
 	const openResetPhone=ref(false);
 	const openResetUsername=ref(false);
 	const pwDialog=reactive({
@@ -168,7 +169,7 @@
 	}
 	function getlist(){
 		useUserStore().getInfo().then((res) => {
-			console.log(res)
+			state.user.passwords='******';
 			if(res.orgList&&res.orgList.length){
 				orgList.value=res.orgList
 			}

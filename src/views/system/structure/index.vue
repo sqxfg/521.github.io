@@ -3,12 +3,12 @@
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
 			<el-form-item prop="strName">
-				<el-input v-model="queryParams.strName" placeholder="请输入组织名称"  />
+				<el-input v-model="queryParams.strName" placeholder="请输入组织名称" />
 			</el-form-item>
-			<el-form-item  prop="typeName">
-				<el-select placeholder="请选择组织类型" v-model="queryParams.typeName"  >
-					<el-option :label="item.typeName" v-show="item.typeName" :value="item.typeName" v-for="(item,index) of architectureList"
-						:key="index" />
+			<el-form-item prop="typeName">
+				<el-select placeholder="请选择组织类型" v-model="queryParams.typeName">
+					<el-option :label="item.typeName" v-show="item.typeName" :value="item.typeName"
+						v-for="(item,index) of architectureList" :key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item>
@@ -18,17 +18,17 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
-				<el-button class="" type="primary" plain    @click="add('','0')" >添加组织</el-button>
+				<el-button class="" type="primary" plain @click="add('','0')">添加组织</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-button class=" " type="warning"  plain   @click="add('','3')" >编辑组织类型</el-button>
+				<el-button class=" " type="warning" plain @click="add('','3')">编辑组织类型</el-button>
 			</el-col>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 		<div>
-			<el-table :data="tableData" v-loading="loading" row-key="strId" style="width: 100%; margin-bottom: 20px"  border
-				stripe>
+			<el-table :data="tableData" v-loading="loading" row-key="strId" style="width: 100%; margin-bottom: 20px"
+				border stripe>
 				<el-table-column prop="strName" label="组织名称" show-overflow-tooltip />
 				<el-table-column prop="strType" label="组织类型" show-overflow-tooltip>
 					<template #default="scope">
@@ -51,20 +51,24 @@
 				</el-table-column>
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
-						<!-- v-hasPermi="['system:structure:add']" -->
-						<el-button size="small" type="primary" link @click="add(scope.row,'2')" >添加下级
-						</el-button>
-						<!-- v-hasPermi="['system:structure:edit']" -->
-						<el-button size="small" type="primary" link @click="add(scope.row,'1')" >编辑
-						</el-button>
-						<!-- v-hasPermi="['system:structure:remove']" -->
-						<el-button size="small" type="primary" link @click="delect(scope.row)" >删除 
-						</el-button>
+						<div v-if="scope.row.superiorsId!='0'">
+							<!-- v-hasPermi="['system:structure:add']" -->
+							<el-button size="small" type="primary" link @click="add(scope.row,'2')">添加下级
+							</el-button>
+							<!-- v-hasPermi="['system:structure:edit']" -->
+							<el-button size="small" type="primary" link @click="add(scope.row,'1')">编辑
+							</el-button>
+							<!-- v-hasPermi="['system:structure:remove']" -->
+							<el-button size="small" type="primary" link @click="delect(scope.row)">删除
+							</el-button>
+						</div>
+
 					</template>
 				</el-table-column>
 			</el-table>
 		</div>
-		<addOrg :rightDrawer="rightDrawer" ref="addOrg" :type="type" :userTreeList="userTreeList" :treeList="tableData" :row="row">
+		<addOrg :rightDrawer="rightDrawer" ref="addOrg" :type="type" :userTreeList="userTreeList" :treeList="tableData"
+			:row="row">
 		</addOrg>
 
 	</div>
@@ -81,7 +85,7 @@
 		getStructureTree,
 		getStructure,
 		getUserTree,
-		structureType 
+		structureType
 	} from "@/api/system/structure";
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	import addOrg from "./components/add"
@@ -89,7 +93,7 @@
 	export default {
 		data() {
 			return {
-				showSearch:true,
+				showSearch: true,
 				dialogVisible: false,
 				tableData: [],
 				rightDrawer: false,
@@ -97,7 +101,7 @@
 				type: "",
 				row: "",
 				loading: true,
-			
+
 				userTreeList: "",
 				architectureList: "",
 				queryParams: {
@@ -115,12 +119,12 @@
 		},
 		methods: {
 			search() {
-				
+
 				this.getList()
 			},
 			reset() {
 				this.$refs.queryForm.resetFields()
-				
+
 				this.getList()
 			},
 			//列表操作栏
@@ -163,19 +167,19 @@
 			getTree() {
 				let data = {}
 				data.orgId = getStorage("orgId")
-				
+
 				getUserTree(data).then(res => {
 					this.userTreeList = res.data
 				})
 			},
-			getArchitecture(){
+			getArchitecture() {
 				//组织类型
-				let data={
-					typeKeytypeKey:"org_architecture",
-					orgId:getStorage("orgId")
+				let data = {
+					typeKeytypeKey: "org_architecture",
+					orgId: getStorage("orgId")
 				}
 				structureType(data).then(res => {
-					this.$nextTick(()=>{
+					this.$nextTick(() => {
 						this.architectureList = res.data
 					})
 				})
@@ -185,7 +189,7 @@
 			this.getArchitecture()
 			this.getList()
 			this.getTree()
-			
+
 		}
 	};
 </script>
@@ -196,7 +200,7 @@
 		width: 40px !important;
 	} */
 
-	
+
 
 	.closeBtn {
 		width: 15px;
@@ -224,7 +228,7 @@
 		align-items: center;
 	}
 
-	
+
 
 	:deep(.asterisk-left) {
 		margin-top: 10px !important;
@@ -250,7 +254,7 @@
 		margin-top: 10px;
 	}
 
-	
+
 
 
 
@@ -266,7 +270,7 @@
 		align-items: center;
 	}
 
-	
+
 
 	:deep(.el-form-item__content) {
 		margin-left: 0px !important;

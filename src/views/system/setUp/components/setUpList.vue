@@ -29,10 +29,10 @@
 
 						<el-table-column label="操作" width="250">
 							<template #default="scope">
-								<el-button size="small" type="primary" link @click="addType('1',scope.row)">
+								<el-button v-if="scope.row.increaseType=='1'" size="small" type="primary" link @click="addType('1',scope.row)">
 									编辑
 								</el-button>
-								<el-button size="small" type="primary" link
+								<el-button size="small" v-if="scope.row.increaseType=='1'" type="primary" link
 									@click="delectType(scope.row.typeId)">删除
 								</el-button>
 							</template>

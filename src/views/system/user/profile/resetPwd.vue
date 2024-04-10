@@ -26,8 +26,8 @@
 	import {
 		updateUserPwd
 	} from "@/api/system/user";
+	
 	import {
-		getStorage,
 		removeMenuRoute,
 		removeMenuStatus
 	} from "@/utils/auth.js"
