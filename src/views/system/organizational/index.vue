@@ -34,7 +34,7 @@
 					<el-option label="停用" value="1" />
 				</el-select>
 			</el-form-item>
-			<el-form-item>
+			<el-form-item >
 				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
@@ -86,8 +86,7 @@
 				<el-table-column prop="userNum" label="单位人数" show-overflow-tooltip />
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
-						<!--  v-hasPermi="['system:organizational:add']" -->
-						<el-button size="small" type="primary" v-if="scope.row.status==0" link
+						<el-button size="small" type="primary" v-if="scope.row.status==0&&scope.row.orgId!=nowOrgId" link
 							@click="addUser(scope.row.orgId,'2')">
 							添加下级
 						</el-button>
@@ -95,7 +94,7 @@
 						</el-button>
 						<el-button size="small" type="primary" link v-if="scope.row.orgId!=nowOrgId" @click="addUser(scope.row,'1')">编辑
 						</el-button>
-						<el-dropdown size="small">
+						<el-dropdown size="small" v-if="scope.row.orgId!=nowOrgId">
 							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
@@ -105,7 +104,7 @@
 									<!-- v-hasPermi="['system:organizational:remove']" -->
 									<el-dropdown-item v-if="scope.row.status==1" @click="delect(scope.row)">删除
 									</el-dropdown-item>
-									<el-dropdown-item @click="changePassWord(scope.row)">重置密码</el-dropdown-item>
+									<el-dropdown-item @click="changePassWord(scope.row)" >重置密码</el-dropdown-item>
 								</el-dropdown-menu>
 							</template>
 						</el-dropdown>

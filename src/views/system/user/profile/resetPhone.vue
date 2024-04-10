@@ -40,6 +40,11 @@
 		getMobileCode,
 		sliderVfcFun
 	} from "@/api/login";
+	import useUserStore from '@/store/modules/user'
+	import {
+		removeMenuRoute,
+		removeMenuStatus
+	} from "@/utils/auth.js"
 	import SliderVfc from "@/components/SliderVfc/SliderVfc"
 	import {
 		isMobilePhone

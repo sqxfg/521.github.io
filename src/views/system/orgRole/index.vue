@@ -39,10 +39,10 @@
 					<template #default="scope">
 						<el-button size="small" type="primary" link @click="addOrg(scope.row,'2')">查看
 						</el-button>
-						<el-button size="small" type="primary" link @click="addOrg(scope.row,'1')"
+						<el-button size="small" type="primary" link v-if="scope.row.dataScope=='4'" @click="addOrg(scope.row,'1')"
 							>编辑
 						</el-button>
-						<el-button size="small" type="primary" link @click="delect(scope.row)">删除
+						<el-button size="small" type="primary" v-if="scope.row.dataScope=='4'" link @click="delect(scope.row)">删除
 						</el-button>
 					</template>
 				</el-table-column>

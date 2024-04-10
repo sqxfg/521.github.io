@@ -265,6 +265,8 @@
 						console.log(this.formVal.EidtVal,"this.formVal.EidtVal");
 						if (this.formVal.EidtVal.length == 20 || this.formVal.EidtVal.length > 20) {
 							this.isAdd = false
+						}else{
+							this.isAdd = true
 						}
 					} else {
 						this.formVal.orgId = getStorage("orgId")

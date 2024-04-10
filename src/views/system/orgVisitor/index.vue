@@ -78,7 +78,14 @@
 					</template>
 				</el-table-column>
 				<el-table-column prop="createTime" label="创建时间" show-overflow-tooltip />
-				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
+				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip >
+					<template #default="scope">
+							<div >
+								{{scope.row.strName.slice(0, -1)}}
+							</div>
+							
+						</template>
+					</el-table-column>
 				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
 				<el-table-column prop="status" label="账号状态" show-overflow-tooltip>
 					<template #default="scope">

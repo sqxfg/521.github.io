@@ -31,6 +31,10 @@
 		addRole,
 		editRoletUser
 	} from "@/api/system/orgRole";
+	import {
+		getStorage,
+		getTenantName
+	} from "@/utils/auth"
 	export default {
 		data() {
 			return {
@@ -86,7 +90,7 @@
 						}
 						this.formVal.menuIds = checkedKeys
 						this.formVal.orgId = localStorage.getItem("orgId")
-
+						this.formVal.tenantName = getTenantName()
 
 						if (this.type == 1) {
 							editRoletUser(this.formVal).then(res => {

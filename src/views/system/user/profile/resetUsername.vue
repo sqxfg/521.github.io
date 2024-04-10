@@ -54,7 +54,15 @@
 	import {
 		ElMessage
 	} from 'element-plus'
-
+	import {
+		validateNickName,
+		
+	} from "@/utils/reg.js"
+	import useUserStore from '@/store/modules/user'
+	import {
+		removeMenuRoute,
+		removeMenuStatus
+	} from "@/utils/auth.js"
 	const phoneCodeVal = "+86"
 	//验证状态
 	const isPassing = ref(false)
@@ -86,7 +94,7 @@
 		userName: [{
 			required: true,
 			trigger: "change",
-			message: "请输入用户名"
+			validator: validateNickName,
 		}],
 		phonenumber: [{
 			validator: isMobilePhone,

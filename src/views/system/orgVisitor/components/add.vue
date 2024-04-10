@@ -208,7 +208,6 @@
 						
 						this.formVal.tenantName = getTenantName()
 						this.formVal.strId=this.formVal.StrId.join(",")
-						console.log(this.formVal,"？？");
 						if (this.type == 1) {
 							editorgVisitor(this.formVal).then(res => {
 								if (res.code == "200") {
