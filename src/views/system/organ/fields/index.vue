@@ -164,9 +164,9 @@
 		reminder:undefined,
 		required:undefined
 	})
-	const rules=ref{
+	const rules={
 		name: [{ required: true, message: "字段名称不能为空", trigger: "blur" }],
-		types: [{ required: true, message: "引用控件不能为空", trigger: "blur" }],
+		types: [{ required: true, message: "引用控件不能为空", trigger: "blur" }]
 	}
 	const handleUpdate=(e)=>{
 		rowId.value = e.id;
