@@ -5,7 +5,7 @@
 		<template #header>
 			<span class="_title">{{title}}</span>
 		</template>
-		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="numType?rules:rules1">
+		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="visitorName" label="※姓名 : ">
 				<el-input v-model="formVal.visitorName" placeholder="请输入姓名" class="_input" :readonly="isRead" />
 			</el-form-item>
@@ -49,8 +49,8 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="StrId" label="※所属组织 : ">
-				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
-					clearable  :disabled="isRead" placeholder="请选择所属组织" v-model="formVal.StrId"></el-cascader>
+				<el-cascader :options="treeList" :props="{  value:'strId',label:'strName'}"
+					clearable :disabled="isRead" placeholder="请选择所属组织" v-model="formVal.StrId"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="joinTask" v-if="!type">
 				<div class="_radios">
@@ -78,11 +78,14 @@
 		validateSelectRegular
 	} from "@/utils/reg.js"
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
-
 	import {
 		editorgVisitor,
 		orgVisitor,
 	} from "@/api/system/orgVisitor";
+	import {
+		getStorage,
+		getTenantName
+	} from "@/utils/auth"
 	import {
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
@@ -91,26 +94,10 @@
 	} from "@/api/dictionaryTable";
 	export default {
 		data() {
-			const validateTelNum1 = (rule, value, callback) => {
-				let reg = /^[1][3,4,5,6.7,8,9][0-9]{9}$/
-				if (value && (!reg.test(value) || value.length != 11)) {
-					callback(new Error('请输入规范的手机号'));
-				}
-				return callback();
-			}
-			const validateIdNumber1 = (rule, value, callback) => {
-				let reg =
-					/^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/
-				if (value && !reg.test(value)) {
-					callback(new Error('请输入规范的身份证号'));
-				}
-				return callback();
-			}
-
 			return {
 				isRead: false,
 				isShow: false, //添加是否弹出
-				numType: false, //账号类型是否设置为手机号/身份证
+				specification: "", //账号类型是否设置为手机号/身份证
 				tableData: [],
 				nationList: "",
 				title: "",
@@ -123,8 +110,7 @@
 					nation: "",
 					visType: "",
 					health: "",
-					strId: "",
-					StrId:"",
+					StrId: "",
 					joinTask: "",
 				},
 				healthList: "",
@@ -145,49 +131,21 @@
 					StrId: [{
 						required: true,
 						validator: validateAffiliatedOrg,
-						trigger: 'change'
+						trigger: 'blur'
 					}],
 					phonenumber: [{
-						required: true,
+						required: false,
 						validator: validateTelNum,
 						trigger: 'blur'
 					}],
 					idNumber: [{
-						required: true,
+						required: false,
 						validator: validateIdNumber,
 						trigger: 'blur'
 					}],
 
 				},
-				rules1: {
-					visitorName: [{
-						required: true,
-						validator: validateUserName,
-						trigger: 'blur'
-					}],
-					sex: [{
-						required: true,
-						validator: validateSelectRegular,
-						trigger: 'blur',
-						regName: "性别"
-					}],
-					StrId: [{
-						required: true,
-						validator: validateAffiliatedOrg,
-						trigger: 'change'
-					}],
-					phonenumber: [{
-						required: false,
-						validator: validateTelNum1,
-						trigger: 'blur'
-					}],
-					idNumber: [{
-						required: false,
-						validator: validateIdNumber1,
-						trigger: 'blur'
-					}],
 
-				},
 			}
 		},
 		props: ["rightDrawer", "type", "treeList", "row", "sexList"],
@@ -209,9 +167,25 @@
 				if (!this.row) {
 					this.$refs['formVal'].resetFields();
 				}
+				getData("sys_health").then(res => {
+					this.healthList = res.data
+				})
+				//民族
+				getData("org_nation").then(res => {
+					this.nationList = res.data
+				})
+				let data = {
+					typeKey: "org_members",
+					pageNum: 1,
+					pageSize: 1000,
+					orgId: localStorage.getItem("orgId")
+				}
+				getPersonneTypeList(data).then(res => {
+					this.typeNameList = res.rows
+				
+				})
 				this.getRow(this.row)
 			},
-
 			beforeClose() {
 				this.$parent.rightDrawer = false
 				this.$refs.formVal.resetFields();
@@ -221,7 +195,7 @@
 					if (val) {
 						if (this.type == "1" || this.type == "2") {
 							this.formVal = JSON.parse(JSON.stringify(val))
-							this.formVal.StrId = val.strId
+							this.formVal.StrId=this.formVal.strId.split(",")
 						}
 					}
 				})
@@ -231,11 +205,10 @@
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
 						this.formVal.orgId = localStorage.getItem("orgId")
-						if(Array.isArray(this.formVal.StrId)){
-							this.formVal.strId=this.formVal.StrId.slice(-1).join(",")
-						}else{
-							this.formVal.strId=this.formVal.StrId
-						}
+						
+						this.formVal.tenantName = getTenantName()
+						this.formVal.strId=this.formVal.StrId.join(",")
+						console.log(this.formVal,"？？");
 						if (this.type == 1) {
 							editorgVisitor(this.formVal).then(res => {
 								if (res.code == "200") {
@@ -278,23 +251,21 @@
 		},
 		mounted() {
 
-			getData("sys_health").then(res => {
-				this.healthList = res.data
-			})
-			//民族
-			getData("org_nation").then(res => {
-				this.nationList = res.data
-			})
-			let data = {
-				typeKey: "org_members",
-				pageNum: 1,
-				pageSize: 1000,
-				orgId: localStorage.getItem("orgId")
+			
+			this.specification = getStorage("specification")
+			if (this.specification == '2') {
+				this.rules.phonenumber = [{
+					required: true,
+					validator: validateTelNum,
+					trigger: 'blur'
+				}]
+			}else if(this.specification == '3'){
+				this.rules.idNumber = [{
+					required: true,
+					validator: validateIdNumber,
+					trigger: 'blur'
+				}]
 			}
-			getPersonneTypeList(data).then(res => {
-				this.typeNameList = res.data
-
-			})
 		}
 
 	}

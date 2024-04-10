@@ -78,15 +78,7 @@
 					</template>
 				</el-table-column>
 				<el-table-column prop="createTime" label="创建时间" show-overflow-tooltip />
-				<el-table-column prop="strId" label="所属组织" show-overflow-tooltip>
-					<template #default="scope">
-						<div v-for="(item ,index) in strTreeList">
-							<div v-if="item.strId==scope.row.strId">
-								{{item.strName}}
-							</div>
-						</div>
-					</template>
-				</el-table-column>
+				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
 				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
 				<el-table-column prop="status" label="账号状态" show-overflow-tooltip>
 					<template #default="scope">
@@ -147,7 +139,8 @@
 	import checkVisitor from "./components/checkVisitor"
 	import {
 		getToken,
-		getTenantName
+		getTenantName,
+		getStorage
 	} from "@/utils/auth"
 	import {
 		getOrgVisitor,
@@ -159,9 +152,7 @@
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
-	import {
-		getStorage
-	} from "@/utils/auth"
+	
 	export default {
 		data() {
 			return {

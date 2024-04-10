@@ -117,6 +117,7 @@
 		roleGroup: {},
 		postGroup: {}
 	});
+	
 	const openResetPhone=ref(false);
 	const openResetUsername=ref(false);
 	const pwDialog=reactive({
@@ -168,7 +169,8 @@
 	}
 	function getlist(){
 		useUserStore().getInfo().then((res) => {
-			console.log(res)
+			state.user=res.user;
+			state.user.passwords='******';
 			if(res.orgList&&res.orgList.length){
 				orgList.value=res.orgList
 			}
@@ -179,6 +181,7 @@
 	function getUser() {
 		getUserProfile().then(response => {
 			state.user = response.data;
+			
 			state.user.passwords='******';
 			state.roleGroup = response.roleGroup;
 			state.postGroup = response.postGroup;

@@ -64,7 +64,7 @@
 					<el-switch v-model="formVal.subordinateLimitation" @change="changeSwitch"
 						style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
 				</el-form-item>
-				
+
 				<el-form-item prop="subordinateLevel" label="※允许创建下属体系 : " label-width="200px" v-if="showInput">
 					<el-select placeholder="请下属层级数量" v-model="formVal.subordinateLevel" class="_inputWidth">
 						<el-option :label="item" :value="item" v-for="(item,index) of quantityList" :key="index" />
@@ -94,7 +94,7 @@
 						style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
 				</el-form-item>
 				<div class="textStyle">关闭后团体报告将在次日进行生成，开启后团体报告将实时生成</div>
-				
+
 				<!-- <el-form-item prop="isOpen" label="当前账号是否关联学校体系 : " label-width="200px" v-if="false">
 					<el-switch v-model="formVal.isOpen"
 						style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
@@ -369,7 +369,18 @@
 											this.cancel()
 										}, 500)
 									}
-								})
+								}).catch(error => {
+									if (this.formVal.reportsLimitation==0) {
+										this.formVal.reportsLimitation = true
+									} else {
+										this.formVal.reportsLimitation = false
+									}
+									if (this.formVal.subordinateLimitation==0) {
+										this.formVal.subordinateLimitation = true
+									} else {
+										this.formVal.subordinateLimitation = false
+									}
+								});
 							}
 						});
 					}

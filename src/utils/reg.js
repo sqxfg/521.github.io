@@ -72,11 +72,20 @@ export function validateDimension (rule, value, callback) {
 
 //身份证
 export function validateIdNumber (rule, value, callback) {
-	
 	let reg = /^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/
-	if (!reg.test(value)) {
-		callback(new Error('请输入规范的身份证号'));
+	if(rule.required){
+		if (!reg.test(value)) {
+			callback(new Error('请输入规范的身份证号'));
+		}
+	}else{
+		if(value){
+			if (!reg.test(value)) {
+				callback(new Error('请输入规范的身份证号'));
+			}
+		}
+		
 	}
+	
 	return callback();
 }
 //所属组织
@@ -138,7 +147,6 @@ export function validateRoleName(rule, value, callback) {
 }
 //姓名
 export function validateUserName(rule, value, callback) {
-	console.log(rule,value,callback,"callback");
 	if (!value) {
 		callback(new Error('请输入姓名'));
 	}else if(value.length>50){
@@ -179,9 +187,19 @@ export function validateCounselorIntroduce(rule, value, callback) {
 //手机号
 export function validateTelNum(rule, value, callback) {
 	let reg = /^[1][3,4,5,6.7,8,9][0-9]{9}$/
-	if (!reg.test(value)||value.length!=11) {
-		callback(new Error('请输入规范的手机号'));
+	if(rule.required){
+		if (!reg.test(value)||value.length!=11) {
+			callback(new Error('请输入规范的手机号'));
+		}
+	}else{
+		if(value){
+			if (!reg.test(value)||value.length!=11) {
+				callback(new Error('请输入规范的手机号'));
+			}
+		}
+		
 	}
+	
 	return callback();
 };
 //上级单位

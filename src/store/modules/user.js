@@ -69,9 +69,12 @@ const useUserStore = defineStore(
 						setStorage("orgId", user.orgId)
 						setStorage("orgNature", user.org.orgNature)
 						setStorage("stage", stage)
+						
 						setStorage("userName", user.userName)
 						if (res.orgList && res.orgList.length) {
 							setStorage("orgName", res.orgList[0].orgName)
+							// 账号生成方式
+							setStorage("specification", res.orgList[0].specification)
 							// 是否开启 附属单位菜单
 							setStorage("subordinateLimitation", res.orgList[0].subordinateLimitation)
 							res.orgList.forEach((item, index) => {
@@ -112,6 +115,7 @@ const useUserStore = defineStore(
 						this.roles = []
 						this.permissions = []
 						localStorage.removeItem("roleIds")
+						removeStorage('specification')
 						removeStorage('subordinateLimitation')
 						removeToken()
 						removeTenantName()

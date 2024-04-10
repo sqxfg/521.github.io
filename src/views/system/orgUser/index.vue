@@ -91,6 +91,10 @@
 		getListUser,
 		getRoletUser
 	} from "@/api/system/orgUser";
+	import {
+		getOrgRole
+	} from "@/api/system/orgRole";
+	
 	export default {
 		data() {
 			return {
@@ -217,8 +221,13 @@
 				getListUser(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
-					getRoletUser().then(res => {
-						this.rowsList = res.data
+					let data={
+						pageNum: 1,
+						pageSize: 200,
+						orgId:localStorage.getItem("orgId")
+					}
+					getOrgRole(data).then(res => {
+						this.rowsList = res.rows
 						this.tableData.forEach(item => {
 							let arr = []
 							item.userRoleIds.split(",").forEach(p => {
