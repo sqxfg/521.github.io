@@ -75,7 +75,7 @@ const usePermissionStore = defineStore(
 						const defaultData = JSON.parse(JSON.stringify(res.data))
 						const pageSidebarRouters = filterAsyncRouter(sdata)
 						const defaultRoutes = filterAsyncRouter(defaultData)
-						const asyncRoutes = filterDynamicRoutes(pageSidebarRouters)
+						const asyncRoutes = filterDynamicRoutes(dynamicRoutes)
 						asyncRoutes.forEach(route => {
 							router.addRoute(route)
 						})
@@ -144,7 +144,7 @@ const usePermissionStore = defineStore(
 						})
 						const rewriteRoutes = filterAsyncRouter(rdata, false, true)
 						const defaultRoutes = filterAsyncRouter(defaultData)
-						const asyncRoutes = filterDynamicRoutes(sidebarRoutes)
+						const asyncRoutes = filterDynamicRoutes(dynamicRoutes)
 						asyncRoutes.forEach(route => {
 							router.addRoute(route)
 						})
