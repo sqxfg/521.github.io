@@ -35,7 +35,6 @@
 					<el-input class="_inputWidth" v-model="formVal.areaAddress" placeholder="请输入详细地址" type="textarea"
 						maxlength="500" />
 				</el-form-item>
-
 				<el-form-item prop="introduce" label="单位简介 : ">
 					<el-input class="_inputWidth" v-model="formVal.introduce" placeholder="请大概描述您单位的简介" type="textarea"
 						maxlength="5000" />
