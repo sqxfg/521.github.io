@@ -2,7 +2,7 @@
 	<div class="app-container">
 		<el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
 			<el-form-item  prop="name">
-				<el-input v-model="queryParams.name" placeholder="请输入量表名称" clearable 
+				<el-input v-model="queryParams.name" placeholder="请输入组合名称" clearable 
 					@keyup.enter="handleQuery"   style="width: 200px"/>
 			</el-form-item>
 			<el-form-item>
@@ -14,7 +14,7 @@
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
 				<el-button type="primary" plain  @click="handleAdd" v-hasPermi="['system:recommend:add']"
-					>添加量表</el-button>
+					>添加组合</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button type="danger" plain  
@@ -25,13 +25,13 @@
 		<el-table v-loading="loading" :data="scaleList" @selection-change="handleSelectionChange" :row-key="getRowKeys">
 			<el-table-column type="selection" width="55" align="center" :reserve-selection="true" />
 			<!-- <el-table-column label="" align="center" hidden prop="id" /> -->
-			<el-table-column label="量表名称" align="center" prop="name" />
-			<el-table-column label="单位性质" align="center" prop="orgnatureLabel" >
+			<el-table-column label="组合名称" align="center" prop="name" />
+			<el-table-column label="同步的客户类型" align="center" prop="orgnatureLabel" >
 				<template #default="scope">
 					<p v-for="(item,index) in scope.row.orgnatureLabels">{{item}}</p>
 				</template>
 			</el-table-column>	
-			<el-table-column label="量表介绍" align="center" prop="detail">
+			<el-table-column label="场景描述" align="center" prop="detail">
 				 <template #default="scope">
 				        <el-popover effect="light" trigger="hover" placement="top" width="300">
 				          <template #default>
@@ -60,16 +60,16 @@
 		<!-- 添加或修改心理量表管理对话框 -->
 		<el-drawer :title="title" v-model="open" size="600px" modal-class="custom-drawer-modal" >
 			<el-form ref="form" class="addRecommendScaleForm"  :model="form"  :rules="rules" label-width="140px">
-				<el-form-item label="量表名称" required  prop="name">
-					<el-input v-model="form.name"  placeholder="请输入量表名称" />
+				<el-form-item label="组合名称" required  prop="name">
+					<el-input v-model="form.name"  placeholder="请输入组合名称" />
 				</el-form-item>
-				<el-form-item label="单位性质" prop="orgnature" required >
+				<el-form-item label="同步的客户类型" prop="orgnature" required >
 					<el-select multiple v-model="form.orgnature" class="m-2" placeholder="请选择量表标签">
 						<el-option v-for="item in orgNatureList" :key="item.dictValue" :label="item.dictLabel"
 							:value="item.dictValue" />
 					</el-select>
 				</el-form-item>
-				<el-form-item label="量表介绍" prop="detail" required >
+				<el-form-item label="场景描述" prop="detail" required >
 					<el-input v-model="form.detail" type="textarea" placeholder="请输入内容" />
 				</el-form-item>
 			</el-form>
@@ -129,9 +129,9 @@
 				form: {},
 				// 表单校验
 				rules: {
-					name: [{ required: true, message: "量表名称不能为空", trigger: "blur" }],
-					detail: [{ required: true, message: "量表详情不能为空", trigger: "blur" }],
-					orgnature:[{ required: true, message: "单位性质不能为空", trigger: "blur" }],
+					name: [{ required: true, message: "组合名称不能为空", trigger: "blur" }],
+					detail: [{ required: true, message: "场景描述不能为空", trigger: "blur" }],
+					orgnature:[{ required: true, message: "同步的客户类型不能为空", trigger: "blur" }],
 				}
 			};
 		},
