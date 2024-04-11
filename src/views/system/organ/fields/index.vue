@@ -33,9 +33,12 @@
 			</el-table-column>   
 		   <el-table-column prop="createTime" align="center" label="添加时间" />
 		   <el-table-column label="操作" align="center"  class-name="small-padding fixed-width">
-		      <template #default="scope">
-		         <el-button link type="primary"  v-hasPermi="['system:label:edit']"  @click="handleUpdate(scope.row)">修改</el-button>
-		         <el-button link type="primary"  v-hasPermi="['system:label:remove']"  @click="handleDelete(scope.row)">删除</el-button>
+		      <template #default="scope" >
+				  <div v-if="scope.row.enter=='1'">
+					  <el-button link type="primary"    @click="handleUpdate(scope.row)">修改</el-button>
+					  <el-button link type="primary"    @click="handleDelete(scope.row)">删除</el-button>
+				  </div>
+		         
 		      </template>
 		   </el-table-column>
 		 </el-table>

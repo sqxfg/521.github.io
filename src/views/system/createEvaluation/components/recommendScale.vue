@@ -36,7 +36,6 @@
 <script>
 	import {
 		getOrgTree,
-		journalList
 	} from "@/api/system/orgAnizational";
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	export default {
@@ -77,13 +76,7 @@
 			}
 		},
 		mounted() {
-			let data = {
-				operName: localStorage.getItem("userName"),
-				title: "单位管理"
-			}
-			journalList(data).then(res => {
-				this.activities = res.rows
-			})
+			
 
 		}
 	}

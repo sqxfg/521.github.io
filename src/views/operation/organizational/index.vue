@@ -91,7 +91,7 @@
 		changeStatus,
 		resetPwd
 	} from "@/api/system/operation_customer";
-	
+
 	export default {
 		data() {
 			return {
@@ -103,7 +103,7 @@
 				}, //列表接口数据
 				tableData: [],
 				loading: true,
-				total:0
+				total: 0
 			};
 		},
 
@@ -111,7 +111,7 @@
 			changeStatus(title, item, index) {
 				if (index == 1 || index == 0) {
 					this.$modal.confirm(`是否确认${title}选中单位？`).then(() => {
-						
+
 						getDatabase(item.areaCode.split("-")[0]).then(res => {
 							let data = {
 								status: index,
@@ -131,23 +131,24 @@
 						})
 					}).catch(() => {});
 				} else {
-					getDatabase(item.areaCode.split("-")[0]).then(res => {
-						let data = {
-							password: item.phonenumber.substring(item.phonenumber.length - 6),
-							userId: item.userId,
-							tenantName: res.data.tenantName
-						}
-						resetPwd(data).then(res => {
-							if (res.code == "200") {
-								this.$message({
-									message: `${title}成功`,
-									type: 'success'
-								});
-								this.getList();
+					this.$modal.confirm(`你确定要重置密码吗？重置后密码将修改为手机号后六位`).then(() => {
+						getDatabase(item.areaCode.split("-")[0]).then(res => {
+							let data = {
+								password: item.phonenumber.substring(item.phonenumber.length - 6),
+								userId: item.userId,
+								tenantName: res.data.tenantName
 							}
+							resetPwd(data).then(res => {
+								if (res.code == "200") {
+									this.$message({
+										message: `${title}成功`,
+										type: 'success'
+									});
+									this.getList();
+								}
+							})
 						})
-					})
-					
+					}).catch(() => {});
 				}
 
 			},
@@ -199,7 +200,7 @@
 				}
 
 				this.download("system/organizational/export", {
-					
+
 				}, `客户列表${str}.xlsx`).then(res => {
 					console.log("成功");
 				})

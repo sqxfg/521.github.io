@@ -43,7 +43,7 @@
 				</el-select>
 
 			</el-form-item>
-			<el-form-item prop="headUser" label="※组织负责人 : " v-if="orgNature=='0'">
+			<el-form-item prop="headUser" label="※组织负责人 : " >
 
 				<el-select placeholder="请选择组织负责人" v-model="formVal.headUser">
 					<el-option :label="item.label" :value="item.id" v-for="(item,index) of userTreeList" :key="index" />

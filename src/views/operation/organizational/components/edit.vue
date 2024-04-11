@@ -44,15 +44,14 @@
 		<div>
 			<el-descriptions title="账号设置"></el-descriptions>
 			<el-form label-width="200px" :model="formVal" ref="formVal1" :rules="rules">
-				<el-form-item prop="phonenumber" label="※登陆手机号 : ">
+				<el-form-item prop="phonenumber" label="※登录手机号 : ">
 					<el-input class="_inputWidth" v-model="formVal.phonenumber" placeholder="请输入手机号" type="number" />
 
 				</el-form-item>
-
+				<div class="textStyle">登录手机号用于登录平台系统，请确认后续细操作</div>
 				<el-form-item prop="nickName" label="※账号归属人 : ">
 					<el-input class="_inputWidth" v-model="formVal.nickName" placeholder="请输入账号归属人" />
 				</el-form-item>
-				<div class="textStyle">登录手机号用于登录平台系统，请确认后续细操作</div>
 				<el-form-item prop="roleIds" label="※功能角色 : " label-width="200px">
 					<el-select placeholder="请选择功能角色" v-model="formVal.roleIds" class="_inputWidth">
 						<el-option :label="item.roleName" :value="item.roleId" v-for="(item,index) of roleList"

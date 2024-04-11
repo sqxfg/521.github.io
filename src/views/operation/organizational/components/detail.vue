@@ -8,12 +8,12 @@
 						<span v-if="formVal.orgNature==item.dictValue">{{item.dictLabel}}</span>
 					</span>
 				</el-descriptions-item>
-				<el-descriptions-item label="教育阶段">
+				<el-descriptions-item label="教育阶段" v-if="formVal.orgNature==0">
 					<span v-for="item of stageList">
 						<span v-if="formVal.stage==item.dictValue">{{item.dictLabel}}</span>
 					</span>
 				</el-descriptions-item>
-				<el-descriptions-item label="教育学制">
+				<el-descriptions-item label="教育学制" v-if="formVal.orgNature==0">
 					<span v-for="item of educationalList">
 						<span v-if="formVal.educational==item.dictValue">{{item.dictLabel}}</span>
 					</span>
@@ -25,9 +25,14 @@
 		</div>
 		<div>
 			<el-descriptions title="账号设置">
-				<el-descriptions-item label="登陆手机号">{{formVal.phonenumber}}</el-descriptions-item>
+				<el-descriptions-item label="登录手机号">{{formVal.phonenumber}}</el-descriptions-item>
 				<el-descriptions-item label="账号归属人">{{formVal.nickName}}</el-descriptions-item>
-				<el-descriptions-item label="功能角色">{{formVal.roleIds}}</el-descriptions-item>
+				<el-descriptions-item label="功能角色">
+
+					<span v-for="item of roleList">
+						<span v-if="formVal.roleId.slice(0,-1)==item.roleId">{{item.roleName}}</span>
+					</span>
+				</el-descriptions-item>
 				<el-descriptions-item
 					label="是否允许创建下属单位">{{formVal.subordinateLimitation=='0'?'是':'否'}}</el-descriptions-item>
 				<el-descriptions-item label="允许创建下属层级">{{formVal.subordinateLevel}}</el-descriptions-item>
@@ -55,6 +60,9 @@
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
+	import {
+		listRole,
+	} from "@/api/system/role";
 	export default {
 		data() {
 			return {
@@ -63,6 +71,7 @@
 				ruleList: "",
 				stageList: "",
 				educationalList: "",
+				roleList: []
 			}
 		},
 		methods: {
@@ -83,6 +92,13 @@
 				//学制
 				getData("org_educational").then(res => {
 					this.educationalList = res.data
+				})
+				let data = {
+					pageNum: 1,
+					pageSize: 100
+				}
+				listRole(data).then(res => {
+					this.roleList = res.rows
 				})
 			}
 		},

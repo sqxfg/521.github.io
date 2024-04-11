@@ -13,8 +13,8 @@
 				<el-input v-model="formVal.phonenumber" placeholder="请输入手机号" class="_input" type="number"
 					:readonly="isRead" />
 			</el-form-item>
-			<el-form-item prop="idNumber" label="身份证号 : ">
-				<el-input v-model="formVal.idNumber" placeholder="请输入身份证号" class="_input" maxlength="50"
+			<el-form-item prop="identity" label="身份证号 : ">
+				<el-input v-model="formVal.identity" placeholder="请输入身份证号" class="_input" maxlength="50"
 					:readonly="isRead" />
 			</el-form-item>
 			<el-form-item prop="sex" label="※性别 : ">
@@ -105,7 +105,7 @@
 					visitorName: "",
 					phonenumber: "",
 					sex: "",
-					idNumber: "",
+					identity: "",
 					birthday: "",
 					nation: "",
 					visType: "",
@@ -138,7 +138,7 @@
 						validator: validateTelNum,
 						trigger: 'blur'
 					}],
-					idNumber: [{
+					identity: [{
 						required: false,
 						validator: validateIdNumber,
 						trigger: 'blur'
@@ -259,7 +259,7 @@
 					trigger: 'blur'
 				}]
 			}else if(this.specification == '3'){
-				this.rules.idNumber = [{
+				this.rules.identity = [{
 					required: true,
 					validator: validateIdNumber,
 					trigger: 'blur'
