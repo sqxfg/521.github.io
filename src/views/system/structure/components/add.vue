@@ -188,7 +188,7 @@
 
 			},
 			openDrawer() {
-				console.log(this.type,"??");
+				this.getArchitecture()
 				this.getRow(this.row)
 			},
 			beforeClose() {
@@ -198,6 +198,9 @@
 							this.delecElement(item.typeId)
 						}
 					})
+					setTimeout(()=>{
+						this.$parent.getArchitecture()
+					},300)
 				}
 				this.$parent.rightDrawer = false
 				this.$refs.formVal.resetFields();
@@ -262,7 +265,7 @@
 			getRow(val) {
 				this.$nextTick(() => {
 					if (this.type == '3') {
-						console.log(this.formVal.EidtVal,"this.formVal.EidtVal");
+						
 						if (this.formVal.EidtVal.length == 20 || this.formVal.EidtVal.length > 20) {
 							this.isAdd = false
 						}else{
@@ -302,6 +305,8 @@
 				structureType(data).then(res => {
 					this.$nextTick(() => {
 						this.formVal.EidtVal = res.data
+						
+						
 						if (this.formVal.EidtVal.length == 20) {
 							this.isAdd = false
 							return false
@@ -319,7 +324,7 @@
 
 		},
 		mounted() {
-			this.getArchitecture()
+			
 
 			this.orgNature = getStorage("orgNature")
 		}

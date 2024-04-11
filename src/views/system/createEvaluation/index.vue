@@ -31,8 +31,8 @@
 					<el-radio label="1">自定义信息模板</el-radio>
 				</el-radio-group>
 			</el-form-item>
-			<el-form-item prop="subordinateLimitation" label="测评报告自动推送 : ">
-				<el-switch v-model="formVal.subordinateLimitation"
+			<el-form-item prop="ReportPush" label="测评报告自动推送 : ">
+				<el-switch v-model="formVal.ReportPush"
 					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
 			</el-form-item>
 			<el-form-item label="选择量表 : ">
@@ -42,12 +42,12 @@
 				<el-button type="primary" link @click="checkScale" v-if="tableCheckedVal.length!=3">请选择量表
 				</el-button>
 
-				<!-- <el-button type="primary" link @click="lookScale" v-if="formVal.visType!=2">查看推荐量表</el-button> -->
+				<el-button type="primary" link @click="lookScale" >查看推荐量表</el-button>
 			</el-form-item>
 
 			<el-form-item prop="contactName" label="※负责人 : ">
 				<el-select placeholder="请选择负责人" v-model="formVal.contactName">
-					<el-option :label="item.userName" :value="item.userName" v-for="(item,index) of contactNameList"
+					<el-option :label="item.nickName" :value="item.nickName" v-for="(item,index) of contactNameList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
@@ -78,7 +78,6 @@
 			<el-button type="primary" @click="cancel()" class=" cancel">取消</el-button>
 			<el-button type="primary" @click="submitForm('formVal')" class="">保存</el-button>
 		</div>
-		<recommendScale :recommendScale="recommendScale"></recommendScale>
 		<checkVisitor :checkVisitor="checkVisitor" ref="checkVisitor" :taskType="formVal.taskType"
 			:strIds="formVal.strIds" :visitorIds="formVal.visitorIds"></checkVisitor>
 		<customTemplate :showTemplate="showTemplate" :templateType="formVal.templateType"></customTemplate>
@@ -101,7 +100,6 @@
 	import {
 		getOrgTree
 	} from "@/api/system/orgAnizational";
-	import recommendScale from "./components/recommendScale"
 	import checkVisitor from "./components/checkVisitor"
 	import customTemplate from "./components/customTemplate"
 	import {
@@ -138,7 +136,8 @@
 					OrgIds:"",
 					templateType: "", //模板类型 简单 /自定义
 					supplement: 0, //是否开启模板
-					subordinateLimitation: true,
+					reportPush: "",
+					ReportPush:true,
 				},
 				groupList: [],
 				contactNameList: [], //负责人列表
@@ -146,7 +145,6 @@
 				tableCheckedVal: "", //量表名字展示数组
 				checkboxListPersonStr: [], //测评对象展示数组
 				orgTree: "",
-				recommendScale: false,
 				checkVisitor: false,
 				typeNameList: "",
 				rules: {
@@ -186,14 +184,13 @@
 			}
 		},
 		components: {
-			recommendScale,
 			checkVisitor,
 			customTemplate
 		},
 
 		methods: {
 			changeVisType(e){
-				this.formVal.subordinateLimitation=!e.includes("学生")
+				this.formVal.ReportPush=!e.includes("学生")
 			},
 			disabledDate(time) {
 				return time.getTime() < Date.now() - 8.64e7;
@@ -285,7 +282,11 @@
 							this.formVal.visitorIds = []
 						}
 
-
+						if (this.formVal.ReportPush) {
+							this.formVal.reportPush = 0
+						} else {
+							this.formVal.reportPush = 1
+						}
 
 						this.formVal.tenantName = getTenantName()
 						this.formVal.taskRange = this.checkboxListPersonStr.toString()
@@ -307,7 +308,10 @@
 				})
 			},
 			lookScale() {
-				this.recommendScale = true
+				this.$router.push({
+					path: "RecommendedScale",
+					
+				});
 			},
 
 
@@ -379,7 +383,7 @@
 			let data = {
 				typeKey: "org_members",
 				pageNum: 1,
-				pageSize: 10,
+				pageSize: 30,
 				orgId: localStorage.getItem("orgId")
 			}
 			getPersonneTypeList(data).then(res => {

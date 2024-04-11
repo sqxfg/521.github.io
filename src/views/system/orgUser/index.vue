@@ -36,7 +36,7 @@
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
 			<el-table-column prop="nickName" label="姓名" show-overflow-tooltip />
-			<!-- <el-table-column prop="userName" label="用户名" show-overflow-tooltip /> -->
+			<el-table-column prop="userName" label="用户名" show-overflow-tooltip />
 			<el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip />
 			<el-table-column prop="roleName" label="角色名称" show-overflow-tooltip>
 				<template #default="scope">

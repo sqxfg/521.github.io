@@ -130,7 +130,7 @@
 		props: ["rightDrawer", "type", "rowsList", "row"],
 		methods: {
 			handleChange(value) {
-				console.log(value, "222");
+				
 				let arr = []
 				value.forEach(item => {
 					item.forEach(p => {
@@ -174,10 +174,11 @@
 				this.$refs.tree.setCheckedKeys([])
 			},
 			openDrawer() {
-				if (!this.row) {
+				if (!this.type) {
 					this.$refs.formVal.resetFields();
 					this.formVal.attendantId = ""
 					this.isAttendantId = false
+					this.formVal.roleIds=""
 				}
 				this.getRow(this.row)
 			},
@@ -200,6 +201,7 @@
 						if (this.formVal.roleIds.length == 0) {
 							this.formVal.roleIds = this.formVal.RoleIds
 						}
+						console.log(this.formVal.roleIds,"？@@@");
 						if (this.type == 1) {
 							let arr = []
 							this.formVal.postIds.forEach(item => {

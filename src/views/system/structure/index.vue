@@ -101,9 +101,8 @@
 				type: "",
 				row: "",
 				loading: true,
-
 				userTreeList: "",
-				architectureList: "",
+				architectureList: [],
 				queryParams: {
 					pageNum: 1,
 					pageSize: 10,
@@ -179,7 +178,7 @@
 					orgId: getStorage("orgId")
 				}
 				structureType(data).then(res => {
-					this.$nextTick(() => {
+					this.$nextTick(()=>{
 						this.architectureList = res.data
 					})
 				})
