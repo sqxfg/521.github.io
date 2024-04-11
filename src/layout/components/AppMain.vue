@@ -1,16 +1,15 @@
 <template>
-  <section class="app-main">
-	 <div   class="man-silderBar" style="background-color: #fff;" > <!-- v-if="statusSlide=='true'" -->
+	<div class="man-silderBar" style="background-color: #fff;" > <!-- v-if="statusSlide=='true'" -->
 		 <sidebar-main v-model:statusSlide="statusSlide"  class="sidebar-container2" ></sidebar-main>
 	</div>
+  <section class="app-main">
     <router-view v-slot="{ Component, route }">
       <transition name="fade-transform" mode="out-in">
         <keep-alive :include="tagsViewStore.cachedViews">
-          <component v-if="!route.meta.link" :is="Component" :key="route.path"/>
+			<component v-if="!route.meta.link" :is="Component" :key="route.path"/>
         </keep-alive>
       </transition>
     </router-view>
-	
     <iframe-toggle />
   </section>
 </template>
@@ -56,6 +55,12 @@ watchEffect(() => {
 </script>
 
 <style lang="scss" scoped>
+	.aaaaaaaaa{
+		background-color: #eeeeee;
+		padding: 15px;
+		box-sizing: border-box;
+		
+	}
 .app-main {
   /* 50= navbar  50  */
   min-height: calc(100vh - 50px);
