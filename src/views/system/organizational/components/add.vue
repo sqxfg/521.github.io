@@ -342,6 +342,7 @@
 							this.stageVal = true
 						}
 						this.formVal.ParentId = val.parentId
+						console.log(this.formVal.ParentId);
 						getDatabase(this.formVal.areaCode.split("-")[0]).then(res => {
 							this.formVal.tenantName = res.data.tenantName
 						})

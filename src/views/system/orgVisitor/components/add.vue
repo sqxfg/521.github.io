@@ -48,9 +48,9 @@
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="StrId" label="※所属组织 : ">
-				<el-cascader :options="treeList" :props="{  value:'strId',label:'strName'}"
-					clearable :disabled="isRead" placeholder="请选择所属组织" v-model="formVal.StrId"></el-cascader>
+			<el-form-item prop="StrId" label="※所属组织 : " >
+				<el-cascader :options="treeList" :props="{ value:'strId',label:'strName',checkStrictly:'true'}"
+					clearable :disabled="isRead||this.type == 1" placeholder="请选择所属组织" v-model="formVal.StrId"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="joinTask" v-if="!type">
 				<div class="_radios">

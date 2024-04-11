@@ -5,10 +5,8 @@
 		</template>
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="oldStrId" label="所属组织 : ">
-				<el-select placeholder="请选择所属组织" v-model="formVal.oldStrId" disabled>
-					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of treeList"
-						:key="index" />
-				</el-select>
+				<el-cascader :options="treeList" :props="{ value:'strId',label:'strName',checkStrictly:'true'}"
+					clearable disabled placeholder="请选择所属组织" v-model="formVal.oldStrId"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="strId" label="※转移后组织 : ">
 				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
@@ -62,16 +60,18 @@
 		props: ["moveUserShow", "treeList","row"],
 		methods: {
 			openDrawer() {
-				this.formVal.oldStrId=this.row.strId
+				let oldStrId=this.row.strId.split(",")
+				this.formVal.oldStrId=oldStrId[oldStrId.length-1]
 			},
 			beforeClose() {
 				this.$parent.moveUserShow = false
+				this.$refs.formVal.resetFields()
 			},
 			// 添加/编辑框
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
-						this.formVal.strId=this.formVal.StrId.slice(-1).join(",")
+						this.formVal.strId=this.formVal.StrId.join(",")
 						this.formVal.visitorId=this.row.visitorId 
 						editorgVisitor(this.formVal).then(res => {
 							if (res.code == "200") {
