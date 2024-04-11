@@ -282,6 +282,7 @@
 				})
 			},
 			getTreeList() {
+				this.queryParams.orgId=getStorage('orgId')
 				getStructure(this.queryParams).then(res => {
 					this.treeData = res.data
 
