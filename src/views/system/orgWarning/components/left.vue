@@ -35,20 +35,7 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="warnsName" label="预警状态" show-overflow-tooltip>
-					<template #default="scope">
-						<!-- 1轻度，2中度，3重度） -->
-						<div v-if="scope.row.warnsName==1">
-							轻度
-						</div>
-						<div v-else-if="scope.row.warnsName==2">
-							中度
-						</div>
-						<div v-else-if="scope.row.warnsName==3">
-							重度
-						</div>
-					</template>
-				</el-table-column>
+				
 				<el-table-column prop="warnNum" label="预警人数" show-overflow-tooltip />
 				<el-table-column prop="resolvedNum" label="解除预警" show-overflow-tooltip />
 				<el-table-column prop="processingNum" label="干预中" show-overflow-tooltip />

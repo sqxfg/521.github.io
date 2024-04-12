@@ -58,7 +58,7 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="createBy" label="提交时间" show-overflow-tooltip />
+				<el-table-column prop="createTime" label="提交时间" show-overflow-tooltip />
 				<el-table-column prop="warnsName" label="预警状态" show-overflow-tooltip>
 					<template #default="scope">
 						<!-- 1轻度，2中度，3重度） -->

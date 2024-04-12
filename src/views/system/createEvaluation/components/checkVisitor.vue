@@ -189,7 +189,11 @@
 			},
 			searchVal(type) {
 				if (type == 0) {
-					this.getLevelList("", "0", type)
+					if(this.queryParams.strName){
+						this.getLevelList("", "", type)
+					}else{
+						this.getLevelList("", "0", type)
+					}
 				} else {
 					this.getList()
 				}

@@ -110,6 +110,7 @@ const usePermissionStore = defineStore(
 										getStorage('subordinateLimitation') == '1'
 									) {
 										el.hidden = true
+										
 									}
 									if (i == 0) {
 										item.redirect = '/' + el.path;

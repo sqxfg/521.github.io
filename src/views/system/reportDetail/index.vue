@@ -1,14 +1,14 @@
 <template>
 	<div style="display: flex;" class="app-container">
 		<div class="_tree">
-			<el-input v-model="queryParams.strName" placeholder="请输入组织名称" class="_input" @input="searchVal" />
+			<el-input v-model="queryParams.strName" placeholder="请输入组织名称" class="_input" clearable @input="searchVal" />
 			<el-tree :data="treeData" class="el_tree" @node-click="clickTree"></el-tree>
 		</div>
 		<div class="_table">
 			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 				label-width="68px">
 				<el-form-item prop="searchValue">
-					<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" />
+					<el-input v-model="queryParams.searchValue"  placeholder="请输入账号/姓名" />
 				</el-form-item>
 				<el-form-item prop="scaleName">
 					<el-input v-model="queryParams.scaleName" placeholder="请输入量表名称" />
@@ -102,12 +102,29 @@
 						</div>
 					</template>
 				</el-table-column>
-				<!-- <el-table-column prop="phonenumber" label="测评真伪" show-overflow-tooltip /> -->
+				<el-table-column prop="valid" label="测评效度" show-overflow-tooltip >
+					<template #default="scope">
+						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+							<div v-if="item.valid=='0'">
+								有效
+							</div>
+							<div v-else-if="item.valid=='1'">
+								无效
+							</div>
+						</div>
+						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
+							暂无
+						</div>
+						</template>
+					</el-table-column>
 				<el-table-column prop="updateTime" label="测评完成时间" show-overflow-tooltip>
 					<template #default="scope">
-						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList.length">
-							{{scope.row.updateTime}}秒
+						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+							{{item.createTime}}
 
+						</div>
+						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
+							暂无
 						</div>
 					</template>
 				</el-table-column>
@@ -115,6 +132,9 @@
 					<template #default="scope">
 						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">{{item.testTime}}秒
 
+						</div>
+						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
+							暂无
 						</div>
 					</template>
 				</el-table-column>
@@ -134,6 +154,10 @@
 							<div v-else-if="item.warnLevel==3">
 								重度
 							</div>
+							
+						</div>
+						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
+							暂无
 						</div>
 
 					</template>
@@ -144,6 +168,9 @@
 							<el-tooltip class="item" effect="dark" :content="item.factorName.toString()" placement="top-start">
 								{{item.factorName.toString()}}
 							</el-tooltip>
+						</div>
+						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
+							暂无
 						</div>
 					</template>
 				</el-table-column>
@@ -192,7 +219,8 @@
 					sex: "",
 					status: "",
 					strName: "",
-					searchValue: ""
+					searchValue: "",
+					strId:""
 				}, //列表接口数据
 				treeData: [],
 				loading: false,
@@ -223,7 +251,7 @@
 			},
 			clickTree(e,item,index) {
 				console.log(e,item,index,"??");
-				this.queryParams.strName = e.strName
+				this.queryParams.strId = e.strId
 				this.getList()
 			},
 			goRepairTest() {
