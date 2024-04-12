@@ -4,17 +4,13 @@
 		<div class="sidebar-div">
 			<leader-menus v-if="sidebar.opened" class="sidebar-container1" @firstFunClick="fistFunClick"> </leader-menus><!--v-if="!sidebar.hide" -->
 		</div>
-
-
+		
 		<div :class="{ hasTagsView: needTagsView, sidebarHide: sidebar.hide }" class="main-container">
 			<div :class="{ 'fixed-header': fixedHeader }">
 				<navbar @setLayout="setLayout" />
 				 <!-- <tags-view v-if="needTagsView" /> -->
 			</div>
 			<div style="display: flex;">
-				<!-- <div v-if="statusSlide=='true'" class="man-silderBar" style="background-color: #fff;" >
-					 <sidebar-main v-model:sendRouteData="MenuRoute"  class="sidebar-container2" ></sidebar-main>
-				</div> -->
 				<app-main  v-model:roleData="roleDatas"></app-main>
 			</div>
 			<settings ref="settingRef" />
@@ -33,7 +29,7 @@
 		Settings,
 		TagsView
 	} from './components'
-	import SidebarMain from './components/Sidebar/index'
+	/* import SidebarMain from './components/Sidebar/index' */
 	import defaultSettings from '@/settings'
 	import useAppStore from '@/store/modules/app'
 	import useSettingsStore from '@/store/modules/settings'
