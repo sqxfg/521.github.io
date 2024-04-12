@@ -10,17 +10,21 @@
 							<template v-if="!route.hidden">
 								<div class="leader-list">
 									<div class="leader-list-lf">
-										<app-link @click="firstFun(route)" :to="route.path+route.redirect"  ><!-- :to="route.path+route.redirect" -->
+										<!-- 登陆单位没有附属单位菜单权限的判断 -->
+										<app-link @click="firstFun(route)"
+											:to=" route.name=='OrgAuthority'&&route.children[0].hidden?route.children[1].pathTo:route.path+route.redirect">
 											<div v-if="route.meta">{{route.meta.title}}</div>
 										</app-link>
 									</div>
+
 									<div class="leader-list-rt">
 										<template v-for="(child,i) in route.children" :key="i">
-											<div  class="leader-item-div" v-if="!child.hidden">
+											<div class="leader-item-div" v-if="!child.hidden">
 												<template v-if="route.alwaysShow">
-													<app-link v-if="child.meta && child.pathTo"  @click="firstFun(route)" :to="child.pathTo"> 
-														 <!-- <a :href="child.pathTo" v-if="child.meta && child.pathTo" @click="firstFun(route)" target="_top"> -->
-														<div class="class111" >
+													<app-link v-if="child.meta && child.pathTo" @click="firstFun(route)"
+														:to="child.pathTo">
+														<!-- <a :href="child.pathTo" v-if="child.meta && child.pathTo" @click="firstFun(route)" target="_top"> -->
+														<div class="class111">
 															<!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> -->
 															<p>{{child.meta.title}}</p>
 														</div>
@@ -29,7 +33,7 @@
 												</template>
 											</div>
 										</template>
-										
+
 									</div>
 								</div>
 							</template>
@@ -43,15 +47,25 @@
 
 <script setup>
 	import Logo from './Logo'
-	import {isExternal} from '@/utils/validate'
-	import {getNormalPath} from '@/utils/ruoyi'
+	import {
+		isExternal
+	} from '@/utils/validate'
+	import {
+		getNormalPath
+	} from '@/utils/ruoyi'
 	//import SidebarItem from './SidebarItem'
 	import variables from '@/assets/styles/variables.module.scss'
 	import useAppStore from '@/store/modules/app'
 	import useSettingsStore from '@/store/modules/settings'
 	import usePermissionStore from '@/store/modules/permission'
-	import { getRoutersParam } from '@/api/menu'
-	import{setStorage,getStorage,getMenuStatus} from "@/utils/auth"
+	import {
+		getRoutersParam
+	} from '@/api/menu'
+	import {
+		setStorage,
+		getStorage,
+		getMenuStatus
+	} from "@/utils/auth"
 	import AppLink from './Link'
 	let sliderObj = {
 		sliderBg: '',
@@ -73,7 +87,7 @@
 		const barStatus = sidebarSo.value.opened
 		return barStatus
 	})
-	console.log(showLeader.value,"showLeader-----------",sidebarRouters.value)
+	console.log(showLeader.value, "showLeader-----------", sidebarRouters.value)
 	let menuArr = []
 	const sideTheme = computed(() => {
 		switch (settingsStore.sideTheme) {
@@ -205,22 +219,23 @@
 		console.log(key, keyPath);
 		//menuArr=keyPath
 	}
-	const roleData=ref({})
+	const roleData = ref({})
+
 	function firstFun(e) {
-		roleData.value={
-			  orgId: getStorage("orgId"),
-			  roleId:getStorage("roleId"),
-			  menuId:e.menuId
+		roleData.value = {
+			orgId: getStorage("orgId"),
+			roleId: getStorage("roleId"),
+			menuId: e.menuId
 		}
-		if(e.menuId==getStorage("menuId")){
+		if (e.menuId == getStorage("menuId")) {
 			if (appStore.sidebar.opened) {
 				appStore.sidebar.opened = !appStore.sidebar.opened
 			}
 			return false
 		}
 		usePermissionStore().getRoutersParamFun(roleData.value)
-		emit('firstFunClick',roleData.value);
-		
+		emit('firstFunClick', roleData.value);
+
 		if (appStore.sidebar.opened) {
 			appStore.sidebar.opened = !appStore.sidebar.opened
 		}
@@ -244,7 +259,7 @@
 		top: 50px !important;
 	}
 </style>
-<style  lang="scss">
+<style lang="scss">
 	.leader-menu-box {
 		display: flex;
 		width: 100%;
@@ -274,7 +289,8 @@
 				flex-wrap: wrap;
 				justify-content: flex-start;
 				align-items: center;
-				padding:8px 0;
+				padding: 8px 0;
+
 				.leader-item-div {
 					padding: 5px;
 					display: flex;
@@ -282,9 +298,10 @@
 					justify-content: center;
 					height: 35px;
 				}
-				.leader-item-div:hover{
+
+				.leader-item-div:hover {
 					color: #666;
-					
+
 				}
 			}
 
