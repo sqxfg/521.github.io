@@ -78,7 +78,7 @@
           icon="Download"
           @click="handleExport"
           v-hasPermi="['popular:teachingPlan:export']"
-        >导出列表</el-button>
+        >数据导出</el-button>
       </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>

@@ -47,7 +47,7 @@
                icon="Plus"
                @click="handleAdd"
                v-hasPermi="['system:feedback:add']"
-            >新增</el-button>
+            >添加反馈</el-button>
          </el-col>
 <!--         <el-col :span="1.5">-->
 <!--            <el-button-->
@@ -76,7 +76,7 @@
                icon="Download"
                @click="handleExport"
                v-hasPermi="['system:feedback:export']"
-            >导出</el-button>
+            >数据导出</el-button>
          </el-col>
          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
       </el-row>

@@ -59,7 +59,7 @@
                         icon="Download"
                         @click="handleExport"
                         v-hasPermi="['system:agreement:export']"
-                >导出</el-button>
+                >数据导出</el-button>
             </el-col>
             <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -184,7 +184,9 @@ const data = reactive({
     },
     // 表单校验
     rules: {
-        agreementTitle: [{ required: true, message: "协议名称不能为空", trigger: "blur" }]
+        agreementName: [{ required: true, message: "协议名称不能为空", trigger: "blur" }],
+        syncTerminal: [{ required: true, message: "同步终端不能为空", trigger: "blur" }],
+        url: [{ required: true, message: "协议文件不能为空", trigger: "blur" }]
     },
 });
 const { queryParams, addform, rules } = toRefs(data);
