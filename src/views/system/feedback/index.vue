@@ -130,7 +130,7 @@
                <el-input v-model="form.feedbackTitle" placeholder="请输入反馈标题" />
             </el-form-item>
             <el-form-item label="反馈内容" prop="feedbackContent">
-               <el-input type="textarea" v-model="form.feedbackContent" placeholder="请输入反馈内容"/>
+               <el-input type="textarea" :rows="10" maxlength="300" show-word-limit v-model="form.feedbackContent" placeholder="请输入反馈内容"/>
             </el-form-item>
             <el-form-item label="联系电话" prop="phone">
                <el-input v-model="form.phone" placeholder="请输入联系电话" />
@@ -142,7 +142,7 @@
                </el-radio-group>
             </el-form-item>
             <el-form-item label="回复内容">
-               <el-input type="textarea" v-model="form.replyContent" placeholder="请输入回复内容"/>
+               <el-input type="textarea" :rows="10" maxlength="300" show-word-limit v-model="form.replyContent" placeholder="请输入回复内容"/>
             </el-form-item>
          </el-form>
          <template #footer>

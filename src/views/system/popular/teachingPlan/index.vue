@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="教案名称" prop="teachingPlanName">
         <el-input
           v-model="queryParams.teachingPlanName"
@@ -9,14 +9,14 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="教案描述" prop="description">
-        <el-input
-          v-model="queryParams.description"
-          placeholder="请输入教案描述"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
+<!--      <el-form-item label="教案描述" prop="description">-->
+<!--        <el-input-->
+<!--          v-model="queryParams.description"-->
+<!--          placeholder="请输入教案描述"-->
+<!--          clearable-->
+<!--          @keyup.enter.native="handleQuery"-->
+<!--        />-->
+<!--      </el-form-item>-->
       <el-form-item label="教育阶段" prop="educationStage">
         <el-select v-model="queryParams.educationStage" placeholder="请选择教育阶段" clearable>
           <el-option
@@ -27,15 +27,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="添加用户" prop="userName">
-        <el-input
-          v-model="queryParams.userName"
-          placeholder="请输入添加用户"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="教案文件名称" prop="fileName">
+      <el-form-item label="文件名称" prop="fileName">
         <el-input
           v-model="queryParams.fileName"
           placeholder="请输入教案文件名称"
@@ -44,8 +36,8 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
-        <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
+        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+        <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
 
@@ -54,8 +46,7 @@
         <el-button
           type="primary"
           plain
-          icon="el-icon-plus"
-          size="mini"
+          icon="Plus"
           @click="handleAdd"
           v-hasPermi="['popular:teachingPlan:add']"
         >新增</el-button>
@@ -64,8 +55,7 @@
         <el-button
           type="success"
           plain
-          icon="el-icon-edit"
-          size="mini"
+          icon="Edit"
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['popular:teachingPlan:edit']"
@@ -75,8 +65,7 @@
         <el-button
           type="danger"
           plain
-          icon="el-icon-delete"
-          size="mini"
+          icon="Delete"
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['popular:teachingPlan:remove']"
@@ -86,8 +75,7 @@
         <el-button
           type="warning"
           plain
-          icon="el-icon-download"
-          size="mini"
+          icon="Download"
           @click="handleExport"
           v-hasPermi="['popular:teachingPlan:export']"
         >导出</el-button>
@@ -97,35 +85,34 @@
 
     <el-table v-loading="loading" :data="teachingPlanList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="ID" align="center" prop="id" />
       <el-table-column label="教案名称" align="center" prop="teachingPlanName" />
       <el-table-column label="教案描述" align="center" prop="description" />
       <el-table-column label="教育阶段" align="center" prop="educationStage">
-        <template slot-scope="scope">
-          <dict-tag :options="stageList" :value="scope.row.educationStage"/>
+        <template #default="scope">
+          <span v-for="item of stageList">
+						<span v-if="scope.row.educationStage===item.dictValue">{{item.dictLabel}}</span>
+					</span>
         </template>
       </el-table-column>
       <el-table-column label="添加用户" align="center" prop="userName" />
       <el-table-column label="上传时间" align="center" prop="uploadTime" width="180">
-        <template slot-scope="scope">
-          <span>{{ parseTime(scope.row.uploadTime, '{y}-{m}-{d}') }}</span>
+        <template #default="scope">
+          <span>{{ parseTime(scope.row.uploadTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="教案文件路径" align="center" prop="fileUrl" />
-      <el-table-column label="教案文件名称" align="center" prop="fileName" />
+      <el-table-column label="文件路径" align="center" prop="fileUrl" />
+      <el-table-column label="文件名称" align="center" prop="fileName" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-button
-            size="mini"
-            type="text"
-            icon="el-icon-edit"
+            type="primary"
+            icon="Edit"
             @click="handleUpdate(scope.row)"
             v-hasPermi="['popular:teachingPlan:edit']"
           >修改</el-button>
           <el-button
-            size="mini"
-            type="text"
-            icon="el-icon-delete"
+            type="primary"
+            icon="Delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['popular:teachingPlan:remove']"
           >删除</el-button>
@@ -142,13 +129,10 @@
     />
 
     <!-- 添加或修改教案管理对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
+    <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="教案名称" prop="teachingPlanName">
           <el-input v-model="form.teachingPlanName" placeholder="请输入教案名称" />
-        </el-form-item>
-        <el-form-item label="教案描述" prop="description">
-          <el-input v-model="form.description" placeholder="请输入教案描述" />
         </el-form-item>
         <el-form-item label="教育阶段" prop="educationStage">
           <el-select v-model="form.educationStage" placeholder="请选择教育阶段">
@@ -160,25 +144,11 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="添加用户" prop="userName">
-          <el-input v-model="form.userName" placeholder="请输入添加用户" />
+        <el-form-item label="教案描述" prop="description">
+            <el-input type="textarea" :rows="10" maxlength="250" show-word-limit v-model="form.description" placeholder="请输入教案描述" />
         </el-form-item>
-        <el-form-item label="上传时间" prop="uploadTime">
-          <el-date-picker clearable
-            v-model="form.uploadTime"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择上传时间">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="教案文件路径" prop="fileUrl">
+        <el-form-item label="教案文件" prop="fileUrl">
           <file-upload v-model="form.fileUrl"/>
-        </el-form-item>
-        <el-form-item label="教案文件名称" prop="fileName">
-          <el-input v-model="form.fileName" placeholder="请输入教案文件名称" />
-        </el-form-item>
-        <el-form-item label="删除标志" prop="delFlag">
-          <el-input v-model="form.delFlag" placeholder="请输入删除标志" />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -236,6 +206,9 @@ export default {
         ],
         description: [
           { required: true, message: "教案描述不能为空", trigger: "blur" }
+        ],
+        educationStage: [
+          { required: true, message: "教案阶段不能为空", trigger: "blur" }
         ],
       }
     };
