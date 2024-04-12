@@ -565,7 +565,10 @@
 			if(addform.value.orgNature){
 				addform.value.orgNature=addform.value.orgNature.join(',')
 			}
-			addform.value.softwareBrand=addform.value.softwareBrand.join(',')
+			if(addform.value.softwareBrand){
+				addform.value.softwareBrand=addform.value.softwareBrand.join(',')
+			}
+			
 			if(addform.value.labelIds){
 				addform.value.labelIds=addform.value.labelIds.join(',')
 			}
