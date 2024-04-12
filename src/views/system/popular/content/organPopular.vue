@@ -141,8 +141,8 @@
 				<el-form-item label="标题:" prop="title" required >
 					<el-input v-model="addform.title" placeholder="请输入标题" clearable />
 				</el-form-item>
-				<el-form-item label="标签:" prop="labelIds_" required >
-					<el-select v-model="addform.labelIds_" multiple placeholder="请选择标签" :multiple-limit='5' style="width: 100%;">
+				<el-form-item label="标签:" prop="labelIds" required >
+					<el-select v-model="addform.labelIds" multiple placeholder="请选择标签" :multiple-limit='5' style="width: 100%;">
 						<el-option v-for="item in labelList" :key="item.labelId" :label="item.name" 
 							:value="item.labelId" />
 					</el-select>
@@ -198,7 +198,7 @@
 						<Editor  v-model="addform.text" :min-height="192">33</Editor>
 					</el-form-item>
 				</template>
-				<el-form-item label="发布终端:" prop="softwareBrand" required >
+				<el-form-item label="发布终端:" prop="softwareBrand" required v-if="adminStatus">
 					<el-checkbox-group v-model="addform.softwareBrand" style="margin-top: -4px;">
 						<el-checkbox v-for="(item,index) in sys_software_brand"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
 					</el-checkbox-group>
@@ -238,7 +238,10 @@
 	import popularInfo from "./popularInfo.vue"
 	import Editor from "@/components/Editor"
 	import uploadALY from "@/components/uploadALY"
-	import { List } from "echarts"
+	import useUserStore from '@/store/modules/user'
+	const userStore = useUserStore()
+	const adminStatus = computed(() => userStore.adminStatus)
+
 	const { proxy } = getCurrentInstance();
 	const {
 		sys_file_type,
@@ -278,7 +281,6 @@
 		type:undefined,//类型 0 文章、1音频、2视频、3动漫
 		title:undefined,//标题
 		labelIds:undefined,//标签ID多个以，分隔----后台需要的字符串
-		labelIds_:undefined,//标签ID多个以，分隔--前端操作的数组
 		author:undefined,//作者
 		source:undefined,//来源
 		softwareBrand:undefined,//软件类型多个以，分隔
@@ -297,8 +299,8 @@
 	const addrules={
 		type: [{ required: true, message: "内容类别不能为空", trigger: "blur" }],
 		title: [{ required: true, message: "标题不能为空", trigger: "blur" }],
-		labelIds_: [{ required: true, message: "标签不能为空", trigger: "blur" }],
 		softwareBrand: [{ required: true, message: "发布终端不能为空", trigger: "blur" }],
+		labelIds: [{ required: true, message: "标签不能为空", trigger: "blur" }],
 		author: [{ required: true, message: "作者不能为空", trigger: "blur" }],
 		source: [{ required: true, message: "来源不能为空", trigger: "blur" }],
 		coverSrc: [{ required: true, message: "封面不能为空", trigger: "blur" }],
@@ -343,7 +345,6 @@
 			type:undefined,//类型 0 文章、1音频、2视频、3动漫
 			title:undefined,//标题
 			labelIds:undefined,//标签ID多个以，分隔----后台需要的字符串
-			labelIds_:undefined,//标签ID多个以，分隔--前端操作的数组
 			author:undefined,//作者
 			source:undefined,//来源
 			softwareBrand:undefined,//软件类型多个以，分隔
@@ -391,10 +392,13 @@
 				res.data.text=res.data.text.replace(/#image/gi,'data:image')
 			}
 			if(labelIdStr){
-				addform.value.labelIds_=labelIdStr.split(",")
+				addform.value.labelIds=labelIdStr.split(",")
 			}
 			if(orgNatureStr){
 				addform.value.orgNatures=orgNatureStr.split(",")
+			}
+			if(res.data.softwareBrand){
+				addform.value.softwareBrand=res.data.softwareBrand.split(",")
 			}
 			addform.value.handpicks=res.data.handpick=='1'?true:false
 			open.value=true;
@@ -558,13 +562,12 @@
 		}
 		proxy.$refs['addformRef'].validate(valid=>{
 			addform.value.handpick=addform.value.handpicks?'1':'0'
-			if(addform.value.orgNatures){
-				let arr1=addform.value.orgNatures
-				addform.value.orgNature=arr1.join(',')
+			if(addform.value.orgNature){
+				addform.value.orgNature=addform.value.orgNature.join(',')
 			}
-			if(addform.value.labelIds_){
-				let arr2=addform.value.labelIds_;
-				addform.value.labelIds=arr2.join(',')
+			addform.value.softwareBrand=addform.value.softwareBrand.join(',')
+			if(addform.value.labelIds){
+				addform.value.labelIds=addform.value.labelIds.join(',')
 			}
 			if(valid){
 				if(radioVal.value=='1'||radioVal.value=="2"){
