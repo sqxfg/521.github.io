@@ -133,6 +133,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/system/scale',
+    component: Layout,
+    hidden: true,
+    permissions: ['system:scale:list'],
+    children: [
+      {
+        path: 'index/:id()',
+        component: () => import('@/views/system/scaleInfo/index'),
+        name: 'scaleInfo',
+        meta: { title: '量表信息', activeMenu: '/scale/scale' }
+      }
+    ]
+  },
+  {
     path: '/monitor/job-log',
     component: Layout,
     hidden: true,
@@ -161,7 +175,6 @@ export const dynamicRoutes = [
     ]
   }
 ]
-
 const router = createRouter({
   history: createWebHistory(),
   routes: constantRoutes,

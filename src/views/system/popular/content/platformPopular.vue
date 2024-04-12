@@ -207,7 +207,7 @@
 						<Editor v-model="addform.text" :min-height="192"></Editor>
 					</el-form-item>
 				</template>
-				<el-form-item label="发布终端:" prop="softwareBrand" required >
+				<el-form-item label="发布终端:" prop="softwareBrand" required v-if="adminStatus">
 					<el-checkbox-group v-model="addform.softwareBrand" style="margin-top: -4px;">
 						<el-checkbox v-for="(item,index) in sys_software_brand"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
 					</el-checkbox-group>
@@ -575,7 +575,6 @@
 			addform.value.text=addform.value.text.replace(/\"/g, "'");
 			addform.value.text=addform.value.text.replace(/\t/g,"&nbsp;&nbsp;&nbsp;&nbsp;");
 		}
-		
 		proxy.$refs['addformRef'].validate(valid=>{
 			addform.value.handpick=addform.value.handpicks?'1':'0'
 			if(addform.value.orgNature){
