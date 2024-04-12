@@ -175,7 +175,6 @@ export const dynamicRoutes = [
     ]
   }
 ]
-
 const router = createRouter({
   history: createWebHistory(),
   routes: constantRoutes,
