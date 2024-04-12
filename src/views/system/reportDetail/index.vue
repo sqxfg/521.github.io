@@ -221,7 +221,8 @@
 					}
 				})
 			},
-			clickTree(e) {
+			clickTree(e,item,index) {
+				console.log(e,item,index,"??");
 				this.queryParams.strName = e.strName
 				this.getList()
 			},

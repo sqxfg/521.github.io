@@ -1,5 +1,12 @@
 import request from '@/utils/request'
-
+// 推荐量表列表
+export function getRecommendList(data) {
+	return request({
+		url: '/system/recommend/listTask',
+		method: 'get',
+		params: data
+	})
+}
 // 删除模板
 export function deleteTemplate(id) {
 	return request({

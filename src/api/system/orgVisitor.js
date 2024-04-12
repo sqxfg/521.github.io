@@ -36,10 +36,11 @@ export function changeStatusAll(data) {
 	})
 }
 //删除人员类型
-export function delectPersonneType(typeId) {
+export function delectPersonneType(data) {
 	return request({
-		url: '/system/orgVisitor/personneType/' + typeId,
+		url: '/system/orgVisitor/personneType/',
 		method: 'delete',
+		data: data
 	})
 }
 //编辑人员类型

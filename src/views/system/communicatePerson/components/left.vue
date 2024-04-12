@@ -73,14 +73,12 @@
 		</div>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :detailRow="detailRow">
 		</checkDetail>
-		<addTalk :addTalk="addTalk">
-		</addTalk>
+		
 	</div>
 </template>
 
 <script>
 	import checkDetail from "./checkDetail"
-	import addTalk from "./addTalk"
 
 	import {
 		getData,
@@ -107,7 +105,6 @@
 				}, //列表接口数据
 				total: 0, //列表条数
 				tableData: [],
-				addTalk: false,
 				checkDetail: false,
 				loading: true,
 				detailRow:""
@@ -115,7 +112,6 @@
 		},
 		components: {
 			checkDetail,
-			addTalk
 		},
 		methods: {
 			search() {
@@ -136,7 +132,10 @@
 				this.detailRow=row
 			},
 			AddTalk() {
-				this.addTalk = true
+				this.$router.push({
+					path: "addTalk",
+					name: "",
+				});
 			},
 
 

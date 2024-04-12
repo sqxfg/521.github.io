@@ -268,7 +268,7 @@
 				str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
 				str += d.getDate() + " ";
 				let data = {
-					orgId: getStorage("orgId")
+					ancestors: getStorage("orgId")
 				}
 
 				this.download("system/organizational/export", {

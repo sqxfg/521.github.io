@@ -67,30 +67,37 @@
 				this.setType = type
 				this.showSetUp = true
 			},
+			getList(){
+				let data = {
+					typeKey: "org_members",
+					pageNum: 1,
+					pageSize: 1000,
+					orgId: localStorage.getItem("orgId")
+				}
+				getPersonneTypeList(data).then(res => {
+					let typeNameList = res.rows
+					let arr = []
+					typeNameList.forEach(item => {
+						if(item.increaseType=='1'){
+							arr.push(item.typeName)
+						}
+					})
+					this.typeNameArr = arr
+				})
+				getTemplateList(data).then(res => {
+					let tableData = res.rows
+					let arr = []
+					tableData.forEach(item => {
+						arr.push(item.temName)
+					})
+					this.temNameArr=arr
+				})
+			}
 		},
 		mounted() {
-			let data = {
-				typeKey: "org_members",
-				pageNum: 1,
-				pageSize: 1000,
-				orgId: localStorage.getItem("orgId")
-			}
-			getPersonneTypeList(data).then(res => {
-				let typeNameList = res.rows
-				let arr = []
-				typeNameList.forEach(item => {
-					arr.push(item.typeName)
-				})
-				this.typeNameArr = arr
-			})
-			getTemplateList(data).then(res => {
-				let tableData = res.rows
-				let arr = []
-				tableData.forEach(item => {
-					arr.push(item.temName)
-				})
-				this.temNameArr=arr
-			})
+			this.getList()
+			
+			
 		}
 	}
 </script>

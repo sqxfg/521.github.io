@@ -141,7 +141,11 @@
 				this.row = row
 			},
 			delectType(typeId) {
-				delectPersonneType(typeId).then(res => {
+				let data={
+					typeId:typeId,
+					orgId:localStorage.getItem("orgId")
+				}
+				delectPersonneType(data).then(res => {
 					if (res.code == "200") {
 						this.$message({
 							message: `删除成功`,
@@ -170,6 +174,7 @@
 			beforeClose() {
 				this.$refs.queryForm.resetFields();
 				this.$parent.showSetUp = false
+				this.$parent.getList()
 			},
 			search() {
 				if (this.createTime) {

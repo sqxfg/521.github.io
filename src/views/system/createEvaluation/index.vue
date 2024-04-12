@@ -269,8 +269,10 @@
 						if (this.formVal.VisType.length > 0) {
 							this.formVal.visType = this.formVal.VisType.join(",")
 						}
-						if (this.formVal.OrgIds.length > 0) {
-							this.formVal.orgIds = this.formVal.OrgIds.join(",")
+						if (this.formVal.OrgIds) {
+							if(this.formVal.OrgIds.length > 0){
+								this.formVal.orgIds = this.formVal.OrgIds.join(",")
+							}
 						}
 						if (this.checkboxListPersonStr.length == 0 && this.formVal.taskGroup == 0) {
 							this.$message.error('请选择测评对象!');

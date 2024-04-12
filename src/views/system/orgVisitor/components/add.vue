@@ -38,7 +38,7 @@
 			<el-form-item prop="visType" label="人员类型 : ">
 
 				<el-select placeholder="请选择人员类型" v-model="formVal.visType" :disabled="isRead">
-					<el-option :label="item.typeName" :value="item.typeName" v-for="(item,index) of typeNameList"
+					<el-option :label="item.typeName" :value="item.typeValue" v-for="(item,index) of typeNameList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
