@@ -203,13 +203,11 @@
 						<el-checkbox v-for="(item,index) in sys_software_brand"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
 					</el-checkbox-group>
 				</el-form-item>
-				<template v-if="org_nature_list.length">
-					<el-form-item label="单位性质:" prop="orgNaturs" required>
+					<el-form-item label="单位性质:" prop="orgNatures" required v-if="org_nature_list.length">
 						<el-checkbox-group v-model="addform.orgNatures" @change="orgNatureChange">
 							<el-checkbox v-for="(item,index) in org_nature_list"  size="large" :label="item.dictValue" >{{item.dictLabel}}</el-checkbox>
 						</el-checkbox-group>
 					</el-form-item>
-				</template>
 				
 				<el-form-item label="是否加入精选:" prop="handpicks" >
 					<el-switch v-model="addform.handpicks" active-text="是" inactive-text="否" @change="switchChange"/>

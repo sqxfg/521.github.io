@@ -315,6 +315,7 @@
 		softwareBrand:[{ required: true, message: "发布终端不能为空", trigger: "blur" }],
 		coverSrc: [{ required: true, message: "封面不能为空", trigger: "blur" }],
 		text: [{ required: true, message: "正文不能为空", trigger: "blur" }],
+		orgNatures:[{ required: true, message: "单位性质不能为空", trigger: "blur" }],
 		introduce: [{ required: true, message: "介绍不能为空", trigger: "blur" }],
 		fileName: [{ required: true, message: "请选择文件", trigger: "blur" }],
 	}
