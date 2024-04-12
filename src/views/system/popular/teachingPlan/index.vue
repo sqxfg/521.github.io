@@ -49,18 +49,18 @@
           icon="Plus"
           @click="handleAdd"
           v-hasPermi="['popular:teachingPlan:add']"
-        >新增</el-button>
+        >添加教案</el-button>
       </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="success"
-          plain
-          icon="Edit"
-          :disabled="single"
-          @click="handleUpdate"
-          v-hasPermi="['popular:teachingPlan:edit']"
-        >修改</el-button>
-      </el-col>
+<!--      <el-col :span="1.5">-->
+<!--        <el-button-->
+<!--          type="success"-->
+<!--          plain-->
+<!--          icon="Edit"-->
+<!--          :disabled="single"-->
+<!--          @click="handleUpdate"-->
+<!--          v-hasPermi="['popular:teachingPlan:edit']"-->
+<!--        >修改</el-button>-->
+<!--      </el-col>-->
       <el-col :span="1.5">
         <el-button
           type="danger"
@@ -69,7 +69,7 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['popular:teachingPlan:remove']"
-        >删除</el-button>
+        >批量删除</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -78,7 +78,7 @@
           icon="Download"
           @click="handleExport"
           v-hasPermi="['popular:teachingPlan:export']"
-        >导出</el-button>
+        >导出列表</el-button>
       </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
@@ -104,18 +104,9 @@
       <el-table-column label="文件名称" align="center" prop="fileName" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button
-            type="primary"
-            icon="Edit"
-            @click="handleUpdate(scope.row)"
-            v-hasPermi="['popular:teachingPlan:edit']"
-          >修改</el-button>
-          <el-button
-            type="primary"
-            icon="Delete"
-            @click="handleDelete(scope.row)"
-            v-hasPermi="['popular:teachingPlan:remove']"
-          >删除</el-button>
+          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['popular:teachingPlan:edit']" >编辑</el-button>
+          <el-button link type="primary" icon="Download" @click="handleDownLoad(scope.row)">下载</el-button>
+          <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['popular:teachingPlan:remove']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -128,7 +119,7 @@
       @pagination="getList"
     />
 
-    <!-- 添加或修改教案管理对话框 -->
+    <!-- 添加或修改教案对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="教案名称" prop="teachingPlanName">
@@ -181,7 +172,7 @@ export default {
       showSearch: true,
       // 总条数
       total: 0,
-      // 教案管理表格数据
+      // 教案表格数据
       teachingPlanList: [],
       // 弹出层标题
       title: "",
@@ -217,7 +208,7 @@ export default {
     this.getList();
   },
   methods: {
-    /** 查询教案管理列表 */
+    /** 查询教案列表 */
     getList() {
       this.loading = true;
 
@@ -276,7 +267,7 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
-      this.title = "添加教案管理";
+      this.title = "添加教案";
     },
     /** 修改按钮操作 */
     handleUpdate(row) {
@@ -285,7 +276,7 @@ export default {
       getTeachingPlan(id).then(response => {
         this.form = response.data;
         this.open = true;
-        this.title = "修改教案管理";
+        this.title = "修改教案";
       });
     },
     /** 提交按钮 */
@@ -311,12 +302,16 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
-      this.$modal.confirm('是否确认删除教案管理编号为"' + ids + '"的数据项？').then(function() {
+      this.$modal.confirm('是否确认删除教案编号为"' + ids + '"的数据项？').then(function() {
         return delTeachingPlan(ids);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");
       }).catch(() => {});
+    },
+    /** 教案下载 */
+    handleDownLoad(item) {
+        window.open(item.fileUrl, '_teachingPlan_file')
     },
     /** 导出按钮操作 */
     handleExport() {

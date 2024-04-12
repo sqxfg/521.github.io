@@ -11,13 +11,14 @@
                 />
             </el-form-item>
             <el-form-item label="同步终端" prop="syncTerminal">
-                <el-input
-                    v-model="queryParams.syncTerminal"
-                    placeholder="请输入同步终端"
-                    clearable
-                    style="width: 240px"
-                    @keyup.enter="handleQuery"
-                />
+                <el-select v-model="queryParams.syncTerminal" placeholder="请选择同步终端" clearable>
+                    <el-option
+                        v-for="item in terminalList"
+                        :key="item.dictValue"
+                        :label="item.dictLabel"
+                        :value="item.dictValue"
+                    />
+                </el-select>
             </el-form-item>
             <el-form-item label="是否启用" prop="isEnable">
                 <el-select placeholder="请选择是否启用" clearable v-model="queryParams.isEnable">
@@ -67,7 +68,13 @@
             <el-table-column type="selection" width="55" align="center" />
             <el-table-column type="index" width="50" align="center" label="序号"/>
             <el-table-column label="协议名称" align="center" prop="agreementName" />
-            <el-table-column label="同步终端" align="center" prop="syncTerminal" />
+            <el-table-column label="同步终端" align="center" prop="syncTerminal" >
+                <template #default="scope">
+                  <span v-for="item of terminalList">
+                    <span v-if="scope.row.syncTerminal===item.dictValue">{{item.dictLabel}}</span>
+                  </span>
+                </template>
+            </el-table-column>
             <el-table-column label="上传时间" align="center" prop="uploadTime" width="180">
                 <template #default="scope">
                     <span>{{ parseTime(scope.row.uploadTime) }}</span>
@@ -83,6 +90,7 @@
             <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
                 <template #default="scope">
                     <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:agreement:edit']">编辑</el-button>
+                    <el-button link type="primary" icon="Download" @click="handleDownLoad(scope.row)">下载</el-button>
                     <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['system:agreement:remove']">删除</el-button>
                 </template>
             </el-table-column>
@@ -103,13 +111,23 @@
                     <el-input v-model="addform.agreementName" placeholder="请输入协议名称" />
                 </el-form-item>
                 <el-form-item label="同步终端" prop="syncTerminal">
-                    <el-input v-model="addform.syncTerminal" placeholder="请输入同步终端" />
+                    <el-select v-model="addform.syncTerminal" placeholder="请选择同步终端">
+                        <el-option
+                            v-for="item in terminalList"
+                            :key="item.dictValue"
+                            :label="item.dictLabel"
+                            :value="item.dictValue"
+                        ></el-option>
+                    </el-select>
                 </el-form-item>
                 <el-form-item label="是否启用" prop="isEnable">
                     <el-radio-group v-model="addform.isEnable">
                         <el-radio label="0">不启用</el-radio>
                         <el-radio label="1">启用</el-radio>
                     </el-radio-group>
+                </el-form-item>
+                <el-form-item label="协议文件" prop="url">
+                    <file-upload v-model="addform.url"/>
                 </el-form-item>
             </el-form>
             <template #footer>
@@ -124,6 +142,7 @@
 
 <script setup name="Agreement">
 import { listAgreement, getAgreement, delAgreement, addAgreement, updateAgreement } from "@/api/system/agreement";
+import {getData} from "@/api/dictionaryTable";
 
 const { proxy } = getCurrentInstance();
 
@@ -131,6 +150,8 @@ const { proxy } = getCurrentInstance();
 const agreementList = ref([]);
 // 是否显示弹出层
 const open = ref(false);
+// 终端列表
+const terminalList = ref([]);
 // 遮罩层
 const loading = ref(true);
 // 显示搜索条件
@@ -171,6 +192,12 @@ const { queryParams, addform, rules } = toRefs(data);
 /** 查询用户协议列表 */
 function getList() {
     loading.value = true;
+
+    // 获取终端列表
+    getData("sys_software_brand").then(res => {
+        terminalList.value = res.data;
+    });
+
     listAgreement(queryParams.value).then(response => {
         agreementList.value = response.rows;
         total.value = response.total;
@@ -261,6 +288,10 @@ function handleDelete(row) {
         getList();
         proxy.$modal.msgSuccess("删除成功");
     }).catch(() => {});
+}
+/** 教案下载 */
+function handleDownLoad(row) {
+    window.open(row.url, '_agreement_file')
 }
 /** 导出按钮操作 */
 function handleExport() {
