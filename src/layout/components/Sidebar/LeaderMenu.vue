@@ -11,6 +11,7 @@
 								<div class="leader-list">
 									<div class="leader-list-lf">
 										<!-- 登陆单位没有附属单位菜单权限的判断 -->
+										
 										<app-link @click="firstFun(route)"
 											:to=" route.name=='OrgAuthority'&&route.children[0].hidden?route.children[1].pathTo:route.path+route.redirect">
 											<div v-if="route.meta">{{route.meta.title}}</div>
