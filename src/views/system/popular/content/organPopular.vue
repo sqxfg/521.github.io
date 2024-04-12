@@ -205,7 +205,7 @@
 				</el-form-item>
 					<el-form-item label="单位性质:" prop="orgNatures" required v-if="org_nature_list.length">
 						<el-checkbox-group v-model="addform.orgNatures" @change="orgNatureChange">
-							<el-checkbox v-for="(item,index) in org_nature_list"  size="large" :label="item.dictValue" >{{item.dictLabel}}</el-checkbox>
+							<el-checkbox v-for="(item,index) in org_nature_list" :key="index"  size="large" :label="item.dictValue" >{{item.dictLabel}}</el-checkbox>
 						</el-checkbox-group>
 					</el-form-item>
 				
