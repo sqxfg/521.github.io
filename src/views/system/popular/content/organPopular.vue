@@ -198,16 +198,19 @@
 						<Editor  v-model="addform.text" :min-height="192">33</Editor>
 					</el-form-item>
 				</template>
-				<el-form-item label="发布终端:" prop="softwareBrand" required v-if="adminStatus">
-					<el-checkbox-group v-model="addform.softwareBrand" style="margin-top: -4px;">
+				<el-form-item label="发布终端:" prop="softwareBrands" required v-if="adminStatus">
+					<el-checkbox-group v-model="addform.softwareBrands" style="margin-top: -4px;">
 						<el-checkbox v-for="(item,index) in sys_software_brand"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
 					</el-checkbox-group>
 				</el-form-item>
-				 <el-form-item label="单位性质:" prop="orgNature" v-if="org_nature_list.length">
-					<el-checkbox-group v-model="addform.orgNature" @change="orgNatureChange">
-						<el-checkbox v-for="(item,index) in org_nature_list"  size="large" :label="item.dictValue" >{{item.dictLabel}}</el-checkbox>
-					</el-checkbox-group>
-				</el-form-item>
+				<template v-if="org_nature_list.length">
+					<el-form-item label="单位性质:" prop="orgNaturs" required>
+						<el-checkbox-group v-model="addform.orgNatures" @change="orgNatureChange">
+							<el-checkbox v-for="(item,index) in org_nature_list"  size="large" :label="item.dictValue" >{{item.dictLabel}}</el-checkbox>
+						</el-checkbox-group>
+					</el-form-item>
+				</template>
+				
 				<el-form-item label="是否加入精选:" prop="handpicks" >
 					<el-switch v-model="addform.handpicks" active-text="是" inactive-text="否" @change="switchChange"/>
 				</el-form-item>
@@ -283,7 +286,8 @@
 		labelIds:undefined,//标签ID多个以，分隔----后台需要的字符串
 		author:undefined,//作者
 		source:undefined,//来源
-		softwareBrand:undefined,//软件类型多个以，分隔
+		softwareBrands:undefined,//软件类型多个以，分隔
+		orgNatures:undefined,
 		coverSrc:undefined,//封面图片
 		fileName:undefined,//文件名（只有音视频上传时才有）
 		text:undefined,//文章正文、动漫图片
@@ -292,14 +296,14 @@
 		handpick:0,//是否加入精选0否、1是 ---后台需要的字段
 		handpicks:0,//是否加入精选0否、1是---前端需要操作的数据
 		orgNature:undefined,//单位性质（只有平台添加的才有，多个以，分隔
-		orgNatures:undefined,//单位性质（只有平台添加的才有，多个以，分隔
 		id:undefined,
 		url:undefined,//本地上传时候的音频视频  url  
 	})
 	const addrules={
 		type: [{ required: true, message: "内容类别不能为空", trigger: "blur" }],
 		title: [{ required: true, message: "标题不能为空", trigger: "blur" }],
-		softwareBrand: [{ required: true, message: "发布终端不能为空", trigger: "blur" }],
+		softwareBrands: [{ required: true, message: "发布终端不能为空", trigger: "blur" }],
+		orgNatures: [{ required: true, message: "单位性质不能为空", trigger: "blur" }],
 		labelIds: [{ required: true, message: "标签不能为空", trigger: "blur" }],
 		author: [{ required: true, message: "作者不能为空", trigger: "blur" }],
 		source: [{ required: true, message: "来源不能为空", trigger: "blur" }],
@@ -347,7 +351,7 @@
 			labelIds:undefined,//标签ID多个以，分隔----后台需要的字符串
 			author:undefined,//作者
 			source:undefined,//来源
-			softwareBrand:undefined,//软件类型多个以，分隔
+			softwareBrands:undefined,//软件类型多个以，分隔
 			coverSrc:undefined,//封面图片
 			fileName:undefined,//文件名（只有音视频上传时才有）
 			text:undefined,//文章正文、动漫图片
@@ -355,7 +359,7 @@
 			orgId:undefined,//单位ID(只有单位添加的时候才有)
 			handpick:0,//是否加入精选0否、1是 ---后台需要的字段
 			handpicks:0,//是否加入精选0否、1是---前端需要操作的数据
-			orgNature:undefined,//单位性质（只有平台添加的才有，多个以，分隔
+			orgNatures:undefined,//单位性质（只有平台添加的才有，多个以，分隔
 			id:undefined,
 			url:undefined
 		}
@@ -398,7 +402,7 @@
 				addform.value.orgNatures=orgNatureStr.split(",")
 			}
 			if(res.data.softwareBrand){
-				addform.value.softwareBrand=res.data.softwareBrand.split(",")
+				addform.value.softwareBrands=res.data.softwareBrand.split(",")
 			}
 			addform.value.handpicks=res.data.handpick=='1'?true:false
 			open.value=true;
@@ -409,6 +413,7 @@
 			if(addform.value.type=="2"){
 				btnTitle.value="选择视频文件"
 			}
+			console.log(addform.value,"######")
 		})
 	}
 	//查看详情
@@ -556,23 +561,25 @@
 	}
 	const submitForm=()=>{
 		/*  */
+		addform.value.handpick=addform.value.handpicks?'1':'0'
+		if(addform.value.orgNatures){
+			addform.value.orgNature=addform.value.orgNatures.join(',')
+		}
+		if(addform.value.softwareBrands){
+			addform.value.softwareBrand=addform.value.softwareBrands.join(',')
+		}
+		
+		if(addform.value.labelIds){
+			addform.value.labelIds=addform.value.labelIds.join(',')
+		}
+		console.log(addform.value)
 		if(addform.value.text){
 			addform.value.text=addform.value.text.replace(/\"/g, "'");
 			addform.value.text=addform.value.text.replace(/\t/g,"&nbsp;&nbsp;&nbsp;&nbsp;");
 		}
 		proxy.$refs['addformRef'].validate(valid=>{
-			addform.value.handpick=addform.value.handpicks?'1':'0'
-			if(addform.value.orgNature){
-				addform.value.orgNature=addform.value.orgNature.join(',')
-			}
-			if(addform.value.softwareBrand){
-				addform.value.softwareBrand=addform.value.softwareBrand.join(',')
-			}
-			
-			if(addform.value.labelIds){
-				addform.value.labelIds=addform.value.labelIds.join(',')
-			}
 			if(valid){
+				
 				if(radioVal.value=='1'||radioVal.value=="2"){
 					console.log(uploadALYRef,videoId,"888")
 					addform.value.url=videoId.value;

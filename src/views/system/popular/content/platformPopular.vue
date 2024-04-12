@@ -207,13 +207,13 @@
 						<Editor v-model="addform.text" :min-height="192"></Editor>
 					</el-form-item>
 				</template>
-				<el-form-item label="发布终端:" prop="softwareBrand" required v-if="adminStatus">
-					<el-checkbox-group v-model="addform.softwareBrand" style="margin-top: -4px;">
+				<el-form-item label="发布终端:" prop="softwareBrands" required v-if="adminStatus">
+					<el-checkbox-group v-model="addform.softwareBrands" style="margin-top: -4px;">
 						<el-checkbox v-for="(item,index) in sys_software_brand"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
 					</el-checkbox-group>
 				</el-form-item>
-				<el-form-item label="单位性质:" prop="orgNature" required>
-					<el-checkbox-group v-model="addform.orgNature" @change="orgNatureChange">
+				<el-form-item label="单位性质:" prop="orgNatures" required>
+					<el-checkbox-group v-model="addform.orgNatures" @change="orgNatureChange">
 						<el-checkbox v-for="(item,index) in org_nature_list"  size="large" :label="item.dictValue" >{{item.dictLabel}}</el-checkbox>
 					</el-checkbox-group>
 				</el-form-item>
@@ -295,7 +295,7 @@
 		labelIds:undefined,//标签ID多个以，分隔----后台需要的字符串
 		author:undefined,//作者
 		source:undefined,//来源
-		softwareBrand:undefined,//软件类型多个以，分隔
+		softwareBrands:undefined,//软件类型多个以，分隔
 		coverSrc:undefined,//封面图片
 		fileName:undefined,//文件名（只有音视频上传时才有）
 		text:undefined,//文章正文、动漫图片
@@ -303,7 +303,6 @@
 		orgId:undefined,//单位ID(只有单位添加的时候才有)
 		handpick:0,//是否加入精选0否、1是 ---后台需要的字段
 		handpicks:0,//是否加入精选0否、1是---前端需要操作的数据
-		orgNature:undefined,//单位性质（只有平台添加的才有，多个以，分隔
 		orgNatures:undefined,//单位性质（只有平台添加的才有，多个以，分隔
 		id:undefined
 	})
@@ -356,7 +355,7 @@
 			labelIds:undefined,//标签ID多个以，分隔--前端操作的数组
 			author:undefined,//作者
 			source:undefined,//来源
-			softwareBrand:undefined,//软件类型多个以，分隔
+			softwareBrands:undefined,//软件类型多个以，分隔
 			coverSrc:undefined,//封面图片
 			fileName:undefined,//文件名（只有音视频上传时才有）
 			text:undefined,//文章正文、动漫图片
@@ -364,7 +363,6 @@
 			orgId:undefined,//单位ID(只有单位添加的时候才有)
 			handpick:0,//是否加入精选0否、1是 ---后台需要的字段
 			handpicks:0,//是否加入精选0否、1是---前端需要操作的数据
-			orgNature:undefined,//单位性质（只有平台添加的才有，多个以，分隔
 			orgNatures:undefined,//单位性质（只有平台添加的才有，多个以，分隔
 			id:undefined
 		}
@@ -397,7 +395,6 @@
 	const pickerChange=(val)=>{
 		console.log(val)
 		if(val){
-			
 			//queryParams.value.params={
 			queryParams.value.params.beginTime=val[0]
 			queryParams.value.params.endTime=val[1]
@@ -416,16 +413,15 @@
 		reset()
 		let rowId=e.id
 		getPopularInfo(rowId).then(res=>{
-			console.log(res,"rrr")
 			let labelIdStr=res.data.labelIds;
-			let orgNatureStr=res.data.orgNature
-			addform.value=res.data
+			let orgNatureStr=res.data.orgNature;
+			addform.value=res.data;
 			addform.value.labelIds=labelIdStr.split(",")
-			if(addform.value.orgNature){
-				addform.value.orgNature=orgNatureStr.split(",")
+			if(res.data.orgNature){
+				addform.value.orgNaturs=orgNatureStr.split(",")
 			}
 			if(res.data.softwareBrand){
-				addform.value.softwareBrand=res.data.softwareBrand.split(",")
+				addform.value.softwareBrands=res.data.softwareBrand.split(",")
 			}
 			addform.value.handpicks=res.data.handpick=='1'?true:false
 			open.value=true;
