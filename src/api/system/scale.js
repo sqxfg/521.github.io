@@ -8,6 +8,38 @@ export function listScale(query) {
     params: query
   })
 }
+// 无效测评处理意见
+export function addIvalidAdvice(data) {
+  return request({
+    url: '/system/scale',
+    method: 'put',
+    data: data
+  })
+}
+// 查寻学生意见
+export function getStudenAdvice(query) {
+  return request({
+    url: '/system/analysis',
+    method: 'get',
+    params: query
+  })
+}
+// 修改学生意见
+export function editStudenAdvice(data) {
+  return request({
+    url: '/system/analysis',
+    method: 'put',
+    data: data
+  })
+}
+// 学生意见
+export function studenAdvice(data) {
+  return request({
+    url: '/system/analysis',
+    method: 'post',
+    data: data
+  })
+}
 
 // 查询心理量表管理详细
 export function getScale(id) {
