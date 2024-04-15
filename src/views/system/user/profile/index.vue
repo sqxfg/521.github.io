@@ -1,9 +1,12 @@
 <template>
 	<div class="app-container">
-		<el-row :gutter="20">
+		<el-row>
 			<el-col :span="1.5">
-				<el-button class="" type="primary" plain @click="back()">返回</el-button>
+				<el-button  type="warning" plain @click="back()">关闭页面</el-button>
 			</el-col>
+		</el-row>
+		<el-row :gutter="20">
+			
 			<el-col :span="18" :xs="24" :offset="3">
 				
 				<el-card class="box-card">
@@ -106,6 +109,7 @@
 	import {getUserProfile} from "@/api/system/user";
 	import { updateUserProfile } from "@/api/system/user";
 	import {getStorage,getTenantName}from "@/utils/auth"
+	import usePermissionStore from '@/store/modules/permission'
 	import logo from '@/assets/logo/orgLogo.png'
 	import { ref } from "vue";
 	import { computed } from "vue";
@@ -133,6 +137,12 @@
 	const phoneNumer=ref('')
 	function back() {
 		router.go(-1);
+		const roleData= {
+			orgId: getStorage("orgId"),
+			roleId: getStorage("roleId"),
+			menuId:getStorage("menuId")
+		}
+		usePermissionStore().getRoutersParamFun(roleData)
 	}
 	
 	function nameUpdate(){
