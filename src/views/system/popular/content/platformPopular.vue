@@ -231,7 +231,7 @@
 			</div>
 		</el-drawer>
 		<!-- 科普详情 -->
-		<el-drawer destroy-on-close title="科普详情"  v-model="openInfo" @close="handleCloseInfo" size="91vw" modal-class="custom-drawer-modal custom-drawer-modal1">
+		<el-drawer destroy-on-close title="科普详情"  v-model="openInfo" @close="handleCloseInfo" :size="drawerOverWidth" modal-class="custom-drawer-modal custom-drawer-modal1">
 			<popularInfo v-model:info="dataInfo"  v-model:opened="openInfoStatus"  v-model:source="InfoSource"></popularInfo>
 		</el-drawer>
 	</div>
@@ -251,6 +251,9 @@
 	const userStore = useUserStore()
 	const adminStatus=computed(()=>userStore.adminStatus)
 	import variables from '@/assets/styles/variables.module.scss'
+	import useSettingsStore from '@/store/modules/settings'
+	const settingsStore = useSettingsStore()
+	const drawerOverWidth=computed(()=>settingsStore.drawerOverspreadWidth)
 	const { proxy } = getCurrentInstance();
 	const {
 		sys_popular_science_enable,
