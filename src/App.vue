@@ -44,6 +44,9 @@ onMounted(() => {
 		position: absolute !important;
 		top: 10% !important;
 	}
+	.el-form--inline .el-form-item {
+		margin-right: 15px !important;
+	}
 </style>
 <style lang="scss">
 	/* 更多按钮样式 */
