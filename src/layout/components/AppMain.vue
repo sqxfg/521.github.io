@@ -2,7 +2,7 @@
 	<div class="man-silderBar" style="background-color: #fff;" > <!-- v-if="statusSlide=='true'" -->
 		 <sidebar-main v-model:statusSlide="statusSlide"  class="sidebar-container2" ></sidebar-main>
 	</div>
-  <section class="app-main">
+  <section class="app-main app-main-bg">
     <router-view v-slot="{ Component, route }">
       <transition name="fade-transform" mode="out-in">
         <keep-alive :include="tagsViewStore.cachedViews">
@@ -55,8 +55,8 @@ watchEffect(() => {
 </script>
 
 <style lang="scss" scoped>
-	.aaaaaaaaa{
-		background-color: #eeeeee;
+	.app-main-bg{
+		background-color: #F5F6FA;
 		padding: 15px;
 		box-sizing: border-box;
 		
