@@ -51,11 +51,11 @@
 						<el-icon><caret-bottom :style="{ color:sideTheme.textColor}" /></el-icon>
 					</div>
 					<template #dropdown>
-						<el-dropdown-menu>
+						<el-dropdown-menu >
 							<!-- <router-link to="/user/profile"> -->
-							<app-link to="/user/profile">
-								<el-dropdown-item>个人中心</el-dropdown-item>
-							</app-link>
+							<!-- <app-link to="/user/profile"> -->
+							<el-dropdown-item command="userCenter">个人中心</el-dropdown-item>
+							<!-- </app-link> -->
 
 							<!-- </router-link> -->
 							<el-dropdown-item command="setLayout">
@@ -87,6 +87,7 @@
 	import useAppStore from '@/store/modules/app'
 	import useUserStore from '@/store/modules/user'
 	import useSettingsStore from '@/store/modules/settings'
+	import usePermissionStore from '@/store/modules/permission'
 	import AppLink from './Sidebar/Link.vue'
 	import variables from '@/assets/styles/variables.module.scss'
 	import {
@@ -95,6 +96,7 @@
 		removeMenuRoute,
 		removeMenuStatus
 	} from "@/utils/auth.js"
+	const {proxy}=getCurrentInstance()
 	const appStore = useAppStore()
 	const userStore = useUserStore()
 	const settingsStore = useSettingsStore()
@@ -146,6 +148,9 @@
 
 	function handleCommand(command) {
 		switch (command) {
+			case "userCenter":
+			jump()
+			break;
 			case "setLayout":
 				setLayout();
 				break;
@@ -156,7 +161,15 @@
 				break;
 		}
 	}
-
+	function jump(){
+		const roleData= {
+			orgId: getStorage("orgId"),
+			roleId: getStorage("roleId"),
+			menuId:''
+		}
+		usePermissionStore().getRoutersParamFun(roleData)
+		proxy.$router.push({ path: "/user/profile"});
+	}
 	function logout() {
 		ElMessageBox.confirm('确定注销并退出系统吗？', '提示', {
 			confirmButtonText: '确定',

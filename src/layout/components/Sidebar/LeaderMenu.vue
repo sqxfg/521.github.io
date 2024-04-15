@@ -65,7 +65,8 @@
 	import {
 		setStorage,
 		getStorage,
-		getMenuStatus
+		getMenuStatus,
+		removeStorage
 	} from "@/utils/auth"
 	import AppLink from './Link'
 	let sliderObj = {
@@ -223,6 +224,7 @@
 	const roleData = ref({})
 
 	function firstFun(e) {
+		console.log(e,"ererrrrr")
 		roleData.value = {
 			orgId: getStorage("orgId"),
 			roleId: getStorage("roleId"),
@@ -233,6 +235,10 @@
 				appStore.sidebar.opened = !appStore.sidebar.opened
 			}
 			return false
+		}
+		if(e.name=="homePage"){
+			roleData.value.menuId='';
+			removeStorage("menuId")
 		}
 		usePermissionStore().getRoutersParamFun(roleData.value)
 		emit('firstFunClick', roleData.value);

@@ -2,7 +2,7 @@
 	<div :class="classObj" class="app-wrapper" :style="{ '--current-color': theme }">
 		<div v-if="device === 'mobile' && sidebar.opened" class="drawer-bg" @click="handleClickOutside" />
 		<div class="sidebar-div">
-			<leader-menus v-if="sidebar.opened" class="sidebar-container1" @firstFunClick="fistFunClick"> </leader-menus><!--v-if="!sidebar.hide" -->
+			<leader-menus v-if="sidebar.opened" class="sidebar-container1" > </leader-menus><!--v-if="!sidebar.hide" -->
 		</div>
 		
 		<div :class="{ hasTagsView: needTagsView, sidebarHide: sidebar.hide }" class="main-container">
@@ -73,7 +73,7 @@
 			useAppStore().toggleDevice('desktop')
 		}
 	})
-	function fistFunClick(val){
+	function firstFunClick(val){
 		roleDatas.value=val;
 		console.log("99999999999999999999999",val)
 	}
