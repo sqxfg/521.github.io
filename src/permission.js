@@ -34,7 +34,16 @@ router.beforeEach((to, from, next) => {
 						  orgId: getStorage("orgId"),
 						  roleId:getStorage("roleId")
 					}
-				 } 
+				 }
+				// userType是11，角色是系统管理员的场合
+				if (res.user.userType === '11') {
+					setStorage("orgId",res.user.orgId)
+					setStorage("roleId",res.user.roles[0].roleId)
+					roleData.value={
+						orgId: getStorage("orgId"),
+						roleId:getStorage("roleId")
+					}
+				}
 			   isRelogin.show = false
 			   usePermissionStore().generateRoutes(roleData.value).then(accessRoutes => {
 			     // 根据roles权限生成可访问的路由表
