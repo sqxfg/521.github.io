@@ -1,5 +1,12 @@
 <template>
   <el-card class="app-container scaleModal">
+	  <el-col :span="1.5">
+	     <el-button
+	        type="warning"
+	        plain
+	        @click="handleClose"
+	     >关闭页面</el-button>
+	  </el-col>
     <el-tabs v-model="activeName">
       <el-tab-pane label="量表介绍" name="scaleInfo">
         <scale-info-tab  :info="scaleInfo" />
@@ -19,13 +26,19 @@
 	  <el-tab-pane label="量表预警分值管理" name="scaleWarning">
 		  <scaleWarning :rowId="tableId" :isCreateTask="isCreateTask"></scaleWarning>
 	  </el-tab-pane>
+	  <el-tab-pane label="无效测评处理建议" name="invalidScale">
+	  		<invalidScale :rowId="tableId" :isCreateTask="isCreateTask" v-model:invalidSuggestion="invalidSuggestion"></invalidScale>
+	  </el-tab-pane>
+	  <el-tab-pane label="学生建议" name="studentAdvice">
+	  		<studentAdvice :rowId="tableId" :isCreateTask="isCreateTask"></studentAdvice>
+	  </el-tab-pane>
     </el-tabs>
 	
-    <el-form label-width="100px">
+    <!-- <el-form label-width="100px">
       <div style="text-align: center;margin-left:-100px;margin-top:10px;">
         <el-button @click="close()">返回</el-button>
       </div>
-    </el-form>
+    </el-form> -->
   </el-card>
 </template>
 
@@ -38,10 +51,13 @@ import scaleFactor from "./scaleFactor.vue"
 import scaleExpression from "./scaleExpression.vue"
 import scaleNorm from "./scaleNorm.vue"
 import scaleWarning from "./scaleWarning.vue"
+import invalidScale from "./invalidScale.vue"
+import studentAdvice from "./studentAdvice.vue"
+import { onMounted } from "vue";
 const route = useRoute();
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const  tableId = route.query && route.query.id;
+const  tableId = proxy.$route.params.id//route.query && route.query.id;
 const activeName = ref("scaleInfo");
 const tableHeight = ref(document.documentElement.scrollHeight - 245 + "px");
 const tables = ref([]);
@@ -49,9 +65,13 @@ const columns = ref([]);
 const dictOptions = ref([]);
 const scaleInfo = ref({});
 const  isCreateTask = route.query.isCreateTask ;
-
-
-function close() {
+const invalidSuggestion=ref(null)
+/** 返回按钮操作 */
+function handleClose() {
+  const obj = { path: "/scale/scale" };
+  proxy.$tab.closeOpenPage(obj);
+}
+/* function close() {
 	if(isCreateTask=='1'){
 		router.go(-1)
 	}else{
@@ -59,19 +79,20 @@ function close() {
 		proxy.$tab.closeOpenPage(obj);
 	}
  
-}
-
-(() => {
+} */
+onMounted(() => {
+	console.log("22323*****")
   if (tableId) {
 	getScale(tableId).then(response => {
 		response.data.labelId=response.data.labelId.split(",")
-		scaleInfo.value=response.data
+		scaleInfo.value=response.data;
+		invalidSuggestion.value=response.data.invalidSuggestion
 		console.log(scaleInfo.value,"1212")
 		
    })
    
   }
-})();
+});
 </script>
 <style>
 	.scaleModal .el-overlay{top: 50px!important;}
