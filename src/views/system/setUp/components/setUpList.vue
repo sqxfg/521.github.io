@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="设置" direction="rtl" size="100%"
+		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="设置" direction="rtl" size="91vw"
 			@closed="beforeClose" class="_bodyContent" @open="beforeOpen">
 			<div v-if="setType==0">
 				<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
