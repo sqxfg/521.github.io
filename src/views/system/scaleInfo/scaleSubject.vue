@@ -22,10 +22,10 @@
 		    <el-table-column prop="content" label="题目内容"   align="center"></el-table-column>
 		    <el-table-column prop="ownoption" label="选项#隔开"  align="center"></el-table-column>
 			<el-table-column prop="ownvalue" label="分值#隔开"  align="center"></el-table-column>
-			<el-table-column  label="操作" align="center">
-				<template  #default="scope">
-					<el-button link type="primary" @click="handleUpdate(scope.row)" >编辑</el-button>
-					<el-button link type="primary"  @click="handleDelete(scope.row)">删除</el-button>
+			<el-table-column  label="操作" align="center" v-if="props.isCreateTask!='1'"	>
+				<template  #default="scope" >
+						<el-button link type="primary" @click="handleUpdate(scope.row)" >编辑</el-button>
+						<el-button link type="primary"  @click="handleDelete(scope.row)">删除</el-button>
 				</template>
 			</el-table-column>
 		  </el-table>

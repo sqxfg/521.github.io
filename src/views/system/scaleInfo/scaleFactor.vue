@@ -22,7 +22,7 @@
 		    <el-table-column prop="factor" label="因子名称"   align="center"></el-table-column>
 		    <el-table-column prop="includenumber" label="包含题目(all指的全部题目)"  align="center"></el-table-column>
 			<el-table-column prop="sort" label="序号"  align="center"></el-table-column>
-			<el-table-column  label="操作" align="center">
+			<el-table-column  label="操作" align="center" v-if="props.isCreateTask!='1'">
 				<template  #default="scope">
 					<el-button link type="primary" @click="handleUpdate(scope.row)" >编辑</el-button>
 					<el-button link type="primary"  @click="handleDelete(scope.row)">删除</el-button>

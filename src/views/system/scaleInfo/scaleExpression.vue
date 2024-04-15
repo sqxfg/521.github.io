@@ -59,7 +59,7 @@
 				
 			</el-table-column>
 			<el-table-column  label="操作" align="center">
-				<template  #default="scope">
+				<template  #default="scope" v-if="props.isCreateTask!='1'">
 					<el-button link type="primary" @click="handleUpdate(scope.row)" >编辑</el-button>
 					<el-button link type="primary"  @click="handleDelete(scope.row)">删除</el-button>
 				</template>

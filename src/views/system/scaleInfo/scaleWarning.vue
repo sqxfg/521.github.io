@@ -24,8 +24,8 @@
 			<el-table-column prop="fascopeorange" label="因子橙色预警值"  align="center"></el-table-column>
 			<el-table-column prop="fascopered" label="因子红色预警值"  align="center"></el-table-column>
 			<el-table-column prop="redtime" label="时间预警范围值(秒)"  align="center"></el-table-column>
-			<el-table-column  label="操作" align="center">
-				<template  #default="scope">
+			<el-table-column  label="操作" align="center" v-if="props.isCreateTask!='1'">
+				<template  #default="scope" >
 					<el-button link type="primary" @click="handleUpdate(scope.row)" >编辑</el-button>
 					<el-button link type="primary"  @click="handleDelete(scope.row)">删除</el-button>
 				</template>
