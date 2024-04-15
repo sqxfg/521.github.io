@@ -107,7 +107,7 @@
 		    @pagination="getList"
 		 />
 		<!-- 科普详情 -->
-		<el-drawer destroy-on-close title="科普详情" v-model="openInfo" @close="handleCloseInfo"  size="92vw" modal-class="custom-drawer-modal custom-drawer-modal1">
+		<el-drawer destroy-on-close title="科普详情" v-model="openInfo" @close="handleCloseInfo"  size="91vw" modal-class="custom-drawer-modal custom-drawer-modal1">
 			<popularInfo :info="dataInfo"  v-model:opened="openInfoStatus" v-model:source="InfoSource"></popularInfo>
 		</el-drawer>
 	</div>
