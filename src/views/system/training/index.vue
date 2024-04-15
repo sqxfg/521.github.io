@@ -236,7 +236,7 @@
 		 	</div>
 		 </el-drawer>
 		 <!-- 详情 -->
-		 <el-drawer title="训练详情" destroy-on-close v-model="openInfo" @close="handleClose" size="92vw" modal-class="custom-drawer-modal custom-drawer-modal1">
+		 <el-drawer title="训练详情" destroy-on-close v-model="openInfo" @close="handleClose" :size="drawerOverWidth" modal-class="custom-drawer-modal custom-drawer-modal1">
 		 	<info v-model:RowId="tableRowId"  v-model:videoCurrentTime="videoCurrentTime" v-model:source="InfoSource"></info>
 		 </el-drawer>
 	</div>
@@ -248,6 +248,8 @@
 	import {getStorage,getToken} from '@/utils/auth'
 	import Editor from "@/components/Editor"
 	import uploadALY from "@/components/uploadALY"
+	import useSettingsStore from '@/store/modules/settings'
+	const drawerOverWidth=computed(()=> useSettingsStore().drawerOverspreadWidth)
 import { nextTick } from "vue"
 	const { proxy } = getCurrentInstance();
 	const {

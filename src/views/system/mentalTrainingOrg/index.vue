@@ -180,7 +180,7 @@
 			  </view>
 		</el-drawer>
 		<!-- 详情 -->
-		<el-drawer title="训练详情" destroy-on-close v-model="openInfo" @close="handleInfoClose" size="92vw" modal-class="custom-drawer-modal custom-drawer-modal1">
+		<el-drawer title="训练详情" destroy-on-close v-model="openInfo" @close="handleInfoClose" :size="drawerOverWidth" modal-class="custom-drawer-modal custom-drawer-modal1">
 			<info v-model:RowId="tableRowId" v-model:Open="openInfo" v-model:videoCurrentTime="videoCurrentTime" ></info>
 		</el-drawer>
 	</div>
@@ -192,6 +192,8 @@
 	import {getStorage,getToken} from '@/utils/auth';
 	import info from "./info.vue"
 	import nodataUrl from "@/assets/images/noDataImg.png";
+	import useSettingsStore from '@/store/modules/settings'
+	const drawerOverWidth=computed(()=> useSettingsStore().drawerOverspreadWidth)
 	
 	const addtableRef=ref('')
 	const { proxy } = getCurrentInstance();
