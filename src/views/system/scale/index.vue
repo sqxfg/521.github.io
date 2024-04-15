@@ -63,8 +63,12 @@
 			<el-table-column label="量表总分" align="center" prop="scorenum" />
 			<el-table-column label="操作" width="250" align="center" class-name="small-padding fixed-width">
 				<template #default="scope">
-					<el-button  type='primary' link @click="handleLook(scope.row)"
-						>查看</el-button>
+					<!-- <el-button  type='primary' link @click="handleLook(scope.row)"
+						>查看</el-button> -->
+						<router-link :to="'/system/scale/index/' + scope.row.id" class="link-type">
+						   <el-button  type='primary' link
+						   	>查看</el-button>
+						</router-link>
 					<el-button  type='primary' link  @click="handleUpdate(scope.row)"
 						>修改</el-button>
 					
@@ -352,10 +356,10 @@
 				this.multiple = !selection.length
 			},
 			/* 查看详情按钮 */
-			handleLook(row){
+			/* handleLook(row){
 				const tableId = row.id;
 				this.$router.push({ path: "scaleInfo", query: {pageNum: this.queryParams.pageNum,id:tableId} });
-			},
+			}, */
 			/** 新增按钮操作 */
 			handleAdd() {
 				this.reset();
