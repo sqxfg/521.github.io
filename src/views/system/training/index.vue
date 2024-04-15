@@ -149,8 +149,8 @@
 				<el-form-item label="训练说明:" prop="trainingExplain"  required>
 					<el-input v-model="addform.trainingExplain" type="textarea" placeholder="请输入训练说明" clearable />
 				</el-form-item>
-				<el-form-item label="训练标签:" prop="labelIds"  required>
-					<el-checkbox-group v-model="addform.labelIds" >
+				<el-form-item label="训练标签:" prop="labelIds_"  required>
+					<el-checkbox-group v-model="addform.labelIds_" >
 						<el-checkbox v-for="(item,index) in labelList" :key="item.labelId" :label="item.labelId" >{{item.name}}</el-checkbox>	
 					</el-checkbox-group>	
 				</el-form-item>
@@ -196,13 +196,13 @@
 					</el-form-item>
 				</template>
 				
-				<el-form-item label="发布终端:" prop="softwareBrand" required >
-					<el-checkbox-group v-model="addform.softwareBrand" style="margin-top: -4px;">
+				<el-form-item label="发布终端:" prop="softwareBrands" required >
+					<el-checkbox-group v-model="addform.softwareBrands" style="margin-top: -4px;">
 						<el-checkbox v-for="(item,index) in sys_software_brand"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
 					</el-checkbox-group>
 				</el-form-item>
-				<el-form-item label="单位性质:" prop="orgNature" required style="display: flex;align-items: center;">
-					<el-checkbox-group v-model="addform.orgNature" @change="orgNatureChange">
+				<el-form-item label="单位性质:" prop="orgNatures" required style="display: flex;align-items: center;">
+					<el-checkbox-group v-model="addform.orgNatures" @change="orgNatureChange">
 						<el-checkbox v-for="(item,index) in org_nature"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
 					</el-checkbox-group>
 				</el-form-item>
@@ -268,7 +268,7 @@ import { nextTick } from "vue"
 		type:undefined,// 类型 0 内容型训练、1流程性训练
 		status:undefined,// 状态(0，启用,1，禁用）
 		labelId:undefined,
-		softwareBrand:undefined,//终端类型
+		softwareBrands:undefined,//终端类型
 		top:undefined,//置顶(1,是 0,否）
 		orgId:undefined,//单位ID
 		beginTime:undefined,endTime:undefined,//{beginTime:发布开始时间，endTime：发布结束时间}
@@ -278,12 +278,12 @@ import { nextTick } from "vue"
 		title:undefined, //标题
 		trainingRequire:undefined,// 训练要求
 		trainingExplain:undefined,// 训练说明
-		labelIds:undefined,// 标签ID多个用，分隔
+		labelIds_:undefined,// 标签ID多个用，分隔
 		type:'0',// 类型 0 内容型训练、1流程性训练
 		uploadWay:undefined,// 上传方式 0 文章、1音频、2视频
 		coverSrc:undefined,// 封面图片
-		softwareBrand:undefined,// 终端类型，多个以，分隔
-		orgNature:undefined,// 单位性质
+		softwareBrands:undefined,// 终端类型，多个以，分隔
+		orgNatures:undefined,// 单位性质
 		stage:undefined,// 教育阶段
 		moodRecord:undefined,// 心情记录 0开启1关闭
 		feelRecord:undefined,// 感受记录 0开启1关闭
@@ -295,14 +295,14 @@ import { nextTick } from "vue"
 		type: [{ required: true, message: "训练类型不能为空", trigger: "blur" }],
 		title: [{ required: true, message: "标题不能为空", trigger: "blur" }],
 		text: [{ required: true, message: "文章内容不能为空", trigger: "blur" }],
-		labelIds: [{ required: true, message: "标签不能为空", trigger: "blur" }],
+		labelIds_: [{ required: true, message: "标签不能为空", trigger: "blur" }],
 		trainingRequire: [{ required: true, message: "训练要求不能为空", trigger: "blur" }],
 		trainingExplain: [{ required: true, message: "训练说明不能为空", trigger: "blur" }],
 		coverSrc: [{ required: true, message: "封面不能为空", trigger: "blur" }],
 		uploadWay: [{ required: true, message: "上传方式不能为空", trigger: "blur" }],
-		softwareBrand: [{ required: true, message: "发布终端不能为空", trigger: "blur" }],
+		softwareBrands: [{ required: true, message: "发布终端不能为空", trigger: "blur" }],
 		stage:[{required: true, message: "教育阶段不能为空", trigger: "blur" }],
-		orgNature: [{ required: true, message: "单位性质不能为空", trigger: "blur" }],
+		orgNatures: [{ required: true, message: "单位性质不能为空", trigger: "blur" }],
 		fileName:[{required: true, message: "文件名称不能为空", trigger: "blur" }]
 	}
 	const upload=reactive({
@@ -477,24 +477,24 @@ import { nextTick } from "vue"
 			let labelIdarr=[]
 			let orgNatureArr=[]
 			let softwareBrandArr=[]
+			addform.value=res.data
 			if(res.data.labelIds){
-				res.data.labelIds=res.data.labelIds.split(",")
+				addform.value.labelIds_=res.data.labelIds.split(",")
 			}
 			if(res.data.orgNature){
-				res.data.orgNature=res.data.orgNature.split(",")
+				addform.value.orgNatures=res.data.orgNature.split(",")
 			}
 			if(res.data.softwareBrand){
-				res.data.softwareBrand=res.data.softwareBrand.split(",")
+				addform.value.softwareBrands=res.data.softwareBrand.split(",")
 			}
 			if(res.data.text){
-				res.data.text=res.data.text.replace(/#image/g, 'data:image')
+				addform.value.text=res.data.text.replace(/#image/g, 'data:image')
 			}
-			console.log(addform.value,"addform.value")
-			res.data.moodRecord =res.data.moodRecord =='0'?true:false;
-			res.data.feelRecord =res.data.feelRecord=='0'?true:false;
+			addform.value.moodRecord =res.data.moodRecord =='0'?true:false;
+			addform.value.feelRecord =res.data.feelRecord=='0'?true:false;
 			open.value=true;
 			addform.value.id=rowId
-			addform.value=res.data
+			
 			if(addform.value.uploadWay=="1"){
 				btnTitle.value="选择音频文件"
 			}
@@ -517,9 +517,9 @@ import { nextTick } from "vue"
 		}
 		proxy.$refs['addformRef'].validate(valid=>{
 			if (valid) {
-				addform.value.labelIds=addform.value.labelIds.toString();
-				addform.value.orgNature=addform.value.orgNature.toString();
-				addform.value.softwareBrand=addform.value.softwareBrand.toString();
+				addform.value.labelIds=addform.value.labelIds_.toString();
+				addform.value.orgNature=addform.value.orgNatures.toString();
+				addform.value.softwareBrand=addform.value.softwareBrands.toString();
 				addform.value.moodRecord=addform.value.moodRecord?'0':'1'
 				addform.value.feelRecord=addform.value.feelRecord?'0':'1' 
 				/* if(addform.value.uploadWay=='1'||addform.value.uploadWay=="2"){
