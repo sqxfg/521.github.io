@@ -14,9 +14,11 @@ import {
 	setMenuRoute,
 	setMenuStatus,
 	getMenuRoute,
+	removeMenuRoute,
 	getMenuStatus,
 	setStorage,
-	getStorage
+	getStorage,
+	removeStorage
 } from "@/utils/auth"
 
 // 匹配views里面所有的.vue文件
@@ -85,6 +87,9 @@ const usePermissionStore = defineStore(
 							setMenuStatus('MenuStatus', true)
 						} else {
 							setMenuStatus('MenuStatus', false)
+							//removeMenuRoute("menuRoute");
+							//removeStorage("menuId")
+							
 						}
 					})
 				} else {
