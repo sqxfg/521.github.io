@@ -141,8 +141,8 @@
 				<el-form-item label="标题:" prop="title" required >
 					<el-input v-model="addform.title" placeholder="请输入标题" clearable />
 				</el-form-item>
-				<el-form-item label="标签:" prop="labelIds" required >
-					<el-select v-model="addform.labelIds" multiple placeholder="请选择标签" :multiple-limit='5' style="width: 100%;">
+				<el-form-item label="标签:" prop="labelIds_" required >
+					<el-select v-model="addform.labelIds_" multiple placeholder="请选择标签" :multiple-limit='5' style="width: 100%;">
 						<el-option v-for="item in labelList" :key="item.labelId" :label="item.name" 
 							:value="item.labelId" />
 					</el-select>
@@ -153,11 +153,11 @@
 				<el-form-item label="作者:" prop="author" required >
 					<el-input v-model="addform.author" placeholder="请输入作者" clearable />
 				</el-form-item>
-				<el-form-item label="设备类型:" prop="softwareBrand" style="display: none;">
+				<!-- <el-form-item label="设备类型:" prop="softwareBrand" style="display: none;">
 					<el-checkbox-group v-model="addform.softwareBrand" >
 						<el-checkbox v-for="(item,index) in sys_software_brand"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
 					</el-checkbox-group>
-				</el-form-item>
+				</el-form-item> -->
 				<el-form-item label="封面:" prop="coverSrc" required>
 					<el-upload :action="upload.url" accept="image/#"
 						:before-upload="handleUploadImgBefore" 
@@ -281,7 +281,7 @@
 	const addform=ref({
 		type:undefined,//类型 0 文章、1音频、2视频、3动漫
 		title:undefined,//标题
-		labelIds:undefined,//标签ID多个以，分隔----后台需要的字符串
+		labelIds_:undefined,//标签ID多个以，分隔----后台需要的字符串
 		author:undefined,//作者
 		source:undefined,//来源
 		softwareBrands:undefined,//软件类型多个以，分隔
@@ -302,7 +302,7 @@
 		title: [{ required: true, message: "标题不能为空", trigger: "blur" }],
 		softwareBrands: [{ required: true, message: "发布终端不能为空", trigger: "blur" }],
 		orgNatures: [{ required: true, message: "单位性质不能为空", trigger: "blur" }],
-		labelIds: [{ required: true, message: "标签不能为空", trigger: "blur" }],
+		labelIds_: [{ required: true, message: "标签不能为空", trigger: "blur" }],
 		author: [{ required: true, message: "作者不能为空", trigger: "blur" }],
 		source: [{ required: true, message: "来源不能为空", trigger: "blur" }],
 		coverSrc: [{ required: true, message: "封面不能为空", trigger: "blur" }],
@@ -346,7 +346,7 @@
 		addform.value={
 			type:undefined,//类型 0 文章、1音频、2视频、3动漫
 			title:undefined,//标题
-			labelIds:undefined,//标签ID多个以，分隔----后台需要的字符串
+			labelIds_:undefined,//标签ID多个以，分隔----后台需要的字符串
 			author:undefined,//作者
 			source:undefined,//来源
 			softwareBrands:undefined,//软件类型多个以，分隔
@@ -394,7 +394,7 @@
 				res.data.text=res.data.text.replace(/#image/gi,'data:image')
 			}
 			if(labelIdStr){
-				addform.value.labelIds=labelIdStr.split(",")
+				addform.value.labelIds_=labelIdStr.split(",")
 			}
 			if(orgNatureStr){
 				addform.value.orgNatures=orgNatureStr.split(",")
@@ -567,8 +567,8 @@
 			addform.value.softwareBrand=addform.value.softwareBrands.join(',')
 		}
 		
-		if(addform.value.labelIds){
-			addform.value.labelIds=addform.value.labelIds.join(',')
+		if(addform.value.labelIds_){
+			addform.value.labelIds=addform.value.labelIds_.join(',')
 		}
 		console.log(addform.value)
 		if(addform.value.text){
