@@ -2,28 +2,13 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="账号" prop="account">
-        <el-input
-          v-model="queryParams.account"
-          placeholder="请输入账号"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
+        <el-input v-model="queryParams.account" placeholder="请输入账号" clearable @keyup.enter.native="handleQuery" />
       </el-form-item>
       <el-form-item label="姓名" prop="name">
-        <el-input
-          v-model="queryParams.name"
-          placeholder="请输入姓名"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
+        <el-input v-model="queryParams.name" placeholder="请输入姓名" clearable @keyup.enter.native="handleQuery" />
       </el-form-item>
       <el-form-item label="资质职称" prop="professionalTitle">
-        <el-input
-          v-model="queryParams.professionalTitle"
-          placeholder="请输入资质职称"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
+        <el-input v-model="queryParams.professionalTitle" placeholder="请输入资质职称" clearable @keyup.enter.native="handleQuery" />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -33,52 +18,37 @@
 
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button
-          type="primary"
-          plain
-          icon="Plus"
-          @click="handleAdd"
-          v-hasPermi="['system:consultant:add']"
-        >添加心理咨询师</el-button>
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['system:consultant:add']">添加心理咨询师</el-button>
       </el-col>
-<!--      <el-col :span="1.5">-->
-<!--        <el-button-->
-<!--          type="success"-->
-<!--          plain-->
-<!--          icon="Edit"-->
-<!--          :disabled="single"-->
-<!--          @click="handleUpdate"-->
-<!--          v-hasPermi="['system:consultant:edit']"-->
-<!--        >修改</el-button>-->
-<!--      </el-col>-->
+      <!--      <el-col :span="1.5">-->
+      <!--        <el-button-->
+      <!--          type="success"-->
+      <!--          plain-->
+      <!--          icon="Edit"-->
+      <!--          :disabled="single"-->
+      <!--          @click="handleUpdate"-->
+      <!--          v-hasPermi="['system:consultant:edit']"-->
+      <!--        >修改</el-button>-->
+      <!--      </el-col>-->
       <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="Delete"
-          :disabled="multiple"
-          @click="handleDelete"
-          v-hasPermi="['system:consultant:remove']"
-        >批量删除</el-button>
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete" v-hasPermi="['system:consultant:remove']">批量删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="warning"
-          plain
-          icon="Download"
-          @click="handleExport"
-          v-hasPermi="['system:consultant:export']"
-        >数据导出</el-button>
+        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['system:consultant:export']">数据导出</el-button>
       </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
     <el-table v-loading="loading" :data="consultantList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column type="index" width="50" align="center" label="序号"/>
+      <el-table-column type="index" width="50" align="center" label="序号" />
       <el-table-column label="账号" align="center" prop="account" />
       <el-table-column label="姓名" align="center" prop="name" />
-      <el-table-column label="性别" align="center" prop="sex" />
+      <el-table-column label="性别" align="center" prop="sex">
+        <template #default="scope">
+          <span>{{scope.row.sex==0 ? '男' : '女' }}</span>
+        </template>
+      </el-table-column>
       <el-table-column label="资质职称" align="center" prop="professionalTitle" />
       <el-table-column label="擅长领域" align="center" prop="field" />
       <el-table-column label="联系方式" align="center" prop="phone" />
@@ -88,32 +58,32 @@
           <span>{{ parseTime(scope.row.applyTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="申请状态" align="center" prop="status" >
+      <el-table-column label="申请状态" align="center" prop="status">
         <template #default="scope">
-            <div v-if="scope.row.status === '0' ">待审核</div>
-            <div v-if="scope.row.status === '1' ">审核成功</div>
-            <div v-if="scope.row.status === '2' ">审核失败</div>
+          <div v-if="scope.row.status === '0' ">待审核</div>
+          <div v-if="scope.row.status === '1' ">审核成功</div>
+          <div v-if="scope.row.status === '2' ">审核失败</div>
         </template>
       </el-table-column>
-      <el-table-column label="失败原因" align="center" prop="failureReason" >
+      <el-table-column label="失败原因" align="center" prop="failureReason">
         <template #default="scope">
-            <div v-if="scope.row.status === '2' ">{{ scope.row.failureReason }}</div>
-            <div v-if="scope.row.status !== '2' "></div>
+          <div v-if="scope.row.status === '2' ">{{ scope.row.failureReason }}</div>
+          <div v-if="scope.row.status !== '2' "></div>
         </template>
       </el-table-column>
       <el-table-column label="身份证人面图像路径" align="center" prop="imageFace" width="100">
         <template #default="scope">
-          <image-preview :src="scope.row.imageFace" :width="50" :height="50"/>
+          <image-preview :src="scope.row.imageFace" :width="50" :height="50" preview-teleported="true" />
         </template>
       </el-table-column>
       <el-table-column label="身份证国徽图像路径" align="center" prop="imageEmblem" width="100">
         <template #default="scope">
-          <image-preview :src="scope.row.imageEmblem" :width="50" :height="50"/>
+          <image-preview :src="scope.row.imageEmblem" :width="50" :height="50" preview-teleported="true" />
         </template>
       </el-table-column>
       <el-table-column label="资质职称图像路径" align="center" prop="imageTitle" width="100">
         <template #default="scope">
-          <image-preview :src="scope.row.imageTitle" :width="50" :height="50"/>
+          <image-preview :src="scope.row.imageTitle" :width="50" :height="50" preview-teleported="true" />
         </template>
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
@@ -123,14 +93,8 @@
         </template>
       </el-table-column>
     </el-table>
-    
-    <pagination
-      v-show="total>0"
-      :total="total"
-      :page.sync="queryParams.pageNum"
-      :limit.sync="queryParams.pageSize"
-      @pagination="getList"
-    />
+
+    <pagination v-show="total>0" :total="total" :page.sync="queryParams.pageNum" :limit.sync="queryParams.pageSize" @pagination="getList" />
 
     <!-- 添加或修改心理咨询师对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
@@ -142,34 +106,34 @@
           <el-input v-model="form.name" placeholder="请输入姓名" />
         </el-form-item>
         <el-form-item label="性别" prop="sex">
-            <el-radio-group v-model="form.sex">
-                <el-radio label="0">男</el-radio>
-                <el-radio label="1">女</el-radio>
-            </el-radio-group>
+          <el-radio-group v-model="form.sex">
+            <el-radio label="0">男</el-radio>
+            <el-radio label="1">女</el-radio>
+          </el-radio-group>
         </el-form-item>
         <el-form-item label="资质职称" prop="professionalTitle">
           <el-input v-model="form.professionalTitle" placeholder="请输入资质职称" />
         </el-form-item>
         <el-form-item label="擅长领域" prop="field">
-          <el-input type="textarea" :rows="5" maxlength="200" show-word-limit v-model="form.field" placeholder="请输入擅长领域"/>
+          <el-input type="textarea" :rows="5" maxlength="200" show-word-limit v-model="form.field" placeholder="请输入擅长领域" />
         </el-form-item>
         <el-form-item label="联系方式" prop="phone">
           <el-input v-model="form.phone" placeholder="请输入联系方式" />
         </el-form-item>
         <el-form-item label="个人简介" prop="personalProfile">
-          <el-input type="textarea" :rows="10" maxlength="250" show-word-limit v-model="form.personalProfile" placeholder="请输入个人简介"/>
+          <el-input type="textarea" :rows="10" maxlength="250" show-word-limit v-model="form.personalProfile" placeholder="请输入个人简介" />
         </el-form-item>
-<!--        <el-form-item label="失败原因" prop="failureReason">-->
-<!--          <el-input v-model="form.failureReason" placeholder="请输入失败原因" />-->
-<!--        </el-form-item>-->
+        <!--        <el-form-item label="失败原因" prop="failureReason">-->
+        <!--          <el-input v-model="form.failureReason" placeholder="请输入失败原因" />-->
+        <!--        </el-form-item>-->
         <el-form-item label="身份证人面图像路径" prop="imageFace">
-          <image-upload v-model="form.imageFace"/>
+          <image-upload v-model="form.imageFace" />
         </el-form-item>
         <el-form-item label="身份证国徽图像路径" prop="imageEmblem">
-          <image-upload v-model="form.imageEmblem"/>
+          <image-upload v-model="form.imageEmblem" />
         </el-form-item>
         <el-form-item label="资质职称图像路径" prop="imageTitle">
-          <image-upload v-model="form.imageTitle"/>
+          <image-upload v-model="form.imageTitle" />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -181,7 +145,13 @@
 </template>
 
 <script>
-import { listConsultant, getConsultant, delConsultant, addConsultant, updateConsultant } from "@/api/system/consultant";
+import {
+  listConsultant,
+  getConsultant,
+  delConsultant,
+  addConsultant,
+  updateConsultant,
+} from "@/api/system/consultant";
 
 export default {
   name: "Consultant",
@@ -218,13 +188,9 @@ export default {
       form: {},
       // 表单校验
       rules: {
-        account: [
-          { required: true, message: "账号不能为空", trigger: "blur" }
-        ],
-        name: [
-          { required: true, message: "姓名不能为空", trigger: "blur" }
-        ],
-      }
+        account: [{ required: true, message: "账号不能为空", trigger: "blur" }],
+        name: [{ required: true, message: "姓名不能为空", trigger: "blur" }],
+      },
     };
   },
   created() {
@@ -234,7 +200,7 @@ export default {
     /** 查询心理咨询师列表 */
     getList() {
       this.loading = true;
-      listConsultant(this.queryParams).then(response => {
+      listConsultant(this.queryParams).then((response) => {
         this.consultantList = response.rows;
         this.total = response.total;
         this.loading = false;
@@ -266,7 +232,7 @@ export default {
         createTime: null,
         updateBy: null,
         updateTime: null,
-        delFlag: null
+        delFlag: null,
       };
       this.resetForm("form");
     },
@@ -282,9 +248,9 @@ export default {
     },
     // 多选框选中数据
     handleSelectionChange(selection) {
-      this.ids = selection.map(item => item.id)
-      this.single = selection.length!==1
-      this.multiple = !selection.length
+      this.ids = selection.map((item) => item.id);
+      this.single = selection.length !== 1;
+      this.multiple = !selection.length;
     },
     /** 新增按钮操作 */
     handleAdd() {
@@ -295,8 +261,8 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
-      const id = row.id || this.ids
-      getConsultant(id).then(response => {
+      const id = row.id || this.ids;
+      getConsultant(id).then((response) => {
         this.form = response.data;
         this.open = true;
         this.title = "修改心理咨询师";
@@ -304,16 +270,16 @@ export default {
     },
     /** 提交按钮 */
     submitForm() {
-      this.$refs["form"].validate(valid => {
+      this.$refs["form"].validate((valid) => {
         if (valid) {
           if (this.form.id != null) {
-            updateConsultant(this.form).then(response => {
+            updateConsultant(this.form).then((response) => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
               this.getList();
             });
           } else {
-            addConsultant(this.form).then(response => {
+            addConsultant(this.form).then((response) => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
               this.getList();
@@ -325,19 +291,27 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
-      this.$modal.confirm('是否确认删除心理咨询师编号为"' + ids + '"的数据项？').then(function() {
-        return delConsultant(ids);
-      }).then(() => {
-        this.getList();
-        this.$modal.msgSuccess("删除成功");
-      }).catch(() => {});
+      this.$modal
+        .confirm('是否确认删除心理咨询师编号为"' + ids + '"的数据项？')
+        .then(function () {
+          return delConsultant(ids);
+        })
+        .then(() => {
+          this.getList();
+          this.$modal.msgSuccess("删除成功");
+        })
+        .catch(() => {});
     },
     /** 导出按钮操作 */
     handleExport() {
-      this.download('system/consultant/export', {
-        ...this.queryParams
-      }, `consultant_${new Date().getTime()}.xlsx`)
-    }
-  }
+      this.download(
+        "system/consultant/export",
+        {
+          ...this.queryParams,
+        },
+        `consultant_${new Date().getTime()}.xlsx`
+      );
+    },
+  },
 };
 </script>
