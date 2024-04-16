@@ -73,17 +73,17 @@
       </el-table-column>
       <el-table-column label="身份证人面图像路径" align="center" prop="imageFace" width="100">
         <template #default="scope">
-          <image-preview :src="scope.row.imageFace" :width="50" :height="50" preview-teleported="true" />
+          <image-preview :src="scope.row.imageFace" :width="50" :height="50" :preview-teleported="true" />
         </template>
       </el-table-column>
       <el-table-column label="身份证国徽图像路径" align="center" prop="imageEmblem" width="100">
         <template #default="scope">
-          <image-preview :src="scope.row.imageEmblem" :width="50" :height="50" preview-teleported="true" />
+          <image-preview :src="scope.row.imageEmblem" :width="50" :height="50" :preview-teleported="true" />
         </template>
       </el-table-column>
       <el-table-column label="资质职称图像路径" align="center" prop="imageTitle" width="100">
         <template #default="scope">
-          <image-preview :src="scope.row.imageTitle" :width="50" :height="50" preview-teleported="true" />
+          <image-preview :src="scope.row.imageTitle" :width="50" :height="50" :preview-teleported="true" />
         </template>
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
@@ -97,7 +97,7 @@
     <pagination v-show="total>0" :total="total" :page.sync="queryParams.pageNum" :limit.sync="queryParams.pageSize" @pagination="getList" />
 
     <!-- 添加或修改心理咨询师对话框 -->
-    <el-dialog :title="title" v-model="open" width="500px" append-to-body>
+    <!-- <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="账号" prop="account">
           <el-input v-model="form.account" placeholder="请输入账号" />
@@ -123,9 +123,6 @@
         <el-form-item label="个人简介" prop="personalProfile">
           <el-input type="textarea" :rows="10" maxlength="250" show-word-limit v-model="form.personalProfile" placeholder="请输入个人简介" />
         </el-form-item>
-        <!--        <el-form-item label="失败原因" prop="failureReason">-->
-        <!--          <el-input v-model="form.failureReason" placeholder="请输入失败原因" />-->
-        <!--        </el-form-item>-->
         <el-form-item label="身份证人面图像路径" prop="imageFace">
           <image-upload v-model="form.imageFace" />
         </el-form-item>
@@ -140,7 +137,7 @@
         <el-button type="primary" @click="submitForm">确 定</el-button>
         <el-button @click="cancel">取 消</el-button>
       </div>
-    </el-dialog>
+    </el-dialog> -->
   </div>
 </template>
 
@@ -266,6 +263,12 @@ export default {
         this.form = response.data;
         this.open = true;
         this.title = "修改心理咨询师";
+      });
+      this.$router.push({
+        path: "consultantDetail",
+        query: {
+          detail: JSON.stringify(row),
+        },
       });
     },
     /** 提交按钮 */
