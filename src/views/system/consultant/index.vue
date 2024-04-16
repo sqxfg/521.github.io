@@ -7,8 +7,15 @@
       <el-form-item label="姓名" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入姓名" clearable @keyup.enter.native="handleQuery" />
       </el-form-item>
+      <el-form-item label="岗位" prop="post">
+        <el-select v-model="queryParams.post" placeholder="请选择岗位" clearable @keyup.enter.native="handleQuery" >
+          <el-option v-for="item in postList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"/>
+        </el-select>
+      </el-form-item>
       <el-form-item label="资质职称" prop="professionalTitle">
-        <el-input v-model="queryParams.professionalTitle" placeholder="请输入资质职称" clearable @keyup.enter.native="handleQuery" />
+        <el-select v-model="queryParams.professionalTitle" placeholder="请选择资质职称" clearable @keyup.enter.native="handleQuery" >
+          <el-option v-for="item in titleList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"/>
+        </el-select>
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -49,7 +56,20 @@
           <span>{{scope.row.sex==0 ? '男' : '女' }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="资质职称" align="center" prop="professionalTitle" />
+      <el-table-column label="岗位" align="center" prop="post" >
+        <template #default="scope">
+          <span v-for="item of postList">
+						<span v-if="scope.row.educationStage===item.dictValue">{{item.dictLabel}}</span>
+					</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="资质职称" align="center" prop="professionalTitle" >
+        <template #default="scope">
+          <span v-for="item of titleList">
+						<span v-if="scope.row.educationStage===item.dictValue">{{item.dictLabel}}</span>
+					</span>
+        </template>
+      </el-table-column>
       <el-table-column label="擅长领域" align="center" prop="field" />
       <el-table-column label="联系方式" align="center" prop="phone" />
       <el-table-column label="个人简介" align="center" prop="personalProfile" />
@@ -111,8 +131,15 @@
             <el-radio label="1">女</el-radio>
           </el-radio-group>
         </el-form-item>
+        <el-form-item label="岗位" prop="post">
+          <el-select v-model="form.post" placeholder="请选择岗位">
+            <el-option v-for="item in postList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"></el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item label="资质职称" prop="professionalTitle">
-          <el-input v-model="form.professionalTitle" placeholder="请输入资质职称" />
+          <el-select v-model="form.professionalTitle" placeholder="请选择资质职称">
+            <el-option v-for="item in titleList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"></el-option>
+          </el-select>
         </el-form-item>
         <el-form-item label="擅长领域" prop="field">
           <el-input type="textarea" :rows="5" maxlength="200" show-word-limit v-model="form.field" placeholder="请输入擅长领域" />
@@ -149,11 +176,21 @@ import {
   addConsultant,
   updateConsultant,
 } from "@/api/system/consultant";
+import {
+    getData
+} from "@/api/dictionaryTable";
+
 
 export default {
   name: "Consultant",
   data() {
     return {
+      // 岗位
+      postList: "",
+      // 资质职称
+      titleList: "",
+      // 擅长领域
+      fieldList: "",
       // 遮罩层
       loading: true,
       // 选中数组
@@ -197,6 +234,22 @@ export default {
     /** 查询心理咨询师列表 */
     getList() {
       this.loading = true;
+
+        //岗位列表
+        getData("consultant_post").then(res => {
+            this.postList = res.data
+        })
+
+        //资质职称列表
+        getData("consultant_title").then(res => {
+            this.titleList = res.data
+        })
+
+        //擅长领域列表
+        getData("consultant_field").then(res => {
+            this.fieldList = res.data
+        })
+
       listConsultant(this.queryParams).then((response) => {
         this.consultantList = response.rows;
         this.total = response.total;
