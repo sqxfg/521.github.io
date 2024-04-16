@@ -61,13 +61,12 @@
 				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
 				<el-table-column prop="visitorName" label="姓名" show-overflow-tooltip />
 
-				<el-table-column prop="strId" label="所属组织" show-overflow-tooltip>
+				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-for="(item ,index) in strTreeList">
-							<div v-if="item.strId==scope.row.strId">
-								{{item.strName}}
-							</div>
+						<div>
+							{{scope.row.strName.slice(0, -1)}}
 						</div>
+
 					</template>
 				</el-table-column>
 				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
@@ -114,7 +113,7 @@
 
 				</el-table-column>
 			</el-table>
-			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+			<pagination :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
 
@@ -187,7 +186,8 @@
 		data() {
 			return {
 				formVal: {
-					temId: ""
+					temId: "",
+					persionType: '0'
 				},
 				rules: {
 					temId: [{
@@ -313,7 +313,6 @@
 				this.visitorId = visitorId
 				this.btnType = type
 				// type 0单个1批量
-				console.log(this.tableCheckedVal, type, "?");
 				if (type == 1 && this.tableCheckedVal.length < 1) {
 					this.$message.error('请选择数据后再进行批量操作');
 					return false

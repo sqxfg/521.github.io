@@ -34,7 +34,7 @@
 		   <el-table-column prop="createTime" align="center" label="添加时间" />
 		   <el-table-column label="操作" align="center"  class-name="small-padding fixed-width">
 		      <template #default="scope" >
-				  <div v-if="scope.row.enter=='1'">
+				  <div v-if="adminStatus||scope.row.enter=='1'" >
 					  <el-button link type="primary"    @click="handleUpdate(scope.row)">修改</el-button>
 					  <el-button link type="primary"    @click="handleDelete(scope.row)">删除</el-button>
 				  </div>
@@ -138,9 +138,13 @@
 <script setup>
 	import {fieldList,addFields,delFields,updateFields} from "@/api/system/organ"
 	import {getStorage} from "@/utils/auth"
+	import useUserStore from '@/store/modules/user'
+	const userStore = useUserStore()
+	const adminStatus=computed(()=>userStore.adminStatus)
 	import { ref } from "vue";
 	const { proxy } = getCurrentInstance();
 	const {control_type}=proxy.useDict("control_type")
+	
 	const queryParams=ref({
 		hostId:getStorage("orgId"),
 		pageNum: 1,
