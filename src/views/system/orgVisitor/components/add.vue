@@ -8,7 +8,7 @@
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="visitorName" label="※姓名 : ">
 				<el-input v-model="formVal.visitorName" placeholder="请输入姓名" class="_input" :readonly="isRead" />
-			</el-form-item>
+			</el-form-item> 
 			<el-form-item prop="phonenumber" label="手机号 : ">
 				<el-input v-model="formVal.phonenumber" placeholder="请输入手机号" class="_input" type="number"
 					:readonly="isRead" />

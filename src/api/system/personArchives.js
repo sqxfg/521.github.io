@@ -7,6 +7,14 @@ export function getTemplateList(data) {
 		params: data
 	})
 }
+//获取模板详情
+export function getTemDetail(query) {
+	return request({
+		url: '/testtask/detail/list',
+		method: 'get',
+		params: query
+	})
+}
 // 发送模板给学生
 export function  sendTem(data) {
 	return request({

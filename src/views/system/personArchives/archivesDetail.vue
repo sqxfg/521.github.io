@@ -3,7 +3,7 @@
 		<el-button class="btn" type="primary" plain @click="back()">返回</el-button>
 		<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	">
 			<el-tab-pane :label="item" :name="index" v-for="(item,index) of labelList" >
-				<information v-if="index==0" :visId="visId" ref="information"></information>
+				<information v-if="index==0" :visId="visId" :temId='temId' ref="information"></information>
 				<evaluationList v-else-if="index==1" :visId="visId" ref="evaluationList"></evaluationList>
 				<interveneList v-else-if="index==2" :visId="visId"  ref="interveneList"></interveneList>
 				<recordList v-else-if="index==3" :visId="visId" ref="recordList"></recordList>
@@ -32,7 +32,8 @@
 			return {
 				activeName: 0,
 				labelList: ["基本信息", "测评记录", "干预记录", "咨询记录", "谈心谈话", "评价记录", "危机事件处理记录" ,"附件记录" ],
-				visId:""
+				visId:"",
+				temId:""
 			}
 		},
 		components: {
@@ -44,6 +45,7 @@
 			evaluateList,
 			eventList,
 			fileList
+			
 		},
 		methods: {
 			back(){
@@ -73,6 +75,7 @@
 		},
 		mounted() {
 			this.visId=this.$route.query.visId
+			this.temId=this.$route.query.temId
 			// 默认加载第一个tab
 			this.$refs.information[0].getList()
 		}
