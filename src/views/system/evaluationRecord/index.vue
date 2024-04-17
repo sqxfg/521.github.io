@@ -70,7 +70,7 @@
 					</template>
 				</el-table-column>
 			</el-table>
-			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+			<pagination :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
 		<addRecord :rightDrawer="rightDrawer" :type="type" :rowId="rowId" ref="addRecord"></addRecord>

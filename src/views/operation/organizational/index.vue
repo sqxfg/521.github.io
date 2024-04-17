@@ -3,7 +3,7 @@
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
 			<el-form-item prop="searchValue">
-				<el-input v-model="queryParams.searchValue" placeholder="请输入单位名称/账号" class="_input" />
+				<el-input style="width: 260px" v-model="queryParams.searchValue" placeholder="请输入单位名称/超管账号/联系方式" class="_input" />
 			</el-form-item>
 
 			<el-form-item>
@@ -71,7 +71,7 @@
 
 				</el-table-column>
 			</el-table>
-			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+			<pagination  :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
 	</div>

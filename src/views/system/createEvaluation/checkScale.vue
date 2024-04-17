@@ -28,17 +28,8 @@
 					<p v-show="scope.row.status=='2'">已撤回</p>
 				</template>
 			</el-table-column>
-			<el-table-column label="操作" width="250">
-				<template #default="scope">
-					<el-button size="small" type="primary" link @click="handleLook(scope.row)">
-						查看量表
-					</el-button>
-				</template>
-
-
-			</el-table-column>
 		</el-table>
-		<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+		<pagination  :total="total" v-model:page="queryParams.pageNum"
 			v-model:limit="queryParams.pageSize" @pagination="getList" />
 		<div class="_btns">
 			<el-button type="primary" @click="cancel" class=" cancel">取消</el-button>
@@ -90,7 +81,6 @@
 					// 如果有row的ID就删除
 
 				}
-				console.log(this.tableCheckedVal,"this.tableCheckedVal");
 			},
 			//全选
 			getSelectAllVal(val) {
@@ -164,17 +154,7 @@
 					});
 				}
 			},
-			handleLook(row) {
-				const tableId = row.id;
-				this.$router.push({
-					path: "/scale/scaleInfo",
-					query: {
-						pageNum: this.queryParams.pageNum,
-						id: tableId,
-						isCreateTask: "1",
-					}
-				});
-			},
+			
 			searchVal() {
 				this.getList()
 			},

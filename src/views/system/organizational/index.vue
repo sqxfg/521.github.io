@@ -40,9 +40,9 @@
 			</el-form-item>
 		</el-form>
 		<el-row :gutter="10" class="mb8">
-			<el-col :span="1.5" v-hasPermi="['operation:organizational:back']">
+			<!-- <el-col :span="1.5" v-hasPermi="['operation:organizational:back']">
 			<el-button class="" type="primary"  plain @click="cancel()">返回</el-button>
-			</el-col>
+			</el-col> -->
 			<el-col :span="1.5">
 				<el-button type="primary" plain @click="addUser(' ','0')">添加单位</el-button>
 			</el-col>

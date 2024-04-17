@@ -1,5 +1,5 @@
 <template>
-	<div>
+	<div class="app-container">
 		<el-form label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules"
 			style="margin-top: 50px;">
 			<el-form-item prop=" taskType" label="测评类型 : ">
@@ -31,10 +31,7 @@
 					<el-radio label="1">自定义信息模板</el-radio>
 				</el-radio-group>
 			</el-form-item>
-			<el-form-item prop="ReportPush" label="测评报告自动推送 : ">
-				<el-switch v-model="formVal.ReportPush"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
-			</el-form-item>
+
 			<el-form-item label="选择量表 : ">
 				<el-tag v-for="tag in tableCheckedVal" :key="tag.name" closable @close="delectScale(tag)">
 					{{tag.name}}
@@ -42,7 +39,7 @@
 				<el-button type="primary" link @click="checkScale" v-if="tableCheckedVal.length!=3">请选择量表
 				</el-button>
 
-				<el-button type="primary" link @click="lookScale" >查看推荐量表</el-button>
+				<el-button type="primary" link @click="lookScale">查看推荐量表</el-button>
 			</el-form-item>
 
 			<el-form-item prop="contactName" label="※负责人 : ">
@@ -57,7 +54,7 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="VisType" label="※关联人员类型 : " v-if="formVal.taskGroup!='2'">
-				<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable @change="changeVisType">
+				<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable >
 					<el-option :label="item.typeName" :value="item.typeName" v-for="(item,index) of typeNameList"
 						:key="index" />
 				</el-select>
@@ -95,7 +92,8 @@
 		getData,
 	} from "@/api/dictionaryTable";
 	import {
-		getTenantName
+		getTenantName,
+		getStorage
 	} from '@/utils/auth'
 	import {
 		getOrgTree
@@ -133,11 +131,11 @@
 					scaleIds: "", //量表id
 					orgNature: "",
 					orgIds: "", //下属企业
-					OrgIds:"",
+					OrgIds: "",
 					templateType: "", //模板类型 简单 /自定义
 					supplement: 0, //是否开启模板
-					reportPush: "",
-					ReportPush:true,
+
+					persionType: '1', //区分是测评完善信息还是档案完善
 				},
 				groupList: [],
 				contactNameList: [], //负责人列表
@@ -162,23 +160,23 @@
 						required: true,
 						validator: validateSelectRegular,
 						trigger: 'change',
-						regName:"负责人"
+						regName: "负责人"
 					}],
 					OrgIds: [{
 						type: "array",
 						required: true,
 						validator: validateMultipleRegular,
-						trigger: 'change',
-						regName:"下属企业"
+						trigger: 'blur',
+						regName: "下属企业"
 					}],
 					VisType: [{
 						type: "array",
 						required: true,
 						validator: validateMultipleRegular,
 						trigger: 'change',
-						regName:"人员类型"
+						regName: "人员类型"
 					}],
-					
+
 
 				},
 			}
@@ -189,9 +187,7 @@
 		},
 
 		methods: {
-			changeVisType(e){
-				this.formVal.ReportPush=!e.includes("学生")
-			},
+
 			disabledDate(time) {
 				return time.getTime() < Date.now() - 8.64e7;
 			},
@@ -237,7 +233,7 @@
 					path: "checkScale",
 					query: {
 						tableCheckedVal: JSON.stringify(this.tableCheckedVal),
-						backType:"0"
+						backType: "0"
 					}
 				});
 
@@ -270,7 +266,7 @@
 							this.formVal.visType = this.formVal.VisType.join(",")
 						}
 						if (this.formVal.OrgIds) {
-							if(this.formVal.OrgIds.length > 0){
+							if (this.formVal.OrgIds.length > 0) {
 								this.formVal.orgIds = this.formVal.OrgIds.join(",")
 							}
 						}
@@ -284,11 +280,7 @@
 							this.formVal.visitorIds = []
 						}
 
-						if (this.formVal.ReportPush) {
-							this.formVal.reportPush = 0
-						} else {
-							this.formVal.reportPush = 1
-						}
+
 
 						this.formVal.tenantName = getTenantName()
 						this.formVal.taskRange = this.checkboxListPersonStr.toString()
@@ -310,9 +302,11 @@
 				})
 			},
 			lookScale() {
+				localStorage.setItem("formVal", JSON.stringify(this.formVal))
+				localStorage.setItem("checkboxListPersonStr", JSON.stringify(this.checkboxListPersonStr))
 				this.$router.push({
-					path: "RecommendedScale",
-					
+					path: "/testTask/RecommendedScale",
+
 				});
 			},
 
@@ -356,6 +350,13 @@
 					} else {
 						this.groupList = res.data
 					}
+					if (getStorage(
+							'subordinateLimitation') == '1') {
+						this.groupList = arr
+					} else {
+						this.groupList = res.data
+					}
+
 				})
 			}
 
@@ -398,6 +399,10 @@
 </script>
 
 <style scoped>
+	.app-container {
+		background: #fff;
+	}
+
 	._personList {
 		width: 300px;
 		overflow: hidden;
