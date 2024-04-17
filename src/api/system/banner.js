@@ -36,3 +36,10 @@ export function BannerInfo(id){
 		method:'get'
 	})
 }
+/* banner 禁用启用 */
+export function bannerStatus(id,status){
+	return request ({
+		url:'/system/banner/setStatus/'+id+'/'+status,
+		method:'get'
+	})
+}
