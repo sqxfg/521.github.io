@@ -62,7 +62,8 @@
             {{ i.title }}
           </div>
           <div class="card-img">
-            <image-upload v-model="i.url" />
+            <!-- <image-upload v-model="i.url" /> -->
+            <uploadImg v-model="i.url" :limit="i.id==3 ? 9 : 1"></uploadImg>
           </div>
           <div class="card-item-icon">
             <el-icon>
@@ -76,13 +77,23 @@
       <el-button @click="cancel('formVal')">取消</el-button>
       <el-button v-if="typedetail==3" type="primary" @click="cancel('formVal')">确定</el-button>
       <el-button v-if="typedetail==2" type="primary" @click="savefun()">保存</el-button>
-      <el-button v-if="typedetail==1" type="primary" @click="cancel('formVal')">审核通过</el-button>
-      <el-button v-if="typedetail==1" type="danger" @click="cancel('formVal')">审核失败</el-button>
+      <el-button v-if="typedetail==1" type="primary" @click="success()">审核通过</el-button>
+      <el-button v-if="typedetail==1" type="danger" @click="fail()">审核失败</el-button>
     </div>
+    <!-- 审核失败对话框 -->
+    <el-dialog :title="failtitle" v-model="open" width="500px" append-to-body>
+      <div>请输入失败原因：</div>
+      <el-input v-model="failText" placeholder="" clearable type="textarea" :rows="2" />
+      <div slot="footer" class="dialog-footer" style="margin-top: 20px">
+        <el-button type="primary" @click="success(failText)">确 定</el-button>
+        <el-button @click="failcancel">取 消</el-button>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
 <script>
+import uploadImg from "@/components/ImageUpload";
 import { getData } from "@/api/dictionaryTable";
 import {
   getConsultantFlow,
@@ -90,9 +101,15 @@ import {
   updateConsultant,
 } from "@/api/system/consultant";
 export default {
+  components: {
+    uploadImg,
+  },
   data() {
     return {
       disabled: true,
+      failtitle: "失败原因",
+      failText: "",
+      open: false,
       // 岗位
       postList: "",
       // 资质职称
@@ -144,6 +161,34 @@ export default {
       updateConsultant(query).then((response) => {
         this.$modal.msgSuccess("保存成功");
         this.$router.go(-1);
+      });
+    },
+    //审核失败
+    fail() {
+      this.open = true;
+    },
+    failcancel() {
+      this.open = false;
+      this.failText = "";
+    },
+
+    success(failText) {
+      let query = {};
+      if (failText) {
+        query.status = 2;
+      } else {
+        query.status = 1;
+      }
+      query.failureReason = failText;
+      query.id = this.querydetail.id;
+      console.log(query);
+      updateConsultant(query).then((response) => {
+        if (response.code === 200) {
+          this.$modal.msgSuccess("操作成功");
+          this.$router.go(-1);
+        } else {
+          this.$modal.msgError(response.msg);
+        }
       });
     },
     cancel() {
@@ -244,6 +289,7 @@ export default {
     padding-left: 60px;
     margin-bottom: 10px;
   }
+
   .list-title {
     font-size: 16px;
     font-family: PingFangSC-Medium, PingFang SC;
@@ -255,7 +301,6 @@ export default {
     font-family: PingFangSC-Regular, PingFang SC;
     font-weight: 400;
     color: #2991ff;
-    margin-top: 10px;
   }
   .list-desc {
     font-size: 14px;
@@ -283,7 +328,7 @@ export default {
       .card-img {
         padding-left: 20px;
         padding-top: 10px;
-        height: calc(100% - 40px);
+        min-height: calc(100% - 40px);
         border: 8px solid #ccc;
       }
       .card-item-icon {
@@ -298,6 +343,7 @@ export default {
   }
   ._btns {
     margin-top: 50px;
+    margin-bottom: 10px;
     .el-button {
       width: 100px;
     }

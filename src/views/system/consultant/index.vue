@@ -89,6 +89,8 @@
           <div v-if="scope.row.status === '0' ">待审核</div>
           <div v-if="scope.row.status === '1' ">审核成功</div>
           <div v-if="scope.row.status === '2' ">审核失败</div>
+          <div v-if="scope.row.status === '3' ">已取消</div>
+          <div v-if="scope.row.status === '4' ">已禁用</div>
         </template>
       </el-table-column>
       <el-table-column label="失败原因" align="center" prop="failureReason">
@@ -114,15 +116,21 @@
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="DocumentChecked" @click="handleUpdate(scope.row,'1')" v-hasPermi="['system:consultant:edit']">审核</el-button>
-          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row,'2')" v-hasPermi="['system:consultant:edit']">编辑</el-button>
-          <el-dropdown size="small">
+          <el-button v-if="scope.row.status==0 " link type="primary" @click="handleUpdate(scope.row,'1')" v-hasPermi="['system:consultant:edit']"> 审核</el-button>
+          <el-button v-if="scope.row.status==2 " link type="primary" @click="handleUpdate(scope.row,'1')" v-hasPermi="['system:consultant:edit']"> 重新审核</el-button>
+          <el-button v-if="scope.row.status==0 || scope.row.status==1" link type="primary" @click="handleUpdate(scope.row,'2')" v-hasPermi="['system:consultant:edit']">编辑</el-button>
+          <el-button v-if="scope.row.status!=0" link type="primary" @click="handleUpdate(scope.row,'3')" v-hasPermi="['system:consultant:edit']">查看</el-button>
+          <el-dropdown size="small" v-if="scope.row.status==1">
             <el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
             <template #dropdown>
               <el-dropdown-menu>
-                <el-dropdown-item @click="handleDelete(scope.row)">删除
+                <!-- <el-dropdown-item @click="handleDelete(scope.row)">删除
+                </el-dropdown-item> -->
+                <el-dropdown-item @click="handleDelete(scope.row,'3')">
+                  移除
                 </el-dropdown-item>
-                <el-dropdown-item @click="handleUpdate(scope.row,'3')">查看
+                <el-dropdown-item @click="disabledfun(scope.row)">
+                  禁用
                 </el-dropdown-item>
               </el-dropdown-menu>
             </template>
@@ -313,6 +321,20 @@ export default {
         delFlag: null,
       };
       this.resetForm("form");
+    },
+    //禁用
+    disabledfun(e) {
+      let query = {};
+      query.id = e.id;
+      query.status = 4;
+      updateConsultant(query).then((response) => {
+        if (response.code === 200) {
+          this.$modal.msgSuccess("操作成功");
+          this.getList();
+        } else {
+          this.$modal.msgError(response.msg);
+        }
+      });
     },
     /** 搜索按钮操作 */
     handleQuery() {
