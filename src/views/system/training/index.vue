@@ -207,8 +207,8 @@
 					</el-checkbox-group>
 				</el-form-item>
 				<template v-if="orgNatureArr.includes('0')">
-					<el-form-item label="教育阶段:" prop="stage"  required>
-						<el-select v-model="addform.stage"  placeholder="请选择教育阶段">
+					<el-form-item label="教育阶段:" prop="stages"  required>
+						<el-select v-model="addform.stages" multiple  placeholder="请选择教育阶段">
 							<el-option v-for="item in org_stage" :key="item.value" :label="item.label"
 								:value="item.value" />
 						</el-select>
@@ -286,7 +286,7 @@ import { nextTick } from "vue"
 		coverSrc:undefined,// 封面图片
 		softwareBrands:undefined,// 终端类型，多个以，分隔
 		orgNatures:undefined,// 单位性质
-		stage:undefined,// 教育阶段
+		stages:undefined,// 教育阶段
 		moodRecord:undefined,// 心情记录 0开启1关闭
 		feelRecord:undefined,// 感受记录 0开启1关闭
 		url:null,// 音视频路径
@@ -303,7 +303,7 @@ import { nextTick } from "vue"
 		coverSrc: [{ required: true, message: "封面不能为空", trigger: "blur" }],
 		uploadWay: [{ required: true, message: "上传方式不能为空", trigger: "blur" }],
 		softwareBrands: [{ required: true, message: "发布终端不能为空", trigger: "blur" }],
-		stage:[{required: true, message: "教育阶段不能为空", trigger: "blur" }],
+		stages:[{required: true, message: "教育阶段不能为空", trigger: "blur" }],
 		orgNatures: [{ required: true, message: "单位性质不能为空", trigger: "blur" }],
 		fileName:[{required: true, message: "文件名称不能为空", trigger: "blur" }]
 	}
@@ -476,15 +476,17 @@ import { nextTick } from "vue"
 		let rowId=e.id
 		getInfo(rowId).then(res=>{
 			console.log(res,"rrr")
-			let labelIdarr=[]
-			let orgNatureArr=[]
-			let softwareBrandArr=[]
+			orgNatureArr.value=[]
 			addform.value=res.data
 			if(res.data.labelIds){
 				addform.value.labelIds_=res.data.labelIds.split(",")
 			}
+			if(res.data.stage){
+				addform.value.stages=res.data.stage.split(",")
+			}
 			if(res.data.orgNature){
-				addform.value.orgNatures=res.data.orgNature.split(",")
+				addform.value.orgNatures=res.data.orgNature.split(",");
+				orgNatureArr.value=addform.value.orgNatures
 			}
 			if(res.data.softwareBrand){
 				addform.value.softwareBrands=res.data.softwareBrand.split(",")
@@ -524,6 +526,9 @@ import { nextTick } from "vue"
 				addform.value.softwareBrand=addform.value.softwareBrands.toString();
 				addform.value.moodRecord=addform.value.moodRecord?'0':'1'
 				addform.value.feelRecord=addform.value.feelRecord?'0':'1' 
+				if(addform.value.stages){
+					addform.value.stage=addform.value.stages.toString()
+				}
 				/* if(addform.value.uploadWay=='1'||addform.value.uploadWay=="2"){
 					addform.value.url=videoId.value;
 				} */

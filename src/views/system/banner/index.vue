@@ -146,7 +146,7 @@
 </template >
 
 <script setup>
-	import {addBanner,getBannerList,BannerEdit,BannerDelete,BannerInfo} from "@/api/system/banner"
+	import {addBanner,getBannerList,BannerEdit,BannerDelete,BannerInfo,bannerStatus} from "@/api/system/banner"
 	import {getStorage,getToken} from '@/utils/auth'
 	import uploadImg from "@/components/ImageUpload"
 	import useUserStore from '@/store/modules/user'
@@ -264,12 +264,11 @@
 	}
 	//启用禁用
 	const handleStatus=(e)=>{
-		let data={}
 		let title=''
-		data.status=e.status=='0'?'1':'0';
+		let status=e.status=='0'?'1':'0';
 		title=e.status=='0'?'禁用成功':'启用成功';
-		data.id=e.id;
-		BannerEdit(data).then(res=>{
+		let id=e.id;
+		bannerStatus(id,status).then(res=>{
 			proxy.$modal.msgSuccess(title);
 			popoverRef.value.hide();
 			 getList();
