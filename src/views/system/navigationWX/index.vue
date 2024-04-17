@@ -124,7 +124,7 @@
 <script setup>
 	import {navigationList,navigationAdd,navigationEdit,navigationDel,navigationInfo,navigationStatus} from "@/api/system/navigation"
 	import useUserStore from '@/store/modules/user'
-	import uploadImg from "@/components/imageUpload"
+	import uploadImg from "@/components/ImageUpload"
 	import {getStorage,getToken} from '@/utils/auth'
 	const { proxy } = getCurrentInstance();
 	const {sys_software_brand}=proxy.useDict("sys_software_brand")
