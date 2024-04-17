@@ -42,3 +42,10 @@ export function delConsultant(id) {
     method: 'delete'
   })
 }
+//入驻流程记录信息
+export function getConsultantFlow(id) {
+  return request({
+    url: '/system/consultant/flow/' + id,
+    method: 'get'
+  })
+}

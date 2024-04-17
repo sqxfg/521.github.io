@@ -8,13 +8,13 @@
         <el-input v-model="queryParams.name" placeholder="请输入姓名" clearable @keyup.enter.native="handleQuery" />
       </el-form-item>
       <el-form-item label="岗位" prop="post">
-        <el-select v-model="queryParams.post" placeholder="请选择岗位" clearable @keyup.enter.native="handleQuery" >
-          <el-option v-for="item in postList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"/>
+        <el-select v-model="queryParams.post" placeholder="请选择岗位" clearable @keyup.enter.native="handleQuery">
+          <el-option v-for="item in postList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue" />
         </el-select>
       </el-form-item>
       <el-form-item label="资质职称" prop="professionalTitle">
-        <el-select v-model="queryParams.professionalTitle" placeholder="请选择资质职称" clearable @keyup.enter.native="handleQuery" >
-          <el-option v-for="item in titleList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"/>
+        <el-select v-model="queryParams.professionalTitle" placeholder="请选择资质职称" clearable @keyup.enter.native="handleQuery">
+          <el-option v-for="item in titleList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -56,21 +56,27 @@
           <span>{{scope.row.sex==0 ? '男' : '女' }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="岗位" align="center" prop="post" >
+      <el-table-column label="岗位" align="center" prop="post">
         <template #default="scope">
           <span v-for="item of postList">
-						<span v-if="scope.row.educationStage===item.dictValue">{{item.dictLabel}}</span>
-					</span>
+            <span v-if="scope.row.post===item.dictValue">{{item.dictLabel}}</span>
+          </span>
         </template>
       </el-table-column>
-      <el-table-column label="资质职称" align="center" prop="professionalTitle" >
+      <el-table-column label="资质职称" align="center" prop="professionalTitle">
         <template #default="scope">
           <span v-for="item of titleList">
-						<span v-if="scope.row.educationStage===item.dictValue">{{item.dictLabel}}</span>
-					</span>
+            <span v-if="scope.row.professionalTitle===item.dictValue">{{item.dictLabel}}</span>
+          </span>
         </template>
       </el-table-column>
-      <el-table-column label="擅长领域" align="center" prop="field" />
+      <el-table-column label="擅长领域" align="center" prop="field">
+        <!-- <template #default="scope">
+          <span v-for="item of fieldList">
+            <span v-if="scope.row.field===item.dictValue">{{item.dictLabel}}</span>
+          </span>
+        </template> -->
+      </el-table-column>
       <el-table-column label="联系方式" align="center" prop="phone" />
       <el-table-column label="个人简介" align="center" prop="personalProfile" />
       <el-table-column label="申请时间" align="center" prop="applyTime" width="180">
@@ -108,8 +114,19 @@
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:consultant:edit']">修改</el-button>
-          <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['system:consultant:remove']">删除</el-button>
+          <el-button link type="primary" icon="DocumentChecked" @click="handleUpdate(scope.row,'1')" v-hasPermi="['system:consultant:edit']">审核</el-button>
+          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row,'2')" v-hasPermi="['system:consultant:edit']">编辑</el-button>
+          <el-dropdown size="small">
+            <el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item @click="handleDelete(scope.row)">删除
+                </el-dropdown-item>
+                <el-dropdown-item @click="handleUpdate(scope.row,'3')">查看
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
         </template>
       </el-table-column>
     </el-table>
@@ -117,7 +134,7 @@
     <pagination v-show="total>0" :total="total" :page.sync="queryParams.pageNum" :limit.sync="queryParams.pageSize" @pagination="getList" />
 
     <!-- 添加或修改心理咨询师对话框 -->
-    <!-- <el-dialog :title="title" v-model="open" width="500px" append-to-body>
+    <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="账号" prop="account">
           <el-input v-model="form.account" placeholder="请输入账号" />
@@ -142,7 +159,9 @@
           </el-select>
         </el-form-item>
         <el-form-item label="擅长领域" prop="field">
-          <el-input type="textarea" :rows="5" maxlength="200" show-word-limit v-model="form.field" placeholder="请输入擅长领域" />
+          <el-select v-model="form.field" placeholder="请选择擅长领域" multiple :multiple-limit="10">
+            <el-option v-for="item in fieldList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"></el-option>
+          </el-select>
         </el-form-item>
         <el-form-item label="联系方式" prop="phone">
           <el-input v-model="form.phone" placeholder="请输入联系方式" />
@@ -164,7 +183,7 @@
         <el-button type="primary" @click="submitForm">确 定</el-button>
         <el-button @click="cancel">取 消</el-button>
       </div>
-    </el-dialog> -->
+    </el-dialog>
   </div>
 </template>
 
@@ -176,10 +195,7 @@ import {
   addConsultant,
   updateConsultant,
 } from "@/api/system/consultant";
-import {
-    getData
-} from "@/api/dictionaryTable";
-
+import { getData } from "@/api/dictionaryTable";
 
 export default {
   name: "Consultant",
@@ -235,23 +251,35 @@ export default {
     getList() {
       this.loading = true;
 
-        //岗位列表
-        getData("consultant_post").then(res => {
-            this.postList = res.data
-        })
+      //岗位列表
+      getData("consultant_post").then((res) => {
+        this.postList = res.data;
+      });
 
-        //资质职称列表
-        getData("consultant_title").then(res => {
-            this.titleList = res.data
-        })
+      //资质职称列表
+      getData("consultant_title").then((res) => {
+        this.titleList = res.data;
+      });
 
-        //擅长领域列表
-        getData("consultant_field").then(res => {
-            this.fieldList = res.data
-        })
+      //擅长领域列表
+      getData("consultant_field").then((res) => {
+        this.fieldList = res.data;
+      });
 
       listConsultant(this.queryParams).then((response) => {
         this.consultantList = response.rows;
+        this.consultantList.forEach((item) => {
+          let arr = [];
+          item.field = item.field.split(",");
+          item.field.forEach((Item) => {
+            this.fieldList.forEach((p) => {
+              if (Item == p.dictValue) {
+                arr.push(p.dictLabel);
+              }
+            });
+          });
+          item.field = arr.join(",");
+        });
         this.total = response.total;
         this.loading = false;
       });
@@ -309,7 +337,7 @@ export default {
       this.title = "添加心理咨询师";
     },
     /** 修改按钮操作 */
-    handleUpdate(row) {
+    handleUpdate(row, type) {
       this.reset();
       const id = row.id || this.ids;
       getConsultant(id).then((response) => {
@@ -320,6 +348,7 @@ export default {
       this.$router.push({
         path: "consultantDetail",
         query: {
+          type: type,
           detail: JSON.stringify(row),
         },
       });
@@ -328,6 +357,8 @@ export default {
     submitForm() {
       this.$refs["form"].validate((valid) => {
         if (valid) {
+          this.form.field = this.form.field.join(",");
+          console.log(this.form, "11111");
           if (this.form.id != null) {
             updateConsultant(this.form).then((response) => {
               this.$modal.msgSuccess("修改成功");
