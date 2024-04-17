@@ -83,17 +83,16 @@
 					<el-input v-model="addform.bannerName" placeholder="请输入名称" clearable />
 				</el-form-item>
 				
-				<el-form-item prop="softwareBrand" label="终端名称:" required>
-					<el-select v-model="addform.softwareBrand" style="width: 100%;"   placeholder="请选择终端名称"  @change="softSelectChange">
-						<el-option v-for="item in sys_software_brand" :key="item.value" :label="item.label"
-							:value="item.value" />
-					</el-select>
+				<el-form-item label="同步终端:" prop="softwareBrands" required v-if="adminStatus">
+					<el-checkbox-group v-model="addform.softwareBrands" >
+						<el-checkbox v-for="(item,index) in sys_software_brand"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
+					</el-checkbox-group>
 				</el-form-item>
 				<el-form-item prop="url" label="跳转链接:" required>
 					<el-input v-model="addform.url" placeholder="请输入跳转链接" clearable />
 				</el-form-item>
 				<el-form-item label="上传图片:" prop="image" required>
-					<el-upload :action="upload.url" accept="image/#"
+					<!-- <el-upload :action="upload.url" accept="image/#"
 						:before-upload="handleUploadImgBefore" 
 						class="avatar-uploader"
 						:headers="upload.headers"
@@ -101,7 +100,8 @@
 						:show-file-list="false">
 						<el-image v-if="addform.image" :src="addform.image" class="avatar" fit="cover" />
 						<el-icon v-else class="avatar-uploader-icon"><Plus /></el-icon> 
-					</el-upload>
+					</el-upload> -->
+					<uploadImg v-model="addform.image" :limit="1" :fileSize="15"></uploadImg>
 				</el-form-item>
 				<el-form-item prop="status" label="是否启用:">
 					<el-radio-group v-model="addform.status" >
@@ -117,7 +117,7 @@
 				<el-button @click="cancel">取 消</el-button>
 			</div>
 		</el-drawer>
-		<el-drawer  title="查看详情" v-model="openInfo" @close="handleCloseInfo" size="92vw" modal-class="custom-drawer-modal">
+		<el-drawer  title="查看详情" v-model="openInfo" @close="handleCloseInfo" size="50vw" modal-class="custom-drawer-modal">
 			<el-descriptions
 			    :column="1"
 			    :size="size"
@@ -146,8 +146,11 @@
 </template >
 
 <script setup>
-	import {addBanner,getBannerList,BannerEdit,BannerDelete,BannerInfo} from "@/api/system/banner"
+	import {addBanner,getBannerList,BannerEdit,BannerDelete,BannerInfo,bannerStatus} from "@/api/system/banner"
 	import {getStorage,getToken} from '@/utils/auth'
+	import uploadImg from "@/components/ImageUpload"
+	import useUserStore from '@/store/modules/user'
+	const adminStatus = computed(() => useUserStore().adminStatus)
 	const size = ref('')
 		const blockMargin = computed(() => {
 	    const marginMap = {
@@ -174,12 +177,6 @@
 	const moduleList=ref([])
 	const softwareVal=ref('')
 	const open=ref(false)
-	const upload=reactive({
-		// 设置上传的请求头部
-		headers: { Authorization: "Bearer " + getToken() },
-		// 上传的地址
-		url: import.meta.env.VITE_APP_BASE_API + "/file/upload"
-	})
 	const DisbaleArr=[
 		{label:"启用",value:'0'},
 		{label:"禁用",value:'1'}
@@ -189,7 +186,7 @@
 	const tableList=ref([])
 	const title=ref("添加标题分类")
 	const addform=ref({
-		softwareBrand:undefined,// 软件名称
+		softwareBrands:undefined,// 软件名称
 		image:undefined, //图片
 		bannerName:undefined, //分类名称
 		url:undefined, //链接
@@ -200,7 +197,7 @@
 	const pickerVal=ref('')
 	const loading=ref(false)
 	const addrules=ref({
-		softwareBrand: [{ required: true, message: "软件名称不能为空", trigger: "blur" }],
+		softwareBrands: [{ required: true, message: "软件名称不能为空", trigger: "blur" }],
 		image: [{ required: true, message: "图片不能为空", trigger: "blur" }],
 		bannerName: [{ required: true, message: "分类名称不能为空", trigger: "blur" }],
 		url: [{ required: true, message: "跳转链接不能为空", trigger: "blur" }],
@@ -226,7 +223,7 @@
 	}
 	const reset=()=>{
 		addform.value={
-			softwareBrand:undefined,// 软件名称
+			softwareBrands:undefined,// 软件名称
 			image:undefined, //图片
 			bannerName:undefined, //分类名称
 			url:undefined, //链接
@@ -267,12 +264,11 @@
 	}
 	//启用禁用
 	const handleStatus=(e)=>{
-		let data={}
 		let title=''
-		data.status=e.status=='0'?'1':'0';
+		let status=e.status=='0'?'1':'0';
 		title=e.status=='0'?'禁用成功':'启用成功';
-		data.id=e.id;
-		BannerEdit(data).then(res=>{
+		let id=e.id;
+		bannerStatus(id,status).then(res=>{
 			proxy.$modal.msgSuccess(title);
 			popoverRef.value.hide();
 			 getList();
@@ -284,7 +280,7 @@
 		srcList.value=[]
 		BannerInfo(e.id).then(res=>{
 			dataInfo.value=res.data
-			srcList.value.push(res.data.icon)
+			srcList.value.push(res.data.image)
 		})
 	}
 	//删除
@@ -309,6 +305,9 @@
 		 title.value = "修改标题分类";
 		BannerInfo(id).then(res=>{
 			addform.value=res.data
+			if(res.data.softwareBrand){
+				addform.value.softwareBrands=res.data.softwareBrand.split(",")
+			}
 			//addform.value.module=res.data.moduleId
 			 getList();
 		})
@@ -329,6 +328,7 @@
 	const submitForm=()=>{
 		proxy.$refs['addformRef'].validate(valid=>{
 			if(valid){
+				addform.value.softwareBrand=addform.value.softwareBrands.toString();
 				if(addform.value.id){
 					BannerEdit(addform.value).then(res=>{
 						proxy.$modal.msgSuccess("修改成功");

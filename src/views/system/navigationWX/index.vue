@@ -18,7 +18,7 @@
 			<el-table-column type="index" width="50" align="center" label="序号"/>
 			<el-table-column label="icon" align="center" prop="icon">
 				<template #default='scope'>
-					<el-image :src="scope.row.icon"></el-image>
+					<el-image :src="scope.row.icon" style="width: 80px;height: 80px;border-radius: 50%;"></el-image>
 				</template>
 				
 			</el-table-column>
