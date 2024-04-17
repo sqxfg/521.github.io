@@ -274,7 +274,6 @@
 						if (!item.content) {
 							proxy.$modal.msgError("选择项不能为空！")
 						}
-
 						arr.push(item.content)
 					})
 				}
