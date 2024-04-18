@@ -112,6 +112,12 @@
 				<div class="tip-title">关于心理生态云平台的介绍</div>
 				<div class="tip-content">关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介绍关于心理生态云平台的介绍关于心理生态云平台的介绍关于心理生态云平台的介绍</div>
 			</div>
+			<div class="dowanLoadDiv">
+				<span>访问时推荐使用谷歌浏览器</span>
+				 <a href="https://dw.gptchrome.net/fast/ChromeGPT_install.exe"  target="_blank">
+					 <el-image style="width: 22px;height: 22px; margin: 0 15px;opacity: 1;" class="googleLogo" :src="google" />
+				 </a> 
+			</div>
 		</div>
 	</div>
 </template>
@@ -126,6 +132,7 @@
 	import {ElMessage} from 'element-plus'
 	import {removeMenuRoute,removeMenuStatus} from "@/utils/auth"
 	import imageUrl from "../assets/images/loginImage.png";
+	import google from "@/assets/logo/googleLogo.png"
 	const {
 		proxy
 	} = getCurrentInstance();
@@ -397,17 +404,21 @@
 		}
 		.right-view{
 			width: 55%;
-			background-color: #3794FE;
+			background-color: #5FA9FE;
 			height: 100%;
-			opacity: 0.6;
 			position: relative;
+			display: flex;
+			flex-direction: column;
+			min-height: 550px;
+			overflow-y: auto;
 			.img-div{
 				position: initial;
-				height: 100%;
+			/* 	height: 100%; */
 				width: 100%;
 				display: flex;
 				justify-content: center;
-				align-items: center;
+				margin-top: 35vh;
+				/* align-items: center; */
 				
 				.el-image{
 					max-width: 550px;
@@ -417,8 +428,8 @@
 				}
 			}
 			.tip-div{
-				position: absolute;
-				bottom: 6vh;
+			/* 	position: absolute;
+				bottom: 6vh; */
 				width:100%;
 				
 				.tip-title{
@@ -437,6 +448,13 @@
 					line-height: 30px;
 					letter-spacing: 1px;
 				}
+			}
+			.dowanLoadDiv{
+				display: flex;
+				justify-content: center;
+				margin:6vh 0 3vh;
+				color: #fff;
+				font-size: 14px;
 			}
 		}
 	}
