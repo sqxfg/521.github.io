@@ -136,13 +136,13 @@
 	const nameStatus=ref(true)
 	const phoneNumer=ref('')
 	function back() {
-		router.go(-1);
-		const roleData= {
+		 const roleData= {
 			orgId: getStorage("orgId"),
 			roleId: getStorage("roleId"),
 			menuId:getStorage("menuId")
 		}
-		usePermissionStore().getRoutersParamFun(roleData)
+		usePermissionStore().getRoutersParamFun(roleData);
+		router.go(-1);
 	}
 	
 	function nameUpdate(){
