@@ -8,9 +8,9 @@
 					</span>
 					<template #dropdown>
 						<el-dropdown-menu>
-							<app-link to="/orginfo/orginfo">
+							<!-- <router-link to="/orginfo/orginfo"> -->
 								<el-dropdown-item command="a">单位信息</el-dropdown-item>
-							</app-link>
+							<!-- </router-link> -->
 							<app-link to="/user/profile">
 								<el-dropdown-item command="b">切换账号</el-dropdown-item>
 							</app-link>
@@ -143,14 +143,26 @@
 	}
 
 	function handleCommandOrg(command) {
-
+		switch (command) {
+			case "a":
+				jumpOrgInfo()
+				break;
+		}
 	}
-
+	function jumpOrgInfo(){
+		const roleData= {
+			orgId: getStorage("orgId"),
+			roleId: getStorage("roleId"),
+			menuId:'e19d72a4a667436f99bcf850ed05714c'
+		}
+		usePermissionStore().getRoutersParamFun(roleData)
+		proxy.$router.push({ path: "/orginfo/orginfo"});
+	}
 	function handleCommand(command) {
 		switch (command) {
 			case "userCenter":
-			jump()
-			break;
+				jump()
+				break;
 			case "setLayout":
 				setLayout();
 				break;

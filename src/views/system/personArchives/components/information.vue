@@ -1,12 +1,26 @@
 <template>
 	<div class="_content_">
 		<UniversalTitle :Title="'基本信息'"></UniversalTitle>
+
+		<el-form label-width="120px" class="_form" v-if="temLabelList.length>0">
+			<div v-for="item of temLabelList">
+				<el-form-item prop="userName" :label="item.label+'：' " v-if="item.value">
+					<div class="item_content overFloa">
+						<el-tooltip :content="item.value">
+							{{item.value}}
+						</el-tooltip>
+					</div>
+				</el-form-item>
+			</div>
+		</el-form>
 		<el-form label-width="120px" class="_form">
-			<el-form-item prop="userName" label="※用户名 : " v-for="item of 5">
-				<div class="item_content">
-					7777
-				</div>
-			</el-form-item>
+			<div v-for="item of labelList">
+				<el-form-item prop="userName" :label="item.label+'：' " v-if="item.value">
+					<div class="item_content">
+						{{item.value}}
+					</div>
+				</el-form-item>
+			</div>
 		</el-form>
 		<UniversalTitle :Title="'心理状态跟踪记录'"></UniversalTitle>
 		<div>
@@ -54,6 +68,18 @@
 
 <script>
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
+	import {
+		getOrgVisitor,
+	} from "@/api/system/orgVisitor";
+	import {
+		getData,
+	} from "@/api/dictionaryTable";
+	import {
+		getTemDetail,
+	} from "@/api/system/personArchives";
+	import {
+		getStorage
+	} from "@/utils/auth"
 	export default {
 		data() {
 			return {
@@ -186,9 +212,12 @@
 						}
 					]
 				},
-
+				labelList: [],
+				content: "",
+				temLabelList: []
 			}
 		},
+		props: ["visId", "temId"],
 		components: {
 			UniversalTitle,
 		},
@@ -214,10 +243,116 @@
 				// 信息接口
 				// 图形接口
 				console.log("1");
+			},
+			getDetail() {
+					let data = {
+						temId: this.temId
+					}
+					getTemDetail(data).then(res => {
+						let arr = []
+						this.formList = res.rows
+						this.formList.forEach((item, index) => {
+							let data = {}
+							data.label = item.name
+							data.value = this.content.split("#")[index]
+							arr.push(data)
+						})
+						this.temLabelList = arr
+					})
+				
+				
+
 			}
 		},
-		mounted() {
-
+		mounted() {},
+		beforeUpdate() {
+			let nationList=""
+			getData('org_nation').then(res=>{
+				nationList = res.data
+			})
+			let data = {}
+			data.orgId = getStorage("orgId")
+			data.visitorId = this.visId
+			getOrgVisitor(data).then(res => {
+				let informationList = res.rows
+				this.content = informationList[0].content
+				if(this.temId){
+					let health = ""
+					if (informationList[0].health == '0') {
+						health = '良好'
+					} else if (informationList[0].health == '1') {
+						health = '健康'
+					} else if (informationList[0].health == '2') {
+						health = '不良'
+					}
+					let arr = [{
+						label: "手机号",
+						value: informationList[0].phonenumber
+					}, {
+						label: "身份证号",
+						value: informationList[0].identity
+					}, {
+						label: "人员类型",
+						value: informationList[0].visType
+					}, {
+						label: "健康状态",
+						value: health
+					}]
+					this.labelList = arr
+					this.getDetail()
+				}else{
+					let health = ""
+					if (informationList[0].health == '0') {
+						health = '良好'
+					} else if (informationList[0].health == '1') {
+						health = '健康'
+					} else if (informationList[0].health == '2') {
+						health = '不良'
+					}
+					let sex=""
+					if (informationList[0].sex == '0') {
+						sex = '男'
+					} else if (informationList[0].sex == '1') {
+						sex = '女'
+					} else if (informationList[0].sex == '2') {
+						sex = '未知'
+					}
+					let nation=""
+					nationList.forEach(item=>{
+						if(informationList[0].nation==item.dictValue){
+							nation=item.dictLabel
+						}
+					})
+					let arr = [{
+						label: "姓名",
+						value: informationList[0].visitorName
+					},
+						{
+						label: "手机号",
+						value: informationList[0].phonenumber
+					}, {
+						label: "身份证号",
+						value: informationList[0].identity
+					}, {
+						label: "性别",
+						value: sex
+					}, {
+						label: "民族",
+						value: nation
+					} ,{
+						label: "人员类型",
+						value: informationList[0].visType
+					}, {
+						label: "健康状态",
+						value: health
+					},
+					 {
+						label: "所属组织",
+						value: informationList[0].strName.slice(0, -1)
+					}]
+					this.labelList = arr
+				}
+			})
 		}
 	}
 </script>
@@ -232,7 +367,14 @@
 		height: 400px;
 	}
 
-	._content_ {}
+	.overFloa {
+		white-space: nowrap;
+		/* 防止文本换行 */
+		overflow: hidden;
+		/* 隐藏溢出内容 */
+		text-overflow: ellipsis;
+		/* 显示省略号 */
+	}
 
 	.groupBtns {
 		display: flex;
@@ -250,6 +392,6 @@
 	}
 
 	.item_content {
-		width: 400px;
+		width: 200px;
 	}
 </style>

@@ -53,7 +53,7 @@
 					<el-option :label="item.orgName" :value="item.orgId" v-for="(item,index) of orgTree" :key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="VisType" label="※关联人员类型 : " v-if="formVal.taskGroup!='2'">
+			<el-form-item prop="VisType" label="※关联人员类型 : " v-if="formVal.taskGroup!='2' && formVal.taskType=='1' ">
 				<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable >
 					<el-option :label="item.typeName" :value="item.typeName" v-for="(item,index) of typeNameList"
 						:key="index" />

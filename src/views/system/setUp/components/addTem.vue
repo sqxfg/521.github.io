@@ -44,9 +44,11 @@
 			return {
 				isShow: false, //添加是否弹出
 				formVal: {
+					pageNum: 1,
+					pageSize: 100,
 					temName:"",
 					orgId: getStorage("orgId"),
-					fieldIds:[]
+					fieldIds:[],
 				},
 				tableList:[],
 				rules: {

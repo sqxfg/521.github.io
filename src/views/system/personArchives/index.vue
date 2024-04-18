@@ -72,9 +72,8 @@
 				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
 				<el-table-column prop="perfectType" label="档案完善状态" show-overflow-tooltip>
 					<template #default="scope">
-						<!-- 0未完善 1已完善 -->
-						<div v-if="scope.row.perfectType==0">未完善</div>
-						<div v-else-if="scope.row.perfectType==1">已完善</div>
+						<div v-if="scope.row.fieldId">已完善</div>
+						<div v-else>未完善</div>
 					</template>
 				</el-table-column>
 				<el-table-column prop="warnLevel" label="心理健康状态" show-overflow-tooltip>
@@ -103,7 +102,7 @@
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
 						<el-button size="small" type="primary" link
-							@click="goArchivesDetail(scope.row.visitorId)">查看电子档案
+							@click="goArchivesDetail(scope.row)">查看电子档案
 						</el-button>
 						<el-button size="small" type="primary" link
 							@click="sendArchives(scope.row.visitorId,'0')">发送档案完善
@@ -325,11 +324,12 @@
 					path: "batchPerfection",
 				});
 			},
-			goArchivesDetail(visitorId) {
+			goArchivesDetail(item) {
 				this.$router.push({
 					path: "archivesDetail",
 					query: {
-						visId: visitorId
+						visId: item.visitorId,
+						temId:item.temId
 					}
 				});
 			},
