@@ -144,7 +144,6 @@
 		usePermissionStore().getRoutersParamFun(roleData);
 		router.go(-1);
 	}
-	
 	function nameUpdate(){
 		nameStatus.value=false;
 	}
