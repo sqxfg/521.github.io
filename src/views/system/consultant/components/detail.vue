@@ -18,7 +18,7 @@
     <div class="box">
       <el-descriptions title="" :column="5">
         <el-descriptions-item label="姓名：">
-          <el-input disabled v-model="queryParams.name" placeholder="请输入姓名" clearable style="width: 180px" />
+          <el-input disabled v-model="queryParams.name" placeholder="请输入姓名" clearable style="width: 210px" />
         </el-descriptions-item>
         <el-descriptions-item label="性别：">
           <el-input disabled v-model="queryParams.sex" placeholder="请输入性别" clearable style="width: 180px" />
@@ -63,7 +63,7 @@
           </div>
           <div class="card-img">
             <!-- <image-upload v-model="i.url" /> -->
-            <uploadImg v-model="i.url" :limit="i.id==3 ? 9 : 1"></uploadImg>
+            <uploadImg v-model="i.url" :limit="i.id==3 ? 9 : 1" :disabled='disabled'></uploadImg>
           </div>
           <div class="card-item-icon">
             <el-icon>

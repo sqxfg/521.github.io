@@ -124,9 +124,7 @@
             <el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
             <template #dropdown>
               <el-dropdown-menu>
-                <!-- <el-dropdown-item @click="handleDelete(scope.row)">删除
-                </el-dropdown-item> -->
-                <el-dropdown-item @click="handleDelete(scope.row,'3')">
+                <el-dropdown-item @click="handleDelete(scope.row)">
                   移除
                 </el-dropdown-item>
                 <el-dropdown-item @click="disabledfun(scope.row)">
@@ -364,7 +362,7 @@ export default {
       const id = row.id || this.ids;
       getConsultant(id).then((response) => {
         this.form = response.data;
-        this.open = true;
+        // this.open = true;
         this.title = "修改心理咨询师";
       });
       this.$router.push({
