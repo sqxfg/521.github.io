@@ -98,6 +98,7 @@ function handleCurrentChange(val) {
 .pagination-container {
   background: #fff;
   padding: 32px 16px;
+  height: 50px !important;
 }
 .pagination-container.hidden {
   display: none;
