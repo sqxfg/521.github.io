@@ -55,7 +55,7 @@
 		    <el-table-column prop="coverSrc" align="center" label="封面图片" >
 				<template #default="scope">
 					<div style="display: flex;align-items: center;height: 100%;justify-content: center;">
-						<img :src="scope.row.coverSrc" width="90" height="50" alt="封面图"/>
+						<el-image :src="scope.row.coverSrc" style="width: 90px;height: 50px;" alt="封面图" fit="fill"/>
 					</div>
 				</template>
 			</el-table-column> 

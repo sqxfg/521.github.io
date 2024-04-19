@@ -177,10 +177,11 @@
 		const roleData= {
 			orgId: getStorage("orgId"),
 			roleId: getStorage("roleId"),
-			menuId:''
+			menuId:'A'
 		}
 		usePermissionStore().getRoutersParamFun(roleData)
 		proxy.$router.push({ path: "/user/profile"});
+		
 	}
 	function logout() {
 		ElMessageBox.confirm('确定注销并退出系统吗？', '提示', {

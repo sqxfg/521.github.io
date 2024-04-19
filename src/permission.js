@@ -36,7 +36,7 @@ router.beforeEach((to, from, next) => {
 					}
 				 }
 				// userType是11，角色是系统管理员的场合
-				if (res.user.userType === '11') {
+				if (res.user.userType === '11' || res.user.userType === '01') {
 					setStorage("orgId",res.user.orgId)
 					setStorage("roleId",res.user.roles[0].roleId)
 					roleData.value={

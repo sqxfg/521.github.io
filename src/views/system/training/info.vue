@@ -70,11 +70,11 @@
 		    <div class="trainInfoTable">
 				<el-form :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px"  @submit.native.prevent>
 					<el-form-item  prop="orgName">
-						<el-input v-model="queryParams.keyword" placeholder="请输入标题" clearable 
+						<el-input v-model="queryParams.keyword" :placeholder="placeholder" clearable 
 							@keyup.enter="handleQuery" @clear="handleIptClear"  style="width: 200px"/>
 					</el-form-item>
 					<el-form-item prop="sex" v-if="dataTypeIndex==2">
-						<el-select v-model="queryParams.sex"  placeholder="请选择标签" :clearable="true"
+						<el-select v-model="queryParams.sex"  placeholder="请选择性别" :clearable="true"
 						 @clear="handleSelectClear" @change="handleSelectChange">
 							<el-option v-for="item in sys_user_sex" :key="item.value" :label="item.label"
 								:value="item.value" />
@@ -113,7 +113,7 @@ const emit=defineEmits();
 const {sys_mental_training_type,sys_user_sex}=proxy.useDict("sys_mental_training_type","sys_user_sex")
 console.log(sys_user_sex)
 import { watchEffect } from "vue";
-	const size = ref('')
+	const size = ref('90vw')
 		const blockMargin = computed(() => {
 	    const marginMap = {
 			large: '32px',
@@ -132,6 +132,7 @@ import { watchEffect } from "vue";
 		sex:'',// 性别
 		orgId:'',// 单位ID（平台端不传）
 	})
+	const placeholder=ref("单位名称/账号")
 	const tabList=ref(["七天","15天","一个月","半年","一年"])
 	const dialogTitle=ref("")
 	const dataTypeIndex=ref(0)
@@ -155,9 +156,11 @@ import { watchEffect } from "vue";
 	function handleDataType(e){
 		console.log(e,"erere")
 		if(e==1){
-			dialogTitle.value=`引用单位 ${orgNum.value} 个`
+			dialogTitle.value=`引用单位 ${orgNum.value} 个`;
+			placeholder.value="单位名称/账号"
 		}else{
-			dialogTitle.value=`训练总人数${trainnerNum.value}人`
+			dialogTitle.value=`训练总人数${trainnerNum.value}人`;
+			placeholder.value="姓名/单位名称/账号"
 		}
 		dataTypeIndex.value=e;
 		DialogVisible.value=true;
@@ -280,6 +283,9 @@ import { watchEffect } from "vue";
 </script>
 
 <style lang="scss">
+	.el-descriptions{
+		max-width: 70vw;	
+	}
 	.popularinfo{
 		.el-descriptions__cell{
 			display:flex;

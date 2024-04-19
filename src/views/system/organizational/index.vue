@@ -4,7 +4,7 @@
 			label-width="68px">
 			<el-form-item prop="ancestors">
 				<el-cascader :options="parentList"
-					:props="{ checkStrictly: true,  value:'orgId',label:'orgName',emitPath:false}" clearable filterable
+					:props="{ checkStrictly: true,  value:'orgId',label:'orgName',emitPath:false}" filterable
 					placeholder="请选择上级单位" v-model="queryParams.ancestors"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="searchValue">
