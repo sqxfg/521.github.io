@@ -137,7 +137,7 @@
       </el-table-column>
     </el-table>
 
-    <pagination v-show="total>0" :total="total" :page.sync="queryParams.pageNum" :limit.sync="queryParams.pageSize" @pagination="getList" />
+    <pagination v-show="total>0" :total="total" v-model:page.sync="queryParams.pageNum" v-model:limit.sync="queryParams.pageSize" @pagination="getList" />
 
     <!-- 添加或修改心理咨询师对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
@@ -378,7 +378,6 @@ export default {
       this.$refs["form"].validate((valid) => {
         if (valid) {
           this.form.field = this.form.field.join(",");
-          console.log(this.form, "11111");
           if (this.form.id != null) {
             updateConsultant(this.form).then((response) => {
               this.$modal.msgSuccess("修改成功");
