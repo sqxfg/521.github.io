@@ -56,19 +56,59 @@
 							重度
 						</div>
 					</div>
+					<div class="border_t spanRowView"
+						v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
+						暂无
+					</div>
 				</template>
 			</el-table-column>
-			<el-table-column prop="visType" label="复测1情况" show-overflow-tooltip />
-			<el-table-column prop="visType" label="复测2情况" show-overflow-tooltip />
+			<el-table-column prop="visType" label="复测1情况" show-overflow-tooltip>
+				<template #default="scope">
+					<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+						<el-tooltip class="item" effect="dark" :content="item.factorName.toString()"
+							placement="top-start">
+							{{item.factorName.toString()}}
+						</el-tooltip>
+					</div>
+					<div class="border_t spanRowView"
+						v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
+						暂无
+					</div>
+				</template>
+			</el-table-column>
+			<el-table-column prop="visType" label="复测2情况" show-overflow-tooltip>
+				<template #default="scope">
+					<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+						<el-tooltip class="item" effect="dark" :content="item.factorName.toString()"
+							placement="top-start">
+							{{item.factorName.toString()}}
+						</el-tooltip>
+					</div>
+					<div class="border_t spanRowView"
+						v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
+						暂无
+					</div>
+				</template>
+			</el-table-column>
 			<el-table-column label="操作" width="150">
 				<template #default="scope">
-					<el-button size="small" type="primary" link @click="lookReport(scope.row)">查看报告
-					</el-button>
+
+					<div class="border_t spanRowView" v-for="(item,index) of scope.row.orgTaskReportList">
+						<el-button size="small" type="primary" link @click="lookReport(scope.row,index)">
+							报告详情
+						</el-button>
+					</div>
+					<div class="border_t spanRowView"
+						v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
+						<el-button size="small" type="primary" link disabled>
+							报告详情
+						</el-button>
+					</div>
 				</template>
 			</el-table-column>
 		</el-table>
-		<pagination  :total="total" v-model:page="queryParams.pageNum"
-			v-model:limit="queryParams.pageSize" @pagination="getList" />
+		<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+			@pagination="getList" />
 	</div>
 </template>
 
@@ -88,7 +128,7 @@
 					pageNum: 1,
 					pageSize: 10,
 					visId: "",
-					orgId:getStorage("orgId"),
+					orgId: getStorage("orgId"),
 					tenantName: getTenantName()
 				}, //列表接口数据
 				total: 0,
@@ -100,16 +140,16 @@
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
-			lookReport(e) {
-				if(e.orgTesttask.taskType==0){
-					this.$router.push({
-						path: "/testTask/individualReport",
-						query: {
-							taskId: e.taskId,
-							visitorId:e.visId
-						}
-					})
-				}
+			lookReport(e,index) {
+				let scaleId=e.orgTaskReportList[index].scaleId
+				this.$router.push({
+					path: "/testTask/individualReport",
+					query: {
+						taskId: e.taskId,
+						visitorId: e.visId,
+						scaleId:scaleId
+					}
+				})
 				// 查看报告
 			},
 			getList() {
@@ -128,9 +168,10 @@
 </script>
 
 <style scoped>
-	.app-container{
+	.app-container {
 		height: 100%;
 	}
+
 	.spanRowView {
 		width: 100%;
 		white-space: nowrap;

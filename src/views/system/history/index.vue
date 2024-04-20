@@ -1,7 +1,7 @@
 <template>
 	<div class="app-container" style="position: relative;">
-		<el-tabs v-model="activeName" stretch >
-			<el-tab-pane label="团体测评" name="left" class="tab_height">
+		<el-tabs v-model="activeName"  >
+			<el-tab-pane label="团体测评" name="left" >
 				<el-alert title="团体测评将以组织架构为单位进行批量测评处理；数据统计也将以分组为单位进行统计和展示" type="success"  show-icon />
 				<team></team>
 			</el-tab-pane>
@@ -35,8 +35,6 @@
 	:deep(.el-tabs__content){
 		height: 780px ;
 	}
-	.el-tabs {
-		--el-tabs-header-height: 80px;
-	}
+	
 	
 </style>

@@ -1,18 +1,32 @@
 <template>
 	<div class="app-container">
-		<el-form label-width="130px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+		<el-form label-width="130px" style="position: relative;" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="checkList" label="请选择预警范围 : ">
-				<el-checkbox-group v-model="formVal.checkList">
-					<el-checkbox label="1">轻度</el-checkbox>
-					<el-checkbox label="2">中度</el-checkbox>
-					<el-checkbox label="3">重度</el-checkbox>
+				<el-checkbox-group v-model="formVal.checkList" >
+					<el-checkbox label="1" :disabled="yellowNum==0">轻度</el-checkbox>
+					<el-checkbox label="2" :disabled="orangeNum==0">中度</el-checkbox>
+					<el-checkbox label="3" :disabled="redNum==0">重度</el-checkbox>
 				</el-checkbox-group>
+
+
 			</el-form-item>
-			<el-form-item prop="ContracrDate" label="※测评有效期 : ">
+			<div class="checkTitle">
+				<div class="checkTitle_div" v-if="formVal.checkList.includes('1')>0">
+					<span class='fontColor'>轻度</span>人员共计<span class='fontColor'>{{yellowNum}}</span>人
+				</div>
+				<div class="checkTitle_div" v-if="formVal.checkList.includes('2')>0">
+					<span class='fontColor'>中度</span>人员共计<span class='fontColor'>{{orangeNum}}</span>人
+				</div>
+				<div class="checkTitle_div" v-if="formVal.checkList.includes('3')>0">
+					<span class='fontColor'>重度</span>人员共计<span class='fontColor'>{{redNum}}</span>人
+				</div>
+
+			</div>
+			<el-form-item prop="contractPeriod" label="※测评有效期 : ">
 				<div style="width: 250px;">
-					<el-date-picker v-model="formVal.ContracrDate" type="daterange" range-separator="~"
-						format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间" end-placeholder="结束时间"
-						style="width: 100%;" />
+					<el-date-picker v-model="formVal.contractPeriod" :disabled-date="disabledDate" type="datetimerange"
+						range-separator="~" start-placeholder="开始时间" end-placeholder="结束时间"
+						value-format="YYYY-MM-DD HH:mm:ss" />
 				</div>
 			</el-form-item>
 			<el-form-item prop="isOpen" label="是否更换量表 : ">
@@ -28,7 +42,7 @@
 			</el-form-item>
 		</el-form>
 		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
+			<el-button type="primary" @click="cancel('0')" class=" cancel">取消</el-button>
 			<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
 		</div>
 	</div>
@@ -36,20 +50,29 @@
 
 <script>
 	import useAgainTestStore from '@/store/modules/againTest'
+
+	import {
+		getAgainTestDetail,
+		againTest
+	} from "@/api/system/orgWarning";
 	import {
 		validateSelectRegular
 	} from "@/utils/reg.js"
+	import {
+		getTenantName,
+		getStorage
+	} from '@/utils/auth'
 	export default {
 		data() {
 			return {
 				formVal: {
-					ContracrDate: "",
+					contractPeriod: "",
 					isOpen: false,
 					checkList: [],
 					showChangeBtn: false,
 				},
 				rules: {
-					ContracrDate: [{
+					contractPeriod: [{
 						required: true,
 						validator: validateSelectRegular,
 						trigger: 'change',
@@ -57,10 +80,16 @@
 					}],
 				},
 				tableCheckedVal: [],
-				taskId: ""
+				taskId: "",
+				yellowNum: "",
+				orangeNum: "",
+				redNum: "",
 			}
 		},
 		methods: {
+			disabledDate(time) {
+				return time.getTime() < Date.now() - 8.64e7;
+			},
 			delectScale(item) {
 				this.tableCheckedVal.forEach((p, i) => {
 					if (p.id == item.id) {
@@ -82,6 +111,7 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((val) => {
 					if (val) {
+						
 						if (this.formVal.checkList.length == 0) {
 							this.$message({
 								message: '请选择预警范围！',
@@ -89,13 +119,29 @@
 							});
 							return false
 						}
-						editRoletUser(this.formVal).then(res => {
+						if (this.formVal.contractPeriod) {
+							this.formVal.dateStart = this.formVal.contractPeriod[0]
+							this.formVal.dateEnd = this.formVal.contractPeriod[1]
+						}
+						if(this.tableCheckedVal.length>0){
+							let arr = []
+							this.tableCheckedVal.forEach(item => {
+								arr.push(item.id)
+							})
+							this.formVal.scaleIds = arr.join(",")
+						}
+						this.formVal.warnStatus=this.formVal.checkList.join(",")
+						this.formVal.tenantName = getTenantName()
+						this.formVal.taskParent=this.taskId
+						this.formVal.orgId = getStorage("orgId")
+						console.log(this.formVal,"@@");
+						againTest(this.formVal).then(res => {
 							if (res.code == "200") {
 								this.$message({
-									message: '编辑成功',
+									message: '操作成功',
 									type: 'success'
 								});
-								this.cancel()
+								this.cancel('1')
 							}
 						})
 
@@ -110,21 +156,47 @@
 					this.formVal.showChangeBtn = false
 				}
 			},
-			cancel(formName) {
-				this.$router.push({
-					path: "warningName",
-					query: {
-						taskId: this.taskId
-					}
-				});
+			cancel(url) {
+				if(url=='1'){
+					this.$router.push({
+						path: "orgWarning",
+						query: {
+							taskId: this.taskId,
+							taskStatus: this.$route.query.taskStatus,
+							taskType:this.$route.query.taskType
+						}
+					});
+				}else{
+					this.$router.push({
+						path: "warningName",
+						query: {
+							taskId: this.taskId,
+							taskStatus: this.$route.query.taskStatus,
+							taskType:this.$route.query.taskType,
+							taskParent:this.$route.query.taskParent
+						}
+					});
+				}
+				
 				this.$refs.formVal.resetFields();
 				this.formVal.showChangeBtn = false
 				useAgainTestStore().againTestVal = this.formVal
 			},
+			getTaskWarningDetail() {
+				let data = {}
+				data.taskId = this.$route.query.taskId
+				getAgainTestDetail(data).then(res => {
+					this.yellowNum = res.data.yellowNum
+					this.orangeNum = res.data.orangeNum
+					this.redNum = res.data.redNum
+
+				})
+			}
 		},
 		mounted() {
 			this.taskId = this.$route.query.taskId
-			if(Object.keys(useAgainTestStore().againTestVal).length>0){
+			this.getTaskWarningDetail()
+			if (Object.keys(useAgainTestStore().againTestVal).length > 0) {
 				this.formVal = useAgainTestStore().againTestVal
 			}
 			if (!this.formVal.showChangeBtn) {
@@ -138,9 +210,22 @@
 				this.formVal.showChangeBtn = true
 			}
 		},
-		
+
 	}
 </script>
 
-<style>
+<style scoped>
+	
+	.checkTitle {
+		display: flex;
+		width: 400px;
+		font-size: 13px;
+		margin-bottom: 20px;
+	}
+	.checkTitle_div{
+		margin-left: 20px;
+	}
+	.fontColor {
+		color: red;
+	}
 </style>

@@ -6,8 +6,17 @@
 				<div class="scaleTitle">
 					{{templates.visitorName}} 的个体报告
 				</div>
-				<el-form class="_form information " label-position="left">
+				<el-form class="_form information " label-position="left" v-if="informationArr.length>0">
 					<el-form-item prop="userName" :label="item.label  " v-for="item of informationArr"
+						class="form_item_content">
+						<div class="item_content">
+							{{item.value}}
+						</div>
+					</el-form-item>
+					
+				</el-form>
+				<el-form class="_form information " label-position="left" v-if="informationArr2.length>0">
+					<el-form-item prop="userName" :label="item.label  " v-for="item of informationArr2"
 						class="form_item_content">
 						<div class="item_content">
 							{{item.value}}
@@ -224,6 +233,7 @@
 <script>
 	import {
 		getWebSeparateData,
+		getWebSelfData
 	} from "@/api/system/orgTesttask";
 	import {
 		getTenantName
@@ -232,6 +242,7 @@
 		data() {
 			return {
 				informationArr: [],
+				informationArr2: [],
 				reportTemplate: "0",
 				degree: [{
 					color: "rgba(255, 199, 0, 1)",
@@ -268,11 +279,12 @@
 				this.$router.go(-1)
 			},
 			getReport() {
-				this.taskId = this.$route.query.taskId
+				console.log("个体");
 				let data = {
 					taskId: this.taskId,
 					tenantName: getTenantName(),
-					visitorId: this.$route.query.visitorId
+					visitorId: this.$route.query.visitorId,
+					scaleId:this.$route.query.scaleId
 				}
 				getWebSeparateData(data).then(res => {
 
@@ -379,10 +391,133 @@
 						value: this.templates.taskCreateTime
 					}]
 				})
-			}
+			},
+			getSelfReport(scaleId, visitorId) {
+				console.log("自主");
+				let data = {
+					scaleId: this.$route.query.scaleId,
+					tenantName: getTenantName(),
+					visitorId: this.$route.query.visitorId
+				}
+				getWebSelfData(data).then(res => {
+					if (res.code == 200) {
+						this.scaleData = res.scaleData
+						this.factorData = res.factorData
+						this.factorAnalysis = res.factorAnalysis
+						this.factorAnswer = res.factorAnswer
+						
+						this.scaleData.forEach(item => {
+							let factorDataArr = []
+							let factorAnalysisArr = []
+							let factorAnswerArr = []
+							this.factorData.forEach(p => {
+			
+								let scoreOrange, scoreRed, scoreYellow = "";
+								if (p.scoreOrange) scoreOrange = p.scoreOrange.match(/\d+/g)
+								if (p.scoreRed) scoreRed = p.scoreRed.match(/\d+/g)
+								if (p.scoreYellow) scoreYellow = p.scoreYellow.match(/\d+/g)
+			
+								if (scoreYellow && (p.factorScore >= Number(scoreYellow[0]) && p
+										.factorScore <= Number(
+											scoreYellow[1]))) {
+									p.color = "#FFC700"
+								} else if (scoreOrange && (p.factorScore >= Number(scoreOrange[
+											0]) && p
+										.factorScore <=
+										Number(scoreOrange[1]))) {
+									p.color = "#EB6100"
+								} else if (scoreRed && (p.factorScore > Number(scoreRed[0]) || p
+										.factorScore ==
+										Number(scoreRed[0]))) {
+									p.color = "#FF0000"
+								}
+								if (p.scaleWarnLevel == "0") {
+									item.scaleWarnLevelName = "正常"
+								} else if (p.scaleWarnLevel == "1") {
+									item.scaleWarnLevelName = "轻度"
+								} else if (p.scaleWarnLevel == "2") {
+									item.scaleWarnLevelName = "中度"
+								} else if (p.scaleWarnLevel == "3") {
+									item.scaleWarnLevelName = "重度"
+								}
+								if (p.scaleId == item.scaleId) {
+									factorDataArr.push(p)
+								}
+							})
+			
+							this.factorAnalysis.forEach(p1 => {
+								if (p1.scaleId == item.scaleId) {
+									factorAnalysisArr.push(p1)
+								}
+								if (p1.factorWarn == "1") {
+									p1.color = "#FFC700"
+								} else if (p1.factorWarn == "2") {
+									p1.color = "#EB6100"
+								} else if (p1.factorWarn == "3") {
+									p1.color = "#FF0000"
+								}
+							})
+							this.factorAnswer.forEach(p2 => {
+								if (p2.scaleId == item.scaleId) {
+									// 合并三个数组为一个数组
+									let combined = p2.topicNumber.map((num, index) => {
+									  return { answer: p2.answer[index], topic: p2.topic[index], topicNumber: num };
+									});
+									
+									// 根据topicNumber进行排序
+									combined.sort((a, b) => a.topicNumber - b.topicNumber);
+									
+									// 将排序后的数组拆分回原来的三个数组
+									p2.answer = combined.map(el => el.answer);
+									p2.topic = combined.map(el => el.topic);
+									p2.topicNumber = combined.map(el => el.topicNumber);
+									factorAnswerArr.push(p2)
+								}
+			
+							})
+							item.factorData = factorDataArr
+							item.factorAnswer = factorAnswerArr
+							item.factorAnalysis = factorAnalysisArr
+						})
+						console.log(this.scaleData, "??");
+						this.templates = res.templates
+						this.informationArr2 = [{
+							label: "姓名 :",
+							value: this.templates.visitorName
+						}, {
+							label: "年龄  :",
+							value: this.templates.age+"岁"
+						}, {
+							label: "组织 :",
+							value: this.templates.strName
+						}, {
+							label: "性别 :",
+							value: this.templates.sex
+						}]
+						this.scaleData.forEach(p => {
+							if (p.factorData[0].scaleWarnLevel == "0") {
+								p.scaleWarnLevelName = "正常"
+							} else if (p.factorData[0].scaleWarnLevel == "1") {
+								p.scaleWarnLevelName = "轻度"
+							} else if (p.factorData[0].scaleWarnLevel == "2") {
+								p.scaleWarnLevelName = "中度"
+							} else if (p.factorData[0].scaleWarnLevel == "3") {
+								p.scaleWarnLevelName = "重度"
+							}
+						})
+					} 
+				})
+			},
 		},
 		mounted() {
-			this.getReport()
+			this.taskId = this.$route.query.taskId
+			this.scaleId = this.$route.query.scaleId
+			console.log(this.taskId,this.scaleId,"@@");
+			if (this.taskId != null) {
+				this.getReport()
+			} else {
+				this.getSelfReport()
+			}
 		}
 	}
 </script>

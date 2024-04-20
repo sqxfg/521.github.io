@@ -1,4 +1,5 @@
 import request from '@/utils/request'
+
 // 推荐量表列表
 export function getRecommendList(data) {
 	return request({
@@ -58,6 +59,14 @@ export function getWebSeparateData(data) {
 export function getWebGroupData(data) {
 	return request({
 		url: '/testtask/taskReport/webGroupData',
+		method: 'get',
+		params: data
+	})
+}
+//自主测评报告
+export function getWebSelfData(data) {
+	return request({
+		url: '/testtask/taskReport/webSelfData',
 		method: 'get',
 		params: data
 	})

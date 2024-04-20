@@ -100,7 +100,7 @@
 				<el-table-column label="操作" width="150">
 					<template #default="scope">
 						<!-- v-hasPermi="['system:orgVisitor:edit']" -->
-						<el-button size="small" type="primary" link @click="addUser(scope.row,'2')">查看
+						<el-button size="small" type="primary" link @click="userDetail(scope.row)">查看
 						</el-button>
 						<el-button size="small" type="primary" link @click="addUser(scope.row,'1')">编辑
 						</el-button>
@@ -220,7 +220,15 @@
 			importDialog
 		},
 		methods: {
-			
+			userDetail(row){
+				this.$router.push({
+					path: "visDetail",
+					name: "",
+					query: {
+						detail:JSON.stringify(row)
+					}
+				});
+			},
 			importVal(e) {
 				if (e == 1) {
 					this.openImportDialog = true;
@@ -249,7 +257,6 @@
 			},
 			reset() {
 				this.$refs.queryForm.resetFields()
-				this.dateRange = []
 				this.createTime = ""
 				this.getList()
 			},
@@ -407,6 +414,7 @@
 			getList() {
 				this.loading = true
 				this.queryParams.orgId = getStorage("orgId")
+				console.log(this.queryParams.dateRange,"this.queryParams.dateRange");
 				getOrgVisitor(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total

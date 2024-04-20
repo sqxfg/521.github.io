@@ -29,7 +29,7 @@
 				    clearable :disabled="isDisabled"  placeholder="请选择上级单位" v-model="formVal.ParentId"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="orgNature" label="※单位性质 : ">
-				<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="changeOrgNature">
+				<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="changeOrgNature" :disabled="isDisabled" >
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of natureList"
 						:key="index" />
 				</el-select>
@@ -128,7 +128,7 @@
 					areaAddress: "",
 					introduce: "",
 					ContracrDate: "",
-					isOpen: true,
+					isOpen: false,
 					orgId:""
 				},
 				orgNatureVal: false, //教育阶段是否展示
@@ -346,6 +346,7 @@
 						getDatabase(this.formVal.areaCode.split("-")[0]).then(res => {
 							this.formVal.tenantName = res.data.tenantName
 						})
+						this.isDisabled = true
 					} else if (val && this.type == "2") { //添加下级
 						this.formVal.ParentId = val
 						this.isDisabled = true

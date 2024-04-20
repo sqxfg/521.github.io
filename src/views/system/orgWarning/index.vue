@@ -1,7 +1,7 @@
 <template>
 	<div class="app-container" style="position: relative;">
-		<el-tabs v-model="activeName" stretch type="border-card" @tab-click="tab_click">
-			<el-tab-pane label="团体测评预警" name="0" class="tab_height">
+		<el-tabs v-model="activeName"  @tab-click="tab_click">
+			<el-tab-pane label="团体测评预警" name="0" >
 				<team></team>
 			</el-tab-pane>
 			<el-tab-pane label="个体测评预警" name="1">
@@ -50,7 +50,5 @@
 		height: 780px;
 	}
 
-	.el-tabs {
-		--el-tabs-header-height: 80px;
-	}
+	
 </style>

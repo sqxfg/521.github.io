@@ -5,7 +5,7 @@
 				<el-button class="" type="primary" plain @click="back()">返回</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-button class="" :disabled="taskStatus!='2'||taskStatus!='4'" type="primary" plain @click="AgainTest()">再次测评</el-button>
+				<el-button class="" :disabled="isDisabled" type="primary" plain @click="AgainTest()">再次测评</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="" type="warning" plain @click="exportWarningName()">导出预警名单</el-button>
@@ -124,6 +124,7 @@
 	} from "@/api/dictionaryTable";
 	import {
 		getWarnVisitorList,
+		getAgainTestNum
 	} from "@/api/system/orgWarning";
 	import warningRecord from "./components/warningRecord"
 	import referral from "./components/referral"
@@ -147,7 +148,9 @@
 				type: "",
 				AgainReferralType: "",
 				tableCheckedVal: [],
-				taskStatus:""
+				taskStatus:"",
+				taskParent:"",//再测id
+				isDisabled:false
 			};
 		},
 		components: {
@@ -215,7 +218,10 @@
 				this.$router.push({
 					path: "againTest",
 					query: {
-						taskId:this.queryParams.taskId
+						taskId:this.queryParams.taskId,
+						taskStatus:this.taskStatus,
+						taskType:this.$route.query.taskType,
+						taskParent:this.$route.query.taskParent
 					}
 				});
 			},
@@ -261,7 +267,26 @@
 
 		},
 		mounted() {
+			
+			this.taskParent=this.$route.query.taskParent
 			this.taskStatus=this.$route.query.taskStatus
+			let data={}
+			data.taskParent=this.$route.query.taskId
+			data.taskType=this.$route.query.taskType
+			
+			getAgainTestNum(data).then(res=>{
+				if(res.rows.length==2){
+					this.isDisabled=true
+					return false
+					if((this.taskStatus=='2'||this.taskStatus=='4')&&this.taskParent==null&&res.row.length!=2){
+						this.isDisabled=false
+					}else{
+						this.isDisabled=true
+					}
+				}
+				
+			})
+			
 			this.getList()
 			//性别
 			getData("sys_user_sex").then(res => {

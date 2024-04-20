@@ -1,4 +1,29 @@
 import request from '@/utils/request'
+//查询再测次数
+export function getAgainTestNum(data) {
+	return request({
+		url: '/testtask/testtask/list',
+		method: 'get',
+		params:data
+	})
+}
+
+//获取再次测评详情
+export function getAgainTestDetail(data) {
+	return request({
+		url: '/testtask/taskWarning',
+		method: 'get',
+		params:data
+	})
+}
+//再次测评
+export function againTest(data) {
+	return request({
+		url: '/testtask/testtask/repeat',
+		method: 'post',
+		data:data
+	})
+}
 
 // 综合预警列表
 export function getMultipleWarnList(data) {
