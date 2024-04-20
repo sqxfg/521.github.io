@@ -1,7 +1,7 @@
 <template>
 	<div class="app-container" style="position: relative;">
-		<el-tabs v-model="activeName" stretch type="border-card">
-			<el-tab-pane label="班主任周报" name="left" class="tab_height">
+		<el-tabs v-model="activeName" >
+			<el-tab-pane label="班主任周报" name="left" >
 				<team></team>
 			</el-tab-pane>
 			<el-tab-pane label="心理委员周报" name="right">
@@ -42,8 +42,6 @@
 	:deep(.el-tabs__content){
 		height: 780px ;
 	}
-	.el-tabs {
-		--el-tabs-header-height: 80px;
-	}
+	
 	
 </style>

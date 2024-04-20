@@ -6,9 +6,8 @@
 				<el-input v-model="queryParams.taskName" placeholder="请输入活动名称" class="_input" />
 			</el-form-item>
 			<el-form-item prop="createTime" style="margin-left: 30px;">
-				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD"
-					value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期"
-					align="right">
+				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
+					range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
 				</el-date-picker>
 			</el-form-item>
 			<el-form-item>
@@ -25,7 +24,7 @@
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
 				<el-table-column prop="taskName" label="测评活动" show-overflow-tooltip />
-				<el-table-column prop="createBy" label="发起人" show-overflow-tooltip />
+				<!-- <el-table-column prop="createBy" label="发起人" show-overflow-tooltip /> -->
 				<el-table-column prop="contactName" label="测评师" show-overflow-tooltip />
 				<el-table-column prop="scaleName" label="量表" show-overflow-tooltip />
 				<el-table-column prop="createBy" label="测评活动起止时间" show-overflow-tooltip>
@@ -35,7 +34,7 @@
 						</div>
 					</template>
 				</el-table-column>
-				
+
 				<el-table-column prop="warnNum" label="预警人数" show-overflow-tooltip />
 				<el-table-column prop="resolvedNum" label="解除预警" show-overflow-tooltip />
 				<el-table-column prop="processingNum" label="干预中" show-overflow-tooltip />
@@ -50,10 +49,10 @@
 					</template>
 				</el-table-column>
 			</el-table>
-			<pagination  :total="total" v-model:page="queryParams.pageNum"
-				v-model:limit="queryParams.pageSize" @pagination="getList" />
+			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+				@pagination="getList" />
 		</div>
-		
+
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 
@@ -63,15 +62,14 @@
 </template>
 
 <script>
-	
 	import Dialog from "./Dialog"
 	import Extension from "./Extension"
 	import {
 		getWarnList,
 	} from "@/api/system/orgWarning";
 	import {
-			getStorage
-		} from "@/utils/auth"
+		getStorage
+	} from "@/utils/auth"
 	export default {
 		data() {
 			return {
@@ -85,7 +83,7 @@
 					areaCode: [],
 					status: "",
 					searchValue: "",
-					orgId : getStorage("orgId")
+					orgId: getStorage("orgId")
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
@@ -125,21 +123,23 @@
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
 
-		
+
 			changeExtension(val) {
 				this.Extension = true
 			},
 			goWarningName(row) {
 				this.$router.push({
 					path: "warningName",
-					query:{
-						taskId:row.taskId,
-						taskStatus:row.taskStatus
+					query: {
+						taskId: row.taskId,
+						taskStatus: row.taskStatus,
+						taskParent: row.taskParent,
+						taskType:row.taskType
 					}
 				});
 			},
 
-			
+
 			NoUse(val) {
 				this.dialogVisible = true
 				if (val.status == 0) {
@@ -189,7 +189,7 @@
 				this.queryParams.taskType = 1
 				getWarnList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
-					this.total=res.total
+					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -199,7 +199,7 @@
 		mounted() {
 
 			this.getList()
-		
+
 
 		},
 	};

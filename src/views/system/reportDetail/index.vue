@@ -176,10 +176,18 @@
 				</el-table-column>
 				<el-table-column label="操作" width="120">
 					<template #default="scope">
-						<el-button size="small" type="primary" link :disabled="!scope.row.updateTime"
-							@click="lookReport(scope.row,'2')">
-							报告详情
-						</el-button>
+						
+						<div class="border_t spanRowView" v-for="(item,index) of scope.row.orgTaskReportList">
+							<el-button size="small" type="primary" link @click="lookReport(scope.row,index)">
+								报告详情
+							</el-button>
+						</div>
+						<div class="border_t spanRowView"
+							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
+							<el-button size="small" type="primary" link disabled >
+								报告详情
+							</el-button>
+						</div>
 					</template>
 				</el-table-column>
 			</el-table>
@@ -240,12 +248,14 @@
 			repairTest,
 		},
 		methods: {
-			lookReport(row) {
+			lookReport(row,index) {
+				let scaleId=row.orgTaskReportList[index].scaleId
 				this.$router.push({
 					path: "individualReport",
 					query: {
 						taskId: row.taskId,
-						visitorId: row.visId
+						visitorId: row.visId,
+						scaleId: scaleId
 					}
 				})
 			},

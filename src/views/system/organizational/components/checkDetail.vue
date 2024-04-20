@@ -5,10 +5,10 @@
 			<UniversalTitle :Title="'账号信息'"></UniversalTitle>
 			<el-form label-width="100px" class="_everyForm" label-position="left">
 				<el-form-item label="用户名 :">
-					{{detailRow.nickName}}
+					{{detailRow.userName}}
 				</el-form-item>
 				<el-form-item label="使用人姓名 :">
-					{{detailRow.userName}}
+					{{detailRow.nickName}}
 				</el-form-item>
 				<el-form-item label="手机号 :">
 					{{detailRow. phonenumber }}
@@ -98,7 +98,6 @@
 <script>
 	import {
 		getOrgTree,
-		journalList
 	} from "@/api/system/orgAnizational";
 	import {
 		getData,
@@ -124,13 +123,7 @@
 			open() {
 
 				
-				let data = {
-					operName: localStorage.getItem("userName"),
-					title: "单位管理"
-				}
-				journalList(data).then(res => {
-					this.activities = res.rows
-				})
+				
 				getOrgTree(localStorage.getItem("orgId")).then(res => {
 					this.orgTree = res.data
 				})

@@ -245,29 +245,25 @@
 				console.log("1");
 			},
 			getDetail() {
-					let data = {
-						temId: this.temId
-					}
-					getTemDetail(data).then(res => {
-						let arr = []
-						this.formList = res.rows
-						this.formList.forEach((item, index) => {
-							let data = {}
-							data.label = item.name
-							data.value = this.content.split("#")[index]
-							arr.push(data)
-						})
-						this.temLabelList = arr
+				let data = {
+					temId: this.temId
+				}
+				getTemDetail(data).then(res => {
+					let arr = []
+					this.formList = res.rows
+					this.formList.forEach((item, index) => {
+						let data = {}
+						data.label = item.name
+						data.value = this.content.split("#")[index]
+						arr.push(data)
 					})
-				
-				
-
+					this.temLabelList = arr
+				})
 			}
 		},
-		mounted() {},
-		beforeUpdate() {
-			let nationList=""
-			getData('org_nation').then(res=>{
+		mounted() {
+			let nationList = ""
+			getData('org_nation').then(res => {
 				nationList = res.data
 			})
 			let data = {}
@@ -276,7 +272,8 @@
 			getOrgVisitor(data).then(res => {
 				let informationList = res.rows
 				this.content = informationList[0].content
-				if(this.temId){
+				if (this.temId) {
+					
 					let health = ""
 					if (informationList[0].health == '0') {
 						health = '良好'
@@ -300,7 +297,7 @@
 					}]
 					this.labelList = arr
 					this.getDetail()
-				}else{
+				} else {
 					let health = ""
 					if (informationList[0].health == '0') {
 						health = '良好'
@@ -309,7 +306,7 @@
 					} else if (informationList[0].health == '2') {
 						health = '不良'
 					}
-					let sex=""
+					let sex = ""
 					if (informationList[0].sex == '0') {
 						sex = '男'
 					} else if (informationList[0].sex == '1') {
@@ -317,39 +314,40 @@
 					} else if (informationList[0].sex == '2') {
 						sex = '未知'
 					}
-					let nation=""
-					nationList.forEach(item=>{
-						if(informationList[0].nation==item.dictValue){
-							nation=item.dictLabel
+					let nation = ""
+					nationList.forEach(item => {
+						if (informationList[0].nation == item.dictValue) {
+							nation = item.dictLabel
 						}
 					})
 					let arr = [{
-						label: "姓名",
-						value: informationList[0].visitorName
-					},
+							label: "姓名",
+							value: informationList[0].visitorName
+						},
 						{
-						label: "手机号",
-						value: informationList[0].phonenumber
-					}, {
-						label: "身份证号",
-						value: informationList[0].identity
-					}, {
-						label: "性别",
-						value: sex
-					}, {
-						label: "民族",
-						value: nation
-					} ,{
-						label: "人员类型",
-						value: informationList[0].visType
-					}, {
-						label: "健康状态",
-						value: health
-					},
-					 {
-						label: "所属组织",
-						value: informationList[0].strName.slice(0, -1)
-					}]
+							label: "手机号",
+							value: informationList[0].phonenumber
+						}, {
+							label: "身份证号",
+							value: informationList[0].identity
+						}, {
+							label: "性别",
+							value: sex
+						}, {
+							label: "民族",
+							value: nation
+						}, {
+							label: "人员类型",
+							value: informationList[0].visType
+						}, {
+							label: "健康状态",
+							value: health
+						},
+						{
+							label: "所属组织",
+							value: informationList[0].strName.slice(0, -1)
+						}
+					]
 					this.labelList = arr
 				}
 			})

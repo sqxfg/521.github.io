@@ -1,22 +1,22 @@
 // 校验规则
 ////万能多选下拉框提示 
 export function validateMultipleRegular(rule, value, callback) {
-	if (value.length<1) {
-		callback(new Error('请选择'+rule.regName));
+	if (value.length < 1) {
+		callback(new Error('请选择' + rule.regName));
 	}
 	return callback();
 };
 //万能输入框提示
 export function validateInputRegular(rule, value, callback) {
 	if (!value) {
-		callback(new Error('请输入'+rule.regName));
+		callback(new Error('请输入' + rule.regName));
 	}
 	return callback();
 };
 //万能单选下拉框提示 
 export function validateSelectRegular(rule, value, callback) {
 	if (!value) {
-		callback(new Error('请选择'+rule.regName));
+		callback(new Error('请选择' + rule.regName));
 	}
 	return callback();
 };
@@ -35,61 +35,61 @@ export function validateTime(rule, value, callback) {
 	return callback();
 };
 //评价内容
-export function validateDescribe (rule, value, callback) {
+export function validateDescribe(rule, value, callback) {
 	if (!value) {
 		callback(new Error('请输入评价描述'));
 	}
 	return callback();
 }
 //数据来源
-export function validateSource (rule, value, callback) {
+export function validateSource(rule, value, callback) {
 	if (!value) {
 		callback(new Error('请选择数据来源'));
 	}
 	return callback();
 }
 //预警程度
-export function validateWarning (rule, value, callback) {
+export function validateWarning(rule, value, callback) {
 	if (!value) {
 		callback(new Error('请选择预警程度'));
 	}
 	return callback();
 }
 //人员
-export function validatePersonnel (rule, value, callback) {
+export function validatePersonnel(rule, value, callback) {
 	if (!value) {
 		callback(new Error('请选择人员'));
 	}
 	return callback();
 }
 //咨询维度
-export function validateDimension (rule, value, callback) {
-	if (value.length<1) {
+export function validateDimension(rule, value, callback) {
+	if (value.length < 1) {
 		callback(new Error('请选择维度'));
 	}
 	return callback();
 }
 
 //身份证
-export function validateIdNumber (rule, value, callback) {
+export function validateIdNumber(rule, value, callback) {
 	let reg = /^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/
-	if(rule.required){
+	if (rule.required) {
 		if (!reg.test(value)) {
 			callback(new Error('请输入规范的身份证号'));
 		}
-	}else{
-		if(value){
+	} else {
+		if (value) {
 			if (!reg.test(value)) {
 				callback(new Error('请输入规范的身份证号'));
 			}
 		}
-		
+
 	}
-	
+
 	return callback();
 }
 //所属组织
-export function validateAffiliatedOrg (rule, value, callback) {
+export function validateAffiliatedOrg(rule, value, callback) {
 	if (!value) {
 		callback(new Error('请选择所属组织'));
 	}
@@ -116,32 +116,32 @@ export function validateOrganization(rule, value, callback) {
 	}
 	return callback();
 }
- //使用人姓名
+//使用人姓名
 export function validateAnotherUserName(rule, value, callback) {
 	if (!value) {
 		callback(new Error('请输入使用人姓名'));
 	}
 	return callback();
-}		 
+}
 // //用户名
 export function validateNickName(rule, value, callback) {
 	let reg = /^(?![0-9]+$)[0-9A-Za-z]{6,}$/
 	if (!reg.test(value)) {
 		callback(new Error('用户名必须包含字母且大于6位数'));
 	}
-	if(value.length>50){
+	if (value.length > 50) {
 		callback(new Error('已超出用户名最大限度'));
 	}
 	return callback();
 }
 //角色名称
 export function validateRoleName(rule, value, callback) {
-	
+
 	if (!value) {
 		callback(new Error('请输入角色名称'));
-	}else if(value.length>30){
+	} else if (value.length > 30) {
 		callback(new Error('已超出角色名称最大限度'));
-		
+
 	}
 	return callback();
 }
@@ -149,15 +149,15 @@ export function validateRoleName(rule, value, callback) {
 export function validateUserName(rule, value, callback) {
 	if (!value) {
 		callback(new Error('请输入姓名'));
-	}else if(value.length>50){
+	} else if (value.length > 50) {
 		callback(new Error('已超出姓名最大限度'));
-		
+
 	}
 	return callback();
 }
 //分配角色
 export function validateRole(rule, value, callback) {
-	if (value.length<1) {
+	if (value.length < 1) {
 		callback(new Error('请选择分配的角色'));
 	}
 	return callback();
@@ -187,19 +187,24 @@ export function validateCounselorIntroduce(rule, value, callback) {
 //手机号
 export function validateTelNum(rule, value, callback) {
 	let reg = /^[1][3,4,5,6.7,8,9][0-9]{9}$/
-	if(rule.required){
-		if (!reg.test(value)||value.length!=11) {
+	if (rule.required) {
+		if (value.length != 11) {
+			callback(new Error('请输入规范的手机号'));
+		} else if (!reg.test(value)) {
 			callback(new Error('请输入规范的手机号'));
 		}
-	}else{
-		if(value){
-			if (!reg.test(value)||value.length!=11) {
+
+	} else {
+		if (value) {
+			if (value.length != 11) {
+				callback(new Error('请输入规范的手机号'));
+			} else if (!reg.test(value)) {
 				callback(new Error('请输入规范的手机号'));
 			}
 		}
-		
+
 	}
-	
+
 	return callback();
 };
 //上级单位
@@ -235,7 +240,7 @@ export function validateOrgName(rule, value, callback) {
 	if (!value) {
 		callback(new Error('请输入单位名称'));
 	}
-	if (value.length>50) {
+	if (value.length > 50) {
 		callback(new Error('已超出单位名称最大限度'));
 	}
 	return callback();
