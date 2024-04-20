@@ -208,7 +208,14 @@
 							<el-checkbox v-for="(item,index) in org_nature_list" :key="index"  size="large" :label="item.dictValue" >{{item.dictLabel}}</el-checkbox>
 						</el-checkbox-group>
 					</el-form-item>
-				
+				<template v-if="orgNatureArr.includes('0')">
+					<el-form-item label="教育阶段:" prop="stages"  required>
+						<el-select v-model="addform.stages" multiple  placeholder="请选择教育阶段">
+							<el-option v-for="item in org_stage" :key="item.value" :label="item.label"
+								:value="item.value" />
+						</el-select>
+					</el-form-item>
+				</template>
 				<el-form-item label="是否加入精选:" prop="handpicks" >
 					<el-switch v-model="addform.handpicks" active-text="是" inactive-text="否" @change="switchChange"/>
 				</el-form-item>
@@ -249,11 +256,12 @@
 	const { proxy } = getCurrentInstance();
 	const {
 		sys_file_type,
+		org_stage,
 		popular_science_type,
 		sys_software_brand,
 		popular_science_top,
 		sys_popular_science_status,
-		org_nature}=proxy.useDict("sys_file_type","popular_science_type","sys_software_brand","org_nature","popular_science_top","sys_popular_science_status")
+		org_nature}=proxy.useDict("org_stage","sys_file_type","popular_science_type","sys_software_brand","org_nature","popular_science_top","sys_popular_science_status")
 	const queryParams=ref({
 		pageNum: 1,
 		pageSize: 10,
@@ -267,6 +275,7 @@
 		orgId:undefined,//单位ID
 		params:{beginTime:undefined,endTime:undefined},//{beginTime:发布开始时间，endTime：发布结束时间}
 	})
+	const orgNatureArr=ref([])
 	const dataInfo=ref({})
 	const org_nature_list=ref([])
 	const InfoSource=ref("content")
@@ -289,6 +298,7 @@
 		source:undefined,//来源
 		softwareBrands:undefined,//软件类型多个以，分隔
 		orgNatures:undefined,
+		stages:undefined,//教育阶段
 		coverSrc:undefined,//封面图片
 		fileName:undefined,//文件名（只有音视频上传时才有）
 		text:undefined,//文章正文、动漫图片
@@ -312,6 +322,7 @@
 		text: [{ required: true, message: "正文不能为空", trigger: "blur" }],
 		introduce: [{ required: true, message: "介绍不能为空", trigger: "blur" }],
 		fileName: [{ required: true, message: "请选择文件", trigger: "blur" }],
+		stages:[{required: true, message: "教育阶段不能为空", trigger: "blur" }],
 	}
 	const checkedList=ref([])
 	const loading=ref(false)
@@ -357,6 +368,7 @@
 			fileName:undefined,//文件名（只有音视频上传时才有）
 			text:undefined,//文章正文、动漫图片
 			introduce:undefined,//科普介绍
+			stages:undefined,//教育阶段
 			orgId:undefined,//单位ID(只有单位添加的时候才有)
 			handpick:0,//是否加入精选0否、1是 ---后台需要的字段
 			handpicks:0,//是否加入精选0否、1是---前端需要操作的数据
@@ -364,6 +376,7 @@
 			id:undefined,
 			url:undefined
 		}
+		orgNatureArr.value=[]
 		proxy.resetForm("addformRef");
 	}
 	//时间选择监听
@@ -388,11 +401,12 @@
 	const handleUpdate=(e)=>{
 		title.value="编辑科普内容";
 		reset()
-		let rowId=e.id
+		let rowId=e.id;
 		getPopularInfo(rowId).then(res=>{
 			let labelIdStr=res.data.labelIds;
 			let orgNatureStr=res.data.orgNature
 			addform.value=res.data
+			
 			if(res.data.text){
 				res.data.text=res.data.text.replace(/#image/gi,'data:image')
 			}
@@ -401,9 +415,13 @@
 			}
 			if(orgNatureStr){
 				addform.value.orgNatures=orgNatureStr.split(",")
+				orgNatureArr.value=addform.value.orgNatures
 			}
 			if(res.data.softwareBrand){
 				addform.value.softwareBrands=res.data.softwareBrand.split(",")
+			}
+			if(res.data.stage){
+				addform.value.stages=res.data.stage.split(",")
 			}
 			addform.value.handpicks=res.data.handpick=='1'?true:false
 			open.value=true;
@@ -504,7 +522,7 @@
 		}).catch(() => {});
 	}
 	const orgNatureChange=(val)=>{
-		
+		orgNatureArr.value=val
 	}
 	const handleQuery=()=>{
 		  queryParams.value.pageNum = 1;
@@ -569,7 +587,9 @@
 		if(addform.value.softwareBrands){
 			addform.value.softwareBrand=addform.value.softwareBrands.join(',')
 		}
-		
+		if(addform.value.stages){
+			addform.value.stage=addform.value.stages.toString()
+		}
 		if(addform.value.labelIds_){
 			addform.value.labelIds=addform.value.labelIds_.join(',')
 		}

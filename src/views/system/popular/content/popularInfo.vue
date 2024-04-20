@@ -11,6 +11,9 @@
 		    <el-descriptions-item label="标签:">{{info.labelNames}}</el-descriptions-item>
 		    <el-descriptions-item label="来源:">{{info.source}}</el-descriptions-item>
 		    <el-descriptions-item label="作者:"> {{info.author}}</el-descriptions-item>
+			 <el-descriptions-item label="单位性质:"> {{info.orgNatureLabels}}</el-descriptions-item>
+			<el-descriptions-item label="教育阶段:" v-if="info.stageLabels"> {{info.stageLabels}}</el-descriptions-item>
+			<el-descriptions-item label="发布终端:"> {{info.softwareBrandName}}</el-descriptions-item>
 		    <el-descriptions-item label="封面:" >
 			  <el-image style="width: 100px; height: 100px" :zoom-rate="1.2"
 			   :preview-src-list="srcList"
