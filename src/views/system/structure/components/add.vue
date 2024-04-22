@@ -43,10 +43,10 @@
 				</el-select>
 
 			</el-form-item>
-			<el-form-item prop="headUser" label="※组织负责人 : " >
+			<el-form-item prop="headUser" label="组织负责人 : " >
 
 				<el-select placeholder="请选择组织负责人" v-model="formVal.headUser">
-					<el-option :label="item.label" :value="item.id" v-for="(item,index) of userTreeList" :key="index" />
+					<el-option :label="item.nickName" :value="item.userId" v-for="(item,index) of userTreeList" :key="index" />
 				</el-select>
 				<!-- <div>当前负责人未关联管理员角色，请及时关联对应账号角色</div> -->
 			</el-form-item>
@@ -122,11 +122,7 @@
 						validator: validateOrgType,
 						trigger: 'blur'
 					}],
-					headUser: [{
-						required: true,
-						validator: validateOrgPeople,
-						trigger: 'blur'
-					}],
+					
 				},
 			}
 		},
@@ -188,6 +184,7 @@
 
 			},
 			openDrawer() {
+				console.log(this.userTreeList,"？？");
 				this.getArchitecture()
 				this.getRow(this.row)
 			},

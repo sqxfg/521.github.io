@@ -63,7 +63,7 @@
 				if(this.templateType==0){
 					this.formVal.enter =0
 				}else{
-					this.formVal.enter =""
+					this.formVal.enter =1
 				}
 				fieldList(this.formVal).then(res => {
 					this.tableList = res.rows

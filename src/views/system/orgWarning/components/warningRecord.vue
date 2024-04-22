@@ -30,7 +30,7 @@
 				</div>
 			</el-form-item>
 			<el-form-item prop="userId" label="※干预人 : ">
-				<el-select placeholder="请选择干预人" v-model="formVal.userId">
+				<el-select placeholder="请选择干预人" v-model="formVal.userId" filterable>
 					<el-option :label="item.nickName" :value="item.userId" v-for="(item,index) of contactNameList"
 						:key="index" />
 				</el-select>

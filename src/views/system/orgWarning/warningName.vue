@@ -62,40 +62,61 @@
 					</template>
 				</el-table-column>
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
-				<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip />
+				<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip >
+					<template #default="scope">
+							<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">{{item.scaleName}}
+							</div>
+						</template>
+					</el-table-column>
 				<el-table-column prop="warnStatus" label="轻度预警" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-if="scope.row.warnStatus==1">
-							<el-icon color="#E6A23C" size="18">
-								<WarningFilled />
-							</el-icon>
+						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+							<div v-if="item.warnLevel==1">
+								<el-icon color="#E6A23C" size="18">
+									<WarningFilled />
+								</el-icon>
+							</div>
+							<div v-else> </div>
 						</div>
-						<div v-else> </div>
+						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
+							
+						</div>
 					</template>
 				</el-table-column>
 				<el-table-column prop="warnStatus" label="中度预警" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-if="scope.row.warnStatus==2">
-							<el-icon color="#eb6100" size="18">
-								<WarningFilled />
-							</el-icon>
+						
+						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+							<div v-if="item.warnLevel==2">
+								<el-icon color="#eb6100" size="18">
+									<WarningFilled />
+								</el-icon>
+							</div>
+							<div v-else> </div>
 						</div>
-						<div v-else> </div>
+						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
+							
+						</div>
 					</template>
 				</el-table-column>
 				<el-table-column prop="warnStatus" label="重度预警" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-if="scope.row.warnStatus==3">
-							<el-icon color="red" size="18">
-								<WarningFilled />
-							</el-icon>
+						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+							<div v-if="item.warnLevel==3">
+								<el-icon color="red" size="18">
+									<WarningFilled />
+								</el-icon>
+							</div>
+							<div v-else> </div>
 						</div>
-						<div v-else> </div>
+						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
+							
+						</div>
 					</template>
 				</el-table-column>
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
+						<el-button size="small" type="primary" link @click="lookReport(scope.row)">
 							查看报告
 						</el-button>
 						<el-button size="small" type="primary" link @click="goWarningProcessing('0',scope.row)">
@@ -158,7 +179,17 @@
 			warningRecord
 		},
 		methods: {
-
+			lookReport(row,index) {
+				// let scaleId=row.orgTaskReportList[index].scaleId
+				this.$router.push({
+					path: "individualReport",
+					query: {
+						taskId: row.taskId,
+						visitorId: row.visId,
+						scaleId: ""
+					}
+				})
+			},
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
@@ -296,5 +327,16 @@
 	}
 </script>
 
-<style>
+<style scoped>
+	.spanRowView{
+		width: 100%;
+		height: 40px;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		padding: 10px 0;
+	}
+	.border_t {
+		border-bottom: 1px solid #ebeef5;
+	}
 </style>

@@ -35,8 +35,8 @@
 				</el-descriptions-item>
 				<el-descriptions-item
 					label="是否允许创建下属单位">{{formVal.subordinateLimitation=='0'?'是':'否'}}</el-descriptions-item>
-				<el-descriptions-item label="允许创建下属层级">{{formVal.subordinateLevel}}</el-descriptions-item>
-				<el-descriptions-item label="允许创建下属个数">{{formVal.subordinateNum}}</el-descriptions-item>
+				<el-descriptions-item label="允许创建下属层级" v-if="formVal.subordinateLimitation=='0'">{{formVal.subordinateLevel}}</el-descriptions-item>
+				<el-descriptions-item label="允许创建下属个数" v-if="formVal.subordinateLimitation=='0'">{{formVal.subordinateNum}}</el-descriptions-item>
 				<el-descriptions-item label="人员账号生成规则">
 					<span v-for="item of ruleList">
 						<span v-if="formVal.specification==item.dictValue">{{item.dictLabel}}</span>

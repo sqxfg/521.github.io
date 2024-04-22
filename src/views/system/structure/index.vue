@@ -43,8 +43,8 @@
 				<el-table-column prop="headUser" label="负责人" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-for="(item ,index) in userTreeList">
-							<div v-if="item.id==scope.row.headUser">
-								{{item.label}}
+							<div v-if="item.userId==scope.row.headUser">
+								{{item.nickName}}
 							</div>
 						</div>
 					</template>
@@ -82,9 +82,11 @@
 		getData,
 	} from "@/api/dictionaryTable";
 	import {
+		getListUser,
+	} from "@/api/system/orgUser";
+	import {
 		getStructureTree,
 		getStructure,
-		getUserTree,
 		structureType
 	} from "@/api/system/structure";
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
@@ -166,9 +168,10 @@
 			getTree() {
 				let data = {}
 				data.orgId = getStorage("orgId")
-
-				getUserTree(data).then(res => {
-					this.userTreeList = res.data
+				data.pageNum=1
+				data.pageSize=1000
+				getListUser(data).then(res => {
+					this.userTreeList = res.rows
 				})
 			},
 			getArchitecture() {

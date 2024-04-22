@@ -18,6 +18,12 @@
 						<el-option v-for="item in sexList" :label="item.dictLabel" :value="item.dictValue" />
 					</el-select>
 				</el-form-item>
+				<el-form-item prop="valid">
+					<el-select placeholder="请选择效度" v-model="queryParams.valid" style="width: 130px;">
+						<el-option  label="有效" value="0" />
+						<el-option  label="无效" value="1" />
+					</el-select>
+				</el-form-item>
 				<el-form-item prop="status">
 					<el-select placeholder="请选择报告状态" v-model="queryParams.status">
 						<el-option label="未完成" value="0" />
@@ -225,6 +231,7 @@
 					visName: "",
 					scaleName: "",
 					sex: "",
+					valid:"",
 					status: "",
 					strName: "",
 					searchValue: "",
@@ -333,8 +340,10 @@
 				this.$router.go(-1)
 			},
 			reset() {
+				
 				this.$refs.queryForm.resetFields()
 				this.queryParams.strName=""
+				this.queryParams.strId=""
 				this.getList()
 			},
 			search() {

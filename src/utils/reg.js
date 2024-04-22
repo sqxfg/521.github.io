@@ -6,7 +6,7 @@ export function validateMultipleRegular(rule, value, callback) {
 	}
 	return callback();
 };
-//万能输入框提示
+//万能输入框提示 
 export function validateInputRegular(rule, value, callback) {
 	if (!value) {
 		callback(new Error('请输入' + rule.regName));

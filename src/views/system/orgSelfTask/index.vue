@@ -67,7 +67,7 @@
 
 				<el-table-column label="操作" width="100">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="goDetail()">
+						<el-button size="small" type="primary" link @click="lookReport(scope.row)">
 							查看报告
 						</el-button>
 					</template>
@@ -113,6 +113,16 @@
 
 		},
 		methods: {
+			lookReport(row,index) {
+				this.$router.push({
+					path: "individualReport",
+					query: {
+						taskId: row.taskId,
+						visitorId: row.visId,
+						scaleId: row.scaleId
+					}
+				})
+			},
 			search() {
 				if (this.createTime) {
 					this.dateRange[0] = this.createTime[0]
