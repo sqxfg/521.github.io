@@ -207,6 +207,7 @@
 		getList();
 	}
 	const addFun = () => {
+		title.value="添加字段库"
 		reset()
 		open.value = true;
 	}
@@ -312,6 +313,7 @@
 			reminder: undefined,
 			required: undefined
 		};
+		rowId.value = '';
 		optionArr.value = []
 		proxy.resetForm("formAdd");
 	};
