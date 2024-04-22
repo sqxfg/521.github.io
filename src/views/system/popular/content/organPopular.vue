@@ -195,7 +195,7 @@
 				</div>
 				<template v-if="addform.type=='0'" >
 					<el-form-item label="正文:" prop="text" required>
-						<Editor  v-model="addform.text" :min-height="192">33</Editor>
+						<Editor  v-model="addform.text" :min-height="192"></Editor>
 					</el-form-item>
 				</template>
 				<el-form-item label="发布终端:" prop="softwareBrands" required v-if="adminStatus">
