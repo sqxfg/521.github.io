@@ -185,7 +185,6 @@
 		</el-drawer>
 	</div>
 </template>
-
 <script setup>
 	import {selectLabelList} from "@/api/system/mentalTraining"
 	import {getList,addData,editData,deleteData,getInfo,setUpData,setTopData,getAddTable} from "@/api/system/mentalTrainingOrg"
@@ -194,7 +193,6 @@
 	import nodataUrl from "@/assets/images/noDataImg.png";
 	import useSettingsStore from '@/store/modules/settings'
 	const drawerOverWidth=computed(()=> useSettingsStore().drawerOverspreadWidth)
-	
 	const addtableRef=ref('')
 	const { proxy } = getCurrentInstance();
 	const {

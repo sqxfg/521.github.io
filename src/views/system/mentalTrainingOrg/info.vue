@@ -88,7 +88,6 @@
 		  </el-dialog>
 	</div>
 </template>
-
 <script setup>
 	import {getInfo,getEchartsData} from "@/api/system/mentalTrainingOrg"
 	import {getTableTainnerList} from "@/api/system/mentalTraining"
