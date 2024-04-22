@@ -3,7 +3,6 @@
 		<div class="infoTip">基本信息</div>
 		<el-descriptions
 		    :column="1"
-		    :size="size"
 			label-align='right'
 		    direction="horizontal"
 		    :style="blockMargin"
@@ -17,6 +16,8 @@
 			</el-descriptions-item>
 			<el-descriptions-item label="上传方式:"> {{info.uploadWayLabel}}</el-descriptions-item>
 			<el-descriptions-item label="发布终端:"> {{info.softwareBrandlabels}}</el-descriptions-item>
+			<el-descriptions-item label="单位性质:" v-if="info.orgNatureLabels"> {{info.orgNatureLabels}}</el-descriptions-item>
+			<el-descriptions-item label="教育阶段:" v-if="info.stageLabels"> {{info.stageLabels}}</el-descriptions-item>
 			<el-descriptions-item label="当前状态:"> {{info.statusLabel}}</el-descriptions-item>
 			<el-descriptions-item label="发布时间:"> {{info.updateTime}}</el-descriptions-item>
 		    <el-descriptions-item label="封面:" >
