@@ -1,7 +1,7 @@
 <template>
   <div class="app-container">
     <div class="div-title">入驻流程</div>
-    <div class="box" style="margin-left:100px">
+    <div class="box" style="margin-left: 100px">
       <el-timeline :reverse="true">
         <el-timeline-item v-for="(activity, index) in listtimeline" :key="index" color="#2991FF" size="large" type="primary">
           <div class="left">
@@ -63,7 +63,7 @@
           </div>
           <div class="card-img">
             <!-- <image-upload v-model="i.url" /> -->
-            <uploadImg v-model="i.url" :limit="i.id==3 ? 9 : 1" :disabled='disabled'></uploadImg>
+            <uploadImg v-model="i.url" :limit="i.id == 3 ? 9 : 1" :disabled="disabled"></uploadImg>
           </div>
           <div class="card-item-icon">
             <el-icon>
@@ -75,17 +75,17 @@
     </div>
     <div class="_btns">
       <el-button @click="cancel('formVal')">取消</el-button>
-      <el-button v-if="typedetail==3" type="primary" @click="cancel('formVal')">确定</el-button>
-      <el-button v-if="typedetail==2" type="primary" @click="savefun()">保存</el-button>
-      <el-button v-if="typedetail==1" type="primary" @click="success()">审核通过</el-button>
-      <el-button v-if="typedetail==1" type="danger" @click="fail()">审核失败</el-button>
+      <el-button v-if="typedetail == 3" type="primary" @click="cancel('formVal')">确定</el-button>
+      <el-button v-if="typedetail == 2" type="primary" @click="savefun()">保存</el-button>
+      <el-button v-if="typedetail == 1" type="primary" @click="success()">审核通过</el-button>
+      <el-button v-if="typedetail == 1" type="danger" @click="fail()">审核失败</el-button>
     </div>
     <!-- 审核失败对话框 -->
     <el-dialog :title="failtitle" v-model="open" width="500px" append-to-body>
       <div>请输入失败原因：</div>
       <el-input v-model="failText" placeholder="" clearable type="textarea" :rows="2" />
       <div slot="footer" class="dialog-footer" style="margin-top: 20px">
-        <el-button type="primary" @click="success(failText)">确 定</el-button>
+        <el-button type="primary" @click="failfun(failText)">确 定</el-button>
         <el-button @click="failcancel">取 消</el-button>
       </div>
     </el-dialog>
@@ -142,7 +142,9 @@ export default {
     //保存
     savefun() {
       let query = this.queryParams;
-      query.field = query.field.join(",");
+      if (query.field) {
+        query.field = query.field.join(",");
+      }
       if (query.sex && query.sex == "男") {
         query.sex = "0";
       } else if (query.sex && query.sex == "女") {
@@ -171,17 +173,29 @@ export default {
       this.open = false;
       this.failText = "";
     },
-
-    success(failText) {
+    failfun(failText) {
+      this.open = false;
       let query = {};
-      if (failText) {
-        query.status = 2;
-      } else {
-        query.status = 1;
+      if (failText == "") {
+        this.$modal.msgError("请输入失败原因");
+        return;
       }
+      query.status = 2;
       query.failureReason = failText;
       query.id = this.querydetail.id;
-      console.log(query);
+      updateConsultant(query).then((response) => {
+        if (response.code === 200) {
+          this.$modal.msgSuccess("操作成功");
+          this.$router.go(-1);
+        } else {
+          this.$modal.msgError(response.msg);
+        }
+      });
+    },
+    success() {
+      let query = {};
+      query.status = 1;
+      query.id = this.querydetail.id;
       updateConsultant(query).then((response) => {
         if (response.code === 200) {
           this.$modal.msgSuccess("操作成功");
