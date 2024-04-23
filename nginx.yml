@@ -50,6 +50,3 @@ spec:
                 name: nginx
                 port:
                   number: 80
-            headers:
-              X-Real-IP: $remote_addr
-              X-Forwarded-For: $proxy_add_x_forwarded_for
