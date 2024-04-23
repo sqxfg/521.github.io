@@ -208,14 +208,14 @@
 							<el-checkbox v-for="(item,index) in org_nature_list" :key="index"  size="large" :label="item.dictValue" >{{item.dictLabel}}</el-checkbox>
 						</el-checkbox-group>
 					</el-form-item>
-				<template v-if="orgNatureArr.includes('0')">
+				<!-- <template v-if="orgNatureArr.includes('0')">
 					<el-form-item label="教育阶段:" prop="stages"  required>
 						<el-select v-model="addform.stages" multiple  placeholder="请选择教育阶段">
 							<el-option v-for="item in org_stage" :key="item.value" :label="item.label"
 								:value="item.value" />
 						</el-select>
 					</el-form-item>
-				</template>
+				</template> -->
 				<el-form-item label="是否加入精选:" prop="handpicks" >
 					<el-switch v-model="addform.handpicks" active-text="是" inactive-text="否" @change="switchChange"/>
 				</el-form-item>
