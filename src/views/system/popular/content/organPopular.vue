@@ -203,12 +203,12 @@
 						<el-checkbox v-for="(item,index) in sys_software_brand"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
 					</el-checkbox-group>
 				</el-form-item>
-					<!-- <el-form-item label="单位性质:" prop="orgNatures" required v-if="org_nature_list.length">
+					<el-form-item label="单位性质:" prop="orgNatures" required v-if="org_nature_list.length">
 						<el-checkbox-group v-model="addform.orgNatures" @change="orgNatureChange">
 							<el-checkbox v-for="(item,index) in org_nature_list" :key="index"  size="large" :label="item.dictValue" >{{item.dictLabel}}</el-checkbox>
 						</el-checkbox-group>
 					</el-form-item>
-				<template v-if="orgNatureArr.includes('0')">
+				<!-- <template v-if="orgNatureArr.includes('0')">
 					<el-form-item label="教育阶段:" prop="stages"  required>
 						<el-select v-model="addform.stages" multiple  placeholder="请选择教育阶段">
 							<el-option v-for="item in org_stage" :key="item.value" :label="item.label"
