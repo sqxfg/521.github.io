@@ -53,20 +53,22 @@
       <el-table-column label="姓名" align="center" prop="name" />
       <el-table-column label="性别" align="center" prop="sex">
         <template #default="scope">
-          <span>{{scope.row.sex==0 ? '男' : '女' }}</span>
+          <span>{{ scope.row.sex == 0 ? "男" : "女" }}</span>
         </template>
       </el-table-column>
       <el-table-column label="岗位" align="center" prop="post">
         <template #default="scope">
           <span v-for="item of postList">
-            <span v-if="scope.row.post===item.dictValue">{{item.dictLabel}}</span>
+            <span v-if="scope.row.post === item.dictValue">{{ item.dictLabel }}</span>
           </span>
         </template>
       </el-table-column>
       <el-table-column label="资质职称" align="center" prop="professionalTitle">
         <template #default="scope">
           <span v-for="item of titleList">
-            <span v-if="scope.row.professionalTitle===item.dictValue">{{item.dictLabel}}</span>
+            <span v-if="scope.row.professionalTitle === item.dictValue">{{
+              item.dictLabel
+            }}</span>
           </span>
         </template>
       </el-table-column>
@@ -86,17 +88,17 @@
       </el-table-column>
       <el-table-column label="申请状态" align="center" prop="status">
         <template #default="scope">
-          <div v-if="scope.row.status === '0' ">待审核</div>
-          <div v-if="scope.row.status === '1' ">审核成功</div>
-          <div v-if="scope.row.status === '2' ">审核失败</div>
-          <div v-if="scope.row.status === '3' ">已取消</div>
-          <div v-if="scope.row.status === '4' ">已禁用</div>
+          <div v-if="scope.row.status === '0'">待审核</div>
+          <div v-if="scope.row.status === '1'">审核成功</div>
+          <div v-if="scope.row.status === '2'">审核失败</div>
+          <div v-if="scope.row.status === '3'">已取消</div>
+          <div v-if="scope.row.status === '4'">已禁用</div>
         </template>
       </el-table-column>
       <el-table-column label="失败原因" align="center" prop="failureReason">
         <template #default="scope">
-          <div v-if="scope.row.status === '2' ">{{ scope.row.failureReason }}</div>
-          <div v-if="scope.row.status !== '2' "></div>
+          <div v-if="scope.row.status === '2'">{{ scope.row.failureReason }}</div>
+          <div v-if="scope.row.status !== '2'"></div>
         </template>
       </el-table-column>
       <el-table-column label="身份证人面图像路径" align="center" prop="imageFace" width="100">
@@ -116,11 +118,13 @@
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button v-if="scope.row.status==0 " link type="primary" @click="handleUpdate(scope.row,'1')" v-hasPermi="['system:consultant:edit']"> 审核</el-button>
-          <el-button v-if="scope.row.status==2 " link type="primary" @click="handleUpdate(scope.row,'1')" v-hasPermi="['system:consultant:edit']"> 重新审核</el-button>
-          <el-button v-if="scope.row.status==0 || scope.row.status==1" link type="primary" @click="handleUpdate(scope.row,'2')" v-hasPermi="['system:consultant:edit']">编辑</el-button>
-          <el-button v-if="scope.row.status!=0" link type="primary" @click="handleUpdate(scope.row,'3')" v-hasPermi="['system:consultant:edit']">查看</el-button>
-          <el-dropdown size="small" v-if="scope.row.status==1">
+          <el-button v-if="scope.row.status == 0" link type="primary" @click="handleUpdate(scope.row, '1')" v-hasPermi="['system:consultant:edit']">
+            审核</el-button>
+          <el-button v-if="scope.row.status == 2" link type="primary" @click="handleUpdate(scope.row, '1')" v-hasPermi="['system:consultant:edit']">
+            重新审核</el-button>
+          <el-button v-if="scope.row.status == 0 || scope.row.status == 1" link type="primary" @click="handleUpdate(scope.row, '2')" v-hasPermi="['system:consultant:edit']">编辑</el-button>
+          <el-button v-if="scope.row.status != 0" link type="primary" @click="handleUpdate(scope.row, '3')" v-hasPermi="['system:consultant:edit']">查看</el-button>
+          <el-dropdown size="small" v-if="scope.row.status == 1">
             <el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
             <template #dropdown>
               <el-dropdown-menu>
@@ -137,7 +141,7 @@
       </el-table-column>
     </el-table>
 
-    <pagination v-show="total>0" :total="total" v-model:page.sync="queryParams.pageNum" v-model:limit.sync="queryParams.pageSize" @pagination="getList" />
+    <pagination v-show="total > 0" :total="total" v-model:page.sync="queryParams.pageNum" v-model:limit.sync="queryParams.pageSize" @pagination="getList" />
 
     <!-- 添加或修改心理咨询师对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
@@ -255,39 +259,42 @@ export default {
   methods: {
     /** 查询心理咨询师列表 */
     getList() {
-      this.loading = true;
+      let that = this;
+      that.loading = true;
 
       //岗位列表
       getData("consultant_post").then((res) => {
-        this.postList = res.data;
+        that.postList = res.data;
       });
 
       //资质职称列表
       getData("consultant_title").then((res) => {
-        this.titleList = res.data;
+        that.titleList = res.data;
       });
 
       //擅长领域列表
       getData("consultant_field").then((res) => {
-        this.fieldList = res.data;
+        that.fieldList = res.data;
       });
 
-      listConsultant(this.queryParams).then((response) => {
-        this.consultantList = response.rows;
-        this.consultantList.forEach((item) => {
+      listConsultant(that.queryParams).then((response) => {
+        that.consultantList = response.rows;
+        that.consultantList.forEach((item) => {
           let arr = [];
-          item.field = item.field.split(",");
-          item.field.forEach((Item) => {
-            this.fieldList.forEach((p) => {
-              if (Item == p.dictValue) {
-                arr.push(p.dictLabel);
-              }
+          if (item.field) {
+            item.field = item.field.split(",");
+            item.field.forEach((Item) => {
+              that.fieldList.forEach((p) => {
+                if (Item == p.dictValue) {
+                  arr.push(p.dictLabel);
+                }
+              });
             });
-          });
-          item.field = arr.join(",");
+            item.field = arr.join(",");
+          }
         });
-        this.total = response.total;
-        this.loading = false;
+        that.total = response.total;
+        that.loading = false;
       });
     },
     // 取消按钮
