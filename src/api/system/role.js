@@ -117,3 +117,11 @@ export function deptTreeSelect(roleId) {
     method: 'get'
   })
 }
+
+// 新增系统管理员时，获取角色选择框列表
+export function adminRoles() {
+  return request({
+    url: '/system/role/adminRoles',
+    method: 'get'
+  })
+}
