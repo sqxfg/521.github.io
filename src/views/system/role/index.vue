@@ -12,6 +12,11 @@
           <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
+      <el-form-item label="角色类型" prop="roleType">
+        <el-select v-model="queryParams.roleType" placeholder="请选择角色类型" clearable @keyup.enter.native="handleQuery">
+          <el-option v-for="item in roleTypeList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue" />
+        </el-select>
+      </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
       </el-form-item>
@@ -40,10 +45,17 @@
     <el-table v-loading="loading" :data="roleList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <!-- <el-table-column label="角色编号" prop="roleId" width="120" /> -->
-      <el-table-column label="角色名称" prop="roleName" :show-overflow-tooltip="true" width="150" />
+      <el-table-column label="角色名称" prop="roleName" :show-overflow-tooltip="true" width="200" />
       <!-- <el-table-column label="权限字符" prop="roleKey" :show-overflow-tooltip="true" width="150" /> -->
-      <el-table-column label="显示顺序" prop="roleSort" width="100" />
-      <el-table-column label="状态" align="center" width="100">
+      <el-table-column label="角色类型" prop="roleType" width="200">
+        <template #default="scope">
+          <span v-for="item of roleTypeList">
+            <span v-if="scope.row.roleType === item.dictValue">{{ item.dictLabel }}</span>
+          </span>
+        </template>
+      </el-table-column>
+      <el-table-column label="显示顺序" prop="roleSort" width="200" />
+      <el-table-column label="状态" align="center" width="200">
         <template #default="scope">
           <el-switch v-model="scope.row.status" active-value="0" inactive-value="1" @change="handleStatusChange(scope.row)"></el-switch>
         </template>
@@ -61,12 +73,12 @@
           <el-tooltip content="删除" placement="top" v-if="scope.row.roleId !== 1">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['system:role:remove']"></el-button>
           </el-tooltip>
-          <el-tooltip content="数据权限" placement="top" v-if="scope.row.roleId !== 1">
-            <el-button link type="primary" icon="CircleCheck" @click="handleDataScope(scope.row)" v-hasPermi="['system:role:edit']"></el-button>
-          </el-tooltip>
-          <el-tooltip content="分配用户" placement="top" v-if="scope.row.roleId !== 1">
-            <el-button link type="primary" icon="User" @click="handleAuthUser(scope.row)" v-hasPermi="['system:role:edit']"></el-button>
-          </el-tooltip>
+<!--          <el-tooltip content="数据权限" placement="top" v-if="scope.row.roleId !== 1">-->
+<!--            <el-button link type="primary" icon="CircleCheck" @click="handleDataScope(scope.row)" v-hasPermi="['system:role:edit']"></el-button>-->
+<!--          </el-tooltip>-->
+<!--          <el-tooltip content="分配用户" placement="top" v-if="scope.row.roleId !== 1">-->
+<!--            <el-button link type="primary" icon="User" @click="handleAuthUser(scope.row)" v-hasPermi="['system:role:edit']"></el-button>-->
+<!--          </el-tooltip>-->
         </template>
       </el-table-column>
     </el-table>
@@ -79,17 +91,17 @@
         <el-form-item label="角色名称" prop="roleName">
           <el-input v-model="form.roleName" placeholder="请输入角色名称" />
         </el-form-item>
-        <el-form-item prop="roleKey">
-          <template #label>
-            <span>
-              <el-tooltip content="控制器中定义的权限字符，如：@PreAuthorize(`@ss.hasRole('admin')`)" placement="top">
-                <el-icon><question-filled /></el-icon>
-              </el-tooltip>
-              权限字符
-            </span>
-          </template>
-          <el-input v-model="form.roleKey" placeholder="请输入权限字符" />
-        </el-form-item>
+<!--        <el-form-item prop="roleKey">-->
+<!--          <template #label>-->
+<!--            <span>-->
+<!--              <el-tooltip content="控制器中定义的权限字符，如：@PreAuthorize(`@ss.hasRole('admin')`)" placement="top">-->
+<!--                <el-icon><question-filled /></el-icon>-->
+<!--              </el-tooltip>-->
+<!--              权限字符-->
+<!--            </span>-->
+<!--          </template>-->
+<!--          <el-input v-model="form.roleKey" placeholder="请输入权限字符" />-->
+<!--        </el-form-item>-->
         <el-form-item label="角色顺序" prop="roleSort">
           <el-input-number v-model="form.roleSort" controls-position="right" :min="0" />
         </el-form-item>
@@ -162,12 +174,14 @@ import {
   roleMenuTreeselect,
   treeselect as menuTreeselect,
 } from "@/api/system/menu";
+import {getData} from "@/api/dictionaryTable";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 
 const roleList = ref([]);
+const roleTypeList = ref([]);
 const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
@@ -209,7 +223,7 @@ const data = reactive({
     roleName: [
       { required: true, message: "角色名称不能为空", trigger: "blur" },
     ],
-    roleKey: [{ required: true, message: "权限字符不能为空", trigger: "blur" }],
+    // roleKey: [{ required: true, message: "权限字符不能为空", trigger: "blur" }],
     roleSort: [
       { required: true, message: "角色顺序不能为空", trigger: "blur" },
     ],
@@ -221,6 +235,12 @@ const { queryParams, form, rules } = toRefs(data);
 /** 查询角色列表 */
 function getList() {
   loading.value = true;
+
+  //岗位列表
+  getData("sys_role_type").then((res) => {
+    roleTypeList.value = res.data;
+  });
+
   listRole(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
       roleList.value = response.rows;
