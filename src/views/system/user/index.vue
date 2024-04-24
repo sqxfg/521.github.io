@@ -40,9 +40,9 @@
               <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
             </el-select>
           </el-form-item>
-          <el-form-item label="创建时间" style="width: 308px">
-            <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
-          </el-form-item>
+<!--          <el-form-item label="创建时间" style="width: 308px">-->
+<!--            <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>-->
+<!--          </el-form-item>-->
           <el-form-item>
             <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
             <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -112,6 +112,18 @@
       <el-form :model="form" :rules="rules" ref="userRef" label-width="80px">
         <el-row>
           <el-col :span="12">
+            <el-form-item v-if="form.userId == undefined" label="用户名称" prop="userName">
+                <el-input v-model="form.userName" placeholder="请输入用户名称" maxlength="30" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item v-if="form.userId == undefined" label="用户密码" prop="password">
+                <el-input v-model="form.password" placeholder="请输入用户密码" type="password" maxlength="20" show-password />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
             <el-form-item label="用户昵称" prop="nickName">
               <el-input v-model="form.nickName" placeholder="请输入用户昵称" maxlength="30" />
             </el-form-item>
@@ -131,18 +143,6 @@
           <el-col :span="12">
             <el-form-item label="邮箱" prop="email">
               <el-input v-model="form.email" placeholder="请输入邮箱" maxlength="50" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="12">
-            <el-form-item v-if="form.userId == undefined" label="用户名称" prop="userName">
-              <el-input v-model="form.userName" placeholder="请输入用户名称" maxlength="30" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item v-if="form.userId == undefined" label="用户密码" prop="password">
-              <el-input v-model="form.password" placeholder="请输入用户密码" type="password" maxlength="20" show-password />
             </el-form-item>
           </el-col>
         </el-row>
@@ -171,7 +171,7 @@
 <!--            </el-form-item>-->
 <!--          </el-col>-->
           <el-col :span="12">
-            <el-form-item label="角色">
+            <el-form-item label="角色" prop="roleIds">
               <el-select v-model="form.roleIds" multiple placeholder="请选择">
                 <el-option v-for="item in roleOptions" :key="item.roleId" :label="item.roleName" :value="item.roleId"></el-option>
               </el-select>
@@ -231,7 +231,7 @@ import {
   deptTreeSelect,
   listUserAdmin,
 } from "@/api/system/user";
-import {adminRoles} from "@/api/system/role";
+import {queryRoles} from "@/api/system/role";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
@@ -303,6 +303,9 @@ const data = reactive({
     ],
     nickName: [
       { required: true, message: "用户昵称不能为空", trigger: "blur" },
+    ],
+    roleIds: [
+      { required: true, message: "角色不能为空", trigger: "blur" },
     ],
     password: [
       { required: true, message: "用户密码不能为空", trigger: "blur" },
@@ -517,26 +520,21 @@ function cancel() {
 /** 新增按钮操作 */
 function handleAdd() {
   reset();
-  // getDeptTree();
 
   // 获取角色集合
-  adminRoles().then((response) => {
+  queryRoles("1").then((response) => {
       roleOptions.value = response.data;
   });
 
-  getUser().then((response) => {
-    postOptions.value = response.posts;
-    open.value = true;
-    title.value = "添加管理员";
-    form.value.password = initPassword.value;
-  });
+  open.value = true;
+  title.value = "添加管理员";
 }
 /** 修改按钮操作 */
 function handleUpdate(row) {
   reset();
 
   // 获取角色集合
-  adminRoles().then((response) => {
+  queryRoles("1").then((response) => {
       roleOptions.value = response.data;
   });
 
