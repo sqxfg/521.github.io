@@ -137,7 +137,7 @@
 		getTenantName
 	} from '@/utils/auth'
 	import {
-		listRole,
+		listRole, queryRoles,
 	} from "@/api/system/role";
 	import {
 		getData,
@@ -399,8 +399,8 @@
 					pageNum: 1,
 					pageSize: 100
 				}
-				listRole(data).then(res => {
-					this.roleList = res.rows
+				queryRoles('2').then(res => {
+					this.roleList = res.data
 				})
 				getData("num_rule").then(res => {
 					this.ruleList = res.data;
