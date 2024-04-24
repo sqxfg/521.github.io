@@ -417,7 +417,7 @@
 				width: 100%;
 				display: flex;
 				justify-content: center;
-				margin-top: 35vh;
+				padding-top: 30vh;
 				/* align-items: center; */
 				
 				.el-image{
@@ -452,9 +452,11 @@
 			.dowanLoadDiv{
 				display: flex;
 				justify-content: center;
-				margin:6vh 0 3vh;
+				position: absolute;
+				bottom:15px;
 				color: #fff;
 				font-size: 14px;
+				width: 100%;
 			}
 		}
 	}
