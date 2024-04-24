@@ -342,7 +342,8 @@ export default {
       .card-img {
         padding-left: 20px;
         padding-top: 10px;
-        min-height: calc(100% - 40px);
+        max-height: calc(100% - 40px);
+        overflow-y: auto;
         border: 8px solid #ccc;
       }
       .card-item-icon {
