@@ -17,9 +17,9 @@
           <el-option v-for="item in roleTypeList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue" />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" style="width: 308px">
-        <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
-      </el-form-item>
+<!--      <el-form-item label="创建时间" style="width: 308px">-->
+<!--        <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>-->
+<!--      </el-form-item>-->
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -27,25 +27,26 @@
     </el-form>
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['system:role:add']">新增</el-button>
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['system:role:add']">添加角色</el-button>
       </el-col>
+<!--      <el-col :span="1.5">-->
+<!--        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate" v-hasPermi="['system:role:edit']">修改</el-button>-->
+<!--      </el-col>-->
+<!--      <el-col :span="1.5">-->
+<!--        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete" v-hasPermi="['system:role:remove']">删除</el-button>-->
+<!--      </el-col>-->
       <el-col :span="1.5">
-        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate" v-hasPermi="['system:role:edit']">修改</el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete" v-hasPermi="['system:role:remove']">删除</el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['system:role:export']">导出</el-button>
+        <el-button type="primary" plain icon="Download" @click="handleExport" v-hasPermi="['system:role:export']">数据导出</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="roleList" @selection-change="handleSelectionChange">
-      <el-table-column type="selection" width="55" align="center" />
+<!--      <el-table-column type="selection" width="55" align="center" />-->
+      <el-table-column type="index" width="100" align="center" label="序号" />
       <!-- <el-table-column label="角色编号" prop="roleId" width="120" /> -->
-      <el-table-column label="角色名称" prop="roleName" :show-overflow-tooltip="true" width="200" />
+      <el-table-column label="角色名称" prop="roleName" :show-overflow-tooltip="true" width="250" />
       <!-- <el-table-column label="权限字符" prop="roleKey" :show-overflow-tooltip="true" width="150" /> -->
       <el-table-column label="角色类型" prop="roleType" width="200">
         <template #default="scope">
@@ -54,12 +55,13 @@
           </span>
         </template>
       </el-table-column>
-      <el-table-column label="显示顺序" prop="roleSort" width="200" />
+      <el-table-column label="显示顺序" prop="roleSort" width="100" />
       <el-table-column label="状态" align="center" width="200">
         <template #default="scope">
           <el-switch v-model="scope.row.status" active-value="0" inactive-value="1" @change="handleStatusChange(scope.row)"></el-switch>
         </template>
       </el-table-column>
+      <el-table-column label="备注" prop="remark" width="200" />
       <el-table-column label="创建时间" align="center" prop="createTime">
         <template #default="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
@@ -102,6 +104,11 @@
 <!--          </template>-->
 <!--          <el-input v-model="form.roleKey" placeholder="请输入权限字符" />-->
 <!--        </el-form-item>-->
+        <el-form-item label="角色类型" prop="roleType">
+          <el-select v-model="form.roleType" placeholder="请选择角色类型">
+            <el-option v-for="item in roleTypeList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"></el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item label="角色顺序" prop="roleSort">
           <el-input-number v-model="form.roleSort" controls-position="right" :min="0" />
         </el-form-item>
@@ -223,7 +230,7 @@ const data = reactive({
     roleName: [
       { required: true, message: "角色名称不能为空", trigger: "blur" },
     ],
-    // roleKey: [{ required: true, message: "权限字符不能为空", trigger: "blur" }],
+    roleType: [{ required: true, message: "角色类型不能为空", trigger: "blur" }],
     roleSort: [
       { required: true, message: "角色顺序不能为空", trigger: "blur" },
     ],

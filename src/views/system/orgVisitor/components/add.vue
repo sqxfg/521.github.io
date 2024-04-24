@@ -17,6 +17,9 @@
 				<el-input v-model="formVal.identity" placeholder="请输入身份证号" class="_input" maxlength="50"
 					:readonly="isRead" />
 			</el-form-item>
+			<el-form-item prop="nickName" label="人员账号 : " v-if="specification === '4' ">
+				<el-input v-model="formVal.nickName" placeholder="请输入人员账号" class="_input" maxlength="50" :readonly="isRead" />
+			</el-form-item>
 			<el-form-item prop="sex" label="※性别 : ">
 				<el-select placeholder="请选择性别" v-model="formVal.sex" :disabled="isRead">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of sexList"
@@ -106,6 +109,7 @@
 					phonenumber: "",
 					sex: "",
 					identity: "",
+					nickName: "",
 					birthday: "",
 					nation: "",
 					visType: "",
@@ -139,6 +143,11 @@
 						trigger: 'blur'
 					}],
 					identity: [{
+						required: false,
+						validator: validateIdNumber,
+						trigger: 'blur'
+					}],
+					nickName: [{
 						required: false,
 						validator: validateIdNumber,
 						trigger: 'blur'
@@ -260,6 +269,12 @@
 				}]
 			}else if(this.specification == '3'){
 				this.rules.identity = [{
+					required: true,
+					validator: validateIdNumber,
+					trigger: 'blur'
+				}]
+			}else if(this.specification == '4'){
+				this.rules.nickName = [{
 					required: true,
 					validator: validateIdNumber,
 					trigger: 'blur'
