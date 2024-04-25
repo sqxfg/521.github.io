@@ -11,12 +11,12 @@
 							<!-- <router-link to="/orginfo/orginfo"> -->
 								<el-dropdown-item command="a">单位信息</el-dropdown-item>
 							<!-- </router-link> -->
-							<app-link to="/user/profile">
+							<!-- <app-link to="/user/profile"> -->
 								<el-dropdown-item command="b">切换账号</el-dropdown-item>
-							</app-link>
-							<app-link to="/user/profile">
-								<el-dropdown-item command="c">切换角色</el-dropdown-item>
-							</app-link>
+							<!-- </app-link> -->
+							<!-- <app-link to="/user/profile"> -->
+								<el-dropdown-item command="b">切换角色</el-dropdown-item>
+							<!-- </app-link> -->
 						</el-dropdown-menu>
 					</template>
 				</el-dropdown>
@@ -147,13 +147,29 @@
 			case "a":
 				jumpOrgInfo()
 				break;
+			case "b":
+				 jump()
+				break;
 		}
+	}
+	function junporg(){
+		const roleData= {
+			orgId: getStorage("orgId"),
+			roleId: getStorage("roleId"),
+			menuId:'B'
+		}
+		usePermissionStore().getRoutersParamFun(roleData)
+		proxy.$router.push({ path: "/user/profile"});
 	}
 	function jumpOrgInfo(){
 		const roleData= {
 			orgId: getStorage("orgId"),
 			roleId: getStorage("roleId"),
 			menuId:'e19d72a4a667436f99bcf850ed05714c'
+		}
+		if(getStorage('menuId')=='e19d72a4a667436f99bcf850ed05714c'){
+			proxy.$router.push({ path: "/orginfo/orginfo"});
+			return false
 		}
 		usePermissionStore().getRoutersParamFun(roleData)
 		proxy.$router.push({ path: "/orginfo/orginfo"});
