@@ -22,7 +22,7 @@
 				</el-form-item>
 				<el-form-item prop="educational" label="※教育学制 : " v-if="stageVal">
 					<el-select placeholder="请选择教育学制" v-model="formVal.educational" class="_inputWidth">
-						<el-option :label="item.dictLabel" :value="item.dictValue"
+						<el-option :label="item.label" :value="item.value"
 							v-for="(item,index) of educationalList" :key="index" />
 					</el-select>
 				</el-form-item>
@@ -143,6 +143,53 @@
 		getData,
 		getDatabase
 	} from "@/api/dictionaryTable";
+
+	// 小学 教育学制
+	const educationalList0 = ref([
+		{ value: "六年制", label: "六年制" },
+		{ value: "五年制", label: "五年制" },
+	]);
+	// 初中 教育学制
+	const educationalList1 = ref([
+		{ value: "三年制", label: "三年制" },
+		{ value: "四年制", label: "四年制" },
+	]);
+	// 高中 教育学制
+	const educationalList2 = ref([
+		{ value: "三年制", label: "三年制" },
+	]);
+	// 大学教育学制
+	const educationalList3 = ref([
+		{ value: "三年制", label: "三年制" },
+		{ value: "四年制", label: "四年制" },
+		{ value: "五年制", label: "五年制" },
+	]);
+	// 中职教育学制
+	const educationalList4 = ref([
+		{ value: "三年制", label: "三年制" },
+		{ value: "五年制", label: "五年制" },
+	]);
+	// 高职教育学制
+	const educationalList5 = ref([
+		{ value: "三年制", label: "三年制" },
+		{ value: "五年制", label: "五年制" },
+	]);
+	// 小学 + 初中 教育学制
+	const educationalList6 = ref([
+		{ value: "六三制", label: "六三制" },
+		{ value: "五四制", label: "五四制" },
+	]);
+	// 初中 + 高中 教育学制
+	const educationalList7 = ref([
+		{ value: "三三制", label: "三三制" },
+		{ value: "四三制", label: "四三制" },
+	]);
+	// 小学 + 初中 + 高中教育学制
+	const educationalList8 = ref([
+		{ value: "六三三制", label: "六三三制" },
+		{ value: "五四三制", label: "五四三制" },
+	]);
+
 	export default {
 		data() {
 			return {
@@ -155,7 +202,6 @@
 					AreaCode: '',
 					areaAddress: "",
 					stage: "",
-					educational: "",
 					introduce: "",
 					phonenumber: "",
 					nickName: "",
@@ -177,7 +223,7 @@
 				orgNatureVal: false, //教育阶段是否展示
 				stageVal: false,
 				stageList: "",
-				educationalList: "",
+				educationalList: [],
 				showInput: false,
 				showRuleInput: false,
 				roleList: [],
@@ -289,13 +335,37 @@
 				this.formVal.stage = ""
 			},
 			changeStage(e) {
-				if (e == 0 || e == 1) {
-					this.stageVal = true
+				console.log(e)
+				if (e === '0') {
+					this.stageVal = true;
+					this.educationalList = educationalList0.value;
+				} else if (e === '1') {
+						this.stageVal = true;
+						this.educationalList = educationalList1.value;
+				} else if (e === '2') {
+					this.stageVal = true;
+					this.educationalList = educationalList2.value;
+				} else if (e === '3') {
+					this.stageVal = true;
+					this.educationalList = educationalList3.value;
+				} else if (e === '4') {
+					this.stageVal = true;
+					this.educationalList = educationalList4.value;
+				} else if (e === '5') {
+					this.stageVal = true;
+					this.educationalList = educationalList5.value;
+				} else if (e === '6') {
+					this.stageVal = true;
+					this.educationalList = educationalList6.value;
+				} else if (e === '7') {
+					this.stageVal = true;
+					this.educationalList = educationalList7.value;
+				} else if (e === '8') {
+					this.stageVal = true;
+					this.educationalList = educationalList8.value;
 				} else {
 					this.stageVal = false
 				}
-
-
 			},
 			handleChange(value) {
 				let areaRegion = []
@@ -408,11 +478,10 @@
 				getData("org_stage").then(res => {
 					this.stageList = res.data
 				})
-				//学制
-				getData("org_educational").then(res => {
-					this.educationalList = res.data
-
-				})
+				// //学制
+				// getData("org_educational").then(res => {
+				// 	this.educationalList = res.data
+				// })
 
 
 			}
