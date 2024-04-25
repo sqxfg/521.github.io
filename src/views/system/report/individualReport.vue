@@ -1,6 +1,6 @@
 <template>
 	<div class="allContent">
-		<el-button class="" type="primary" plain @click="back()">返回</el-button>
+		
 		<div class="_content">
 			<div class="_top">
 				<div class="scaleTitle">
@@ -208,6 +208,7 @@
 		</div>
 		<div class="_btns">
 			<el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button>
+			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
 		</div>
 		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
 			<span>请选择报告类型</span>

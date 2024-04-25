@@ -176,7 +176,7 @@
 			getList() {
 				this.loading = true
 				getOrganizational(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
-					this.tableData = res.data
+					// this.tableData = res.data
 					setTimeout(() => {
 						this.loading = false
 					}, 800)

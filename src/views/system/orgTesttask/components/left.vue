@@ -270,7 +270,8 @@
 				this.$router.push({
 					path: "reportDetail",
 					query: {
-						taskId: row.taskId
+						taskId: row.taskId,
+						repairState:row.repairState
 					}
 				});
 			},

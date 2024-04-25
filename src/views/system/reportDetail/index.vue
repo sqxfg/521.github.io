@@ -355,8 +355,10 @@
 				taskTesterList(this.queryParams).then(res => {
 					this.taskTesterListData = res.rows
 					this.total= res.total
+					
+					console.log(this.$route.query.repairState,"this.$route.query.repairState");
 					if (this.taskTesterListData.length > 0 && this.taskTesterListData[0].orgTesttask.taskStatus ==
-						"4") {
+						"4"&&this.$route.query.repairState=='0') {
 						this.isDisabled = false
 					}
 					//无效人员数量

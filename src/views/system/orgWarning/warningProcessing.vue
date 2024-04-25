@@ -35,7 +35,7 @@
 										{{activity.visitorName}}
 									</el-form-item>
 									<el-form-item label="干预人 :">
-										{{activity.userName}}
+										{{activity.createBy}}
 									</el-form-item>
 									<el-form-item label="干预方式 :">
 										<div v-if="activity.interveneWay==0">
@@ -175,7 +175,14 @@
 				this.isOne = type
 			},
 			lookReport() {
-				console.log("查看报告");
+				this.$router.push({
+					path: "individualReport",
+					query: {
+						taskId: this.taskObj.taskId,
+						visitorId: this.taskObj.visId,
+						scaleId: ""
+					}
+				})
 			},
 			getList() {
 				let data = {

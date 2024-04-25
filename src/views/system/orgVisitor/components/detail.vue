@@ -38,13 +38,20 @@
 					<el-table-column type="selection" width="55" reserve-selection />
 					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 						width="100" />
-					<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip />
-						<!-- <template #default="scope">
+					<el-table-column prop="nickName" label="测评名称" show-overflow-tooltip>
+						<template #default="scope">
+							<div>{{scope.row.orgTesttask.taskName}}
+							</div>
+						</template>
+					</el-table-column>
+					<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip>
+						<template #default="scope">
 							<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
 								{{item.scaleName}}
 							</div>
 						</template>
-					</el-table-column> -->
+					</el-table-column>
+					<el-table-column prop="updateBy" label="咨询师" show-overflow-tooltip />
 					<el-table-column prop="visitorName" label="测评时间" show-overflow-tooltip>
 						<template #default="scope">
 
@@ -92,7 +99,7 @@
 							</div>
 							<div class="border_t spanRowView"
 								v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
-								<el-button size="small" type="primary" link disabled >
+								<el-button size="small" type="primary" link disabled>
 									报告详情
 								</el-button>
 							</div>
@@ -128,6 +135,14 @@
 					<el-table-column type="selection" width="55" reserve-selection />
 					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 						width="100" />
+
+
+					<el-table-column prop="nickName" label="测评名称" show-overflow-tooltip>
+						<template #default="scope">
+							<div>{{scope.row.orgTesttask.taskName}}
+							</div>
+						</template>
+					</el-table-column>
 					<el-table-column prop="nickName" label="量表名称" show-overflow-tooltip>
 						<template #default="scope">
 							<div>{{scope.row.pesScale.name}}
@@ -148,22 +163,29 @@
 							</div>
 						</template>
 					</el-table-column>
-					<el-table-column prop="factorName" label="预警因子" show-overflow-tooltip />
+					<el-table-column prop="factorName" label="预警因子" show-overflow-tooltip>
+						<template #default="scope">
+							<el-tooltip class="item" effect="dark"
+								:content="scope.row.factorName.toString().slice(0, -1)" placement="top-start">
+								{{scope.row.factorName.toString().slice(0, -1)}}
+							</el-tooltip>
 
+						</template>
+					</el-table-column>
 					<el-table-column prop="" label="心理健康状态" show-overflow-tooltip>
 						<template #default="scope">
 							<!-- 0正常 1轻度 2中度 3重度 -->
 							<div v-for="(item,index) of warnLevel">
-								<div class="border_t spanRowView" v-if="scope.row.warnLevel==index">{{item}}</div>
+								<div v-if="scope.row.warnLevel==index">{{item}}</div>
 							</div>
 						</template>
 					</el-table-column>
 
 					<el-table-column label="操作" width="150">
 						<template #default="scope">
-								<el-button size="small" type="primary" link @click="userReport(scope.row,'1')">
-									报告详情
-								</el-button>
+							<el-button size="small" type="primary" link @click="userReport(scope.row,'1')">
+								报告详情
+							</el-button>
 						</template>
 					</el-table-column>
 				</el-table>
@@ -233,7 +255,7 @@
 					this.loading = true
 					taskTesterList(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 						this.total = res.total
-						
+
 						this.taskList = res.rows
 						setTimeout(() => {
 							this.loading = false
