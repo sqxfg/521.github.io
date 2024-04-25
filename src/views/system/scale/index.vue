@@ -100,9 +100,15 @@
 				</template>
 			</el-table-column>
 		</el-table>
-		<Pagination v-if="total>0" :total="total" v-model:page.sync="queryParams.pageNum" v-model:limit.sync="queryParams.pageSize"
-			@pagination="getList" />
-		</el-row>	
+		
+		</el-row>
+			<pagination
+			   v-show="total > 0"
+			   :total="total"
+			   v-model:page="queryParams.pageNum"
+			   v-model:limit="queryParams.pageSize"
+			   @pagination="getList"
+			/>
 		<!-- 添加或修改心理量表管理对话框 -->
 		<el-drawer :title="title" v-model="open" size="600px" modal-class="custom-drawer-modal" >
 			<el-form ref="form" class="addScaleForm"  :model="form" :rules="addformRules"  label-width="140px">
