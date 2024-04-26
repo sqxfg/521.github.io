@@ -35,7 +35,7 @@
 										{{activity.visitorName}}
 									</el-form-item>
 									<el-form-item label="干预人 :">
-										{{activity.createBy}}
+										{{activity.userName}}
 									</el-form-item>
 									<el-form-item label="干预方式 :">
 										<div v-if="activity.interveneWay==0">
@@ -58,7 +58,8 @@
 							</div>
 							<div>
 								附件 :
-								<div v-if="activity.enclosureName.length>0" style="display: flex;flex-direction: column;align-items: self-start; ">
+								<div v-if="activity.enclosureName.length>0"
+									style="display: flex;flex-direction: column;align-items: self-start; ">
 									<el-button size="small" type="primary" style="margin: 0;"
 										v-for="(item,index) of activity.enclosureName" :key="index" link
 										@click="downLoad(activity.enclosure[index])">{{item}}</el-button>
@@ -75,7 +76,8 @@
 					</el-timeline>
 				</div>
 			</div>
-			<warningRecord :showWarning="showWarning" ref="addUser" :type="isOne" :taskObj="taskObj" :warnType="warnType"></warningRecord>
+			<warningRecord :showWarning="showWarning" ref="addUser" :type="isOne" :taskObj="taskObj"
+				:warnType="warnType"></warningRecord>
 		</div>
 		<div v-else>
 			<UniversalTitle :Title="'干预记录'"></UniversalTitle>
@@ -141,6 +143,9 @@
 		getInterveneList,
 	} from "@/api/system/orgWarning";
 	import {
+		getContactName
+	} from "@/api/system/orgTesttask";
+	import {
 		getTenantName
 	} from '@/utils/auth'
 	export default {
@@ -154,7 +159,8 @@
 				taskType: "", //团体还是个体
 				taskObj: {},
 				InterveneList: "",
-				warnType:"",
+				warnType: "",
+				contactNameList: ""
 			}
 		},
 		components: {
@@ -165,7 +171,7 @@
 		methods: {
 			downLoad(item) {
 				window.open(item, '_self')
-				console.log(item,"?");
+
 			},
 			close() {
 				this.$router.go(-1)
@@ -197,12 +203,17 @@
 							item.enclosureName = item.enclosureName.split(",")
 							item.enclosure = item.enclosure.split(",")
 						}
-
+						this.contactNameList.forEach(p => {
+							if (item.userId == p.userId) {
+								item.userName = p.nickName
+							}
+						})
 					})
-					if(this.InterveneList.length>0){
+					console.log(this.InterveneList,"??");
+					if (this.InterveneList.length > 0) {
 						this.active = parseInt(this.InterveneList[0].interveneType) + 1
-					}else{
-						this.active =1
+					} else {
+						this.active = 1
 					}
 				})
 			}
@@ -215,6 +226,14 @@
 			this.taskObj.visId = this.$route.query.visId
 			this.taskObj.taskId = this.$route.query.taskId
 			this.getList()
+			let data = {
+				pageNum: 1,
+				pageSize: 1000,
+				orgId: localStorage.getItem("orgId")
+			}
+			getContactName(data).then(res => {
+				this.contactNameList = res.rows
+			})
 		}
 	}
 </script>

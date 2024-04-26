@@ -38,8 +38,8 @@
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id"
-				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id" border
+				:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="80" />
@@ -101,7 +101,9 @@
 								<el-dropdown-menu>
 									<el-dropdown-item @click="testDetail(scope.row)">测评信息
 									</el-dropdown-item>
-
+									<el-dropdown-item v-if="scope.row.taskStatus==2||scope.row.taskStatus==4"
+										@click="testAnalyse(scope.row)">测评分析
+									</el-dropdown-item>
 									<el-dropdown-item v-if="scope.row.taskStatus!=3&&scope.row.taskStatus!=4"
 										@click="NoUse(scope.row)"> 停用</el-dropdown-item>
 									<el-dropdown-item v-else @click="delect(scope.row)">删除
@@ -118,8 +120,8 @@
 
 				</el-table-column>
 			</el-table>
-			<pagination :total="total" v-model:page="queryParams.pageNum"
-				v-model:limit="queryParams.pageSize" @pagination="getList" />
+			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+				@pagination="getList" />
 		</div>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail">
 		</checkDetail>
@@ -166,7 +168,7 @@
 					taskStatus: "",
 					status: "",
 					visType: "",
-					orgId : getStorage("orgId")
+					orgId: getStorage("orgId")
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
@@ -192,7 +194,15 @@
 			EvaluationInformation
 		},
 		methods: {
-
+			testAnalyse(row){
+				this.$router.push({
+					path: "THistory",
+					query:{
+						taskId:row.taskId,
+						scaleDateList:JSON.stringify(row.scaleDateList)
+					}
+				});
+			},
 			testDetail(row) {
 				this.EvaluationInformation = true
 				this.detailRow = row
@@ -271,7 +281,7 @@
 					path: "reportDetail",
 					query: {
 						taskId: row.taskId,
-						repairState:row.repairState
+						repairState: row.repairState
 					}
 				});
 			},
@@ -280,7 +290,7 @@
 					path: "teamReport",
 					query: {
 						taskId: row.taskId,
-						taskName:row.taskName
+						taskName: row.taskName
 					}
 				})
 			},
@@ -316,11 +326,23 @@
 			},
 		},
 		mounted() {
-			let array = [{key: 'apple', value: 1}, {key: 'banana', value: 2}, {key: 'orange', value: 3}];
-			let obj = array.reduce((acc, {key, value}) => {
-				console.log(acc, key,value)
-			  acc[key] = value; // 或者使用其他适当的值
-			  return acc;
+			let array = [{
+				key: 'apple',
+				value: 1
+			}, {
+				key: 'banana',
+				value: 2
+			}, {
+				key: 'orange',
+				value: 3
+			}];
+			let obj = array.reduce((acc, {
+				key,
+				value
+			}) => {
+				console.log(acc, key, value)
+				acc[key] = value; // 或者使用其他适当的值
+				return acc;
 			}, {});
 			this.getList()
 			let data = {
@@ -345,10 +367,11 @@
 
 </style>
 <style scoped>
-	.ellipsis{
+	.ellipsis {
 		margin: 3px 0 0 12px;
-		
+
 	}
+
 	.closeBtn {
 		width: 15px;
 		height: 15px;

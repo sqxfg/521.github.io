@@ -48,17 +48,10 @@
 
 					</template>
 				</el-table-column>
-				<el-table-column prop="strId" label="所属组织" show-overflow-tooltip>
-					<template #default="scope">
-						<div v-for="(item ,index) in treeList">
-							<div v-if="item.strId==scope.row.strId">
-								{{item.strName}}
-							</div>
-						</div>
-					</template>
-				</el-table-column>
+				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
+					
 				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
-				<el-table-column prop="createBy" label="评价人数" show-overflow-tooltip />
+				<el-table-column prop="commentsNum" label="评价人数" show-overflow-tooltip />
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
 						<el-button size="small" type="primary" link @click="goDetail(scope.row.visId)">
@@ -114,7 +107,7 @@
 				tableData: [],
 				structureTreeList:[],
 				sexList: "",
-				treeList: "",
+				
 				loading: true,
 				rightDrawer: false,
 				type: "",
@@ -172,9 +165,7 @@
 			getTree() {
 				let data = {}
 				data.orgId = getStorage("orgId")
-				getStructureTree(getStorage("orgId")).then(res => {
-					this.treeList = res.data
-				})
+				
 				getStructure(data).then(res => {
 					this.structureTreeList = res.data
 				})

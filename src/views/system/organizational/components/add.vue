@@ -29,7 +29,7 @@
 				    clearable :disabled="isDisabled"  placeholder="请选择上级单位" v-model="formVal.ParentId"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="orgNature" label="※单位性质 : ">
-				<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="changeOrgNature" :disabled="isDisabled" >
+				<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="changeOrgNature" :disabled="isDisabled2" >
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of natureList"
 						:key="index" />
 				</el-select>
@@ -184,6 +184,7 @@
 				educationalList: "",
 				orgTree: "", //上级单位列表
 				isDisabled: false, //是否禁用上级单位选项框
+				isDisabled2:false,
 				rules: {
 					userName: [{
 						required: true,
@@ -314,7 +315,7 @@
 				this.$refs.formVal.resetFields();
 				this.$parent.rightDrawer = false
 				this.isDisabled = false
-
+				this.isDisabled2=false
 				this.orgNatureVal = false
 				this.stageVal = false
 
@@ -378,6 +379,7 @@
 				this.$refs[formName].resetFields();
 				this.$parent.rightDrawer = false
 				this.isDisabled = false
+				this.isDisabled2=false
 			},
 			changeVal(list, e) {
 				var obj = {}
@@ -418,9 +420,10 @@
 							this.formVal.tenantName = res.data.tenantName
 						})
 						this.isDisabled = true
+						this.isDisabled2 = true
 					} else if (val && this.type == "2") { //添加下级
 						this.formVal.ParentId = val
-						this.isDisabled = true
+						this.isDisabled2 = true
 					}
 				})
 

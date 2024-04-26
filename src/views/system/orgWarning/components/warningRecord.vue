@@ -200,7 +200,7 @@
 				this.$refs.formVal.resetFields();
 			},
 			disabledDate(time) {
-				return time.getTime() < Date.now() - 8.64e7;
+				return time.getTime() > Date.now() ;
 			},
 			// 添加/编辑框
 			submitForm(formName) {

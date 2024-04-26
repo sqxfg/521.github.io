@@ -20,8 +20,8 @@
 							end-placeholder="测评时间" align="right">
 						</el-date-picker>
 					</el-form-item>
-					<el-form-item prop="warnLevel">
-						<el-select placeholder="请选择心理健康状态" v-model="queryParams.warnLevel">
+					<el-form-item prop="warnStatus">
+						<el-select placeholder="请选择预警状态" v-model="queryParams.warnStatus">
 							<el-option label="正常" value="0" />
 							<el-option label="轻度" value="1" />
 							<el-option label="中度" value="2" />
@@ -51,12 +51,19 @@
 							</div>
 						</template>
 					</el-table-column>
-					<el-table-column prop="updateBy" label="咨询师" show-overflow-tooltip />
-					<el-table-column prop="visitorName" label="测评时间" show-overflow-tooltip>
+					<el-table-column prop="updateBy" label="咨询师" show-overflow-tooltip >
+						
 						<template #default="scope">
-
-							<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
-								{{item.createTime}}
+								<div>
+									{{scope.row.orgTesttask.contactName}}
+								</div>
+						
+							</template>
+						</el-table-column>
+					<el-table-column prop="visitorName" label="测评活动时间" show-overflow-tooltip>
+						<template #default="scope">
+							<div>
+								{{scope.row.orgTesttask.dateStart}}-{{scope.row.orgTesttask.dateEnd}}
 							</div>
 
 						</template>
@@ -69,7 +76,7 @@
 
 						</template>
 					</el-table-column>
-					<el-table-column prop="warnStatus" label="预警因子" show-overflow-tooltip>
+					<el-table-column prop="warnStatus" label="预警因子" >
 						<template #default="scope">
 							<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
 								<el-tooltip class="item" effect="dark"
@@ -90,6 +97,15 @@
 							</div>
 						</template>
 					</el-table-column>
+					<el-table-column prop="warnStatus" label="预警状态" show-overflow-tooltip>
+						<template #default="scope">
+							<!-- 0正常 1轻度 2中度 3重度 -->
+							<div v-for="(item,index) of warnLevel">
+								<div v-if="scope.row.warnStatus==index">{{item}}</div>
+							</div>
+						</template>
+					</el-table-column>
+
 					<el-table-column label="操作" width="150">
 						<template #default="scope">
 							<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
@@ -135,14 +151,6 @@
 					<el-table-column type="selection" width="55" reserve-selection />
 					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 						width="100" />
-
-
-					<el-table-column prop="nickName" label="测评名称" show-overflow-tooltip>
-						<template #default="scope">
-							<div>{{scope.row.orgTesttask.taskName}}
-							</div>
-						</template>
-					</el-table-column>
 					<el-table-column prop="nickName" label="量表名称" show-overflow-tooltip>
 						<template #default="scope">
 							<div>{{scope.row.pesScale.name}}
@@ -163,7 +171,7 @@
 							</div>
 						</template>
 					</el-table-column>
-					<el-table-column prop="factorName" label="预警因子" show-overflow-tooltip>
+					<el-table-column prop="factorName" label="预警因子" >
 						<template #default="scope">
 							<el-tooltip class="item" effect="dark"
 								:content="scope.row.factorName.toString().slice(0, -1)" placement="top-start">
@@ -172,7 +180,7 @@
 
 						</template>
 					</el-table-column>
-					<el-table-column prop="" label="心理健康状态" show-overflow-tooltip>
+					<el-table-column prop="" label="预警状态" show-overflow-tooltip>
 						<template #default="scope">
 							<!-- 0正常 1轻度 2中度 3重度 -->
 							<div v-for="(item,index) of warnLevel">
@@ -221,8 +229,8 @@
 				queryParams: {
 					pageNum: 1,
 					pageSize: 10,
-					warnLevel: "",
-					dateRange: ""
+					warnStatus: "",
+					dateRange: []
 				},
 				warnLevel: ["正常", " 轻度", " 中度", " 重度"],
 				loading: true

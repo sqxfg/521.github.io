@@ -12,7 +12,7 @@ export function getCustomer(data) {
 //禁用/启用客户
 export function changeStatus(data) {
 	return request({
-		url: '/system/customer',
+		url: '/system/customer/changeStatus',
 		method: 'put',
 		data: data
 	})

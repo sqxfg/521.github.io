@@ -28,6 +28,17 @@
 										否
 									</div>
 								</el-form-item>
+								<el-form-item label="预警程度 :" v-if="item.handleStatus==1">
+									<div v-if="item.warnStatus==1">
+										轻度
+									</div>
+									<div v-else-if="item.warnStatus==2">
+										中度
+									</div>
+									<div v-else-if="item.warnStatus==3">
+										重度
+									</div>
+								</el-form-item>
 							</el-form>
 						</div>
 						<div>
@@ -259,10 +270,11 @@
 			getStructureTree(getStorage("orgId")).then(res => {
 				this.treeList = res.data
 			})
-			this.getList()
+			
 			getData("sys_dimension").then(res => {
 				this.labelList = res.data
 			})
+			this.getList()
 			getData("sys_user_sex").then(res => {
 				this.sexList = res.data
 			})

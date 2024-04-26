@@ -180,7 +180,7 @@
 						不同表格因上述原因展示的预警程度(纬度)也不同。
 					</div>
 				</div>
-				<div class="intriduce border" v-if="item.factorDateArr.length>0">
+				<div class="intriduce border" v-if="item.factorDateArr&&item.factorDateArr.length>0">
 					<div class="topIcon">测评情况</div>
 					<div class="textStyle">该量表主要测查测试群体在十个因子上的情况，十个因子各自的定义如下：</div>
 

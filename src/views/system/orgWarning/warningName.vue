@@ -62,12 +62,12 @@
 					</template>
 				</el-table-column>
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
-				<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip >
+				<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip>
 					<template #default="scope">
-							<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">{{item.scaleName}}
-							</div>
-						</template>
-					</el-table-column>
+						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">{{item.scaleName}}
+						</div>
+					</template>
+				</el-table-column>
 				<el-table-column prop="warnStatus" label="轻度预警" show-overflow-tooltip>
 					<template #default="scope">
 						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
@@ -78,14 +78,15 @@
 							</div>
 							<div v-else> </div>
 						</div>
-						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
-							
+						<div class="border_t spanRowView"
+							v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
+
 						</div>
 					</template>
 				</el-table-column>
 				<el-table-column prop="warnStatus" label="中度预警" show-overflow-tooltip>
 					<template #default="scope">
-						
+
 						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
 							<div v-if="item.warnLevel==2">
 								<el-icon color="#eb6100" size="18">
@@ -94,8 +95,9 @@
 							</div>
 							<div v-else> </div>
 						</div>
-						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
-							
+						<div class="border_t spanRowView"
+							v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
+
 						</div>
 					</template>
 				</el-table-column>
@@ -109,28 +111,35 @@
 							</div>
 							<div v-else> </div>
 						</div>
-						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
-							
+						<div class="border_t spanRowView"
+							v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
+
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column label="操作" width="200">
+				<el-table-column label="操作" width="230" >
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="lookReport(scope.row)">
-							查看报告
-						</el-button>
-						<el-button size="small" type="primary" link @click="goWarningProcessing('0',scope.row)">
-							预警处理
-						</el-button>
-						<el-button size="small" type="primary" link v-if="scope.row.referStatus==1"
-							@click="goWarningProcessing('1')">
-							查看干预记录
-						</el-button>
+						<div style="display: flex;">
+							<div style="display: flex; flex-direction: column; margin-right: 12px;">
+								<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+									<el-button size="small" type="primary" link @click="lookReport(scope.row)">
+										查看报告
+									</el-button>
+								</div>
+							</div>
+							<el-button size="small" type="primary" link @click="goWarningProcessing('0',scope.row)">
+								预警处理
+							</el-button>
+							<el-button size="small" type="primary" link @click="goWarningProcessing('1')" v-if="scope.row.referStatus==1">
+								查看干预记录
+							</el-button>
+						</div>
+
 					</template>
 				</el-table-column>
 			</el-table>
-			<pagination  :total="total" v-model:page="queryParams.pageNum"
-				v-model:limit="queryParams.pageSize" @pagination="getList" />
+			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+				@pagination="getList" />
 		</div>
 		<referral :rightDrawer="rightDrawer" :type="AgainReferralType" ref="addUser">
 		</referral>
@@ -169,9 +178,9 @@
 				type: "",
 				AgainReferralType: "",
 				tableCheckedVal: [],
-				taskStatus:"",
-				taskParent:"",//再测id
-				isDisabled:false
+				taskStatus: "",
+				taskParent: "", //再测id
+				isDisabled: false
 			};
 		},
 		components: {
@@ -179,7 +188,7 @@
 			warningRecord
 		},
 		methods: {
-			lookReport(row,index) {
+			lookReport(row, index) {
 				// let scaleId=row.orgTaskReportList[index].scaleId
 				this.$router.push({
 					path: "individualReport",
@@ -245,14 +254,14 @@
 
 			},
 			// 再次测评
-			AgainTest(){
+			AgainTest() {
 				this.$router.push({
 					path: "againTest",
 					query: {
-						taskId:this.queryParams.taskId,
-						taskStatus:this.taskStatus,
-						taskType:this.$route.query.taskType,
-						taskParent:this.$route.query.taskParent
+						taskId: this.queryParams.taskId,
+						taskStatus: this.taskStatus,
+						taskType: this.$route.query.taskType,
+						taskParent: this.$route.query.taskParent
 					}
 				});
 			},
@@ -276,7 +285,7 @@
 				this.$router.push({
 					path: "orgWarning",
 				});
-				
+
 			},
 			exportWarningName() {
 				let d = new Date()
@@ -298,26 +307,29 @@
 
 		},
 		mounted() {
-			
-			this.taskParent=this.$route.query.taskParent
-			this.taskStatus=this.$route.query.taskStatus
-			let data={}
-			data.taskParent=this.$route.query.taskId
-			data.taskType=this.$route.query.taskType
-			
-			getAgainTestNum(data).then(res=>{
-				if(res.rows.length==2){
-					this.isDisabled=true
+
+			this.taskParent = this.$route.query.taskParent
+			this.taskStatus = this.$route.query.taskStatus
+			let data = {}
+			data.taskParent = this.$route.query.taskId
+			data.taskType = this.$route.query.taskType
+
+			getAgainTestNum(data).then(res => {
+
+				if (res.rows.length == 2) {
+					this.isDisabled = true
 					return false
-					if((this.taskStatus=='2'||this.taskStatus=='4')&&this.taskParent==null&&res.row.length!=2){
-						this.isDisabled=false
-					}else{
-						this.isDisabled=true
-					}
+
 				}
-				
+				if ((this.taskStatus == '2' || this.taskStatus == '4') && this.taskParent == null && res.row
+					.length != 2) {
+					this.isDisabled = false
+				} else {
+					this.isDisabled = true
+				}
+
 			})
-			
+
 			this.getList()
 			//性别
 			getData("sys_user_sex").then(res => {
@@ -328,7 +340,7 @@
 </script>
 
 <style scoped>
-	.spanRowView{
+	.spanRowView {
 		width: 100%;
 		height: 40px;
 		white-space: nowrap;
@@ -336,6 +348,7 @@
 		text-overflow: ellipsis;
 		padding: 10px 0;
 	}
+
 	.border_t {
 		border-bottom: 1px solid #ebeef5;
 	}

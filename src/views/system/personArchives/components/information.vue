@@ -266,91 +266,96 @@
 			getData('org_nation').then(res => {
 				nationList = res.data
 			})
-			let data = {}
-			data.orgId = getStorage("orgId")
-			data.visitorId = this.visId
-			getOrgVisitor(data).then(res => {
-				let informationList = res.rows
-				this.content = informationList[0].content
-				if (this.temId) {
-					
-					let health = ""
-					if (informationList[0].health == '0') {
-						health = '良好'
-					} else if (informationList[0].health == '1') {
-						health = '健康'
-					} else if (informationList[0].health == '2') {
-						health = '不良'
-					}
-					let arr = [{
-						label: "手机号",
-						value: informationList[0].phonenumber
-					}, {
-						label: "身份证号",
-						value: informationList[0].identity
-					}, {
-						label: "人员类型",
-						value: informationList[0].visType
-					}, {
-						label: "健康状态",
-						value: health
-					}]
-					this.labelList = arr
-					this.getDetail()
-				} else {
-					let health = ""
-					if (informationList[0].health == '0') {
-						health = '良好'
-					} else if (informationList[0].health == '1') {
-						health = '健康'
-					} else if (informationList[0].health == '2') {
-						health = '不良'
-					}
-					let sex = ""
-					if (informationList[0].sex == '0') {
-						sex = '男'
-					} else if (informationList[0].sex == '1') {
-						sex = '女'
-					} else if (informationList[0].sex == '2') {
-						sex = '未知'
-					}
-					let nation = ""
-					nationList.forEach(item => {
-						if (informationList[0].nation == item.dictValue) {
-							nation = item.dictLabel
+
+			setTimeout(res => {
+				let data = {}
+				console.log(this.visId, "？？");
+				data.orgId = getStorage("orgId")
+				data.visitorId = this.visId
+
+				getOrgVisitor(data).then(res => {
+					let informationList = res.rows
+					this.content = informationList[0].content
+					if (this.temId) {
+
+						let health = ""
+						if (informationList[0].health == '0') {
+							health = '良好'
+						} else if (informationList[0].health == '1') {
+							health = '健康'
+						} else if (informationList[0].health == '2') {
+							health = '不良'
 						}
-					})
-					let arr = [{
-							label: "姓名",
-							value: informationList[0].visitorName
-						},
-						{
+						let arr = [{
 							label: "手机号",
 							value: informationList[0].phonenumber
 						}, {
 							label: "身份证号",
 							value: informationList[0].identity
 						}, {
-							label: "性别",
-							value: sex
-						}, {
-							label: "民族",
-							value: nation
-						}, {
 							label: "人员类型",
 							value: informationList[0].visType
 						}, {
 							label: "健康状态",
 							value: health
-						},
-						{
-							label: "所属组织",
-							value: informationList[0].strName.slice(0, -1)
+						}]
+						this.labelList = arr
+						this.getDetail()
+					} else {
+						let health = ""
+						if (informationList[0].health == '0') {
+							health = '良好'
+						} else if (informationList[0].health == '1') {
+							health = '健康'
+						} else if (informationList[0].health == '2') {
+							health = '不良'
 						}
-					]
-					this.labelList = arr
-				}
-			})
+						let sex = ""
+						if (informationList[0].sex == '0') {
+							sex = '男'
+						} else if (informationList[0].sex == '1') {
+							sex = '女'
+						} else if (informationList[0].sex == '2') {
+							sex = '未知'
+						}
+						let nation = ""
+						nationList.forEach(item => {
+							if (informationList[0].nation == item.dictValue) {
+								nation = item.dictLabel
+							}
+						})
+						let arr = [{
+								label: "姓名",
+								value: informationList[0].visitorName
+							},
+							{
+								label: "手机号",
+								value: informationList[0].phonenumber
+							}, {
+								label: "身份证号",
+								value: informationList[0].identity
+							}, {
+								label: "性别",
+								value: sex
+							}, {
+								label: "民族",
+								value: nation
+							}, {
+								label: "人员类型",
+								value: informationList[0].visType
+							}, {
+								label: "健康状态",
+								value: health
+							},
+							{
+								label: "所属组织",
+								value: informationList[0].strName.slice(0, -1)
+							}
+						]
+						this.labelList = arr
+					}
+				})
+			}, 100)
 		}
 	}
 </script>

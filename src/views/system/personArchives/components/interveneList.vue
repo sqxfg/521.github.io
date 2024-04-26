@@ -5,7 +5,7 @@
 			<el-table-column type="selection" width="55" reserve-selection />
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
-			<el-table-column prop="enclosureName" label="测评名称" show-overflow-tooltip />
+			<el-table-column prop="taskName" label="测评名称" show-overflow-tooltip />
 			<el-table-column prop="interveneDate" label="干预时间" show-overflow-tooltip />
 
 			<el-table-column prop="createBy" label="干预人" show-overflow-tooltip />

@@ -62,34 +62,6 @@
 					</div>
 				</template>
 			</el-table-column>
-			<el-table-column prop="visType" label="复测1情况" show-overflow-tooltip>
-				<template #default="scope">
-					<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
-						<el-tooltip class="item" effect="dark" :content="item.factorName.toString()"
-							placement="top-start">
-							{{item.factorName.toString()}}
-						</el-tooltip>
-					</div>
-					<div class="border_t spanRowView"
-						v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
-						暂无
-					</div>
-				</template>
-			</el-table-column>
-			<el-table-column prop="visType" label="复测2情况" show-overflow-tooltip>
-				<template #default="scope">
-					<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
-						<el-tooltip class="item" effect="dark" :content="item.factorName.toString()"
-							placement="top-start">
-							{{item.factorName.toString()}}
-						</el-tooltip>
-					</div>
-					<div class="border_t spanRowView"
-						v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
-						暂无
-					</div>
-				</template>
-			</el-table-column>
 			<el-table-column label="操作" width="150">
 				<template #default="scope">
 

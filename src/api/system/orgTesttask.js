@@ -1,5 +1,67 @@
 import request from '@/utils/request'
 
+
+// 添加T报告(团测)
+export function getWebInspectDatat_T(data) {
+	return request({
+		url: '/testtask/dataCheck/webInspectData',
+		method: 'post',
+		data: data
+	})
+}
+
+// 获取T报告列表(团测)
+export function getInspectList_T(data) {
+	return request({
+		url: '/testtask/dataCheck/inspectList',
+		method: 'get',
+		params: data
+	})
+} 
+//T检验组织列表(团)
+export function getTaskStrList_T(data) {
+	return request({
+		url: '/testtask/dataCheck/strList',
+		method: 'get',
+		params: data
+	})
+}
+
+
+// 获取T报告列表
+export function getInspectList(data) {
+	return request({
+		url: '/testtask/taskInspect/inspectList',
+		method: 'get',
+		params: data
+	})
+}
+//添加T报告
+export function getWebInspectDatat(data) {
+	return request({
+		url: '/testtask/taskInspect/webInspectData',
+		method: 'post',
+		data: data
+	})
+}
+
+//T检验组织列表
+export function getTaskStrList(data) {
+	return request({
+		url: '/testtask/taskInspect/strList',
+		method: 'get',
+		params: data
+	})
+}
+
+//T检验测评列表
+export function getTaskInspectList(data) {
+	return request({
+		url: '/testtask/taskInspect/list',
+		method: 'get',
+		params: data
+	})
+}
 // 推荐量表列表
 export function getRecommendList(data) {
 	return request({

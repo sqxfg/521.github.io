@@ -41,7 +41,11 @@
 
 				<el-button type="primary" link @click="lookScale">查看推荐量表</el-button>
 			</el-form-item>
-
+			
+			<el-form-item label="是否开启量表介绍 : ">
+				<el-switch v-model="formVal.isOpen"
+					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
+			</el-form-item>
 			<el-form-item prop="contactName" label="※负责人 : ">
 				<el-select placeholder="请选择负责人" v-model="formVal.contactName">
 					<el-option :label="item.nickName" :value="item.nickName" v-for="(item,index) of contactNameList"
@@ -49,9 +53,11 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="OrgIds" label="※选择下属企业 : " v-if="formVal.taskGroup=='1'">
-				<el-select placeholder="请选择下属企业" v-model="formVal.OrgIds" multiple>
-					<el-option :label="item.orgName" :value="item.orgId" v-for="(item,index) of orgTree" :key="index" />
-				</el-select>
+				
+				<el-cascader
+				    :options="orgTree"
+				    :props="{ checkStrictly: true,multiple: true, emitPath:false, value:'orgId',label:'orgName'}"
+				    clearable  placeholder="请选择下属企业" v-model="formVal.OrgIds"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="VisType" label="※关联人员类型 : " v-if="formVal.taskGroup!='2' && formVal.taskType=='1' ">
 				<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable >
@@ -96,7 +102,7 @@
 		getStorage
 	} from '@/utils/auth'
 	import {
-		getOrgTree
+		getOrganizational
 	} from "@/api/system/orgAnizational";
 	import checkVisitor from "./components/checkVisitor"
 	import customTemplate from "./components/customTemplate"
@@ -117,6 +123,7 @@
 					pageNum: 1,
 					pageSize: 1000,
 					taskType: "0",
+					isOpen:false,
 					taskName: "",
 					taskGroup: "0",
 					VisType: [],
@@ -240,6 +247,7 @@
 			},
 			// 创建测评
 			submitForm(formName) {
+				console.log(this.formVal.OrgIds);
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
 						if (this.formVal.contractPeriod) {
@@ -365,11 +373,13 @@
 		},
 
 		mounted() {
-			//上级组织
-			getOrgTree(localStorage.getItem("orgId")).then(res => {
+			
+			let Data={
+				ancestors:localStorage.getItem("orgId")
+			}
+			getOrganizational(Data).then(res => {
 				this.orgTree = res.data
 			})
-
 			this.formVal.taskType = this.$route.query.taskType
 			this.getTask_group()
 			if (localStorage.getItem("formVal")) {

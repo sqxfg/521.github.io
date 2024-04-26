@@ -13,14 +13,23 @@
 						<span v-if="formVal.stage==item.dictValue">{{item.dictLabel}}</span>
 					</span>
 				</el-descriptions-item>
-				<el-descriptions-item label="教育学制" v-if="formVal.orgNature==0">
+				<el-descriptions-item label="教育学制" v-if="formVal.orgNature==0&&formVal.educational">
 					<span v-for="item of educationalList">
 						<span v-if="formVal.educational==item.dictValue">{{item.dictLabel}}</span>
 					</span>
 				</el-descriptions-item>
 				<el-descriptions-item label="单位地址">{{formVal.areaRegion}}</el-descriptions-item>
 				<el-descriptions-item label="详细地址">{{formVal.areaAddress}}</el-descriptions-item>
-				<el-descriptions-item label="单位简介">{{formVal.introduce}}</el-descriptions-item>
+					<el-descriptions-item label="单位简介">
+
+						<el-tooltip effect="dark" :content="formVal.introduce" placement="top-start">
+							<div class="item">
+								{{formVal.introduce}}
+							</div>
+						</el-tooltip>
+
+					</el-descriptions-item>
+
 			</el-descriptions>
 		</div>
 		<div>
@@ -35,14 +44,17 @@
 				</el-descriptions-item>
 				<el-descriptions-item
 					label="是否允许创建下属单位">{{formVal.subordinateLimitation=='0'?'是':'否'}}</el-descriptions-item>
-				<el-descriptions-item label="允许创建下属层级" v-if="formVal.subordinateLimitation=='0'">{{formVal.subordinateLevel}}</el-descriptions-item>
-				<el-descriptions-item label="允许创建下属个数" v-if="formVal.subordinateLimitation=='0'">{{formVal.subordinateNum}}</el-descriptions-item>
+				<el-descriptions-item label="允许创建下属层级"
+					v-if="formVal.subordinateLimitation=='0'">{{formVal.subordinateLevel}}</el-descriptions-item>
+				<el-descriptions-item label="允许创建下属个数"
+					v-if="formVal.subordinateLimitation=='0'">{{formVal.subordinateNum}}</el-descriptions-item>
 				<el-descriptions-item label="人员账号生成规则">
 					<span v-for="item of ruleList">
 						<span v-if="formVal.specification==item.dictValue">{{item.dictLabel}}</span>
 					</span>
 				</el-descriptions-item>
-				<el-descriptions-item label="人员账号前缀">{{formVal.namePrefix}}</el-descriptions-item>
+				<el-descriptions-item label="人员账号前缀"
+					v-if="formVal.specification!='3'||formVal.specification!=4">{{formVal.namePrefix}}</el-descriptions-item>
 				<el-descriptions-item
 					label="团体报告是否进行即时生成">{{formVal.reportsLimitation=='0'?'是':'否'}}</el-descriptions-item>
 				<el-descriptions-item label="合同期限">{{formVal.contractPeriod}}</el-descriptions-item>
@@ -121,6 +133,13 @@
 			flex-wrap: wrap;
 			align-items: center;
 			width: 1200px;
+		}
+
+		.item {
+			width: 500px;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
 		}
 	}
 </style>

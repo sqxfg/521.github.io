@@ -28,14 +28,8 @@
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
 				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
-				<el-table-column prop="visId" label="姓名" show-overflow-tooltip>
-					<template #default="scope">
-						<div v-for="item of visitorList">
-							<div v-if="scope.row.visId==item.visitorId">{{item.visitorName}}</div>
-						</div>
-
-					</template>
-				</el-table-column>
+				<el-table-column prop="visName" label="姓名" show-overflow-tooltip />
+					
 				<el-table-column prop="sex" label="性别" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-for="item of sexList">
@@ -44,15 +38,8 @@
 
 					</template>
 				</el-table-column>
-				<el-table-column prop="strId" label="所属组织" show-overflow-tooltip>
-					<template #default="scope">
-						<div v-for="(item ,index) in treeList">
-							<div v-if="item.strId==scope.row.strId">
-								{{item.strName}}
-							</div>
-						</div>
-					</template>
-				</el-table-column>
+				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
+					
 				<el-table-column prop="userName" label="咨询师" show-overflow-tooltip />
 				<el-table-column prop="createTime" label="咨询时间" show-overflow-tooltip />
 				<el-table-column prop="handleSource" label="数据来源" show-overflow-tooltip>
