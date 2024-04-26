@@ -335,7 +335,6 @@
 				this.formVal.stage = ""
 			},
 			changeStage(e) {
-				console.log(e)
 				if (e === '0') {
 					this.stageVal = true;
 					this.educationalList = educationalList0.value;
