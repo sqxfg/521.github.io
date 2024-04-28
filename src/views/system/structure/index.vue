@@ -32,7 +32,8 @@
 				<el-table-column prop="strName" label="组织名称" show-overflow-tooltip />
 				<el-table-column prop="strType" label="组织类型" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-for="(item ,index) in architectureList">
+						<div v-if="scope.row.superiorsId ==='0'">{{scope.row.strType}}</div>
+						<div v-if="scope.row.superiorsId !=='0'" v-for="(item ,index) in architectureList">
 							<div v-if="item.typeValue==scope.row.strType">
 								{{item.typeName}}
 							</div>
