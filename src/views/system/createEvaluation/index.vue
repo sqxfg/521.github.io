@@ -52,12 +52,12 @@
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="OrgIds" label="※选择下属企业 : " v-if="formVal.taskGroup=='1'">
+			<el-form-item prop="OrgIds" label="※选择下属单位 : " v-if="formVal.taskGroup=='1'">
 				
 				<el-cascader
 				    :options="orgTree"
 				    :props="{ checkStrictly: true,multiple: true, emitPath:false, value:'orgId',label:'orgName'}"
-				    clearable  placeholder="请选择下属企业" v-model="formVal.OrgIds"></el-cascader>
+				    clearable  placeholder="请选择下属单位" v-model="formVal.OrgIds"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="VisType" label="※关联人员类型 : " v-if="formVal.taskGroup!='2' && formVal.taskType=='1' ">
 				<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable >
@@ -149,7 +149,7 @@
 				showTemplate: false,
 				tableCheckedVal: "", //量表名字展示数组
 				checkboxListPersonStr: [], //测评对象展示数组
-				orgTree: "",
+				orgTree: [],
 				checkVisitor: false,
 				typeNameList: "",
 				rules: {

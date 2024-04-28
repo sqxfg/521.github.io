@@ -17,11 +17,7 @@
 					<el-option :label="item" :value="index" v-for="(item,index) of warnLevel" :key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="health">
-				<el-select placeholder="请选择健康状态" v-model="queryParams.health">
-					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of healthList" :key="index" />
-				</el-select>
-			</el-form-item>
+			
 			<el-form-item>
 				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
 				<el-button icon="refresh" @click="reset">重置</el-button>
@@ -48,10 +44,10 @@
 					</template>
 				</el-table-column>
 				<el-table-column prop="createTime" label="测评时间" show-overflow-tooltip />
-				<el-table-column prop="health" label="健康状态" show-overflow-tooltip>
+				<el-table-column prop="sourceType" label="来源" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-for="(item,index) of healthList">
-							<div v-if="scope.row.health==item.dictValue">{{item.dictLabel}}</div>
+						<div v-for="(item,index) of tyleList">
+							<div v-if="scope.row.sourceType==item.dictValue">{{item.dictLabel}}</div>
 						</div>
 					</template>
 				</el-table-column>
@@ -61,10 +57,8 @@
 						<div v-for="(item,index) of warnLevel">
 							<div v-if="scope.row.warnLevel==index">{{item}}</div>
 						</div>
-
 					</template>
 				</el-table-column>
-
 				<el-table-column label="操作" width="100">
 					<template #default="scope">
 						<el-button size="small" type="primary" link @click="lookReport(scope.row)">
@@ -98,28 +92,28 @@
 					pageNum: 1,
 					pageSize: 10,
 					warnLevel: "",
-					health:""
 				}, //列表接口数据
-				healthList:"",
 				warnLevel: ["正常", " 轻度", " 中度", " 重度"],
 				createTime: "",
 				total: 0, //列表条数
 				tableData: [],
 				loading: true,
 				dateRange: [], //日期筛选
+				tyleList:[]
 			};
 		},
 		components: {
 
 		},
 		methods: {
-			lookReport(row,index) {
+			lookReport(row, index) {
 				this.$router.push({
 					path: "individualReport",
 					query: {
 						taskId: row.taskId,
 						visitorId: row.visId,
-						scaleId: row.scaleId
+						scaleId: row.scaleId,
+						id:row.id
 					}
 				})
 			},
@@ -159,8 +153,8 @@
 			},
 		},
 		mounted() {
-			getData("sys_health").then(res => {
-				this.healthList = res.data
+			getData("self_submit_type").then(res => {
+				this.tyleList = res.data
 			})
 			this.getList()
 			getData("org_nature").then(res => {
