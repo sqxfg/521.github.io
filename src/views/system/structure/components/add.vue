@@ -6,12 +6,8 @@
 			<span class="_title">{{type==0||type=='2'?'添加组织':'编辑'}}</span>
 		</template>
 		<el-form v-if="type=='3'" label-width="120px" class="_addInputs" :model="formVal" ref="formVal">
-			<el-form-item label="字段名称">
-				部门类型
-			</el-form-item>
-			<el-form-item label="字段类型">
-				选项
-			</el-form-item>
+			<el-form-item label="字段名称">组织类型</el-form-item>
+			<el-form-item label="字段类型">选项</el-form-item>
 			<el-form-item label="字段选项">
 			</el-form-item>
 			<div v-for="(item,index) in formVal.EidtVal" :key="index" class="_everyFormItem">
@@ -296,7 +292,6 @@
 			getArchitecture() {
 				//组织类型
 				let data = {
-					typeKeytypeKey: "org_architecture",
 					orgId: getStorage("orgId")
 				}
 				structureType(data).then(res => {
