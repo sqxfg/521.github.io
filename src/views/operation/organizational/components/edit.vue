@@ -310,7 +310,6 @@
 					if (valid) {
 						this.$refs['formVal1'].validate((valid) => {
 							if (valid) {
-								console.log(this.formVal.nickName,"this.formVal");
 								if (this.formVal.reportsLimitation) {
 									this.formVal.reportsLimitation = '0'
 								} else {
@@ -336,7 +335,6 @@
 										.formVal
 										.ContracrDate[1]
 								}
-								console.log(this.formVal,"this.formVal");
 								editCustomer(this.formVal).then(res => {
 									if (res.code == "200") {
 										this.$message({
@@ -365,7 +363,7 @@
 				if ("0" == this.formVal.orgNature) {
 					this.orgNatureVal = true
 				}
-				if (this.formVal.stage == 0 || this.formVal.stage == 1) {
+				if (this.formVal.stage !== null) {
 					this.stageVal = true
 				}
 				if (this.formVal.reportsLimitation== '0') {
@@ -394,7 +392,6 @@
 					this.formVal.tenantName = res.data.tenantName
 				})
 				this.formVal.roleIds = this.formVal.roleId.replace(/,/g, "")
-				console.log(this.formVal,"this.formVal");
 				let data = {
 					pageNum: 1,
 					pageSize: 100
