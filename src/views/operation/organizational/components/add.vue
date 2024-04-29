@@ -46,9 +46,12 @@
 			<el-form label-width="200px" :model="formVal" ref="formVal1" :rules="rules">
 				<el-form-item prop="phonenumber" label="※登录手机号 : ">
 					<el-input class="_inputWidth" v-model="formVal.phonenumber" placeholder="请输入手机号" type="number" />
-
 				</el-form-item>
 				<div class="textStyle">登录手机号用于登录平台系统，请确认后续细操作</div>
+				<el-form-item prop="userName" label="※登录账号 : ">
+					<el-input class="_inputWidth" v-model="formVal.userName" placeholder="请输入登录账号" onkeyup="value=value.replace(/[^\x00-\xff]/g, '')" />
+				</el-form-item>
+				<div class="textStyle">登录账号也可用于登录平台系统，请确认后续细操作</div>
 				<el-form-item prop="nickName" label="※账号归属人 : ">
 					<el-input class="_inputWidth" v-model="formVal.nickName" placeholder="请输入账号归属人" />
 				</el-form-item>
@@ -117,12 +120,12 @@
 </template>
 
 <script>
-	import {
-		validateInputRegular,
-		validateSelectRegular,
-		validateTelNum,
-		validateContracrDate
-	} from "@/utils/reg.js"
+import {
+	validateInputRegular,
+	validateSelectRegular,
+	validateTelNum,
+	validateContracrDate, validateNickName
+} from "@/utils/reg.js"
 	import city from "@/assets/city/code.json"
 
 	import {
@@ -196,6 +199,7 @@
 				options: city,
 				isShow: false, //添加是否弹出
 				formVal: {
+					userName: "",
 					orgName: "",
 					orgNature: "",
 					areaCode: "",
@@ -281,6 +285,11 @@
 						validator: validateInputRegular,
 						trigger: 'blur',
 						regName: "账号前缀"
+					}],
+					userName: [{
+						required: true,
+						validator: validateNickName,
+						trigger: 'blur'
 					}],
 					nickName: [{
 						required: true,
@@ -415,7 +424,7 @@
 								this.formVal.areaCode = this.formVal.AreaCode.join("-")
 
 								this.formVal.user.nickName = this.formVal.nickName
-								this.formVal.user.userName = ""
+								this.formVal.user.userName = this.formVal.userName
 								this.formVal.user.phonenumber = this.formVal.phonenumber
 								let roleIds = []
 								roleIds.push(this.formVal.roleIds)

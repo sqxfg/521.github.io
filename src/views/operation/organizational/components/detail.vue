@@ -14,9 +14,7 @@
 					</span>
 				</el-descriptions-item>
 				<el-descriptions-item label="教育学制" v-if="formVal.orgNature==0&&formVal.educational">
-					<span v-for="item of educationalList">
-						<span v-if="formVal.educational==item.dictValue">{{item.dictLabel}}</span>
-					</span>
+					{{formVal.educational}}
 				</el-descriptions-item>
 				<el-descriptions-item label="单位地址">{{formVal.areaRegion}}</el-descriptions-item>
 				<el-descriptions-item label="详细地址">{{formVal.areaAddress}}</el-descriptions-item>
@@ -101,10 +99,10 @@
 				getData("org_stage").then(res => {
 					this.stageList = res.data
 				})
-				//学制
-				getData("org_educational").then(res => {
-					this.educationalList = res.data
-				})
+				// //学制
+				// getData("org_educational").then(res => {
+				// 	this.educationalList = res.data
+				// })
 				let data = {
 					pageNum: 1,
 					pageSize: 100

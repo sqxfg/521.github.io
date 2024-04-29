@@ -16,10 +16,10 @@
 		</div>
 		<div class="everyDiv">
 			<div class="_display">
-				<UniversalTitle :Title="'人员档案完善模板'"></UniversalTitle> <el-button style="margin: 0 0 10px 10px;"
+				<UniversalTitle :Title="'基本信息完善模板'"></UniversalTitle> <el-button style="margin: 0 0 10px 10px;"
 						type="primary" link @click="setUp('1')">设置</el-button>
 			</div>
-			<div class="text_style">用于完善人员档案，开启后您单位的所有人员可在小程序中进行档案完善。系统已给出人员类别对应完善的模板，您可以进行选择。</div>
+			<div class="text_style">用于完善基本信息，开启后您单位的所有人员可在小程序中进行档案完善。系统已给出人员类别对应完善的模板，您可以进行选择。</div>
 			<div style="display: flex;" class="text_style marginT30" v-if="temNameArr.length>0">
 				<div >当前模板有：</div>
 				<el-tooltip effect="dark" :content="temNameArr.toString()" placement="top-start">
