@@ -127,10 +127,12 @@ export function validateAnotherUserName(rule, value, callback) {
 export function validateNickName(rule, value, callback) {
 	let reg = /^(?![0-9]+$)[0-9A-Za-z]{6,}$/
 	if (!reg.test(value)) {
-		callback(new Error('用户名必须包含字母且大于6位数'));
+		callback(new Error('账号必须包含字母且大于6位数'));
 	}
-	if (value.length > 50) {
-		callback(new Error('已超出用户名最大限度'));
+	if (value === undefined) {
+		callback(new Error('账号不能为空'));
+	} else if (value.length > 50) {
+		callback(new Error('已超出账号最大长度'));
 	}
 	return callback();
 }

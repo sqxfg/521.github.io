@@ -4,29 +4,29 @@
 			<el-descriptions title="基本信息"></el-descriptions>
 			<el-form label-width="120px" :model="formVal" class="_addInputs" ref="formVal" :rules="rules">
 
-				<el-form-item prop="orgName" label="※单位名称 : ">
+				<el-form-item prop="orgName" label="单位名称 : ">
 					<el-input class="_inputWidth" v-model="formVal.orgName" placeholder="请输入单位名称" />
 				</el-form-item>
-				<el-form-item prop="orgNature" label="※单位性质 : ">
+				<el-form-item prop="orgNature" label="单位性质 : ">
 					<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="changeOrgNature"
 						class="_inputWidth">
 						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of natureList"
 							:key="index" />
 					</el-select>
 				</el-form-item>
-				<el-form-item prop="stage" label="※教育阶段 : " v-if="orgNatureVal">
+				<el-form-item prop="stage" label="教育阶段 : " v-if="orgNatureVal">
 					<el-select placeholder="请选择教育阶段" v-model="formVal.stage" @change="changeStage" class="_inputWidth">
 						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of stageList"
 							:key="index" />
 					</el-select>
 				</el-form-item>
-				<el-form-item prop="educational" label="※教育学制 : " v-if="stageVal">
+				<el-form-item prop="educational" label="教育学制 : " v-if="stageVal">
 					<el-select placeholder="请选择教育学制" v-model="formVal.educational" class="_inputWidth">
 						<el-option :label="item.label" :value="item.value"
 							v-for="(item,index) of educationalList" :key="index" />
 					</el-select>
 				</el-form-item>
-				<el-form-item prop="AreaCode" label="※单位地址 : ">
+				<el-form-item prop="AreaCode" label="单位地址 : ">
 					<el-cascader placeholder="请选择单位地址" v-model="formVal.AreaCode" :options="options" class="_inputWidth"
 						@change="handleChange">
 					</el-cascader>
@@ -44,18 +44,18 @@
 		<div>
 			<el-descriptions title="账号设置"></el-descriptions>
 			<el-form label-width="200px" :model="formVal" ref="formVal1" :rules="rules">
-				<el-form-item prop="phonenumber" label="※登录手机号 : ">
+				<el-form-item prop="phonenumber" label="登录手机号 : ">
 					<el-input class="_inputWidth" v-model="formVal.phonenumber" placeholder="请输入手机号" type="number" />
 				</el-form-item>
 				<div class="textStyle">登录手机号用于登录平台系统，请确认后续细操作</div>
-				<el-form-item prop="userName" label="※登录账号 : ">
+				<el-form-item prop="userName" label="登录账号 : ">
 					<el-input class="_inputWidth" v-model="formVal.userName" placeholder="请输入登录账号" onkeyup="value=value.replace(/[^\x00-\xff]/g, '')" />
 				</el-form-item>
 				<div class="textStyle">登录账号也可用于登录平台系统，请确认后续细操作</div>
-				<el-form-item prop="nickName" label="※账号归属人 : ">
+				<el-form-item prop="nickName" label="账号归属人 : ">
 					<el-input class="_inputWidth" v-model="formVal.nickName" placeholder="请输入账号归属人" />
 				</el-form-item>
-				<el-form-item prop="roleIds" label="※功能角色 : " label-width="200px">
+				<el-form-item prop="roleIds" label="功能角色 : " label-width="200px">
 					<el-select placeholder="请选择功能角色" v-model="formVal.roleIds" class="_inputWidth">
 						<el-option :label="item.roleName" :value="item.roleId" v-for="(item,index) of roleList"
 							:key="index" />
@@ -66,19 +66,19 @@
 						style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
 				</el-form-item>
 
-				<el-form-item prop="subordinateLevel" label="※允许创建下属体系 : " label-width="200px" v-if="showInput">
+				<el-form-item prop="subordinateLevel" label="允许创建下属体系 : " label-width="200px" v-if="showInput">
 					<el-select placeholder="请下属层级数量" v-model="formVal.subordinateLevel" class="_inputWidth">
 						<el-option :label="item" :value="item" v-for="(item,index) of quantityList" :key="index" />
 					</el-select>
 				</el-form-item>
 				<div class="textStyle" v-if="showInput">下属单位拥有和主账号同等权利的功能，所以看数据仅限于自己单位内部数据</div>
-				<el-form-item prop="subordinateNum" label="※允许创建下属个数 : " label-width="200px" v-if="showInput">
+				<el-form-item prop="subordinateNum" label="允许创建下属个数 : " label-width="200px" v-if="showInput">
 					<el-select placeholder="请下属个数" v-model="formVal.subordinateNum" class="_inputWidth">
 						<el-option :label="item" :value="item" v-for="(item,index) of quantityList" :key="index" />
 					</el-select>
 				</el-form-item>
 				<div class="textStyle" v-if="showInput">单位个数与系统无关，每增加一个单位其总数+1。</div>
-				<el-form-item prop="specification" label="※人员账号生成规则 : " label-width="200px">
+				<el-form-item prop="specification" label="人员账号生成规则 : " label-width="200px">
 					<el-select placeholder="请选择生成规则" v-model="formVal.specification" class="_inputWidth"
 						@change="changeRule">
 						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of ruleList"
@@ -86,7 +86,7 @@
 					</el-select>
 				</el-form-item>
 				<div class="textStyle">账号生成规则为：【SDDT+年月日+序列】例如：SDDT202305071</div>
-				<el-form-item prop="namePrefix" label="※人员账号前缀 : " v-if="showRuleInput">
+				<el-form-item prop="namePrefix" label="人员账号前缀 : " v-if="showRuleInput">
 					<el-input class="_inputWidth" v-model="formVal.namePrefix" placeholder="请输入人员账号前缀"
 						onkeyup="value=value.replace(/[^a-zA-Z]/g, '')" />
 				</el-form-item>
@@ -101,7 +101,7 @@
 						style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
 				</el-form-item> 
 				<div class="textStyle">学校产权报告需展示两份，后台存储一份，学生实时一份；其他单位产权这进行实时展示个体时的报告</div>-->
-				<el-form-item prop="ContracrDate" label="※合同期限 : " label-width="200px">
+				<el-form-item prop="ContracrDate" label="合同期限 : " label-width="200px">
 					<div>
 						<el-date-picker v-model="formVal.ContracrDate" type="daterange" range-separator="~"
 							class="_inputWidth" format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间"
