@@ -254,7 +254,7 @@
 					this.formList.forEach((item, index) => {
 						let data = {}
 						data.label = item.name
-						data.value = this.content.split("#")[index]
+						data.value = this.content.split("#")[index]=='null'?'未填写':this.content.split("#")[index]
 						arr.push(data)
 					})
 					this.temLabelList = arr

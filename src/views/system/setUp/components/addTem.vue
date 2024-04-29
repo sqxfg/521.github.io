@@ -12,7 +12,7 @@
 				<el-form-item prop="nickName" label="※请选择字段 : ">
 					以下所有字段引用字段库中的所有字段及分类。请在以下字段中选择此模板包含的字段信息
 				</el-form-item>
-				<el-checkbox-group v-model="formVal.fieldIds" class="_checkBox" >
+				<el-checkbox-group v-model="formVal.FieldIds" class="_checkBox" >
 					<el-checkbox :label="item.id" :name="item.name" v-for="item of tableList">{{item.name}}</el-checkbox>
 				</el-checkbox-group>
 			</el-form>
@@ -48,7 +48,7 @@
 					pageSize: 100,
 					temName:"",
 					orgId: getStorage("orgId"),
-					fieldIds:[],
+					FieldIds:[],
 				},
 				tableList:[],
 				rules: {
@@ -73,9 +73,8 @@
 						this.formVal = JSON.parse(JSON.stringify(this.row))
 						let arr=this.formVal.fieldIds.split("#")
 						arr=arr.filter(item=>item != "")
-						this.formVal.fieldIds=arr
+						this.formVal.FieldIds=arr
 					}
-				console.log(this.formVal,"this.formVal");
 				})
 			},
 			beforeClose() {
@@ -86,11 +85,11 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
-						if (this.formVal.fieldIds.length < 1) {
+						if (this.formVal.FieldIds.length < 1) {
 							this.$message.error('请选择字段!');
 							return false
 						}
-						this.formVal.fieldIds=this.formVal.fieldIds.join("#")
+						this.formVal.fieldIds=this.formVal.FieldIds.join("#")
 						if (this.type == 1) {
 							editTemplate(this.formVal).then(res => {
 								if (res.code == "200") {
@@ -123,7 +122,6 @@
 			cancel(formName) {
 				this.$refs[formName].resetFields();
 				this.$parent.showTem = false
-				this.isDisabled = false
 			},
 
 

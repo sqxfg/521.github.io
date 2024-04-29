@@ -44,7 +44,13 @@
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="80" />
 				<el-table-column prop="taskName" label="测评活动" show-overflow-tooltip />
-				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
+				<el-table-column prop="visTypeName" label="人员类型" show-overflow-tooltip >
+					<template #default="scope">
+							<div>
+								{{scope.row.visTypeName.length>0?scope.row.visTypeName.join(','):""}}
+							</div>
+						</template>
+					</el-table-column>
 				<el-table-column prop="taskRange" label="人员范围" show-overflow-tooltip />
 				<el-table-column prop="contactName" label="负责人" show-overflow-tooltip />
 				<el-table-column prop="scaleName" label="量表" show-overflow-tooltip />
@@ -286,13 +292,14 @@
 				});
 			},
 			goDetail(row) {
-				this.$router.push({
-					path: "teamReport",
-					query: {
-						taskId: row.taskId,
-						taskName: row.taskName
-					}
-				})
+				this.checkDetail=true
+				// this.$router.push({
+				// 	path: "teamReport",
+				// 	query: {
+				// 		taskId: row.taskId,
+				// 		taskName: row.taskName
+				// 	}
+				// })
 			},
 			NoUse(val) {
 				this.dialogVisible = true
@@ -318,6 +325,18 @@
 				this.loading = true
 				getTestTask(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
+					this.tableData.forEach(item=>{
+						item.visTypeName=[]
+						if(item.visType){
+							item.visType.split(",").forEach(p=>{
+								this.typeNameList.forEach(pp=>{
+									if(p==pp.typeValue){
+										item.visTypeName.push(pp.typeName)
+									}
+								})
+							})
+						}
+					})
 					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
@@ -326,6 +345,7 @@
 			},
 		},
 		mounted() {
+			this.getList()
 			let array = [{
 				key: 'apple',
 				value: 1
@@ -340,11 +360,9 @@
 				key,
 				value
 			}) => {
-				console.log(acc, key, value)
 				acc[key] = value; // 或者使用其他适当的值
 				return acc;
 			}, {});
-			this.getList()
 			let data = {
 				typeKey: "org_members",
 				pageNum: 1,

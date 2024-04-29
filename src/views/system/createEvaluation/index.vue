@@ -41,7 +41,7 @@
 
 				<el-button type="primary" link @click="lookScale">查看推荐量表</el-button>
 			</el-form-item>
-			
+
 			<el-form-item label="是否开启量表介绍 : ">
 				<el-switch v-model="formVal.isOpen"
 					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
@@ -53,15 +53,14 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="OrgIds" label="※选择下属单位 : " v-if="formVal.taskGroup=='1'">
-				
-				<el-cascader
-				    :options="orgTree"
-				    :props="{ checkStrictly: true,multiple: true, emitPath:false, value:'orgId',label:'orgName'}"
-				    clearable  placeholder="请选择下属单位" v-model="formVal.OrgIds"></el-cascader>
+
+				<el-cascader :options="orgTree"
+					:props="{ checkStrictly: true,multiple: true, emitPath:false, value:'orgId',label:'orgName'}"
+					clearable placeholder="请选择下属单位" v-model="formVal.OrgIds"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="VisType" label="※关联人员类型 : " v-if="formVal.taskGroup!='2' && formVal.taskType=='1' ">
-				<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable >
-					<el-option :label="item.typeName" :value="item.typeName" v-for="(item,index) of typeNameList"
+				<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable>
+					<el-option :label="item.typeName" :value="item.typeValue" v-for="(item,index) of typeNameList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
@@ -123,7 +122,7 @@
 					pageNum: 1,
 					pageSize: 1000,
 					taskType: "0",
-					isOpen:false,
+					isOpen: false,
 					taskName: "",
 					taskGroup: "0",
 					VisType: [],
@@ -247,7 +246,6 @@
 			},
 			// 创建测评
 			submitForm(formName) {
-				console.log(this.formVal.OrgIds);
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
 						if (this.formVal.contractPeriod) {
@@ -287,8 +285,11 @@
 							this.formVal.strIds = []
 							this.formVal.visitorIds = []
 						}
-
-
+						if (this.formVal.isOpen == true ) {
+							this.formVal.scaleIntroduce = '0'
+						}else{
+							this.formVal.scaleIntroduce = '1'
+						}
 
 						this.formVal.tenantName = getTenantName()
 						this.formVal.taskRange = this.checkboxListPersonStr.toString()
@@ -373,9 +374,9 @@
 		},
 
 		mounted() {
-			
-			let Data={
-				ancestors:localStorage.getItem("orgId")
+
+			let Data = {
+				ancestors: localStorage.getItem("orgId")
 			}
 			getOrganizational(Data).then(res => {
 				this.orgTree = res.data
