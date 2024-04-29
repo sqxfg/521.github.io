@@ -67,7 +67,9 @@
                   <el-checkbox v-model="checked0"></el-checkbox>
                   <p class="agreeText">
                     我已阅读并接收
-                    <span class="color-text">《道图心里用户服务协议》</span>、
+                    <span class="color-text" @click="handleUserAgrement"
+                      >《道图心里用户服务协议》</span
+                    >、
                     <span class="color-text">《道图心理用户隐私协议》</span>
                   </p>
                 </div>
@@ -319,7 +321,9 @@ const slide = (vfcStatu, slideInfo) => {
     });
   }
 };
-
+function handleUserAgrement() {
+  window.open("http://www.baidu.com");
+}
 function getCodeFun() {
   if (isPassing.value && loginFormMobile.value.phonenumber) {
     getMobileCode(loginFormMobile.value.phonenumber).then((res) => {

@@ -54,7 +54,7 @@
           :options="parentIdList"
           :props="{ checkStrictly: true, value: 'orgId', label: 'orgName' }"
           clearable
-          :disabled="isDisabled"
+          :disabled="isDisabled2"
           placeholder="请选择上级单位"
           v-model="formVal.ParentId"
         ></el-cascader>
@@ -64,7 +64,7 @@
           placeholder="请选择单位性质"
           v-model="formVal.orgNature"
           @change="changeOrgNature"
-          :disabled="isDisabled2"
+          :disabled="isDisabled"
         >
           <el-option
             :label="item.dictLabel"
