@@ -25,6 +25,7 @@
         <el-input
           class="_inputWidth"
           v-model="formVal.userName"
+          :disabled = isDisabled
           placeholder="请输入登录账号"
           onkeyup="value=value.replace(/[^\x00-\xff]/g, '')"
         />

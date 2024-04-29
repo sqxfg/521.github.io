@@ -46,9 +46,11 @@
 			<el-form label-width="200px" :model="formVal" ref="formVal1" :rules="rules">
 				<el-form-item prop="phonenumber" label="※登录手机号 : ">
 					<el-input class="_inputWidth" v-model="formVal.phonenumber" placeholder="请输入手机号" type="number" />
-
 				</el-form-item>
 				<div class="textStyle">登录手机号用于登录平台系统，请确认后续细操作</div>
+        <el-form-item prop="userName" label="登录账号 : ">
+          <el-input class="_inputWidth" v-model="formVal.userName" disabled />
+        </el-form-item>
 				<el-form-item prop="nickName" label="※账号归属人 : ">
 					<el-input class="_inputWidth" v-model="formVal.nickName" placeholder="请输入账号归属人" />
 				</el-form-item>

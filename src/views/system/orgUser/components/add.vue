@@ -6,27 +6,29 @@
 			<span class="_title">{{!type?'添加用户':'编辑用户'}}</span>
 		</template>
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-			<el-form-item prop="phonenumber" label="※手机号 : ">
-				<el-input v-model="formVal.phonenumber" oninput="value=value.replace(/[^\d]/g,'')" placeholder="请输入手机号"
-					class="_input" />
+			<el-form-item prop="phonenumber" label="手机号 : ">
+				<el-input v-model="formVal.phonenumber" oninput="value=value.replace(/[^\d]/g,'')" placeholder="请输入手机号"	class="_input" />
 			</el-form-item>
-			<el-form-item prop="nickName" label="※姓名 : ">
+			<el-form-item v-if="!type" prop="userName" label="登录账号 : ">
+				<el-input class="_input" v-model="formVal.userName" placeholder="请输入登录账号" onkeyup="value=value.replace(/[^\x00-\xff]/g, '')" />
+			</el-form-item>
+			<el-form-item prop="nickName" label="姓名 : ">
 				<el-input v-model="formVal.nickName" placeholder="请输入姓名" class="_input" />
 			</el-form-item>
 
-			<el-form-item prop="RoleIds" label="※分配角色 : ">
+			<el-form-item prop="RoleIds" label="分配角色 : ">
 				<el-select placeholder="请选择分配的角色" v-model="formVal.RoleIds" @change="changeRole" multiple>
 					<el-option :label="item.roleName" :value="item.roleId" v-for="(item,index) of rowsList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 			<!-- 等同院系年级班级 -->
-			<el-form-item prop="postIds" label="※分配数据权限 : ">
+			<el-form-item prop="postIds" label="分配数据权限 : ">
 
 				<el-tree :data="tableData" show-checkbox node-key="strId" ref="tree" :default-checked-keys="roleMenuId">
 				</el-tree>
 			</el-form-item>
-			<el-form-item prop="attendantId" label="※坐席工号 : " v-if="isAttendantId">
+			<el-form-item prop="attendantId" label="坐席工号 : " v-if="isAttendantId">
 				<el-input v-model="formVal.attendantId" placeholder="请输入坐席工号" class="_input" />
 			</el-form-item>
 
@@ -58,7 +60,7 @@
 		validateRole,
 		validateJobNumber,
 		validateCounselorIntroduce,
-		validateDataPower
+		validateDataPower, validateNickName
 	} from "@/utils/reg.js"
 	
 	import {
@@ -80,6 +82,7 @@
 				isShow: false, //添加是否弹出
 				roleMenuId: [],
 				formVal: {
+					userName: "",
 					phonenumber: "",
 					nickName: "",
 					RoleIds: [],
@@ -95,6 +98,11 @@
 						validator: validateUserName,
 						trigger: 'blur',
 						name: "名字"
+					}],
+					userName: [{
+						required: true,
+						validator: validateNickName,
+						trigger: 'blur'
 					}],
 					phonenumber: [{
 						required: true,
@@ -197,7 +205,6 @@
 						}
 						this.formVal.postIds = checkedKeys
 						this.formVal.orgId = getStorage("orgId")
-						this.formVal.userName = this.formVal.phonenumber
 						if (this.formVal.roleIds.length == 0) {
 							this.formVal.roleIds = this.formVal.RoleIds
 						}

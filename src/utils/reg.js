@@ -125,14 +125,14 @@ export function validateAnotherUserName(rule, value, callback) {
 }
 // //用户名
 export function validateNickName(rule, value, callback) {
-	let reg = /^(?![0-9]+$)[0-9A-Za-z]{6,}$/
-	if (!reg.test(value)) {
-		callback(new Error('账号必须包含字母且大于6位数'));
-	}
-	if (value === undefined) {
+	if (value === undefined || value === '') {
 		callback(new Error('账号不能为空'));
 	} else if (value.length > 50) {
 		callback(new Error('已超出账号最大长度'));
+	}
+	let reg = /^(?![0-9]+$)[0-9A-Za-z]{6,}$/
+	if (!reg.test(value)) {
+		callback(new Error('账号必须包含字母且大于6位数'));
 	}
 	return callback();
 }
