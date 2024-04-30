@@ -1,6 +1,6 @@
 <template>
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="团体报告" direction="rtl" size="100%"
-		@closed="beforeClose" class="_bodyContent">
+		@closed="beforeClose" class="_bodyContent" @open="open">
 		<div style="display: flex;">
 			<div class="_tree">
 				<el-input v-model="queryParams.orgName" placeholder="请输入组织名称" class="_input" @input="searchVal" />
@@ -70,6 +70,9 @@
 		props: ["checkDetail"],
 
 		methods: {
+			open(){
+				this.getList()
+			},
 			lookReport() {
 				this.$router.push({
 					path: "teamReport",
@@ -115,7 +118,7 @@
 			}
 		},
 		mounted() {
-			this.getList()
+			
 
 		}
 	}

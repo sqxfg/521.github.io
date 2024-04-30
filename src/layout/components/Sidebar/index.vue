@@ -107,7 +107,6 @@
 	})
 	showLeader.value=getMenuStatus('MenuStatus')
 	watchEffect(() => {
-		console.log(sidebarSo.value.opened,"ccccc")
 		if(!sidebarSo.value.opened){
 			pageSidebarRouters.value=JSON.parse(getMenuRoute("menuRoute"))//sidebarSo.value.MenuRoute;
 			showLeader.value=getMenuStatus('MenuStatus')//localStorage.getItem("MenuStatus")

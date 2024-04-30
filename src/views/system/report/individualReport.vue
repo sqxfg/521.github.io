@@ -280,7 +280,6 @@
 				this.$router.go(-1)
 			},
 			getReport() {
-				console.log("个体");
 				let data = {
 					taskId: this.taskId,
 					tenantName: getTenantName(),
@@ -398,7 +397,8 @@
 				let data = {
 					scaleId: this.$route.query.scaleId,
 					tenantName: getTenantName(),
-					visitorId: this.$route.query.visitorId
+					visitorId: this.$route.query.visitorId,
+					id:this.$route.query.id
 				}
 				getWebSelfData(data).then(res => {
 					if (res.code == 200) {
@@ -490,7 +490,7 @@
 							value: this.templates.age+"岁"
 						}, {
 							label: "组织 :",
-							value: this.templates.strName
+							value: this.templates.strName.slice(0, -1)
 						}, {
 							label: "性别 :",
 							value: this.templates.sex

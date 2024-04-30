@@ -61,6 +61,9 @@
 				<el-form-item label="提示说明:" label-width="90" prop="reminder">
 					<el-input v-model="addform.reminder" placeholder="请输入字段名称" />
 				</el-form-item>
+				<el-form-item label="对应字段名:" label-width="90" prop="labelName" required v-hasPermi="['system:fields:showInput']">
+					<el-input v-model="addform.labelName" placeholder="请输入字段名称" />
+				</el-form-item>
 				<div v-if="addform.types=='radio'||addform.types=='checkbox'">
 					<el-form-item v-for="(item,index) in optionArr" label="选择项:" label-width="90" prop="content">
 						<el-input style="width:calc(100% - 50px);" v-model="item.content"
@@ -138,7 +141,7 @@
 		pageNum: 1,
 		pageSize: 10,
 		name: undefined,
-		enter:1
+		enter: 1
 	})
 	const value0 = ref('')
 	const value1 = ref([])
@@ -158,6 +161,7 @@
 		name: undefined,
 		types: undefined,
 		reminder: undefined,
+		labelName: undefined,
 		required: undefined
 	})
 	const rules = {
@@ -169,6 +173,11 @@
 		types: [{
 			required: true,
 			message: "引用控件不能为空",
+			trigger: "blur"
+		}],
+		labelName: [{
+			required: true,
+			message: "字段名称不能为空",
 			trigger: "blur"
 		}]
 	}
@@ -207,7 +216,7 @@
 		getList();
 	}
 	const addFun = () => {
-		title.value="添加字段库"
+		title.value = "添加字段库"
 		reset()
 		open.value = true;
 	}
@@ -311,6 +320,7 @@
 			name: undefined,
 			types: undefined,
 			reminder: undefined,
+			labelName: undefined,
 			required: undefined
 		};
 		rowId.value = '';

@@ -21,11 +21,12 @@
       :rules="rules"
     >
       <UniversalTitle :Title="'账号信息'"></UniversalTitle>
-      <el-form-item prop="userName" label="※用户名 : ">
+      <el-form-item prop="userName" label="登录账号 : ">
         <el-input
           class="_inputWidth"
           v-model="formVal.userName"
-          placeholder="请输入用户名"
+          :disabled = isDisabled
+          placeholder="请输入登录账号"
           onkeyup="value=value.replace(/[^\x00-\xff]/g, '')"
         />
       </el-form-item>
@@ -38,7 +39,7 @@
           maxlength="50"
         />
       </el-form-item>
-      <el-form-item prop="phonenumber" label="※手机号 : ">
+      <el-form-item prop="phonenumber" label="手机号 : ">
         <el-input
           class="_inputWidth"
           v-model="formVal.phonenumber"
@@ -49,7 +50,7 @@
         </div>
       </el-form-item>
       <UniversalTitle :Title="'单位信息'"></UniversalTitle>
-      <el-form-item prop="ParentId" label="※上级单位 : ">
+      <el-form-item prop="ParentId" label="上级单位 : ">
         <el-cascader
           :options="parentIdList"
           :props="{ checkStrictly: true, value: 'orgId', label: 'orgName' }"
@@ -59,7 +60,7 @@
           v-model="formVal.ParentId"
         ></el-cascader>
       </el-form-item>
-      <el-form-item prop="orgNature" label="※单位性质 : ">
+      <el-form-item prop="orgNature" label="单位性质 : ">
         <el-select
           placeholder="请选择单位性质"
           v-model="formVal.orgNature"
@@ -74,7 +75,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item prop="stage" label="※教育阶段 : " v-if="orgNatureVal">
+      <el-form-item prop="stage" label="教育阶段 : " v-if="orgNatureVal">
         <el-select
           placeholder="请选择教育阶段"
           v-model="formVal.stage"
@@ -89,7 +90,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item prop="educational" label="※教育学制 : " v-if="stageVal">
+      <el-form-item prop="educational" label="教育学制 : " v-if="stageVal">
         <el-select
           placeholder="请选择教育学制"
           v-model="formVal.educational"
@@ -103,14 +104,14 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item prop="orgName" label="※单位名称 : ">
+      <el-form-item prop="orgName" label="单位名称 : ">
         <el-input
           class="_inputWidth"
           v-model="formVal.orgName"
           placeholder="请输入单位名称"
         />
       </el-form-item>
-      <el-form-item prop="AreaCode" label="※单位地址 : ">
+      <el-form-item prop="AreaCode" label="单位地址 : ">
         <el-cascader
           placeholder="请选择单位地址"
           v-model="formVal.AreaCode"
@@ -138,7 +139,7 @@
           maxlength="50"
         />
       </el-form-item>
-      <el-form-item prop="ContracrDate" label="※合同期限 : ">
+      <el-form-item prop="ContracrDate" label="合同期限 : ">
         <div style="width: 250px">
           <el-date-picker
             v-model="formVal.ContracrDate"
