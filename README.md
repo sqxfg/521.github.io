@@ -24,7 +24,7 @@ git push -uf origin main
 
 - [ ] [Set up project integrations](http://192.168.10.167:9000/yanfa/daotu-cloud-vue3/-/settings/integrations)
 
-##测试地址访问
+## 测试地址访问
 -公司内网访问
 需要配置hosts文件完成本地dns映射
 windows路径:C:\Windows\System32\drivers\etc
@@ -41,3 +41,9 @@ ipconfig /flushdns
 ##小程序访问
 后端接口地址http://test.psyoa.cn/
 注意小程序需要用流量访问,公司内网访问会出现接口异常502
+
+## 2024.4.30更新
+因为小程序需要外网访问,现在不需要设置本地dns解析也可以直接访问测试环境地址
+``
+浏览器访问地址:http://test.psyoa.cn/
+``
