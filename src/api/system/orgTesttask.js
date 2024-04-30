@@ -1,6 +1,13 @@
 import request from '@/utils/request'
 
-
+//获取模板列表
+export function getTemInfo(query) {
+	return request({
+		url: '/testtask/info/list',
+		method: 'get',
+		params: query
+	})
+}
 // 添加T报告(团测)
 export function getWebInspectDatat_T(data) {
 	return request({

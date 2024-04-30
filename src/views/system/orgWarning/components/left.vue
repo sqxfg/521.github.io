@@ -134,7 +134,8 @@
 						taskId: row.taskId,
 						taskStatus: row.taskStatus,
 						taskParent: row.taskParent,
-						taskType:row.taskType
+						taskType:row.taskType,
+						templateId:row.templateId
 					}
 				});
 			},

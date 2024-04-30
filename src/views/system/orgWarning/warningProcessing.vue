@@ -186,7 +186,8 @@
 					query: {
 						taskId: this.taskObj.taskId,
 						visitorId: this.taskObj.visId,
-						scaleId: ""
+						scaleId: "",
+						templateId:this.$route.query.templateId
 					}
 				})
 			},

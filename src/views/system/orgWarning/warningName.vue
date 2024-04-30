@@ -121,8 +121,8 @@
 					<template #default="scope">
 						<div style="display: flex;">
 							<div style="display: flex; flex-direction: column; margin-right: 12px;">
-								<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
-									<el-button size="small" type="primary" link @click="lookReport(scope.row)">
+								<div class="border_t spanRowView" v-for="(item,index) of scope.row.orgTaskReportList">
+									<el-button size="small" type="primary" link @click="lookReport(scope.row,index)">
 										查看报告
 									</el-button>
 								</div>
@@ -130,7 +130,7 @@
 							<el-button size="small" type="primary" link @click="goWarningProcessing('0',scope.row)">
 								预警处理
 							</el-button>
-							<el-button size="small" type="primary" link @click="goWarningProcessing('1')" v-if="scope.row.referStatus==1">
+							<el-button size="small" type="primary" link @click="goWarningProcessing('1',scope.row)" v-if="scope.row.referStatus==1">
 								查看干预记录
 							</el-button>
 						</div>
@@ -189,13 +189,14 @@
 		},
 		methods: {
 			lookReport(row, index) {
-				// let scaleId=row.orgTaskReportList[index].scaleId
+				let scaleId=row.orgTaskReportList[index].scaleId
 				this.$router.push({
 					path: "individualReport",
 					query: {
 						taskId: row.taskId,
 						visitorId: row.visId,
-						scaleId: ""
+						scaleId: "",
+						templateId:this.$route.query.templateId
 					}
 				})
 			},
@@ -247,7 +248,8 @@
 							type: type,
 							interveneStatus: row.interveneStatus,
 							visId: row.visId,
-							taskId: row.id
+							taskId: row.id,
+							templateId:this.$route.query.templateId
 						}
 					});
 				}
@@ -321,8 +323,7 @@
 					return false
 
 				}
-				if ((this.taskStatus == '2' || this.taskStatus == '4') && this.taskParent == null && res.row
-					.length != 2) {
+				if ((this.taskStatus == '2' || this.taskStatus == '4') && this.taskParent == null ) {
 					this.isDisabled = false
 				} else {
 					this.isDisabled = true

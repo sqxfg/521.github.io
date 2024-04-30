@@ -44,13 +44,13 @@
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="80" />
 				<el-table-column prop="taskName" label="测评活动" show-overflow-tooltip />
-				<el-table-column prop="visTypeName" label="人员类型" show-overflow-tooltip >
+				<el-table-column prop="visTypeName" label="人员类型" show-overflow-tooltip>
 					<template #default="scope">
-							<div>
-								{{scope.row.visTypeName.length>0?scope.row.visTypeName.join(','):""}}
-							</div>
-						</template>
-					</el-table-column>
+						<div>
+							{{scope.row.visTypeName.length>0?scope.row.visTypeName.join(','):""}}
+						</div>
+					</template>
+				</el-table-column>
 				<el-table-column prop="taskRange" label="人员范围" show-overflow-tooltip />
 				<el-table-column prop="contactName" label="负责人" show-overflow-tooltip />
 				<el-table-column prop="scaleName" label="量表" show-overflow-tooltip />
@@ -200,12 +200,12 @@
 			EvaluationInformation
 		},
 		methods: {
-			testAnalyse(row){
+			testAnalyse(row) {
 				this.$router.push({
 					path: "THistory",
-					query:{
-						taskId:row.taskId,
-						scaleDateList:JSON.stringify(row.scaleDateList)
+					query: {
+						taskId: row.taskId,
+						scaleDateList: JSON.stringify(row.scaleDateList)
 					}
 				});
 			},
@@ -292,7 +292,7 @@
 				});
 			},
 			goDetail(row) {
-				this.checkDetail=true
+				this.checkDetail = true
 				// this.$router.push({
 				// 	path: "teamReport",
 				// 	query: {
@@ -325,12 +325,12 @@
 				this.loading = true
 				getTestTask(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
-					this.tableData.forEach(item=>{
-						item.visTypeName=[]
-						if(item.visType){
-							item.visType.split(",").forEach(p=>{
-								this.typeNameList.forEach(pp=>{
-									if(p==pp.typeValue){
+					this.tableData.forEach(item => {
+						item.visTypeName = []
+						if (item.visType) {
+							item.visType.split(",").forEach(p => {
+								this.typeNameList.forEach(pp => {
+									if (p == pp.typeValue) {
 										item.visTypeName.push(pp.typeName)
 									}
 								})

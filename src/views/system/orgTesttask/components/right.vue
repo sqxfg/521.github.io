@@ -272,7 +272,8 @@
 					path: "individualReport",
 					query: {
 						taskId: row.taskId,
-						visitorId: row.orgTaskTester[0].visId
+						visitorId: row.orgTaskTester[0].visId,
+						templateId:row.templateId
 					}
 				})
 			},

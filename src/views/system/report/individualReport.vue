@@ -1,20 +1,27 @@
 <template>
 	<div class="allContent">
-		
+
 		<div class="_content">
 			<div class="_top">
 				<div class="scaleTitle">
 					{{templates.visitorName}} 的个体报告
 				</div>
 				<el-form class="_form information " label-position="left" v-if="informationArr.length>0">
+					<el-form-item prop="userName" :label="item.key  " v-for="item of formVal" class="form_item_content">
+						<div class="item_content">
+							{{item.val}}
+						</div>
+					</el-form-item>
 					<el-form-item prop="userName" :label="item.label  " v-for="item of informationArr"
 						class="form_item_content">
 						<div class="item_content">
 							{{item.value}}
 						</div>
 					</el-form-item>
-					
+
 				</el-form>
+
+
 				<el-form class="_form information " label-position="left" v-if="informationArr2.length>0">
 					<el-form-item prop="userName" :label="item.label  " v-for="item of informationArr2"
 						class="form_item_content">
@@ -125,8 +132,7 @@
 					</div>
 					<div>
 						<el-table :data="item.factorAnswer" style="width: 100%; margin-bottom: 20px" row-key="orgId"
-							border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
-							>
+							border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 							<el-table-column prop="factorName" label="分类" show-overflow-tooltip />
 							<el-table-column prop="topicNumber" label="题号" show-overflow-tooltip>
 								<template #default="scope">
@@ -234,7 +240,8 @@
 <script>
 	import {
 		getWebSeparateData,
-		getWebSelfData
+		getWebSelfData,
+		getTemInfo
 	} from "@/api/system/orgTesttask";
 	import {
 		getTenantName
@@ -262,11 +269,31 @@
 				templates: "",
 				showDialog: false,
 				factorNameArr: [],
-
+				templateId: "",
+				formVal: ""
 			}
 		},
 		methods: {
-			
+			getTemDetaill() {
+				let obj = {
+					temId: this.templateId,
+					perId: this.$route.query.visitorId,
+					tenantName: getTenantName()
+				};
+				getTemInfo(obj).then((res) => {
+					let detail = res.rows[0].fieldName.slice(0, -1).split("#")
+					let content = res.rows[0].content.split("#")
+					let arr = []
+					detail.forEach((item, index) => {
+						let data = {}
+						data.key = item + " : "
+						data.val = content[index]
+						arr.push(data)
+					})
+					this.formVal = arr
+					console.log(this.formVal, "this.formVal");
+				});
+			},
 			exportsReport() {
 				console.log(this.reportTemplate, "？？");
 			},
@@ -284,7 +311,7 @@
 					taskId: this.taskId,
 					tenantName: getTenantName(),
 					visitorId: this.$route.query.visitorId,
-					scaleId:this.$route.query.scaleId
+					scaleId: this.$route.query.scaleId
 				}
 				getWebSeparateData(data).then(res => {
 
@@ -360,20 +387,11 @@
 
 
 					})
-
-
-					
 					console.log(this.scaleData, "this.scaleData);");
 					this.templates = res.templates
 					this.informationArr = [{
 						label: "测评负责人 :",
 						value: this.templates.contactName
-					}, {
-						label: "组织 :",
-						value: this.templates.strName
-					}, {
-						label: "姓名 :",
-						value: this.templates.visitorName
 					}, {
 						label: "测评用时 :",
 						value: this.templates.testTime + "秒"
@@ -384,21 +402,18 @@
 						label: "测评时间 :",
 						value: this.templates.taskStartAndEndTime
 					}, {
-						label: "性别 :",
-						value: this.templates.sex
-					}, {
 						label: "报告生成时间 :",
 						value: this.templates.taskCreateTime
 					}]
 				})
 			},
 			getSelfReport(scaleId, visitorId) {
-				console.log("自主");
+
 				let data = {
 					scaleId: this.$route.query.scaleId,
 					tenantName: getTenantName(),
 					visitorId: this.$route.query.visitorId,
-					id:this.$route.query.id
+					id: this.$route.query.id
 				}
 				getWebSelfData(data).then(res => {
 					if (res.code == 200) {
@@ -406,18 +421,18 @@
 						this.factorData = res.factorData
 						this.factorAnalysis = res.factorAnalysis
 						this.factorAnswer = res.factorAnswer
-						
+
 						this.scaleData.forEach(item => {
 							let factorDataArr = []
 							let factorAnalysisArr = []
 							let factorAnswerArr = []
 							this.factorData.forEach(p => {
-			
+
 								let scoreOrange, scoreRed, scoreYellow = "";
 								if (p.scoreOrange) scoreOrange = p.scoreOrange.match(/\d+/g)
 								if (p.scoreRed) scoreRed = p.scoreRed.match(/\d+/g)
 								if (p.scoreYellow) scoreYellow = p.scoreYellow.match(/\d+/g)
-			
+
 								if (scoreYellow && (p.factorScore >= Number(scoreYellow[0]) && p
 										.factorScore <= Number(
 											scoreYellow[1]))) {
@@ -445,7 +460,7 @@
 									factorDataArr.push(p)
 								}
 							})
-			
+
 							this.factorAnalysis.forEach(p1 => {
 								if (p1.scaleId == item.scaleId) {
 									factorAnalysisArr.push(p1)
@@ -462,19 +477,23 @@
 								if (p2.scaleId == item.scaleId) {
 									// 合并三个数组为一个数组
 									let combined = p2.topicNumber.map((num, index) => {
-									  return { answer: p2.answer[index], topic: p2.topic[index], topicNumber: num };
+										return {
+											answer: p2.answer[index],
+											topic: p2.topic[index],
+											topicNumber: num
+										};
 									});
-									
+
 									// 根据topicNumber进行排序
 									combined.sort((a, b) => a.topicNumber - b.topicNumber);
-									
+
 									// 将排序后的数组拆分回原来的三个数组
 									p2.answer = combined.map(el => el.answer);
 									p2.topic = combined.map(el => el.topic);
 									p2.topicNumber = combined.map(el => el.topicNumber);
 									factorAnswerArr.push(p2)
 								}
-			
+
 							})
 							item.factorData = factorDataArr
 							item.factorAnswer = factorAnswerArr
@@ -487,7 +506,7 @@
 							value: this.templates.visitorName
 						}, {
 							label: "年龄  :",
-							value: this.templates.age+"岁"
+							value: this.templates.age + "岁"
 						}, {
 							label: "组织 :",
 							value: this.templates.strName.slice(0, -1)
@@ -506,16 +525,18 @@
 								p.scaleWarnLevelName = "重度"
 							}
 						})
-					} 
+					}
 				})
 			},
 		},
 		mounted() {
+
+			this.templateId = this.$route.query.templateId
 			this.taskId = this.$route.query.taskId
 			this.scaleId = this.$route.query.scaleId
-			console.log(this.taskId,this.scaleId,"@@");
 			if (this.taskId != null) {
 				this.getReport()
+				this.getTemDetaill()
 			} else {
 				this.getSelfReport()
 			}
@@ -711,7 +732,6 @@
 
 	.information {
 		width: 585px;
-		height: 200px;
 		font-size: 14px;
 		border-radius: 10px;
 		border: 1px dashed #fff;
@@ -725,7 +745,6 @@
 
 	._top {
 		width: 100%;
-		height: 280px;
 		background-image: url("@/assets/images/bgImage/reportBG.png");
 		background-size: 100% 100%;
 		padding: 20px;

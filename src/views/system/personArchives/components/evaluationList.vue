@@ -6,14 +6,14 @@
 				width="100" />
 			<el-table-column prop="taskName" label="测评名称" show-overflow-tooltip>
 				<template #default="scope">
-					<div>
-						{{scope.row.orgTesttask.taskName?scope.row.orgTesttask.taskName:'个体测评'}}
+					<div >
+						{{scope.row.orgTesttask?scope.row.orgTesttask.taskName:'个体测评'}}
 					</div>
 				</template>
 			</el-table-column>
 			<el-table-column prop="visitorName" label="测评时间" show-overflow-tooltip width="300">
 				<template #default="scope">
-					<div>
+					<div v-if="scope.row.orgTesttask">
 						{{scope.row.orgTesttask.dateStart}}-{{scope.row.orgTesttask.dateEnd}}
 					</div>
 				</template>
@@ -33,32 +33,37 @@
 			</el-table-column>
 			<el-table-column prop="interveneNum" label="干预次数" show-overflow-tooltip />
 			<el-table-column prop="scaleName" label="量表" show-overflow-tooltip>
-				<template #default="scope">
-					<div class="border_t spanRowView" v-for="item of scope.row.orgTesttask.scaleName">
-						{{item}}
+				<template #default="scope" >
+					<div >
+						<div class="border_t spanRowView" v-for="item of scope.row.scaleName">
+							{{item}}
+						</div>
 					</div>
+					
 				</template>
 			</el-table-column>
 
 			<el-table-column prop="warnLevel" label="预警状态" show-overflow-tooltip>
 				<template #default="scope">
-					<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
-						<div v-if="item.warnLevel==0">
-							正常
+					<div v-if="scope.row.orgTaskReportList">
+						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+							<div v-if="item.warnLevel==0">
+								正常
+							</div>
+							<div v-else-if="item.warnLevel==1">
+								轻度
+							</div>
+							<div v-else-if="item.warnLevel==2">
+								中度
+							</div>
+							<div v-else-if="item.warnLevel==3">
+								重度
+							</div>
 						</div>
-						<div v-else-if="item.warnLevel==1">
-							轻度
+						<div class="border_t spanRowView"
+							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
+							暂无
 						</div>
-						<div v-else-if="item.warnLevel==2">
-							中度
-						</div>
-						<div v-else-if="item.warnLevel==3">
-							重度
-						</div>
-					</div>
-					<div class="border_t spanRowView"
-						v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
-						暂无
 					</div>
 				</template>
 			</el-table-column>
@@ -71,7 +76,7 @@
 						</el-button>
 					</div>
 					<div class="border_t spanRowView"
-						v-for="item of scope.row.scaleName.split(',').length-scope.row.orgTaskReportList.length">
+						v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
 						<el-button size="small" type="primary" link disabled>
 							报告详情
 						</el-button>
@@ -119,7 +124,8 @@
 					query: {
 						taskId: e.taskId,
 						visitorId: e.visId,
-						scaleId:scaleId
+						scaleId:scaleId,
+						templateId:e.orgTesttask.templateId
 					}
 				})
 				// 查看报告
@@ -130,7 +136,7 @@
 				getTaskTesterList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.tableData.forEach(item => {
-						item.orgTesttask.scaleName = item.orgTesttask.scaleName.split(",")
+						item.scaleName = item.scaleName.split(",")
 					})
 					this.total = res.total
 				})

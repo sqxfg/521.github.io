@@ -251,7 +251,8 @@
 					query: {
 						taskId: row.taskId,
 						visitorId: row.visId,
-						scaleId: row.scaleId
+						scaleId: row.scaleId,
+						templateId:row.orgTesttask.templateId
 					}
 				})
 			},
