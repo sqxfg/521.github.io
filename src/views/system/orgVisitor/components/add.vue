@@ -17,7 +17,7 @@
       ref="formVal"
       :rules="rules"
     >
-      <el-form-item prop="visitorName" label="※姓名 : ">
+      <el-form-item prop="visitorName" label="姓名 : ">
         <el-input
           v-model="formVal.visitorName"
           placeholder="请输入姓名"
@@ -25,7 +25,7 @@
           :readonly="isRead"
         />
       </el-form-item>
-      <el-form-item prop="phonenumber" label="手机号 : ">
+      <el-form-item prop="phonenumber" label="手机号 : " v-if="specification === '2' ">
         <el-input
           :disabled="this.type == 1"
           v-model="formVal.phonenumber"
@@ -35,7 +35,7 @@
           :readonly="isRead"
         />
       </el-form-item>
-      <el-form-item prop="identity" label="身份证号 : ">
+      <el-form-item prop="identity" label="身份证号 : " v-if="specification === '3' ">
         <el-input
           v-model="formVal.identity"
           placeholder="请输入身份证号"
@@ -47,7 +47,7 @@
       <el-form-item
         prop="nickName"
         label="人员账号 : "
-        v-if="specification === '4'"
+        v-if="specification === '4' || specification === '5' "
       >
         <el-input
           v-model="formVal.nickName"
@@ -57,7 +57,7 @@
           :readonly="isRead"
         />
       </el-form-item>
-      <el-form-item prop="sex" label="※性别 : ">
+      <el-form-item prop="sex" label="性别 : ">
         <el-select
           placeholder="请选择性别"
           v-model="formVal.sex"
@@ -124,7 +124,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item prop="StrId" label="※所属组织 : ">
+      <el-form-item prop="StrId" label="所属组织 : ">
         <el-cascader
           :options="treeList"
           :props="{ value: 'strId', label: 'strName', checkStrictly: 'true' }"
@@ -218,14 +218,14 @@ export default {
         ],
         phonenumber: [
           {
-            required: false,
+            required: true,
             validator: validateTelNum,
             trigger: "blur",
           },
         ],
         identity: [
           {
-            required: false,
+            required: true,
             validator: validateIdNumber,
             trigger: "blur",
           },

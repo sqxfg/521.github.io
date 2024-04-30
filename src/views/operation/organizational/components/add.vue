@@ -85,7 +85,7 @@
 							:key="index" />
 					</el-select>
 				</el-form-item>
-				<div class="textStyle">账号生成规则为：【SDDT+年月日+序列】例如：SDDT202305071</div>
+<!--				<div class="textStyle">账号生成规则为：【SDDT+年月日+序列】例如：SDDT202305071</div>-->
 				<el-form-item prop="namePrefix" label="人员账号前缀 : " v-if="showRuleInput">
 					<el-input class="_inputWidth" v-model="formVal.namePrefix" placeholder="请输入人员账号前缀"
 						onkeyup="value=value.replace(/[^a-zA-Z]/g, '')" />
@@ -321,7 +321,7 @@ import {
 
 		methods: {
 			changeRule(e) {
-				if (e == 1 || e == 0) {
+				if (e == 1 || e == 0 || e == 5) {
 					this.showRuleInput = true
 				} else {
 					this.showRuleInput = false
