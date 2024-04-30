@@ -46,10 +46,10 @@
 				</el-select>
 				<!-- <div>当前负责人未关联管理员角色，请及时关联对应账号角色</div> -->
 			</el-form-item>
-			<el-form-item prop="upgrade" label="是否跟随平台进行升级 : " v-if="orgNature=='0'">
-				<el-switch v-model="formVal.upgrade"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
-			</el-form-item>
+<!--			<el-form-item prop="upgrade" label="是否跟随平台进行升级 : " v-if="orgNature=='0'">-->
+<!--				<el-switch v-model="formVal.upgrade"-->
+<!--					style="&#45;&#45;el-switch-on-color: #13ce66; &#45;&#45;el-switch-off-color: #ff4949" />-->
+<!--			</el-form-item>-->
 		</el-form>
 
 		<el-form-item>
