@@ -224,7 +224,6 @@
 	const roleData = ref({})
 
 	function firstFun(e) {
-		console.log(e,"ererrrrr")
 		roleData.value = {
 			orgId: getStorage("orgId"),
 			roleId: getStorage("roleId"),
@@ -237,7 +236,7 @@
 			return false
 		}
 		if(e.name=="homePage"){
-			roleData.value.menuId='';
+			roleData.value.menuId='SY';
 			removeStorage("menuId")
 		}
 		usePermissionStore().getRoutersParamFun(roleData.value)
