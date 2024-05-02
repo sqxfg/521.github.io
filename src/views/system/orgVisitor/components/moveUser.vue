@@ -1,5 +1,6 @@
 <template>
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose" @open="openDrawer">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
+		@open="openDrawer">
 		<template #header>
 			<span class="_title">人员转移</span>
 		</template>
@@ -8,12 +9,12 @@
 				<el-cascader :options="treeList" :props="{ value:'strId',label:'strName',checkStrictly:'true'}"
 					clearable disabled placeholder="请选择所属组织" v-model="formVal.oldStrId"></el-cascader>
 			</el-form-item>
-			<el-form-item prop="strId" label="※转移后组织 : ">
+			<el-form-item prop="StrId" label="※转移后组织 : ">
 				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
-					clearable   placeholder="请选择所属组织" v-model="formVal.StrId"></el-cascader>
+					clearable placeholder="请选择所属组织" v-model="formVal.StrId" @change="changeStr"></el-cascader>
 			</el-form-item>
 			<!-- 存在测评时展示 -->
-			<el-form-item prop="joinTask">
+			<el-form-item prop="joinTask" v-if="showJoin">
 				<div class="_radios">
 					<div class="_text _margin_0_auto">当前组织内有测评任务，新添加人员是否加入此次测评任务？</div>
 					<div class="_margin_0_auto">
@@ -24,8 +25,8 @@
 			</el-form-item>
 		</el-form>
 		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel" >取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')" >保存</el-button>
+			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
 		</div>
 	</el-drawer>
 </template>
@@ -34,34 +35,54 @@
 	import {
 		validateSelectRegular
 	} from "@/utils/reg.js"
-	
+	import {
+		getStorage,
+		getTenantName
+	} from "@/utils/auth";
 	import {
 		editorgVisitor,
+		getTaskTesterList,
+		addTaskTesterList
 	} from "@/api/system/orgVisitor";
 	export default {
 		data() {
 			return {
 				isShow: false, //添加是否弹出
+				showJoin: false,
 				formVal: {
-					oldStrId:"",
+					oldStrId: "",
 					strId: "",
-					StrId:""
+					StrId: ""
 				},
 				rules: {
 					StrId: [{
 						required: true,
 						validator: validateSelectRegular,
 						trigger: 'change',
-						regName:"组织"
+						regName: "组织"
 					}],
 				}
 			}
 		},
-		props: ["moveUserShow", "treeList","row"],
+		props: ["moveUserShow", "treeList", "row"],
 		methods: {
+			changeStr(e) {
+				let data = {}
+				data.strId = e.join(",")
+				data.orgId = getStorage("orgId")
+				data.taskStatus = 1
+				data.taskType = 1
+				getTaskTesterList(data).then(res => {
+					if (res.rows.length == 0) {
+						this.showJoin = false
+					} else {
+						this.showJoin = true
+					}
+				})
+			},
 			openDrawer() {
-				let oldStrId=this.row.strId.split(",")
-				this.formVal.oldStrId=oldStrId[oldStrId.length-1]
+				let oldStrId = this.row.strId.split(",")
+				this.formVal.oldStrId = oldStrId[oldStrId.length - 1]
 			},
 			beforeClose() {
 				this.$parent.moveUserShow = false
@@ -71,10 +92,23 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
-						this.formVal.strId=this.formVal.StrId.join(",")
-						this.formVal.visitorId=this.row.visitorId 
+						this.formVal.strId = this.formVal.StrId.join(",")
+						this.formVal.visitorId = this.row.visitorId
 						editorgVisitor(this.formVal).then(res => {
 							if (res.code == "200") {
+								if (this.formVal.joinTask && this.formVal.joinTask == '0') {
+									// 走加入测评
+									let data = {}
+									data.strId = this.formVal.StrId.join(",")
+									data.orgId = getStorage("orgId")
+									data.taskStatus = 1
+									data.taskType = 1
+									data.tenantName = getTenantName();
+									data.visId = this.row.visitorId
+									addTaskTesterList(data).then(res => {
+
+									})
+								}
 								this.$message({
 									message: '转移成功',
 									type: 'success'
@@ -137,11 +171,4 @@
 		color: #000;
 		font-weight: bolder;
 	}
-
-
-
-
-
-
-	
 </style>

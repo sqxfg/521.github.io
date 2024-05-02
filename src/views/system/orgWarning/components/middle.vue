@@ -104,7 +104,7 @@
 						<el-button size="small" type="primary" link @click="goWarningProcessing('0',scope.row)">
 							预警处理
 						</el-button>
-						<el-button size="small" v-if="scope.row.referStatus==1" type="primary" link @click="goWarningProcessing('1')">
+						<el-button size="small" v-if="scope.row.orgTaskTester[0].interveneStatus==2" type="primary" link @click="goWarningProcessing('1')">
 							查看干预记录
 						</el-button>
 						<el-button size="small" type="primary" link  @click="lookReport(scope.row,'2')">查看报告

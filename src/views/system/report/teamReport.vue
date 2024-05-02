@@ -50,7 +50,7 @@
 							<el-table-column prop="normalNum" label="正常人数" show-overflow-tooltip />
 							<el-table-column prop="normalProportion" label="正常率" show-overflow-tooltip>
 								<template #default="scope">
-									<div> 
+									<div>
 										{{scope.row.normalProportion}}%
 									</div>
 								</template>
@@ -78,8 +78,8 @@
 									<div>
 										{{scope.row.manProportion}}%
 									</div>
-								</template>  
-							</el-table-column> 
+								</template>
+							</el-table-column>
 							<el-table-column prop="manNormal" label="男生正常人数" show-overflow-tooltip />
 							<el-table-column prop="manWarn" label="男生预警人数" show-overflow-tooltip />
 							<el-table-column prop="womanNum" label="女生人数" show-overflow-tooltip />
@@ -184,7 +184,7 @@
 					<div class="topIcon">测评情况</div>
 					<div class="textStyle">该量表主要测查测试群体在十个因子上的情况，十个因子各自的定义如下：</div>
 
-					<div >
+					<div>
 						<el-table :data="item.factorDateArr" style="width: 100%; margin-bottom: 20px" row-key="orgId"
 							border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 							<el-table-column prop="factor" label="因子名称" show-overflow-tooltip />
@@ -206,7 +206,7 @@
 							<el-table-column prop="questionNumber" label="题号" show-overflow-tooltip width="80" />
 							<el-table-column prop="subjectContent" label="题目" show-overflow-tooltip />
 							<el-table-column prop="optionName" label="选项">
-								<template #default="scope"> 
+								<template #default="scope">
 									<div v-for=" p of scope.row.optionName" class="border_t spanRowView">
 										<el-tooltip class="item" effect="dark" :content="p.toString()"
 											placement="top-start">
@@ -346,7 +346,6 @@
 					rowIndex,
 					columnIndex
 				}) => {
-					console.log(length,"???");
 					// 第一列的合并逻辑
 					if (columnIndex === 0) {
 						if (rowIndex === 0) {
@@ -451,21 +450,27 @@
 									proportionObj.header = "总百分比"
 									allObj.factorRegular = p.factorRegular
 									proportionObj.factorRegular = p
-										.factorRegularProportion + "%"
+										.factorRegularProportion  ==
+										'NaN' ? '0'+ "%" : p.factorRegularProportion+ "%"
 									allObj.factorYellow = p.factorYellow
-									proportionObj.factorYellow = p.factorYellowProportion +
-										"%"
+									proportionObj.factorYellow = p.factorYellowProportion ==
+										'NaN' ? '0'+ "%" : p.factorYellowProportion +"%"
+										
 									allObj.factorOrange = p.factorOrange
-									proportionObj.factorOrange = p.factorOrangeProportion +
-										"%"
+									proportionObj.factorOrange = p.factorOrangeProportion ==
+										'NaN' ? '0'+ "%" : p.factorOrangeProportion +"%"
+										
 									allObj.factorRed = p.factorRed
-									proportionObj.factorRed = p.factorRedProportion + "%"
+									proportionObj.factorRed = p.factorRedProportion ==
+										'NaN' ? '0'+ "%" : p.factorRedProportion +"%"
+										
 									allObj.factorNum = p.factorNum
-									proportionObj.factorNum = p.factorNum 
+									proportionObj.factorNum =  p.factorNumProportion ==
+										'NaN' ? '0'+ "%" : p.factorNumProportion +"%"
 									arr.push(allObj)
 									arr.push(proportionObj)
 									scoreArr = arr
-								} else {
+								}else{
 									let allObj = {};
 									let proportionObj = {}
 									let arr = []
@@ -474,26 +479,35 @@
 									allObj.header = "总人数"
 									proportionObj.header = "总百分比"
 									allObj.factorRegular = p.factorRegular
-									proportionObj.factorRegular = p
-										.factorRegularProportion + "%"
+									proportionObj.factorRegular = p.factorRegularProportion=='NaN'?'0'+ "%": p.factorRegularProportion+
+										"%"
+									
 									allObj.factorYellow = p.factorYellow
-									proportionObj.factorYellow = p.factorYellowProportion +
+									proportionObj.factorYellow = p.factorYellowProportion=='NaN'?'0'+ "%": p.factorYellowProportion+
 										"%"
 									allObj.factorOrange = p.factorOrange
-									proportionObj.factorOrange = p.factorOrangeProportion +
+									proportionObj.factorOrange = p.factorOrangeProportion=='NaN'?'0'+ "%": p.factorOrangeProportion+
 										"%"
+									
 									allObj.factorRed = p.factorRed
-									proportionObj.factorRed = p.factorRedProportion + "%"
+									proportionObj.factorRed = p.factorRedProportion=='NaN'?'0'+ "%": p.factorRedProportion+
+										"%"
+																
 									allObj.factorNum = p.factorNum
-									proportionObj.factorNum = p.factorNum
+									proportionObj.factorNum = p.factorNumProportion ==
+										'NaN' ? '0'+ "%" : p.factorNumProportion +"%"
 									arr.push(allObj)
 									arr.push(proportionObj)
-									factorArr = arr
+									factorArr=arr
+									// factorArr.push(arr) 
 								}
+								
 							}
 						})
+						// console.log(factorArr,"factorArr");
+						console.log(scoreArr);
 						item.scoreArr = scoreArr ? scoreArr : [];
-						item.factorArr = factorArr ? factorArr.concat(factorArr) : [];
+						item.factorArr = factorArr ? factorArr : [];
 						let subArr = []
 						res.subjectDate.forEach(sub => {
 							if (sub.scaleId == item.scaleId) {

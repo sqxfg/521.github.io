@@ -5,11 +5,12 @@
 			ref="TABLE">
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
-			<el-table-column prop="nickName" label="提交人" show-overflow-tooltip width="300" />
-			<el-table-column prop="nickName" label="提交时间" show-overflow-tooltip />
-			<el-table-column prop="nickName" label="事件概述" show-overflow-tooltip />
-			<el-table-column prop="nickName" label="处理方案" show-overflow-tooltip />
-			<el-table-column prop="nickName" label="处理结果" show-overflow-tooltip />
+			<el-table-column prop="createBy" label="提交人" show-overflow-tooltip />
+			<el-table-column prop="createTime" label="提交时间" show-overflow-tooltip />
+			<el-table-column prop="summary" label="事件概述" show-overflow-tooltip />
+			<el-table-column prop="programme" label="处理方案" show-overflow-tooltip />
+			<el-table-column prop="result" label="处理结果" show-overflow-tooltip />
+			
 		</el-table>
 		<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 			v-model:limit="queryParams.pageSize" @pagination="getList" />
@@ -18,10 +19,11 @@
 
 <script>
 	import {
-		getTaskTesterList,
-	} from "@/api/system/personArchives";
+		getCrisisevents
+	} from "@/api/system/psychologicalWork";
 	import {
-		getTenantName
+		getTenantName,
+		getStorage
 	} from '@/utils/auth'
 	export default {
 		data() {
@@ -30,13 +32,12 @@
 				queryParams: {
 					pageNum: 1,
 					pageSize: 10,
-					visId: "fc9dc1b74130439b827395f6185ebc21",
 					tenantName: getTenantName()
 				}, //列表接口数据
 				total: 0,
 			}
 		},
-
+props: ["visId"],
 		methods: {
 
 			// 表格序号
@@ -45,13 +46,16 @@
 			},
 
 			getList() {
-				//任务列表
-				getTaskTesterList(this.queryParams).then(res => {
+				this.loading = true
+				this.queryParams.visId = this.visId
+				this.queryParams.orgId=getStorage("orgId")
+				getCrisisevents(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows
-					this.total = res.total
-					console.log(this.tableData, "？？tableData");
+					setTimeout(() => {
+						this.loading = false
+					}, 800)
 				})
-			}
+			},
 		},
 	}
 </script>

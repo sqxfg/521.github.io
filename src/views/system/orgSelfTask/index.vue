@@ -17,7 +17,7 @@
 					<el-option :label="item" :value="index" v-for="(item,index) of warnLevel" :key="index" />
 				</el-select>
 			</el-form-item>
-			
+
 			<el-form-item>
 				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
 				<el-button icon="refresh" @click="reset">重置</el-button>
@@ -34,7 +34,13 @@
 					width="100" />
 				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
 				<el-table-column prop="visitorName" label="人员姓名" show-overflow-tooltip />
-				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
+				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip>
+					<template #default="scope">
+						<div>
+							{{scope.row.visTypeName.length>0?scope.row.visTypeName.join(','):""}}
+						</div>
+					</template>
+				</el-table-column>
 				<el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip />
 				<el-table-column prop="areaRegion" label="量表" show-overflow-tooltip>
 					<template #default="scope">
@@ -80,6 +86,9 @@
 		getData,
 	} from "@/api/dictionaryTable";
 	import {
+		getPersonneTypeList,
+	} from "@/api/system/orgVisitor";
+	import {
 		getSelfTaskList,
 	} from "@/api/system/orgTesttask";
 	export default {
@@ -99,7 +108,8 @@
 				tableData: [],
 				loading: true,
 				dateRange: [], //日期筛选
-				tyleList:[]
+				tyleList: [],
+				typeNameList:""
 			};
 		},
 		components: {
@@ -113,7 +123,7 @@
 						taskId: row.taskId,
 						visitorId: row.visId,
 						scaleId: row.scaleId,
-						id:row.id
+						id: row.id
 					}
 				})
 			},
@@ -145,6 +155,19 @@
 				this.queryParams.orgId = localStorage.getItem("orgId")
 				getSelfTaskList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
+					this.tableData.forEach(item => {
+						item.visTypeName = []
+						if (item.visType) {
+							item.visType.split(",").forEach(p => {
+								this.typeNameList.forEach(pp => {
+									if (p == pp.typeValue) {
+										item.visTypeName.push(pp.typeName)
+									}
+								})
+							})
+						}
+					})
+					console.log(this.tableData,"this.tableData");
 					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
@@ -156,11 +179,20 @@
 			getData("self_submit_type").then(res => {
 				this.tyleList = res.data
 			})
-			this.getList()
+			
 			getData("org_nature").then(res => {
 				this.natureList = res.data;
 			})
-
+			let data = {
+				typeKey: "org_members",
+				pageNum: 1,
+				pageSize: 100,
+				orgId: localStorage.getItem("orgId")
+			}
+			getPersonneTypeList(data).then(res => {
+				this.typeNameList = res.rows
+			})
+			this.getList()
 		}
 	};
 </script>

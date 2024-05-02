@@ -67,22 +67,19 @@
 
 						</div>
 						<div class="factorContent">
-							<div class="everyFactor" v-for="p of 3">
+							<div class="everyFactor" v-for="(ITEM,INDEX) of item.factorVal">
 								<div class="factorTitle">
-									<div class="margin_f_10">因子名称:</div>
-									<div class="margin_f_10">得分:</div>
-									<div class="margin_f_10">因子结果:</div>
+									<div class="margin_f_10">因子名称:{{ITEM[0].factorName}}</div>
 								</div>
 								<div>
-									<!--<el-table :data="tableData" border style="width: 100%"
-										:span-method="arraySpanMethod">
-										 自定义表头
-									<el-table-column label="ID" prop="id"></el-table-column>
-									<el-table-column label="Name" prop="name"></el-table-column>
-									<el-table-column label="Action">
-
-									</el-table-column>
-									</el-table> -->
+									<el-table :data="ITEM" border style="width: 100%" :span-method="arraySpanMethod">
+										<!-- 自定义表头 -->
+										<el-table-column label="差异检验统计表" prop="leftName"></el-table-column>
+										<el-table-column :label="item.inspectSampleList[0].sampleName"
+											prop="val1"></el-table-column>
+										<el-table-column :label="item.inspectSampleList[1].sampleName"
+											prop="val2"></el-table-column>
+									</el-table>
 								</div>
 								<div class="msg">
 									<p>检验的零假设H0：两个组之间没有显著差异</p>
@@ -214,7 +211,7 @@
 				rowIndex,
 				columnIndex
 			}) {
-				if (rowIndex > 4 && columnIndex === 1) {
+				if (rowIndex > 3&& columnIndex === 1) {
 					// 第二列并且不是第一行，则合并成一列
 					return {
 						rowspan: 1,
@@ -231,9 +228,11 @@
 					this.detail = JSON.parse(res.rows[0].inspectContent).taskInspect
 					this.orgTesttaskList = this.detail.orgTesttaskList
 					this.inspectGroupList = this.detail.inspectGroupList
-					let dataVal = []
+					
+					let  dataVal = []
+					let factorVal=[]
 					let arr = ["样本数", "平均值", "标准差", "方差", "a显著性水平", "F值", "P值(F,双尾)", "t值", "p值(T,双尾)", "拒绝零假设"]
-					this.inspectGroupList.forEach(item => {
+					this.inspectGroupList.forEach((item,idx) => {
 						arr.forEach((pp, index) => {
 							let dataObj = {}
 							dataObj.leftName = pp
@@ -252,25 +251,59 @@
 							} else if (index == 4) {
 								dataObj.val1 = "0.05(固定值)"
 							} else if (index == 5) {
-								dataObj.val1 = item['fValue']
+								dataObj.val1 = item.inspectSampleBasicsList[idx]['fValue']
 							} else if (index == 6) {
-								dataObj.val1 = item['fPValue']
+								dataObj.val1 = item.inspectSampleBasicsList[idx]['fPValue']
 							} else if (index == 7) {
-								dataObj.val1 = item['tValue']
+								dataObj.val1 = item.inspectSampleBasicsList[idx]['tValue']
 							} else if (index == 8) {
-								dataObj.val1 = item['tPValue']
+								dataObj.val1 = item.inspectSampleBasicsList[idx]['tPValue']
 							} else if (index == 9) {
-								dataObj.val1 = item['hypothesis']
+								dataObj.val1 = item.inspectSampleBasicsList[idx]['hypothesis']
 							}
 
 							dataVal.push(dataObj)
+							item.inspectSampleFactorList.forEach((ITEM,INDEX)=>{
+								let factorObj = {}
+								factorObj.leftName = pp
+								factorObj.factorName = ITEM.factorName
+								if (index == 0) {
+									factorObj.val1 = ITEM.inspectSampleList[0]['sampleNum']
+									factorObj.val2 = ITEM.inspectSampleList[1]['sampleNum']
+								} else if (index == 1) {
+									factorObj.val1 = ITEM.inspectSampleList[0]['average']
+									factorObj.val2 = ITEM.inspectSampleList[1]['average']
+								} else if (index == 2) {
+									factorObj.val1 = ITEM.inspectSampleList[0]['standardDeviation']
+									factorObj.val2 = ITEM.inspectSampleList[1]['standardDeviation']
+								} else if (index == 3) {
+									factorObj.val1 = ITEM.inspectSampleList[0]['variance']
+									factorObj.val2 = ITEM.inspectSampleList[1]['variance']
+								} else if (index == 4) {
+									factorObj.val1 = "0.05(固定值)"
+								} else if (index == 5) {
+									factorObj.val1 = ITEM['fValue']
+								} else if (index == 6) {
+									factorObj.val1 = ITEM['fPValue']
+								} else if (index == 7) {
+									factorObj.val1 = ITEM['tValue']
+								} else if (index == 8) {
+									factorObj.val1 = ITEM['tPValue']
+								} else if (index == 9) {
+									factorObj.val1 = ITEM['hypothesis']
+								}
+								factorVal.push(factorObj)
+								
+							})
 						})
 						item.dataVal = dataVal
+						item.factorVal=[]
+						item.factorVal.push(factorVal)
 					})
 
-					console.log(dataVal, this.inspectGroupList, "？？");
+					console.log(this.detail, "？？");
 					this.inspectName = res.rows[0].inspectName
-					this.sampleNum = res.rows[0].sampleNum
+					this.sampleNum=this.detail.sampleNum
 				})
 			},
 			goExports() {

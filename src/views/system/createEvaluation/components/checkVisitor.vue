@@ -141,7 +141,9 @@
 			tab_click(e) {
 				this.checkboxListOrg = []
 				this.checkboxListPerson = []
-				this.$refs.tree.setCheckedNodes([])
+				if (this.taskType == 1) {
+					this.$refs.tree.setCheckedNodes([])
+				}
 				this.checkList = []
 			},
 			beforeOpen() {

@@ -2,6 +2,22 @@ import request from '@/utils/request'
 
 
 
+// 危机事件
+export function getCrisisevents(data) {
+	return request({
+		url: '/testtask/crisisevents/list',
+		method: 'get',
+		params: data
+	})
+}
+// 危机事件
+export function addCrisisevents(data) {
+	return request({
+		url: '/testtask/crisisevents',
+		method: 'POST',
+		data: data
+	})
+}
 // 添加谈话
 export function addCommunicate(data) {
 	return request({

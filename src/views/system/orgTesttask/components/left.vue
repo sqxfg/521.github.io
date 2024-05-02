@@ -292,14 +292,14 @@
 				});
 			},
 			goDetail(row) {
-				this.checkDetail = true
-				// this.$router.push({
-				// 	path: "teamReport",
-				// 	query: {
-				// 		taskId: row.taskId,
-				// 		taskName: row.taskName
-				// 	}
-				// })
+				// this.checkDetail = true
+				this.$router.push({
+					path: "teamReport",
+					query: {
+						taskId: row.taskId,
+						taskName: row.taskName
+					}
+				})
 			},
 			NoUse(val) {
 				this.dialogVisible = true
@@ -371,9 +371,7 @@
 			}
 			getPersonneTypeList(data).then(res => {
 				this.typeNameList = res.rows
-				setTimeout(() => {
-					this.loading = false
-				}, 800)
+				
 			})
 
 		}

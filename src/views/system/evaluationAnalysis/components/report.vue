@@ -33,7 +33,7 @@
 						</el-form-item>
 					</el-form>
 				</div>
-				<div class="_body" v-for="(item,index) of inspectGroupList" :key="index">
+				<div class="_body" v-for="(item,index) of inspectSampleBasicsList" :key="index">
 					<div class="scaleName">{{item.groupName}}</div>
 					<div class="intriduce border">
 						<div class="topIcon">差异检验统计表</div>
@@ -118,7 +118,7 @@
 	export default {
 		data() {
 			return {
-				inspectGroupList: "",
+				inspectSampleBasicsList: "",
 				orgTesttaskList: "", //测评信息
 				sampleNum: "",
 				detail: "",
@@ -230,10 +230,10 @@
 				getInspectList(data).then(res => {
 					this.detail = JSON.parse(res.rows[0].inspectContent).taskInspect
 					this.orgTesttaskList = this.detail.orgTesttaskList
-					this.inspectGroupList = this.detail.inspectGroupList
+					this.inspectSampleBasicsList = this.detail.inspectSampleBasicsList
 					let dataVal = []
 					let arr = ["样本数", "平均值", "标准差", "方差", "a显著性水平", "F值", "P值(F,双尾)", "t值", "p值(T,双尾)", "拒绝零假设"]
-					this.inspectGroupList.forEach(item => {
+					this.inspectSampleBasicsList.forEach(item => {
 						arr.forEach((pp, index) => {
 							let dataObj = {}
 							dataObj.leftName = pp
@@ -268,7 +268,7 @@
 						item.dataVal = dataVal
 					})
 
-					console.log(dataVal, this.inspectGroupList, "？？");
+					console.log(dataVal, this.inspectSampleBasicsList, "？？");
 					this.inspectName = res.rows[0].inspectName
 					this.sampleNum = res.rows[0].sampleNum
 				})

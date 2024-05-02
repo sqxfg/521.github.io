@@ -1,5 +1,21 @@
 import request from '@/utils/request'
 
+// //报告科普推荐列表
+// export function getTemInfo(query) {
+// 	return request({
+// 		url: '/content/queryReportPopularScienceList',
+// 		method: 'get',
+// 		params: query
+// 	})
+// }
+//报告科普推荐列表
+export function queryReportPopularScienceList(query) {
+	return request({
+		url: '/content/queryReportPopularScienceList',
+		method: 'get',
+		params: query
+	})
+}
 //获取模板列表
 export function getTemInfo(query) {
 	return request({

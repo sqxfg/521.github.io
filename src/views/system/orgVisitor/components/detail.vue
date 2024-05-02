@@ -40,7 +40,7 @@
 						width="100" />
 					<el-table-column prop="nickName" label="测评名称" show-overflow-tooltip>
 						<template #default="scope">
-							<div>{{scope.row.orgTesttask.taskName}}
+							<div>{{scope.row.orgTesttask.taskName?scope.row.orgTesttask.taskName:'个体测评'}}
 							</div>
 						</template>
 					</el-table-column>

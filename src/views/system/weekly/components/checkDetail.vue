@@ -8,12 +8,7 @@
 				<el-form-item label="周报编号 :">
 					{{detailRow.reportCode}}
 				</el-form-item>
-				<el-form-item label="※所属组织 :">
-					<el-select placeholder="请选择所属组织" v-model="detailRow.strId" disabled>
-						<el-option :label="item.orgName" :value="item.orgId" v-for="(item,index) of orgTree"
-							:key="index" />
-					</el-select>
-				</el-form-item>
+				
 				<UniversalTitle :Title="'周报内容'"></UniversalTitle>
 				<el-form-item prop="educational" label="特别关注对象 : ">
 					<el-tooltip class="item" effect="dark" :content="detailRow.followStudent"

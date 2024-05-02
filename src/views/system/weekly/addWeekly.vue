@@ -12,17 +12,14 @@
 					<el-option :label="item" :value="item" v-for="(item,index) of 5" :key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item label="※所属组织 :" prop="StrId">
-				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
-					clearable placeholder="请选择所属组织" @change="changeStr" v-model="queryParams.StrId"></el-cascader>
-			</el-form-item>
+			
 			<UniversalTitle :Title="'周报内容'"></UniversalTitle>
 			<el-form-item prop="followStudent" label="特别关注对象 : ">
-				<el-select class="_inputWidth" placeholder="请选择姓名" v-model="queryParams.followStudent" filterable
-					multiple>
-					<el-option :label="item.label" :value="item.label" v-for="(item,index) of personList"
-						:key="index" />
-				</el-select>
+				<div  class="_personList">
+					<el-tooltip class="item" effect="dark" :content="warnVisList.toString()" placement="top-start">
+						{{warnVisList.toString()}}
+					</el-tooltip>
+				</div>
 			</el-form-item>
 			<el-form-item prop="studentTrends" label="※本班级学生心理动向 : ">
 				<el-input v-model="queryParams.studentTrends" placeholder="请输入..." class="_textarea" maxlength="200"
@@ -61,10 +58,9 @@
 	} from "@/utils/reg.js"
 	import {
 		getOrgVisitor,
+		getWarnVisitorList
 	} from "@/api/system/orgVisitor";
-	import {
-		getStructure,
-	} from "@/api/system/structure";
+
 	import {
 		addSummaryReport
 	} from "@/api/system/psychologicalWork";
@@ -92,7 +88,7 @@
 				}, //列表接口数据
 				weekNumber: "",
 				personList: [],
-				treeList: [],
+				warnVisList:[],
 				rules: {
 					code: [{
 						required: true,
@@ -184,13 +180,9 @@
 				this.queryParams.orgId = getStorage("orgId")
 				this.$refs[queryForm].validate((val) => {
 					if (val) {
-						if(Array.isArray(this.queryParams.StrId)){
-							this.queryParams.strId=this.queryParams.StrId.slice(-1).join(",")
-						}else{
-							this.queryParams.strId=this.queryParams.StrId
-						}
+						
 						this.queryParams.reportCode = this.weekNumber + "-" + this.queryParams.code
-						this.queryParams.followStudent=this.queryParams.followStudent.join(",")
+						this.queryParams.followStudent=this.warnVisList.join(",")
 						addSummaryReport(this.queryParams).then(res => {
 							if (res.code == "200") {
 								this.$message({
@@ -207,12 +199,18 @@
 		},
 
 		mounted() {
-			let data = {}
-			data.orgId = getStorage("orgId")
-			getStructure(data).then(res => {
-				this.treeList = res.data
-			})
+			
 			this.weekNumber = new Date().getFullYear() + "-" + parseInt(new Date().getMonth() + 1)
+			let data={}
+			data.tenantName = getTenantName()
+			data.orgId=getStorage("orgId")
+			getWarnVisitorList(data).then(res=>{
+				let arr=[]
+				res.rows.forEach(item=>{
+					arr.push(item.visitorName)
+				})
+				this.warnVisList=arr
+			})
 		}
 	}
 </script>

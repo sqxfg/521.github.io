@@ -251,13 +251,16 @@
 				getTemDetail(data).then(res => {
 					let arr = []
 					this.formList = res.rows
-					this.formList.forEach((item, index) => {
-						let data = {}
-						data.label = item.name
-						data.value = this.content.split("#")[index]=='null'?'未填写':this.content.split("#")[index]
-						arr.push(data)
-					})
-					this.temLabelList = arr
+					if(this.content){
+						this.formList.forEach((item, index) => {
+							let data = {}
+							data.label = item.name
+							data.value = this.content.split("#")[index]=='null'?'未填写':this.content.split("#")[index]
+							arr.push(data)
+						})
+						this.temLabelList = arr
+					}
+					
 				})
 			}
 		},
@@ -276,7 +279,7 @@
 				getOrgVisitor(data).then(res => {
 					let informationList = res.rows
 					this.content = informationList[0].content
-					if (this.temId) {
+					if (this.content) {
 
 						let health = ""
 						if (informationList[0].health == '0') {

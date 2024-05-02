@@ -1,7 +1,31 @@
 import request from '@/utils/request'
 
 
+// 人员添加到测评任务
+export function addTaskTesterList(data) {
+	return request({
+		url: "/testtask/testtask/addTaskTesterList",
+		method: 'post',
+		data: data
+	})
+}
+// 查询当前组织下有无进行中的测评
+export function getTaskTesterList(data) {
+	return request({
+		url: "/testtask/testtask/taskActiveList",
+		method: 'get',
+		params: data
+	})
+}
 
+// 查询预警人员列表
+export function getWarnVisitorList(data) {
+	return request({
+		url: '/system/orgVisitor/warnVisitorList',
+		method: 'get',
+		params: data
+	})
+}
 // 查询人员列表
 export function getOrgVisitor(data) {
 	return request({
