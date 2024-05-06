@@ -143,7 +143,7 @@
 				}
 				this.dialogData = {
 					dialogTitle: "数据删除",
-					dialogContent: "该组织下存在人员信息无法删除，请先清楚该组织下的人员信息",
+					dialogContent: "该组织下存在人员信息无法删除，请先清除该组织下的人员信息",
 					btnContent: "知道了",
 					hiddenCancel: true,
 				}
