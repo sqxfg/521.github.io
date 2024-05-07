@@ -109,7 +109,7 @@
 	} from "@/api/system/psychologicalWork";
 	import {
 		getOrgVisitor
-	} from "@/api/system/OrgVisitor";
+	} from "@/api/system/orgVisitor";
 
 	export default {
 		data() {
