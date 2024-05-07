@@ -29,6 +29,7 @@ router.beforeEach((to, from, next) => {
 				 const roleData=ref({})
 				if(res.orgList&&res.orgList.length){
 					setStorage("orgId",res.orgList[0].orgId)
+					setStorage("userId",res.user.userId)
 					setStorage("roleId",res.orgList[0].roles[0].roleId)
 					roleData.value={
 						  orgId: getStorage("orgId"),
@@ -36,6 +37,7 @@ router.beforeEach((to, from, next) => {
 					}
 				 } else {
 					setStorage("orgId",res.user.orgId)
+					setStorage("userId",res.user.userId)
 					setStorage("roleId",res.user.roles[0].roleId)
 					roleData.value={
 						orgId: getStorage("orgId"),

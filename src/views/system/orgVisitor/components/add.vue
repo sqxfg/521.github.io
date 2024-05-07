@@ -170,7 +170,7 @@ import {
   validateTelNum,
   validateAffiliatedOrg,
   validateIdNumber,
-  validateSelectRegular,
+  validateSelectRegular, validateNickName,
 } from "@/utils/reg.js";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 import { editorgVisitor, orgVisitor } from "@/api/system/orgVisitor";
@@ -247,7 +247,7 @@ export default {
         nickName: [
           {
             required: true,
-            message: "请输入人员账号",
+						validator: validateNickName,
             trigger: "blur",
           },
         ],
@@ -396,11 +396,11 @@ export default {
           trigger: "blur",
         },
       ];
-    } else if (this.specification == "4") {
+    } else if (this.specification == "4" || this.specification == "5") {
       this.rules.nickName = [
         {
           required: true,
-          message: "请输入人员账号",
+					validator: validateNickName,
           trigger: "blur",
         },
       ];
