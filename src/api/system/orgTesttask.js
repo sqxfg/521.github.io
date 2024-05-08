@@ -8,6 +8,15 @@ import request from '@/utils/request'
 // 		params: query
 // 	})
 // }
+//游客测评获取二维码
+export function getQrCode(query) {
+	return request({
+		url: '/testtask/qrCode/getQrCode/'+query,
+		method: 'get',
+		responseType:"blob"
+	})
+}
+
 //报告科普推荐列表
 export function queryReportPopularScienceList(query) {
 	return request({
