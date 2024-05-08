@@ -7,7 +7,7 @@
 		</template>
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="visId" label="※选择人员 : " v-if="type==0">
-				<el-select placeholder="请选择人员" v-model="formVal.visId" >
+				<el-select placeholder="请选择人员" v-model="formVal.visId" filterable>
 					<el-option :label="item.visitorName" :value="item.visitorId"  v-for="(item,index) of visitorList"
 						:key="index" />
 				</el-select>

@@ -131,8 +131,8 @@
 		</div>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail">
 		</checkDetail>
-		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow"
-			ref="EvaluationInformation">
+		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow" :typeNameList="typeNameList"
+			ref="EvaluationInformation" >
 		</EvaluationInformation>
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>

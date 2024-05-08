@@ -23,26 +23,23 @@
 						自定义模板
 					</div>
 				</el-form-item>
-				<el-form-item label="测评活动时间 :" >
-					<div >
+				<el-form-item label="测评活动时间 :">
+					<div>
 						{{detailRow.dateStart}}-{{detailRow.dateEnd}}
 					</div>
-					
+
 				</el-form-item>
 				<el-form-item label="选择量表 :">
 					{{detailRow.scaleName}}
 				</el-form-item>
-				<!-- <el-form-item label="报告自动推送 :">
-					没写
-				</el-form-item> -->
+
 				<el-form-item label="咨询师 :">
 					{{detailRow.contactName}}
 				</el-form-item>
 				<el-form-item label="人员类型 :" v-if="detailRow.taskGroup!=2">
-					{{detailRow.visType}}
+					{{visTypeName}}
 				</el-form-item>
 				<el-form-item label="下属企业 :" v-if="detailRow.taskGroup==1">
-					<!-- orgIds -->
 					<div>
 						<div class="_img">图片</div>
 						<div>
@@ -54,17 +51,18 @@
 					</div>
 				</el-form-item>
 				<el-form-item label="测评对象 :">
-					<div class="_personList" >
-						<el-tooltip class="item" effect="dark" :content="detailRow.taskRange"
-							placement="top-start">
+					<div class="_personList">
+						<el-tooltip class="item" effect="dark" :content="detailRow.taskRange" placement="top-start">
 							{{detailRow.taskRange}}&nbsp;
 						</el-tooltip>
 					</div>
 				</el-form-item>
 				<el-form-item label="测评二维码 :" v-if="detailRow.taskGroup==2">
-					没写
+					<div class="imgStyle">
+						<img :src="imgUrl" alt=""  style="width: 100%;height: 100%;"/>
+					</div>
+					
 				</el-form-item>
-
 			</el-form>
 		</div>
 		<div>
@@ -75,13 +73,10 @@
 					<el-button size="small" type="primary" link @click="setUp">设置
 					</el-button>
 				</el-form-item>
-				
-				<el-form-item label="在线咨询 :">
-					<el-switch v-model="consultation" style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changeOnLine"/>
-				</el-form-item>
-				<el-form-item label="量表介绍 :">
-					<el-switch v-model="scaleIntroduce" style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changeIntrduce"/>
 
+				<el-form-item label="在线咨询 :">
+					<el-switch v-model="consultation"
+						style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changeOnLine" />
 				</el-form-item>
 			</el-form>
 			<el-dialog class="custom-dialog-modal" v-model="isSet" width="25%">
@@ -105,6 +100,7 @@
 	} from "@/api/dictionaryTable";
 	import {
 		changeStatus,
+		getQrCode
 	} from "@/api/system/orgTesttask";
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	export default {
@@ -117,66 +113,89 @@
 				consultation: true,
 				isSet: false,
 				customerService: "",
-				Service:"",
-				groupList:"",
+				Service: "",
+				groupList: "",
+				imgUrl: "",
+				visTypeName:[]
 			}
 		},
 		components: {
 			UniversalTitle,
 		},
-		props: ["EvaluationInformation", "detailRow"],
+		props: ["EvaluationInformation", "detailRow","typeNameList"],
 		methods: {
-			open(){
-				this.scaleIntroduce=this.detailRow.scaleIntroduce=='0'?true:false
-				this.consultation=this.detailRow.consultation=='0'?true:false
-				console.log(this.detailRow,"?");
+			open() {
+				this.scaleIntroduce = this.detailRow.scaleIntroduce == '0' ? true : false
+				this.consultation = this.detailRow.consultation == '0' ? true : false
+				if(this.detailRow.taskGroup=="2"){
+					this.getQrCode()
+				}
+				this.getVisType()
+			},
+			getQrCode() {
+				getQrCode(this.detailRow.taskId).then(res => {
+					let objectUrl = URL.createObjectURL(res) //生成一个url
+					this.imgUrl = objectUrl; //image是图片的路径
+				})
+
+			},
+			getVisType(){
+				
+				this.detailRow.visType.split(",").forEach(p => {
+					this.typeNameList.forEach(pp => {
+						if (p == pp.typeValue) {
+							this.visTypeName.push(pp.typeName)
+						}
+					})
+				})
+				this.visTypeName=this.visTypeName.join(",")
 			},
 			//是否开启在线咨询
-			changeOnLine(e){
+			changeOnLine(e) {
 				let data = {
-					consultation: e?'0':'1',
+					consultation: e ? '0' : '1',
 					taskId: this.detailRow.taskId
 				}
 				this.change(data)
 			},
 			//是否开启介绍
-			changeIntrduce(e){
+			changeIntrduce(e) {
 				let data = {
-					scaleIntroduce: e?'0':'1',
+					scaleIntroduce: e ? '0' : '1',
 					taskId: this.detailRow.taskId
 				}
 				this.change(data)
 			},
-			change(data,isSet){
+			change(data, isSet) {
 				changeStatus(data).then(res => {
 					if (res.code == "200") {
 						this.$message({
 							message: `设置成功`,
 							type: 'success'
 						});
-						this.Service=this.customerService
-						if(isSet){
-							this.isSet=false
+						this.Service = this.customerService
+						if (isSet) {
+							this.isSet = false
 						}
 					}
 				})
 			},
-			cancel(){
+			cancel() {
 				this.isSet = false
 			},
-			submitForm(){
+			submitForm() {
 				let data = {
 					customerService: this.customerService,
 					taskId: this.detailRow.taskId
 				}
-				this.change(data,true)
+				this.change(data, true)
 			},
 			setUp() {
 				this.isSet = true
 			},
 			beforeClose() {
 				this.$parent.EvaluationInformation = false
-				this.$parent.getList() 
+				this.$parent.getList()
 			},
 		},
 		watch: {
@@ -185,23 +204,28 @@
 			}
 		},
 		mounted() {
-			
+
 			//测评群体
 			getData("task_group").then(res => {
 				this.groupList = res.data
 			})
-			
+
 
 		}
 	}
 </script>
 <style scoped>
+	.imgStyle{
+		width: 120px;
+		height: 120px;
+	}
 	._personList {
 		width: 300px;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
+
 	._btns {
 		margin-top: 20px;
 	}

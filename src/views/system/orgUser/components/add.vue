@@ -9,8 +9,8 @@
 			<el-form-item prop="phonenumber" label="手机号 : ">
 				<el-input v-model="formVal.phonenumber" oninput="value=value.replace(/[^\d]/g,'')" placeholder="请输入手机号"	class="_input" />
 			</el-form-item>
-			<el-form-item v-if="!type" prop="userName" label="登录账号 : ">
-				<el-input class="_input" v-model="formVal.userName" placeholder="请输入登录账号" onkeyup="value=value.replace(/[^\x00-\xff]/g, '')" />
+			<el-form-item  prop="userName" label="登录账号 : ">
+				<el-input class="_input" :disabled="type?true:false" v-model="formVal.userName" placeholder="请输入登录账号" onkeyup="value=value.replace(/[^\x00-\xff]/g, '')" />
 			</el-form-item>
 			<el-form-item prop="nickName" label="姓名 : ">
 				<el-input v-model="formVal.nickName" placeholder="请输入姓名" class="_input" />

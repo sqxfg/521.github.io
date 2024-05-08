@@ -246,6 +246,7 @@
 			},
 			// 创建测评
 			submitForm(formName) {
+				console.log(this.formVal.OrgIds,"this.formVal.OrgIds");
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
 						if (this.formVal.contractPeriod) {
