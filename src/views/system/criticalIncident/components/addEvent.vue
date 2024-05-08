@@ -54,7 +54,7 @@
 				<el-input v-model="queryParams.result" placeholder="请输入..." class="_textarea" maxlength="200"
 					type="textarea" />
 			</el-form-item>
-			<el-form-item prop="happenDate" label="发生时间 : ">
+			<el-form-item prop="happenDate" label="※发生时间 : ">
 				<el-date-picker v-model="queryParams.happenDate" type="datetime" class="_inputWidth"
 					value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择发生时间" />
 			</el-form-item>
@@ -140,6 +140,12 @@
 				sexList: [],
 				visList: [],
 				reules: {
+					happenDate: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'blur',
+						regName: "发生时间"
+					}],
 					visId: [{
 						required: true,
 						validator: validateSelectRegular,
@@ -186,6 +192,7 @@
 		},
 		methods: {
 			changeStr(e) {
+				this.queryParams.visId=""
 				let data = {}
 				data.orgId = getStorage("orgId")
 				data.strId = e.join(",")

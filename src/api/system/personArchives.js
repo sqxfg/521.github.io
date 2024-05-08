@@ -1,4 +1,36 @@
 import request from '@/utils/request'
+//人员档案折线图
+
+
+
+
+
+export function getTrackingList(data) {
+	return request({
+		url: '/testtask/multipleWarn/taskTesterList',
+		method: 'get',
+		params: data
+	})
+}
+export function getWorkList(data) {
+	return request({
+		url: '/testtask/multipleWarn/workList',
+		method: 'get',
+		params: data
+	})
+}export function getRecordList(data) {
+	return request({
+		url: '/testtask/multipleWarn/recordList',
+		method: 'get',
+		params: data
+	})
+}export function getConsultationList(data) {
+	return request({
+		url: '/testtask/multipleWarn/consultationList',
+		method: 'get',
+		params: data
+	})
+}
 // 设置模板列表
 export function getTemplateList(data) {
 	return request({

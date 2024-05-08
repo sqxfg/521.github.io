@@ -57,7 +57,7 @@
 					<div class="intriduce border">
 						<div class="topIcon">正态分布图</div>
 						<div class="Echart">
-							<!-- <v-chart class="chart" :option="getOptions('[0.5, 1, 2, 3, 2, 1, 0.5]')"></v-chart> -->
+							<v-chart class="chart" :option="getOptions(item.inspectSampleBasicsList[0].distribution)"></v-chart>
 						</div>
 
 					</div>
@@ -88,7 +88,7 @@
 									<p>结论：按0.05水准不能拒绝H0，即两个组在该项可能没有显著差异。（拒绝零假设为“否”时，即p＞0.05时）</p>
 								</div>
 								<div class="Echart">
-									<!-- <v-chart class="chart" :option="option"></v-chart> -->
+									<v-chart class="chart" :option="getOptions(item.inspectSampleFactorList[INDEX].distribution)"></v-chart>
 								</div>
 							</div>
 						</div>
@@ -163,55 +163,59 @@
 			}
 		},
 		methods: {
-			// getOptions(dataVal) {
-			// 	let options = {
-			// 		title: {
-			// 			text: '正态分布值'
-			// 		},
-			// 		tooltip: {
-			// 			trigger: 'axis'
-			// 		},
-			// 		legend: {
-			// 			data: ['正态分布值'],
-			// 		},
-			// 		grid: {
-			// 			left: '3%',
-			// 			right: '12%',
-			// 			bottom: '3%',
-			// 			containLabel: true
-			// 		},
-			// 		toolbox: {
-			// 			feature: {
-			// 				saveAsImage: {}
-			// 			}
-			// 		},
-			// 		xAxis: {
-			// 			type: 'category',
-			// 			boundaryGap: false,
-			// 			// data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-			// 		},
-			// 		yAxis: {
-			// 			type: 'value',
-			// 		},
-			// 		series: [{
-			// 			type: 'line',
-			// 			smooth: true,
-			// 			data: dataVal,
-			// 			itemStyle: {
-			// 				color: 'rgba(255, 145, 146, 0.4)',
-
-			// 			},
-			// 		}, ]
-			// 	}
-			// 	return options
-			// },
+			getOptions(dataVal) {
+				let arr=[]
+				dataVal.forEach(item=>{
+					arr.push(parseInt(item))
+				})
+				console.log(dataVal,arr,"dataVal");
+				let options = {
+					title: {
+						text: '正态分布值'
+					},
+					tooltip: {
+						trigger: 'axis'
+					},
+					legend: {
+						data: ['正态分布值'],
+					},
+					grid: {
+						left: '3%',
+						right: '12%',
+						bottom: '3%',
+						containLabel: true
+					},
+					toolbox: {
+						feature: {
+							saveAsImage: {}
+						}
+					},
+					xAxis: {
+						type: 'category',
+						boundaryGap: false,
+						// data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+					},
+					yAxis: {
+						type: 'value',
+					},
+					series: [{
+						type: 'line',
+						smooth: true,
+						data: arr,
+						itemStyle: {
+							color: 'rgba(255, 145, 146, 0.4)',
+						},
+					}, ]
+				}
+				return options
+			},
 			arraySpanMethod({
 				row,
 				column,
 				rowIndex,
 				columnIndex
 			}) {
-				if (rowIndex > 3&& columnIndex === 1) {
+				if (rowIndex > 3 && columnIndex === 1) {
 					// 第二列并且不是第一行，则合并成一列
 					return {
 						rowspan: 1,
@@ -228,11 +232,11 @@
 					this.detail = JSON.parse(res.rows[0].inspectContent).taskInspect
 					this.orgTesttaskList = this.detail.orgTesttaskList
 					this.inspectGroupList = this.detail.inspectGroupList
-					
-					let  dataVal = []
-					let factorVal=[]
+
+					let dataVal = []
+					let factorVal = []
 					let arr = ["样本数", "平均值", "标准差", "方差", "a显著性水平", "F值", "P值(F,双尾)", "t值", "p值(T,双尾)", "拒绝零假设"]
-					this.inspectGroupList.forEach((item,idx) => {
+					this.inspectGroupList.forEach((item, idx) => {
 						arr.forEach((pp, index) => {
 							let dataObj = {}
 							dataObj.leftName = pp
@@ -263,7 +267,7 @@
 							}
 
 							dataVal.push(dataObj)
-							item.inspectSampleFactorList.forEach((ITEM,INDEX)=>{
+							item.inspectSampleFactorList.forEach((ITEM, INDEX) => {
 								let factorObj = {}
 								factorObj.leftName = pp
 								factorObj.factorName = ITEM.factorName
@@ -274,8 +278,12 @@
 									factorObj.val1 = ITEM.inspectSampleList[0]['average']
 									factorObj.val2 = ITEM.inspectSampleList[1]['average']
 								} else if (index == 2) {
-									factorObj.val1 = ITEM.inspectSampleList[0]['standardDeviation']
-									factorObj.val2 = ITEM.inspectSampleList[1]['standardDeviation']
+									factorObj.val1 = ITEM.inspectSampleList[0][
+										'standardDeviation'
+									]
+									factorObj.val2 = ITEM.inspectSampleList[1][
+										'standardDeviation'
+									]
 								} else if (index == 3) {
 									factorObj.val1 = ITEM.inspectSampleList[0]['variance']
 									factorObj.val2 = ITEM.inspectSampleList[1]['variance']
@@ -293,17 +301,17 @@
 									factorObj.val1 = ITEM['hypothesis']
 								}
 								factorVal.push(factorObj)
-								
+
 							})
 						})
 						item.dataVal = dataVal
-						item.factorVal=[]
+						item.factorVal = []
 						item.factorVal.push(factorVal)
 					})
 
 					console.log(this.detail, "？？");
 					this.inspectName = res.rows[0].inspectName
-					this.sampleNum=this.detail.sampleNum
+					this.sampleNum = this.detail.sampleNum
 				})
 			},
 			goExports() {

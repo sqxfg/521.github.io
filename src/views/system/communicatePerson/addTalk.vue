@@ -229,6 +229,7 @@
 						this.queryParams.uploadFile = arr.join("#")
 						this.queryParams.orgId = getStorage("orgId")
 						this.queryParams.uploadName = uploadName.join("#")
+						this.queryParams.tenantName=getTenantName()
 						addCommunicate(this.queryParams).then(res => {
 							this.beforeClose()
 						})

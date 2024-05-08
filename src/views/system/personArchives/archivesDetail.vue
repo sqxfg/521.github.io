@@ -77,8 +77,6 @@
 		mounted() {
 			this.visId=this.$route.query.visId
 			this.temId=this.$route.query.temId
-			// 默认加载第一个tab
-			this.$refs.information[0].getList()
 		}
 	}
 </script>

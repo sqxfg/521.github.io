@@ -1,6 +1,6 @@
 <template>
 	<div class="app-container">
-		<el-form :model="queryParams" ref="queryForm" :inline="true" label-width="68px" @submit.native.prevent>
+		<el-form :model="queryParams" ref="queryForm" :inline="true" label-width="68px" @submit.native.prevent >
 			<el-form-item prop="name">
 				<el-input v-model="queryParams.name" placeholder="请输入标签名称" clearable @clear="handleClear"
 					style="width: 200px;" @keyup.enter="searchFun" />
@@ -48,7 +48,7 @@
 		<!-- 添加-->
 		<el-drawer :title="title" v-model="open" size="500px" @close="handleClose" @open="openDrawer"
 			modal-class="custom-drawer-modal">
-			<el-form ref="formAdd" :model="addform" label-width="80px">
+			<el-form ref="formAdd" :model="addform" label-width="80px" :rules="rules">
 				<el-form-item label="字段名称:" label-width="90" prop="name" required>
 					<el-input v-model="addform.name" placeholder="请输入字段名称" />
 				</el-form-item>
@@ -61,7 +61,7 @@
 				<el-form-item label="提示说明:" label-width="90" prop="reminder">
 					<el-input v-model="addform.reminder" placeholder="请输入字段名称" />
 				</el-form-item>
-				<el-form-item label="对应字段名:" label-width="90" prop="labelName" required v-hasPermi="['system:fields:showInput']">
+				<el-form-item label="对应字段名:" label-width="90" prop="labelName"  v-hasPermi="['system:fields:showInput']">
 					<el-input v-model="addform.labelName" placeholder="请输入字段名称" />
 				</el-form-item>
 				<div v-if="addform.types=='radio'||addform.types=='checkbox'">
@@ -175,11 +175,7 @@
 			message: "引用控件不能为空",
 			trigger: "blur"
 		}],
-		labelName: [{
-			required: true,
-			message: "字段名称不能为空",
-			trigger: "blur"
-		}]
+		
 	}
 	const handleUpdate = (e) => {
 		rowId.value = e.id;
@@ -229,12 +225,14 @@
 		getList();
 	}
 	const submitForm = () => {
-		const optionStr = ref('')
-		let arr = []
-		addform.value.hostId = getStorage("orgId")
+		
 		proxy.$refs["formAdd"].validate(valid => {
 			if (valid) {
+				const optionStr = ref('')
+				let arr = []
+				addform.value.hostId = getStorage("orgId")
 				if (selectVal.value == "radio" || selectVal.value == "checkbox") {
+					console.log(selectVal.value,"？？");
 					if (optionArr.value.length < 1) {
 						proxy.$modal.msgError("选择项至少一条！")
 					} else {
@@ -248,6 +246,7 @@
 						})
 					}
 				}
+				console.log(arr,"arr");
 				optionStr.value = arr.join("#")
 				addform.value.content = optionStr.value
 				if (rowId.value) {
@@ -274,8 +273,10 @@
 	}
 
 	const openDrawer = () => {
-
+		
 		if (title.value == "修改字段") {
+			
+			let optionStr = []
 			let arr = []
 			if (addform.value.types == "radio" || addform.value.types == "checkbox") {
 				if (optionArr.value.length < 1) {
@@ -291,7 +292,7 @@
 			}
 			optionStr.value = arr.join("#")
 			addform.value.content = optionStr.value
-			console.log(addform.value.types, "@@");
+			selectVal.value=addform.value.types
 		}
 
 	}

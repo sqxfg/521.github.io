@@ -23,46 +23,84 @@
 			</div>
 		</el-form>
 		<UniversalTitle :Title="'心理状态跟踪记录'"></UniversalTitle>
-		<div>
-			<div class="headContent">
-				<div class="_text">折线图表默认展示近一个月内的所有心理记录数据，您可以根据时间进行筛选展示。</div>
-				<div class="groupBtns">
-					<div>
-						<el-button size="small" type="primary" link @click="changeTime_btn(item.value)"
-							v-for="item of btns" :key="item.value">
-							{{item.name}}
-						</el-button>
+		<div class="_text">折线图表默认展示近一个月内的所有心理记录数据，您可以根据时间进行筛选展示。</div>
 
-						<el-date-picker v-model="customizeTime" type="daterange" range-separator="~" format="YYYY/MM/DD"
-							value-format="YYYY-MM-DD" start-placeholder="开始时间" end-placeholder="结束时间"
-							@change="changeTime_select()" />
-					</div>
-					<div class="right">
-						<!-- <el-select v-model="typeValue" @change="changeType">
-							<el-option :label="item.name" :value="item.value" v-for="(item,index) of typeList"
-								:key="index" />
-						</el-select> -->
-						<el-dropdown size="small">
-							<el-button plain>
-								更多操作<el-icon class="el-icon--right">
-									<arrow-down />
-								</el-icon>
+		<div class="Echarts">
+			<div class="Echart">
+				<div class="headContent">
+					<div class="groupBtns">
+						<div>
+							<el-button size="small" type="primary" link @click="changeTime_btn(item.value,'0')"
+								v-for="item of btns" :key="item.value">
+								{{item.name}}
 							</el-button>
-							<template #dropdown>
-								<el-dropdown-menu>
-									<el-dropdown-item @click="importVal('0')">数据导出</el-dropdown-item>
-									<el-dropdown-item @click="importVal('1')">数据标记</el-dropdown-item>
-								</el-dropdown-menu>
-							</template>
-						</el-dropdown>
+
+							<el-date-picker v-model="taskTime" type="daterange" range-separator="~" format="YYYY/MM/DD"
+								value-format="YYYY-MM-DD" start-placeholder="开始时间" end-placeholder="结束时间"
+								@change="changeTime_select('0')" class="_inputWidth" />
+						</div>
 					</div>
 				</div>
-				<div class="Echart">
-					<v-chart class="chart" :option="option"></v-chart>
-				</div>
+				<v-chart class="chart" :option='taskTesterData'></v-chart>
 			</div>
+			<div class="Echart">
+				<div class="headContent">
+					<div class="groupBtns">
+						<div>
+							<el-button size="small" type="primary" link @click="changeTime_btn(item.value,'1')"
+								v-for="item of btns" :key="item.value">
+								{{item.name}}
+							</el-button>
 
+							<el-date-picker v-model="recordTime" type="daterange" range-separator="~"
+								format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间"
+								end-placeholder="结束时间" @change="changeTime_select('1')" class="_inputWidth" />
+						</div>
+
+					</div>
+				</div>
+				<v-chart class="chart" :option='recordData'></v-chart>
+			</div>
+			<div class="Echart">
+				<div class="headContent">
+					<div class="groupBtns">
+						<div>
+							<el-button size="small" type="primary" link @click="changeTime_btn(item.value,'2')"
+								v-for="item of btns" :key="item.value">
+								{{item.name}}
+							</el-button>
+
+							<el-date-picker v-model="workTime" type="daterange" range-separator="~"
+								format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间"
+								end-placeholder="结束时间" @change="changeTime_select('2')" class="_inputWidth" />
+						</div>
+
+					</div>
+				</div>
+				<v-chart class="chart" :option='workData'></v-chart>
+			</div>
+			<div class="Echart">
+				<div class="headContent">
+					<div class="groupBtns">
+						<div>
+							<el-button size="small" type="primary" link @click="changeTime_btn(item.value,'3')"
+								v-for="item of btns" :key="item.value">
+								{{item.name}}
+							</el-button>
+
+							<el-date-picker v-model="consultationTime" type="daterange" range-separator="~"
+								format="YYYY/MM/DD" value-format="YYYY-MM-DD" start-placeholder="开始时间"
+								end-placeholder="结束时间" @change="changeTime_select('3')" class="_inputWidth" />
+						</div>
+
+					</div>
+				</div>
+
+
+				<v-chart class="chart" :option='consultationData'></v-chart>
+			</div>
 		</div>
+
 	</div>
 </template>
 
@@ -76,6 +114,10 @@
 	} from "@/api/dictionaryTable";
 	import {
 		getTemDetail,
+		getTrackingList,
+		getWorkList,
+		getRecordList,
+		getConsultationList,
 	} from "@/api/system/personArchives";
 	import {
 		getStorage
@@ -83,7 +125,6 @@
 	export default {
 		data() {
 			return {
-				customizeTime: "", //时间近一年 六个月...
 				typeValue: "0", //选择类型 测评活动 自主测评...
 				typeList: [{
 						name: "测评活动",
@@ -107,7 +148,7 @@
 				],
 				btns: [{
 						name: "近一年记录",
-						value: "0"
+						value: "2"
 					},
 					{
 						name: "近6个月记录",
@@ -115,22 +156,112 @@
 					},
 					{
 						name: "近1个月记录",
-						value: "2"
+						value: "0"
 					},
 					{
 						name: "自定义时间 ：",
 						value: "3"
 					},
 				],
-				option: {
+				labelList: [],
+				content: "",
+				temLabelList: [],
+				workList: "",
+				workData: {},
+				workTime:"",
+				taskTesterList: "",
+				taskTesterData: {},
+				taskTime: "",
+				dateType: "0",
+				recordList: "",
+				recordData: {},
+				recordTime:"",
+				consultationList: "",
+				consultationData: {},
+				consultationTime: ""
+			}
+		},
+		props: ["visId", "temId"],
+		components: {
+			UniversalTitle,
+		},
+		methods: {
+			getTaskTesterData(dateType) {
+				let data = {}
+				data.orgId = getStorage("orgId")
+				data.visId = this.visId
+				let Type = ""
+				if (typeof dateType == 'string') {
+					Type = dateType
+					data.dateType = Type
+				} else {
+					Type = dateType
+				}
+				getTrackingList(this.addDateRange(data, Type)).then(res => {
+					this.taskTesterList = res.taskTesterList
+					this.taskTesterData = this.getOptions(this.taskTesterList, "测评活动", "#517bc8")
+				})
+			},
+			getTaskConsultationData(dateType) {
+				let data = {}
+				data.orgId = getStorage("orgId")
+				data.visId = this.visId
+				let Type = ""
+				if (typeof dateType == 'string') {
+					Type = dateType
+					data.dateType = Type
+				} else {
+					Type = dateType
+				}
+
+				getConsultationList(this.addDateRange(data, Type)).then(res => {
+					this.consultationList = res.consultationList
+					this.consultationData = this.getOptions(this.consultationList, "心理咨询", "#517bc8")
+				})
+			},
+
+			getWorkData(dateType) {
+				let data = {}
+				data.orgId = getStorage("orgId")
+				data.visId = this.visId
+				let Type = ""
+				if (typeof dateType == 'string') {
+					Type = dateType
+					data.dateType = Type
+				} else {
+					Type = dateType
+				}
+				getWorkList(this.addDateRange(data, Type)).then(res => {
+					this.taskTesterList = res.taskTesterList
+					this.taskTesterData = this.getOptions(this.taskTesterList, "心理工作", "#517bc8")
+				})
+			},
+			getTaskRecordData(dateType) {
+				let data = {}
+				data.orgId = getStorage("orgId")
+				data.visId = this.visId
+				let Type = ""
+				if (typeof dateType == 'string') {
+					Type = dateType
+					data.dateType = Type
+				} else {
+					Type = dateType
+				}
+				getRecordList(this.addDateRange(data, Type)).then(res => {
+					this.taskTesterList = res.taskTesterList
+					this.taskTesterData = this.getOptions(this.taskTesterList, "心理记录", "#517bc8")
+				})
+			},
+
+			getOptions(dataVal, title, color) {
+				let XData = dataVal[0]
+				let YData = dataVal[1]
+				let options = {
 					title: {
-						text: '人员心理状态跟踪记录'
+						text: title
 					},
 					tooltip: {
 						trigger: 'axis'
-					},
-					legend: {
-						data: ['测评活动', '心理记录', '心理工作', '心理咨询'],
 					},
 					grid: {
 						left: '3%',
@@ -147,7 +278,7 @@
 						name: "日期（年月日）",
 						type: 'category',
 						boundaryGap: false,
-						data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+						data: XData
 					},
 					yAxis: {
 						name: "预警状态",
@@ -171,79 +302,47 @@
 						}
 					},
 					series: [{
-							name: '测评活动',
-							type: 'line',
-							data: [0, 1, 2, 3, 1, 2, 1],
-							itemStyle: {
-								lineStyle: {
-									color: '#517bc8'
-								}
-							},
+						name: 'title',
+						type: 'line',
+						data: YData,
+						itemStyle: {
+							color: color
 						},
-						{
-							name: '心理记录',
-							type: 'line',
-							data: [1, 1, 2, 2, 2, 3, 1],
-							itemStyle: {
-								lineStyle: {
-									color: '#ed7d31'
-								}
-							},
-						},
-						{
-							name: '心理工作',
-							type: 'line',
-							data: [3, 1, 2, 1, 2, 3, 1],
-							itemStyle: {
-								lineStyle: {
-									color: '#a4a4a4'
-								}
-							},
-						},
-						{
-							name: '心理咨询',
-							type: 'line',
-							data: [0, 2, 3, 1, 1, 0, 0],
-							itemStyle: {
-								lineStyle: {
-									color: '#ffc000'
-								}
-							},
-						}
-					]
-				},
-				labelList: [],
-				content: "",
-				temLabelList: []
-			}
-		},
-		props: ["visId", "temId"],
-		components: {
-			UniversalTitle,
-		},
-		methods: {
-
-			// 更多操作
-			importVal(e) {
-				// 0 数据导出 1 数据标记
-				console.log(e, "e");
+					}]
+				}
+				return options
 			},
+
 			// 类型变化
 			changeType(e) {
 				console.log(e, "e");
 			},
-			// 时间变化
-			changeTime_select() {
-				// console.log(this.customizeTime,"ee"); ["2023-1-1","2023-1-1"]
+			// 日期确认时触发
+			changeTime_select(index) {
+				if (index == 0) {
+					this.getTaskTesterData(this.taskTime)
+				} else if (index == 1) {
+					this.getTaskRecordData(this.recordTime)
+				} else if (index == 2) {
+					this.getWorkData(this.workTime)
+				} else if (index == 3) {
+					this.getTaskConsultationData(this.consultationTime)
+
+				}
 			},
-			changeTime_btn(value) {
-				console.log(value, "value");
+			changeTime_btn(value, index) {
+				if (index == 0) {
+					this.getTaskTesterData(value)
+				}else if (index == 1) {
+					this.getTaskRecordData(value)
+				} else if (index == 2) {
+					this.getWorkData(value)
+				} else if (index == 3) {
+					this.getTaskConsultationData(value)
+
+				}
 			},
-			getList() {
-				// 信息接口
-				// 图形接口
-				console.log("1");
-			},
+
 			getDetail() {
 				let data = {
 					temId: this.temId
@@ -251,16 +350,17 @@
 				getTemDetail(data).then(res => {
 					let arr = []
 					this.formList = res.rows
-					if(this.content){
+					if (this.content) {
 						this.formList.forEach((item, index) => {
 							let data = {}
 							data.label = item.name
-							data.value = this.content.split("#")[index]=='null'?'未填写':this.content.split("#")[index]
+							data.value = this.content.split("#")[index] == 'null' ? '未填写' : this.content
+								.split("#")[index]
 							arr.push(data)
 						})
 						this.temLabelList = arr
 					}
-					
+
 				})
 			}
 		},
@@ -271,8 +371,11 @@
 			})
 
 			setTimeout(res => {
+				this.getTaskTesterData('0')
+				this.getWorkData('0')
+				this.getTaskRecordData('0')
+				this.getTaskConsultationData('0')
 				let data = {}
-				console.log(this.visId, "？？");
 				data.orgId = getStorage("orgId")
 				data.visitorId = this.visId
 
@@ -364,8 +467,14 @@
 </script>
 
 <style scoped>
+	.Echarts {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+	}
+
 	.Echart {
-		width: 1200px;
+		width: 800px;
 		margin-top: 50px;
 	}
 
@@ -384,8 +493,7 @@
 
 	.groupBtns {
 		display: flex;
-		margin-top: 20px;
-		width: 1200px;
+		margin-bottom: 28px;
 	}
 
 	.right {
