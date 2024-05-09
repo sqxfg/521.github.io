@@ -13,6 +13,15 @@ export function getOrganizationalDetail(orgId) {
 		method: 'get',
 	})
 }
+
+// 查询单位详情
+export function getRootOrgDetail(orgId) {
+	return request({
+		url: '/system/organizational/rootOrg/'+orgId,
+		method: 'get',
+	})
+}
+
 // 查询单位列表
 export function getOrganizational(data) {
 	return request({

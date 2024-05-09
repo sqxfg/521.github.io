@@ -86,7 +86,7 @@
 				<el-table-column prop="userNum" label="单位人数" show-overflow-tooltip />
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
-						<el-button size="small" type="primary" v-if="scope.row.status==0&&scope.row.orgId!=nowOrgId" link
+						<el-button size="small" type="primary" v-if="scope.row.status==0 && scope.row.orgId!=nowOrgId && scope.row.level<subordinateLevel" link
 							@click="addUser(scope.row.orgId,'2')">
 							添加下级
 						</el-button>
@@ -114,7 +114,7 @@
 				</el-table-column>
 			</el-table>
 		</div>
-		<addUser :rightDrawer="rightDrawer" :type="type" :row="row" ref="addUser" :parentIdList="tableData"
+		<addUser :rightDrawer="rightDrawer" :type="type" :row="row" ref="addUser" :parentIdList="parentList"
 			:natureList="natureList"></addUser>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :natureList="natureList" :detailRow="detailRow">
 		</checkDetail>
@@ -140,7 +140,7 @@
 		getData,
 	} from "@/api/dictionaryTable";
 	import {
-		getOrganizational,
+		getOrganizational, getRootOrgDetail,
 	} from "@/api/system/orgAnizational";
 	export default {
 		data() {
@@ -157,6 +157,7 @@
 					searchValue: "",
 					address: "",
 					areaRegion: "",
+					subordinateLevel:"",
 					dateRange: []
 				}, //列表接口数据
 				isNo: false,
@@ -175,6 +176,12 @@
 				detailRow: "",
 				parentList: [],
 				tenantName:"",
+				// 单位等级
+				level:"",
+				// 层级权限数量
+				subordinateLevel:"",
+				// 下属单位数量
+				subordinateNum:"",
 				nowOrgId:""
 			};
 		},
@@ -228,9 +235,24 @@
 				this.showMove = true
 			},
 			addUser(row, type) {
-				this.rightDrawer = true
-				this.type = type
-				this.row = row
+				// 获取根单位信息：层级权限数量、下层单位数量等信息
+				if (this.level >= this.subordinateLevel) {
+					this.$modal.confirm('已达到最大的单位层级权限数量，如有需要，可以联系管理员进行扩充。')
+							.then(function() {})
+							.then(() => {})
+							.catch(() => {});
+				} else {
+					// 添加单位时，上级单位树最低一级单位不取
+					this.queryParams.subordinateLevel=this.subordinateLevel;
+					getOrganizational(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
+						this.parentList = res.data
+						setTimeout(() => {
+							this.rightDrawer = true
+							this.type = type
+							this.row = row
+						}, 800)
+					})
+				}
 			},
 
 			goDetail(row) {
@@ -304,6 +326,7 @@
 			},
 			getList() {
 				this.loading = true
+				this.queryParams.subordinateLevel="";
 				getOrganizational(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.data
 					this.parentList = this.parentList.length > 0 ? this.parentList : this.tableData
@@ -320,7 +343,14 @@
 				this.queryParams.ancestors = localStorage.getItem("orgId") == "100" ? '' : localStorage.getItem("orgId")
 			}
 			this.nowOrgId=getStorage('orgId')
-			this.getList()
+			getRootOrgDetail(this.nowOrgId).then(res => {
+				this.subordinateLevel = res.data.rootOrg.subordinateLevel;
+				this.subordinateNum = res.data.rootOrg.subordinateNum;
+				this.level = res.data.org.level;
+				setTimeout(re=>{
+					this.getList()
+				},100)
+			})
 			this.tenantName=getTenantName()
 			getData("org_nature").then(res => {
 				this.natureList = res.data;
