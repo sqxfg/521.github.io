@@ -273,7 +273,8 @@
 					query: {
 						taskId: row.taskId,
 						visitorId: row.orgTaskTester[0].visId,
-						templateId:row.templateId
+						templateId:row.templateId,
+						scaleIds:row.scaleId
 					}
 				})
 			},

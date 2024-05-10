@@ -292,14 +292,15 @@
 				});
 			},
 			goDetail(row) {
-				// this.checkDetail = true
-				this.$router.push({
-					path: "teamReport",
-					query: {
-						taskId: row.taskId,
-						taskName: row.taskName
-					}
-				})
+				this.checkDetail = true
+				this.teamReport
+				// this.$router.push({
+				// 	path: "teamReport",
+				// 	query: {
+				// 		taskId: row.taskId,
+				// 		taskName: row.taskName
+				// 	}
+				// })
 			},
 			NoUse(val) {
 				this.dialogVisible = true

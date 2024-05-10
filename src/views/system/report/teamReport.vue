@@ -154,12 +154,12 @@
 				<div class="intriduce border" v-if="item.factorArr.length>0">
 					<div class="topIcon">因子统计分析</div>
 
-					<div>
-						<el-table :data="item.factorArr" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
-							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
-							:span-method="objectSpanMethod(item.factorArr.length)">
+					<div v-for="pp of item.factorArr">
+						<el-table :data="pp" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
+							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe 
+							:span-method="objectSpanMethod(pp.length)">
 							<el-table-column prop="factorName" label="" show-overflow-tooltip />
-							<el-table-column prop="factorName" label="组织名称" show-overflow-tooltip />
+							<el-table-column prop="header" label="组织名称" show-overflow-tooltip />
 							<el-table-column prop="header" label="" show-overflow-tooltip />
 							<el-table-column prop="factorRegular" label="正常" show-overflow-tooltip />
 							<el-table-column prop="factorYellow" label="轻度预警" show-overflow-tooltip />
@@ -167,7 +167,6 @@
 							<el-table-column prop="factorRed" label="重度预警" show-overflow-tooltip />
 							<el-table-column prop="factorNum" label="总计" show-overflow-tooltip />
 						</el-table>
-						<!-- <report-table :tableData="item.factorArr" ></report-table> -->
 					</div>
 					<div>
 						说明一：不同量表之间因预警分值的不同，预警程度(纬度)不同;
@@ -498,14 +497,13 @@
 										'NaN' ? '0'+ "%" : p.factorNumProportion +"%"
 									arr.push(allObj)
 									arr.push(proportionObj)
-									factorArr=arr
-									// factorArr.push(arr) 
+									factorArr.push(arr) 
 								}
 								
 							}
 						})
-						// console.log(factorArr,"factorArr");
-						console.log(scoreArr);
+						console.log(factorArr,"factorArr");
+						// console.log(scoreArr);
 						item.scoreArr = scoreArr ? scoreArr : [];
 						item.factorArr = factorArr ? factorArr : [];
 						let subArr = []

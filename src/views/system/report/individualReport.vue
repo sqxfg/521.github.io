@@ -241,10 +241,13 @@
 	import {
 		getWebSeparateData,
 		getWebSelfData,
-		getTemInfo
+		getTemInfo,
+		queryReportPopularScienceList,
+		reportMentalTrainingOrg
 	} from "@/api/system/orgTesttask";
 	import {
-		getTenantName
+		getTenantName,
+		getStorage
 	} from '@/utils/auth'
 	export default {
 		data() {
@@ -274,6 +277,19 @@
 			}
 		},
 		methods: {
+			getPopularScienceList(scaleId) {
+				let data = {}
+				data.orgId = getStorage("orgId")
+				data.scaleId = scaleId
+				data.orgNature = getStorage("orgNature")
+				data.stage = getStorage("stage") ? getStorage("stage") : ""
+				queryReportPopularScienceList(data).then(res => {
+					this.recommendList = res.data.recommendList
+				})
+				reportMentalTrainingOrg(data).then(res => {
+					this.RecommendList = res.data.recommendList
+				})
+			},
 			getTemDetaill() {
 				let obj = {
 					temId: this.templateId,
@@ -530,10 +546,11 @@
 			},
 		},
 		mounted() {
-
 			this.templateId = this.$route.query.templateId
 			this.taskId = this.$route.query.taskId
 			this.scaleId = this.$route.query.scaleId
+			let scaleIds=this.$route.query.scaleIds
+			this.getPopularScienceList(this.scaleId?this.scaleId:scaleIds)
 			if (this.taskId != null) {
 				this.getReport()
 				this.getTemDetaill()
