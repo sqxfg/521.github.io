@@ -247,6 +247,7 @@ import {
 export default {
   data() {
     return {
+      childrenNum: 0,
       showMove: false,
       options: city,
       showSearch: true,
@@ -338,6 +339,12 @@ export default {
       this.showMove = true;
     },
     addUser(row, type) {
+      if (this.subordinateNum > 0 && this.childrenNum >= this.subordinateNum) {
+        this.$message.error(
+          "已达到最大的下属单位数量，如有需要，可以联系管理员进行扩充。"
+        );
+        return;
+      }
       // 获取根单位信息：层级权限数量、下层单位数量等信息
       if (this.level >= this.subordinateLevel) {
         this.$modal
@@ -442,12 +449,24 @@ export default {
         this.tableData = res.data;
         this.parentList =
           this.parentList.length > 0 ? this.parentList : this.tableData;
+        this.childrenNum = this.getSubordinateNum(this.parentList) - 1;
         setTimeout(() => {
           this.loading = false;
         }, 800);
       });
     },
+    getSubordinateNum(data) {
+      let num = 0;
+      data.forEach((item) => {
+        if (item.children) {
+          num += this.getSubordinateNum(item.children);
+        }
+        num++;
+      });
+      return num;
+    },
   },
+
   mounted() {
     if (this.$route.query.orgId) {
       this.queryParams.ancestors = this.$route.query.orgId;
