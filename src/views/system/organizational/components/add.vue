@@ -357,6 +357,8 @@ export default {
     onSelectPMenu(e) {
       if (e.length == this.subordinateLevel) {
         this.disabledswitch = false;
+      } else {
+        this.disabledswitch = true;
       }
     },
     changeOrgNature(e) {
@@ -522,6 +524,8 @@ export default {
     getRow(val) {
       if (val.level > 2) {
         this.disabledswitch = false;
+      } else {
+        this.disabledswitch = true;
       }
       this.$nextTick(() => {
         if (val && this.type == "1") {
