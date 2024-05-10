@@ -25,7 +25,7 @@
         <el-input
           class="_inputWidth"
           v-model="formVal.userName"
-          :disabled = isDisabled
+          :disabled="isDisabled"
           placeholder="请输入登录账号"
           onkeyup="value=value.replace(/[^\x00-\xff]/g, '')"
         />
@@ -53,6 +53,7 @@
       <el-form-item prop="ParentId" label="上级单位 : ">
         <el-cascader
           :options="parentIdList"
+          @change="onSelectPMenu"
           :props="{ checkStrictly: true, value: 'orgId', label: 'orgName' }"
           clearable
           :disabled="isDisabled2"
@@ -154,7 +155,11 @@
           />
         </div>
       </el-form-item>
-      <el-form-item prop="isOpen" label="是否开启附属单位管理 : ">
+      <el-form-item
+        prop="isOpen"
+        label="是否开启附属单位管理 : "
+        v-if="disabledswitch"
+      >
         <el-switch
           v-model="formVal.isOpen"
           style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
@@ -243,6 +248,7 @@ export default {
   data() {
     return {
       options: city,
+      disabledswitch: true,
       isShow: false, //添加是否弹出
       formVal: {
         userName: "",
@@ -336,11 +342,23 @@ export default {
       },
     };
   },
-  props: ["rightDrawer", "type", "row", "natureList", "parentIdList"],
+  props: [
+    "rightDrawer",
+    "type",
+    "row",
+    "natureList",
+    "parentIdList",
+    "subordinateLevel",
+  ],
   components: {
     UniversalTitle,
   },
   methods: {
+    onSelectPMenu(e) {
+      if (e.length == this.subordinateLevel) {
+        this.disabledswitch = false;
+      }
+    },
     changeOrgNature(e) {
       let obj = this.changeVal(this.natureList, e);
       if (obj.dictValue == 0) {
@@ -502,6 +520,9 @@ export default {
       this.getRow(this.row);
     },
     getRow(val) {
+      if (val.level > 2) {
+        this.disabledswitch = false;
+      }
       this.$nextTick(() => {
         if (val && this.type == "1") {
           this.formVal = JSON.parse(JSON.stringify(val));
