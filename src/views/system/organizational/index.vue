@@ -340,19 +340,13 @@ export default {
     },
     addUser(row, type) {
       if (this.subordinateNum > 0 && this.childrenNum >= this.subordinateNum) {
-        this.$message.error(
-          "已达到最大的下属单位数量，如有需要，可以联系管理员进行扩充。"
-        );
+        this.$modal.confirm("已达到最大的下属单位数量，如有需要，可以联系管理员进行扩充。")
+            .catch(() => {});
         return;
       }
       // 获取根单位信息：层级权限数量、下层单位数量等信息
-      if (this.level >= this.subordinateLevel) {
-        this.$modal
-          .confirm(
-            "已达到最大的单位层级权限数量，如有需要，可以联系管理员进行扩充。"
-          )
-          .then(function () {})
-          .then(() => {})
+      if (this.subordinateLevel > 0 && this.level >= this.subordinateLevel) {
+        this.$modal.confirm("已达到最大的单位层级权限数量，如有需要，可以联系管理员进行扩充。")
           .catch(() => {});
       } else {
         // 添加单位时，上级单位树最低一级单位不取
