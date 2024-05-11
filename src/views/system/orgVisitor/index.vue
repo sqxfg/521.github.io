@@ -415,6 +415,7 @@
 			getList() {
 				this.loading = true
 				this.queryParams.orgId = getStorage("orgId")
+				this.queryParams.userId = getStorage("userId")
 				console.log(this.queryParams.dateRange,"this.queryParams.dateRange");
 				getOrgVisitor(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows
@@ -441,6 +442,9 @@
 			getTree() {
 				let data = {}
 				data.orgId = getStorage("orgId")
+				if ('02' === getStorage("userType")) {
+					data.userId = getStorage("userId");
+				}
 				getStructure(data).then(res => {
 					this.treeList = res.data
 				})
