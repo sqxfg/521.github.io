@@ -190,7 +190,6 @@ import { getData } from "@/api/dictionaryTable";
 export default {
   data() {
     return {
-      disabledArr: [],
       isRead: false,
       isShow: false, //添加是否弹出
       specification: "", //账号类型是否设置为手机号/身份证
@@ -329,9 +328,6 @@ export default {
     },
     // 添加/编辑框
     submitForm(formName) {
-      this.formVal.StrId = this.formVal.StrId.filter((item) => {
-        return !this.disabledArr.includes(item);
-      });
       this.$refs[formName].validate((valid) => {
         if (valid) {
           this.formVal.orgId = localStorage.getItem("orgId");
@@ -381,16 +377,10 @@ export default {
       data.forEach((item) => {
         if (item.unavailable == 1) {
           item.isDisabled = true;
-          this.disabledArr.push(item.strId);
         }
         if (item.children && item.children.length > 0) {
           this.settreeData(item.children);
-        } else {
-          if (item.unavailable == 1) {
-            item.isDisabled = true;
-          }
         }
-        this.disabledArr = Array.from(new Set(this.disabledArr));
       });
     },
     cancel(formName) {
