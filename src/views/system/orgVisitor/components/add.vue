@@ -377,7 +377,22 @@ export default {
         }
       });
     },
-
+    settreeData(data) {
+      data.forEach((item) => {
+        if (item.unavailable == 1) {
+          item.isDisabled = true;
+          this.disabledArr.push(item.strId);
+        }
+        if (item.children && item.children.length > 0) {
+          this.settreeData(item.children);
+        } else {
+          if (item.unavailable == 1) {
+            item.isDisabled = true;
+          }
+        }
+        this.disabledArr = Array.from(new Set(this.disabledArr));
+      });
+    },
     cancel(formName) {
       this.$parent.rightDrawer = false;
       this.$refs[formName].resetFields();
@@ -386,15 +401,9 @@ export default {
   watch: {
     treeList: {
       handler: function (val) {
-        val.forEach((item) => {
-          if (item.unavailable == 1) {
-            item.isDisabled = true;
-            this.disabledArr.push(item.strId);
-            this.disabledArr = Array.from(new Set(this.disabledArr));
-          } else {
-            item.isDisabled = false;
-          }
-        });
+        if (val) {
+          this.settreeData(val);
+        }
       },
       deep: true,
     },
