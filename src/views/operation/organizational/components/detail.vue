@@ -52,7 +52,7 @@
 					</span>
 				</el-descriptions-item>
 				<el-descriptions-item label="人员账号前缀"
-					v-if="formVal.specification!='3'||formVal.specification!=4">{{formVal.namePrefix}}</el-descriptions-item>
+					v-if="formVal.specification==='0' || formVal.specification==='1' || formVal.specification==='5'">{{formVal.namePrefix}}</el-descriptions-item>
 				<el-descriptions-item
 					label="团体报告是否进行即时生成">{{formVal.reportsLimitation=='0'?'是':'否'}}</el-descriptions-item>
 				<el-descriptions-item label="合同期限">{{formVal.contractPeriod}}</el-descriptions-item>

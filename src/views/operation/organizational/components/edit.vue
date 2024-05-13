@@ -87,7 +87,7 @@
 				<div class="textStyle">账号生成规则为：【SDDT+年月日+序列】例如：SDDT202305071</div>
 				<el-form-item prop="namePrefix" label="※人员账号前缀 : " v-if="showRuleInput">
 					<el-input class="_inputWidth" v-model="formVal.namePrefix" placeholder="请输入人员账号前缀"
-						onkeyup="value=value.replace(/[^a-zA-Z]/g, '')" />
+						onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')" />
 				</el-form-item>
 				<el-form-item prop="reportsLimitation" label="团体报告是否进行即时生成 : " label-width="200px">
 					<el-switch v-model="formVal.reportsLimitation"

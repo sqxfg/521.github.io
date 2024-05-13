@@ -49,6 +49,14 @@
           手机号可作为登录账号登录该系统
         </div>
       </el-form-item>
+      <el-form-item prop="specification" label="人员账号生成规则 : " label-width="200px">
+        <el-select placeholder="请选择生成规则" v-model="formVal.specification" class="_inputWidth" @change="changeRule">
+          <el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of ruleList" :key="index" />
+        </el-select>
+      </el-form-item>
+      <el-form-item prop="namePrefix" label="人员账号前缀 : " v-if="showRuleInput">
+        <el-input class="_inputWidth" v-model="formVal.namePrefix" placeholder="请输入人员账号前缀" onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')" />
+      </el-form-item>
       <UniversalTitle :Title="'单位信息'"></UniversalTitle>
       <el-form-item prop="ParentId" label="上级单位 : ">
         <el-cascader
@@ -179,15 +187,15 @@
 
 <script>
 import {
-  validateNickName,
-  validateTelNum,
-  validateSuperiorOrg,
-  validateNature,
-  validateStage,
-  validateEducational,
-  validateOrgName,
-  validateAddress,
-  validateContracrDate,
+    validateNickName,
+    validateTelNum,
+    validateSuperiorOrg,
+    validateNature,
+    validateStage,
+    validateEducational,
+    validateOrgName,
+    validateAddress,
+    validateContracrDate, validateSelectRegular, validateInputRegular,
 } from "@/utils/reg.js";
 import { getTenantName } from "@/utils/auth";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
@@ -260,6 +268,8 @@ export default {
         orgName: "",
         stage: "",
         educational: "",
+        specification: "",
+        namePrefix: "",
         AreaCode: "",
         areaRegion: "",
         areaAddress: "",
@@ -269,6 +279,8 @@ export default {
         orgId: "",
       },
       orgNatureVal: false, //教育阶段是否展示
+      ruleList: "",
+      showRuleInput: false,
       stageVal: false,
       stageList: "",
       educationalList: "",
@@ -311,6 +323,18 @@ export default {
             trigger: "change",
           },
         ],
+        specification: [{
+          required: true,
+          validator: validateSelectRegular,
+          trigger: 'blur',
+          regName: "生成规则"
+        }],
+        namePrefix: [{
+          required: true,
+          validator: validateInputRegular,
+          trigger: 'blur',
+          regName: "账号前缀"
+        }],
         educational: [
           {
             required: true,
@@ -354,6 +378,14 @@ export default {
     UniversalTitle,
   },
   methods: {
+    changeRule(e) {
+      if (e == 1 || e == 0 || e == 5) {
+        this.showRuleInput = true
+      } else {
+        this.showRuleInput = false
+      }
+    },
+
     onSelectPMenu(e) {
       if (e.length == this.subordinateLevel) {
         this.disabledswitch = false;
@@ -565,6 +597,10 @@ export default {
       // 	this.educationalList = res.data
       //
       // })
+
+      getData("num_rule").then(res => {
+        this.ruleList = res.data;
+      })
 
       //上级组织
       let orgId = this.$route.query.roleId
