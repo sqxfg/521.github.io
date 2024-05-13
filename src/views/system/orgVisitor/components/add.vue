@@ -135,7 +135,12 @@
       <el-form-item prop="StrId" label="所属组织 : ">
         <el-cascader
           :options="treeList"
-          :props="{ value: 'strId', label: 'strName', checkStrictly: 'true' }"
+          :props="{
+            value: 'strId',
+            label: 'strName',
+            checkStrictly: 'true',
+            disabled: 'isDisabled',
+          }"
           clearable
           :disabled="isRead || this.type == 1"
           placeholder="请选择所属组织"
@@ -170,7 +175,8 @@ import {
   validateTelNum,
   validateAffiliatedOrg,
   validateIdNumber,
-  validateSelectRegular, validateNickName,
+  validateSelectRegular,
+  validateNickName,
 } from "@/utils/reg.js";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 import { editorgVisitor, orgVisitor } from "@/api/system/orgVisitor";
@@ -184,6 +190,7 @@ import { getData } from "@/api/dictionaryTable";
 export default {
   data() {
     return {
+      disabledArr: [],
       isRead: false,
       isShow: false, //添加是否弹出
       specification: "", //账号类型是否设置为手机号/身份证
@@ -247,7 +254,7 @@ export default {
         nickName: [
           {
             required: true,
-						validator: validateNickName,
+            validator: validateNickName,
             trigger: "blur",
           },
         ],
@@ -322,6 +329,9 @@ export default {
     },
     // 添加/编辑框
     submitForm(formName) {
+      this.formVal.StrId = this.formVal.StrId.filter((item) => {
+        return !this.disabledArr.includes(item);
+      });
       this.$refs[formName].validate((valid) => {
         if (valid) {
           this.formVal.orgId = localStorage.getItem("orgId");
@@ -374,6 +384,20 @@ export default {
     },
   },
   watch: {
+    treeList: {
+      handler: function (val) {
+        val.forEach((item) => {
+          if (item.unavailable == 1) {
+            item.isDisabled = true;
+            this.disabledArr.push(item.strId);
+            this.disabledArr = Array.from(new Set(this.disabledArr));
+          } else {
+            item.isDisabled = false;
+          }
+        });
+      },
+      deep: true,
+    },
     rightDrawer(val) {
       this.isShow = val;
     },
@@ -400,7 +424,7 @@ export default {
       this.rules.nickName = [
         {
           required: true,
-					validator: validateNickName,
+          validator: validateNickName,
           trigger: "blur",
         },
       ];
