@@ -3,12 +3,12 @@
 		@closed="beforeClose" class="_bodyContent" @open="open">
 		<div style="display: flex;">
 			<div class="_tree">
-				<el-input v-model="queryParams.orgName" placeholder="请输入组织名称" class="_input" @input="searchVal" />
+				<el-input v-model="queryParams.orgName" placeholder="请输入组织名称" class="_input"  />
 				<el-tree :data="treeData" class="el_tree" @node-click="clickTree"></el-tree>
 			</div>
 			<div class="_table">
 				<div class="_btn_flex">
-					<el-button class="_btn" type="primary" @click="addOrg('')">团体报告</el-button>
+					<el-button class="_btn" type="primary" @click="lookReport">团体报告</el-button>
 					<el-button class="_btn" type="primary" @click="addOrg('')">导出选项统计</el-button>
 				</div>
 				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
@@ -16,12 +16,11 @@
 					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 						width="100" />
 					<el-table-column prop="orgName" label="所属组织" show-overflow-tooltip />
-					<el-table-column prop="userName" label="咨询师" show-overflow-tooltip />
-					<el-table-column prop="phonenumber" label="报告状态" show-overflow-tooltip />
+					<el-table-column prop="contactName" label="咨询师" show-overflow-tooltip />
+					<el-table-column prop="reportStatus" label="报告状态" show-overflow-tooltip />
 					<el-table-column prop="phonenumber" label="预警比例" show-overflow-tooltip />
 					<el-table-column prop="nickName" label="预警因子" show-overflow-tooltip />
-					<el-table-column prop="areaRegion" label="参与人数" show-overflow-tooltip />
-
+					<el-table-column prop="testNum" label="参与人数" show-overflow-tooltip />
 					<el-table-column label="操作" width="150">
 						<template #default="scope">
 							<el-button size="small" type="primary" link
@@ -40,12 +39,13 @@
 
 <script>
 	import {
-
-		getOrganizational
-	} from "@/api/system/orgAnizational";
+		queryTaskReportTaskList
+	} from "@/api/system/orgTesttask";
 	import {
-		getStorage
+		getStorage,
+		getTenantName
 	} from "@/utils/auth"
+
 	export default {
 		data() {
 			return {
@@ -65,17 +65,23 @@
 					searchValue: ""
 				}, //列表接口数据
 				treeData: [],
+				loading:""
 			}
 		},
-		props: ["checkDetail"],
+		props: ["checkDetail","taskId"],
 
 		methods: {
+			
 			open(){
 				this.getList()
 			},
 			lookReport() {
 				this.$router.push({
 					path: "teamReport",
+					query: {
+						taskId: this.tableData[0].taskId,
+						taskName: this.tableData[0].taskName
+					}
 				})
 			},
 
@@ -102,9 +108,10 @@
 			},
 			getList() {
 				this.loading = true
-				getOrganizational(this.queryParams).then(res => {
-					this.tableData = res.data
-					this.changeVal(this.tableData)
+				this.queryParams.taskId=this.taskId
+				this.queryParams.tenantName=getTenantName()
+				queryTaskReportTaskList(this.queryParams).then(res => {
+					this.tableData = res.rows
 					setTimeout(() => {
 						this.loading = false
 					}, 800)

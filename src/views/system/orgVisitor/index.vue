@@ -415,7 +415,7 @@
 			getList() {
 				this.loading = true
 				this.queryParams.orgId = getStorage("orgId")
-				this.queryParams.userId = getStorage("userId")
+				// this.queryParams.userId = getStorage("userId")
 				console.log(this.queryParams.dateRange,"this.queryParams.dateRange");
 				getOrgVisitor(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows

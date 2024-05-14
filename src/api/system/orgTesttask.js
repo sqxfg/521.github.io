@@ -1,4 +1,13 @@
 import request from '@/utils/request'
+
+//团体报告详情列表
+export function queryTaskReportTaskList(query) {
+	return request({
+		url: '/testtask/taskReport/taskList',
+		method: 'get',
+		params: query
+	})
+}
 //报告训练推荐列表
 export function reportMentalTrainingOrg(query) {
 	return request({
