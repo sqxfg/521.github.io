@@ -562,6 +562,12 @@ export default {
       this.$nextTick(() => {
         if (val && this.type == "1") {
           this.formVal = JSON.parse(JSON.stringify(val));
+          if (this.formVal.specification == '1' || this.formVal.specification == '0' || this.formVal.specification == '5') {
+            this.showRuleInput = true
+          } else {
+            this.showRuleInput = false
+          }
+
           this.formVal.AreaCode = this.formVal.areaCode.split("-");
           this.formVal.ContracrDate = this.formVal.contractPeriod.split("~");
           if (this.formVal.subordinateLimitation == "0") {
@@ -574,7 +580,6 @@ export default {
             this.stageVal = true;
           }
           this.formVal.ParentId = val.parentId;
-          console.log(this.formVal.ParentId);
           getDatabase(this.formVal.areaCode.split("-")[0]).then((res) => {
             this.formVal.tenantName = res.data.tenantName;
           });
