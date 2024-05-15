@@ -135,7 +135,12 @@
       <el-form-item prop="StrId" label="所属组织 : ">
         <el-cascader
           :options="treeList"
-          :props="{ value: 'strId', label: 'strName', checkStrictly: 'true' }"
+          :props="{
+            value: 'strId',
+            label: 'strName',
+            checkStrictly: 'true',
+            disabled: 'isDisabled',
+          }"
           clearable
           :disabled="isRead || this.type == 1"
           placeholder="请选择所属组织"
@@ -170,7 +175,8 @@ import {
   validateTelNum,
   validateAffiliatedOrg,
   validateIdNumber,
-  validateSelectRegular, validateNickName,
+  validateSelectRegular,
+  validateNickName,
 } from "@/utils/reg.js";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 import { editorgVisitor, orgVisitor } from "@/api/system/orgVisitor";
@@ -247,7 +253,7 @@ export default {
         nickName: [
           {
             required: true,
-						validator: validateNickName,
+            validator: validateNickName,
             trigger: "blur",
           },
         ],
@@ -367,13 +373,30 @@ export default {
         }
       });
     },
-
+    settreeData(data) {
+      data.forEach((item) => {
+        if (item.unavailable == 1) {
+          item.isDisabled = true;
+        }
+        if (item.children && item.children.length > 0) {
+          this.settreeData(item.children);
+        }
+      });
+    },
     cancel(formName) {
       this.$parent.rightDrawer = false;
       this.$refs[formName].resetFields();
     },
   },
   watch: {
+    treeList: {
+      handler: function (val) {
+        if (val) {
+          this.settreeData(val);
+        }
+      },
+      deep: true,
+    },
     rightDrawer(val) {
       this.isShow = val;
     },
@@ -400,7 +423,7 @@ export default {
       this.rules.nickName = [
         {
           required: true,
-					validator: validateNickName,
+          validator: validateNickName,
           trigger: "blur",
         },
       ];

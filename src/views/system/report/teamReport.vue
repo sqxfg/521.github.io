@@ -101,27 +101,28 @@
 						暂无
 					</div>
 				</div>
-				<div class="intriduce border" v-if="factorDate.length>0">
+				<div class="intriduce border" v-if="item.positiveFactorArr.length>0">
 					<div class="topIcon">阳性检测状况统计表</div>
 
 					<div>
-						<el-table :data="item.scoreArr" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
-							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-							<el-table-column prop="value" label="总分" show-overflow-tooltip />
+						<el-table :data="item.positiveFactorArr" style="width: 100%; margin-bottom: 20px"
+							row-key="orgId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
+							stripe>
+							<el-table-column prop="factorName" label="因子名称" show-overflow-tooltip />
 							<el-table-column prop="value" label="轻度预警" show-overflow-tooltip>
-								<el-table-column prop="value" label="人数" show-overflow-tooltip />
-								<el-table-column prop="value" label="比例" show-overflow-tooltip />
-								<el-table-column prop="value" label="参考值" show-overflow-tooltip />
+								<el-table-column prop="factorYellow" label="人数" show-overflow-tooltip />
+								<el-table-column prop="factorYellowProportion" label="比例" show-overflow-tooltip />
+								<el-table-column prop="fascopeyellow" label="参考值" show-overflow-tooltip />
 							</el-table-column>
 							<el-table-column prop="value" label="中度预警" show-overflow-tooltip>
-								<el-table-column prop="value" label="人数" show-overflow-tooltip />
-								<el-table-column prop="value" label="比例" show-overflow-tooltip />
-								<el-table-column prop="value" label="参考值" show-overflow-tooltip />
+								<el-table-column prop="factorOrange" label="人数" show-overflow-tooltip />
+								<el-table-column prop="factorOrangeProportion" label="比例" show-overflow-tooltip />
+								<el-table-column prop="fascopeorange" label="参考值" show-overflow-tooltip />
 							</el-table-column>
 							<el-table-column prop="value" label="重度预警" show-overflow-tooltip>
-								<el-table-column prop="value" label="人数" show-overflow-tooltip />
-								<el-table-column prop="value" label="比例" show-overflow-tooltip />
-								<el-table-column prop="value" label="参考值" show-overflow-tooltip />
+								<el-table-column prop="factorRed" label="人数" show-overflow-tooltip />
+								<el-table-column prop="factorRedProportion" label="比例" show-overflow-tooltip />
+								<el-table-column prop="fascopered" label="参考值" show-overflow-tooltip />
 							</el-table-column>
 						</el-table>
 					</div>
@@ -154,12 +155,13 @@
 				<div class="intriduce border" v-if="item.factorArr.length>0">
 					<div class="topIcon">因子统计分析</div>
 
-					<div>
-						<el-table :data="item.factorArr" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
+					<div v-for="(pp,Ind) of item.factorArr">
+						<el-table :data="pp" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
 							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
-							:span-method="objectSpanMethod(item.factorArr.length)">
-							<el-table-column prop="factorName" label="" show-overflow-tooltip />
-							<el-table-column prop="factorName" label="组织名称" show-overflow-tooltip />
+							:span-method="objectSpanMethod()">
+							<!--  -->
+							<!-- <el-table-column prop="factorName" label="" show-overflow-tooltip /> -->
+							<el-table-column prop="strName" :label="getLabel(pp)" show-overflow-tooltip />
 							<el-table-column prop="header" label="" show-overflow-tooltip />
 							<el-table-column prop="factorRegular" label="正常" show-overflow-tooltip />
 							<el-table-column prop="factorYellow" label="轻度预警" show-overflow-tooltip />
@@ -167,7 +169,6 @@
 							<el-table-column prop="factorRed" label="重度预警" show-overflow-tooltip />
 							<el-table-column prop="factorNum" label="总计" show-overflow-tooltip />
 						</el-table>
-						<!-- <report-table :tableData="item.factorArr" ></report-table> -->
 					</div>
 					<div>
 						说明一：不同量表之间因预警分值的不同，预警程度(纬度)不同;
@@ -317,7 +318,9 @@
 			}
 		},
 		methods: {
-
+			getLabel(item, index) {
+				return item[0].factorName
+			},
 			objectSpanMethodScore({
 				row,
 				column,
@@ -339,7 +342,7 @@
 					}
 				}
 			},
-			objectSpanMethod(length) {
+			objectSpanMethod() {
 				return ({
 					row,
 					column,
@@ -348,23 +351,8 @@
 				}) => {
 					// 第一列的合并逻辑
 					if (columnIndex === 0) {
-						if (rowIndex === 0) {
+						if (rowIndex % 2 === 0) {
 							// 第一行的第一列单元格占据所有行  length ?
-
-							return {
-								rowspan: length,
-								colspan: 1
-							};
-						}
-						return {
-							rowspan: 0,
-							colspan: 0
-						};
-					}
-
-					// 第二列的合并逻辑，每两行合并成一个单元格
-					if (columnIndex === 1) {
-						if (rowIndex % 2 === 0) { // 0, 2, 4... 行的第二列单元格占据两行
 							return {
 								rowspan: 2,
 								colspan: 1
@@ -375,17 +363,12 @@
 							colspan: 0
 						};
 					}
-
 					// 对于其他列，不进行合并
 					return {
 						rowspan: 1,
 						colspan: 1
 					};
 				}
-
-
-
-
 			},
 			back() {
 				this.$router.go(-1)
@@ -440,74 +423,115 @@
 						let scoreArr = []
 						res.factorStatistics.forEach(p => {
 							if (p.scaleId == item.scaleId) {
-								if (p.factorName == "总分") {
+								if (p.factorStatisticsList[0].factorName == "总分") {
+									let ppp = p.factorStatisticsList[0]
 									let allObj = {};
 									let proportionObj = {}
 									let arr = []
-									allObj.factorName = p.factorName
-									proportionObj.factorName = p.factorName
+									allObj.factorName = ppp.factorName
+									proportionObj.factorName = ppp.factorName
 									allObj.header = "总人数"
 									proportionObj.header = "总百分比"
-									allObj.factorRegular = p.factorRegular
-									proportionObj.factorRegular = p
-										.factorRegularProportion  ==
-										'NaN' ? '0'+ "%" : p.factorRegularProportion+ "%"
-									allObj.factorYellow = p.factorYellow
-									proportionObj.factorYellow = p.factorYellowProportion ==
-										'NaN' ? '0'+ "%" : p.factorYellowProportion +"%"
-										
-									allObj.factorOrange = p.factorOrange
-									proportionObj.factorOrange = p.factorOrangeProportion ==
-										'NaN' ? '0'+ "%" : p.factorOrangeProportion +"%"
-										
-									allObj.factorRed = p.factorRed
-									proportionObj.factorRed = p.factorRedProportion ==
-										'NaN' ? '0'+ "%" : p.factorRedProportion +"%"
-										
-									allObj.factorNum = p.factorNum
-									proportionObj.factorNum =  p.factorNumProportion ==
-										'NaN' ? '0'+ "%" : p.factorNumProportion +"%"
+									allObj.factorRegular = ppp.factorRegular
+									proportionObj.factorRegular = ppp
+										.factorRegularProportion ==
+										'NaN' ? '0' + "%" : ppp.factorRegularProportion + "%"
+									allObj.factorYellow = ppp.factorYellow
+									proportionObj.factorYellow = ppp.factorYellowProportion ==
+										'NaN' ? '0' + "%" : ppp.factorYellowProportion + "%"
+
+									allObj.factorOrange = ppp.factorOrange
+									proportionObj.factorOrange = ppp.factorOrangeProportion ==
+										'NaN' ? '0' + "%" : ppp.factorOrangeProportion + "%"
+
+									allObj.factorRed = ppp.factorRed
+									proportionObj.factorRed = ppp.factorRedProportion ==
+										'NaN' ? '0' + "%" : ppp.factorRedProportion + "%"
+
+									allObj.factorNum = ppp.factorNum
+									proportionObj.factorNum = ppp.factorNumProportion ==
+										'NaN' ? '0' + "%" : ppp.factorNumProportion + "%"
 									arr.push(allObj)
 									arr.push(proportionObj)
 									scoreArr = arr
-								}else{
+								} else {
 									let allObj = {};
 									let proportionObj = {}
+									let wholeTopObj = {}
+									let wholeBottomObj = {}
+
 									let arr = []
-									allObj.factorName = p.factorName
-									proportionObj.factorName = p.factorName
+									let ppp = p.factorStatisticsList[0]
+									let pppp = p.factorStatisticsList[1]
+									allObj.factorName = ppp.factorName
+									proportionObj.factorName = ppp.factorName
+									allObj.strName = ppp.superior
+									proportionObj.strName = ppp.superior
 									allObj.header = "总人数"
 									proportionObj.header = "总百分比"
-									allObj.factorRegular = p.factorRegular
-									proportionObj.factorRegular = p.factorRegularProportion=='NaN'?'0'+ "%": p.factorRegularProportion+
+									allObj.factorRegular = ppp.factorRegular
+									proportionObj.factorRegular = ppp.factorRegularProportion ==
+										'NaN' ? '0' + "%" : ppp.factorRegularProportion +
 										"%"
-									
-									allObj.factorYellow = p.factorYellow
-									proportionObj.factorYellow = p.factorYellowProportion=='NaN'?'0'+ "%": p.factorYellowProportion+
+
+									allObj.factorYellow = ppp.factorYellow
+									proportionObj.factorYellow = ppp.factorYellowProportion ==
+										'NaN' ? '0' + "%" : ppp.factorYellowProportion +
 										"%"
-									allObj.factorOrange = p.factorOrange
-									proportionObj.factorOrange = p.factorOrangeProportion=='NaN'?'0'+ "%": p.factorOrangeProportion+
+									allObj.factorOrange = ppp.factorOrange
+									proportionObj.factorOrange = ppp.factorOrangeProportion ==
+										'NaN' ? '0' + "%" : ppp.factorOrangeProportion +
 										"%"
-									
-									allObj.factorRed = p.factorRed
-									proportionObj.factorRed = p.factorRedProportion=='NaN'?'0'+ "%": p.factorRedProportion+
+
+									allObj.factorRed = ppp.factorRed
+									proportionObj.factorRed = ppp.factorRedProportion == 'NaN' ?
+										'0' + "%" : ppp.factorRedProportion +
 										"%"
-																
-									allObj.factorNum = p.factorNum
-									proportionObj.factorNum = p.factorNumProportion ==
-										'NaN' ? '0'+ "%" : p.factorNumProportion +"%"
+
+									allObj.factorNum = ppp.factorNum
+									proportionObj.factorNum = ppp.factorNumProportion ==
+										'NaN' ? '0' + "%" : ppp.factorNumProportion + "%"
+
+
+									wholeTopObj.factorName = pppp.factorName
+									wholeBottomObj.factorName = pppp.factorName
+									wholeTopObj.strName = pppp.superior
+									wholeBottomObj.strName = pppp.superior
+									wholeTopObj.header = "总人数"
+									wholeBottomObj.header = "总百分比"
+									wholeTopObj.factorRegular = pppp.factorRegular
+									wholeBottomObj.factorRegular = pppp.factorRegularProportion ==
+										'NaN' ? '0' + "%" : pppp.factorRegularProportion +
+										"%"
+
+									wholeTopObj.factorYellow = pppp.factorYellow
+									wholeBottomObj.factorYellow = pppp.factorYellowProportion ==
+										'NaN' ? '0' + "%" : pppp.factorYellowProportion +
+										"%"
+									wholeTopObj.factorOrange = pppp.factorOrange
+									wholeBottomObj.factorOrange = pppp.factorOrangeProportion ==
+										'NaN' ? '0' + "%" : pppp.factorOrangeProportion +
+										"%"
+
+									wholeTopObj.factorRed = pppp.factorRed
+									wholeBottomObj.factorRed = pppp.factorRedProportion == 'NaN' ?
+										'0' + "%" : pppp.factorRedProportion +
+										"%"
+
+									wholeTopObj.factorNum = pppp.factorNum
+									wholeBottomObj.factorNum = pppp.factorNumProportion ==
+										'NaN' ? '0' + "%" : pppp.factorNumProportion + "%"
 									arr.push(allObj)
 									arr.push(proportionObj)
-									factorArr=arr
-									// factorArr.push(arr) 
+									arr.push(wholeTopObj)
+									arr.push(wholeBottomObj)
+									factorArr.push(arr)
 								}
-								
 							}
 						})
-						// console.log(factorArr,"factorArr");
-						console.log(scoreArr);
-						item.scoreArr = scoreArr ? scoreArr : [];
+						console.log(factorArr, "factorArr");
 						item.factorArr = factorArr ? factorArr : [];
+						item.scoreArr = scoreArr ? scoreArr : [];
 						let subArr = []
 						res.subjectDate.forEach(sub => {
 							if (sub.scaleId == item.scaleId) {
@@ -524,6 +548,32 @@
 
 							item.factorDateArr = factorDateArr
 						})
+						let positiveFactorArr = []
+						res.positiveFactor.forEach(FactorItem => {
+
+							if (item.scaleId == FactorItem.scaleId) {
+								if (FactorItem.factorOrangeProportion == "NaN") {
+									FactorItem.factorOrangeProportion = "0%"
+								} else {
+									FactorItem.factorOrangeProportion = FactorItem
+										.factorOrangeProportion + "%"
+								}
+								if (FactorItem.factorYellowProportion == "NaN") {
+									FactorItem.factorYellowProportion = "0%"
+								} else {
+									FactorItem.factorYellowProportion = FactorItem
+										.factorYellowProportion + "%"
+								}
+								if (FactorItem.factorRedProportion == "NaN") {
+									FactorItem.factorRedProportion = "0%"
+								} else {
+									FactorItem.factorRedProportion = FactorItem
+										.factorRedProportion + "%"
+								}
+								positiveFactorArr.push(FactorItem)
+							}
+						})
+						item.positiveFactorArr = positiveFactorArr
 					})
 					console.log(this.scaleData, "this.scaleData");
 					this.factorDate = res.factorDate
@@ -546,10 +596,7 @@
 
 
 			},
-			getLabel(field) {
-				// 假设columnsInfo包含了字段和对应的标签
-				return this.columnsInfo[field] || field;
-			}
+
 
 
 		},

@@ -3,7 +3,7 @@
 		@closed="beforeClose" @open="open" class="_bodyContent">
 		<div>
 			<UniversalTitle :Title="'账号信息'"></UniversalTitle>
-			<el-form label-width="100px" class="_everyForm" label-position="left">
+			<el-form label-width="200px" class="_everyForm" label-position="left">
 				<el-form-item label="用户名 :">
 					{{detailRow.userName}}
 				</el-form-item>
@@ -13,6 +13,14 @@
 				<el-form-item label="手机号 :">
 					{{detailRow. phonenumber }}
 				</el-form-item>
+				<el-form-item label="人员账号生成规则 :">
+					<span v-for="item of ruleList">
+						<span v-if="detailRow.specification==item.dictValue">{{item.dictLabel}}</span>
+					</span>
+				</el-form-item>
+				<el-form-item label="人员账号前缀 :" v-if=" detailRow.specification==='0' || detailRow.specification==='1' || detailRow.specification==='5'">
+					{{detailRow.namePrefix}}
+				</el-form-item>
 				<el-form-item label="创建者 :">
 					{{detailRow. createBy }}
 				</el-form-item>
@@ -20,7 +28,7 @@
 		</div>
 		<div>
 			<UniversalTitle :Title="'单位信息'"></UniversalTitle>
-			<el-form label-width="100px" class="_everyForm" label-position="left">
+			<el-form label-width="200px" class="_everyForm" label-position="left">
 				<el-form-item label="单位性质 :">
 					<div v-for="(item ,index) in natureList">
 						<div v-if="item.dictValue==detailRow.orgNature">
@@ -36,11 +44,7 @@
 					</div>
 				</el-form-item>
 				<el-form-item label="教育学制 :" v-if="detailRow.orgNature==0">
-					<div v-for="(item ,index) in educationalList">
-						<div v-if="item.dictValue==detailRow.educational">
-							{{item.dictLabel}}
-						</div>
-					</div>
+					{{detailRow.educational}}
 				</el-form-item>
 				<el-form-item label="单位名称 :">
 					{{detailRow. orgName }}
@@ -109,6 +113,7 @@
 				isShow: false,
 				orgTree: "",
 				activities: "",
+				ruleList: "",
 				stageList: "",
 				educationalList: "",
 			}
@@ -127,15 +132,17 @@
 				getOrgTree(localStorage.getItem("orgId")).then(res => {
 					this.orgTree = res.data
 				})
+				getData("num_rule").then(res => {
+					this.ruleList = res.data;
+				})
 				//教育阶段
 				getData("org_stage").then(res => {
 					this.stageList = res.data
 				})
-				//学制
-				getData("org_educational").then(res => {
-					this.educationalList = res.data
-
-				})
+				// //学制
+				// getData("org_educational").then(res => {
+				// 	this.educationalList = res.data
+				// })
 			},
 			beforeClose() {
 				this.$parent.checkDetail = false

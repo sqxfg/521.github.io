@@ -1,4 +1,20 @@
 import request from '@/utils/request'
+// 单位设置功能列表
+export function selectOrgOtherSetById(orgId) {
+	return request({
+		url: '/system/organizational/selectOrgOtherSetById/'+orgId,
+		method: 'get',
+	})
+}
+
+// 修改单位设置
+export function upadateOrgOtherSetById(data) {
+	return request({
+		url: '/system/organizational/updateOrgOtherSet',
+		method: 'put',
+		data:data
+	})
+}
 //获取上级单位列表
 export function getOrgTree(orgId) {
 	return request({
@@ -13,6 +29,15 @@ export function getOrganizationalDetail(orgId) {
 		method: 'get',
 	})
 }
+
+// 查询单位详情
+export function getRootOrgDetail(orgId) {
+	return request({
+		url: '/system/organizational/rootOrg/'+orgId,
+		method: 'get',
+	})
+}
+
 // 查询单位列表
 export function getOrganizational(data) {
 	return request({

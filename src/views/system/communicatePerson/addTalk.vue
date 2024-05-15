@@ -4,8 +4,8 @@
 			<UniversalTitle :Title="'基本信息'"></UniversalTitle>
 			<el-form label-width="120px" class="queryForm" :model="queryParams" ref="formVal" :rules="rules">
 				<el-form-item prop="StrId" label="※所属组织 : ">
-					<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
-						clearable class="_inputWidth" placeholder="请选择所属组织" v-model="queryParams.StrId"
+					<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName', disabled: 'isDisabled'}"
+						class="_inputWidth" placeholder="请选择所属组织" v-model="queryParams.StrId"
 						@change="changeStr"></el-cascader>
 				</el-form-item>
 				<el-form-item prop="visId" label="※姓名 :">
@@ -285,6 +285,9 @@
 
 				let data = {}
 				data.orgId = getStorage("orgId")
+				if ('02' === getStorage("userType")) {
+					data.userId = getStorage("userId");
+				}
 				getStructure(data).then(res => {
 					this.treeList = res.data
 				})
@@ -331,9 +334,29 @@
 				})
 			},
 
-
-
+			settreeData(data) {
+				data.forEach((item) => {
+					if (item.unavailable == 1) {
+						item.isDisabled = true;
+					}
+					if (item.children && item.children.length > 0) {
+						this.settreeData(item.children);
+					}
+				});
+			},
 		},
+
+		watch: {
+			treeList: {
+				handler: function (val) {
+					if (val) {
+						this.settreeData(val);
+					}
+				},
+				deep: true,
+			}
+		},
+
 		mounted() {
 
 			this.getTree()

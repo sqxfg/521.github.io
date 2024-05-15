@@ -25,7 +25,7 @@
         <el-input
           class="_inputWidth"
           v-model="formVal.userName"
-          :disabled = isDisabled
+          :disabled="isDisabled"
           placeholder="请输入登录账号"
           onkeyup="value=value.replace(/[^\x00-\xff]/g, '')"
         />
@@ -49,10 +49,19 @@
           手机号可作为登录账号登录该系统
         </div>
       </el-form-item>
+      <el-form-item prop="specification" label="人员账号生成规则 : " label-width="200px">
+        <el-select placeholder="请选择生成规则" v-model="formVal.specification" class="_inputWidth" @change="changeRule">
+          <el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of ruleList" :key="index" />
+        </el-select>
+      </el-form-item>
+      <el-form-item prop="namePrefix" label="人员账号前缀 : " v-if="showRuleInput">
+        <el-input class="_inputWidth" v-model="formVal.namePrefix" placeholder="请输入人员账号前缀" onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')" />
+      </el-form-item>
       <UniversalTitle :Title="'单位信息'"></UniversalTitle>
       <el-form-item prop="ParentId" label="上级单位 : ">
         <el-cascader
           :options="parentIdList"
+          @change="onSelectPMenu"
           :props="{ checkStrictly: true, value: 'orgId', label: 'orgName' }"
           clearable
           :disabled="isDisabled2"
@@ -154,7 +163,11 @@
           />
         </div>
       </el-form-item>
-      <el-form-item prop="isOpen" label="是否开启附属单位管理 : ">
+      <el-form-item
+        prop="isOpen"
+        label="是否开启附属单位管理 : "
+        v-if="disabledswitch"
+      >
         <el-switch
           v-model="formVal.isOpen"
           style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
@@ -174,15 +187,15 @@
 
 <script>
 import {
-  validateNickName,
-  validateTelNum,
-  validateSuperiorOrg,
-  validateNature,
-  validateStage,
-  validateEducational,
-  validateOrgName,
-  validateAddress,
-  validateContracrDate,
+    validateNickName,
+    validateTelNum,
+    validateSuperiorOrg,
+    validateNature,
+    validateStage,
+    validateEducational,
+    validateOrgName,
+    validateAddress,
+    validateContracrDate, validateSelectRegular, validateInputRegular,
 } from "@/utils/reg.js";
 import { getTenantName } from "@/utils/auth";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
@@ -243,6 +256,7 @@ export default {
   data() {
     return {
       options: city,
+      disabledswitch: true,
       isShow: false, //添加是否弹出
       formVal: {
         userName: "",
@@ -254,6 +268,8 @@ export default {
         orgName: "",
         stage: "",
         educational: "",
+        specification: "",
+        namePrefix: "",
         AreaCode: "",
         areaRegion: "",
         areaAddress: "",
@@ -263,6 +279,8 @@ export default {
         orgId: "",
       },
       orgNatureVal: false, //教育阶段是否展示
+      ruleList: "",
+      showRuleInput: false,
       stageVal: false,
       stageList: "",
       educationalList: "",
@@ -305,6 +323,18 @@ export default {
             trigger: "change",
           },
         ],
+        specification: [{
+          required: true,
+          validator: validateSelectRegular,
+          trigger: 'blur',
+          regName: "生成规则"
+        }],
+        namePrefix: [{
+          required: true,
+          validator: validateInputRegular,
+          trigger: 'blur',
+          regName: "账号前缀"
+        }],
         educational: [
           {
             required: true,
@@ -336,11 +366,33 @@ export default {
       },
     };
   },
-  props: ["rightDrawer", "type", "row", "natureList", "parentIdList"],
+  props: [
+    "rightDrawer",
+    "type",
+    "row",
+    "natureList",
+    "parentIdList",
+    "subordinateLevel",
+  ],
   components: {
     UniversalTitle,
   },
   methods: {
+    changeRule(e) {
+      if (e == 1 || e == 0 || e == 5) {
+        this.showRuleInput = true
+      } else {
+        this.showRuleInput = false
+      }
+    },
+
+    onSelectPMenu(e) {
+      if (e.length == this.subordinateLevel) {
+        this.disabledswitch = false;
+      } else {
+        this.disabledswitch = true;
+      }
+    },
     changeOrgNature(e) {
       let obj = this.changeVal(this.natureList, e);
       if (obj.dictValue == 0) {
@@ -502,9 +554,20 @@ export default {
       this.getRow(this.row);
     },
     getRow(val) {
+      if (val.level > 2) {
+        this.disabledswitch = false;
+      } else {
+        this.disabledswitch = true;
+      }
       this.$nextTick(() => {
         if (val && this.type == "1") {
           this.formVal = JSON.parse(JSON.stringify(val));
+          if (this.formVal.specification == '1' || this.formVal.specification == '0' || this.formVal.specification == '5') {
+            this.showRuleInput = true
+          } else {
+            this.showRuleInput = false
+          }
+
           this.formVal.AreaCode = this.formVal.areaCode.split("-");
           this.formVal.ContracrDate = this.formVal.contractPeriod.split("~");
           if (this.formVal.subordinateLimitation == "0") {
@@ -517,7 +580,6 @@ export default {
             this.stageVal = true;
           }
           this.formVal.ParentId = val.parentId;
-          console.log(this.formVal.ParentId);
           getDatabase(this.formVal.areaCode.split("-")[0]).then((res) => {
             this.formVal.tenantName = res.data.tenantName;
           });
@@ -540,6 +602,10 @@ export default {
       // 	this.educationalList = res.data
       //
       // })
+
+      getData("num_rule").then(res => {
+        this.ruleList = res.data;
+      })
 
       //上级组织
       let orgId = this.$route.query.roleId

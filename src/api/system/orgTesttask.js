@@ -1,13 +1,30 @@
 import request from '@/utils/request'
 
-// //报告科普推荐列表
-// export function getTemInfo(query) {
-// 	return request({
-// 		url: '/content/queryReportPopularScienceList',
-// 		method: 'get',
-// 		params: query
-// 	})
-// }
+//团体报告详情列表
+export function queryTaskReportTaskList(query) {
+	return request({
+		url: '/testtask/taskReport/taskList',
+		method: 'get',
+		params: query
+	})
+}
+//报告训练推荐列表
+export function reportMentalTrainingOrg(query) {
+	return request({
+		url: '/system/mentalTrainingOrg/reportMentalTrainingOrg',
+		method: 'get',
+		params: query
+	})
+}
+//报告科普推荐列表
+export function queryReportPopularScienceList(query) {
+	return request({
+		url: '/popular/content/queryReportPopularScienceList',
+		method: 'get',
+		params: query
+	})
+}
+
 //游客测评获取二维码
 export function getQrCode(query) {
 	return request({
@@ -17,14 +34,6 @@ export function getQrCode(query) {
 	})
 }
 
-//报告科普推荐列表
-export function queryReportPopularScienceList(query) {
-	return request({
-		url: '/content/queryReportPopularScienceList',
-		method: 'get',
-		params: query
-	})
-}
 //获取模板列表
 export function getTemInfo(query) {
 	return request({
