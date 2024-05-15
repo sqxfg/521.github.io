@@ -1,0 +1,168 @@
+<template>
+    <div>
+        <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="108px">
+            <el-form-item >
+                <el-input
+                        v-model="queryParams.username"
+                        placeholder="请输入测评人姓名/账号"
+                        clearable
+                        style="width: 240px"
+                        @keyup.enter="handleQuery"
+                />
+            </el-form-item>
+
+            <el-form-item   label="检测时间/区间" >      
+                <el-date-picker v-model="queryParams.time" clearable value-format="YYYY-MM-DD" type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
+
+            </el-form-item>
+            <el-form-item>
+                <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+                <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+            </el-form-item>
+        </el-form>
+        <el-table v-loading="testType.loading" :data="testType.addform" @selection-change="handleSelectionChange">
+            <el-table-column type="index" width="50" align="center" label="序号"/>
+            <el-table-column label="检测设备" align="center"  prop="createTime" >
+                <template #default  v-if="testType.addform.length">
+                    <span>{{ deviceType }}</span>
+                </template>
+            </el-table-column>
+            <el-table-column label="检测时间" align="center" prop="createTime" width="180">
+                <template #default="scope">
+                    <span>{{ parseTime(scope.row.createTime) }}</span>
+                </template>
+            </el-table-column>
+            <el-table-column label="检测姓名" align="center" prop="nickName" >
+            </el-table-column>
+            <el-table-column label="检测账号" align="center" prop="userName" >
+            </el-table-column>
+            <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+                <template #default="scope">
+                    <el-button  type="primary"   text @click="handleUpdate(scope.row)" >查看报告</el-button>
+                    <el-button  type="primary"   text @click="handleUpdate(scope.row)" >下载报告</el-button>
+                </template>
+            </el-table-column>
+        </el-table>
+
+        <pagination
+            v-show="testType.total > 0"
+            :total="testType.total"
+            v-model:page="queryParams.current"
+            v-model:limit="queryParams.size"
+            @pagination="getLists"
+        />
+    </div>
+</template>
+<script setup >
+import { listTourist, getTourist, delTourist, addTourist, updateTourist } from "@/api/system/tourist";
+import { inject,defineEmits, watch, onMounted,defineComponent   } from 'vue';
+const { proxy } = getCurrentInstance();
+
+
+const props = defineProps({
+    deviceType:{
+            type:String,
+            default:null,
+    },
+    testType: {
+	     type: Array,
+	     default: null
+	   },
+       parentMethods:{
+        type: Function,
+       },
+	});
+    const data = reactive({
+    titleChange:0,
+    // 表单参数
+    // 查询参数
+    dataList:[],
+    queryParams: {
+        current: 1,
+        size: 10,
+        username: null,
+        time: [],
+        startTime:'',
+        endTime:'',
+    },
+    // 表单校验
+});
+    const loading = ref(true);
+// 显示搜索条件
+const showSearch = ref(true);
+// 选中数组
+const ids = ref([]);
+// 非单个禁用
+const single = ref(true);
+// 非多个禁用
+const multiple = ref(true);
+// 总条数
+const total = ref(0);
+
+
+
+onMounted(()=>{
+    getLists()
+
+})
+
+const { queryParams, rules } = toRefs(data);
+const getLists = () => {
+    proxy.parentMethods(queryParams.value)
+
+};
+
+/** 搜索按钮操作 */
+function handleQuery() {
+    data.queryParams = {
+        current: 1,
+        size: 10,
+        username: queryParams.username,
+        time:queryParams.value.time,
+        startTime:queryParams.value.time.length? queryParams.value.time[0]:'',
+        endTime: queryParams.value.time.length?queryParams.value.time[1]:'',
+    };
+    getLists()
+}
+/** 重置按钮操作 */
+function resetQuery() {
+    queryParams.value = {
+        current: 1,
+        size: 10,
+        username: null,
+        time: [],
+        startTime:'',
+        endTime:'',
+    };
+
+    handleQuery();
+}
+/** 多选框选中数据 */
+// function handleSelectionChange(selection) {
+//     ids.value = selection.map(item => item.id)
+//     single.value = selection.length !== 1;
+//     multiple.value = !selection.length;
+// }
+/** 查看操作 */
+const handleUpdate=(row)=>{
+   if (props.deviceType=='生物生理反馈训练系统') {
+    proxy.$router.push({
+path: '/IotData/report/biofeedbackLookReport',
+query:{
+    did:row.detectionId
+}
+})
+   }else if(props.deviceType=='身心健康检测仪'){
+    proxy.$router.push({
+path: '/IotData/report/physicalLookReport',
+query:{
+    reportId:row.id
+}
+})
+   }
+
+
+}
+
+
+</script>
