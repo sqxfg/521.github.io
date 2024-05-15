@@ -72,7 +72,7 @@
 					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 						width="100" />
 					<el-table-column prop="nickName" label="评价人账号" show-overflow-tooltip />
-					<el-table-column prop="visName" label="评价人姓名" show-overflow-tooltip />
+					<el-table-column prop="userName" label="评价人姓名" show-overflow-tooltip />
 					<el-table-column prop="sex" label="性别" show-overflow-tooltip>
 						<template #default="scope">
 							<div v-for="item of sexList">
@@ -115,7 +115,7 @@
 					</span>
 				</template>
 			</el-dialog>
-			<addRecord :rightDrawer="rightDrawer" type="1" :rowId="visId" ref="addRecord"></addRecord>
+			<addRecord :rightDrawer="rightDrawer" type="1" :rowId="queryParams.visId" ref="addRecord"></addRecord>
 		</div>
 		<div class="_btns">
 			<el-button type="primary" @click="back()" class=" cancel">返回</el-button>
@@ -146,11 +146,12 @@
 				rightDrawer: false,
 
 				detailType: "",
-				visId: "",
+				
 				queryParams: {
 					commentsType: "",
 					pageNum: 1,
 					pageSize: 10,
+					visId: "",
 				},
 				RecordList: "",
 				consultingSource: [{

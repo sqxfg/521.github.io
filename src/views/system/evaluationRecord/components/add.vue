@@ -111,6 +111,7 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
+						
 						if (this.type == 1) {
 							this.formVal.visId = this.rowId
 						}

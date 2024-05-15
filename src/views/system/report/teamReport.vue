@@ -300,7 +300,9 @@
 <script>
 	import {
 		getWebGroupData,
-		getWebSeparateData
+		getWebSeparateData,
+		queryReportPopularScienceList,
+		reportMentalTrainingOrg
 	} from "@/api/system/orgTesttask";
 	import {
 		getTenantName
@@ -317,7 +319,24 @@
 				taskName: ""
 			}
 		},
+		
 		methods: {
+			getPopularScienceList(scaleId) {
+				let data = {}
+				data.orgId = getStorage("orgId")
+				data.scaleId = scaleId
+				data.orgNature = getStorage("orgNature")
+				data.stage = getStorage("stage") ? getStorage("stage") : ""
+				data.usePlatformArticle = getStorage("userObj").usePlatformArticle
+				data.usePlatformAudio = getStorage("userObj").usePlatformAudio
+				data.usePlatformVideo = getStorage("userObj").usePlatformVideo
+				queryReportPopularScienceList(data).then(res => {
+					this.recommendList = res.data.recommendList
+				})
+				reportMentalTrainingOrg(data).then(res => {
+					this.RecommendList = res.data.recommendList
+				})
+			},
 			getLabel(item, index) {
 				return item[0].factorName
 			},
@@ -603,6 +622,7 @@
 
 		mounted() {
 			this.getReport()
+			this.getPopularScienceList()
 		},
 
 

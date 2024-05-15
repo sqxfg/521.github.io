@@ -283,6 +283,9 @@
 				data.scaleId = scaleId
 				data.orgNature = getStorage("orgNature")
 				data.stage = getStorage("stage") ? getStorage("stage") : ""
+				data.usePlatformArticle = getStorage("userObj").usePlatformArticle
+				data.usePlatformAudio = getStorage("userObj").usePlatformAudio
+				data.usePlatformVideo = getStorage("userObj").usePlatformVideo
 				queryReportPopularScienceList(data).then(res => {
 					this.recommendList = res.data.recommendList
 				})

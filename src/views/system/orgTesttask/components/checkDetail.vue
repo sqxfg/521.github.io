@@ -8,7 +8,7 @@
 			</div>
 			<div class="_table">
 				<div class="_btn_flex">
-					<el-button class="_btn" type="primary" @click="lookReport">团体报告</el-button>
+					<el-button class="_btn" type="primary" @click="lookReport('0')">团体报告</el-button>
 					<el-button class="_btn" type="primary" @click="addOrg('')">导出选项统计</el-button>
 				</div>
 				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
@@ -24,7 +24,7 @@
 					<el-table-column label="操作" width="150">
 						<template #default="scope">
 							<el-button size="small" type="primary" link
-								@click="lookReport(scope.row.orgId,'2')">
+								@click="lookReport('1',scope.row)">
 								报告详情
 							</el-button>
 						</template>
@@ -75,14 +75,27 @@
 			open(){
 				this.getList()
 			},
-			lookReport() {
-				this.$router.push({
-					path: "teamReport",
-					query: {
-						taskId: this.tableData[0].taskId,
-						taskName: this.tableData[0].taskName
-					}
-				})
+			lookReport(index,row) {
+				if(index==0){
+					this.$router.push({
+						path: "teamReport",
+						query: {
+							taskId: this.tableData[0].taskId,
+							taskName: this.tableData[0].taskName
+							scaleId: this.tableData[0].scaleId
+						}
+					})
+				}else{
+					this.$router.push({
+						path: "teamReport",
+						query: {
+							taskId: row.taskId,
+							taskName: row.taskName
+							scaleId: row.scaleId
+						}
+					})
+				}
+				
 			},
 
 			clickTree(e) {
