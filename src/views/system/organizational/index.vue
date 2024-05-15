@@ -339,13 +339,13 @@ export default {
       this.showMove = true;
     },
     addUser(row, type) {
-      if (this.subordinateNum > 0 && this.childrenNum >= this.subordinateNum) {
+      if (this.subordinateNum > 0 && this.childrenNum >= this.subordinateNum && type !== '1') {
         this.$modal.confirm("已达到最大的下属单位数量，如有需要，可以联系管理员进行扩充。")
             .catch(() => {});
         return;
       }
       // 获取根单位信息：层级权限数量、下层单位数量等信息
-      if (this.subordinateLevel > 0 && this.level >= this.subordinateLevel) {
+      if (this.subordinateLevel > 0 && this.level >= this.subordinateLevel && type !== '1') {
         this.$modal.confirm("已达到最大的单位层级权限数量，如有需要，可以联系管理员进行扩充。")
           .catch(() => {});
       } else {
