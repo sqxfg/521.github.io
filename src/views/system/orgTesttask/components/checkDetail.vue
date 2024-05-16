@@ -81,7 +81,7 @@
 						path: "teamReport",
 						query: {
 							taskId: this.tableData[0].taskId,
-							taskName: this.tableData[0].taskName
+							taskName: this.tableData[0].taskName,
 							scaleId: this.tableData[0].scaleId
 						}
 					})
