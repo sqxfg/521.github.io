@@ -90,7 +90,7 @@
 						path: "teamReport",
 						query: {
 							taskId: row.taskId,
-							taskName: row.taskName
+							taskName: row.taskName,
 							scaleId: row.scaleId
 						}
 					})
