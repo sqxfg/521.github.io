@@ -443,6 +443,8 @@
 				if ('02' === getStorage("userType")) {
 					data.userId = getStorage("userId");
 				}
+        // 过滤掉已毕业、停用的组织
+        data.status = '0'
 				getStructure(data).then(res => {
 					this.treeList = res.data
 				})
