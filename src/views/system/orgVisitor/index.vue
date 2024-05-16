@@ -21,9 +21,10 @@
 				</el-date-picker>
 			</el-form-item>
 			<el-form-item prop="status">
-				<el-select placeholder="请选择启/停用状态" v-model="queryParams.status">
+				<el-select placeholder="请选择状态" v-model="queryParams.status">
 					<el-option label="启用" value="0" />
 					<el-option label="停用" value="1" />
+          <el-option label="已毕业" value="2" />
 				</el-select>
 			</el-form-item>
 			<el-form-item>
@@ -89,12 +90,9 @@
 				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
 				<el-table-column prop="status" label="账号状态" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-if="scope.row.status==0">
-							启用
-						</div>
-						<div v-else>
-							停用
-						</div>
+						<div v-if="scope.row.status==0">启用</div>
+            <div v-if="scope.row.status==1">停用</div>
+            <div v-if="scope.row.status==2">已毕业</div>
 					</template>
 				</el-table-column>
 				<el-table-column label="操作" width="150">
