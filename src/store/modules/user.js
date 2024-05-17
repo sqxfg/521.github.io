@@ -69,7 +69,8 @@ const useUserStore = defineStore(
 						setStorage("orgId", user.orgId)
 						setStorage("orgNature", user.org.orgNature)
 						setStorage("stage", stage)
-						
+						// 功能权限
+						setStorage("userObj", JSON.stringify(user.org))
 						setStorage("userName", user.userName)
 						if (res.orgList && res.orgList.length) {
 							setStorage("orgName", res.orgList[0].orgName)

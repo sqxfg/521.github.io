@@ -2,17 +2,18 @@
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="团体报告" direction="rtl" size="100%"
 		@closed="beforeClose" class="_bodyContent" @open="open">
 		<div style="display: flex;">
-			<div class="_tree">
+			<!-- <div class="_tree">
 				<el-input v-model="queryParams.orgName" placeholder="请输入组织名称" class="_input"  />
 				<el-tree :data="treeData" class="el_tree" @node-click="clickTree"></el-tree>
-			</div>
-			<div class="_table">
+			</div> -->
+			<div class="_table" style="width: 100%;">
 				<div class="_btn_flex">
 					<el-button class="_btn" type="primary" @click="lookReport('0')">团体报告</el-button>
-					<el-button class="_btn" type="primary" @click="addOrg('')">导出选项统计</el-button>
+					<el-button class="_btn" type="primary" @click="exportList">导出选项统计</el-button>
 				</div>
-				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
-					border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="strId"
+					border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe >
+					<el-table-column type="selection" width="55" />
 					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 						width="100" />
 					<el-table-column prop="orgName" label="所属组织" show-overflow-tooltip />
@@ -71,7 +72,9 @@
 		props: ["checkDetail","taskId"],
 
 		methods: {
-			
+			exportList(){
+				
+			},
 			open(){
 				this.getList()
 			},
@@ -125,6 +128,7 @@
 				this.queryParams.tenantName=getTenantName()
 				queryTaskReportTaskList(this.queryParams).then(res => {
 					this.tableData = res.rows
+					this.total=res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)

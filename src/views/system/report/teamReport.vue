@@ -246,45 +246,33 @@
 				</div>
 			</div>
 			<div class="_foot">
-				<div class="intriduce border">
+				<div class="intriduce border" v-if="recommendList.length>0">
 					<div class="topIcon">心理训练</div>
-					<div v-for="p of 3" class="everyArticle">
+					<div v-for="p of recommendList" class="everyArticle">
 						<div class="_left_img">
-							<img class="images" src="../../../assets/images/bgImage/reportBG.png" alt="" srcset="">
+							<img class="images" :src="p.coverSrc" alt="" srcset="">
 						</div>
 						<div class="articleContent">
-							<div class="articleTitle">如何正确的看待心理健康</div>
+							<div class="articleTitle">{{p.title}}</div>
 							<div class="contentStyle">
-								测验结果表明被测试者在最近一段时间内具有相当程度的孤立状态，与最亲近的人之间情绪表达的氛围很不好，沟通交流的渠道很不畅通。您会觉得那些值得依赖和信任的亲密他人总是在疏远自己，他们与自己相处的时间在逐渐减少...测验结果表明被测试者在最近一段时间内具有相当程度的孤立状态，与最亲近的人之间情绪表达的氛围很不好，沟通交流的渠道很不畅通。您会觉得那些值得依赖和信任的亲密他人总是在疏远自己，他们与自己相处的时间在逐渐减少...
+								{{p.text}}
 							</div>
-							<div class="love">
-								<div class="iconBox">
-									<img class="images" src="../../../assets/icons/love.png" alt="" srcset="">
-								</div>
-								<div>999</div>
-							</div>
+							
 						</div>
-
 					</div>
-
 				</div>
-				<div class="intriduce border">
+				<div class="intriduce border"  v-if="RecommendList.length>0">
 					<div class="topIcon">专属推荐</div>
-					<div v-for="p of 3" class="everyArticle">
+					<div v-for="p of RecommendList" class="everyArticle">
 						<div class="_left_img">
-							<img class="images" src="../../../assets/images/bgImage/reportBG.png" alt="" srcset="">
+							<img class="images" :src="p.coverSrc" alt="" srcset="">
 						</div>
 						<div class="articleContent">
-							<div class="articleTitle">如何正确的看待心理健康</div>
+							<div class="articleTitle">{{p.title}}</div>
 							<div class="contentStyle">
-								测验结果表明被测试者在最近一段时间内具有相当程度的孤立状态，与最亲近的人之间情绪表达的氛围很不好，沟通交流的渠道很不畅通。您会觉得那些值得依赖和信任的亲密他人总是在疏远自己，他们与自己相处的时间在逐渐减少...测验结果表明被测试者在最近一段时间内具有相当程度的孤立状态，与最亲近的人之间情绪表达的氛围很不好，沟通交流的渠道很不畅通。您会觉得那些值得依赖和信任的亲密他人总是在疏远自己，他们与自己相处的时间在逐渐减少...
+								{{p.text}}
 							</div>
-							<div class="love">
-								<div class="iconBox">
-									<img class="images" src="../../../assets/icons/love.png" alt="" srcset="">
-								</div>
-								<div>999</div>
-							</div>
+							
 						</div>
 					</div>
 				</div>
@@ -305,7 +293,8 @@
 		reportMentalTrainingOrg
 	} from "@/api/system/orgTesttask";
 	import {
-		getTenantName
+		getTenantName,
+		getStorage
 	} from '@/utils/auth'
 	export default {
 		data() {
@@ -316,7 +305,9 @@
 				taskId: "",
 				scaleData: "",
 				factorDate: [],
-				taskName: ""
+				taskName: "",
+				recommendList:[],
+				RecommendList:[]
 			}
 		},
 		
@@ -327,9 +318,10 @@
 				data.scaleId = scaleId
 				data.orgNature = getStorage("orgNature")
 				data.stage = getStorage("stage") ? getStorage("stage") : ""
-				data.usePlatformArticle = getStorage("userObj").usePlatformArticle
-				data.usePlatformAudio = getStorage("userObj").usePlatformAudio
-				data.usePlatformVideo = getStorage("userObj").usePlatformVideo
+				let userObj=JSON.parse(getStorage("userObj"))
+				data.usePlatformArticle = userObj.usePlatformArticle
+				data.usePlatformAudio = userObj.usePlatformAudio
+				data.usePlatformVideo = userObj.usePlatformVideo
 				queryReportPopularScienceList(data).then(res => {
 					this.recommendList = res.data.recommendList
 				})

@@ -71,25 +71,18 @@
 					border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 						width="100" />
-					<el-table-column prop="nickName" label="评价人账号" show-overflow-tooltip />
+					<!-- <el-table-column prop="nickName" label="评价人账号" show-overflow-tooltip /> -->
 					<el-table-column prop="userName" label="评价人姓名" show-overflow-tooltip />
-					<el-table-column prop="sex" label="性别" show-overflow-tooltip>
+					<!-- <el-table-column prop="sex" label="性别" show-overflow-tooltip>
 						<template #default="scope">
 							<div v-for="item of sexList">
 								<div v-if="scope.row.sex==item.dictValue">{{item.dictLabel}}</div>
 							</div>
 						</template>
-					</el-table-column>
-					<el-table-column prop="strId" label="所属组织" show-overflow-tooltip>
-						<template #default="scope">
-							<div v-for="(item ,index) in treeList">
-								<div v-if="item.strId==scope.row.strId">
-									{{item.strName}}
-								</div>
-							</div>
-						</template>
-					</el-table-column>
-					<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
+					</el-table-column> -->
+					<!-- <el-table-column prop="strName" label="所属组织" show-overflow-tooltip/> -->
+						
+					<!-- <el-table-column prop="visType" label="人员类型" show-overflow-tooltip /> -->
 					<el-table-column prop="createTime" label="评价时间" show-overflow-tooltip />
 					<el-table-column prop="commentsTypeVal" label="评价维度" show-overflow-tooltip />
 					<el-table-column prop="commentsText" label="评价记录" show-overflow-tooltip />

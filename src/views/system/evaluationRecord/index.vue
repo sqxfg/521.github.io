@@ -38,7 +38,7 @@
 				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
-				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
+				<el-table-column prop="userNick" label="人员账号" show-overflow-tooltip />
 				<el-table-column prop="visName" label="姓名" show-overflow-tooltip />
 				<el-table-column prop="sex" label="性别" show-overflow-tooltip>
 					<template #default="scope">
