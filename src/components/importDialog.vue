@@ -1,10 +1,12 @@
 <template>
 	<!-- 导入弹出框 -->
-	<el-dialog v-model="outerVisible" :title="BtnText" @close="handleClose" style="margin-top: 20vh!important;width: 550px;">
+	<el-dialog v-model="outerVisible" :title="BtnText" @close="handleClose" style="margin-top: 20vh!important;width: 400px;">
 	    <template #default>
 			<div class="tipsTitle">导入说明：</div>
 			<p class="tipsText">1.先下载模板文档</p>
-			<p class="tipsText">2.编辑填写量表因子信息后再导入模板</p>
+      <el-button type="primary" plain @click="downLoadFun" :loading="loading">下载模板</el-button>
+
+			<p class="tipsText">2.选择编辑后的文档</p>
 			<el-upload
 				ref="uploadRef"
 			    class="upload-demo"
@@ -15,17 +17,14 @@
 			   :on-success="handleFileSuccess"
 			   :auto-upload="false"
 			  >
-			<el-button class="btnItem" plain type="primary">选择文件</el-button>
-			      <div class="el-upload__tip">
-			      <span>仅允许导入xls、xlsx格式文件。</span>
-			      </div>
-			  </el-upload>
-	    </template>
-	    <template #footer>
-	      <div class="dialog-footer">
-	        <el-button @click="downLoadFun" :loading="loading">下载模板</el-button>
-	        <el-button type="primary" plain @click="importFun"> {{BtnText}}</el-button>
-	      </div>
+			  <el-button class="btnItem" plain type="primary">选择文件</el-button>
+        <div class="el-upload__tip">
+          <span>仅允许导入xls、xlsx格式文件。</span>
+        </div>
+      </el-upload>
+
+      <p class="tipsText">3.点击导入按钮</p>
+      <el-button type="primary" plain @click="importFun"> {{BtnText}}</el-button>
 	    </template>
 	  </el-dialog>
 </template>

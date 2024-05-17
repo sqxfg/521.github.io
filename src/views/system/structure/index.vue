@@ -20,6 +20,9 @@
 			<el-col :span="1.5">
 				<el-button class="" type="primary" plain @click="add('','0')">添加组织</el-button>
 			</el-col>
+      <el-col :span="1.5">
+        <el-button class=" " type="primary" plain @click="importVal">导入组织</el-button>
+      </el-col>
 			<el-col :span="1.5">
 				<el-button class=" " type="warning" plain @click="add('','3')">编辑组织类型</el-button>
 			</el-col>
@@ -79,14 +82,16 @@
 		<addOrg :rightDrawer="rightDrawer" ref="addOrg" :type="type" :userTreeList="userTreeList" :treeList="tableData"
 			:row="row">
 		</addOrg>
-
+    <importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
+                  :downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle">
+    </importDialog>
 	</div>
 </template>
 
 <script>
-	import {
-		getStorage
-	} from "@/utils/auth"
+import {
+  getStorage, getTenantName, getToken
+} from "@/utils/auth"
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
@@ -101,6 +106,7 @@
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	import addOrg from "./components/add"
 	import Dialog from "./components/Dialog"
+  import importDialog from "@/components/importDialog.vue";
 	export default {
 		data() {
 			return {
@@ -112,6 +118,30 @@
 				type: "",
 				row: "",
 				loading: true,
+
+        // 导入
+        openImportDialog: false,
+        importTitle: "导入组织",
+        uploadData: {
+          // 是否显示弹出层（用户导入）
+          open: false,
+          // 弹出层标题（用户导入）
+          title: "",
+          // 是否禁用上传
+          isUploading: false,
+          // 是否更新已经存在的用户数据
+          updateSupport: 0,
+          // 设置上传的请求头部
+          headers: {
+            Authorization: "Bearer " + getToken(),
+            Tenantname: getTenantName()
+          },
+          // 上传的地址
+          url: import.meta.env.VITE_APP_BASE_API + "/system/structure/importData/" + getStorage("orgId")
+        },
+        actionUrl: import.meta.env.VITE_APP_BASE_API + "/system/structure/importData/" + getStorage("orgId"),
+        downLoadUrl: "system/structure/importTemplate", //模板下载地址
+
 				userTreeList: "",
 				architectureList: [],
 				queryParams: {
@@ -123,6 +153,7 @@
 			};
 		},
 		components: {
+      importDialog,
 			UniversalTitle,
 			addOrg,
 			Dialog
@@ -137,6 +168,10 @@
 
 				this.getList()
 			},
+      // 导入
+      importVal() {
+        this.openImportDialog = true;
+      },
 			//列表操作栏
 			delect(val) {
 				this.dialogVisible = true
