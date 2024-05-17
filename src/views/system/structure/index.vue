@@ -40,6 +40,14 @@
 						</div>
 					</template>
 				</el-table-column>
+        <el-table-column prop="status" label="状态" show-overflow-tooltip >
+          <template #default="scope">
+            <div v-if="scope.row.status==0">启用</div>
+            <div v-if="scope.row.status==1">停用</div>
+            <div v-if="scope.row.status==2">已毕业</div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="grade" label="年级信息" show-overflow-tooltip />
 				<el-table-column prop="visitorNum" label="人员数量" show-overflow-tooltip />
 				<el-table-column prop="headUser" label="负责人" show-overflow-tooltip>
 					<template #default="scope">
@@ -52,7 +60,7 @@
 				</el-table-column>
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
-						<div v-if="scope.row.superiorsId!='0'">
+						<div v-if="scope.row.superiorsId !== '0' && scope.row.status==='0'">
 							<!-- v-hasPermi="['system:structure:add']" -->
 							<el-button size="small" type="primary" link @click="add(scope.row,'2')">添加下级
 							</el-button>
