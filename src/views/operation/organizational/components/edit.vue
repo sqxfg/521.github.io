@@ -119,12 +119,12 @@
 </template>
 
 <script>
-	import {
-		validateInputRegular,
-		validateSelectRegular,
-		validateTelNum,
-		validateContracrDate
-	} from "@/utils/reg.js"
+import {
+  validateInputRegular,
+  validateSelectRegular,
+  validateTelNum,
+  validateContracrDate, validateNamePrefix
+} from "@/utils/reg.js"
 	import city from "@/assets/city/code.json"
 
 	import {
@@ -213,7 +213,7 @@
 					}],
 					namePrefix: [{
 						required: true,
-						validator: validateInputRegular,
+						validator: validateNamePrefix,
 						trigger: 'blur',
 						regName: "账号前缀"
 					}],

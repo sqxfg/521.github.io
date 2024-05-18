@@ -1,5 +1,7 @@
 // 校验规则
 ////万能多选下拉框提示 
+import {countNamePrefix} from "@/api/system/orgAnizational";
+
 export function validateMultipleRegular(rule, value, callback) {
 	if (value.length < 1) {
 		callback(new Error('请选择' + rule.regName));
@@ -135,6 +137,27 @@ export function validateNickName(rule, value, callback) {
 		callback(new Error('账号必须包含字母且大于6位数'));
 	}
 	return callback();
+}
+// 人员账号前缀
+export function validateNamePrefix(rule, value, callback) {
+	if (value === undefined || value === '') {
+		callback(new Error('人员账号前缀不能为空'));
+	}if (value.length > 50) {
+		callback(new Error('已超出最大长度'));
+	}
+	let reg = /^(?![0-9]+$)[0-9A-Za-z]{4,}$/
+	if (!reg.test(value)) {
+		callback(new Error('人员账号前缀必须包含字母且大于4位数'));
+	} else {
+		// 判断前缀是否存在
+		countNamePrefix(value).then((res) => {
+			setTimeout(re=>{
+				if (res.data !== 0) {
+					callback(new Error('该人员账号前缀已存在，请换一个试试'));
+				}
+			},100)
+		});
+	}
 }
 //角色名称
 export function validateRoleName(rule, value, callback) {

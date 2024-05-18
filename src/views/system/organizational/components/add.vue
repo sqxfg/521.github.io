@@ -55,7 +55,7 @@
         </el-select>
       </el-form-item>
       <el-form-item prop="namePrefix" label="人员账号前缀 : " v-if="showRuleInput">
-        <el-input class="_inputWidth" v-model="formVal.namePrefix" placeholder="请输入人员账号前缀" onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')" />
+        <el-input class="_inputWidth" v-model="formVal.namePrefix" placeholder="请输入人员账号前缀" />
       </el-form-item>
       <UniversalTitle :Title="'单位信息'"></UniversalTitle>
       <el-form-item prop="ParentId" label="上级单位 : ">
@@ -187,15 +187,15 @@
 
 <script>
 import {
-    validateNickName,
-    validateTelNum,
-    validateSuperiorOrg,
-    validateNature,
-    validateStage,
-    validateEducational,
-    validateOrgName,
-    validateAddress,
-    validateContracrDate, validateSelectRegular, validateInputRegular,
+  validateNickName,
+  validateTelNum,
+  validateSuperiorOrg,
+  validateNature,
+  validateStage,
+  validateEducational,
+  validateOrgName,
+  validateAddress,
+  validateContracrDate, validateSelectRegular, validateInputRegular, validateNamePrefix,
 } from "@/utils/reg.js";
 import { getTenantName } from "@/utils/auth";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
@@ -331,7 +331,7 @@ export default {
         }],
         namePrefix: [{
           required: true,
-          validator: validateInputRegular,
+          validator: validateNamePrefix,
           trigger: 'blur',
           regName: "账号前缀"
         }],

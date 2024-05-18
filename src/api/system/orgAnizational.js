@@ -38,6 +38,14 @@ export function getRootOrgDetail(orgId) {
 	})
 }
 
+// 查询人员账号前缀的数量，防止前缀重复
+export function countNamePrefix(prefix) {
+	return request({
+		url: '/system/organizational/namePrefix/'+prefix,
+		method: 'get',
+	})
+}
+
 // 查询单位列表
 export function getOrganizational(data) {
 	return request({
