@@ -159,6 +159,7 @@
 				setTimeout(() => {
 					let data = {
 						typeId: val.typeId,
+            orgId: getStorage("orgId"),
 						typeName: val.typeName
 					}
 					editStructureType(data).then(res => {

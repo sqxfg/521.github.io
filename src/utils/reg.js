@@ -127,7 +127,7 @@ export function validateAnotherUserName(rule, value, callback) {
 }
 // //用户名
 export function validateNickName(rule, value, callback) {
-	if (value === undefined || value === '') {
+	if (value === null || value === undefined || value === '') {
 		callback(new Error('账号不能为空'));
 	} else if (value.length > 50) {
 		callback(new Error('已超出账号最大长度'));
@@ -140,7 +140,7 @@ export function validateNickName(rule, value, callback) {
 }
 // 人员账号前缀
 export function validateNamePrefix(rule, value, callback) {
-	if (value === undefined || value === '') {
+	if (value === null || value === undefined || value === '') {
 		callback(new Error('人员账号前缀不能为空'));
 	}if (value.length > 50) {
 		callback(new Error('已超出最大长度'));
@@ -158,6 +158,7 @@ export function validateNamePrefix(rule, value, callback) {
 			},100)
 		});
 	}
+	return callback();
 }
 //角色名称
 export function validateRoleName(rule, value, callback) {
