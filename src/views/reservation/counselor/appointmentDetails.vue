@@ -1,0 +1,383 @@
+<!--
+ * @Author: yumengxu 2324311264@qq.com
+ * @Date: 2024-04-09 11:45:44
+ * @LastEditors: yumengxu 2324311264@qq.com
+ * @LastEditTime: 2024-05-20 09:31:01
+ * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\appointmentDetails.vue
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+-->
+<template>
+    <div class="app-container">
+        <!-- 顶部菜单 -->
+        <div class="topBox">
+            <div class="left">
+            </div>
+            <div class="rightBtns">
+                <el-button type="" @click="qiandao" v-if="(msg.status == 1 && can)|| (msg.status == 3 && msg.isUpdate == 0)">签到</el-button>
+                <el-button type="" @click="addNote" v-if="msg.status != 3 && msg.status != 5 && can">添加咨询记录</el-button>
+            </div>
+        </div>
+        <!-- 本次咨询信息 -->
+        <div class="askMsg">
+            <!-- 排版信息 -->
+            <div class="msgTitle">
+                <span class="line">排班信息</span>
+            </div>
+            <el-row>
+              <el-col :span="4">
+                <div class="mL">姓名：{{ msg.counselorName }}</div>
+              </el-col>
+              <el-col :span="3">
+                <div>手机号：{{ msg.counselorPhone }}</div>
+              </el-col>
+              <el-col :span="3">
+                <div>排班日期：{{ msg.date }}</div>
+              </el-col>
+              <el-col :span="5">
+                <div>咨询日期：{{ msg.consultationPeriod }}</div>
+              </el-col>
+            </el-row>
+
+            <!-- 预约人员信息 -->
+            <div class="msgTitle mT">
+                <span class="line">预约人员信息</span>
+            </div>
+            <el-row>
+              <el-col :span="4">
+                <div class="mL">预约群体：{{ msg.appointmentType == 0 ? '单位内部人员' : '社会游客人员' }}</div>
+              </el-col>
+              <el-col :span="3">
+                <div>姓名：{{ msg.nickName }}</div>
+              </el-col>
+              <el-col :span="2">
+                <div>性别：{{ msg.sex == 0 ? '男' : msg.sex == 1 ? '女' : '未知'}}</div>
+              </el-col>
+              <el-col :span="5">
+                <div>手机号：{{ msg.phoneNumber }}</div>
+              </el-col>
+              <el-col :span="9">
+                <div class="break">
+                    失约次数：{{ msg.missesNum }}次
+                    <span class="green" @click="resetUserMissess">重置失约次数</span>
+                    <div class="xinxi">
+                      <el-tooltip  effect="dark" content="重置此人员的失约次数后，失约次数将归零，后期重新统计" placement="top">
+                        <el-icon><QuestionFilled /></el-icon>
+                      </el-tooltip>
+                        
+                        <!-- <span class="reMsg">重置此人员的失约次数后，失约次数将归零，后期重新统计</span> -->
+                    </div>
+                </div>
+              </el-col>
+            </el-row>
+
+            <!-- 预约信息 -->
+            <div class="msgTitle mT">
+                <span class="line">预约信息</span>
+            </div>
+            <el-row>
+              <el-col :span="4">
+                <div class="mL">预约日期：{{ msg.date }}</div>
+              </el-col>
+              <el-col :span="4">
+                <div>咨询时间：{{ msg.consultationPeriod }}</div>
+              </el-col>
+              <el-col :span="4">
+                <div>咨询维度：{{ msg.counselingDimension}}</div>
+              </el-col>
+              <el-col :span="8">
+                <!-- <div>咨询内容：{{ msg.counselingContent }}</div> -->
+                <div style="display: flex">
+                  咨询内容：<textarea style="width: 80%;height: 10vh;" disabled v-model="msg.counselingContent"></textarea>
+                </div>
+              </el-col>
+              <el-col :span="4">
+                <div>预约状态：{{ msg.status == 0 ? '未预约' :msg.status == 1 ? '已预约' : msg.status == 2 ? '已签到' : msg.status == 4 ? '已结束' : msg.status == 5 ? '已取消' : msg.status == 7 ? '未签到' : msg.status == 3 ? '失约' : '失约' }}</div>
+              </el-col>
+            </el-row>
+            <el-row>
+                <el-col>
+                    <div class="mL mT">
+                        取消原因：{{ msg.cancelReason }}
+                    </div>
+                </el-col>
+            </el-row>
+        </div>
+
+        <!-- 分割线 -->
+        <div class="waterLine"></div>
+        <!-- 历史咨询信息 -->
+        <div class="historyMsg">
+          <el-timeline>
+            
+            <el-timeline-item
+              v-for="(item, index) in history"
+              :key="index"
+              :timestamp="item.counselorLoginName"
+            >
+              <span class="msgTime">{{ item.createTime }}</span>
+              {{ item.recordContent }}
+            </el-timeline-item>
+          </el-timeline>
+        </div>
+
+        <!-- 返回按钮 -->
+        <el-row style="position: absolute;bottom: 2vh;width: 100%;">
+          <el-button type="" style="margin: 0 auto;" @click="backPage">返回</el-button>
+        </el-row>
+
+        <!-- 左侧抽屉 -->
+        <el-drawer v-model="showDrawer" modal-class="custom-drawer-modal" size="500px" title="添加记录">
+          <el-form label-width="130px" :model="addData" rules="rules" ref="formRef">
+            <el-form-item label="※记录内容：" prop="recordContent">
+              <el-input type="textarea" v-model="addData.recordContent"></el-input>
+            </el-form-item>
+            <el-form-item label="※心理状况处理：" prop="psychologicalStatus">
+              <el-radio-group  v-model="addData.psychologicalStatus" class="ml-4">
+                <el-radio  :label="0" size="large">正常</el-radio>
+                <el-radio  :label="1" size="large">干预</el-radio>
+              </el-radio-group>
+            </el-form-item>
+            <el-form-item v-if="addData.psychologicalStatus == 1" label="※预警程度：" prop="warningDegree">
+              <el-select v-model="addData.warningDegree" placeholder="请选择预警程度">
+                <el-option v-for="item in yj_options" :label="item.lavel" :value="item.value" :key="item.value"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item style="position: absolute;bottom:5vh">
+              <el-button @click="cancle">取消</el-button>
+              <el-button @click="onSubmit" type="primary">保存</el-button>
+            </el-form-item>
+          </el-form>
+        </el-drawer>
+    </div>
+</template>
+
+<script setup>
+import { ref,onMounted } from 'vue';
+import { useRoute,useRouter } from 'vue-router';
+import { appointmentDetail,getHistoryConsultationRecord,addConsultationRecord,updateStatusBatch,resetMisses} from '@/api/reservation/counselor.js'
+import {
+	validateInputRegular,validateWarning
+} from "@/utils/reg.js"
+const { proxy } = getCurrentInstance();
+
+const route = useRoute()
+const router = useRouter()
+const data = ref({
+  date:'',
+  counselorId:'',
+  modelDetailId:''
+})
+// 是否能签到
+const can = ref(false)
+// 添加咨询记录
+const addData = ref({
+  appointmentsId:'',//预约id
+  recordContent:'',//记录内容
+  psychologicalStatus:'',//心理状况 0正常 1干预
+  warningDegree:'',//预警程度
+})
+const msg =ref({})
+const history = ref({})
+onMounted(() => {
+  if(route.query){
+    data.value.date = route.query.date
+    data.value.counselorId = route.query.counselorId
+    data.value.modelDetailId =route.query.modelDetailId
+    getDetails(data.value.date,data.value.counselorId,data.value.modelDetailId)
+  }
+  
+})
+
+const getDetails = (date,counselorId,modelDetailId) => {
+  // 获取预约详情
+  appointmentDetail(date,counselorId,modelDetailId).then(res => {
+      msg.value = res.data
+      msg.value.counselingDimension = msg.value.counselingDimension.replace('#',',') 
+      getHistoryConsultationRecord(data.value.counselorId,res.data.userId).then(res => {
+        history.value = res.data
+      })
+      const today = new Date();  
+      today.setHours(0, 0, 0, 0); // 清除时间部分  
+
+      const targetDate = new Date(msg.value.date);  
+      targetDate.setHours(0, 0, 0, 0);
+      can.value = isSameDay(today,targetDate)
+    })
+}
+
+const isSameDay = (date1, date2) => {  
+    return (  
+        date1.getFullYear() === date2.getFullYear() &&  
+        date1.getMonth() === date2.getMonth() &&  
+        date1.getDate() === date2.getDate()  
+    );  
+}  
+const rules = ref({
+  recordContent:[
+      {
+        required: true,
+		  	validator: validateInputRegular,
+		  	trigger: 'blur',
+		    regName: "记录内容"
+      }
+  ],
+  psychologicalStatus:[
+      {
+        required: true,
+		  	trigger: 'change',
+		    message: "请选择心理状况"
+      }
+  ],
+  warningDegree:[
+      {
+        required: true,
+		  	validator: validateWarning,
+		  	trigger: 'blur'
+      }
+  ]
+})
+const backPage = () => {
+  router.back()
+}
+
+const showDrawer = ref(false)
+const addNote = () => {
+  showDrawer.value = true
+}
+
+const radio = ref('')
+const yujing = ref('')
+const yj_options = ref([
+  {
+    lavel:'轻度',
+    value:'轻度'
+  },
+  {
+    lavel:'中度',
+    value:'中度'
+  },
+  {
+    lavel:'重度',
+    value:'重度'
+  }
+])
+
+const formRef = ref(null)
+const onSubmit = () => {
+  addData.value.appointmentsId = msg.value.appointmentId
+  formRef.value.validate((valid) => {
+    if(valid){
+      addConsultationRecord(addData.value).then(res => {
+        if(res.code == 200){
+          proxy.$modal.msgSuccess("添加成功！")
+          getDetails(data.value.date,data.value.counselorId,data.value.modelDetailId)
+          cancle()
+        }
+      })
+    }
+  })
+}
+
+const cancle = () => {
+  addData.value = {
+    appointmentsId:'',//预约id
+    recordContent:'',//记录内容
+    psychologicalStatus:'',//心理状况 0正常 1干预
+    warningDegree:'',//预警程度
+  }
+  formRef.value.clearValidate()
+  showDrawer.value = false
+}
+
+const qiandao = () => {
+  updateStatusBatch({
+    ids:[msg.value.appointmentId],
+    status:2
+  }).then(res => {
+    if(res.code == 200){
+      proxy.$modal.msgSuccess("签到成功！")
+      getDetails(data.value.date,data.value.counselorId,data.value.modelDetailId)
+    }
+  })
+}
+// 重置失约次数resetMisses
+const resetUserMissess = () => {
+  resetMisses(data.value.counselorId,msg.value.userId).then(res => {
+    if(res.code == 200){
+      proxy.$modal.msgSuccess("重置成功！")
+      getDetails(data.value.date,data.value.counselorId,data.value.modelDetailId)
+    }
+  })
+}
+</script>
+
+<style lang="scss" scoped>
+.app-container{
+    .topBox{
+        height: 50px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+    }
+    .askMsg{
+        .msgTitle{
+            .line::before{
+                content:'';
+                border:2px solid #797979;
+                border-left:2.5px solid #797979;
+                border-top: 0px;
+                border-bottom: 0px;
+                margin-right: 8px;
+            }
+            margin-bottom:15px;
+        }
+
+        .break{
+            display: flex;
+            cursor: pointer;
+            .xinxi{
+                color: #a4a4a4;
+                display: flex;
+                align-items: center;
+                .reMsg{
+                    color: #aabdd6;
+                    font-size: 10px;
+                }
+            }
+        }
+        .green{
+            color: #00bfbf;
+            margin-left: 15px;
+        }
+
+        
+        
+        .mL{
+            margin-left: 11.5px;
+        }
+        .mT{
+            margin-top: 40px;
+        }
+    }
+    .waterLine{
+        width: 90%;
+        border-top: 1px solid #d7d7d7;
+        margin:30px 0 30px 11.5px;
+        
+    }
+    .historyMsg{
+      padding-left: 7vw;
+      height: 40vh;
+      overflow-y: scroll;
+      margin-bottom: 2vh;
+      .msgTime{
+        position: absolute;
+        left: -6.5vw;
+      }
+    }
+
+    ::v-deep .el-form-item__label{
+      justify-content: flex-start;
+    }
+}
+</style>
