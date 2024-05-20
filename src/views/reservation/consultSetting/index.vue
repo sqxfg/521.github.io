@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-15 14:16:48
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-16 14:55:31
+ * @LastEditTime: 2024-05-20 14:04:40
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\consultSetting\index.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -43,7 +43,7 @@
             <span class="line">失约次数设置</span>   
         </div>
         <span>
-            最大可容忍失约次数为<span v-if="num == 0">{{ data.misses ? data.misses : 5 }}</span><el-input v-else v-model="data.misses" class="numInput"></el-input>次</span>
+            最大可容忍失约次数为<span v-if="num == 0">{{ data.misses ? data.misses : 5 }}</span><el-input v-else v-model="data.misses" @input="handleInput" class="numInput"></el-input>次</span>
         <span class="editTit edit1" @click="save(2)">{{ num == 0 ? '编辑' : '保存' }}</span>
         
     </div>
@@ -114,6 +114,12 @@ const deleteUser = (data) => {
         })
   })
     
+}
+const handleInput = (value) => {
+    data.value.misses = value.replace(/[^\d]/g, '')
+    if(data.value.misses <= 0){
+        data.value.misses = ''
+    }
 }
 // 保存
 const save = (e) => {
