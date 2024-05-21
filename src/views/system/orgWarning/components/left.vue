@@ -56,13 +56,15 @@
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 
-
+<checkDetail :checkDetail="checkDetail"  ref="checkDetail" :taskId="taskId">
+		</checkDetail>
 		<Extension :Extension="Extension"></Extension>
 	</div>
 </template>
 
 <script>
 	import Dialog from "./Dialog"
+	import checkDetail from "../../orgTesttask/components/checkDetail"
 	import Extension from "./Extension"
 	import {
 		getWarnList,
@@ -96,13 +98,31 @@
 				detailRow: "",
 				dateRange: [], //日期筛选
 				Extension: false,
+				taskId:"",
+				checkDetail:false
 			};
 		},
 		components: {
 			Dialog,
-			Extension
+			Extension,
+			checkDetail
 		},
 		methods: {
+			goDetail(row) {
+				// 18代表游客测评
+				if(row.visType=='18'){
+					this.$router.push({
+						path: "teamReport",
+						query: {
+							taskId: row.taskId,
+						}
+					});
+				}else{
+					this.taskId = row.taskId
+					this.checkDetail = true
+				}
+				
+			},
 			search() {
 				if (this.createTime) {
 					this.dateRange[0] = this.createTime[0]
@@ -134,8 +154,8 @@
 						taskId: row.taskId,
 						taskStatus: row.taskStatus,
 						taskParent: row.taskParent,
-						taskType:row.taskType,
-						templateId:row.templateId
+						taskType: row.taskType,
+						templateId: row.templateId
 					}
 				});
 			},

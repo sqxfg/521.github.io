@@ -76,7 +76,7 @@
 							<el-table-column prop="manProportion" label="男生占比" show-overflow-tooltip>
 								<template #default="scope">
 									<div>
-										{{scope.row.manProportion}}%
+										{{scope.row.manProportion?scope.row.manProportion:'0'}}%
 									</div>
 								</template>
 							</el-table-column>
@@ -86,7 +86,7 @@
 							<el-table-column prop="womanProportion" label="女生占比" show-overflow-tooltip>
 								<template #default="scope">
 									<div>
-										{{scope.row.womanProportion}}%
+										{{scope.row.womanProportion?scope.row.womanProportion:'0'}}%
 									</div>
 								</template>
 							</el-table-column>
@@ -408,16 +408,16 @@
 								allObj.effectiveNum = pp.effectiveNum
 								allObj.invalidNum = pp.invalidNum
 								allObj.normalNum = pp.normalNum
-								allObj.normalProportion = pp.normalProportion
+								allObj.normalProportion = pp.normalProportion=='NaN'?'0':pp.normalProportion
 								allObj.warnNum = pp.warnNum
-								allObj.warnProportion = pp.warnProportion
+								allObj.warnProportion = pp.warnProportion=='NaN'?'0':pp.warnProportion
 								sexObj.scaleName = item.scaleName
 								sexObj.manNum = pp.manNum
-								sexObj.manProportion = pp.manProportion
+								sexObj.manProportion = pp.manProportion=='NaN'?'0':pp.manProportion
 								sexObj.manNormal = pp.manNormal
 								sexObj.manWarn = pp.manWarn
 								sexObj.womanNum = pp.womanNum
-								sexObj.womanProportion = pp.womanProportion
+								sexObj.womanProportion =  pp.womanProportion=='NaN'?'0':pp.womanProportion
 								sexObj.womanNormal = pp.womanNormal
 								sexObj.womanWarn = pp.womanWarn
 								arr.push(allObj)

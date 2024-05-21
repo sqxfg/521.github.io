@@ -101,17 +101,17 @@
 						<el-button size="small" v-if="scope.row.warnSource==0" type="primary" link
 							@click="goDetail(scope.row.visId,'')">查看报告
 						</el-button>
-						<el-button size="small" v-else type="primary" link
-							@click="goWarningProcessing(scope.row,'0')">
-							预警处理
-						</el-button>
-						<el-button size="small" v-if="scope.row.referStatus==1" type="primary" link
-							@click="goWarningProcessing(scope.row,'1')">
-							查看干预记录
-						</el-button>
+							<el-button size="small" v-if="scope.row.warnSource!=0&&scope.row.referStatus==1" type="primary" link
+								@click="goWarningProcessing(scope.row,'1')">
+								查看干预记录
+							</el-button>
+							<el-button size="small" v-if="scope.row.warnSource!=0&&scope.row.referStatus!=1"  type="primary" link
+								@click="goWarningProcessing(scope.row,'0')">
+								预警处理
+							</el-button>
 						<!-- 来自哪里跳哪里的详情 -->
 						<el-button size="small" type="primary" link v-if="scope.row.warnSource!=0"
-							@click="goDetail(scope.row.visId,scope.row.warnSource)">查看详情
+							@click="goDetail(scope.row.visId,scope.row.warnSource,scope.row.sourceId)">查看详情
 						</el-button>
 
 					</template>
@@ -189,17 +189,21 @@
 			},
 
 
-			goDetail(id, warnSource) {
+			goDetail(id, warnSource,sourceId) {
 				if (warnSource != 0) {
 					let index = ''
 					if (warnSource == 1) {
 						index = 0
+					}else if(warnSource==2){
+						index = 2
 					}
+					
 					this.$router.push({
 						path: "/testTask/consult_talk_detail",
 						query: {
 							detailType: index,
-							visId: id
+							visId: id,
+							sourceId:sourceId
 						}
 					});
 				}

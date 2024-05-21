@@ -287,13 +287,24 @@
 					path: "reportDetail",
 					query: {
 						taskId: row.taskId,
-						repairState: row.repairState
+						
 					}
 				});
 			},
 			goDetail(row) {
-				this.taskId = row.taskId
-				this.checkDetail = true
+				// 18代表游客测评
+				if(row.visType=='18'){
+					this.$router.push({
+						path: "teamReport",
+						query: {
+							taskId: row.taskId,
+						}
+					});
+				}else{
+					this.taskId = row.taskId
+					this.checkDetail = true
+				}
+			
 				
 			},
 			NoUse(val) {

@@ -18,6 +18,13 @@ export function addCrisisevents(data) {
 		data: data
 	})
 }
+//获取谈话详情
+export function getCommunicateDetail(data) {
+	return request({
+		url: '/testtask/communicate/'+data,
+		method: 'get',
+	})
+}
 // 添加谈话
 export function addCommunicate(data) {
 	return request({

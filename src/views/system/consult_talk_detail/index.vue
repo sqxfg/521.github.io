@@ -110,6 +110,55 @@
 			</el-dialog>
 			<addRecord :rightDrawer="rightDrawer" type="1" :rowId="queryParams.visId" ref="addRecord"></addRecord>
 		</div>
+		<div v-else-if="detailType==2">
+			<div>
+				<el-form class="_everyForm margin_title" label-position="left">
+					<el-form-item label="姓名 :">
+						{{detailRow.visName}}
+					</el-form-item>
+					<el-form-item label="所属组织 :">
+						{{detailRow.strName}}
+					</el-form-item>
+			
+					<el-form-item label="性别 :">
+						{{sex}}
+					</el-form-item>
+					<el-form-item label="谈话地点 :">
+						{{detailRow.place}}
+					</el-form-item>
+					<el-form-item label="谈话时间 :">
+						{{detailRow.communicateDate}}
+					</el-form-item>
+					<el-form-item label="心理状况 :">
+						<!-- （0正常1异常） -->
+						{{detailRow.mentalityStatus=='0'?'正常':'异常'}}-
+						{{mentalityWarn}}
+					</el-form-item>
+					<el-form-item label="隐私设置 :">
+						{{detailRow.privacyStatus=="1"?'否':'是'}}
+					</el-form-item>
+				</el-form>
+			</div>
+			<div class="margin_title">
+				<span>谈话原因: </span>
+				<div class="_talkContent">{{detailRow.reason}}</div>
+			</div>
+			<div class="margin_title">
+				<span>谈话内容: </span>
+				<div class="_talkContent">
+					<editor v-model="detailRow.communicateText " :min-height="200" />
+				</div>
+			</div>
+			<div class="margin_title">
+				附件 :
+				<div v-if="detailRow.uploadName" style="display: flex;flex-direction: column;align-items: self-start; ">
+					<el-button size="small" type="primary" style="margin: 0;"
+						v-for="(item,index) of detailRow.uploadName.split('#')" :key="index" link
+						@click="downLoad(index)">{{item}}</el-button>
+				</div>
+				<span v-else>暂无</span>
+			</div>
+		</div>
 		<div class="_btns">
 			<el-button type="primary" @click="back()" class=" cancel">返回</el-button>
 		</div>
@@ -120,8 +169,10 @@
 	import {
 		getDetailsList,
 		getRecordDetailsList,
-		deleteComments
+		deleteComments,
+		getCommunicateDetail
 	} from "@/api/system/psychologicalWork";
+
 	import {
 		getStructureTree,
 	} from "@/api/system/structure";
@@ -137,7 +188,10 @@
 		data() {
 			return {
 				rightDrawer: false,
-
+				
+				detailRow:"",
+				mentalityWarn: '',
+				sex: '',
 				detailType: "",
 				
 				queryParams: {
@@ -170,9 +224,14 @@
 
 		components: {
 			UniversalTitle,
-			addRecord
+			addRecord,
+		
 		},
 		methods: {
+			downLoad(index) {
+			
+				window.open(this.detailRow.uploadFile.split("#")[index], '_self')
+			},
 			back() {
 				this.$router.go(-1)
 			},
@@ -254,6 +313,27 @@
 							this.loading = false
 						}, 800)
 					})
+				}else{
+					let id=this.$route.query.sourceId
+					getCommunicateDetail(id).then(res=>{
+						this.detailRow=res.data
+						if (this.detailRow.sex == 0) {
+							this.sex = "男"
+						} else if (this.detailRow.sex == 1) {
+							this.sex = "女"
+						} else {
+							this.sex = "未知"
+						}
+						if (this.detailRow.mentalityWarn) {
+							if (this.detailRow.mentalityWarn == '1') {
+								this.mentalityWarn = "轻度"
+							} else if (this.detailRow.mentalityWarn == '2') {
+								this.mentalityWarn = "中度"
+							} else {
+								this.mentalityWarn = "重度"
+							}
+						}
+					})
 				}
 
 			}
@@ -261,6 +341,7 @@
 
 		mounted() {
 			this.detailType = this.$route.query.detailType
+			
 			getStructureTree(getStorage("orgId")).then(res => {
 				this.treeList = res.data
 			})
@@ -276,6 +357,10 @@
 	}
 </script>
 <style scoped>
+	.margin_title {
+	    margin-left: 48px;
+	    margin-top: 50px;
+	}
 	._timeline {
 		height: 720px;
 		overflow-y: auto;
