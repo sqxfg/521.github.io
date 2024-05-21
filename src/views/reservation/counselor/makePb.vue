@@ -64,10 +64,10 @@
                 <el-input type="textarea" v-model="data.counselorProfile"></el-input>
             </el-form-item>
 
-            <el-form-item class="btnForm">
-              <el-button @click="cancle">取消</el-button>
+            <div class="endBtnDiv">
+                <el-button @click="cancle">取消</el-button>
               <el-button type="primary" @click="addScheduling">保存</el-button>
-            </el-form-item>
+            </div>
         </el-form>
     </div>
 </template>
@@ -365,5 +365,12 @@ const cancle = () => {
 ::v-deep .btnForm .el-form-item__content{
     display: flex!important;
     justify-content: center!important;
+}
+.endBtnDiv{
+    position: absolute;
+    bottom: 5vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 </style>
