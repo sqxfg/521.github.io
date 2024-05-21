@@ -387,7 +387,7 @@ export default {
     },
 
     onSelectPMenu(e) {
-      if (e.length == this.subordinateLevel) {
+      if (this.subordinateLevel > 0 && e.length == this.subordinateLevel) {
         this.disabledswitch = false;
       } else {
         this.disabledswitch = true;
@@ -548,19 +548,23 @@ export default {
           this.$refs.formVal.resetFields();
           this.formVal.educational = "";
           this.formVal.stage = "";
+          this.formVal.namePrefix = "";
+          this.showRuleInput = false;
         }
       });
       this.getDatas();
       this.getRow(this.row);
     },
     getRow(val) {
-      if (val.level > 2) {
-        this.disabledswitch = false;
-      } else {
-        this.disabledswitch = true;
-      }
       this.$nextTick(() => {
         if (val && this.type == "1") {
+          // 编辑时，当前单位是最低层级，编辑页面不显示是否开启附属单位
+          if (this.subordinateLevel > 0 && val.level > (this.subordinateLevel - 1)) {
+            this.disabledswitch = false;
+          } else {
+            this.disabledswitch = true;
+          }
+
           this.formVal = JSON.parse(JSON.stringify(val));
           if (this.formVal.specification == '1' || this.formVal.specification == '0' || this.formVal.specification == '5') {
             this.showRuleInput = true
@@ -586,8 +590,14 @@ export default {
           this.isDisabled = true;
           this.isDisabled2 = true;
         } else if (val && this.type == "2") {
-          //添加下级
-          this.formVal.ParentId = val;
+          // 添加下级时，当前单位是最低层级的上一级，添加页面不显示是否开启附属单位
+          if (this.subordinateLevel > 0 && val.level > (this.subordinateLevel - 2)) {
+            this.disabledswitch = false;
+          } else {
+            this.disabledswitch = true;
+          }
+          // 添加下级
+          this.formVal.ParentId = val.orgId;
           this.isDisabled2 = true;
         }
       });

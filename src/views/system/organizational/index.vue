@@ -160,7 +160,7 @@
                 scope.row.level < subordinateLevel
               "
               link
-              @click="addUser(scope.row.orgId, '2')"
+              @click="addUser(scope.row, '2')"
             >
               添加下级
             </el-button>
