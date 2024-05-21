@@ -40,28 +40,28 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item prop="address">
-        <el-cascader
-          placeholder="请选择单位地址"
-          v-model="queryParams.address"
-          :options="options"
-          @change="handleChange"
-        >
-        </el-cascader>
-      </el-form-item>
-      <el-form-item prop="dateRange">
-        <el-date-picker
-          v-model="queryParams.dateRange"
-          type="daterange"
-          format="YYYY/MM/DD"
-          value-format="YYYY-MM-DD"
-          range-separator="至"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          align="right"
-        >
-        </el-date-picker>
-      </el-form-item>
+<!--      <el-form-item prop="address">-->
+<!--        <el-cascader-->
+<!--          placeholder="请选择单位地址"-->
+<!--          v-model="queryParams.address"-->
+<!--          :options="options"-->
+<!--          @change="handleChange"-->
+<!--        >-->
+<!--        </el-cascader>-->
+<!--      </el-form-item>-->
+<!--      <el-form-item prop="dateRange">-->
+<!--        <el-date-picker-->
+<!--          v-model="queryParams.dateRange"-->
+<!--          type="daterange"-->
+<!--          format="YYYY/MM/DD"-->
+<!--          value-format="YYYY-MM-DD"-->
+<!--          range-separator="至"-->
+<!--          start-placeholder="开始日期"-->
+<!--          end-placeholder="结束日期"-->
+<!--          align="right"-->
+<!--        >-->
+<!--        </el-date-picker>-->
+<!--      </el-form-item>-->
       <el-form-item prop="status">
         <el-select placeholder="请选择启/停用状态" v-model="queryParams.status">
           <el-option label="启用" value="0" />
@@ -259,8 +259,11 @@ export default {
         searchValue: "",
         address: "",
         areaRegion: "",
-        subordinateLevel: "",
         dateRange: [],
+      }, //列表接口数据
+      parentQueryParams: {
+        ancestors: "",
+        subordinateLevel: "",
       }, //列表接口数据
       isNo: false,
       dialogVisible: false,
@@ -349,18 +352,9 @@ export default {
         this.$modal.confirm("已达到最大的单位层级权限数量，如有需要，可以联系管理员进行扩充。")
           .catch(() => {});
       } else {
-        // 添加单位时，上级单位树最低一级单位不取
-        this.queryParams.subordinateLevel = this.subordinateLevel;
-        getOrganizational(
-          this.addDateRange(this.queryParams, this.queryParams.dateRange)
-        ).then((res) => {
-          this.parentList = res.data;
-          setTimeout(() => {
-            this.rightDrawer = true;
-            this.type = type;
-            this.row = row;
-          }, 800);
-        });
+        this.rightDrawer = true;
+        this.type = type;
+        this.row = row;
       }
     },
 
@@ -434,16 +428,33 @@ export default {
       });
       this.queryParams.areaRegion = areaRegion.join("-");
     },
-    getList() {
+    getList(addFlag) {
       this.loading = true;
-      this.queryParams.subordinateLevel = "";
+      // 如果是从添加处理完成后回调的场合,重新获取全部单位明细
+      if (addFlag ==='1') {
+        this.queryParams.ancestors = getStorage("orgId");
+      }
+      // 获取页面列表明细
       getOrganizational(
         this.addDateRange(this.queryParams, this.queryParams.dateRange)
       ).then((res) => {
         this.tableData = res.data;
-        this.parentList =
-          this.parentList.length > 0 ? this.parentList : this.tableData;
-        this.childrenNum = this.getSubordinateNum(this.parentList) - 1;
+        this.childrenNum = this.getSubordinateNum(this.tableData) - 1 > this.childrenNum ? (this.getSubordinateNum(this.tableData) - 1) : this.childrenNum;
+        console.log(this.childrenNum)
+        setTimeout(() => {
+          this.loading = false;
+        }, 800);
+      });
+
+      // 获取上级单位列表
+      if (this.subordinateLevel > 0) {
+        this.parentQueryParams.subordinateLevel = this.subordinateLevel;
+      }
+      this.parentQueryParams.ancestors = getStorage("orgId");
+      getOrganizational(
+          this.addDateRange(this.parentQueryParams, this.queryParams.dateRange)
+      ).then((res) => {
+        this.parentList = res.data;
         setTimeout(() => {
           this.loading = false;
         }, 800);
