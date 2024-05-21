@@ -28,9 +28,10 @@ export function queryReportPopularScienceList(query) {
 //游客测评获取二维码
 export function getQrCode(query) {
 	return request({
-		url: '/testtask/qrCode/getQrCode/'+query,
+		url: '/testtask/qrCode/getQrCode',
 		method: 'get',
-		responseType:"blob"
+		responseType:"blob",
+		params:query
 	})
 }
 

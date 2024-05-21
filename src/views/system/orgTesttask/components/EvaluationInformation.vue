@@ -50,7 +50,7 @@
 						</div>
 					</div>
 				</el-form-item>
-				<el-form-item label="测评对象 :">
+				<el-form-item label="测评对象 :" v-if="detailRow.taskGroup!=2">
 					<div class="_personList">
 						<el-tooltip class="item" effect="dark" :content="detailRow.taskRange" placement="top-start">
 							{{detailRow.taskRange}}&nbsp;
@@ -102,6 +102,9 @@
 		changeStatus,
 		getQrCode
 	} from "@/api/system/orgTesttask";
+	import {
+		getTenantName
+	} from "@/utils/auth"
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	export default {
 		data() {
@@ -133,7 +136,12 @@
 				this.getVisType()
 			},
 			getQrCode() {
-				getQrCode(this.detailRow.taskId).then(res => {
+				let tenantName=getTenantName()
+				let data={
+					taskId:this.detailRow.taskId,
+					tenantName:getTenantName()
+				}
+				getQrCode(data).then(res => {
 					let objectUrl = URL.createObjectURL(res) //生成一个url
 					this.imgUrl = objectUrl; //image是图片的路径
 				})

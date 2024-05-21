@@ -1,6 +1,14 @@
 import request from '@/utils/request'
 
 
+// 是否开启游客人员
+export function changeTouristTask(data) {
+	return request({
+		url: "/system/organizational/changeStatus",
+		method: 'put',
+		data: data
+	})
+}
 // 人员添加到测评任务
 export function addTaskTesterList(data) {
 	return request({
@@ -34,6 +42,15 @@ export function getOrgVisitor(data) {
 		params: data
 	})
 }
+// 查询游客人员列表
+export function getOrgTourist(data) {
+	return request({
+		url: '/system/orgTourist/list',
+		method: 'get',
+		params: data
+	})
+}
+
 // 查询人员类型列表
 export function getPersonneTypeList(data) {
 	return request({

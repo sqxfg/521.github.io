@@ -297,7 +297,7 @@
 					detail.forEach((item, index) => {
 						let data = {}
 						data.key = item + " : "
-						data.val = content[index]
+						data.val = content[index]=='null'?'暂无':content[index]
 						arr.push(data)
 					})
 					this.formVal = arr

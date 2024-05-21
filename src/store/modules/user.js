@@ -68,6 +68,8 @@ const useUserStore = defineStore(
 						const stage = (user.stage == "" || user.stage == null) ? '' : user.stage;
 						setStorage("orgId", user.orgId)
 						setStorage("orgNature", user.org.orgNature)
+						// 是否开启游客测评功能
+						setStorage("touristTask", user.org.touristTask)
 						setStorage("stage", stage)
 						// 功能权限
 						setStorage("userObj", JSON.stringify(user.org))

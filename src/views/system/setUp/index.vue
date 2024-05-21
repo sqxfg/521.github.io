@@ -29,7 +29,7 @@
 		</div>
 		<div class="everyDiv">
 			<div class="_display">
-				<UniversalTitle :Title="'游客模块设置'"></UniversalTitle> <el-switch v-model="isOpen"
+				<UniversalTitle :Title="'游客模块设置'"></UniversalTitle> <el-switch v-model="isOpen" @change="changeStatus"
 					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949; margin: 0 0 10px 10px;" />
 			</div>
 			<div class="text_style">游客模块开启后将会面向社会中所有的人员进行心理测评，同时收集所有人员数据进行统计</div>
@@ -42,10 +42,15 @@
 	import setUpList from "./components/setUpList"
 	import {
 		getPersonneTypeList,
+		changeTouristTask
 	} from "@/api/system/orgVisitor";
 	import {
 		getTemplateList,
 	} from "@/api/system/orgTesttask";
+	import {
+		getStorage,
+		setStorage
+	} from "@/utils/auth";
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	export default {
 		data() {
@@ -63,6 +68,18 @@
 			setUpList
 		},
 		methods: {
+			changeStatus(){
+				let touristTask=this.isOpen?'0':'1'
+				let data={
+					orgId:localStorage.getItem("orgId"),
+					touristTask:touristTask
+				}
+				setStorage('touristTask',touristTask)
+				
+				changeTouristTask(data).then(res=>{
+					
+				})
+			},
 			setUp(type) {
 				this.setType = type
 				this.showSetUp = true
@@ -96,8 +113,9 @@
 		},
 		mounted() {
 			this.getList()
-			
-			
+			if(getStorage('touristTask')){
+				this.isOpen=getStorage('touristTask')=='0'?true:false
+			}
 		}
 	}
 </script>

@@ -52,7 +52,7 @@
 				<el-form-item label="字段名称:" label-width="90" prop="name" required>
 					<el-input v-model="addform.name" placeholder="请输入字段名称" />
 				</el-form-item>
-				<el-form-item label="引用控件:" label-width="90" required>
+				<el-form-item label="引用控件:" label-width="90" required prop="types">
 					<el-select v-model="addform.types" style="width: 100%;" @change="selectChange">
 						<el-option v-for="dict in control_type" :key="dict.value" :value="dict.value"
 							:label="dict.label">{{ dict.label }}</el-option>

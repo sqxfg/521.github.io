@@ -5,11 +5,11 @@
 			<el-form-item prop=" taskType" label="测评类型 : ">
 				<el-radio-group v-model="formVal.taskType" @input="checkEvaluation">
 					<el-radio label="1">团体测评</el-radio>
-					<el-radio label="0">个体测评</el-radio>
+					<el-radio label="0" :disabled="taskGroup2">个体测评</el-radio>
 				</el-radio-group>
 			</el-form-item>
 			<el-form-item prop="taskGroup" label="测评群体 : ">
-				<el-radio-group v-model="formVal.taskGroup">
+				<el-radio-group v-model="formVal.taskGroup" @change="changeTaskGroup">
 					<el-radio :label="item.dictValue" v-for="item of groupList">{{item.dictLabel}}</el-radio>
 				</el-radio-group>
 			</el-form-item>
@@ -150,6 +150,7 @@
 				checkboxListPersonStr: [], //测评对象展示数组
 				orgTree: [],
 				checkVisitor: false,
+				taskGroup2:false,
 				typeNameList: "",
 				rules: {
 					contractPeriod: [{
@@ -193,7 +194,15 @@
 		},
 
 		methods: {
-
+			changeTaskGroup(e){
+				console.log(e,"？？");
+				if(e=='2'){
+					this.formVal.taskType='1'
+					this.taskGroup2=true
+				}else{
+					this.taskGroup2=false
+				}
+			},
 			disabledDate(time) {
 				return time.getTime() < Date.now() - 8.64e7;
 			},
@@ -355,18 +364,25 @@
 							arr.push(item)
 						}
 					})
-					if (this.formVal.taskType == 0) {
-						this.groupList = arr
-					} else {
-						this.groupList = res.data
-					}
+					let arr2=[]
+					this.groupList.forEach(item => {
+						if (item.dictValue != 2) {
+							arr2.push(item)
+						}
+					})
 					if (getStorage(
 							'subordinateLimitation') == '1') {
 						this.groupList = arr
-					} else {
-						this.groupList = res.data
+					} else if(getStorage('touristTask')=='1'){
+						this.groupList = arr2
+					}else {
+						if (this.formVal.taskType == 0) {
+							this.groupList = arr
+						} else {
+							this.groupList = res.data
+						}
 					}
-
+					
 				})
 			}
 
