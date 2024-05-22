@@ -10,13 +10,13 @@
 						@change="changeStr"></el-cascader>
 				</el-form-item>
 				<el-form-item label="※姓名 :" prop="visId">
-					<el-select placeholder="请选择姓名" v-model="queryParams.visId" class="_inputWidth" filterable>
+					<el-select placeholder="请选择姓名" v-model="queryParams.visId" class="_inputWidth" filterable @change="changeName">
 						<el-option :label="item.visitorName" :value="item.visitorId" v-for="(item,index) of visList"
 							:key="index" />
 					</el-select>
 				</el-form-item>
 				<el-form-item label="性别 :">
-					<el-select placeholder="请选择性别" v-model="queryParams.sex" class="_inputWidth">
+					<el-select placeholder="请选择性别" v-model="queryParams.sex" class="_inputWidth" disabled>
 						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of sexList"
 							:key="index" />
 					</el-select>
@@ -191,6 +191,14 @@
 			UniversalTitle,
 		},
 		methods: {
+			changeName(e) {
+				this.queryParams.sex = ""
+				this.visList.forEach(item => {
+					if (item.visitorId == e) {
+						this.queryParams.sex = item.sex
+					}
+				})
+			},
 			changeStr(e) {
 				this.queryParams.visId=""
 				let data = {}

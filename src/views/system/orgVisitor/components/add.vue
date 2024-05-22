@@ -328,8 +328,10 @@ export default {
     },
     // 添加/编辑框
     submitForm(formName) {
+		console.log(this.formVal,"this.formVal");
       this.$refs[formName].validate((valid) => {
         if (valid) {
+			
           this.formVal.orgId = localStorage.getItem("orgId");
 
           this.formVal.tenantName = getTenantName();
@@ -348,7 +350,7 @@ export default {
           } else {
             orgVisitor(this.formVal).then((res) => {
               if (res.code == "200") {
-                console.log(this.formVal.joinTask, "？？");
+                
                 if (this.formVal.joinTask && this.formVal.joinTask == "0") {
                   // 走加入测评
                   let data = {};
