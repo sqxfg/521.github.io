@@ -1,63 +1,65 @@
 <template>
-	<div v-if="showShadow" class="shadow">
-		<el-button type="primary" link>游客功能已关闭，如需使用请在 “人员名册 - 设置 - 游客模块设置” 中打开~</el-button>
-	</div>
-	<div class="app-container">
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
-			label-width="68px">
-			<el-form-item prop="visitorName">
-				<el-input v-model="queryParams.visitorName" placeholder="请输入姓名" />
-			</el-form-item>
-			<el-form-item prop="phonenumber">
-				<el-input v-model="queryParams.phonenumber" placeholder="请输入手机号" />
-			</el-form-item>
-			<el-form-item prop="sex">
-				<el-select placeholder="请选择性别" v-model="queryParams.sex">
-					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of sexList"
-						:key="index" />
-				</el-select>
-			</el-form-item>
-			<el-form-item prop="dateRange">
-				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD"
-					value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期"
-					align="right">
-				</el-date-picker>
-			</el-form-item>
-			<el-form-item>
-				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
-				<el-button icon="refresh" @click="reset">重置</el-button>
-			</el-form-item>
-
-		</el-form>
-		<el-row :gutter="10" class="mb8">
-			<el-col :span="1.5">
-				<el-button class="_btn" type="warning" plain @click="importVal">导出人员数据</el-button>
-			</el-col>
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
-		</el-row>
-		<div>
-			<el-table v-loading="loading" :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="visitorId"
-				border stripe ref="TABLE" @select="selectVal" @select-all="getSelectAllVal">
-				<el-table-column type="selection" width="55" reserve-selection />
-				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
-					width="100" />
-				<el-table-column prop="visitorName" label="姓名" show-overflow-tooltip />
-				<el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip />
-				<el-table-column prop="sex" label="性别" show-overflow-tooltip>
-					<template #default="scope">
-						<div v-for="item of sexList">
-							<div v-if="scope.row.sex==item.dictValue">{{item.dictLabel}}</div>
-						</div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="birthday" label="出生日期" show-overflow-tooltip />
-				<el-table-column prop="createTime" label="创建时间" show-overflow-tooltip />
-
-			</el-table>
-			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
-				@pagination="getList" />
+	<div>
+		<div v-if="showShadow" class="shadow">
+			<el-button type="primary" link>游客功能已关闭，如需使用请在 “人员名册 - 设置 - 游客模块设置” 中打开~</el-button>
 		</div>
+		<div class="app-container">
+			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+				label-width="68px">
+				<el-form-item prop="visitorName">
+					<el-input v-model="queryParams.visitorName" placeholder="请输入姓名" />
+				</el-form-item>
+				<el-form-item prop="phonenumber">
+					<el-input v-model="queryParams.phonenumber" placeholder="请输入手机号" />
+				</el-form-item>
+				<el-form-item prop="sex">
+					<el-select placeholder="请选择性别" v-model="queryParams.sex">
+						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of sexList"
+							:key="index" />
+					</el-select>
+				</el-form-item>
+				<el-form-item prop="dateRange">
+					<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD"
+						value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期"
+						align="right">
+					</el-date-picker>
+				</el-form-item>
+				<el-form-item>
+					<el-button type="primary" icon="Search" @click="search">搜索</el-button>
+					<el-button icon="refresh" @click="reset">重置</el-button>
+				</el-form-item>
 
+			</el-form>
+			<el-row :gutter="10" class="mb8">
+				<el-col :span="1.5">
+					<el-button class="_btn" type="warning" plain @click="importVal">导出人员数据</el-button>
+				</el-col>
+				<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+			</el-row>
+			<div>
+				<el-table v-loading="loading" :data="tableData" style="width: 100%; margin-bottom: 20px"
+					row-key="visitorId" border stripe ref="TABLE" @select="selectVal" @select-all="getSelectAllVal">
+					<el-table-column type="selection" width="55" reserve-selection />
+					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+						width="100" />
+					<el-table-column prop="visitorName" label="姓名" show-overflow-tooltip />
+					<el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip />
+					<el-table-column prop="sex" label="性别" show-overflow-tooltip>
+						<template #default="scope">
+							<div v-for="item of sexList">
+								<div v-if="scope.row.sex==item.dictValue">{{item.dictLabel}}</div>
+							</div>
+						</template>
+					</el-table-column>
+					<el-table-column prop="birthday" label="出生日期" show-overflow-tooltip />
+					<el-table-column prop="createTime" label="创建时间" show-overflow-tooltip />
+
+				</el-table>
+				<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+					@pagination="getList" />
+			</div>
+
+		</div>
 	</div>
 </template>
 
@@ -92,7 +94,7 @@
 				loading: true,
 				sexList: [],
 				tableData: [],
-				showShadow:false,
+				showShadow: false,
 			};
 		},
 
@@ -203,10 +205,10 @@
 
 		},
 		mounted() {
-			if(getStorage('touristTask')=='1'){
-				this.loading=false
-				this.showShadow=true
-			}else{
+			if (getStorage('touristTask') == '1') {
+				this.loading = false
+				this.showShadow = true
+			} else {
 				this.getList()
 			}
 			//性别

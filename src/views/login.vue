@@ -222,7 +222,7 @@ import { encrypt, decrypt } from "@/utils/jsencrypt";
 import { isMobilePhone } from "@/utils/validate";
 import useUserStore from "@/store/modules/user";
 import { ElMessage } from "element-plus";
-import { removeMenuRoute, removeMenuStatus } from "@/utils/auth";
+import { removeMenuRoute, removeMenuStatus, getStorage, removeStorage } from "@/utils/auth";
 import imageUrl from "../assets/images/loginImage.png";
 import google from "@/assets/logo/googleLogo.png";
 const { proxy } = getCurrentInstance();
@@ -468,6 +468,12 @@ function getCookie() {
 
 getCode();
 getCookie();
+// 左侧导航首次登陆不显示问题处理
+if(getStorage('menuId')){
+	removeStorage('menuId')
+}
+console.log(getStorage('menuId'),"menuIdmenuIdmenuId"
+);
 </script>
 
 <style lang="scss">
