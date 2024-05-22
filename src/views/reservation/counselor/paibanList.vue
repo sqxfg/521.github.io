@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-16 09:37:46
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-07 16:16:08
+ * @LastEditTime: 2024-05-22 11:14:21
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\paiban.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -243,6 +243,8 @@ const cancle = () => {
 
 const searchByName = () => {
   data.value.offset = 0
+  delete data.value.counselorId
+  delete data.value.modelId
   init(0)
 }
 const reset = () => {
