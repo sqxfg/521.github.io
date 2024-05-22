@@ -315,7 +315,7 @@
 				let visData = {
 					strId: strId,
 					pageNum: 1,
-					pageSize: 1000,
+					pageSize: 300,
 					orgId: getStorage("orgId"),
 				}
 				getOrgVisitor(visData).then(res => {

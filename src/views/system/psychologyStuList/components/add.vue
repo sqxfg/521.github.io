@@ -99,7 +99,7 @@
 			getVisList(strId) {
 				let data = {
 					pageNum: 1,
-					pageSize: 10,
+					pageSize: 300,
 					orgId: getStorage("orgId"),
 					strId:strId
 				}

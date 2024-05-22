@@ -119,7 +119,7 @@
 				queryParams: {
 					resource: "",
 					pageNum: 1,
-					pageSize: 10000,
+					pageSize: 300,
 					strName: "",
 					strId: "",
 					visitorName: ""
@@ -330,10 +330,10 @@
 					})
 					this.orgList = arr
 				console.log(this.orgList,"this.orgList");
-					if (arr.length == 0 && !type) {
-						//如果组织数组为空又不是搜索调用该方法
-						this.getVisitorList(strId)
-					}
+					// if (arr.length == 0 && !type) {
+					// 	//如果组织数组为空又不是搜索调用该方法
+					// 	this.getVisitorList(strId)
+					// }
 				})
 			},
 			// ***************

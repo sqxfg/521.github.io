@@ -179,7 +179,7 @@
 				})
 				let Data = {
 					pageNum: 1,
-					pageSize: 100000,
+					pageSize: 300,
 					orgId:getStorage("orgId")
 				}
 				getOrgVisitor(Data).then(res => {

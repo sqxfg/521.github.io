@@ -287,7 +287,7 @@
 					path: "reportDetail",
 					query: {
 						taskId: row.taskId,
-						
+						repairState:row.repairState
 					}
 				});
 			},

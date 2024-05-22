@@ -195,7 +195,6 @@
 
 		methods: {
 			changeTaskGroup(e){
-				console.log(e,"？？");
 				if(e=='2'){
 					this.formVal.taskType='1'
 					this.taskGroup2=true
@@ -222,7 +221,7 @@
 			checkEvaluation(e) {
 				let arr = []
 				this.groupList.forEach(item => {
-					if (item.dictValue != 1) {
+					if (item.dictValue == '0') {
 						arr.push(item)
 					}
 				})
