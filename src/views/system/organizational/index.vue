@@ -440,7 +440,6 @@ export default {
       ).then((res) => {
         this.tableData = res.data;
         this.childrenNum = this.getSubordinateNum(this.tableData) - 1 > this.childrenNum ? (this.getSubordinateNum(this.tableData) - 1) : this.childrenNum;
-        console.log(this.childrenNum)
         setTimeout(() => {
           this.loading = false;
         }, 800);
@@ -451,6 +450,8 @@ export default {
         this.parentQueryParams.subordinateLevel = this.subordinateLevel;
       }
       this.parentQueryParams.ancestors = getStorage("orgId");
+      // 不包括禁用的单位
+      this.parentQueryParams.status = '0';
       getOrganizational(
           this.addDateRange(this.parentQueryParams, this.queryParams.dateRange)
       ).then((res) => {

@@ -100,9 +100,9 @@
 </template>
 
 <script>
-	import {
-		getOrgTree,
-	} from "@/api/system/orgAnizational";
+import {
+  getOrgTree, getUpdateRecord,
+} from "@/api/system/orgAnizational";
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
@@ -126,8 +126,10 @@
 		props: ["checkDetail", "detailRow", "natureList"],
 		methods: {
 			open() {
-
-				
+        // 编辑日志
+				getUpdateRecord(this.detailRow.orgId).then(res => {
+          this.activities = res.data
+        })
 				
 				getOrgTree(localStorage.getItem("orgId")).then(res => {
 					this.orgTree = res.data

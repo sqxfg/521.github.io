@@ -104,3 +104,9 @@ export function resetPwd(data) {
 	})
 }
 
+export function getUpdateRecord(orgId) {
+	return request({
+		url: '/system/organizational/updateRecord/'+orgId,
+		method: 'get'
+	})
+}
