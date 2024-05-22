@@ -87,7 +87,13 @@
 							
 						</template>
 					</el-table-column>
-				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
+				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip >
+          <template #default="scope">
+            <div v-for="item of typeNameList">
+              <div v-if="scope.row.visType === item.typeValue">{{item.typeName}}</div>
+            </div>
+          </template>
+        </el-table-column>
 				<el-table-column prop="status" label="账号状态" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-if="scope.row.status==0">启用</div>
@@ -147,9 +153,9 @@
 		getTenantName,
 		getStorage
 	} from "@/utils/auth"
-	import {
-		getOrgVisitor,
-	} from "@/api/system/orgVisitor";
+  import {
+    getOrgVisitor, getPersonneTypeList,
+  } from "@/api/system/orgVisitor";
 	import {
 		getStructure,
 		getStructureTree 
@@ -184,6 +190,7 @@
 				type: "", //编辑还是添加
 				treeList: [],
 				strTreeList:'',
+        typeNameList: "",
 				row: "",
 				loading: true,
 				sexList: "",
@@ -456,6 +463,16 @@
 					this.sexList = res.data
 				})
 
+        // 人员类型
+        let data2 = {
+          typeKey: "org_members",
+          pageNum: 1,
+          pageSize: 1000,
+          orgId: localStorage.getItem("orgId"),
+        };
+        getPersonneTypeList(data2).then((res) => {
+          this.typeNameList = res.rows;
+        });
 			}
 		},
 		mounted() {

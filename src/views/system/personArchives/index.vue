@@ -69,7 +69,13 @@
 
 					</template>
 				</el-table-column>
-				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
+				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip>
+          <template #default="scope">
+            <div v-for="item of typeNameList">
+              <div v-if="scope.row.visType === item.typeValue">{{item.typeName}}</div>
+            </div>
+          </template>
+        </el-table-column>
 				<el-table-column prop="perfectType" label="档案完善状态" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-if="scope.row.fieldId">已完善</div>
@@ -164,9 +170,9 @@
 		sendTem,
 		getTemplateList
 	} from "@/api/system/personArchives";
-	import {
-		getOrgVisitor,
-	} from "@/api/system/orgVisitor";
+  import {
+    getOrgVisitor, getPersonneTypeList,
+  } from "@/api/system/orgVisitor";
 	import {
 		getStructureTree,
 		getStructure
@@ -210,6 +216,7 @@
 				tableCheckedVal: [],
 				treeList: [],
 				strTreeList: "",
+        typeNameList: "",
 				isShow: false,
 				showPerson: false, //是否展开选中的人
 				btnType: '',
@@ -412,6 +419,17 @@
 				getStructure(data).then(res => {
 					this.treeList = res.data
 				})
+
+        // 人员类型
+        let data2 = {
+          typeKey: "org_members",
+          pageNum: 1,
+          pageSize: 1000,
+          orgId: localStorage.getItem("orgId"),
+        };
+        getPersonneTypeList(data2).then((res) => {
+          this.typeNameList = res.rows;
+        });
 			}
 		},
 		mounted() {
