@@ -68,7 +68,13 @@
 					width="100" />
 				<el-table-column prop="taskRange" label="测评人员" show-overflow-tooltip />
 
-				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
+				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-for="p of typeNameList">
+							<div v-if="scope.row.visType==p.typeValue">{{p.typeName}}</div>
+						</div>
+					</template>
+				</el-table-column>
 				<el-table-column prop="contactName" label="负责人" show-overflow-tooltip />
 				<el-table-column prop="scaleName" label="量表" show-overflow-tooltip />
 				<el-table-column prop="createBy" label="测评活动起止时间" show-overflow-tooltip width="200">
@@ -108,8 +114,8 @@
 				</el-table-column>
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" :disabled="scope.row.orgTaskTester[0].status==0"
-							link @click="lookReport(scope.row,'2')">
+						<el-button size="small" type="primary" :disabled="scope.row.orgTaskTester[0].status==0" link
+							@click="lookReport(scope.row,'2')">
 							查看报告
 						</el-button>
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">测评信息
@@ -136,8 +142,8 @@
 
 				</el-table-column>
 			</el-table>
-			<pagination  :total="total" v-model:page="queryParams.pageNum"
-				v-model:limit="queryParams.pageSize" @pagination="getList" />
+			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+				@pagination="getList" />
 		</div>
 		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow"
 			ref="EvaluationInformation">
@@ -273,8 +279,8 @@
 					query: {
 						taskId: row.taskId,
 						visitorId: row.orgTaskTester[0].visId,
-						templateId:row.templateId,
-						scaleIds:row.scaleId
+						templateId: row.templateId,
+						scaleIds: row.scaleId
 					}
 				})
 			},
@@ -322,7 +328,7 @@
 			let data = {
 				typeKey: "org_members",
 				pageNum: 1,
-				pageSize: 10,
+				pageSize: 100,
 				orgId: localStorage.getItem("orgId")
 			}
 			getPersonneTypeList(data).then(res => {
@@ -338,10 +344,11 @@
 
 </style>
 <style scoped>
-	.ellipsis{
+	.ellipsis {
 		margin: 3px 0 0 12px;
-		
+
 	}
+
 	.closeBtn {
 		width: 15px;
 		height: 15px;
