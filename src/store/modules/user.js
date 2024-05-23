@@ -25,7 +25,8 @@ const useUserStore = defineStore(
 			roles: [],
 			permissions: [],
 			adminStatus: '',
-			organInfo: {}
+			organInfo: {},
+			userDetail:{}
 		}),
 		actions: {
 			// 登录
@@ -74,6 +75,7 @@ const useUserStore = defineStore(
 						// 功能权限
 						setStorage("userObj", JSON.stringify(user.org))
 						setStorage("userName", user.userName)
+						this.userDetail=user
 						if (res.orgList && res.orgList.length) {
 							setStorage("orgName", res.orgList[0].orgName)
 							// 账号生成方式
