@@ -8,7 +8,7 @@ export function login(username, phonenumber,password, code, uuid) {
       isToken: false
     },
     method: 'post',
-    data: { username:username,phonenumber:phonenumber, password:password, code:code, uuid }
+    data: { username:username,phonenumber:phonenumber, password:password, code:code, uuid, browser:'pc' }
   })
 }
 //获取验证码
