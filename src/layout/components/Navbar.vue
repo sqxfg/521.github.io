@@ -77,6 +77,7 @@
 				</el-dropdown>
 			</div>
 		</div>
+		
 		 <iframe style="width: 100%;height: 70vh;" ref='iframeRef'  :src="iframeUrl" v-show="false"></iframe>
 		 <el-dialog
 		    v-model="chatVisible"
