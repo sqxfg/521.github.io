@@ -286,7 +286,11 @@
 	  getList();
 	};
 </script>
-
+<style scope>
+	.el-form-item{
+		align-items:center;
+	}
+</style>
 <style>
 	.tipsTitle{
 		font-size: 16px;
