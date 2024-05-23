@@ -122,7 +122,7 @@
 	import usePermissionStore from '@/store/modules/permission'
 	import AppLink from './Sidebar/Link.vue'
 	import variables from '@/assets/styles/variables.module.scss'
-	import chatHome from "@/views/system/chat/chatHome"
+	/* import chatHome from "@/views/system/chat/chatHome" */
 	import {
 		getToken,
 		getStorage,
