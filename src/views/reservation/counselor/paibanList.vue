@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-16 09:37:46
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-22 11:14:21
+ * @LastEditTime: 2024-05-23 11:48:30
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\paiban.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -28,19 +28,31 @@
                     <el-button type="" @click="changeWeek(-1,table,index)">上一周</el-button>
                     <el-button type="primary" @click="changeWeek(1,table,index)">下一周</el-button>
                 </div>
-                <el-table :data="table.reservationModelDetailList" v-loading="loading" > 
+                <el-table :data="table.reservationModelDetailList" v-loading="loading" border > 
                   <el-table-column label="咨询师信息" prop="counselorName" align="center" >
                   </el-table-column> 
-                  <el-table-column label="日期时间段" prop="time" align="center"></el-table-column>
+                  <el-table-column  prop="time" align="center">
+                    <template #header>
+                      <div class="group-bias-divide">
+                        <div class="top">日期</div>
+                      <div class="bottom">时间段</div>
+                      </div>
+                      
+                    </template>
+                  </el-table-column>
                   <el-table-column 
                     v-for="(week,j) in table.reservationModelDetailList[index].dateWeekVoList" 
-                    :key="Math.random()"
-                     align="center">
+                    :key="week"
+                     align="center"
+                     >
                     <template #header>
-                      <p>{{ week.date }}</p>
+                      <div >
+                        <p>{{ week.date }}</p>
                       <p>{{ week.dateWeek }}</p>
+                      </div>
+                      
                     </template>
-                    <!-- 0未排班 1可预约 2已取消 -->
+                    <!-- 0未排班 1可预约 2已取消  -->
                    <template #default="scope">
                     <view v-if="scope.row.dateWeekVoList[j].isSchedule == 0" class="curson seeModel" @click="goPaiBan2(scope.row)">
                       <view>未排班</view>
@@ -54,22 +66,20 @@
                     
                     <el-tooltip
                         class="box-item"
+                        v-if="scope.row.dateWeekVoList[j].isSchedule == 2" 
                         effect="dark"
                         :content="scope.row.dateWeekVoList[j].reason"
                         placement="top"
                       >
-                    <span v-if="scope.row.dateWeekVoList[j].isSchedule == 2" class="curson">已取消</span>
+                    <span class="curson">已取消</span>
                     </el-tooltip>
-                    <!-- {{ scope.row.dateWeekVoList[j].isSchedule == 0 ? '未排班' : scope.row.dateWeekVoList[j].isSchedule == 1 ? '可预约' : '已取消'}} -->
                   </template>
                   </el-table-column>  
-                  <!-- 其他列定义 -->  
                 </el-table>  
             </div>
         </div>
-    </div>
 
-    <!-- 取消原因弹窗 -->
+         <!-- 取消原因弹窗 -->
     <el-dialog title="取消原因" v-model="showCancle" append-to-body width="20%" :before-close="cancle" class="modelDialog" style="position: absolute;top: 20%;left: 40%;">
       <el-form>
         <el-form-item label="">
@@ -81,6 +91,9 @@
         </el-form-item>
       </el-form>
     </el-dialog>
+    </div>
+
+   
 </template>
 
 <script setup>
@@ -113,6 +126,7 @@ onMounted(() => {
   init(0)
 })
 
+
 const Index = ref('')
 // 切换上一周下一周
 const changeWeek = (type,e,index) => {
@@ -133,8 +147,12 @@ const changeWeek = (type,e,index) => {
     init(1)
   }
 }
+
 // 获取人员list
 const init = (a) => {
+  if(a !== 1){
+    tableData.value = []
+  }
   loading.value = true
   getPaibanList(data.value).then(res => {
     res.data.forEach((item,i) => {
@@ -144,11 +162,16 @@ const init = (a) => {
         el.counselorId = item.counselorId
         el.modelId = item.modelId
       })
+      // item.reservationModelDetailList[0].dateWeekVoList.forEach(e => {
+
+      // })
+      
     })
     if(a==1){
       tableData.value[Index.value] = res.data[0]
     }else{
       tableData.value =  res.data
+      console.log(tableData.value,155)
     }
     
   })
@@ -218,17 +241,6 @@ const cancelPb = (row,e) => {
   })
   // 
 }
-
-// 取消确定
-const doCancle = () => {
-  cancelSchedule(cancleData.value).then(res => {
-    if(res.code == 200){
-      proxy.$modal.msgSuccess('取消成功！')
-      init(0)
-    }
-  })
-  cancle()
-}
 // 取消
 const cancle = () => {
   showCancle.value = false
@@ -240,6 +252,27 @@ const cancle = () => {
     reason:'',//原因
   }
 }
+// 取消确定
+const doCancle = () => {
+  cancelSchedule(cancleData.value).then(res => {
+    if(res.code == 200){
+      proxy.$modal.msgSuccess('取消成功！')
+      init(0)
+    }
+  })
+  cancle()
+}
+// 取消
+// const cancle = () => {
+//   showCancle.value = false
+//   cancleData.value = {
+//     counselorId:'',//咨询师id
+//     modelDetailId:'',//时间段id
+//     week:'',//星期
+//     dateTime:'',//日期
+//     reason:'',//原因
+//   }
+// }
 
 const searchByName = () => {
   data.value.offset = 0
@@ -404,4 +437,43 @@ const reset = () => {
   color: #fe1619;
   font-weight: 700;
 }
+
+::v-deep .group-bias-divide{
+    .top {
+      text-align: right;
+      padding-right: .5em;
+      box-sizing: border-box;
+    }
+ 
+    .bottom {
+      text-align: left;
+      padding-left: 1em;
+      box-sizing: border-box;
+ 
+      &::before {
+        content: "";
+        position: absolute;
+        width: 1px !important;
+        height: 187px !important;
+        top: auto !important;
+        left: auto !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        background-color: #d6d6d6;
+        display: block;
+        transform: rotate(289deg);
+        transform-origin: bottom;
+      }
+    }
+  }
+  .el-table .columnBg,.el-table__header-wrapper th{
+    background-color: pink!important;
+  }
+  ::v-deep .currentDay{
+    background-color: pink!important;
+  }
+
+  .custom-header-color {  
+  background-color: #f0f0f0; /* 你想要的背景色 */  
+} 
 </style>
