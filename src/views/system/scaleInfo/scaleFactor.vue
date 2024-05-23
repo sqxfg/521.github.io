@@ -41,6 +41,9 @@
 				<el-form-item label="因子名称" required  prop="factor">
 					<el-input v-model="addForm.factor"   placeholder="请输入因子名称" />
 				</el-form-item>
+				<el-form-item label="因子定义" prop="factorDefinition" required >
+					<el-input v-model="addForm.factorDefinition" type="textarea"  placeholder="请输入因子定义" />
+				</el-form-item>
 				<el-form-item label="包含题目" prop="includenumber" required >
 					<el-input v-model="addForm.includenumber"  placeholder="请输入因子包含计算题目" />
 				</el-form-item>
@@ -135,6 +138,7 @@
 	const addForm=ref({
 		id: undefined,
 		scaleid:undefined,
+		factorDefinition:undefined,
 		factor: undefined,
 		includenumber: undefined,
 		sort:undefined,
@@ -142,6 +146,7 @@
 	})
 	const rules={
 		factor: [{ required: true, message: "因子名称不能为空", trigger: "blur" }],
+		factorDefinition:[{ required: true, message: "因子定义不能为空", trigger: "blur" }],
 		includenumber: [{ required: true, message: "包含题目不能为空", trigger: "blur" }],
 	}
 	const ids=ref([])
@@ -164,6 +169,7 @@
 	  addForm.value = {
 	    id: undefined,
 		scaleid:undefined,
+		factorDefinition:undefined,
 	   factor: undefined,
 	   includenumber: undefined,
 	   sort:undefined,

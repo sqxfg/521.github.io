@@ -96,6 +96,9 @@
 				<el-form-item label="表达式" prop="expression">
 					<el-input v-model="addForm.expression"  placeholder="请输入因子表达式" />
 				</el-form-item>
+				<el-form-item label="学生因子建议" prop="proposaStudent">
+					<el-input v-model="addForm.proposaStudent"  placeholder="请输入学生因子建议" />
+				</el-form-item>
 			</el-form>
 			<div slot="footer" class="dialog-footer" style="margin-top: 30px;">
 				<el-button type="primary" @click="submitForm">确 定</el-button>
@@ -138,7 +141,8 @@
 		analyse:undefined,
 		result: undefined,
 		proposal:undefined,
-		expression:undefined 
+		expression:undefined,
+		proposaStudent:undefined,
 	})
 	const rules={
 		factorid: [{ required: true, message: "因子名称不能为空", trigger: "blur" }],
@@ -181,7 +185,8 @@
 	   factorid: undefined,
 	   includenumber: undefined,
 	   proposal:undefined,
-	   expression:undefined
+	   expression:undefined,
+	   proposaStudent:undefined,
 	  };
 	  proxy.resetForm("formRef");
 	}
