@@ -3,7 +3,7 @@
 		<div class="left-menu">
 			<div class="orgModel" v-if="!adminStatus">
 				<el-dropdown @command="handleCommandOrg" trigger="click">
-					<span :style="{ color:sideTheme.bgColor}" style="font-size: 17px;">
+					<span :style="{ color:sideTheme.bgColor}" style="font-size: 16px;">
 						{{orgName}}
 					</span>
 					<template #dropdown>
@@ -28,6 +28,14 @@
 		</div>
 		<div class="right-menu">
 			<template v-if="appStore.device !== 'mobile'">
+				<el-tooltip content="消息" effect="dark" placement="bottom">
+					 <!-- <router-link v-bind:to="'/chat/chatIndex'"> -->
+					<div  @click="chatClick" style="padding: 0 30px;height: 100%;display: flex;align-items: center;position:relative;">
+						<el-icon :size="22"><Bell  :style="{ color:sideTheme.textColor}"/></el-icon>
+						<text class="unreadnum" v-if="unreadNum>0" style="color:red;">•</text>
+					</div>
+					<!-- </router-link> -->
+				</el-tooltip>
 				<!-- <header-search id="header-search" class="right-menu-item" :style="{ color:sideTheme.textColor}" /> -->
 
 				<!-- <el-tooltip content="源码地址" effect="dark" placement="bottom">
@@ -69,6 +77,29 @@
 				</el-dropdown>
 			</div>
 		</div>
+		 <iframe style="width: 100%;height: 70vh;" ref='iframeRef'  :src="iframeUrl" v-show="false"></iframe>
+		 <el-dialog
+		    v-model="chatVisible"
+		    title="聊天"
+		    width="60vw"
+		    draggable
+		    overflow
+		  >
+			 <iframe style="width: 100%;height: 70vh;" ref='iframeRef'  :src="iframeUrl" ></iframe>
+			<!-- <div>
+				 <chatHome style="height: 50vh;"></chatHome>
+			 </div> -->
+		   
+		  
+		    <!-- <template #footer>
+		      <div class="dialog-footer">
+		        <el-button @click="chatVisible = false">Cancel</el-button>
+		        <el-button type="primary" @click="chatVisible = false">
+		          Confirm
+		        </el-button>
+		      </div>
+		    </template> -->
+		  </el-dialog>
 	</div>
 </template>
 
@@ -90,13 +121,45 @@
 	import usePermissionStore from '@/store/modules/permission'
 	import AppLink from './Sidebar/Link.vue'
 	import variables from '@/assets/styles/variables.module.scss'
+	import chatHome from "@/views/system/chat/chatHome"
 	import {
+		getToken,
 		getStorage,
 		removeStorage,
 		removeMenuRoute,
 		removeMenuStatus
 	} from "@/utils/auth.js"
-	const {proxy}=getCurrentInstance()
+import { number } from 'echarts/core'
+const {proxy}=getCurrentInstance()
+	console.log(proxy.$wsApi)
+	let wsUrl ='ws://192.168.10.157:8878/im'
+	let token = getToken()
+	/* proxy.$wsApi.connect(wsUrl,token);
+	proxy.$wsApi.onConnect(() => {
+	    // 连接打开
+	    console.log("连接成功111111");
+	});
+	proxy.$wsApi.onMessage((cmd,msgInfo) => {
+	    if (cmd == 2) {
+	    	// 异地登录，强制下线
+	    	console.log("您已在其他地方登陆，将被强制下线");
+	    } else if (cmd == 3) {
+	    	// 私聊消息
+	    	console.log(cmd,msgInfo,"12322222");
+	    } else if (cmd == 4) {
+	    	// 群聊消息
+	    	console.log(msgInfo);
+	    }
+	})
+	proxy.$wsApi.onClose((e) => {
+		if (e.code != 3000) {
+			console.log("意外断开，进行重连");
+			proxy.$wsApi.reconnect(wsUrl,token);
+		}else{
+				console.log("主动断开");
+		}
+	}); */
+	const iframeRef=ref()
 	const appStore = useAppStore()
 	const userStore = useUserStore()
 	const settingsStore = useSettingsStore()
@@ -106,6 +169,12 @@
 		textColor: '',
 		bgColor: ''
 	}
+	 const unreadNum=ref('')
+	const param=computed(()=>userStore.userDetail.userName)
+	const iframeUrl=computed(()=>{
+		return `http://192.168.10.156:8081/?param=${param.value}`
+	})
+	const chatVisible=ref(false)
 	const orgName = computed(() => {
 		if (getStorage("orgName")) {
 			return getStorage("orgName")
@@ -137,7 +206,24 @@
 		}
 		return sliderObj
 	});
-
+	onMounted(()=>{
+		window.addEventListener("message",payEvent)
+	})
+	function payEvent(e){
+		unreadNum.value=e.data
+		if(unreadNum.value>99){
+			unreadNum.value='99+'
+		}
+		if(e.data==0){
+			unreadNum.value=''
+		}
+	}
+	function chatClick(){
+		console.log(proxy.$modal)
+		//proxy.$modal.openTab('title', 'homePage', true);
+		chatVisible.value=true
+	}
+	
 	function toggleSideBar() {
 		appStore.toggleSideBar()
 	}
@@ -222,6 +308,12 @@
 </script>
 
 <style lang='scss' scoped>
+	.unreadnum{
+		position:absolute;
+		top:-10px;
+		right:28px;
+		font-size:20px
+	}
 	.navbar {
 		height: 50px;
 		overflow: hidden;
