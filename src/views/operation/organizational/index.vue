@@ -78,10 +78,10 @@
 </template>
 
 <script>
-	import {
-		getStorage,
-		getTenantName
-	} from "@/utils/auth"
+import {
+  getStorage,
+  getTenantName, setStorage
+} from "@/utils/auth"
 	import {
 		getData,
 		getDatabase
@@ -111,13 +111,11 @@
 			changeStatus(title, item, index) {
 				if (index == 1 || index == 0) {
 					this.$modal.confirm(`是否确认${title}选中单位？`).then(() => {
-
-						getDatabase(item.areaCode.split("-")[0]).then(res => {
 							let data = {
 								status: index,
 								orgId: item.orgId,
 								userId: item.userId,
-								tenantName: res.data.tenantName
+								tenantName: getStorage("tenantName")
 							}
 							changeStatus(data).then(res => {
 								if (res.code == "200") {
@@ -128,15 +126,13 @@
 									this.getList();
 								}
 							})
-						})
 					}).catch(() => {});
 				} else {
 					this.$modal.confirm(`你确定要重置密码吗？重置后密码将修改为手机号后六位`).then(() => {
-						getDatabase(item.areaCode.split("-")[0]).then(res => {
 							let data = {
 								password: item.phonenumber.substring(item.phonenumber.length - 6),
 								userId: item.userId,
-								tenantName: res.data.tenantName
+								tenantName: getStorage("tenantName")
 							}
 							resetPwd(data).then(res => {
 								if (res.code == "200") {
@@ -147,7 +143,6 @@
 									this.getList();
 								}
 							})
-						})
 					}).catch(() => {});
 				}
 
