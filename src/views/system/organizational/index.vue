@@ -10,7 +10,7 @@
     >
       <el-form-item prop="ancestors">
         <el-cascader
-          :options="parentList"
+          :options="parentListAll"
           :props="{
             checkStrictly: true,
             value: 'orgId',
@@ -157,7 +157,8 @@
               v-if="
                 scope.row.status == 0 &&
                 scope.row.orgId != nowOrgId &&
-                scope.row.level < subordinateLevel
+                scope.row.level < subordinateLevel &&
+                scope.row.subordinateLimitation == 0
               "
               link
               @click="addUser(scope.row, '2')"
@@ -241,7 +242,7 @@ import Dialog from "./components/Dialog";
 import { getTenantName, getStorage } from "@/utils/auth";
 import { getData } from "@/api/dictionaryTable";
 import {
-  getOrganizational,
+  getOrganizational, getOrganizationalParent,
   getRootOrgDetail,
 } from "@/api/system/orgAnizational";
 export default {
@@ -280,6 +281,7 @@ export default {
       row: "",
       detailRow: "",
       parentList: [],
+      parentListAll: [],
       tenantName: "",
       // 单位等级
       level: "",
@@ -452,10 +454,13 @@ export default {
       this.parentQueryParams.ancestors = getStorage("orgId");
       // 不包括禁用的单位
       this.parentQueryParams.status = '0';
-      getOrganizational(
+      getOrganizationalParent(
           this.addDateRange(this.parentQueryParams, this.queryParams.dateRange)
       ).then((res) => {
-        this.parentList = res.data;
+        // 全部信息的上级单位树
+        this.parentListAll = res.data.parentList;
+        // 过滤掉没有附属单位权限的上级单位树（用于添加页面里的上级单位树）
+        this.parentList = res.data.limitationList;
         setTimeout(() => {
           this.loading = false;
         }, 800);

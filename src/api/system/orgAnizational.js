@@ -54,6 +54,16 @@ export function getOrganizational(data) {
 		params: data
 	})
 }
+
+// 查询单位列表
+export function getOrganizationalParent(data) {
+	return request({
+		url: '/system/organizational/list/parent',
+		method: 'get',
+		params: data
+	})
+}
+
 //禁用/启用用户
 export function changeStatus(data) {
 	return request({

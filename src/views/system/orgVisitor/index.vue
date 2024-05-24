@@ -519,7 +519,7 @@ export default {
           this.dialogVisible = true;
           this.dialogData = {
             dialogTitle: "停用账号",
-            dialogContent: `你已选择${isHasnum}个账号，是否要停用这些人员的账号数据？停用后将不可再登录该系统   `,
+            dialogContent: `你已选择${isHasnum}个启用状态的账号，是否要停用这些人员的账号数据？停用后将不可再登录该系统   `,
             btnContent: "停用",
             visitorId: this.tableCheckedVal,
             status: 1,
