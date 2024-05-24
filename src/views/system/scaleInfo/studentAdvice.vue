@@ -72,11 +72,9 @@ import { toRefs, watchEffect } from "vue";
 	function submitForm(){
 		proxy.$refs['addformRef'].validate(valid=>{
 			if(valid){
-				if(addform.value.id){
-					studenAdvice(addform.value).then(res=>{
-						proxy.$modal.msgSuccess("添加成功")
-					})
-				}
+				studenAdvice(addform.value).then(res=>{
+					proxy.$modal.msgSuccess("操作成功")
+				})
 			}
 		})
 	}
@@ -85,12 +83,10 @@ import { toRefs, watchEffect } from "vue";
 			if(res.data){
 				addform.value=res.data
 			}else{
-				addform.value={
-					scaleId:rowId.value,
-					warnLevel:'3',
-					analysiHead:null,
-					analysisEnd:null
-				}
+					//scaleId:rowId.value,
+					//warnLevel:'0',
+					addform.value.analysiHead=null
+					addform.value.analysisEnd=null
 			}
 			
 		})
