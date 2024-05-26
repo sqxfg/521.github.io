@@ -60,6 +60,7 @@
 	} from "@/utils/reg.js"
 	import useUserStore from '@/store/modules/user'
 	import {
+    getStorage,
 		removeMenuRoute,
 		removeMenuStatus
 	} from "@/utils/auth.js"
@@ -111,6 +112,7 @@
 		phonenumber: "",
 		userName: '',
 		code: "",
+    userId: "",
 		uuid: ""
 	});
 	loginFormMobile.value.phonenumber=phoneNumer.value
@@ -144,6 +146,7 @@
 			// loginFormMobile.value.userName = loginFormMobile.value.phonenumber
 			if (valid) {
 				loading.value = true;
+        loginFormMobile.value.userId = getStorage("userId");
 				// 调用action的登录方法
 				updateUserProfile(loginFormMobile.value).then(response => {
 					proxy.$modal.confirm('修改用户名后会退出系统,是否确定？').then(() => {

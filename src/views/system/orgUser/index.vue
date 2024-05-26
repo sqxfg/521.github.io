@@ -3,7 +3,7 @@
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
 			<el-form-item prop="searchValue">
-				<el-input v-model="queryParams.searchValue" placeholder="请输入姓名/用户名/手机号" class="_input" />
+				<el-input v-model="queryParams.searchValue" placeholder="请输入姓名/登录账号/手机号" class="_input" />
 			</el-form-item>
 			<el-form-item prop="roleName" class="_isUser_item">
 				<el-select placeholder="请选择分配角色" v-model="queryParams.roleName">
@@ -36,7 +36,7 @@
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
 			<el-table-column prop="nickName" label="姓名" show-overflow-tooltip />
-			<el-table-column prop="userName" label="用户名" show-overflow-tooltip />
+			<el-table-column prop="userName" label="登录账号" show-overflow-tooltip />
 			<el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip />
 			<el-table-column prop="roleName" label="角色名称" show-overflow-tooltip>
 				<template #default="scope">
