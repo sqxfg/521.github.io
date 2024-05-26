@@ -556,12 +556,12 @@ export default {
       this.loading = true;
       this.queryParams.orgId = getStorage("orgId");
       this.queryParams.userId = getStorage("userId");
-      console.log(this.queryParams.dateRange, "this.queryParams.dateRange");
+      // console.log(this.queryParams.dateRange, "this.queryParams.dateRange");
       getOrgVisitor(
         this.addDateRange(this.queryParams, this.queryParams.dateRange)
       ).then((res) => {
         this.tableData = res.rows;
-        console.log(this.tableData, "this.tableData");
+        // console.log(this.tableData, "this.tableData");
         this.total = res.total;
         setTimeout(() => {
           this.loading = false;

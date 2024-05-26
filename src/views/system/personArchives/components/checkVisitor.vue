@@ -75,6 +75,7 @@
 	import {
 		getLevelList,
 	} from "@/api/system/orgTesttask";
+  import {getStorage} from "@/utils/auth";
 	export default {
 		data() {
 			return {
@@ -248,6 +249,8 @@
 
 			},
 			getList() {
+        this.queryParams.orgId = getStorage("orgId");
+        this.queryParams.userId = getStorage("userId");
 				getOrgVisitor(this.queryParams).then(res => {
 					this.tableData = res.rows
 				})
@@ -269,7 +272,14 @@
 				})
 			},
 			getLevelList(strId, level, type) {
+        var userId = null;
+        if ("02" === getStorage("userType")) {
+          userId = getStorage("userId");
+        }
 				let data = {
+          "orgId": getStorage("orgId"),
+          "userId": userId,
+          "status": "0",
 					"superiorsId": strId,
 					"level": level,
 					"strName": this.queryParams.strName
