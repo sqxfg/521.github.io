@@ -25,14 +25,14 @@ spec:
               path: /index.html
               port: 80
               scheme: HTTP
-            initialDelaySeconds: 80
+            initialDelaySeconds: 30
             periodSeconds: 5
           readinessProbe:
             httpGet:
               path: /index.html
               port: 80
               scheme: HTTP
-            initialDelaySeconds: 80
+            initialDelaySeconds: 30
             periodSeconds: 5
           env:
             - name: TZ
