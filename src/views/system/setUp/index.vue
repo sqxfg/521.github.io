@@ -72,6 +72,7 @@
 				let touristTask=this.isOpen?'0':'1'
 				let data={
 					orgId:localStorage.getItem("orgId"),
+          tenantName: getStorage("tenantName"),
 					touristTask:touristTask
 				}
 				setStorage('touristTask',touristTask)

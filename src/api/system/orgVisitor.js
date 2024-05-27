@@ -4,7 +4,7 @@ import request from '@/utils/request'
 // 是否开启游客人员
 export function changeTouristTask(data) {
 	return request({
-		url: "/system/organizational/changeStatus",
+		url: "/system/organizational/changeTouristTask",
 		method: 'put',
 		data: data
 	})
