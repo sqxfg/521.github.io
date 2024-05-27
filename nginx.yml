@@ -3,7 +3,7 @@ apiVersion: apps/v1
 metadata:
   name: nginx
 spec:
-  replicas: 3
+  replicas: 5
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -20,6 +20,20 @@ spec:
       containers:
         - name: nginx
           image: registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/nginx:<BUILD_TAG>
+          livenessProbe:
+            httpGet:
+              path: /index.html
+              port: 80
+              scheme: HTTP
+            initialDelaySeconds: 80
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /index.html
+              port: 80
+              scheme: HTTP
+            initialDelaySeconds: 80
+            periodSeconds: 5
           env:
             - name: TZ
               value: 'Asia/Shanghai'
