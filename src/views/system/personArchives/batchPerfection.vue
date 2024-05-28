@@ -82,9 +82,10 @@
 </template>
 
 <script>
-	import {
-		getPersonneTypeList,
-	} from "@/api/system/orgVisitor";
+import {
+  getPersonneTypeAllList,
+  getPersonneTypeList,
+} from "@/api/system/orgVisitor";
 	import {
 		getToken,
 		getTenantName
@@ -219,7 +220,7 @@
 				pageSize: 10,
 				orgId: localStorage.getItem("orgId")
 			}
-			getPersonneTypeList(data).then(res => {
+      getPersonneTypeAllList(data).then(res => {
 				this.typeNameList = res.rows
 
 			})

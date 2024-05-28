@@ -51,10 +51,19 @@ export function getOrgTourist(data) {
 	})
 }
 
-// 查询人员类型列表
+// 查询人员类型列表（分页）
 export function getPersonneTypeList(data) {
 	return request({
 		url: '/system/orgVisitor/personneType/list',
+		method: 'get',
+		params: data
+	})
+}
+
+// 查询人员类型列表（不分页）
+export function getPersonneTypeAllList(data) {
+	return request({
+		url: '/system/orgVisitor/personneType/allList',
 		method: 'get',
 		params: data
 	})
