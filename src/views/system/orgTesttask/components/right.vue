@@ -49,10 +49,10 @@
 					</el-button>
 					<template #dropdown>
 						<el-dropdown-menu>
-							<el-dropdown-item>导出报告</el-dropdown-item>
-							<el-dropdown-item>导出列表</el-dropdown-item>
-							<el-dropdown-item>导出原始数据</el-dropdown-item>
-							<el-dropdown-item>导出选项统计</el-dropdown-item>
+							<el-dropdown-item  @click="exportView('0')">导出报告</el-dropdown-item>
+							<el-dropdown-item @click="exportView('1')">导出列表</el-dropdown-item>
+							<el-dropdown-item @click="exportView('2')">导出原始数据</el-dropdown-item>
+							<el-dropdown-item @click="exportView('3')">导出选项统计</el-dropdown-item>
 						</el-dropdown-menu>
 					</template>
 				</el-dropdown>
@@ -213,6 +213,27 @@
 			Extension
 		},
 		methods: {
+			exportView(e){
+				if(e=='0') {
+				 
+				}else if(e=='1'){
+					let d = new Date();
+					let str = "";
+					str += d.getFullYear() + "-"; //获取当前年份
+					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+					str += d.getDate() + " ";
+					let data={
+						taskType:'0',
+						orgId:localStorage.getItem("orgId")
+					}
+					this.download(
+					  "testtask/testtask/export",
+					  {...data},`个体测评列表${str}.xlsx`
+					).then(res=>{
+						console.log(res,"res");
+					})
+				}
+			},
 			end(row) {
 				let d = new Date()
 				let str = ""
@@ -262,7 +283,7 @@
 				this.dialogVisible = true
 				this.dialogData = {
 					dialogTitle: "数据删除",
-					dialogContent: `你是否要删除${val.taskName}，删除后该单位数据将清空，不可恢复。您是否要进行删除？ `,
+					dialogContent: `你是否要删除${val.taskName}，删除后该测评数据将清空，不可恢复。您是否要进行删除？ `,
 					btnContent: "删除",
 					isDelect: true,
 					taskId: val.taskId,

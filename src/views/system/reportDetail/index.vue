@@ -18,12 +18,12 @@
 						<el-option v-for="item in sexList" :label="item.dictLabel" :value="item.dictValue" />
 					</el-select>
 				</el-form-item>
-				<el-form-item prop="valid">
+			<!-- 	<el-form-item prop="valid">
 					<el-select placeholder="请选择效度" v-model="queryParams.valid" style="width: 130px;">
 						<el-option  label="有效" value="0" />
 						<el-option  label="无效" value="1" />
 					</el-select>
-				</el-form-item>
+				</el-form-item> -->
 				<el-form-item prop="status">
 					<el-select placeholder="请选择报告状态" v-model="queryParams.status">
 						<el-option label="未完成" value="0" />
@@ -42,9 +42,9 @@
 				<el-col :span="1.5">
 					<el-button type="primary" :disabled="isDisabled" plain @click="goRepairTest('')">补测</el-button>
 				</el-col>
-				<el-col :span="1.5">
+				<!-- <el-col :span="1.5">
 					<el-button type="warning" plain >批量转介</el-button>
-				</el-col>
+				</el-col> -->
 				<el-col :span="1.5">
 					<el-dropdown size="small">
 						<el-button type="warning" plain>
@@ -80,8 +80,8 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
-					<!-- 转介状态（0未转介 1已转介） -->
+				<!-- <el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
+					转介状态（0未转介 1已转介）
 					<template #default="scope">
 						<div v-if="scope.row.referStatus==0">
 							未转介
@@ -90,7 +90,7 @@
 							已转介
 						</div>
 					</template>
-				</el-table-column>
+				</el-table-column> -->
 				<el-table-column prop="status" label="报告状态" show-overflow-tooltip>
 					<!-- 报告状态(0.未完成,1.已完成) -->
 					<template #default="scope">

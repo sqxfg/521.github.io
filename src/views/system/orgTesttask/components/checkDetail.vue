@@ -16,7 +16,7 @@
 					<el-table-column type="selection" width="55" />
 					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 						width="100" />
-					<el-table-column prop="orgName" label="所属组织" show-overflow-tooltip />
+					<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
 					<el-table-column prop="contactName" label="咨询师" show-overflow-tooltip />
 					<el-table-column prop="reportStatus" label="报告状态" show-overflow-tooltip />
 					<el-table-column prop="phonenumber" label="预警比例" show-overflow-tooltip />

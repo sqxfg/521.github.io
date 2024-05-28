@@ -321,7 +321,7 @@
 				this.dialogVisible = true
 				this.dialogData = {
 					dialogTitle: "数据删除",
-					dialogContent: `你是否要删除${val.taskName}，删除后该单位数据将清空，不可恢复。您是否要进行删除？ `,
+					dialogContent: `你是否要删除${val.taskName}，删除后该测评数据将清空，不可恢复。您是否要进行删除？ `,
 					btnContent: "删除",
 					isDelect: true,
 					taskId: val.taskId,

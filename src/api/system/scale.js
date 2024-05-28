@@ -1,5 +1,13 @@
 import request from '@/utils/request'
 
+// 查询机构心理量表管理列表
+export function orgListScale(query) {
+  return request({
+    url: '/system/scale/scaleTaskList',
+    method: 'get',
+    params: query
+  })
+}
 // 查询心理量表管理列表
 export function listScale(query) {
   return request({

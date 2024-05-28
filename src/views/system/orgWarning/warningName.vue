@@ -13,9 +13,9 @@
 			<el-col :span="1.5">
 				<el-button class="" type="warning" plain @click="goWarningProcessing('isBatch')">批量处理</el-button>
 			</el-col>
-			<el-col :span="1.5">
+			<!-- <el-col :span="1.5">
 				<el-button class="" type="primary" plain @click="AgainReferral('1')">转介</el-button>
-			</el-col>
+			</el-col> -->
 		</el-row>
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
@@ -49,9 +49,9 @@
 					</template>
 				</el-table-column>
 
-				<el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
+				<!-- <el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
 					<template #default="scope">
-						<!-- 0未转介，1已转介，2已解除） -->
+						0未转介，1已转介，2已解除）
 						<div v-if="scope.row.referStatus==0">
 							未转介
 						</div>
@@ -60,7 +60,7 @@
 						</div>
 
 					</template>
-				</el-table-column>
+				</el-table-column> -->
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
 				<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip>
 					<template #default="scope">

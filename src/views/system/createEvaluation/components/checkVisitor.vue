@@ -19,7 +19,7 @@
 								@node-click="textClick" @check-change="checkBoxClick" ref="tree"
 								:default-checked-keys="keysArr">
 								<template #default="{ node, data }">
-									<el-button size="default" type="primary" link >{{ node.label }} 
+									<el-button size="default" type="primary" link>{{ node.label }}
 									</el-button>
 								</template>
 							</el-tree>
@@ -141,10 +141,13 @@
 			tab_click(e) {
 				this.checkboxListOrg = []
 				this.checkboxListPerson = []
-				if (this.taskType == 1) {
-					this.$refs.tree.setCheckedNodes([])
-				}
+				this.getLevelList("", "0")
 				this.checkList = []
+				this.breadList= [{
+					id: "",
+					label: "全部"
+				}]
+				this.keysArr=[]
 			},
 			beforeOpen() {
 				if (this.taskType == 0) {
@@ -156,18 +159,19 @@
 			},
 			textClick(e) {
 				if (!e.isEnd && !e.isDisabled) {
-					let level=parseInt(parseInt(e.level)+1)
+					let level = parseInt(parseInt(e.level) + 1)
 					this.getLevelList(e.id, level)
 					let data = {
 						id: e.id,
 						label: e.label,
-						level:level
+						level: level
 					}
+					// this.$refs.tree.setCheckedNodes([])
 					this.breadList.push(data)
 				} else {
 					return false
 				}
-
+				
 			},
 			checkBoxClick(e, isCheck) {
 				if (isCheck) {
@@ -191,9 +195,9 @@
 			},
 			searchVal(type) {
 				if (type == 0) {
-					if(this.queryParams.strName){
+					if (this.queryParams.strName) {
 						this.getLevelList("", "", type)
-					}else{
+					} else {
 						this.getLevelList("", "0", type)
 					}
 				} else {
@@ -276,8 +280,8 @@
 				let level = ""
 				if (index == 0) {
 					level = index
-				}else{
-					level=item.level
+				} else {
+					level = item.level
 				}
 				if (index != this.breadList.length - 1) {
 					this.getLevelList(item.id, level)
@@ -321,15 +325,15 @@
 					res.data.forEach(item => {
 						let DATA = {
 							id: item.strId,
-							label: item.strName ,
+							label: item.strName,
 							isDisabled: false,
-							level:item.level,
+							level: item.level,
 						}
 						arr.push(DATA)
-						
+
 					})
 					this.orgList = arr
-				console.log(this.orgList,"this.orgList");
+					console.log(this.orgList, "this.orgList");
 					// if (arr.length == 0 && !type) {
 					// 	//如果组织数组为空又不是搜索调用该方法
 					// 	this.getVisitorList(strId)

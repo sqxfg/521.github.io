@@ -84,9 +84,9 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
+				<!-- <el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
 					<template #default="scope">
-						<!-- 0未转介，1已转介，2已解除） -->
+						0未转介，1已转介，2已解除）
 						<div v-if="scope.row.referStatus==0">
 							未转介
 						</div>
@@ -95,20 +95,21 @@
 						</div>
 
 					</template>
-				</el-table-column>
+				</el-table-column> -->
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
+
+						<el-button size="small" v-if="scope.row.referStatus==1" type="primary" link
+							@click="goWarningProcessing(scope.row,'1')">
+							查看干预记录
+						</el-button>
+						<el-button size="small" v-if="scope.row.referStatus!=1" type="primary" link
+							@click="goWarningProcessing(scope.row,'0')">
+							预警处理
+						</el-button>
 						<el-button size="small" v-if="scope.row.warnSource==0" type="primary" link
 							@click="goDetail(scope.row.visId,'')">查看报告
 						</el-button>
-							<el-button size="small" v-if="scope.row.warnSource!=0&&scope.row.referStatus==1" type="primary" link
-								@click="goWarningProcessing(scope.row,'1')">
-								查看干预记录
-							</el-button>
-							<el-button size="small" v-if="scope.row.warnSource!=0&&scope.row.referStatus!=1"  type="primary" link
-								@click="goWarningProcessing(scope.row,'0')">
-								预警处理
-							</el-button>
 						<!-- 来自哪里跳哪里的详情 -->
 						<el-button size="small" type="primary" link v-if="scope.row.warnSource!=0"
 							@click="goDetail(scope.row.visId,scope.row.warnSource,scope.row.sourceId)">查看详情
@@ -143,7 +144,7 @@
 					pageSize: 10,
 					warnStatus: "",
 					searchValue: "",
-					orgId : getStorage("orgId")
+					orgId: getStorage("orgId")
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
@@ -189,21 +190,21 @@
 			},
 
 
-			goDetail(id, warnSource,sourceId) {
+			goDetail(id, warnSource, sourceId) {
 				if (warnSource != 0) {
 					let index = ''
 					if (warnSource == 1) {
 						index = 0
-					}else if(warnSource==2){
+					} else if (warnSource == 2) {
 						index = 2
 					}
-					
+
 					this.$router.push({
 						path: "/testTask/consult_talk_detail",
 						query: {
 							detailType: index,
 							visId: id,
-							sourceId:sourceId
+							sourceId: sourceId
 						}
 					});
 				}

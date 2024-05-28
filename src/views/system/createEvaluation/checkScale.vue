@@ -40,7 +40,7 @@
 
 <script>
 	import {
-		listScale
+		orgListScale
 	} from "@/api/system/scale"
 	export default {
 		data() {
@@ -166,7 +166,7 @@
 			getList() {
 				this.loading = true;
 				
-				listScale(this.queryParams).then(response => {
+				orgListScale(this.queryParams).then(response => {
 					this.scaleList = response.rows;
 					this.total = response.total;
 					setTimeout(() => {
