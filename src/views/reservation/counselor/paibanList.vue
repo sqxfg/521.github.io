@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-16 09:37:46
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-23 11:48:30
+ * @LastEditTime: 2024-05-28 16:31:50
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\paiban.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -28,7 +28,7 @@
                     <el-button type="" @click="changeWeek(-1,table,index)">上一周</el-button>
                     <el-button type="primary" @click="changeWeek(1,table,index)">下一周</el-button>
                 </div>
-                <el-table :data="table.reservationModelDetailList" v-loading="loading" border > 
+                <el-table class="dataTable" :data="table.reservationModelDetailList" v-loading="loading" border  > 
                   <el-table-column label="咨询师信息" prop="counselorName" align="center" >
                   </el-table-column> 
                   <el-table-column  prop="time" align="center">
@@ -44,9 +44,10 @@
                     v-for="(week,j) in table.reservationModelDetailList[index].dateWeekVoList" 
                     :key="week"
                      align="center"
+                     class="bgColumn"
                      >
                     <template #header>
-                      <div >
+                      <div>
                         <p>{{ week.date }}</p>
                       <p>{{ week.dateWeek }}</p>
                       </div>
@@ -54,9 +55,12 @@
                     </template>
                     <!-- 0未排班 1可预约 2已取消  -->
                    <template #default="scope">
-                    <view v-if="scope.row.dateWeekVoList[j].isSchedule == 0" class="curson seeModel" @click="goPaiBan2(scope.row)">
+                    <view v-if="scope.row.dateWeekVoList[j].isSchedule == 0 && !(new Date(Date.parse(scope.row.dateWeekVoList[j].date)) <= Date.now())" class="curson seeModel" @click="goPaiBan2(scope.row)">
                       <view>未排班</view>
-                      <view class="red">立即排班</view>
+                      <view class="red" >立即排班</view>
+                    </view>
+                    <view v-if="scope.row.dateWeekVoList[j].isSchedule == 0 && new Date(Date.parse(scope.row.dateWeekVoList[j].date)) <= Date.now()" class="curson seeModel" >
+                      <view>未排班</view>
                     </view>
                     <span v-if="scope.row.dateWeekVoList[j].isSchedule == 1" class="blue curson" @click="cancelPb(scope.row,scope.row.dateWeekVoList[j])">可预约</span>
                     <view v-if="scope.row.dateWeekVoList[j].isSchedule == 3" class="seeModel curson" @click="changeModel(scope.row,index,j)">
@@ -171,8 +175,8 @@ const init = (a) => {
       tableData.value[Index.value] = res.data[0]
     }else{
       tableData.value =  res.data
-      console.log(tableData.value,155)
     }
+    
     
   })
 
@@ -182,7 +186,6 @@ const init = (a) => {
 		loading.value = false
 	}, 800)
 }
-
 // 时间模版不符
 const changeModel = (e,index,j) => {
   const query = {
@@ -262,17 +265,7 @@ const doCancle = () => {
   })
   cancle()
 }
-// 取消
-// const cancle = () => {
-//   showCancle.value = false
-//   cancleData.value = {
-//     counselorId:'',//咨询师id
-//     modelDetailId:'',//时间段id
-//     week:'',//星期
-//     dateTime:'',//日期
-//     reason:'',//原因
-//   }
-// }
+
 
 const searchByName = () => {
   data.value.offset = 0
@@ -476,4 +469,7 @@ const reset = () => {
   .custom-header-color {  
   background-color: #f0f0f0; /* 你想要的背景色 */  
 } 
+::v-deep .bgColor{
+  background-color: pink!important;
+}
 </style>
