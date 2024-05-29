@@ -5,7 +5,7 @@ FROM registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/psyoa:nginx
 # 创建目录
 RUN mkdir -p /home/daotu/projects/daotu-ui
 #复制打包完成的文件
-COPY ./dist /home/daotu/projects/daotu-ui
+COPY ../../dist /home/daotu/projects/daotu-ui
 COPY ./BN9iQqSGGL.txt /home/daotu/projects/daotu-ui
 # 指定路径
 WORKDIR /home/daotu/projects/daotu-ui/

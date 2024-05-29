@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/nginx:<BUILD_TAG>
+          image: registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/nginx:pro-<BUILD_TAG>
           livenessProbe:
             httpGet:
               path: /index.html
@@ -59,7 +59,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: test.psyoa.cn
+    - host: bbt525.cn
       http:
         paths:
           - pathType: Prefix
