@@ -317,9 +317,9 @@
 	//添加训练内容弹窗关闭
 	const handleClose=()=>{
 		proxy.$refs.addtableRef.clearSelection()
+		queryParams.value.labelId=""
 		open.value=false;
 		checkedList.value=[];
-		
 	}
 	//搜索
 	const handleQuery=()=>{
