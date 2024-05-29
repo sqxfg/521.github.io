@@ -27,12 +27,12 @@
 				     end-placeholder="最新发布结束时间"
 				    />
 			</el-form-item>
-			<el-form-item prop="status" >
+			<!-- <el-form-item prop="status" >
 				<el-select v-model="queryParams.status"  placeholder="请选择上架状态">
 					<el-option v-for="item in sys_popular_science_status" :key="item.value" :label="item.label"
 						:value="item.value" />
 				</el-select>
-			</el-form-item>
+			</el-form-item> -->
 			<el-form-item prop="top" >
 				<el-select v-model="queryParams.top"  placeholder="请选择置顶状态">
 					<el-option v-for="item in popular_science_top" :key="item.value" :label="item.label"

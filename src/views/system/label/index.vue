@@ -18,8 +18,10 @@
 		    <el-table-column prop="name" align="center" label="标签名称" />
 		    <el-table-column label="操作" align="center"  class-name="small-padding fixed-width">
 		       <template #default="scope">
-		          <el-button link type="primary"  v-hasPermi="['system:label:edit']"  @click="handleUpdate(scope.row)">修改</el-button>
-		          <el-button link type="primary"  v-hasPermi="['system:label:remove']"  @click="handleDelete(scope.row)">删除</el-button>
+		         
+					  <el-button link type="primary" v-if="scope.row.type=='1'" v-hasPermi="['system:label:edit']"  @click="handleUpdate(scope.row)">修改</el-button>
+					  <el-button link type="primary" v-if="scope.row.type=='1'" v-hasPermi="['system:label:remove']"  @click="handleDelete(scope.row)">删除</el-button>
+			
 				   <el-button link type="primary" v-hasPermi="['system:label:edit']"  @click="handleBindScale(scope.row)">绑定量表</el-button>
 		       </template>
 		    </el-table-column>
@@ -54,6 +56,10 @@
 </template>
 
 <script setup name="labels">
+	import {
+		getTenantName,
+		getStorage
+	} from '@/utils/auth';
 	import {addScaleLabel, getLabelList, labelTableDelete ,labelTableUpdate} from "@/api/system/scale"
 	import {ElMessage} from 'element-plus'
 	import  bindScale from "./bindScale"
@@ -80,6 +86,7 @@
 	const rowDdataId=ref('')
 	//获取列表数据
 	function getList(){
+		queryParams.value.orgId=getStorage('orgId')
 		//let name=queryParams.value
 		getLabelList(queryParams.value).then(res=>{
 			console.log(res)
@@ -103,9 +110,10 @@
 	}
 	function submitForm(){
 		loading.value = true;
+		addform.value.orgId=getStorage('orgId')
 		if(drawerNum.value == 1){
 			addScaleLabel(addform.value).then(res=>{
-				proxy.$modal.msgSuccess("修改成功");
+				proxy.$modal.msgSuccess("添加成功");
 				open.value=false;
 				getList()
 			}).catch(() => {

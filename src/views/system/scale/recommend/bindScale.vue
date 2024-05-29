@@ -44,6 +44,10 @@
 
 <script setup>
 	import {getRemdBindScaleList,bindRecommendScaleSubmit} from "@/api/system/scale";
+	import {
+		getTenantName,
+		getStorage
+	} from '@/utils/auth';
 	const scaleList=ref([])
 	const props=defineProps({
 		opening:Boolean,
@@ -99,6 +103,7 @@
 		tableRef.value.clearSelection()
 	  };
 	  function getList(){
+		  queryParams.value.orgId=getStorage('orgId')
 		getRemdBindScaleList(queryParams.value).then(res=>{
 			scaleList.value = res.rows;
 			total.value = res.total;
