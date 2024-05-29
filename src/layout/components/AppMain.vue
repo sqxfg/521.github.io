@@ -38,7 +38,7 @@ const statusSlide= ref('true')//localStorage.getItem("MenuStatus")
 const emits=defineEmits()
 const pageSidebarRouters=ref([])
 watchEffect(() => {
-		console.log(roleData.value,"roleDataroleDataroleDataroleData")
+		// console.log(roleData.value,"roleDataroleDataroleDataroleData")
 		
 		if(roleData.value.menuId){
 			 setTimeout(()=>{
