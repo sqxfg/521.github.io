@@ -30,7 +30,7 @@
 			</el-table-column>
 		</el-table>
 
-		<pagination v-show="total>0" :total="total" :page.sync="queryParams.pageNum" :limit.sync="queryParams.pageSize"
+		<Pagination v-if="total>0" :total="total" v-model:page.sync="queryParams.pageNum" v-model:limit.sync="queryParams.pageSize"
 			@pagination="getList" />
 		<div slot="footer" class="dialog-footer" style="margin-top: 100px;display: flex;justify-content: end;">
 			<el-button :loading="loading" type="primary" @click="submitForm">
@@ -44,6 +44,10 @@
 
 <script setup>
 	import {getRemdBindScaleList,bindRecommendScaleSubmit} from "@/api/system/scale";
+	import {
+		getTenantName,
+		getStorage
+	} from '@/utils/auth';
 	const scaleList=ref([])
 	const props=defineProps({
 		opening:Boolean,
@@ -99,6 +103,7 @@
 		tableRef.value.clearSelection()
 	  };
 	  function getList(){
+		  queryParams.value.orgId=getStorage('orgId')
 		getRemdBindScaleList(queryParams.value).then(res=>{
 			scaleList.value = res.rows;
 			total.value = res.total;

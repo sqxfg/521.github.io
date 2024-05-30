@@ -4,7 +4,7 @@ import request from '@/utils/request'
 // 是否开启游客人员
 export function changeTouristTask(data) {
 	return request({
-		url: "/system/organizational/changeStatus",
+		url: "/system/organizational/changeTouristTask",
 		method: 'put',
 		data: data
 	})
@@ -51,10 +51,19 @@ export function getOrgTourist(data) {
 	})
 }
 
-// 查询人员类型列表
+// 查询人员类型列表（分页）
 export function getPersonneTypeList(data) {
 	return request({
 		url: '/system/orgVisitor/personneType/list',
+		method: 'get',
+		params: data
+	})
+}
+
+// 查询人员类型列表（不分页）
+export function getPersonneTypeAllList(data) {
+	return request({
+		url: '/system/orgVisitor/personneType/allList',
 		method: 'get',
 		params: data
 	})

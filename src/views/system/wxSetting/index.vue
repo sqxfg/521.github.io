@@ -138,6 +138,9 @@
 					}
 				})
 			},
+			cancel(){
+				this.showSet = false
+			},
 			setUp() {
 				this.showSet = true
 			},

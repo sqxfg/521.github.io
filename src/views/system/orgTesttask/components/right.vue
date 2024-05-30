@@ -49,10 +49,10 @@
 					</el-button>
 					<template #dropdown>
 						<el-dropdown-menu>
-							<el-dropdown-item>导出报告</el-dropdown-item>
-							<el-dropdown-item>导出列表</el-dropdown-item>
-							<el-dropdown-item>导出原始数据</el-dropdown-item>
-							<el-dropdown-item>导出选项统计</el-dropdown-item>
+							<el-dropdown-item @click="exportView('0')">导出报告</el-dropdown-item>
+							<el-dropdown-item @click="exportView('1')">导出列表</el-dropdown-item>
+							<el-dropdown-item @click="exportView('2')">导出原始数据</el-dropdown-item>
+							<el-dropdown-item @click="exportView('3')">导出选项统计</el-dropdown-item>
 						</el-dropdown-menu>
 					</template>
 				</el-dropdown>
@@ -61,9 +61,9 @@
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id" border
-				:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-				<el-table-column type="selection" width="55" />
+			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="taskId"
+				border stripe @select="selectVal" ref="TABLE" @select-all="getSelectAllVal">
+				<el-table-column type="selection" width="55" reserve-selection />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
 				<el-table-column prop="taskRange" label="测评人员" show-overflow-tooltip />
@@ -124,12 +124,10 @@
 							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
-
 									<el-dropdown-item v-if="scope.row.taskStatus!=3&&scope.row.taskStatus!=4"
 										@click="NoUse(scope.row)"> 停用</el-dropdown-item>
 									<el-dropdown-item v-else @click="delect(scope.row)">删除
 									</el-dropdown-item>
-
 									<el-dropdown-item @click="changeExtension(scope.row)"
 										v-if="scope.row.taskStatus==1&&!scope.row.extendDay">延长测评</el-dropdown-item>
 									<el-dropdown-item v-if="scope.row.taskStatus==1" @click="end(scope.row)">
@@ -138,8 +136,6 @@
 							</template>
 						</el-dropdown>
 					</template>
-
-
 				</el-table-column>
 			</el-table>
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
@@ -170,7 +166,6 @@
 	} from "@/utils/auth"
 	export default {
 		data() {
-
 			return {
 				showSearch: true,
 				queryParams: {
@@ -203,7 +198,8 @@
 				detailRow: "",
 				dateRange: [], //日期筛选
 				Extension: false,
-				typeNameList: ""
+				typeNameList: "",
+				tableCheckedVal: []
 			};
 		},
 		props: ["activeName"],
@@ -213,6 +209,103 @@
 			Extension
 		},
 		methods: {
+			//单选操作
+			selectVal(rows, row) {
+				let selected = rows.length && rows.indexOf(row) !== -1;
+
+				if (selected == true) {
+					// 如果没有row的ID就添加
+					if (this.tableCheckedVal.indexOf(row.taskId) < 0) {
+						this.tableCheckedVal.push(row.taskId);
+					}
+				} else {
+					this.tableCheckedVal.forEach((item, index) => {
+						if (item == row.taskId) {
+							this.tableCheckedVal.splice(index, 1);
+						}
+					});
+					// 如果有row的ID就删除
+				}
+			},
+			//全选
+			getSelectAllVal(val) {
+				if (val.length == 0) {
+					this.tableCheckedVal = [];
+				} else {
+					val.forEach((item) => {
+						this.tableCheckedVal.push(item.taskId);
+					});
+				}
+			},
+			exportView(e) {
+				if (e == '0') {
+
+				} else if (e == '1') {
+					let d = new Date();
+					let str = "";
+					str += d.getFullYear() + "-"; //获取当前年份
+					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+					str += d.getDate() + " ";
+					let data = {
+						taskType: '0',
+						orgId: localStorage.getItem("orgId")
+					}
+					this.download(
+						"testtask/testtask/export", {
+							...data
+						}, `个体测评列表${str}.xlsx`
+					).then(res => {
+						console.log(res, "res");
+					})
+				} else if (e == '2') {
+					let d = new Date();
+					let str = "";
+					str += d.getFullYear() + "-"; //获取当前年份
+					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+					str += d.getDate() + " ";
+					if(this.tableCheckedVal.length==0){
+						this.$message.error("请选择一条数据后操作");
+						return false
+					}else if(this.tableCheckedVal.length>1){
+						this.$message.error("该操作只可选择一条数据");
+						return false
+					}
+					let data = {
+						taskId: this.tableCheckedVal.join(','),
+					}
+
+					this.download(
+						"testtask/testtask/exportRowData", {
+							...data
+						}, `原始数据列表${str}.xlsx`
+					).then(res => {
+						console.log(res, "res");
+					})
+				}else if (e == '3') {
+					let d = new Date();
+					let str = "";
+					str += d.getFullYear() + "-"; //获取当前年份
+					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+					str += d.getDate() + " ";
+					if(this.tableCheckedVal.length==0){
+						this.$message.error("请选择一条数据后操作");
+						return false
+					}else if(this.tableCheckedVal.length>1){
+						this.$message.error("该操作只可选择一条数据");
+						return false
+					}
+					let data = {
+						taskId: this.tableCheckedVal.join(','),
+					}
+					this.download(
+						"testtask/testtask/exportTestResult", {
+							...data
+						}, `选项统计列表${str}.xlsx`
+					).then(res => {
+						console.log(res, "res");
+					})
+				}
+			},
 			end(row) {
 				let d = new Date()
 				let str = ""
@@ -262,7 +355,7 @@
 				this.dialogVisible = true
 				this.dialogData = {
 					dialogTitle: "数据删除",
-					dialogContent: `你是否要删除${val.taskName}，删除后该单位数据将清空，不可恢复。您是否要进行删除？ `,
+					dialogContent: `你是否要删除${val.taskName}，删除后该测评数据将清空，不可恢复。您是否要进行删除？ `,
 					btnContent: "删除",
 					isDelect: true,
 					taskId: val.taskId,

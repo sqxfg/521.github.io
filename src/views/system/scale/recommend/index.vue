@@ -54,9 +54,10 @@
 				</template>
 			</el-table-column>
 		</el-table>
+		
+		</el-row>	
 		<Pagination v-if="total>0" :total="total" v-model:page.sync="queryParams.pageNum" v-model:limit.sync="queryParams.pageSize"
 			@pagination="getList" />
-		</el-row>	
 		<!-- 添加或修改心理量表管理对话框 -->
 		<el-drawer :title="title" v-model="open" size="600px" modal-class="custom-drawer-modal" >
 			<el-form ref="form" class="addRecommendScaleForm"  :model="form"  :rules="rules" label-width="140px">
@@ -225,10 +226,9 @@
 			},
 			/** 提交按钮 */
 			submitForm() {
-				console.log(this.form)
 				this.$refs["form"].validate(valid => {
-					this.form.orgnature=this.form.orgnature.toString()
 					if (valid) {
+						this.form.orgnature=this.form.orgnature.toString()
 						if (this.form.id != null) {
 							console.log(this.form)
 							RecommendScaleUpdate(this.form).then(response => {

@@ -143,13 +143,16 @@
 			},
 			getRow(val) {
 				this.$nextTick(() => {
+					this.roleMenuId=[]
 					if (val && this.type == "1") {
 						this.roleMenuId = this.row.roleMenuId
+						this.$refs.tree.setCheckedKeys(this.roleMenuId)
 						this.formVal = JSON.parse(JSON.stringify(val))
 						this.changeTree(this.treeList, false)
 					} else if (val && this.type == "2") {
 						this.formVal = JSON.parse(JSON.stringify(val))
 						this.roleMenuId = this.row.roleMenuId
+						this.$refs.tree.setCheckedKeys(this.roleMenuId)
 						this.changeTree(this.treeList, true)
 					} else {
 						this.$refs.tree.setCheckedKeys([])

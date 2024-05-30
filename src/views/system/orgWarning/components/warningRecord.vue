@@ -185,6 +185,7 @@
 				this.fileList = []
 				let personList=[]
 				let ids=[]
+				console.log(this.tableCheckedVal,"tableCheckedValtableCheckedVal");
 				if(this.tableCheckedVal){
 					this.tableCheckedVal.forEach(item=>{
 						personList.push(item.split("&")[1]);

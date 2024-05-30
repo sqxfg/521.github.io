@@ -65,7 +65,7 @@
 	const sidebarSo = computed(() => appStore.sidebar)
 	const routeDatas=ref([]);//Object.entries(numbers)
 	routeDatas.value=JSON.parse(getMenuRoute("menuRoute"))
-	console.log(pageSidebarRouters.value,"++++++++++")
+	// console.log(pageSidebarRouters.value,"++++++++++")
 	const sideTheme = computed(() => {
 		switch (settingsStore.sideTheme) {
 			case "theme-dark":
@@ -110,7 +110,7 @@
 		if(!sidebarSo.value.opened){
 			pageSidebarRouters.value=JSON.parse(getMenuRoute("menuRoute"))//sidebarSo.value.MenuRoute;
 			showLeader.value=getMenuStatus('MenuStatus')//localStorage.getItem("MenuStatus")
-			console.log(pageSidebarRouters.value,"000000000")
+			// console.log(pageSidebarRouters.value,"000000000")
 		}
 		
 	})

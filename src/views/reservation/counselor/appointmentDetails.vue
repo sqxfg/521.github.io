@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-09 11:45:44
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-20 09:31:01
+ * @LastEditTime: 2024-05-30 10:00:47
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\appointmentDetails.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -11,10 +11,11 @@
         <!-- 顶部菜单 -->
         <div class="topBox">
             <div class="left">
+              <el-button type="primary" plain style="margin: 0 auto;" @click="backPage">返回</el-button>
             </div>
             <div class="rightBtns">
                 <el-button type="" @click="qiandao" v-if="(msg.status == 1 && can)|| (msg.status == 3 && msg.isUpdate == 0)">签到</el-button>
-                <el-button type="" @click="addNote" v-if="msg.status != 3 && msg.status != 5 && can">添加咨询记录</el-button>
+                <el-button type="" @click="addNote" v-if="msg.status != 3 && msg.status != 5 && (can || can2)">添加咨询记录</el-button>
             </div>
         </div>
         <!-- 本次咨询信息 -->
@@ -121,9 +122,9 @@
         </div>
 
         <!-- 返回按钮 -->
-        <el-row style="position: absolute;bottom: 2vh;width: 100%;">
+        <!-- <el-row style="position: absolute;bottom: 2vh;width: 100%;">
           <el-button type="" style="margin: 0 auto;" @click="backPage">返回</el-button>
-        </el-row>
+        </el-row> -->
 
         <!-- 左侧抽屉 -->
         <el-drawer v-model="showDrawer" modal-class="custom-drawer-modal" size="500px" title="添加记录">
@@ -169,6 +170,7 @@ const data = ref({
 })
 // 是否能签到
 const can = ref(false)
+const can2 = ref(false)
 // 添加咨询记录
 const addData = ref({
   appointmentsId:'',//预约id
@@ -202,6 +204,7 @@ const getDetails = (date,counselorId,modelDetailId) => {
       const targetDate = new Date(msg.value.date);  
       targetDate.setHours(0, 0, 0, 0);
       can.value = isSameDay(today,targetDate)
+      can2.value = isTodayGreaterThan(msg.value.date)
     })
 }
 
@@ -210,6 +213,27 @@ const isSameDay = (date1, date2) => {
         date1.getFullYear() === date2.getFullYear() &&  
         date1.getMonth() === date2.getMonth() &&  
         date1.getDate() === date2.getDate()  
+    );  
+}
+
+function isTodayGreaterThan(dateString) {  
+    // 将输入的日期字符串转换为Date对象  
+    // 注意：这里假设dateString是有效的yyyy-mm-dd格式  
+    const inputDate = new Date(dateString.replace(/-/g, '/')); // 某些浏览器可能需要替换为/  
+  
+    // 获取当前日期  
+    const today = new Date();  
+  
+    // 比较两个日期  
+    // 注意：由于JavaScript的Date对象存储的是从1970年1月1日00:00:00 UTC到现在的毫秒数  
+    // 所以我们可以直接比较这两个Date对象  
+    return today >= inputDate;  
+}  
+
+const isDay = (date1, date2) => {  
+    return (  
+        date1.getFullYear() > date2.getFullYear() &&  
+        date1.getMonth() > date2.getMonth() 
     );  
 }  
 const rules = ref({
@@ -242,6 +266,10 @@ const backPage = () => {
 
 const showDrawer = ref(false)
 const addNote = () => {
+  if(msg.value.appointmentType == 1){
+    proxy.$modal.msgError("当前预约人员为社会游客人员，暂不支持添加咨询记录！")
+    return
+  }
   showDrawer.value = true
 }
 
@@ -323,10 +351,8 @@ const resetUserMissess = () => {
         .msgTitle{
             .line::before{
                 content:'';
-                border:2px solid #797979;
-                border-left:2.5px solid #797979;
-                border-top: 0px;
-                border-bottom: 0px;
+                border:2px solid #3794fe;
+                border-radius: 10px;
                 margin-right: 8px;
             }
             margin-bottom:15px;

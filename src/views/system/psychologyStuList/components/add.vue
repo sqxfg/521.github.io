@@ -7,12 +7,12 @@
 		</template>
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="userId" label="※选择心理委员 : ">
-				<el-select placeholder="请选择心理委员" v-model="formVal.userId" @change="changeUser">
+				<el-select placeholder="请选择心理委员" v-model="formVal.userId" @change="changeUser" filterable clearable>
 					<el-option :label="item.visitorName" :value="item.visitorId" v-for="(item,index) of userList" :key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="Members" label="※选择数据范围 : ">
-				<el-select placeholder="请选择数据范围" v-model="formVal.Members" multiple>
+				<el-select placeholder="请选择数据范围" v-model="formVal.Members" multiple filterable clearable>
 					<el-option :label="item.visitorName" :value="item.visitorId" v-for="(item,index) of visList" :key="index" />
 				</el-select>
 			</el-form-item>
@@ -25,10 +25,6 @@
 					<el-breadcrumb-item style="margin: 10px 0;">完成</el-breadcrumb-item>
 				</el-breadcrumb>
 			</div>
-			<el-form-item prop="isOpen" label="审批节点是否开启去重 : ">
-				<el-switch v-model="formVal.isOpen" @change="changeOpen"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
-			</el-form-item>
 		</el-form>
 		<div class="_btns">
 			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
@@ -60,7 +56,7 @@
 				formVal: {
 					Members: [],
 					userId: "",
-					isOpen: true,
+					
 				},
 				userList:"",
 				visList:"",
@@ -101,7 +97,7 @@
 					pageNum: 1,
 					pageSize: 300,
 					orgId: getStorage("orgId"),
-					strId:strId
+					commissionerStr:strId
 				}
 			
 				getOrgVisitor(data).then(res => {
@@ -110,7 +106,8 @@
 							return item.visitorId!=this.formVal.userId
 						})
 					}
-					this.userList = res.rows
+					this.userList = this.userList?this.userList:res.rows
+					console.log(this.userList,"this.userList");
 				})
 			},
 			
@@ -118,11 +115,7 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
-						if (this.formVal.isOpen) {
-							this.formVal.readConverterExp = 0
-						} else {
-							this.formVal.readConverterExp = 1
-						}
+						
 						this.formVal.members = this.formVal.Members.join(",")
 						
 						addCommissioner(this.formVal).then(res => {

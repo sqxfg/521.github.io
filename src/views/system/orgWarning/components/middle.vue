@@ -87,9 +87,9 @@
 						
 					</template>
 				</el-table-column>
-				<el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
+			<!-- 	<el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
 					<template #default="scope">
-						<!-- 0未转介，1已转介，2已解除） -->
+						0未转介，1已转介，2已解除）
 						<div v-if="scope.row.orgTaskTester[0].referStatus==0">
 							未转介
 						</div>
@@ -98,7 +98,7 @@
 						</div>
 				
 					</template>
-				</el-table-column>
+				</el-table-column> -->
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
 						<el-button size="small" type="primary" link @click="goWarningProcessing('0',scope.row)">

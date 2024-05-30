@@ -4,7 +4,8 @@
 			<UniversalTitle :Title="'基本信息'"></UniversalTitle>
 			<el-form label-width="120px" class="queryForm" :model="queryParams" ref="formVal" :rules="rules">
 				<el-form-item prop="StrId" label="※所属组织 : ">
-					<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName', disabled: 'isDisabled'}"
+					<el-cascader :options="treeList"
+						:props="{ checkStrictly: true,  value:'strId',label:'strName', disabled: 'isDisabled'}"
 						class="_inputWidth" placeholder="请选择所属组织" v-model="queryParams.StrId"
 						@change="changeStr"></el-cascader>
 				</el-form-item>
@@ -144,7 +145,7 @@
 					privacyStatus: "1",
 					communicateText: text,
 					mentalityWarn: "",
-					tenantname: getTenantName(),
+					tenantName: getTenantName(),
 					orgId: getStorage("orgId"),
 					uploadFile: []
 				},
@@ -205,11 +206,8 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
-						if (Array.isArray(this.queryParams.StrId)) {
-							this.queryParams.strId = this.queryParams.StrId.slice(-1).join(",")
-						} else {
-							this.queryParams.strId = this.queryParams.StrId
-						}
+
+						this.queryParams.strId = this.queryParams.StrId.join(',')
 						let talkContent = this.queryParams.communicateText.replace(/<[^>]*>/g, '') //去标签
 							.replace(/&nbsp;/gi, '') //去nbsp
 							.replace(/\s+/g, '') //去空格
@@ -229,7 +227,6 @@
 						this.queryParams.uploadFile = arr.join("#")
 						this.queryParams.orgId = getStorage("orgId")
 						this.queryParams.uploadName = uploadName.join("#")
-						this.queryParams.tenantName=getTenantName()
 						addCommunicate(this.queryParams).then(res => {
 							this.beforeClose()
 						})
@@ -306,14 +303,14 @@
 				})
 			},
 			changeStr(e) {
-				let id = e.slice(-1).join(",")
+				let id = e.join(",")
 				this.queryParams.visId = ""
 				this.queryParams.sex = ""
 				this.getPerson(id)
 			},
 			getPerson(strId) {
 				let visData = {
-					strId: strId,
+					commissionerStr: strId,
 					pageNum: 1,
 					pageSize: 300,
 					orgId: getStorage("orgId"),
@@ -348,7 +345,7 @@
 
 		watch: {
 			treeList: {
-				handler: function (val) {
+				handler: function(val) {
 					if (val) {
 						this.settreeData(val);
 					}

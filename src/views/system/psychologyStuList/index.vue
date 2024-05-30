@@ -46,6 +46,9 @@
 		listCommissioner,
 		delCommissioner
 	} from "@/api/system/commissioner";
+	import {
+		getStorage
+	} from "@/utils/auth"
 	export default {
 		data() {
 
@@ -95,6 +98,7 @@
 
 			getList() {
 				this.loading = true
+				this.queryParams.orgId=getStorage('orgId')
 				listCommissioner(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total=res.total

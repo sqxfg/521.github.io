@@ -201,6 +201,17 @@
 				}else{
 					this.taskGroup2=false
 				}
+				if(e=='1'){
+					let arr=[]
+					this.typeNameList.forEach(item=>{
+						if(item.increaseType=='0'){
+							arr.push(item)
+						}
+					})
+					this.typeNameList=arr
+				}else{
+					this.getTypeList()
+				}
 			},
 			disabledDate(time) {
 				return time.getTime() < Date.now() - 8.64e7;
@@ -365,14 +376,14 @@
 					})
 					let arr2=[]
 					this.groupList.forEach(item => {
-						if (item.dictValue != 2) {
+						if (item.dictValue == '0') {
 							arr2.push(item)
 						}
 					})
 					if (getStorage(
 							'subordinateLimitation') == '1') {
 						this.groupList = arr
-					} else if(getStorage('touristTask')=='1'){
+					} else if(getStorage('touristTask')=='0'&&this.formVal.taskType == '0'){
 						this.groupList = arr2
 					}else {
 						if (this.formVal.taskType == 0) {
@@ -381,10 +392,23 @@
 							this.groupList = res.data
 						}
 					}
+				
 					
 				})
+			},
+			getTypeList(){
+				let data = {
+					typeKey: "org_members",
+					pageNum: 1,
+					pageSize: 30,
+					orgId: localStorage.getItem("orgId")
+				}
+				getPersonneTypeList(data).then(res => {
+					this.typeNameList = res.rows
+				
+				})
 			}
-
+			
 
 
 		},
@@ -398,6 +422,7 @@
 				this.orgTree = res.data
 			})
 			this.formVal.taskType = this.$route.query.taskType
+			
 			this.getTask_group()
 			if (localStorage.getItem("formVal")) {
 				this.formVal = JSON.parse(localStorage.getItem("formVal"))
@@ -409,17 +434,8 @@
 			if (this.$route.query.tableCheckedVal) {
 				this.tableCheckedVal = JSON.parse(this.$route.query.tableCheckedVal)
 			}
-
-			let data = {
-				typeKey: "org_members",
-				pageNum: 1,
-				pageSize: 30,
-				orgId: localStorage.getItem("orgId")
-			}
-			getPersonneTypeList(data).then(res => {
-				this.typeNameList = res.rows
-
-			})
+			this.getTypeList()
+			
 		},
 
 	}

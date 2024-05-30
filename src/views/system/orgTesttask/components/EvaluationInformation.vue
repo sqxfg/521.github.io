@@ -65,7 +65,7 @@
 				</el-form-item>
 			</el-form>
 		</div>
-		<div>
+		<div v-if="false">
 			<UniversalTitle :Title="'设置信息'"></UniversalTitle>
 			<el-form label-width="130px" class="_everyForm" label-position="left">
 				<el-form-item label="本次测评客服 :">

@@ -16,7 +16,7 @@
 					<el-table-column type="selection" width="55" />
 					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 						width="100" />
-					<el-table-column prop="orgName" label="所属组织" show-overflow-tooltip />
+					<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
 					<el-table-column prop="contactName" label="咨询师" show-overflow-tooltip />
 					<el-table-column prop="reportStatus" label="报告状态" show-overflow-tooltip />
 					<el-table-column prop="phonenumber" label="预警比例" show-overflow-tooltip />
@@ -73,7 +73,22 @@
 
 		methods: {
 			exportList(){
+				let d = new Date();
+				let str = "";
+				str += d.getFullYear() + "-"; //获取当前年份
+				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+				str += d.getDate() + " ";
 				
+				let data = {
+					taskId: this.tableData[0].taskId,
+				}
+				this.download(
+					"testtask/testtask/exportTestResult", {
+						...data
+					}, `选项统计列表${str}.xlsx`
+				).then(res => {
+					console.log(res, "res");
+				})
 			},
 			open(){
 				this.getList()

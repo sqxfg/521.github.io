@@ -195,7 +195,7 @@ import {
   validateEducational,
   validateOrgName,
   validateAddress,
-  validateContracrDate, validateSelectRegular, validateInputRegular, validateNamePrefix,
+  validateContracrDate, validateSelectRegular, validateInputRegular, validateNamePrefix, validateUserName,
 } from "@/utils/reg.js";
 import { getTenantName } from "@/utils/auth";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
@@ -294,6 +294,13 @@ export default {
             validator: validateNickName,
             trigger: "blur",
           },
+        ],
+        nickName: [
+          {
+            required: true,
+            validator: validateUserName,
+            trigger: 'blur'
+          }
         ],
         phonenumber: [
           {

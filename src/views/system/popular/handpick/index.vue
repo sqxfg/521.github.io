@@ -340,7 +340,10 @@
 	}
 	/* 获取量表标签 */
 	 const getLabelLists=()=>{
-		getLabelList().then(res=>{
+		 let data={
+			 orgId:getStorage('orgId')
+		 }
+		getLabelList(data).then(res=>{
 			labelList.value=res.rows
 		})
 	}

@@ -13,9 +13,9 @@
 			<el-col :span="1.5">
 				<el-button class="" type="warning" plain @click="goWarningProcessing('isBatch')">批量处理</el-button>
 			</el-col>
-			<el-col :span="1.5">
+			<!-- <el-col :span="1.5">
 				<el-button class="" type="primary" plain @click="AgainReferral('1')">转介</el-button>
-			</el-col>
+			</el-col> -->
 		</el-row>
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
@@ -49,9 +49,9 @@
 					</template>
 				</el-table-column>
 
-				<el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
+				<!-- <el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
 					<template #default="scope">
-						<!-- 0未转介，1已转介，2已解除） -->
+						0未转介，1已转介，2已解除）
 						<div v-if="scope.row.referStatus==0">
 							未转介
 						</div>
@@ -60,7 +60,7 @@
 						</div>
 
 					</template>
-				</el-table-column>
+				</el-table-column> -->
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
 				<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip>
 					<template #default="scope">
@@ -117,7 +117,7 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column label="操作" width="230" >
+				<el-table-column label="操作" width="230">
 					<template #default="scope">
 						<div style="display: flex;">
 							<div style="display: flex; flex-direction: column; margin-right: 12px;">
@@ -130,7 +130,8 @@
 							<el-button size="small" type="primary" link @click="goWarningProcessing('0',scope.row)">
 								预警处理
 							</el-button>
-							<el-button size="small" type="primary" link @click="goWarningProcessing('1',scope.row)" v-if="scope.row.referStatus==1">
+							<el-button size="small" type="primary" link @click="goWarningProcessing('1',scope.row)"
+								v-if="scope.row.referStatus==1">
 								查看干预记录
 							</el-button>
 						</div>
@@ -189,14 +190,14 @@
 		},
 		methods: {
 			lookReport(row, index) {
-				let scaleId=row.orgTaskReportList[index].scaleId
+				let scaleId = row.orgTaskReportList[index].scaleId
 				this.$router.push({
 					path: "individualReport",
 					query: {
 						taskId: row.taskId,
 						visitorId: row.visId,
 						scaleId: "",
-						templateId:this.$route.query.templateId
+						templateId: this.$route.query.templateId
 					}
 				})
 			},
@@ -210,13 +211,14 @@
 
 				if (selected == true) {
 					// 如果没有row的ID就添加
-					if (this.tableCheckedVal.indexOf(row.id + "-" + row.visId + "&" + row.visName) < 0) {
+					if (this.tableCheckedVal.indexOf(row.id + "-" + row.visId + "&" + row.visName + "&" + row
+							.interveneStatus) < 0) {
 
-						this.tableCheckedVal.push(row.id + "-" + row.visId + "&" + row.visName)
+						this.tableCheckedVal.push(row.id + "-" + row.visId + "&" + row.visName + "&" + row.interveneStatus)
 					}
 				} else {
 					this.tableCheckedVal.forEach((item, index) => {
-						if (item == row.id + "-" + row.visId + "&" + row.visName) {
+						if (item == row.id + "-" + row.visId + "&" + row.visName + "&" + row.interveneStatus) {
 							this.tableCheckedVal.splice(index, 1)
 						}
 					})
@@ -229,15 +231,30 @@
 					this.tableCheckedVal = []
 				} else {
 					val.forEach(item => {
-						this.tableCheckedVal.push(item.id + "-" + item.visId + "&" + item.visName)
+						this.tableCheckedVal.push(item.id + "-" + item.visId + "&" + item.visName + "&" + item
+							.interveneStatus)
 					})
 				}
 			},
 			goWarningProcessing(type, row) {
 				if (type == 'isBatch') {
+					
+					
 					if (this.tableCheckedVal.length < 1) {
 						this.$message.error('请先选中人员,在进行批量操作');
+						
 					} else {
+						let arr = []
+						this.tableCheckedVal.forEach((item, index) => {
+							arr.push(item.split("&")[2])
+						})
+						if (!arr.every((val) => val === arr[0])) {
+							this.$message.error('请选择相同干预状态的人员,在进行批量操作');
+							return false
+						} else if (arr.indexOf('2')>-1) {
+							this.$message.error('选中数据不能包含已解除状态的人员');
+							return false
+						}
 						this.showWarning = true
 					}
 				} else {
@@ -249,7 +266,7 @@
 							interveneStatus: row.interveneStatus,
 							visId: row.visId,
 							taskId: row.id,
-							templateId:this.$route.query.templateId
+							templateId: this.$route.query.templateId
 						}
 					});
 				}
@@ -323,7 +340,7 @@
 					return false
 
 				}
-				if ((this.taskStatus == '2' || this.taskStatus == '4') && this.taskParent == null ) {
+				if ((this.taskStatus == '2' || this.taskStatus == '4') && this.taskParent == null) {
 					this.isDisabled = false
 				} else {
 					this.isDisabled = true

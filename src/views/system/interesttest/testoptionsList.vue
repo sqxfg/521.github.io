@@ -1,7 +1,7 @@
 <template>
 	<div class="pages testoptionList">
 		<el-row class="mb8">
-			<el-button type="primary" plain @click="handleAddoptions" v-hasPermi="['system:interesttest:add']">添加子题目{{testType}}</el-button>
+			<el-button type="primary" plain @click="handleAddoptions" v-hasPermi="['system:interesttest:add']">添加子题目</el-button>
 		</el-row>
 		<el-table :data="tableList" style="width: 100%" >
 			<el-table-column prop="topicNum" width="80" align="center" label="题目序号" />

@@ -41,7 +41,15 @@
 					width="100" />
 				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
 				<el-table-column prop="visName" label="预警人员" show-overflow-tooltip />
-				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
+				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-for="item of typeNameList">
+							<div v-if="scope.row.visType === item.typeValue">
+								{{ item.typeName }}
+							</div>
+						</div>
+					</template>
+				</el-table-column>
 				<el-table-column prop="createTime" label="提交时间" show-overflow-tooltip />
 				<el-table-column prop="warnSource" label="预警来源" show-overflow-tooltip>
 					<template #default="scope">
@@ -84,9 +92,9 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
+				<!-- <el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
 					<template #default="scope">
-						<!-- 0未转介，1已转介，2已解除） -->
+						0未转介，1已转介，2已解除）
 						<div v-if="scope.row.referStatus==0">
 							未转介
 						</div>
@@ -95,20 +103,22 @@
 						</div>
 
 					</template>
-				</el-table-column>
+				</el-table-column> -->
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
+
+						
+						<el-button size="small" v-if="scope.row.interveneStatus!=2" type="primary" link
+							@click="goWarningProcessing(scope.row,'0')">
+							预警处理
+						</el-button>
+						<el-button size="small" v-else type="primary" link
+							@click="goWarningProcessing(scope.row,'1')">
+							查看干预记录
+						</el-button>
 						<el-button size="small" v-if="scope.row.warnSource==0" type="primary" link
 							@click="goDetail(scope.row.visId,'')">查看报告
 						</el-button>
-							<el-button size="small" v-if="scope.row.warnSource!=0&&scope.row.referStatus==1" type="primary" link
-								@click="goWarningProcessing(scope.row,'1')">
-								查看干预记录
-							</el-button>
-							<el-button size="small" v-if="scope.row.warnSource!=0&&scope.row.referStatus!=1"  type="primary" link
-								@click="goWarningProcessing(scope.row,'0')">
-								预警处理
-							</el-button>
 						<!-- 来自哪里跳哪里的详情 -->
 						<el-button size="small" type="primary" link v-if="scope.row.warnSource!=0"
 							@click="goDetail(scope.row.visId,scope.row.warnSource,scope.row.sourceId)">查看详情
@@ -131,8 +141,10 @@
 		getMultipleWarnList,
 	} from "@/api/system/orgWarning";
 	import {
-		getStorage
+		getStorage,
+		getTenantName
 	} from "@/utils/auth"
+	import { getPersonneTypeList } from "@/api/system/orgVisitor";
 	export default {
 		data() {
 			return {
@@ -143,14 +155,15 @@
 					pageSize: 10,
 					warnStatus: "",
 					searchValue: "",
-					orgId : getStorage("orgId")
+					orgId: getStorage("orgId")
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
 				tableData: [],
 				loading: false,
 				dateRange: [], //日期筛选
-				detailRow: ""
+				detailRow: "",
+				typeNameList:""
 			};
 		},
 		props: ["activeName"],
@@ -189,21 +202,21 @@
 			},
 
 
-			goDetail(id, warnSource,sourceId) {
+			goDetail(id, warnSource, sourceId) {
 				if (warnSource != 0) {
 					let index = ''
 					if (warnSource == 1) {
 						index = 0
-					}else if(warnSource==2){
+					} else if (warnSource == 2) {
 						index = 2
 					}
-					
+
 					this.$router.push({
 						path: "/testTask/consult_talk_detail",
 						query: {
 							detailType: index,
 							visId: id,
-							sourceId:sourceId
+							sourceId: sourceId
 						}
 					});
 				}
@@ -211,6 +224,7 @@
 			},
 			getList() {
 				this.loading = true
+				this.queryParams.tenantName = getTenantName()
 				getMultipleWarnList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
@@ -218,6 +232,16 @@
 						this.loading = false
 					}, 800)
 				})
+				// 人员类型
+				let data2 = {
+				  typeKey: "org_members",
+				  pageNum: 1,
+				  pageSize: 1000,
+				  orgId: localStorage.getItem("orgId"),
+				};
+				getPersonneTypeList(data2).then((res) => {
+				  this.typeNameList = res.rows;
+				});
 			},
 		},
 		mounted() {

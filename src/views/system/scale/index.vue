@@ -246,16 +246,19 @@
 				form: {},
 				// 表单校验
 				addformRules: {
-					name: [{ required: true, message: "不能为空", trigger: "blur" }],
-					labelId: [{ required: true, message: "不能为空", trigger: "blur" }],
-					instruction: [{ required: true, message: "不能为空", trigger: "blur" }],
-					introduce: [{ required: true, message: "不能为空", trigger: "blur" }],
-					readingnotes: [{ required: true, message: "不能为空", trigger: "blur" }],
-					scaleexplain: [{ required: true, message: "不能为空", trigger: "blur" }],
+					name: [{ required: true, message: "量表名称不能为空", trigger: "blur" }],
+					labelId: [{ required: true, message: "量表标签不能为空", trigger: "blur" }],
+					instruction: [{ required: true, message: "量表介绍不能为空", trigger: "blur" }],
+					introduce: [{ required: true, message: "量表指导语不能为空", trigger: "blur" }],
+					readingnotes: [{ required: true, message: "阅读须知不能为空", trigger: "blur" }],
+					scaleexplain: [{ required: true, message: "量表说明不能为空", trigger: "blur" }],
 					minage: [{ required: true, message: "不能为空", trigger: "blur" }],
 					maxage: [{ required: true, message: "不能为空", trigger: "blur" }],
-					scorenum: [{ required: true, message: "不能为空", trigger: "blur" }],
-					scaletype: [{ required: true, message: "不能为空", trigger: "blur" }],
+					scorenum: [{ required: true, message: "总分设置不能为空", trigger: "blur" }],
+					scaletype: [{ required: true, message: "量表类型不能为空", trigger: "blur" }],
+					iswarning: [{ required: true, message: "请选择", trigger: "blur" }],
+					istotalscore: [{ required: true, message: "请选择", trigger: "blur" }],
+					isvalid: [{ required: true, message: "请选择", trigger: "blur" }],
 				}
 			};
 		},

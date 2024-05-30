@@ -11,11 +11,11 @@
 					clearable placeholder="请选择所属组织" v-model="queryParams.strId"></el-cascader>
 			</el-form-item>
 
-			<el-form-item prop="status">
+			<!-- <el-form-item prop="status">
 				<el-select placeholder="请选择心理健康状态" v-model="queryParams.status">
 					<el-option :label="item" :value="index" v-for="(item,index) of warnLevel" :key="index" />
 				</el-select>
-			</el-form-item>
+			</el-form-item> -->
 			<el-form-item prop="status">
 				<el-select placeholder="请选择预警处理状态" v-model="queryParams.status">
 					<el-option label="未处理" value="0" />
@@ -102,7 +102,7 @@
 						<div v-else>
 							已解除
 						</div> -->
-						<div>已解除</div>
+						<!-- <div>已解除</div> -->
 					</template>
 				</el-table-column>
 				<el-table-column label="操作" width="250">

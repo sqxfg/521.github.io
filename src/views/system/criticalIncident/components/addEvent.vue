@@ -287,9 +287,10 @@
 			},
 			beforeClose() {
 				this.$parent.showAddEvent = false
+				this.$refs.queryForm.resetFields();
 			},
 			cancel() {
-				this.$parent.showAddEvent = false
+				this.beforeClose()
 			},
 
 		},
