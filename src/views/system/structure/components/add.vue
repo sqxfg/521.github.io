@@ -1,386 +1,443 @@
 <template>
+  <el-drawer
+    modal-class="custom-drawer-modal"
+    v-model="isShow"
+    direction="rtl"
+    :modal="true"
+    @closed="beforeClose"
+    @open="openDrawer"
+  >
+    <template #header>
+      <span class="_title">{{
+        type == 0 || type == "2" ? "添加组织" : "编辑"
+      }}</span>
+    </template>
+    <el-form
+      v-if="type == '3'"
+      label-width="120px"
+      class="_addInputs"
+      :model="formVal"
+      ref="formVal"
+    >
+      <el-form-item label="字段名称">组织类型</el-form-item>
+      <el-form-item label="字段类型">选项</el-form-item>
+      <el-form-item label="字段选项"> </el-form-item>
+      <div
+        v-for="(item, index) in formVal.EidtVal"
+        :key="index"
+        class="_everyFormItem"
+      >
+        <el-form-item :prop="item.typeName">
+          <el-input
+            v-model="item.typeName"
+            :readonly="item.increaseType == 0"
+            placeholder="请输入字段选项"
+            class="_input m-l-input"
+            @blur="editType(item)"
+          />
+        </el-form-item>
+        <el-form-item>
+          <el-button
+            type="primary"
+            v-if="item.increaseType != 0"
+            @click="delecElement(item.typeId)"
+            class="cancel"
+            >删除
+          </el-button>
+        </el-form-item>
+      </div>
+    </el-form>
+    <el-form
+      v-else
+      label-width="170px"
+      class="_addInputs"
+      :model="formVal"
+      ref="formVal"
+      :rules="rules"
+    >
+      <el-form-item
+        prop="SuperiorsId"
+        label="※上级组织 : "
+        v-if="formVal.superiorsId != '0'"
+      >
+        <el-cascader
+          :options="treeList"
+          :props="{ checkStrictly: true, value: 'strId', label: 'strName' }"
+          clearable
+          :disabled="isDisabled"
+          @change="changeStr"
+          placeholder="请选择上级组织"
+          v-model="formVal.SuperiorsId"
+        ></el-cascader>
+      </el-form-item>
+      <el-form-item prop="strName" label="※组织名称 : ">
+        <el-input
+          v-model="formVal.strName"
+          placeholder="请输入组织名称"
+          class="_input"
+        />
+      </el-form-item>
 
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
-		@open="openDrawer">
-		<template #header>
-			<span class="_title">{{type==0||type=='2'?'添加组织':'编辑'}}</span>
-		</template>
-		<el-form v-if="type=='3'" label-width="120px" class="_addInputs" :model="formVal" ref="formVal">
-			<el-form-item label="字段名称">组织类型</el-form-item>
-			<el-form-item label="字段类型">选项</el-form-item>
-			<el-form-item label="字段选项">
-			</el-form-item>
-			<div v-for="(item,index) in formVal.EidtVal" :key="index" class="_everyFormItem">
-				<el-form-item :prop="item.typeName">
-					<el-input v-model="item.typeName" :readonly="item.increaseType==0" placeholder="请输入字段选项"
-						class="_input m-l-input" @blur="editType(item)" />
-				</el-form-item>
-				<el-form-item>
-					<el-button type="primary" v-if="item.increaseType!=0" @click="delecElement(item.typeId)"
-						class=" cancel">删除
-					</el-button>
-				</el-form-item>
-			</div>
-		</el-form>
-		<el-form v-else label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-			<el-form-item prop="SuperiorsId" label="※上级组织 : " v-if="formVal.superiorsId!='0'">
-				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName' }"
-					clearable :disabled="isDisabled" @change="changeStr" placeholder="请选择上级组织"
-					v-model="formVal.SuperiorsId"></el-cascader>
-			</el-form-item>
-			<el-form-item prop="strName" label="※组织名称 : ">
-				<el-input v-model="formVal.strName" placeholder="请输入组织名称" class="_input" />
-			</el-form-item>
+      <el-form-item prop="strType" label="※组织类型 : ">
+        <el-select placeholder="请选择组织类型" v-model="formVal.strType">
+          <el-option
+            :label="item.typeName"
+            :value="item.typeValue"
+            v-for="(item, index) of formVal.EidtVal"
+            :key="index"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item prop="headUser" label="组织负责人 : ">
+        <el-select placeholder="请选择组织负责人" v-model="formVal.headUser">
+          <el-option
+            :label="item.nickName"
+            :value="item.userId"
+            v-for="(item, index) of userTreeList"
+            :key="index"
+          />
+        </el-select>
+        <!-- <div>当前负责人未关联管理员角色，请及时关联对应账号角色</div> -->
+      </el-form-item>
+      <el-form-item prop="headUser" label="该负责人关联的角色 : ">
+        <el-select
+          placeholder="请选择该负责人关联的角色"
+          v-model="formVal.xxxx"
+        >
+          <el-option
+            :label="item.nickName"
+            :value="item.userId"
+            v-for="(item, index) of userTreeList"
+            :key="index"
+          />
+        </el-select>
+      </el-form-item>
+      <!--			<el-form-item prop="upgrade" label="是否跟随平台进行升级 : " v-if="orgNature=='0'">-->
+      <!--				<el-switch v-model="formVal.upgrade"-->
+      <!--					style="&#45;&#45;el-switch-on-color: #13ce66; &#45;&#45;el-switch-off-color: #ff4949" />-->
+      <!--			</el-form-item>-->
+    </el-form>
 
-			<el-form-item prop="strType" label="※组织类型 : ">
-				<el-select placeholder="请选择组织类型" v-model="formVal.strType">
-					<el-option :label="item.typeName" :value="item.typeValue" v-for="(item,index) of formVal.EidtVal"
-						:key="index" />
-				</el-select>
-
-			</el-form-item>
-			<el-form-item prop="headUser" label="组织负责人 : " >
-
-				<el-select placeholder="请选择组织负责人" v-model="formVal.headUser">
-					<el-option :label="item.nickName" :value="item.userId" v-for="(item,index) of userTreeList" :key="index" />
-				</el-select>
-				<!-- <div>当前负责人未关联管理员角色，请及时关联对应账号角色</div> -->
-			</el-form-item>
-<!--			<el-form-item prop="upgrade" label="是否跟随平台进行升级 : " v-if="orgNature=='0'">-->
-<!--				<el-switch v-model="formVal.upgrade"-->
-<!--					style="&#45;&#45;el-switch-on-color: #13ce66; &#45;&#45;el-switch-off-color: #ff4949" />-->
-<!--			</el-form-item>-->
-		</el-form>
-
-		<el-form-item>
-			<el-button type="primary" v-if="isAdd" @click="addElement" class=" ">添加</el-button>
-		</el-form-item>
-		<div class="_btns" v-if="type!='3'">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
-			<el-button @click="submitForm('formVal','0')" type="primary" class="">
-				保存</el-button>
-		</div>
-
-	</el-drawer>
+    <el-form-item>
+      <el-button type="primary" v-if="isAdd" @click="addElement" class=" "
+        >添加</el-button
+      >
+    </el-form-item>
+    <div class="_btns" v-if="type != '3'">
+      <el-button type="primary" @click="cancel('formVal')" class="cancel"
+        >取消</el-button
+      >
+      <el-button @click="submitForm('formVal', '0')" type="primary" class="">
+        保存</el-button
+      >
+    </div>
+  </el-drawer>
 </template>
 
 <script>
-	import {
-		getStorage
-	} from "@/utils/auth"
+import { getStorage } from "@/utils/auth";
 
-	import {
-		structure,
-		editStructure,
-		structureType,
-		addStructureType,
-		editStructureType,
-		delectStructureType
-	} from "@/api/system/structure";
+import {
+  structure,
+  editStructure,
+  structureType,
+  addStructureType,
+  editStructureType,
+  delectStructureType,
+} from "@/api/system/structure";
 
-	import {
-		validateOrgName,
-		validateOrgType,
-		validateOrgPeople,
-		validateOrganization
-	} from "@/utils/reg.js"
-	export default {
-		data() {
-			return {
-				isShow: false, //添加是否弹出
-				isAdd: true, //是否添加
-				isSchool: false, //是否显示升级按钮
-				orgNature: "",
-				isDisabled: false,
-				formVal: {
-					superiorsId: "",
-					SuperiorsId: "",
-					strName: "",
-					strType: "",
-					headUser: "",
-					upgrade: false,
-					EidtVal: [],
-					level:""
-				},
-				rules: {
-					SuperiorsId: [{
-						required: true,
-						validator: validateOrganization,
-						trigger: 'blur'
-					}],
-					strName: [{
-						required: true,
-						validator: validateOrgName,
-						trigger: 'blur'
-					}],
-					strType: [{
-						required: true,
-						validator: validateOrgType,
-						trigger: 'blur'
-					}],
-					
-				},
-			}
-		},
-		props: ["rightDrawer", "type", "userTreeList", "treeList", "row"],
-		methods: {
-			changeStr(e) {
-				// 获取选中的对象数据
-				this.formVal.level = this.findSelectedData(this.treeList, e).level;
-			},
-			findSelectedData(options, value) {
-				// 递归查找选中的数据
-				for (let option of options) {
-					if (option.strId === value[0]) {
-						if (option.children && value.length > 1) {
-							return this.findSelectedData(option.children, value.slice(1));
-						} else {
-							return option;
-						}
-					}
-				}
-				return null;
-			},
-			addElement() {
-				setTimeout(() => {
-					let data = {
-						typeName: "",
-						orgId: getStorage("orgId")
-					}
-					addStructureType(data).then(res => {
-						if (res.code == "200") this.getArchitecture()
-					})
+import {
+  validateOrgName,
+  validateOrgType,
+  validateOrgPeople,
+  validateOrganization,
+} from "@/utils/reg.js";
+export default {
+  data() {
+    return {
+      isShow: false, //添加是否弹出
+      isAdd: true, //是否添加
+      isSchool: false, //是否显示升级按钮
+      orgNature: "",
+      isDisabled: false,
+      formVal: {
+        superiorsId: "",
+        SuperiorsId: "",
+        strName: "",
+        strType: "",
+        headUser: "",
+        upgrade: false,
+        EidtVal: [],
+        level: "",
+      },
+      rules: {
+        SuperiorsId: [
+          {
+            required: true,
+            validator: validateOrganization,
+            trigger: "blur",
+          },
+        ],
+        strName: [
+          {
+            required: true,
+            validator: validateOrgName,
+            trigger: "blur",
+          },
+        ],
+        strType: [
+          {
+            required: true,
+            validator: validateOrgType,
+            trigger: "blur",
+          },
+        ],
+      },
+    };
+  },
+  props: ["rightDrawer", "type", "userTreeList", "treeList", "row"],
+  methods: {
+    changeStr(e) {
+      // 获取选中的对象数据
+      this.formVal.level = this.findSelectedData(this.treeList, e).level;
+    },
+    findSelectedData(options, value) {
+      // 递归查找选中的数据
+      for (let option of options) {
+        if (option.strId === value[0]) {
+          if (option.children && value.length > 1) {
+            return this.findSelectedData(option.children, value.slice(1));
+          } else {
+            return option;
+          }
+        }
+      }
+      return null;
+    },
+    addElement() {
+      setTimeout(() => {
+        let data = {
+          typeName: "",
+          orgId: getStorage("orgId"),
+        };
+        addStructureType(data).then((res) => {
+          if (res.code == "200") this.getArchitecture();
+        });
+      }, 500);
+    },
+    editType(val) {
+      setTimeout(() => {
+        let data = {
+          typeId: val.typeId,
+          orgId: getStorage("orgId"),
+          typeName: val.typeName,
+        };
+        editStructureType(data).then((res) => {
+          if (res.code == "200") this.getArchitecture();
+        });
+      }, 500);
+    },
+    delecElement(typeId) {
+      delectStructureType(typeId).then((res) => {
+        if (res.code == "200") this.getArchitecture();
+        setTimeout(() => {
+          if (this.formVal.EidtVal.length <= 20) {
+            this.isAdd = true;
+          }
+        }, 100);
+      });
+    },
+    openDrawer() {
+      console.log(this.userTreeList, "？？");
+      this.getArchitecture();
+      this.getRow(this.row);
+    },
+    beforeClose() {
+      if (this.type == "3") {
+        this.formVal.EidtVal.forEach((item) => {
+          if (item.typeName == null || item.typeName.trim().length == 0) {
+            this.delecElement(item.typeId);
+          }
+        });
+        setTimeout(() => {
+          this.$parent.getArchitecture();
+        }, 300);
+      }
+      this.$parent.rightDrawer = false;
+      this.$refs.formVal.resetFields();
+      this.isDisabled = false;
+    },
+    // 添加/编辑框
+    submitForm(formName) {
+      this.$refs[formName].validate((valid) => {
+        if (valid) {
+          if (this.formVal.upgrade == false) {
+            this.formVal.upgrade = "1";
+          } else {
+            this.formVal.upgrade = "0";
+          }
+          if (Array.isArray(this.formVal.SuperiorsId)) {
+            this.formVal.superiorsId =
+              this.formVal.SuperiorsId.slice(-1).join(",");
+          } else {
+            this.formVal.superiorsId = this.formVal.SuperiorsId;
+          }
+          this.formVal.level = parseInt(parseInt(this.formVal.level) + 1);
+          if (this.type == 0 || this.type == 2) {
+            structure(this.formVal).then((res) => {
+              if (res.code == "200") {
+                this.$message({
+                  message: "添加成功",
+                  type: "success",
+                });
+                this.$parent.rightDrawer = false;
+                this.$parent.getList();
+              }
+            });
+          } else if (this.type == "1") {
+            editStructure(this.formVal).then((res) => {
+              if (res.code == "200") {
+                this.$message({
+                  message: "编辑成功",
+                  type: "success",
+                });
+                this.$parent.rightDrawer = false;
+                this.$parent.getList();
+              }
+            });
+          } else {
+            this.$parent.rightDrawer = false;
+            this.$parent.getList();
+          }
+        }
+        setTimeout(() => {
+          this.$parent.getTree();
+        }, 500);
+      });
+    },
 
+    cancel(formName) {
+      this.$refs[formName].resetFields();
+      this.$parent.rightDrawer = false;
+      this.$parent.getList();
+    },
+    getRow(val) {
+      this.$nextTick(() => {
+        if (this.type == "3") {
+          if (
+            this.formVal.EidtVal.length == 20 ||
+            this.formVal.EidtVal.length > 20
+          ) {
+            this.isAdd = false;
+          } else {
+            this.isAdd = true;
+          }
+        } else {
+          this.formVal.orgId = getStorage("orgId");
+          // 0 添加 1编辑 2下级
+          if (val && this.type == "1") {
+            this.isDisabled = true;
+            this.formVal = JSON.parse(JSON.stringify(val));
+            if (this.formVal.upgrade && this.formVal.upgrade == "0") {
+              this.formVal.upgrade = true;
+            } else {
+              this.formVal.upgrade = false;
+            }
 
-				}, 500)
+            this.formVal.SuperiorsId = val.superiorsId;
+            this.getArchitecture();
+          } else if (val && this.type == "2") {
+            //添加下级
+            this.formVal.SuperiorsId = val.strId;
+            this.formVal.level = val.level;
+            this.isDisabled = true;
+          }
+          this.isAdd = false;
+        }
+      });
+    },
+    getArchitecture() {
+      //组织类型
+      let data = {
+        orgId: getStorage("orgId"),
+      };
+      structureType(data).then((res) => {
+        this.$nextTick(() => {
+          this.formVal.EidtVal = res.data;
 
-			},
-			editType(val) {
-				setTimeout(() => {
-					let data = {
-						typeId: val.typeId,
-            orgId: getStorage("orgId"),
-						typeName: val.typeName
-					}
-					editStructureType(data).then(res => {
-						if (res.code == "200") this.getArchitecture()
-					})
-				}, 500)
-			},
-			delecElement(typeId) {
+          if (this.formVal.EidtVal.length == 20) {
+            this.isAdd = false;
+            return false;
+          }
+        });
+      });
+    },
+  },
 
-				delectStructureType(typeId).then(res => {
-					if (res.code == "200") this.getArchitecture()
-					setTimeout(() => {
-						if (this.formVal.EidtVal.length <= 20) {
-							this.isAdd = true
-						}
-					}, 100)
-
-				})
-
-			},
-			openDrawer() {
-				console.log(this.userTreeList,"？？");
-				this.getArchitecture()
-				this.getRow(this.row)
-			},
-			beforeClose() {
-				if (this.type == "3") {
-					this.formVal.EidtVal.forEach(item => {
-						if (item.typeName == null || item.typeName.trim().length == 0) {
-							this.delecElement(item.typeId)
-						}
-					})
-					setTimeout(()=>{
-						this.$parent.getArchitecture()
-					},300)
-				}
-				this.$parent.rightDrawer = false
-				this.$refs.formVal.resetFields();
-				this.isDisabled = false
-			},
-			// 添加/编辑框
-			submitForm(formName) {
-				this.$refs[formName].validate((valid) => {
-					if (valid) {
-						if (this.formVal.upgrade == false) {
-							this.formVal.upgrade = "1"
-						} else {
-							this.formVal.upgrade = "0"
-						}
-						if (Array.isArray(this.formVal.SuperiorsId)) {
-							this.formVal.superiorsId = this.formVal.SuperiorsId.slice(-1).join(",")
-						} else {
-							this.formVal.superiorsId = this.formVal.SuperiorsId
-						}
-						this.formVal.level= parseInt(parseInt(this.formVal.level)+1)
-						if (this.type == 0 || this.type == 2) {
-
-							structure(this.formVal).then(res => {
-								if (res.code == "200") {
-									this.$message({
-										message: '添加成功',
-										type: 'success'
-									});
-									this.$parent.rightDrawer = false
-									this.$parent.getList()
-								}
-							})
-						} else if (this.type == "1") {
-
-							editStructure(this.formVal).then(res => {
-								if (res.code == "200") {
-									this.$message({
-										message: '编辑成功',
-										type: 'success'
-									});
-									this.$parent.rightDrawer = false
-									this.$parent.getList()
-								}
-							})
-						} else {
-							this.$parent.rightDrawer = false
-							this.$parent.getList()
-						}
-					}
-					setTimeout(() => {
-						this.$parent.getTree()
-					}, 500)
-				});
-
-			},
-
-			cancel(formName) {
-				this.$refs[formName].resetFields();
-				this.$parent.rightDrawer = false
-				this.$parent.getList()
-			},
-			getRow(val) {
-				this.$nextTick(() => {
-					if (this.type == '3') {
-						
-						if (this.formVal.EidtVal.length == 20 || this.formVal.EidtVal.length > 20) {
-							this.isAdd = false
-						}else{
-							this.isAdd = true
-						}
-					} else {
-						this.formVal.orgId = getStorage("orgId")
-						// 0 添加 1编辑 2下级 
-						if (val && this.type == "1") {
-							this.isDisabled = true
-							this.formVal = JSON.parse(JSON.stringify(val))
-							if (this.formVal.upgrade && this.formVal.upgrade == "0") {
-								this.formVal.upgrade = true
-							} else {
-								this.formVal.upgrade = false
-							}
-							
-							this.formVal.SuperiorsId = val.superiorsId
-							this.getArchitecture()
-						} else if (val && this.type == "2") { //添加下级
-							this.formVal.SuperiorsId = val.strId
-							this.formVal.level = val.level
-							this.isDisabled = true
-						}
-						this.isAdd = false
-					}
-
-				})
-
-			},
-			getArchitecture() {
-				//组织类型
-				let data = {
-					orgId: getStorage("orgId")
-				}
-				structureType(data).then(res => {
-					this.$nextTick(() => {
-						this.formVal.EidtVal = res.data
-						
-						
-						if (this.formVal.EidtVal.length == 20) {
-							this.isAdd = false
-							return false
-						}
-					})
-				})
-			}
-
-		},
-
-		watch: {
-			rightDrawer(val) {
-				this.isShow = val
-			},
-
-		},
-		mounted() {
-			
-
-			this.orgNature = getStorage("orgNature")
-		}
-	}
+  watch: {
+    rightDrawer(val) {
+      this.isShow = val;
+    },
+  },
+  mounted() {
+    this.orgNature = getStorage("orgNature");
+  },
+};
 </script>
 
 <style scoped>
-	/* --------添加弹出框--------------- */
-	._everyFormItem {
-		display: flex;
-	}
+/* --------添加弹出框--------------- */
+._everyFormItem {
+  display: flex;
+}
 
-	.cancel {
-		background-color: rgba(242, 242, 242, 1) !important;
-		color: #7F7F7F !important;
-		border: none;
-	}
+.cancel {
+  background-color: rgba(242, 242, 242, 1) !important;
+  color: #7f7f7f !important;
+  border: none;
+}
 
-	._addInputs {
-		align-items: center;
-	}
+._addInputs {
+  align-items: center;
+}
 
-	.m-l-input {
-		margin-left: 55px;
-	}
+.m-l-input {
+  margin-left: 55px;
+}
 
-	._input {
-		width: 250px;
-	}
+._input {
+  width: 250px;
+}
 
-	:deep(.asterisk-left) {
-		margin-top: 10px !important;
-		margin-right: 35px !important;
-	}
+:deep(.asterisk-left) {
+  margin-top: 10px !important;
+  margin-right: 35px !important;
+}
 
+._title {
+  color: #000;
+  font-weight: bolder;
+}
 
+._btn {
+  background-color: rgba(0, 191, 191, 1);
+  color: white;
+  width: 110px;
+  height: 40px;
+  border-radius: 8%;
+}
 
+._btns {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
 
-	._title {
-		color: #000;
-		font-weight: bolder;
-	}
+:deep(.el-tooltip__trigger) {
+  width: 250px !important;
+}
 
-	._btn {
-		background-color: rgba(0, 191, 191, 1);
-		color: white;
-		width: 110px;
-		height: 40px;
-		border-radius: 8%;
-	}
-
-	._btns {
-		margin-top: 20px;
-		display: flex;
-		justify-content: center;
-	}
-
-
-	:deep(.el-tooltip__trigger) {
-		width: 250px !important;
-	}
-
-	:deep(.el-input__wrapper) {
-		width: 250px;
-	}
+:deep(.el-input__wrapper) {
+  width: 250px;
+}
 </style>

@@ -1,283 +1,342 @@
 <template>
-	<div class="app-container">
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
-			label-width="68px">
-			<el-form-item prop="searchValue">
-				<el-input style="width: 260px" v-model="queryParams.searchValue" placeholder="请输入单位名称/超管账号/联系方式" class="_input" />
-			</el-form-item>
+  <div class="app-container">
+    <el-form
+      :model="queryParams"
+      ref="queryForm"
+      :inline="true"
+      class="_form"
+      v-show="showSearch"
+      label-width="68px"
+    >
+      <el-form-item prop="searchValue">
+        <el-input
+          style="width: 260px"
+          v-model="queryParams.searchValue"
+          placeholder="请输入单位名称/超管账号/联系方式"
+          class="_input"
+        />
+      </el-form-item>
 
-			<el-form-item>
-				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
-				<el-button icon="refresh" @click="reset">重置</el-button>
-			</el-form-item>
-		</el-form>
-		<el-row :gutter="10" class="mb8">
-			<el-col :span="1.5">
-				<el-button type="primary" plain @click="addClient(' ','0')">添加客户</el-button>
-			</el-col>
-			<el-col :span="1.5">
-				<el-button type="warning" plain @click="exportList">数据导出</el-button>
-			</el-col>
-			<el-col :span="1.5">
-				<el-button type="warning" plain @click="moveClient">客户迁移</el-button>
-			</el-col>
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
-		</el-row>
-		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
-				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-				<el-table-column prop="orgName" label="单位名称" show-overflow-tooltip />
-				<el-table-column prop="userName" label="超管账号" show-overflow-tooltip />
-				<el-table-column prop="nickName" label="联系人" show-overflow-tooltip />
-				<el-table-column prop="phonenumber" label="联系方式" show-overflow-tooltip />
-				<el-table-column prop="createBy" label="添加人" show-overflow-tooltip />
+      <el-form-item>
+        <el-button type="primary" icon="Search" @click="search">搜索</el-button>
+        <el-button icon="refresh" @click="reset">重置</el-button>
+      </el-form-item>
+    </el-form>
+    <el-row :gutter="10" class="mb8">
+      <el-col :span="1.5">
+        <el-button type="primary" plain @click="addClient(' ', '0')"
+          >添加客户</el-button
+        >
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="warning" plain @click="exportList">数据导出</el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="warning" plain @click="moveClient">客户迁移</el-button>
+      </el-col>
+      <right-toolbar
+        v-model:showSearch="showSearch"
+        @queryTable="getList"
+      ></right-toolbar>
+    </el-row>
+    <div>
+      <el-table
+        :data="tableData"
+        v-loading="loading"
+        style="width: 100%; margin-bottom: 20px"
+        row-key="orgId"
+        border
+        :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+        stripe
+      >
+        <el-table-column
+          prop="orgName"
+          label="单位名称"
+          show-overflow-tooltip
+        />
+        <el-table-column
+          prop="userName"
+          label="超管账号"
+          show-overflow-tooltip
+        />
+        <el-table-column prop="nickName" label="联系人" show-overflow-tooltip />
+        <el-table-column
+          prop="phonenumber"
+          label="联系方式"
+          show-overflow-tooltip
+        />
+        <el-table-column prop="createBy" label="添加人" show-overflow-tooltip />
 
-				<el-table-column prop="status" label="启用状态" show-overflow-tooltip>
-					<template #default="scope">
-						<div v-if="scope.row.status==0">
-							启用
-						</div>
-						<div v-else>
-							停用
-						</div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="createTime" label="创建时间" show-overflow-tooltip />
-				<el-table-column label="操作" width="300">
-					<template #default="scope">
+        <el-table-column prop="status" label="启用状态" show-overflow-tooltip>
+          <template #default="scope">
+            <div v-if="scope.row.status == 0">启用</div>
+            <div v-else>停用</div>
+          </template>
+        </el-table-column>
+        <el-table-column
+          prop="createTime"
+          label="创建时间"
+          show-overflow-tooltip
+        />
+        <el-table-column
+          prop="answeringMode"
+          label="接听方式"
+          show-overflow-tooltip
+        >
+          <template #default="scope">
+            <div v-if="scope.row.status == 0">心理专线</div>
+            <div v-else="scope.row.status == 1">虚拟通话</div>
+          </template>
+        </el-table-column>
+        <el-table-column label="操作" width="300">
+          <template #default="scope">
+            <el-button
+              size="small"
+              type="primary"
+              link
+              @click="goDetail(scope.row)"
+              >查看
+            </el-button>
+            <!-- v-hasPermi="['system:organizational:edit']" -->
+            <el-button
+              size="small"
+              type="primary"
+              link
+              @click="editClient(scope.row, '1')"
+              >编辑
+            </el-button>
+            <el-dropdown size="small">
+              <el-button size="small" type="primary" class="ellipsis" link
+                >• • •</el-button
+              >
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item
+                    v-if="scope.row.status == 1"
+                    @click="changeStatus('启用', scope.row, '0')"
+                    >启用
+                  </el-dropdown-item>
+                  <el-dropdown-item
+                    v-else
+                    @click="changeStatus('禁用', scope.row, '1')"
+                    >禁用</el-dropdown-item
+                  >
 
-						<el-button size="small" type="primary" link @click="goDetail(scope.row)">查看
-						</el-button>
-						<!-- v-hasPermi="['system:organizational:edit']" -->
-						<el-button size="small" type="primary" link @click="editClient(scope.row,'1')">编辑
-						</el-button>
-						<el-dropdown size="small">
-							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
-							<template #dropdown>
-								<el-dropdown-menu>
-									<el-dropdown-item v-if="scope.row.status==1"
-										@click="changeStatus('启用',scope.row,'0')">启用
-									</el-dropdown-item>
-									<el-dropdown-item v-else
-										@click="changeStatus('禁用',scope.row,'1')">禁用</el-dropdown-item>
-
-									<el-dropdown-item
-										@click="changeStatus('重置密码',scope.row,'3')">重置密码</el-dropdown-item>
-								</el-dropdown-menu>
-							</template>
-						</el-dropdown>
-					</template>
-
-
-				</el-table-column>
-			</el-table>
-			<pagination  :total="total" v-model:page="queryParams.pageNum"
-				v-model:limit="queryParams.pageSize" @pagination="getList" />
-		</div>
-	</div>
+                  <el-dropdown-item
+                    @click="changeStatus('重置密码', scope.row, '3')"
+                    >重置密码</el-dropdown-item
+                  >
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
+          </template>
+        </el-table-column>
+      </el-table>
+      <pagination
+        :total="total"
+        v-model:page="queryParams.pageNum"
+        v-model:limit="queryParams.pageSize"
+        @pagination="getList"
+      />
+    </div>
+  </div>
 </template>
 
 <script>
+import { getStorage, getTenantName, setStorage } from "@/utils/auth";
+import { getData, getDatabase } from "@/api/dictionaryTable";
 import {
-  getStorage,
-  getTenantName, setStorage
-} from "@/utils/auth"
-	import {
-		getData,
-		getDatabase
-	} from "@/api/dictionaryTable";
-	import {
-		getCustomer,
-		changeStatus,
-		resetPwd
-	} from "@/api/system/operation_customer";
+  getCustomer,
+  changeStatus,
+  resetPwd,
+} from "@/api/system/operation_customer";
 
-	export default {
-		data() {
-			return {
-				showSearch: true,
-				queryParams: {
-					pageNum: 1,
-					pageSize: 10,
-					searchValue: "",
-				}, //列表接口数据
-				tableData: [],
-				loading: true,
-				total: 0
-			};
-		},
+export default {
+  data() {
+    return {
+      showSearch: true,
+      queryParams: {
+        pageNum: 1,
+        pageSize: 10,
+        searchValue: "",
+      }, //列表接口数据
+      tableData: [],
+      loading: true,
+      total: 0,
+    };
+  },
 
-		methods: {
-			changeStatus(title, item, index) {
-				if (index == 1 || index == 0) {
-					this.$modal.confirm(`是否确认${title}选中单位？`).then(() => {
-							let data = {
-								status: index,
-								orgId: item.orgId,
-								userId: item.userId,
-								tenantName: getStorage("tenantName")
-							}
-							changeStatus(data).then(res => {
-								if (res.code == "200") {
-									this.$message({
-										message: `${title}成功`,
-										type: 'success'
-									});
-									this.getList();
-								}
-							})
-					}).catch(() => {});
-				} else {
-					this.$modal.confirm(`你确定要重置密码吗？重置后密码将修改为手机号后六位`).then(() => {
-							let data = {
-								password: item.phonenumber.substring(item.phonenumber.length - 6),
-								userId: item.userId,
-								tenantName: getStorage("tenantName")
-							}
-							resetPwd(data).then(res => {
-								if (res.code == "200") {
-									this.$message({
-										message: `${title}成功`,
-										type: 'success'
-									});
-									this.getList();
-								}
-							})
-					}).catch(() => {});
-				}
+  methods: {
+    changeStatus(title, item, index) {
+      if (index == 1 || index == 0) {
+        this.$modal
+          .confirm(`是否确认${title}选中单位？`)
+          .then(() => {
+            let data = {
+              status: index,
+              orgId: item.orgId,
+              userId: item.userId,
+              tenantName: getStorage("tenantName"),
+            };
+            changeStatus(data).then((res) => {
+              if (res.code == "200") {
+                this.$message({
+                  message: `${title}成功`,
+                  type: "success",
+                });
+                this.getList();
+              }
+            });
+          })
+          .catch(() => {});
+      } else {
+        this.$modal
+          .confirm(`你确定要重置密码吗？重置后密码将修改为手机号后六位`)
+          .then(() => {
+            let data = {
+              password: item.phonenumber.substring(item.phonenumber.length - 6),
+              userId: item.userId,
+              tenantName: getStorage("tenantName"),
+            };
+            resetPwd(data).then((res) => {
+              if (res.code == "200") {
+                this.$message({
+                  message: `${title}成功`,
+                  type: "success",
+                });
+                this.getList();
+              }
+            });
+          })
+          .catch(() => {});
+      }
+    },
+    search() {
+      this.getList();
+    },
+    reset() {
+      this.$refs.queryForm.resetFields();
+      this.getList();
+    },
 
-			},
-			search() {
+    addClient(row, type) {
+      this.$router.push({
+        path: "addOrganizational",
+      });
+    },
+    editClient(row) {
+      this.$router.push({
+        path: "editOrganizational",
+        query: {
+          detail: JSON.stringify(row),
+        },
+      });
+    },
+    moveClient() {
+      this.$router.push({
+        path: "newBuild_transfer",
+      });
+    },
+    goDetail(row) {
+      this.$router.push({
+        path: "organizationalDetail",
+        query: {
+          detail: JSON.stringify(row),
+        },
+      });
+    },
 
-				this.getList()
-			},
-			reset() {
-				this.$refs.queryForm.resetFields()
-				this.getList()
-			},
+    //点击导出
+    exportList() {
+      let d = new Date();
+      let str = "";
+      str += d.getFullYear() + "-"; //获取当前年份
+      str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+      str += d.getDate() + " ";
+      let data = {
+        orgId: getStorage("orgId"),
+      };
 
-			addClient(row, type) {
-				this.$router.push({
-					path: "addOrganizational",
-				});
-			},
-			editClient(row) {
-				this.$router.push({
-					path: "editOrganizational",
-					query: {
-						detail: JSON.stringify(row)
-					}
-				});
-			},
-			moveClient() {
-				this.$router.push({
-					path: "newBuild_transfer",
-				});
-			},
-			goDetail(row) {
-				this.$router.push({
-					path: "organizationalDetail",
-					query: {
-						detail: JSON.stringify(row)
-					}
-				});
-			},
+      this.download(
+        "system/organizational/export",
+        {},
+        `客户列表${str}.xlsx`
+      ).then((res) => {
+        console.log("成功");
+      });
+    },
 
-			//点击导出
-			exportList() {
-				let d = new Date()
-				let str = ""
-				str += d.getFullYear() + '-'; //获取当前年份
-				str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
-				str += d.getDate() + " ";
-				let data = {
-					orgId: getStorage("orgId")
-				}
+    getList() {
+      this.loading = true;
 
-				this.download("system/organizational/export", {
-
-				}, `客户列表${str}.xlsx`).then(res => {
-					console.log("成功");
-				})
-
-
-			},
-
-			getList() {
-				this.loading = true
-
-				getCustomer(this.queryParams).then(res => {
-					this.tableData = res.rows
-					this.total = res.total
-					setTimeout(() => {
-						this.loading = false
-					}, 800)
-				})
-			},
-		},
-		mounted() {
-			this.getList()
-
-		}
-	};
+      getCustomer(this.queryParams).then((res) => {
+        this.tableData = res.rows;
+        this.total = res.total;
+        setTimeout(() => {
+          this.loading = false;
+        }, 800);
+      });
+    },
+  },
+  mounted() {
+    this.getList();
+  },
+};
 </script>
-<style>
-
-</style>
+<style></style>
 <style scoped>
-	.ellipsis {
-		margin: 3px 0 0 12px;
+.ellipsis {
+  margin: 3px 0 0 12px;
+}
 
-	}
+._input {
+  width: 200px;
+}
 
-	._input {
-		width: 200px;
-	}
+.closeBtn {
+  width: 15px;
+  height: 15px;
+  line-height: 15px;
+  border: 1px solid #aaa;
+  border-radius: 50%;
+  margin-left: 8px;
+  cursor: pointer;
+  text-align: center;
+  font-size: 12px;
+}
 
-	.closeBtn {
-		width: 15px;
-		height: 15px;
-		line-height: 15px;
-		border: 1px solid #aaa;
-		border-radius: 50%;
-		margin-left: 8px;
-		cursor: pointer;
-		text-align: center;
-		font-size: 12px;
-	}
+.numColor {
+  color: #eb6100;
+}
 
-	.numColor {
-		color: #eb6100;
-	}
+.conditions {
+  width: 170px;
+  color: #aaaaaa;
+  margin-left: 20px;
+  height: 40px;
+  line-height: 40px;
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
 
-	.conditions {
-		width: 170px;
-		color: #AAAAAA;
-		margin-left: 20px;
-		height: 40px;
-		line-height: 40px;
-		display: flex;
-		align-items: center;
-		margin-top: 10px;
-	}
+:deep(.el-drawer__header) {
+  margin-bottom: 0px !important;
+}
 
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
+.btn_position {
+  position: absolute;
+  right: 4%;
+  margin-top: 10px;
+}
 
-	.btn_position {
-		position: absolute;
-		right: 4%;
-		margin-top: 10px;
-	}
+.el-form-item {
+  margin-bottom: 0px !important;
+  margin-top: 10px;
+  align-items: center;
+}
 
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 10px;
-		align-items: center;
-	}
-
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
+:deep(.el-form-item__content) {
+  margin-left: 0px !important;
+}
 </style>
