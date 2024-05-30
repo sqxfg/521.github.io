@@ -1,16 +1,59 @@
 <template>
   <div class="app-container">
+    <div class="top">
+      <div class="span"></div>
+      <div class="title">信息详情</div>
+    </div>
+    <div class="flex-box">
+      <div class="flex-item">
+        <span>单位名称：</span>
+        <span>{{ formVal.orgName }}</span>
+      </div>
+      <div class="flex-item">
+        <span>单位账号：</span>
+        <span>{{ formVal.userName }}</span>
+      </div>
+      <div class="flex-item">
+        <span>联系人姓名：</span>
+        <span>{{ formVal.nickName }}</span>
+      </div>
+      <div class="flex-item">
+        <span>设备名称：</span>
+        <span>{{ formVal.softwareBrandLabel }}</span>
+      </div>
+      <div class="flex-item">
+        <span>设备数量：</span>
+        <span>{{ formVal.equNum }}</span>
+      </div>
+      <div class="flex-item">
+        <span>单位关系：</span>
+        <span>{{ formVal.orgType }}</span>
+      </div>
+      <div class="flex-item">
+        <span>总时长：</span>
+        <span>{{ formVal.totalTime }}</span>
+      </div>
+      <div class="flex-item">
+        <span>使用分钟数：</span>
+        <span>{{ formVal.usedTime }}</span>
+      </div>
+      <div class="flex-item">
+        <span>剩余分钟数：</span>
+        <span>{{ formVal.balanceTime }}</span>
+      </div>
+    </div>
     <el-form
+      style="margin-top: 40px"
       :model="queryParams"
       ref="queryForm"
       :inline="true"
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="账号" prop="keyWord ">
+      <el-form-item label="" prop="nickCode">
         <el-input
-          v-model="queryParams.keyWord"
-          placeholder="请输入单位名称/单位账号"
+          v-model="queryParams.nickCode"
+          placeholder="请输入设备昵称/机器标识"
           clearable
           @keyup.enter.native="handleQuery"
         />
@@ -32,8 +75,13 @@
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
       <el-form-item style="float: right">
-        <el-button type="primary" icon="Plus" @click="handleQuery"
-          >充值</el-button
+        <el-button
+          type="warning"
+          plain
+          icon="Download"
+          @click="handleExport"
+          v-hasPermi="['monitor:job:export']"
+          >数据导出</el-button
         >
       </el-form-item>
     </el-form>
@@ -45,42 +93,17 @@
     >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" width="50" align="center" label="序号" />
-      <el-table-column label="单位名称" align="center" prop="orgName" />
-      <el-table-column label="单位账号" align="center" prop="userName" />
       <el-table-column
-        label="设备类型"
+        label="设备昵称"
         align="center"
         prop="softwareBrandLabel"
       />
-      <el-table-column label="单位关系" align="center" prop="orgType" />
-      <el-table-column label="设备数量" align="center" prop="equNum" />
-      <el-table-column label="剩余分钟数" align="center" prop="balanceTime" />
-      <el-table-column label="使用分钟数" align="center" prop="usedTime" />
-      <el-table-column label="总时长" align="center" prop="totalTime" />
-      <el-table-column
-        label="操作"
-        align="center"
-        class-name="small-padding fixed-width"
-      >
-        <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            @click="handleUpdate(scope.row, '1')"
-            v-hasPermi="['system:consultant:edit']"
-          >
-            查看</el-button
-          >
-          <el-button
-            link
-            type="primary"
-            @click="handleUpdate(scope.row, '2')"
-            v-hasPermi="['system:consultant:edit']"
-          >
-            配置</el-button
-          >
-        </template>
-      </el-table-column>
+      <el-table-column label="机器标识" align="center" prop="equipmentCode" />
+      <el-table-column label="通话开始时间" align="center" prop="startTime" />
+      <el-table-column label="通话结束时间" align="center" prop="endTime" />
+      <el-table-column label="通话时长" align="center" prop="callDuration" />
+      <el-table-column label="接听人" align="center" prop="answerPerson" />
+      <el-table-column label="通话文件" align="center" prop="fileUrl " />
     </el-table>
 
     <pagination
@@ -94,13 +117,14 @@
 </template>
 
 <script>
-import { callconfigurationList } from "@/api/system/callRecord";
+import { callRecordList } from "@/api/system/callRecord";
 import { getData } from "@/api/dictionaryTable";
 import { setStorage, getStorage } from "@/utils/auth";
 export default {
   name: "orgEquipmentCallRecord",
   data() {
     return {
+      formVal: {},
       // 显示搜索条件
       showSearch: true,
       // 总条数
@@ -111,8 +135,8 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
-        keyWord: "",
-        orgId: getStorage("orgId"),
+        nickCode: "",
+        // orgId: getStorage("orgId"),
         params: { beginTime: undefined, endTime: undefined }, //{beginTime:发布开始时间，endTime：发布结束时间}
       },
       // 表单参数
@@ -121,14 +145,29 @@ export default {
       rules: {},
     };
   },
-  created() {
+  mounted() {
     this.getList();
+    this.formVal = JSON.parse(this.$route.query.detail);
+    console.log(this.formVal, "this.formVal");
   },
   methods: {
+    /** 导出按钮操作 */
+    handleExport() {
+      this.queryParams.orgId = getStorage("orgId");
+      this.download(
+        "system/orgEquipmentCallRecord/export",
+        {
+          ...this.queryParams,
+        },
+        `org_equipment_call_record_${new Date().getTime()}.xlsx`
+      ).then((response) => {
+        console.log(response, "response");
+      });
+    },
     getList() {
       let that = this;
       that.loading = true;
-      callconfigurationList(that.queryParams).then((response) => {
+      callRecordList(that.queryParams).then((response) => {
         console.log(response, "response");
         that.callRecordList = response.rows;
         that.total = response.total;
@@ -166,7 +205,7 @@ export default {
     /** 重置按钮操作 */
     resetQuery() {
       this.queryParams = {
-        keyWord: "",
+        nickCode: "",
         params: { beginTime: undefined, endTime: undefined },
       };
       this.pickerVal = "";
@@ -182,3 +221,31 @@ export default {
   },
 };
 </script>
+<style scoped>
+.top {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  .span {
+    width: 10px;
+    height: 24px;
+    background-color: #00bfbf;
+  }
+  .title {
+    width: 280px;
+    margin-left: 10px;
+    font-size: 20px;
+  }
+}
+.flex-box {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  flex-wrap: wrap;
+  .flex-item {
+    width: 20%;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+}
+</style>

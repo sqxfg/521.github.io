@@ -53,7 +53,15 @@
         prop="softwareBrandLabel"
       />
       <el-table-column label="单位关系" align="center" prop="orgType" />
-      <el-table-column label="设备数量" align="center" prop="equNum" />
+      <el-table-column label="设备数量" align="center" prop="equNum">
+        <template #default="scope">
+          <span
+            style="color: #00bfbf; cursor: pointer"
+            @click="Equipment(scope.row)"
+            >{{ scope.row.equNum }}</span
+          >
+        </template>
+      </el-table-column>
       <el-table-column label="剩余分钟数" align="center" prop="balanceTime" />
       <el-table-column label="使用分钟数" align="center" prop="usedTime" />
       <el-table-column label="总时长" align="center" prop="totalTime" />
@@ -90,21 +98,32 @@
       v-model:limit.sync="queryParams.pageSize"
       @pagination="getList"
     />
+    <!-- 设备数量弹窗 -->
+    <el-dialog :title="title" v-model="open" width="800px" append-to-body>
+      <!-- 表格 带边框 -->
+      <el-table :data="equPopupList" border> </el-table>
+    </el-dialog>
   </div>
 </template>
 
 <script>
-import { callconfigurationList } from "@/api/system/callRecord";
+import {
+  callconfigurationList,
+  getequPopupList,
+} from "@/api/system/callRecord";
 import { getData } from "@/api/dictionaryTable";
 import { setStorage, getStorage } from "@/utils/auth";
 export default {
   name: "orgEquipmentCallRecord",
   data() {
     return {
+      open: false,
+      title: "设备分布",
       // 显示搜索条件
       showSearch: true,
       // 总条数
       total: 0,
+      equPopupList: [],
       callRecordList: [],
       pickerVal: "",
       // 查询参数
@@ -125,6 +144,17 @@ export default {
     this.getList();
   },
   methods: {
+    Equipment(row) {
+      console.log(row, "row");
+      let data = {
+        orgId: row.orgId,
+      };
+      getequPopupList(row.orgId).then((response) => {
+        console.log(response, "response");
+      });
+      //   打开弹窗
+      this.open = true;
+    },
     getList() {
       let that = this;
       that.loading = true;
@@ -149,13 +179,17 @@ export default {
       }
     },
     handleUpdate(row, type) {
-      this.$router.push({
-        path: "orgEquimentCallconfigurationDetail",
-        query: {
-          type: type,
-          detail: JSON.stringify(row),
-        },
-      });
+      if (type == 1) {
+        this.$router.push({
+          path: "orgEquimentCallconfigurationDetail",
+          query: {
+            type: type,
+            detail: JSON.stringify(row),
+          },
+        });
+      } else {
+        console.log(123);
+      }
     },
     /** 搜索按钮操作 */
     handleQuery() {

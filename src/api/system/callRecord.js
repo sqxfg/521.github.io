@@ -53,3 +53,12 @@ export function CallSetEdit(data) {
         data: data
     })
 }
+
+// 设备数量弹窗
+export function getequPopupList(orgId) {
+    return request({
+        url: '/system/orgEquipment/equPopupList/' + orgId,
+        method: 'get',
+        // params: query
+    })
+}
