@@ -229,16 +229,20 @@
 			roleId: getStorage("roleId"),
 			menuId: e.menuId
 		}
+		console.log(e,"??",getStorage("menuId"));
+		// e1b4f171ec8648ad827a23777d36d094
 		if (e.menuId == getStorage("menuId")) {
 			if (appStore.sidebar.opened) {
 				appStore.sidebar.opened = !appStore.sidebar.opened
 			}
 			return false
 		}
+		console.log("??zouma ");
 		if(e.name=="homePage"){
 			roleData.value.menuId='SY';
 			removeStorage("menuId")
 		}
+		console.log("??zouma 2");
 		usePermissionStore().getRoutersParamFun(roleData.value)
 		emit('firstFunClick', roleData.value);
 
