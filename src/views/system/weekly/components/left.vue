@@ -154,7 +154,7 @@
 				}
 				this.download("/testtask/summaryReport/export", {
 					...data
-				}, `班主任周报${str}.xlsx`).then(res => {
+				}, `负责人周报${str}.xlsx`).then(res => {
 					this.$refs.TABLE.clearSelection();
 				})
 			},

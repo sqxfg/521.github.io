@@ -97,7 +97,7 @@
 					pageNum: 1,
 					pageSize: 300,
 					orgId: getStorage("orgId"),
-					strId:strId
+					commissionerStr:strId
 				}
 			
 				getOrgVisitor(data).then(res => {
@@ -106,7 +106,8 @@
 							return item.visitorId!=this.formVal.userId
 						})
 					}
-					this.userList = res.rows
+					this.userList = this.userList?this.userList:res.rows
+					console.log(this.userList,"this.userList");
 				})
 			},
 			

@@ -1,12 +1,12 @@
 <template>
 
-	<div class="app-container">
+	<view class="app-container">
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="230px" :rules="rules">
 			<UniversalTitle :Title="'基本信息'"></UniversalTitle>
 			<el-form-item label="※周报编号 :" prop="code">
-				<div>
+				<view>
 					{{weekNumber}}
-				</div>
+				</view>
 				<el-select placeholder="请选择周报编号" v-model="queryParams.code" filterable
 					style="width: 100px; margin-left: 10px;">
 					<el-option :label="item" :value="item" v-for="(item,index) of 5" :key="index" />
@@ -15,11 +15,11 @@
 			
 			<UniversalTitle :Title="'周报内容'"></UniversalTitle>
 			<el-form-item prop="followStudent" label="特别关注对象 : ">
-				<div  class="_personList">
+				<view  class="_personList">
 					<el-tooltip class="item" effect="dark" :content="warnVisList.toString()" placement="top-start">
 						{{warnVisList.toString()}}
 					</el-tooltip>
-				</div>
+				</view>
 			</el-form-item>
 			<el-form-item prop="studentTrends" label="※本班级学生心理动向 : ">
 				<el-input v-model="queryParams.studentTrends" placeholder="请输入..." class="_textarea" maxlength="200"
@@ -42,12 +42,12 @@
 					type="textarea" />
 			</el-form-item>
 		</el-form>
-		<div class="_btns">
+		<view class="_btns">
 
 			<el-button type="primary" @click="cancel('queryForm')" class=" cancel">取消</el-button>
 			<el-button type="primary" @click="submitForm('queryForm')">保存</el-button>
-		</div>
-	</div>
+		</view>
+	</view>
 </template>
 
 <script>
@@ -180,7 +180,6 @@
 				this.queryParams.orgId = getStorage("orgId")
 				this.$refs[queryForm].validate((val) => {
 					if (val) {
-						
 						this.queryParams.reportCode = this.weekNumber + "-" + this.queryParams.code
 						this.queryParams.followStudent=this.warnVisList.join(",")
 						addSummaryReport(this.queryParams).then(res => {
