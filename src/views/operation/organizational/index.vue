@@ -84,8 +84,8 @@
           show-overflow-tooltip
         >
           <template #default="scope">
-            <div v-if="scope.row.status == 0">心理专线</div>
-            <div v-else="scope.row.status == 1">虚拟通话</div>
+            <div v-if="scope.row.answeringMode == 0">心理专线</div>
+            <div v-else="scope.row.answeringMode == 1">虚拟通话</div>
           </template>
         </el-table-column>
         <el-table-column label="操作" width="300">
