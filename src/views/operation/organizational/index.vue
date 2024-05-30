@@ -195,8 +195,7 @@ export default {
           .then(() => {
             let data = {
               password: item.phonenumber.substring(item.phonenumber.length - 6),
-              userId: item.userId,
-              tenantName: getStorage("tenantName"),
+              userId: item.userId
             };
             resetPwd(data).then((res) => {
               if (res.code == "200") {

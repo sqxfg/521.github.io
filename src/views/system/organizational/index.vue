@@ -196,7 +196,7 @@
                   >
                   <!-- v-hasPermi="['system:organizational:remove']" -->
                   <el-dropdown-item
-                    v-if="scope.row.status == 1"
+                    v-if="scope.row.status == 1 && scope.row.level !== '0'"
                     @click="delect(scope.row)"
                     >删除
                   </el-dropdown-item>
