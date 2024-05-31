@@ -71,3 +71,29 @@ export function getBoundList(query) {
         params: query
     })
 }
+
+// 查询心理专线虚拟电话接听人列表
+export function getcallerList(query) {
+    return request({
+        url: '/system/sysEquipmentCall/callerList',
+        method: 'get',
+        params: query
+    })
+}
+
+// 根据单位ID查询余额配置
+export function getBalanceInfo(orgId) {
+    return request({
+        url: '/system/orgEquimentCallconfiguration/getBalanceInfo/' + orgId,
+        method: 'get',
+    })
+}
+
+// 修改设备昵称
+export function orgEquipmentPut(data) {
+    return request({
+        url: '/system/orgEquipment',
+        method: 'put',
+        data: data
+    })
+}

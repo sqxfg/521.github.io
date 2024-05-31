@@ -32,9 +32,7 @@
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
       <el-form-item style="float: right">
-        <el-button type="primary" icon="Plus" @click="handleQuery"
-          >充值</el-button
-        >
+        <el-button type="primary" plain @click="handleQuery">充值</el-button>
       </el-form-item>
     </el-form>
 

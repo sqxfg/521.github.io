@@ -5,9 +5,90 @@
       <div class="title">通话配置</div>
     </div>
     <div class="flex-box">
-      <div class="flex-item">
-        <span>单位名称：</span>
-        <span>{{ formVal.orgName }}</span>
+      <div class="flex-item" v-for="(item, index) in BoundList" :key="index">
+        <el-icon size="100px"><Platform /></el-icon>
+        <div class="time">{{ item.createTime }}</div>
+        <div class="equipmentCode">{{ item.equipmentCode }}</div>
+        <div class="equipmentName">
+          <el-input
+            style="width: 230px"
+            v-model="item.equipmentName"
+            :disabled="item.disabled"
+          ></el-input>
+          <el-icon
+            v-show="item.disabled"
+            style="margin-left: 10px; cursor: pointer"
+            @click="changeDis(item)"
+            ><Edit
+          /></el-icon>
+          <!-- 保存图标 -->
+          <el-icon
+            v-show="!item.disabled"
+            style="margin-left: 10px; cursor: pointer"
+            @click="editName(item)"
+          >
+            <Select />
+          </el-icon>
+        </div>
+      </div>
+    </div>
+    <div class="top">
+      <div class="span"></div>
+      <div class="title">以下为单位绑定的接听老师</div>
+    </div>
+    <div class="flex-box">
+      <div
+        class="flex-item"
+        style="width: 25%"
+        v-for="(item, index) in callerList"
+        :key="index"
+      >
+        <div class="text">
+          <div class="t-title">通话终端号码 {{ index + 1 }}：</div>
+          <div style="margin-left: 20px">{{ item.phone }}</div>
+        </div>
+        <div class="text">
+          <div class="t-title">姓氏：</div>
+          <div style="margin-left: 20px">{{ item.lastName }}</div>
+        </div>
+        <div class="text">
+          <div class="t-title">名字：</div>
+          <div style="margin-left: 20px">{{ item.firstName }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="top">
+      <div class="span"></div>
+      <div class="title">余额配置</div>
+    </div>
+    <div class="flex-box">
+      <div
+        class="flex-item"
+        style="flex-direction: row; justify-content: space-around"
+      >
+        <div>使用分钟数</div>
+        <div>{{ BalanceInfo.usedTime }} 分钟</div>
+      </div>
+      <div
+        class="flex-item"
+        style="flex-direction: row; justify-content: space-around"
+      >
+        <div>剩余分钟数</div>
+        <div>{{ BalanceInfo.timeBalance }} 分钟</div>
+      </div>
+      <div
+        class="flex-item"
+        style="flex-direction: row; justify-content: space-around"
+      >
+        <div>总时长</div>
+        <div>{{ BalanceInfo.totalTime }} 分钟</div>
+      </div>
+      <div
+        class="flex-item"
+        style="flex-direction: row; justify-content: space-around"
+      >
+        <div>充值总金额</div>
+        <div>{{ BalanceInfo.TotalRecharge }} 元</div>
       </div>
     </div>
     <el-form
@@ -18,14 +99,6 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="" prop="nickCode">
-        <el-input
-          v-model="queryParams.nickCode"
-          placeholder="请输入设备昵称/机器标识"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
       <el-form-item prop="pickerVal">
         <el-date-picker
           @change="pickerChange"
@@ -43,17 +116,9 @@
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
       <el-form-item style="float: right">
-        <el-button
-          type="warning"
-          plain
-          icon="Download"
-          @click="handleExport"
-          v-hasPermi="['monitor:job:export']"
-          >数据导出</el-button
-        >
+        <el-button type="primary" plain @click="handleExport">充值</el-button>
       </el-form-item>
     </el-form>
-
     <el-table
       v-loading="loading"
       :data="callRecordList"
@@ -61,17 +126,27 @@
     >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" width="50" align="center" label="序号" />
+      <el-table-column label="充值时间" align="center" prop="createTime" />
       <el-table-column
-        label="设备昵称"
+        label="充值分钟数"
         align="center"
-        prop="softwareBrandLabel"
+        prop="rechargeMinutes"
       />
-      <el-table-column label="机器标识" align="center" prop="equipmentCode" />
-      <el-table-column label="通话开始时间" align="center" prop="startTime" />
-      <el-table-column label="通话结束时间" align="center" prop="endTime" />
-      <el-table-column label="通话时长" align="center" prop="callDuration" />
-      <el-table-column label="接听人" align="center" prop="answerPerson" />
-      <el-table-column label="通话文件" align="center" prop="fileUrl " />
+      <el-table-column label="操作帐号" align="center" prop="userName" />
+      <el-table-column label="充值类型" align="center" prop="rechargeType">
+        <template #default="scope">
+          <div v-if="scope.row.rechargeType == 0">赠送</div>
+          <div v-else-if="scope.row.rechargeType == 1">续费</div>
+          <div v-else>解绑退回</div>
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="充值金额（元）"
+        align="center"
+        prop="rechargeAmount"
+      />
+      <el-table-column label="充值人" align="center" prop="rechargePersonal" />
+      <el-table-column label="备注" align="center" prop="note" />
     </el-table>
 
     <pagination
@@ -85,7 +160,13 @@
 </template>
 
 <script>
-import { callRecordList, getBoundList } from "@/api/system/callRecord";
+import {
+  orgEquipmentPut,
+  getCallRechargeList,
+  getBoundList,
+  getcallerList,
+  getBalanceInfo,
+} from "@/api/system/callRecord";
 import { getData } from "@/api/dictionaryTable";
 import { setStorage, getStorage } from "@/utils/auth";
 export default {
@@ -93,6 +174,9 @@ export default {
   data() {
     return {
       formVal: {},
+      callerList: [],
+      BoundList: [],
+      BalanceInfo: {},
       // 显示搜索条件
       showSearch: true,
       // 总条数
@@ -103,7 +187,6 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
-        nickCode: "",
         // orgId: getStorage("orgId"),
         params: { beginTime: undefined, endTime: undefined }, //{beginTime:发布开始时间，endTime：发布结束时间}
       },
@@ -111,6 +194,7 @@ export default {
       form: {},
       // 表单校验
       rules: {},
+      orgId: "2a51fbe45380419889a7191ba6bc0422",
     };
   },
   mounted() {
@@ -118,9 +202,52 @@ export default {
     this.formVal = JSON.parse(this.$route.query.detail);
     console.log(this.formVal, "this.formVal");
     this.getBoundList();
+    this.getcallerList();
+    this.getBalanceInfo();
   },
   methods: {
-    getBoundList() {},
+    changeDis(item) {
+      item.disabled = !item.disabled;
+    },
+    editName(item) {
+      let data = {
+        id: item.id,
+        equipmentName: item.equipmentName,
+      };
+      orgEquipmentPut(data).then((response) => {
+        this.$message({
+          message: "修改成功",
+          type: "success",
+        });
+        item.disabled = true;
+      });
+    },
+    getBalanceInfo() {
+      const orgId = this.formVal.orgId;
+      getBalanceInfo(orgId).then((response) => {
+        this.BalanceInfo = response.data;
+      });
+    },
+    getcallerList() {
+      let data = {
+        orgId: this.formVal.orgId,
+      };
+      getcallerList(data).then((response) => {
+        this.callerList = response.rows;
+      });
+    },
+    getBoundList() {
+      let data = {
+        // orgId: this.formVal.orgId,
+        orgId: this.orgId,
+      };
+      getBoundList(data).then((response) => {
+        this.BoundList = response.rows;
+        this.BoundList.forEach((item) => {
+          item.disabled = true;
+        });
+      });
+    },
     /** 导出按钮操作 */
     handleExport() {
       this.queryParams.orgId = getStorage("orgId");
@@ -137,8 +264,7 @@ export default {
     getList() {
       let that = this;
       that.loading = true;
-      callRecordList(that.queryParams).then((response) => {
-        console.log(response, "response");
+      getCallRechargeList(that.queryParams).then((response) => {
         that.callRecordList = response.rows;
         that.total = response.total;
         that.loading = false;
@@ -175,7 +301,6 @@ export default {
     /** 重置按钮操作 */
     resetQuery() {
       this.queryParams = {
-        nickCode: "",
         params: { beginTime: undefined, endTime: undefined },
       };
       this.pickerVal = "";
@@ -216,6 +341,36 @@ export default {
     width: 20%;
     padding: 20px;
     margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    .time {
+      font-size: 14px;
+      color: #ccc;
+    }
+    .equipmentCode {
+      font-size: 14px;
+      color: #9f9c9c;
+      margin: 6px 0;
+    }
+    .text {
+      width: 100%;
+      display: flex;
+
+      .t-title {
+        width: 50%;
+        margin-bottom: 20px;
+        text-align: right;
+      }
+    }
+    .equipmentName {
+      display: flex;
+      align-items: center;
+    }
+    ::v-deep .el-input__inner {
+      text-align: center;
+    }
   }
 }
 </style>
