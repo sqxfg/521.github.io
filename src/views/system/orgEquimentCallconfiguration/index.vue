@@ -99,9 +99,29 @@
       @pagination="getList"
     />
     <!-- 设备数量弹窗 -->
-    <el-dialog :title="title" v-model="open" width="800px" append-to-body>
+    <el-dialog
+      :title="title"
+      v-model="open"
+      width="800px"
+      style="text-align: center"
+      append-to-body
+    >
       <!-- 表格 带边框 -->
-      <el-table :data="equPopupList" border> </el-table>
+      <el-table :data="equPopupList" border>
+        <el-table-column label="设备昵称" align="center" prop="equipmentName" />
+        <el-table-column
+          label="设备名称"
+          align="center"
+          prop="softwareBrandlabels"
+        />
+        <el-table-column label="机器标识" align="center" prop="equipmentCode" />
+        <el-table-column
+          label="识别码"
+          align="center"
+          prop="zFQY7FsaWOw4CZ8L"
+        />
+        <el-table-column label="绑定时间" align="center" prop="createTime" />
+      </el-table>
     </el-dialog>
   </div>
 </template>
@@ -138,6 +158,7 @@ export default {
       form: {},
       // 表单校验
       rules: {},
+      orgId: "2a51fbe45380419889a7191ba6bc0422",
     };
   },
   created() {
@@ -145,12 +166,11 @@ export default {
   },
   methods: {
     Equipment(row) {
-      console.log(row, "row");
       let data = {
         orgId: row.orgId,
       };
-      getequPopupList(row.orgId).then((response) => {
-        console.log(response, "response");
+      getequPopupList(this.orgId).then((response) => {
+        this.equPopupList = response.rows;
       });
       //   打开弹窗
       this.open = true;
@@ -159,7 +179,6 @@ export default {
       let that = this;
       that.loading = true;
       callconfigurationList(that.queryParams).then((response) => {
-        console.log(response, "response");
         that.callRecordList = response.rows;
         that.total = response.total;
         that.loading = false;
@@ -188,7 +207,13 @@ export default {
           },
         });
       } else {
-        console.log(123);
+        this.$router.push({
+          path: "orgEquimentCallconfigurationSet",
+          query: {
+            type: type,
+            detail: JSON.stringify(row),
+          },
+        });
       }
     },
     /** 搜索按钮操作 */

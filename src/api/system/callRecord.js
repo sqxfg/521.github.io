@@ -62,3 +62,12 @@ export function getequPopupList(orgId) {
         // params: query
     })
 }
+
+//查询单位和设备关联数据列表
+export function getBoundList(query) {
+    return request({
+        url: '/system/orgEquipment/getBoundList',
+        method: 'get',
+        params: query
+    })
+}
