@@ -30,9 +30,7 @@
 	
 </style>
 <style scoped>
-	:deep(.el-tabs__content){
-		height: 780px ;
-	}
+	
 	
 	
 </style>
