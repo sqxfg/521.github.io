@@ -5,7 +5,10 @@
 			<el-form-item prop="userName">
 				<el-input v-model="queryParams.userName" placeholder="请输入姓名" class="_input" />
 			</el-form-item>
-
+      <el-form-item>
+        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+        <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+      </el-form-item>
 		</el-form>
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
@@ -22,13 +25,13 @@
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="80" />
 				<el-table-column prop="userName" label="姓名" show-overflow-tooltip />
-				<el-table-column prop="createTime" label="添加时间" show-overflow-tooltip />
+        <el-table-column prop="memberNames" label="负责成员" show-overflow-tooltip width="400" />
 				<el-table-column prop="talkNum" label="谈话上报数量" show-overflow-tooltip />
 				<el-table-column prop="weeklyNum" label="周报上报数量" show-overflow-tooltip />
-
-				<el-table-column label="操作" width="300">
+        <el-table-column prop="createTime" label="添加时间" show-overflow-tooltip width="200" />
+				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="remove(scope.row.id)">
+						<el-button size="small" type="primary" link @click="remove(scope.row.userId)">
 							移除
 						</el-button>
 					</template>
@@ -69,14 +72,13 @@
 			addUser,
 		},
 		methods: {
-			search() {
-				
+      handleQuery() {
+        this.queryParams.pageNum = 1;
 				this.getList()
 			},
-			reset() {
-				this.$refs.queryForm.resetFields()
-				
-				this.getList()
+      resetQuery() {
+        this.$refs.queryForm.resetFields();
+        this.getList()
 			},
 			// 表格序号
 			indexMethod(index) {
@@ -86,9 +88,10 @@
 			addCommissioner() {
 				this.rightDrawer = true
 			},
-			remove(id) {
+			remove(userId) {
+        console.log(userId)
 				this.$modal.confirm('是否移除此心理委员？').then(function() {
-					return delCommissioner(id);
+					return delCommissioner(userId);
 				}).then(() => {
 					this.getList();
 					this.$modal.msgSuccess("移除成功");
