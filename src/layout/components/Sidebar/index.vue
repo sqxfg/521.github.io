@@ -106,7 +106,7 @@
 	// showLeader.value有时候拿不到缓存里的值 加一个异步操作可以
 	setTimeout(()=>{
 		showLeader.value=getMenuStatus('MenuStatus')
-		console.log(showLeader.value,getMenuStatus('MenuStatus'),"showLeader.value");
+		// console.log(showLeader.value,getMenuStatus('MenuStatus'),"showLeader.value");
 	},200)
 	watchEffect(() => {
 		if(!sidebarSo.value.opened){

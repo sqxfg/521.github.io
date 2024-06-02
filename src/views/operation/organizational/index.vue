@@ -49,7 +49,8 @@
         :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
         stripe
       >
-        <el-table-column prop="orgName" label="单位名称" show-overflow-tooltip/>
+        <el-table-column prop="orgId" label="单位ID" width="300" show-overflow-tooltip/>
+        <el-table-column prop="orgName" label="单位名称" width="200" show-overflow-tooltip/>
         <el-table-column prop="userName" label="超管账号" show-overflow-tooltip/>
         <el-table-column prop="nickName" label="联系人" show-overflow-tooltip />
         <el-table-column prop="phonenumber" label="联系方式" show-overflow-tooltip/>
@@ -246,7 +247,7 @@ export default {
 
     getList() {
       this.loading = true;
-
+      this.queryParams.level = '0';
       getCustomer(this.queryParams).then((res) => {
         this.tableData = res.rows;
         this.total = res.total;

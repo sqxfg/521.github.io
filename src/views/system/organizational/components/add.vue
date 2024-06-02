@@ -528,7 +528,7 @@ export default {
                 });
                 this.$refs.formVal.resetFields();
                 this.$parent.rightDrawer = false;
-                this.$parent.getList('1');
+                this.$parent.getList();
               }
             });
           }
