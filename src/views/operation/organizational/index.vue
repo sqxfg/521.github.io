@@ -49,40 +49,19 @@
         :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
         stripe
       >
-        <el-table-column
-          prop="orgName"
-          label="单位名称"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          prop="userName"
-          label="超管账号"
-          show-overflow-tooltip
-        />
+        <el-table-column prop="orgName" label="单位名称" show-overflow-tooltip/>
+        <el-table-column prop="userName" label="超管账号" show-overflow-tooltip/>
         <el-table-column prop="nickName" label="联系人" show-overflow-tooltip />
-        <el-table-column
-          prop="phonenumber"
-          label="联系方式"
-          show-overflow-tooltip
-        />
-        <el-table-column prop="createBy" label="添加人" show-overflow-tooltip />
-
+        <el-table-column prop="phonenumber" label="联系方式" show-overflow-tooltip/>
+        <el-table-column prop="contractPeriod" label="合同期限" show-overflow-tooltip />
         <el-table-column prop="status" label="启用状态" show-overflow-tooltip>
           <template #default="scope">
             <div v-if="scope.row.status == 0">启用</div>
             <div v-else>停用</div>
           </template>
         </el-table-column>
-        <el-table-column
-          prop="createTime"
-          label="创建时间"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          prop="answeringMode"
-          label="接听方式"
-          show-overflow-tooltip
-        >
+        <el-table-column prop="createTime" label="创建时间" show-overflow-tooltip/>
+        <el-table-column prop="answeringMode" label="接听方式" show-overflow-tooltip>
           <template #default="scope">
             <div v-if="scope.row.answeringMode == 0">心理专线</div>
             <div v-else="scope.row.answeringMode == 1">虚拟通话</div>

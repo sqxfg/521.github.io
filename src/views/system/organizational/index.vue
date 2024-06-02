@@ -107,29 +107,13 @@
         :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
         stripe
       >
-        <el-table-column
-          prop="orgName"
-          label="单位名称"
-          show-overflow-tooltip
-        />
+        <el-table-column prop="orgName" label="单位名称" show-overflow-tooltip/>
         <el-table-column prop="userName" label="用户名" show-overflow-tooltip />
-        <el-table-column
-          prop="phonenumber"
-          label="手机号"
-          show-overflow-tooltip
-        />
+        <el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip/>
         <el-table-column prop="nickName" label="姓名" show-overflow-tooltip />
-        <el-table-column
-          prop="areaRegion"
-          label="单位地址"
-          show-overflow-tooltip
-        />
-        <el-table-column prop="createBy" label="创建者" show-overflow-tooltip />
-        <el-table-column
-          prop="orgNature"
-          label="单位性质"
-          show-overflow-tooltip
-        >
+        <el-table-column prop="areaRegion" label="单位地址" show-overflow-tooltip/>
+        <el-table-column prop="contractPeriod" label="合同期限" show-overflow-tooltip />
+        <el-table-column prop="orgNature" label="单位性质" show-overflow-tooltip>
           <template #default="scope">
             <div v-for="(item, index) in natureList">
               <div v-if="item.dictValue == scope.row.orgNature">
@@ -144,11 +128,7 @@
             <div v-else>停用</div>
           </template>
         </el-table-column>
-        <el-table-column
-          prop="userNum"
-          label="单位人数"
-          show-overflow-tooltip
-        />
+        <el-table-column prop="userNum" label="单位人数" show-overflow-tooltip/>
         <el-table-column label="操作" width="300">
           <template #default="scope">
             <el-button

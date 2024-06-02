@@ -56,6 +56,7 @@
 					let visitorId=""
 					if(this.dialogData.isBatch){
 						let data={
+              tenantName: getStorage("tenantName"),
 							visitorIds:this.dialogData.visitorId.join(",")
 						}
 						changeStatusAll(data).then(res => {
@@ -72,6 +73,7 @@
 					}else{
 						visitorId=this.dialogData.visitorId
 						let data = {
+              tenantName: getStorage("tenantName"),
 							status: this.dialogData.status,
 							visitorId: visitorId
 						}
