@@ -1,4 +1,4 @@
-<!-- 物联数据--生物生理反馈训练系统 -->
+<!-- 物联数据--身心健康检测仪 -->
 
 <template>
     <div class="app-container">
@@ -10,11 +10,10 @@
     </div>
 </template>
 <script setup name="Tourist">
-import { ref, reactive, toRefs, watch, onMounted,provide } from "vue";
+import {  reactive, onMounted } from "vue";
 import evaluationReport from './components/evaluationReport'
 import testReport from './components/testReport'
-import {queryAllPage,physicalHealthPage  } from "@/api/lotData";
-import {ElMessage,} from 'element-plus'
+import {physicalHealthPage,testPhysicalHealthPage  } from "@/api/lotData";
 const data = reactive({
     deviceType:'身心健康检测仪',
     type:evaluationReport,
@@ -40,19 +39,12 @@ onMounted(()=>{
 })
 
 const handleChildEvent=(item)=>{
-    data.dataList.loading = false;
-    // ElMessage({
-	// 				message: '暂无数据',
-	// 				type: 'warning'
-	// 			})
-    // queryAllPage(item).then(res=>{
- 
-     
-    //         data.dataList.addform=res.data.records
-    //         data.dataList.total = res.data.total;
-    //         data.dataList.loading = false;
+    testPhysicalHealthPage(item).then(res=>{
+            data.dataList.addform=res.data.records
+            data.dataList.total = res.data.total;
+            data.dataList.loading = false;
       
-    // })
+    })
 }
 const handleChildEvents=(item)=>{
     physicalHealthPage(item).then(res=>{

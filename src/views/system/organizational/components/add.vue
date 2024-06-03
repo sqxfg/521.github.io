@@ -197,7 +197,6 @@ import {
   validateAddress,
   validateContracrDate, validateSelectRegular, validateInputRegular, validateNamePrefix, validateUserName,
 } from "@/utils/reg.js";
-import { getTenantName } from "@/utils/auth";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 import city from "@/assets/city/code.json";
 import {
@@ -465,9 +464,6 @@ export default {
         }
       });
       this.formVal.areaRegion = areaRegion.join("-");
-      getDatabase(value[0]).then((res) => {
-        this.formVal.tenantName = res.data.tenantName;
-      });
     },
     beforeClose() {
       this.$refs.formVal.resetFields();
@@ -528,7 +524,7 @@ export default {
                 });
                 this.$refs.formVal.resetFields();
                 this.$parent.rightDrawer = false;
-                this.$parent.getList('1');
+                this.$parent.getList();
               }
             });
           }
@@ -591,9 +587,6 @@ export default {
             this.stageVal = true;
           }
           this.formVal.ParentId = val.parentId;
-          getDatabase(this.formVal.areaCode.split("-")[0]).then((res) => {
-            this.formVal.tenantName = res.data.tenantName;
-          });
           this.isDisabled = true;
           this.isDisabled2 = true;
         } else if (val && this.type == "2") {

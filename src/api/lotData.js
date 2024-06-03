@@ -31,5 +31,70 @@ export const getPhysicalMentalHealthReport = (id) => {
   })
 }
 
+export const testPhysicalHealthPage = (data) => {
+  return request({
+    url: '/hardware/evaluation/pes-evaluation/testPhysicalHealthPage',
+    method: 'post',
+data
+  })
+}
 
+
+// 身心健康检测仪检测报告（除开舒尔特量表）
+export const webSelfData = (params) => {
+  return request({
+    url: '/testtask/taskReport/webSelfData',
+    method: 'get',
+    params
+  })
+}
+//身心健康检测仪检测报告（舒尔特）
+export const getPesShuerteReport = (id) => {
+  return request({
+    url: '/hardware/shuerteReport/getPesShuerteReport/'+id,
+    method: 'get',
+  })
+}
+
+export const testReportPage = (data) => {
+  return request({
+    url: '/hardware/evaluation/pes-evaluation/testReportPage',
+    method: 'post',
+    data
+  })
+}
+
+export const getReportList = (data) => {
+  return request({
+    url: '/hardware/emotrainReport/getReportList',
+    method: 'post',
+    data
+  })
+}
+
+
+export const getReportDetail = (params) => {
+  return request({
+    url: '/hardware/emotrainReport/getReportDetail',
+    method: 'get',
+    params
+  })
+}
+
+export const whoopReport = (data) => {
+  return request({
+    url: '/hardware/whoop/whoopReport',
+    method: 'post',
+    data
+  })
+}
+
+
+export const getMethodId = (id) => {
+  return request({
+    url: '/hardware/whoop/getMethodId?id='+id,
+    method: 'get',
+
+  })
+}
 

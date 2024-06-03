@@ -1,19 +1,21 @@
-<!-- 物联数据--身心健康检测仪 -->
+<!-- 物联数据--积极情绪训练系统 -->
 <template>
     <div class="app-container">
         <div class="titChange">
             <div  class="tit" :class="{enter:data.titleChange==0}"  @click="setData(0)">测评报告</div>
             <div  class="tit"  :class="{enter:data.titleChange==1}"   @click="setData(1)">检测报告</div>
         </div>
-<component :is="data.type"  :dataType="data.dataList" :testType="data.dataLists" :parentMethod="handleChildEvent" :parentMethods="handleChildEvents"  ></component>
+<component :is="data.type"  :dataType="data.dataList"  :deviceType="data.deviceType"  :testType="data.dataLists" :parentMethod="handleChildEvent" :parentMethods="handleChildEvents"  ></component>
     </div>
 </template>
 <script setup name="positiveemoTraining">
 import { ref, reactive, toRefs, watch, onMounted,provide } from "vue";
 import evaluationReport from './components/evaluationReport'
 import testReport from './components/testReport'
-import {queryAllPage  } from "@/api/lotData";
+import {testReportPage,queryAllPage,getReportList  } from "@/api/lotData";
+
 const data = reactive({
+    deviceType:'积极情绪训练系统',
     sousuo:0,
     type:evaluationReport,
     titleChange:0,
@@ -32,28 +34,30 @@ const data = reactive({
 
     // 查询参数
 });
-
+import useUserStore from '@/store/modules/user'
+	const userStore = useUserStore()
 onMounted(()=>{
-
+console.log(userStore.organInfo.orgId)
 })
 
 const handleChildEvent=(item)=>{
-    queryAllPage(item).then(res=>{
+    item.sourceType='3'
+    testReportPage(item).then(res=>{
         if(res.code==200){
-
-            data.dataList.addform.value=res.data.records
+            data.dataList.addform=res.data.records
             data.dataList.total = res.data.total;
             data.dataList.loading = false;
+            console.log(data.dataList)
         }
     
       
     })
 }
 const handleChildEvents=(item)=>{
-    queryAllPage(item).then(res=>{
+    item.orgId=userStore.organInfo.orgId
+    getReportList(item).then(res=>{
         if(res.code==200){
-     
-            data.dataLists.addform.value=res.data.records
+            data.dataLists.addform=res.data.records
             data.dataLists.total = res.data.total;
             data.dataLists.loading = false;
         }

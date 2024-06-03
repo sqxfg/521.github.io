@@ -170,7 +170,7 @@
             <el-option
               :label="item"
               :value="item"
-              v-for="(item, index) of quantityList"
+              v-for="(item, index) of quantityLevelList"
               :key="index"
             />
           </el-select>
@@ -396,7 +396,8 @@ export default {
       },
       modeList: [],
       natureList: "",
-      quantityList: ["3", "4", "5", "6", "7", "8", "9", "10", "100"],
+      quantityLevelList: ["3", "4", "5", "6", "7", "8"],
+      quantityList: ["3", "4", "5", "6", "7", "8", "9", "10", "15", "20", "25", "30", "40", "50", "60", "70", "80", "90", "100"],
       ruleList: "",
       orgNatureVal: false, //教育阶段是否展示
       stageVal: false,
@@ -598,9 +599,7 @@ export default {
         }
       });
       this.formVal.areaRegion = areaRegion.join("-");
-      getDatabase(value[0]).then((res) => {
-        this.formVal.tenantName = res.data.tenantName;
-      });
+      this.formVal.tenantName = getStorage("tenantName");
     },
 
     // 添加/编辑框

@@ -9,12 +9,20 @@
 				<el-descriptions-item label="单位性质:">
 					{{info.orgNature}}
 				</el-descriptions-item>
-				<el-descriptions-item label="教育阶段:" v-if="info.orgNature==0">
+				<el-descriptions-item label="教育阶段:" v-if="info.orgNature==='学校'">
 					{{info.stage}}
 				</el-descriptions-item> 
-				<el-descriptions-item label="教育学制:" v-if="info.orgNature==0">
+				<el-descriptions-item label="教育学制:" v-if="info.orgNature==='学校'">
 					{{info.educational}}
 				</el-descriptions-item>
+        <el-descriptions-item label="人员账号生成规则:">
+          <span v-for="item of ruleList">
+            <span v-if="info.specification === item.dictValue">{{item.dictLabel}}</span>
+          </span>
+        </el-descriptions-item>
+        <el-descriptions-item label="人员账号前缀:" v-if="info.specification === '0' || info.specification === '1' || info.specification === '5'">
+          {{ info.namePrefix }}
+        </el-descriptions-item>
 				<el-descriptions-item label="单位地址:">{{info.areaRegion}}</el-descriptions-item>
 				<el-descriptions-item label="详细地址:">{{info.areaAddress}}</el-descriptions-item>
 				<el-descriptions-item label="单位简介:">{{info.introduce}}</el-descriptions-item>
@@ -46,6 +54,7 @@
 	const educationalList = ref("")
 	const orgTree = ref("")
 	const natureList = ref([])
+  const ruleList = ref("")
 
 	const blockMargin = computed(() => {
 		const marginMap = {
@@ -62,9 +71,15 @@
 		let orgId = getStorage("orgId")
 		getOrganizationalDetail(orgId).then(res => {
 			info.value = res.data
-			getOrgTree(localStorage.getItem("orgId")).then(res => {
-				orgTree.value = res.data
-			})
+			// getOrgTree(localStorage.getItem("orgId")).then(res => {
+			// 	orgTree.value = res.data
+			// })
+
+      //
+      getData("num_rule").then((res) => {
+        ruleList.value = res.data;
+      });
+
 			//教育阶段
 			getData("org_stage").then(res => {
 				stageList.value = res.data
@@ -74,16 +89,16 @@
 					}
 				})
 			})
-			//学制
-			getData("org_educational").then(res => {
-				educationalList.value = res.data
-				educationalList.value.forEach(item => {
-					 
-					if (item.dictValue == info.value.educational) {
-						info.value.educational = item.dictLabel
-					}
-				})
-			})
+			// //学制
+			// getData("org_educational").then(res => {
+			// 	educationalList.value = res.data
+			// 	educationalList.value.forEach(item => {
+			//
+			// 		if (item.dictValue == info.value.educational) {
+			// 			info.value.educational = item.dictLabel
+			// 		}
+			// 	})
+			// })
 			getData("org_nature").then(res => {
 				natureList.value = res.data;
 				natureList.value.forEach(item => {

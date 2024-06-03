@@ -3,85 +3,234 @@
 
 		<div class="_content">
 			<div class="_top">
-				<div class="scaleTitle">
-					我的 的检测报告
-				</div>
-	
-			</div>
+        <div class="scaleTitle">{{ data.username }} 的检测报告</div>
+        <div class="titles">
+          <div class="scaleTit">
+			<span>年龄：{{ data.age }}</span>
+            <span v-if="data.dataDetail.sex == 0">性别：男</span>
+            <span v-else>性别：女</span>
+            <span>报告有效性：高</span>
+          </div>
+          <div class="scaleTit">
+            <span >检测时长：{{ data.dataDetail.measureDuration }}</span>
+            <span>检测时间：{{ data.dataDetail.createTime }}</span>
+          </div>
+          <div class="scaleTit">
+            <span>检测项目名称：积极情绪训练系统</span>
+          </div>
+        </div>
+      </div>
 			<div class="_body">
-				<div class="scaleName">
 
-                </div>
                 <div class="intriduce border">
 					<div class="topIcon">图形指标</div>
 					<div class="textStyle" >
-                  <!-- <echarts ref="newEcharts" :frequencyX="dataDetail.freq" :frequencyY="dataDetail.psd" :electroencephalogram="dataDetail.eeg" :histogramGraph="dataDetail.rrY"></echarts>
-					     
-                 -->
+                  <echarts  :frequencyX="data.dataDetail.freq" :frequencyY="data.dataDetail.psd" :electroencephalogram="data.dataDetail.eeg" :histogramGraph="data.dataDetail.rrY"></echarts>
                 </div> 
 				</div>  
                 <div class="intriduce border">
 					<div class="topIcon">心率血氧参数</div>
 					<div class="textStyle" >
-                        <el-table :data="tableData" style="width: 100%">
-                            <el-table-column prop="name" label="生理指标" />
-    <el-table-column prop="status" label="指标值"    />
-    <el-table-column prop="range" label="参考范围" />
-    <el-table-column prop="name" label="单位" />
-    <el-table-column prop="status" label="结论"    />
+                        <el-table :data="data.heartRate" style="width: 100%">
+							<el-table-column prop="label" label="生理指标" align="center"></el-table-column>
+                    <el-table-column prop="value" label="指标值" align="center">
+                        <template #default="scope">
+                            <div v-if="scope.row.label == '灌注指数(per)'">{{setTofixed(scope.row.value)}}</div>
+                            <div v-else>{{scope.row.value}}</div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="reference" label="参考范围" align="center"></el-table-column>
+                    <el-table-column prop="company" label="单位" align="center"></el-table-column>
+                    <el-table-column prop="value" label="结论" align="center">
+                        <template #default="scope">
+                            <div v-if="scope.row.label == '心率(hr)'">
+                                <div v-if="scope.row.value>100" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=50" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == '血氧(ox)'">
+                                <div v-if="scope.row.value>100" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=95" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == '灌注指数(per)'">
+                                <div v-if="scope.row.value>20" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=2" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                        </template>
+                    </el-table-column>
   </el-table>
 					</div>
 				</div>
                 <div class="intriduce border">
 					<div class="topIcon">时域指标分析</div>
 					<div class="textStyle" >
-                        <el-table :data="tableData" style="width: 100%">
-    <el-table-column prop="name" label="生理指标" />
-    <el-table-column prop="status" label="指标值"    />
-    <el-table-column prop="range" label="参考范围" />
-    <el-table-column prop="status" label="单位"    />
-    <el-table-column prop="range" label="结论" />
+                        <el-table :data="data.tableData" style="width: 100%">
+							<el-table-column prop="label" label="生理指标" align="center"></el-table-column>
+                    <el-table-column prop="value" label="指标值" align="center">
+                        <template  #default="scope">
+                            <div>{{setTofixed(scope.row.value)}}</div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="reference" label="参考范围" align="center"></el-table-column>
+                    <el-table-column prop="company" label="单位" align="center"></el-table-column>
+                    <el-table-column prop="address" label="结论" align="center">
+                        <template  #default="scope">
+                            <div v-if="scope.row.label == 'RRMean'">
+                                <div v-if="scope.row.value>1200" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=600" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == 'SDNN'">
+                                <div v-if="scope.row.value>65" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=25" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == 'rMSSD'">
+                                <div v-if="scope.row.value>50" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=15" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == 'pNN50'">
+                                <div v-if="scope.row.value>40" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=0" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-else>
+                                <div style="color:red">--</div>
+                            </div>
+                        </template>
+
+                    </el-table-column>
   </el-table>
 					</div>
 				</div>
                 <div class="intriduce border">
 					<div class="topIcon">频域指标分析</div>
 					<div class="textStyle" >
-                        <el-table :data="tableData" style="width: 100%">
-    <el-table-column prop="name" label="参数名称(单位)" />
-    <el-table-column prop="status" label="检测数值"    />
-    <el-table-column prop="range" label="参考范围" />
+                        <el-table :data="data.frequency" style="width: 100%">
+							<el-table-column prop="label" label="生理指标" align="center"></el-table-column>
+                    <el-table-column prop="value" label="指标值" align="center">
+                        <template  #default="scope">
+                            <div>{{setTofixed(scope.row.value)}}</div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="reference" label="参考范围" align="center"></el-table-column>
+                    <el-table-column prop="company" label="单位" align="center"></el-table-column>
+                    <el-table-column prop="address" label="结论" align="center">
+                        <template  #default="scope">
+                            <div v-if="scope.row.label == 'TP'">
+                                <div v-if="scope.row.value>100000" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=500" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == 'VLF'">
+                                <div v-if="scope.row.value>50000" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=50" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == 'LF'">
+                                <div v-if="scope.row.value>50000" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=20" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == 'HF'">
+                                <div v-if="scope.row.value>50000" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=20" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == 'LHHFr'">
+                                <div v-if="scope.row.value>1.5" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=0.4" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == 'LFNorm'">
+                                <div v-if="scope.row.value>70" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=30" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == 'HFNorm'">
+                                <div v-if="scope.row.value>70" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=30" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+
+                        </template>
+
+                    </el-table-column>
   </el-table>
 					</div>
 				</div>
                 <div class="intriduce border">
 					<div class="topIcon">精神压力分析</div>
 					<div class="textStyle" >
-                        <el-table :data="tableData" style="width: 100%">
-    <el-table-column prop="name" label="生理指标" />
-    <el-table-column prop="status" label="指标值"    />
-    <el-table-column prop="range" label="小" />
-    <el-table-column prop="name" label="正常" />
-    <el-table-column prop="status" label="大"    />
-    <el-table-column prop="range" label="结论" />
+                        <el-table :data="data.spirit" style="width: 100%">
+							<el-table-column prop="label" label="生理指标" align="center"></el-table-column>
+                    <el-table-column prop="value" label="指标值" align="center">
+                        <template  #default="scope">
+							<div>{{setTofixed(scope.row.value)}}</div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="small" label="小" align="center"></el-table-column>
+                    <el-table-column prop="normal" label="正常" align="center"></el-table-column>
+                    <el-table-column prop="large" label="大" align="center"></el-table-column>
+                    <el-table-column prop="value" label="结论" align="center">
+                        <template  #default="scope">
+                            <div v-if="scope.row.label == '身体压力'">
+                                <div v-if="scope.row.value>70" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=30" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == '精神压力'">
+                                <div v-if="scope.row.value>70" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=30" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                        </template>
+                    </el-table-column>
   </el-table>
   <div  style="margin:23px 0">
-  <el-table :data="tableData" style="width: 100%">
-    <el-table-column prop="name" label="生理指标" />
-    <el-table-column prop="status" label="指标值"    />
-    <el-table-column prop="range" label="弱" />
-    <el-table-column prop="name" label="正常" />
-    <el-table-column prop="status" label="强"    />
-    <el-table-column prop="range" label="结论" />
+  <el-table :data="data.compressive" style="width: 100%">
+	<el-table-column prop="label" label="生理指标" align="center"></el-table-column>
+                    <el-table-column prop="value" label="指标值" align="center">
+                        <template  #default="scope">
+							<div>{{setTofixed(scope.row.value)}}</div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="small" label="弱" align="center"></el-table-column>
+                    <el-table-column prop="normal" label="正常" align="center"></el-table-column>
+                    <el-table-column prop="large" label="强" align="center"></el-table-column>
+                    <el-table-column prop="value" label="结论" align="center">
+                        <template  #default="scope">
+                            <div v-if="scope.row.label == '抗压能力'">
+                                <div v-if="scope.row.value>70" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=30" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                        </template>
+                    </el-table-column>
   </el-table>
 </div>
-  <el-table :data="tableData" style="width: 100%">
-    <el-table-column prop="name" label="生理指标" />
-    <el-table-column prop="status" label="指标值"    />
-    <el-table-column prop="range" label="消极" />
-    <el-table-column prop="name" label="正常" />
-    <el-table-column prop="status" label="焦虑"    />
-    <el-table-column prop="range" label="结论" />
+  <el-table :data="data.mentality" style="width: 100%">
+    <el-table-column prop="label" label="生理指标" align="center"></el-table-column>
+                    <el-table-column prop="value" label="指标值" align="center">
+                        <template  #default="scope">
+							<div>{{setTofixed(scope.row.value)}}</div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="small" label="消极" align="center"></el-table-column>
+                    <el-table-column prop="normal" label="正常" align="center"></el-table-column>
+                    <el-table-column prop="large" label="焦虑" align="center"></el-table-column>
+                    <el-table-column prop="value" label="结论" align="center">
+                        <template  #default="scope">
+                            <div v-if="scope.row.label == '精神状态'">
+                                <div v-if="scope.row.value>7" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=3" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                        </template>
+                    </el-table-column>
   </el-table>
 
 
@@ -90,18 +239,46 @@
                 <div class="intriduce border">
 					<div class="topIcon">自主神经功能分析</div>
 					<div class="textStyle" >
-                        <el-table :data="tableData" style="width: 100%">
-    <el-table-column prop="name" label="生理指标" />
-    <el-table-column prop="status" label="指标值"    />
-    <el-table-column prop="range" label="差" />
-    <el-table-column prop="name" label="正常" />
-    <el-table-column prop="status" label="好"    />
-    <el-table-column prop="range" label="结论" />
+                        <el-table :data="data.autonomicNerve" style="width: 100%">
+							<el-table-column prop="label" label="生理指标" align="center"></el-table-column>
+                    <el-table-column prop="value" label="指标值" align="center">
+                        <template  #default="scope">
+							<div>{{setTofixed(scope.row.value)}}</div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="difference" label="差" align="center"></el-table-column>
+                    <el-table-column prop="normal" label="正常" align="center"></el-table-column>
+                    <el-table-column prop="good" label="好" align="center"></el-table-column>
+                    <el-table-column prop="value" label="结论" align="center">
+                        <template  #default="scope">
+                            <div v-if="scope.row.label == '平衡性'">
+                                <div v-if="scope.row.value>70" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=30" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == '活性'">
+                                <div v-if="scope.row.value>70" style="color:red">⬆</div>
+                                <div v-else-if="scope.row.value<=30" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                        </template>
+                    </el-table-column>
   </el-table>
   <div  style="margin-top: 23px;">
-    <el-table :data="tableData" style="width: 100%">
-    <el-table-column prop="name" label="生理指标" />
-    <el-table-column prop="status" label="指标值"    />
+    <el-table :data="data.physiology" style="width: 100%">
+		<el-table-column prop="label" label="生理指标" align="center"></el-table-column>
+                    <el-table-column prop="value" label="指标值" align="center">
+					<template  #default="scope">
+                            <div v-if="scope.row.label == '活性'">
+                                <div v-if="scope.row.value == 1">迷走神经兴奋</div>
+                                <div v-if="scope.row.value == 2">交感迷走神经均衡</div>
+                                <div v-if="scope.row.value == 4">交感神经兴奋</div>
+                            </div>
+                            <div v-else>
+                                {{scope.row.value}}
+                            </div>
+                        </template>
+                    </el-table-column>
   </el-table>
   </div>
 
@@ -110,17 +287,36 @@
                 <div class="intriduce border">
 					<div class="topIcon">心率血氧参数</div>
 					<div class="textStyle" >
-                        <el-table :data="tableData" style="width: 100%">
-    <el-table-column prop="name" label="生理指标" />
-    <el-table-column prop="status" label="指标值"    />
-    <el-table-column prop="range" label="参考范围" />
-    <el-table-column prop="status" label="结论"    />
+                        <el-table :data="data.Electroencephalogram" style="width: 100%">
+							<el-table-column prop="label" label="生理指标" align="center"></el-table-column>
+                    <el-table-column prop="value" label="指标值" align="center"></el-table-column>
+                    <el-table-column prop="range" label="参考范围" align="center"></el-table-column>
+                    <el-table-column prop="value" label="结论" align="center">
+						<template  #default="scope">
+                            <div v-if="scope.row.label == '专注度'">
+                                <div v-if="scope.row.value<=50" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == '放松度'">
+                                <div v-if="scope.row.value<=50" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == '脑疲劳度'">
+                                <div v-if="scope.row.value>50" style="color:red">⬆</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                            <div v-if="scope.row.label == '双脑平衡性'">
+                                <div v-if="scope.row.value<=50" style="color:#92E2C7">⬇</div>
+                                <div v-else style="color:red">--</div>
+                            </div>
+                        </template>
+                    </el-table-column>
   </el-table>
 					</div>
 				</div>
-                <div class="intriduce border">
+                <div class="intriduce border ">
 					<div class="topIcon">结论</div>
-					<div class="textStyle" >
+					<div class="textStyle" v-html="data.dataDetail.conclusion" >
 
 					</div>
 				</div>
@@ -130,7 +326,7 @@
 
 		</div>
 		<div class="_btns">
-			<el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button>
+			<!-- <el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button> -->
 			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
 		</div>
 		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
@@ -155,8 +351,13 @@
 </template>
 
 <script setup>
-import echarts from '../components/positiveEcharts.vue'
-import { reactive } from 'vue'
+	import {
+		
+		getStorage
+	} from '@/utils/auth'
+	import echarts from '../asEchars/positiveEcharts';
+	import { getReportDetail } from "@/api/lotData";
+import { getCurrentInstance, onMounted, reactive, watch } from 'vue'
 const tableData = [
   {
     range: '脉搏频率（次/分）',
@@ -179,20 +380,306 @@ const tableData = [
     status: '60-120（次/分）',
   },
 ]
- const dataDetail=reactive(
-    {
-    gradeTired:'',
-    gradeStabilization:'',
-    indexTired:'',
-    scaleList:[
-        {status:0,name:'优秀'},
-        {status:20,name:'良好'},
-        {status:40,name:'一般'},
-        {status:60,name:'较差'},
-        {status:80,name:'差'},
-    ],
- }
- )
+const data=reactive({
+	username:'',
+	Electroencephalogram:[
+                    {
+                        label:'专注度',
+                        value:undefined,
+                        range:'>50'
+                    },
+                    {
+                        label:'放松度',
+                        value:undefined,
+                        range:'>50'
+                    },
+                    {
+                        label:'脑疲劳度',
+                        value:undefined,
+                        range:'<50'
+                    },
+                    {
+                        label:'双脑平衡性',
+                        value:undefined,
+                        range:'>50'
+                    },
+                ],
+                physiology:[
+                    {
+                        label:'生理指标',
+                        value:undefined
+                    },
+                    {
+                        label:'交感兴奋度',
+                        value:undefined
+                    },
+                    {
+                        label:'活性',
+                        value:undefined
+                    },
+                ],
+                autonomicNerve:[
+                    {
+                        label:'平衡性',
+                        value:undefined,
+                        difference:'0-30',
+                        normal:'31-70',
+                        good:'71-100',
+                        company:'bmp',
+                    },
+                    {
+                        label:'活性',
+                        value:undefined,
+                        difference:'0-30',
+                        normal:'31-70',
+                        good:'71-100',
+                        company:'bmp',
+                    },
+                ],
+                mentality:[
+                    {
+                        label:'精神状态',
+                        value:undefined,
+                        small:'0-30',
+                        normal:'31-70',
+                        large:'71-100',
+                        company:'bmp',
+                    },
+                ],
+                compressive:[
+                    {
+                        label:'抗压能力',
+                        value:undefined,
+                        small:'0-30',
+                        normal:'31-70',
+                        large:'71-100',
+                        company:'bmp',
+                    },
+                ],
+                spirit:[
+                    {
+                        label:'身体压力',
+                        value:undefined,
+                        small:'0-30',
+                        normal:'31-70',
+                        large:'71-100',
+                        company:'bmp',
+                    },
+                    {
+                        label:'精神压力',
+                        value:undefined,
+                        small:'0-30',
+                        normal:'31-70',
+                        large:'71-100',
+                        company:'bmp',
+                    },
+                ],
+                heartRate:[
+                    {
+                        label:'心率(hr)',
+                        value:undefined,
+                        reference:'50-100',
+                        company:'bmp',
+                    },
+                    {
+                        label:'血氧(ox)',
+                        value:undefined,
+                        reference:'95-100',
+                        company:'%',
+                        // conclusion:''
+                    },
+                    {
+                        label:'灌注指数(per)',
+                        value:undefined,
+                        reference:'2-20',
+                        company:'%',
+                        // conclusion:''
+                    },
+                ],
+                tableData: [
+                    {
+                        label:'RRMean',
+                        value:undefined,
+                        reference:'600-1200',
+                        company:'ms',
+                        // conclusion:''
+                    },
+                    {
+                        label:'SDNN',
+                        value:undefined,
+                        reference:'25-65',
+                        company:'ms',
+                        // conclusion:''
+                    },
+                    {
+                        label:'rMSSD',
+                        value:undefined,
+                        reference:'15-50',
+                        company:'ms',
+                        // conclusion:''
+                    },
+                    {
+                        label:'NN50',
+                        value:undefined,
+                        reference:'--',
+                        company:'个',
+                        // conclusion:''
+                    },
+                    {
+                        label:'pNN50',
+                        value:undefined,
+                        reference:'0-40',
+                        company:'%',
+                        // conclusion:''
+                    },
+                    {
+                        label:'SDSD',
+                        value:undefined,
+                        reference:'--',
+                        company:'ms',
+                        // conclusion:''
+                    },{
+                        label:'CV',
+                        value:undefined,
+                        reference:'--',
+                        company:'无',
+                        // conclusion:''
+                    },
+                    {
+                        label:'DRR',
+                        value:undefined,
+                        reference:'--',
+                        company:'ms',
+                        // conclusion:''
+                    },
+                ],
+				age:0,
+                frequency:[
+                    {
+                        label:'TP',
+                        value:undefined,
+                        reference:'500-100000',
+                        company:'ms^2',
+                    },
+                    {
+                        label:'VLF',
+                        value:undefined,
+                        reference:'50-50000',
+                        company:'ms^2',
+                    },
+                    {
+                        label:'LF',
+                        value:undefined,
+                        reference:'20-50000',
+                        company:'ms2',
+                    },
+                    {
+                        label:'HF',
+                        value:undefined,
+                        reference:'50-50000',
+                        company:'ms^2',
+                    },
+                    {
+                        label:'LHHFr',
+                        value:undefined,
+                        reference:'0.4-1.5',
+                        company:'无',
+                    },
+                    {
+                        label:'LFNorm',
+                        value:undefined,
+                        reference:'30-70',
+                        company:'%',
+                    },
+                    {
+                        label:'HFNorm',
+                        value:undefined,
+                        reference:'30-70',
+                        company:'%',
+                    },
+                ],
+	dataDetail:{
+
+	},
+ })
+const { proxy } =getCurrentInstance()
+onMounted(()=>{
+
+	getReport()
+})
+
+const setTofixed=(item)=>{
+	return Number(item).toFixed(2)
+}
+const	back=()=> {
+				data.$router.go(-1)
+			}
+
+const getReport=()=>{
+	let list={
+		tenantName:getStorage("tenantName"),  
+		id:proxy.$route.query.reportId
+	}
+	getReportDetail(list).then(res=>{
+		if(res.code=='200'){
+			data.dataDetail=res.data
+			data.dataDetail.conclusion=res.data.conclusion.replace(/\n/g, '<br>')
+			data.heartRate[0].value = res.data.hr
+                    data.heartRate[1].value = res.data.ox
+                    data.heartRate[2].value = res.data.per
+                    data.age =new Date().getFullYear() - res.data.userVO.birthday.substring(0,4)
+                    data.tableData[0].value = res.data.rrmean
+                    data.tableData[1].value = res.data.sdnn
+                    data.tableData[2].value = res.data.rmssd
+                    data.tableData[3].value = res.data.nn50
+                    data.tableData[4].value = res.data.pnn50
+                    data.tableData[5].value = res.data.sdsd
+                    data.tableData[6].value = res.data.cv
+                    data.tableData[7].value = res.data.drr
+                    data.frequency[0].value = res.data.tp
+                    data.frequency[1].value = res.data.vlf
+                    data.frequency[2].value = res.data.lf
+                    data.frequency[3].value = res.data.hf
+                    data.frequency[4].value = res.data.lfhf
+                    data.frequency[5].value = res.data.lfnorm
+                    data.frequency[6].value = res.data.hfnorm
+                    data.spirit[0].value = res.data.bfs
+                    data.spirit[1].value = res.data.bps
+                    data.compressive[0].value = res.data.brpa
+                    data.mentality[0].value = res.data.ems
+                    data.autonomicNerve[0].value = res.data.balance
+                    data.autonomicNerve[1].value = res.data.activityV
+                    data.physiology[0].value = res.data.balance
+                    data.physiology[1].value = res.data.sympathetic
+                    data.physiology[2].value = res.data.ansState
+                    data.Electroencephalogram[0].value = res.data.attension
+                    data.Electroencephalogram[1].value = res.data.relax
+                    data.Electroencephalogram[2].value = res.data.brainFatigure
+                    data.Electroencephalogram[3].value = res.data.brainBallance
+                    data.conclusion = res.data.conclusion.replace(/\n/g,"<br />")
+                    data.dataDetail=res.data 
+					data.username=res.data.userVO.username
+					data.dataDetail.createTime =formatDate(new Date(data.dataDetail.createTime)) ;
+					console.log( data.dataDetail.userVO.username)
+		}
+	})
+}
+const formatDate = (time) => {
+  const date = new Date(time)
+  const year = date.getFullYear()
+  const mm = date.getMonth() + 1
+  const month = mm < 10 ? `0${mm}` : mm
+  const d = date.getDate()
+  const day = d < 10 ? `0${d}` : d
+  const h = date.getHours()
+  const hour = h < 10 ? `0${h}` : h
+  const m = date.getMinutes()
+  const minute = mm < 10 ? `0${mm}` : mm
+  const s = date.getSeconds()
+  const second = s < 10 ? `0${s}` : s
+  return `${year}-${month}-${day} ${hour}:${minute}:${second}`
+}
+ 
 </script>
 
 <style lang="scss" scoped>
@@ -352,7 +839,13 @@ const tableData = [
 		display: flex;
 		justify-content: space-between;
 	}
-
+	.titles{
+	border: 1px dashed #fff;
+	margin-top: 10px;
+	width: 583px;
+	padding: 13px;
+  border-radius: 5px;
+  }
 	.icon {
 		width: 12px;
 		height: 12px;
@@ -433,6 +926,7 @@ const tableData = [
 		background-color: #fff;
 		height: 94vh;
 		overflow-y: auto;
+	padding-bottom: 30px;
 	}
 
 	.allContent {
@@ -495,5 +989,14 @@ const tableData = [
 }
 .w10{
     width:10%
+}
+.scaleTit{
+	  margin-top: 15px;
+ width: 90%;
+ display: flex;
+ font-size: 14px;
+span{
+ margin-right: 20px;
+}
 }
 </style>

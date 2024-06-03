@@ -1,5 +1,5 @@
 <template>
-	<div class="allContent">
+	<div class="allContent"  v-loading="data.Loading">
 
 		<div class="_content">
 			<div class="_top">
@@ -182,9 +182,9 @@
 
 		</div>
 		<!-- <div class="_btns">
-			<el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button>
+			<el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button>-->
 			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
-		</div> -->
+		<!-- </div>  -->
 		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
 			<span>请选择报告类型</span>
 			<div>
@@ -208,7 +208,7 @@
 
 <script setup>
     import { getCurrentInstance, reactive } from 'vue';
-import echarts from '../components/echarts'
+import echarts from '../asEchars/echarts'
     import {queryReportDetail} from '@/api/lotData'
     const encycontent='心率是指每分钟心搏次数，正常人在安静、清醒的情况下心率范围为60-100次/分。心动过缓可见于健康青年人、运动员及睡眠状态。其他原因心动过缓包括颅内疾患、严重缺氧、低温、甲状腺功能减退以及某些减低心率的药物等。心动过速也可分为生理性、病理性两种。生理性的心动过速可见于健康人吸烟、饮茶、饮酒，体力劳动及情绪激动时。病理性心动过速可见发热、甲状腺功能亢进、贫血、疼痛、心衰、休克、某些药物应用等。无症状的心动过速或心动过缓一般无需治疗，但若有心慌、胸闷、气短等不适症状者，建议及时就诊。'
 const tableData = [
@@ -234,6 +234,7 @@ const tableData = [
   },
 ]
  const data=reactive({
+	Loading:true,
     dataDetail:{},
  })
  const {proxy} =getCurrentInstance()
@@ -241,11 +242,14 @@ onMounted(()=>{
 let id= proxy.$route.query.did
 setData(id)
  })
+ const	back=()=> {
+				this.$router.go(-1)
+			}
  const setData=(id)=>{
     queryReportDetail(id).then(res=>{
         if(res.data){
            data.dataDetail=res.data
-          
+          data.Loading=false
                     // data.dataDetail.userSex=res.data.userSex
        
         }

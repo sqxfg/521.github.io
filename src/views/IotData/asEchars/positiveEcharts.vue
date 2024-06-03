@@ -62,13 +62,29 @@ const props = defineProps({
 	     default: null
 	   },
 	});
+    let mychartss=echarts
+onBeforeUnmount(()=>{
+    mychartss.dispose
+})
+     watch(()=>props.frequencyX,(newValue,oldValue)=>{
+        Scatterline(props.frequencyX,props.frequencyY)
+        console.log(newValue)
+
+},{deep:true})
+watch(()=>props.electroencephalogram,(newValue,oldValue)=>{
+    Balanceline(props.electroencephalogram)
+},{deep:true})
+watch(()=>props.histogramGraph,(newValue,oldValue)=>{
+
+    drawLine(props.histogramGraph)
+
+     
+},{deep:true})
+
 onMounted(()=>{
                 for (let index = 0; index <= 2500; index++) {
                 numList.push(index)
             }
-            drawLine(props.histogramGraph)
-            Scatterline(props.frequencyX,props.frequencyY)
-            Balanceline(props.electroencephalogram)
 })
        const drawLine=(data)=>{
             

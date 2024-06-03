@@ -69,7 +69,7 @@ onBeforeUnmount(()=>{
 })
      watch(()=>props.balanceGraph,(newValue,oldValue)=>{
    Balanceline(newValue)
-
+console.log(newValue)
 },{deep:true})
 watch(()=>props.scatterGraph,(newValue,oldValue)=>{
        Scatterline(newValue)
@@ -84,7 +84,6 @@ watch(()=>props.histogramGraph,(newValue,oldValue)=>{
 
 
   const  drawLine=(data)=>{
-            
                 let myChart = echarts.init(document.getElementById('myChart'))
                 // 直方图
                 myChart.setOption({
