@@ -135,7 +135,7 @@
         </el-row>
       </div>
       <el-form-item style="float: right">
-        <el-button @click="addDomain">Add domain</el-button>
+        <el-button @click="addDomain">添加多角色</el-button>
       </el-form-item>
       <el-form-item prop="attendantId" label="坐席工号 : " v-if="isAttendantId">
         <el-input
@@ -489,6 +489,7 @@ export default {
   mounted() {
     let data = {
       orgId: getStorage("orgId"),
+      status: '0'
     };
     getStructure(data).then((res) => {
       this.tableData = res.data;
