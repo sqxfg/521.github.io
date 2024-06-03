@@ -1,11 +1,22 @@
 <template>
   <div class="app-container">
+    <!-- 超级管理员和系统管理员用-->
+    <el-form :model="adminParams" ref="adminQueryForm" :inline="true" class="_form" v-show="adminUserFlag" label-width="68px">
+      <el-form-item prop="orgId">
+        <el-input v-model="adminParams.orgId" placeholder="请参照客户页面输入单位ID" class="_input"/>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" icon="Search" @click="adminSearch">搜索</el-button>
+        <el-button icon="refresh" @click="adminReset">重置</el-button>
+      </el-form-item>
+    </el-form>
+    <!-- 超级管理员和系统管理员用-->
     <el-form
       :model="queryParams"
       ref="queryForm"
       :inline="true"
       class="_form"
-      v-show="showSearch"
+      v-show="showSearch && !adminUserFlag"
       label-width="68px"
     >
       <el-form-item prop="ancestors">
@@ -107,29 +118,13 @@
         :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
         stripe
       >
-        <el-table-column
-          prop="orgName"
-          label="单位名称"
-          show-overflow-tooltip
-        />
+        <el-table-column prop="orgName" label="单位名称" width="200" show-overflow-tooltip/>
         <el-table-column prop="userName" label="用户名" show-overflow-tooltip />
-        <el-table-column
-          prop="phonenumber"
-          label="手机号"
-          show-overflow-tooltip
-        />
+        <el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip/>
         <el-table-column prop="nickName" label="姓名" show-overflow-tooltip />
-        <el-table-column
-          prop="areaRegion"
-          label="单位地址"
-          show-overflow-tooltip
-        />
-        <el-table-column prop="createBy" label="创建者" show-overflow-tooltip />
-        <el-table-column
-          prop="orgNature"
-          label="单位性质"
-          show-overflow-tooltip
-        >
+        <el-table-column prop="areaRegion" label="单位地址" show-overflow-tooltip/>
+        <el-table-column prop="contractPeriod" label="合同期限" width="200" show-overflow-tooltip />
+        <el-table-column prop="orgNature" label="单位性质" show-overflow-tooltip>
           <template #default="scope">
             <div v-for="(item, index) in natureList">
               <div v-if="item.dictValue == scope.row.orgNature">
@@ -144,12 +139,8 @@
             <div v-else>停用</div>
           </template>
         </el-table-column>
-        <el-table-column
-          prop="userNum"
-          label="单位人数"
-          show-overflow-tooltip
-        />
-        <el-table-column label="操作" width="300">
+        <el-table-column prop="userNum" label="单位人数" show-overflow-tooltip/>
+        <el-table-column label="操作" width="200">
           <template #default="scope">
             <el-button
               size="small"
@@ -196,7 +187,7 @@
                   >
                   <!-- v-hasPermi="['system:organizational:remove']" -->
                   <el-dropdown-item
-                    v-if="scope.row.status == 1"
+                    v-if="scope.row.status == 1 && scope.row.level !== '0'"
                     @click="delect(scope.row)"
                     >删除
                   </el-dropdown-item>
@@ -250,8 +241,13 @@ export default {
     return {
       childrenNum: 0,
       showMove: false,
+      adminUserFlag: false,
       options: city,
       showSearch: true,
+      // 系统管理员用
+      adminParams: {
+        orgId: ""
+      },
       queryParams: {
         ancestors: "",
         orgNature: "",
@@ -307,14 +303,15 @@ export default {
     },
     reset() {
       this.$refs.queryForm.resetFields();
-      if (this.$route.query.orgId) {
-        this.queryParams.ancestors = this.$route.query.orgId;
-      } else {
-        this.queryParams.ancestors =
-          localStorage.getItem("orgId") == "100"
-            ? ""
-            : localStorage.getItem("orgId");
-      }
+      this.queryParams.areaRegion = "";
+      this.getList();
+    },
+    adminSearch() {
+      this.getList();
+    },
+    adminReset() {
+      this.$refs.adminQueryForm.resetFields();
+      this.queryParams.ancestors = '';
       this.queryParams.areaRegion = "";
       this.getList();
     },
@@ -430,18 +427,31 @@ export default {
       });
       this.queryParams.areaRegion = areaRegion.join("-");
     },
-    getList(addFlag) {
+    getList() {
       this.loading = true;
-      // 如果是从添加处理完成后回调的场合,重新获取全部单位明细
-      if (addFlag ==='1') {
-        this.queryParams.ancestors = getStorage("orgId");
+      // 指定客户的时候
+      if (this.adminParams.orgId !== '') {
+        this.queryParams.ancestors = this.adminParams.orgId;
+        this.nowOrgId = this.adminParams.orgId;
+      } else {
+        if (this.queryParams.ancestors === '') {
+          this.queryParams.ancestors = getStorage("orgId");
+        }
+        this.nowOrgId = getStorage("orgId");
       }
+
+      getRootOrgDetail(this.nowOrgId).then((res) => {
+        this.subordinateLevel = res.data.rootOrg.subordinateLevel;
+        this.subordinateNum = res.data.rootOrg.subordinateNum;
+        this.childrenNum = res.data.childrenNum;
+        this.level = res.data.org.level;
+      });
+
       // 获取页面列表明细
       getOrganizational(
         this.addDateRange(this.queryParams, this.queryParams.dateRange)
       ).then((res) => {
         this.tableData = res.data;
-        this.childrenNum = this.getSubordinateNum(this.tableData) - 1 > this.childrenNum ? (this.getSubordinateNum(this.tableData) - 1) : this.childrenNum;
         setTimeout(() => {
           this.loading = false;
         }, 800);
@@ -451,7 +461,7 @@ export default {
       if (this.subordinateLevel > 0) {
         this.parentQueryParams.subordinateLevel = this.subordinateLevel;
       }
-      this.parentQueryParams.ancestors = getStorage("orgId");
+      this.parentQueryParams.ancestors = this.nowOrgId;
       // 不包括禁用的单位
       this.parentQueryParams.status = '0';
       getOrganizationalParent(
@@ -466,36 +476,26 @@ export default {
         }, 800);
       });
     },
-    getSubordinateNum(data) {
-      let num = 0;
-      data.forEach((item) => {
-        if (item.children) {
-          num += this.getSubordinateNum(item.children);
-        }
-        num++;
-      });
-      return num;
-    },
+    // getSubordinateNum(data) {
+    //   let num = 0;
+    //   data.forEach((item) => {
+    //     if (item.children) {
+    //       num += this.getSubordinateNum(item.children);
+    //     }
+    //     num++;
+    //   });
+    //   return num;
+    // },
   },
 
   mounted() {
-    if (this.$route.query.orgId) {
-      this.queryParams.ancestors = this.$route.query.orgId;
-    } else {
-      this.queryParams.ancestors =
-        localStorage.getItem("orgId") == "100"
-          ? ""
-          : localStorage.getItem("orgId");
+    // 超级管理员、系统管理员
+    if ("01" === getStorage("userType") || "11" === getStorage("userType")) {
+      this.adminUserFlag = true;
     }
-    this.nowOrgId = getStorage("orgId");
-    getRootOrgDetail(this.nowOrgId).then((res) => {
-      this.subordinateLevel = res.data.rootOrg.subordinateLevel;
-      this.subordinateNum = res.data.rootOrg.subordinateNum;
-      this.level = res.data.org.level;
-      setTimeout((re) => {
-        this.getList();
-      }, 100);
-    });
+
+    this.getList();
+
     this.tenantName = getTenantName();
     getData("org_nature").then((res) => {
       this.natureList = res.data;

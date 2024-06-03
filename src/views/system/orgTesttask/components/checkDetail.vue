@@ -73,7 +73,22 @@
 
 		methods: {
 			exportList(){
+				let d = new Date();
+				let str = "";
+				str += d.getFullYear() + "-"; //获取当前年份
+				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+				str += d.getDate() + " ";
 				
+				let data = {
+					taskId: this.tableData[0].taskId,
+				}
+				this.download(
+					"testtask/testtask/exportTestResult", {
+						...data
+					}, `选项统计列表${str}.xlsx`
+				).then(res => {
+					console.log(res, "res");
+				})
 			},
 			open(){
 				this.getList()

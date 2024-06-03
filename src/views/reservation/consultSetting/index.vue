@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-15 14:16:48
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-22 14:48:55
+ * @LastEditTime: 2024-05-29 17:18:23
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\consultSetting\index.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -229,9 +229,6 @@ const getSetting = () =>{
     .line::before{
         content:'';
         border:2px solid #3794FE;
-        border-left:2.5px solid #3794FE;
-        border-top: 0px;
-        border-bottom: 0px;
         margin-right: 8px;
         border-radius:10px ;
     }

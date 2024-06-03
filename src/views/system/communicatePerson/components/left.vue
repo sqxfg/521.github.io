@@ -45,6 +45,7 @@
 					width="100" />
 				<el-table-column prop="visName" label="谈话对象" show-overflow-tooltip />
 				<el-table-column prop="createTime" label="上报时间" show-overflow-tooltip />
+				<el-table-column prop="createTime" label="上报人" show-overflow-tooltip />
 				<el-table-column prop="communicateDate" label="谈话时间" show-overflow-tooltip />
 				<el-table-column prop="mentalityStatus" label="学生心理状态" show-overflow-tooltip>
 					<!-- （0正常1异常） -->
@@ -60,10 +61,15 @@
 						<div v-html="scope.row.communicateText"></div>
 					</template>
 				</el-table-column>
+				<el-table-column prop="communicateText" label="审核状态" show-overflow-tooltip />
+				<el-table-column prop="communicateText" label="审核人" show-overflow-tooltip />
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
 							查看
+						</el-button>
+						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
+							确认
 						</el-button>
 					</template>
 				</el-table-column>

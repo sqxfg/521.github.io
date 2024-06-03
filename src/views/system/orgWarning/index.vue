@@ -1,16 +1,14 @@
 <template>
 	<div class="app-container" style="position: relative;">
-		<el-tabs v-model="activeName"  @tab-click="tab_click">
+		<el-tabs v-model="activeName"  >
 			<el-tab-pane label="团体测评预警" name="0" >
 				<team></team>
 			</el-tab-pane>
 			<el-tab-pane label="个体测评预警" name="1">
 				<middle></middle>
-
 			</el-tab-pane>
 			<el-tab-pane label="综合预警" name="2">
 				<right></right>
-
 			</el-tab-pane>
 		</el-tabs>
 	</div>
@@ -33,10 +31,6 @@
 			right
 		},
 		methods: {
-			tab_click(e) {
-				// 0 团体 1个体
-				console.log("?", e.props.name);
-			},
 			
 
 		}
@@ -46,9 +40,6 @@
 
 </style>
 <style scoped>
-	:deep(.el-tabs__content) {
-		height: 780px;
-	}
 
 	
 </style>

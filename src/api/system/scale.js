@@ -1,5 +1,15 @@
 import request from '@/utils/request'
 
+
+// 机构端量表管理左列表
+export function orgListScale_left(query) {
+  return request({
+    url: '/system/scale/listOrg',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询机构心理量表管理列表
 export function orgListScale(query) {
   return request({

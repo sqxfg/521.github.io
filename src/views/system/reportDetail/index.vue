@@ -8,7 +8,7 @@
 			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 				label-width="68px">
 				<el-form-item prop="searchValue">
-					<el-input v-model="queryParams.searchValue"  placeholder="请输入账号/姓名" />
+					<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" />
 				</el-form-item>
 				<el-form-item prop="scaleName">
 					<el-input v-model="queryParams.scaleName" placeholder="请输入量表名称" />
@@ -18,7 +18,7 @@
 						<el-option v-for="item in sexList" :label="item.dictLabel" :value="item.dictValue" />
 					</el-select>
 				</el-form-item>
-			<!-- 	<el-form-item prop="valid">
+				<!-- 	<el-form-item prop="valid">
 					<el-select placeholder="请选择效度" v-model="queryParams.valid" style="width: 130px;">
 						<el-option  label="有效" value="0" />
 						<el-option  label="无效" value="1" />
@@ -54,10 +54,10 @@
 						</el-button>
 						<template #dropdown>
 							<el-dropdown-menu>
-								<el-dropdown-item>导出报告</el-dropdown-item>
-								<el-dropdown-item>导出列表</el-dropdown-item>
-								<el-dropdown-item>导出原始数据</el-dropdown-item>
-								<el-dropdown-item>导出选项统计</el-dropdown-item>
+								<el-dropdown-item @click="exportView('0')">导出报告</el-dropdown-item>
+								<el-dropdown-item @click="exportView('1')">导出列表</el-dropdown-item>
+								<el-dropdown-item @click="exportView('2')">导出原始数据</el-dropdown-item>
+								<el-dropdown-item @click="exportView('3')">导出选项统计</el-dropdown-item>
 							</el-dropdown-menu>
 						</template>
 					</el-dropdown>
@@ -108,28 +108,30 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="valid" label="测评效度" show-overflow-tooltip >
+				<el-table-column prop="valid" label="测评效度" show-overflow-tooltip>
 					<template #default="scope">
 						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
 							<div v-if="item.valid=='0'">
-								有效
-							</div>
-							<div v-else-if="item.valid=='1'">
 								无效
 							</div>
+							<div v-else-if="item.valid=='1'">
+								有效
+							</div>
 						</div>
-						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
+						<div class="border_t spanRowView"
+							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
 							暂无
 						</div>
-						</template>
-					</el-table-column>
+					</template>
+				</el-table-column>
 				<el-table-column prop="updateTime" label="测评完成时间" show-overflow-tooltip>
 					<template #default="scope">
 						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
 							{{item.createTime}}
 
 						</div>
-						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
+						<div class="border_t spanRowView"
+							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
 							暂无
 						</div>
 					</template>
@@ -139,7 +141,8 @@
 						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">{{item.testTime}}秒
 
 						</div>
-						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
+						<div class="border_t spanRowView"
+							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
 							暂无
 						</div>
 					</template>
@@ -160,29 +163,32 @@
 							<div v-else-if="item.warnLevel==3">
 								重度
 							</div>
-							
+
 						</div>
-						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
+						<div class="border_t spanRowView"
+							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
 							暂无
 						</div>
 
 					</template>
 				</el-table-column>
-				<el-table-column prop="warnFactor" label="预警因子" >
+				<el-table-column prop="warnFactor" label="预警因子">
 					<template #default="scope">
 						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
-							<el-tooltip class="item" effect="dark" :content="item.factorName.toString()" placement="top-start">
+							<el-tooltip class="item" effect="dark" :content="item.factorName.toString()"
+								placement="top-start">
 								{{item.factorName.toString()}}
 							</el-tooltip>
 						</div>
-						<div class="border_t spanRowView" v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
+						<div class="border_t spanRowView"
+							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
 							暂无
 						</div>
 					</template>
 				</el-table-column>
 				<el-table-column label="操作" width="120">
 					<template #default="scope">
-						
+
 						<div class="border_t spanRowView" v-for="(item,index) of scope.row.orgTaskReportList">
 							<el-button size="small" type="primary" link @click="lookReport(scope.row,index)">
 								报告详情
@@ -190,18 +196,19 @@
 						</div>
 						<div class="border_t spanRowView"
 							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
-							<el-button size="small" type="primary" link disabled >
+							<el-button size="small" type="primary" link disabled>
 								报告详情
 							</el-button>
 						</div>
 					</template>
 				</el-table-column>
 			</el-table>
-			<pagination  :total="total" v-model:page="queryParams.pageNum"
-				v-model:limit="queryParams.pageSize" @pagination="getList" />
+			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+				@pagination="getList" />
 		</div>
-		<repairTest :showRepairTest="showRepairTest" :validNum="validNum" :unfinishedNum="unfinishedNum" :taskId="queryParams.taskId"></repairTest>
-		
+		<repairTest :showRepairTest="showRepairTest" :validNum="validNum" :unfinishedNum="unfinishedNum"
+			:taskId="queryParams.taskId"></repairTest>
+
 	</div>
 </template>
 
@@ -212,7 +219,7 @@
 	} from "@/utils/auth"
 	import {
 		taskTesterList,
-		
+
 	} from "@/api/system/orgTesttask";
 	import {
 		getData,
@@ -231,11 +238,11 @@
 					visName: "",
 					scaleName: "",
 					sex: "",
-					valid:"",
+					valid: "",
 					status: "",
 					strName: "",
 					searchValue: "",
-					strId:""
+					strId: ""
 				}, //列表接口数据
 				treeData: [],
 				loading: false,
@@ -247,28 +254,65 @@
 				taskTesterListData: [],
 				sexList: [],
 				isDisabled: true,
-				validNum: "",//无效人员
-				unfinishedNum: "",//未完成人员
+				validNum: "", //无效人员
+				unfinishedNum: "", //未完成人员
 			}
 		},
 		components: {
 			repairTest,
 		},
 		methods: {
-			lookReport(row,index) {
-				let scaleId=row.orgTaskReportList[index].scaleId
+			exportView(e) {
+				if (e == '2') {
+					let d = new Date();
+					let str = "";
+					str += d.getFullYear() + "-"; //获取当前年份
+					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+					str += d.getDate() + " ";
+
+					let data = {
+						taskId: this.queryParams.taskId,
+					}
+
+					this.download(
+						"testtask/testtask/exportRowData", {
+							...data
+						}, `原始数据列表${str}.xlsx`
+					).then(res => {
+						console.log(res, "res");
+					})
+				} else if (e == '3') {
+					let d = new Date();
+					let str = "";
+					str += d.getFullYear() + "-"; //获取当前年份
+					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+					str += d.getDate() + " ";
+					let data = {
+						taskId: this.queryParams.taskId,
+					}
+					this.download(
+						"testtask/testtask/exportTestResult", {
+							...data
+						}, `选项统计列表${str}.xlsx`
+					).then(res => {
+						console.log(res, "res");
+					})
+				}
+			},
+			lookReport(row, index) {
+				let scaleId = row.orgTaskReportList[index].scaleId
 				this.$router.push({
 					path: "individualReport",
 					query: {
 						taskId: row.taskId,
 						visitorId: row.visId,
 						scaleId: scaleId,
-						templateId:row.orgTesttask.templateId
+						templateId: row.orgTesttask.templateId
 					}
 				})
 			},
-			clickTree(e,item,index) {
-				console.log(e,item,index,"??");
+			clickTree(e, item, index) {
+				console.log(e, item, index, "??");
 				this.queryParams.strId = e.strId
 				this.getList()
 			},
@@ -310,7 +354,7 @@
 					this.tableCheckedVal.push(p)
 				})
 			},
-			
+
 			// 表格序号
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
@@ -329,7 +373,7 @@
 				})
 			},
 			getTreeList() {
-				this.queryParams.orgId=getStorage('orgId')
+				this.queryParams.orgId = getStorage('orgId')
 				getStructure(this.queryParams).then(res => {
 					this.treeData = res.data
 
@@ -341,10 +385,10 @@
 				this.$router.go(-1)
 			},
 			reset() {
-				
+
 				this.$refs.queryForm.resetFields()
-				this.queryParams.strName=""
-				this.queryParams.strId=""
+				this.queryParams.strName = ""
+				this.queryParams.strId = ""
 				this.getList()
 			},
 			search() {
@@ -355,11 +399,11 @@
 				this.queryParams.taskId = this.$route.query.taskId
 				taskTesterList(this.queryParams).then(res => {
 					this.taskTesterListData = res.rows
-					this.total= res.total
-					
-					console.log(this.$route.query.repairState,"this.$route.query.repairState");
+					this.total = res.total
+
+					console.log(this.$route.query.repairState, "this.$route.query.repairState");
 					if (this.taskTesterListData.length > 0 && this.taskTesterListData[0].orgTesttask.taskStatus ==
-						"4"&&this.$route.query.repairState=='0') {
+						"4" && this.$route.query.repairState == '0') {
 						this.isDisabled = false
 					}
 					//无效人员数量
@@ -405,13 +449,14 @@
 	}
 </script>
 <style scoped>
-	.spanRowView{
+	.spanRowView {
 		width: 100%;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		padding: 10px 0;
 	}
+
 	.border_t {
 		border-bottom: 1px solid #ebeef5;
 	}

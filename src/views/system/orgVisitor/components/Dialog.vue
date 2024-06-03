@@ -20,6 +20,7 @@
 		resetPwdAll,
 		changeStatusAll
 	} from "@/api/system/orgVisitor";
+  import {getStorage} from "@/utils/auth";
 	export default {
 		data() {
 			return {
@@ -55,6 +56,7 @@
 					let visitorId=""
 					if(this.dialogData.isBatch){
 						let data={
+              tenantName: getStorage("tenantName"),
 							visitorIds:this.dialogData.visitorId.join(",")
 						}
 						changeStatusAll(data).then(res => {
@@ -71,6 +73,7 @@
 					}else{
 						visitorId=this.dialogData.visitorId
 						let data = {
+              tenantName: getStorage("tenantName"),
 							status: this.dialogData.status,
 							visitorId: visitorId
 						}
@@ -90,6 +93,7 @@
 					let visitorId=""
 					if(this.dialogData.isBatch){
 						let data={
+              tenantName: getStorage("tenantName"),
 							visitorIds:this.dialogData.visitorId.join(",")
 						}
 						resetPwdAll(data).then(res => {
@@ -109,6 +113,7 @@
 						visitorId=this.dialogData.visitorId
 						let data = {
 							visitorId: visitorId,
+              tenantName: getStorage("tenantName"),
 							password: this.dialogData.pasword
 						}
 						resetPwd(data).then(res => {

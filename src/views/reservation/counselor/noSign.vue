@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-16 15:47:46
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-16 14:00:44
+ * @LastEditTime: 2024-05-29 16:58:38
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\noSign.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -147,7 +147,14 @@ const piliang = () => {
 // 失约
 const shiyue = (e) => {
     data.value.ids = []
-    getMisses(e.counselorId,e.userId).then(res => {
+    if(e.appointmentType != 0){
+        data.value.ids = []
+        data.value.ids.push(e.appointmentId)
+        data.value.status = 3 //失约
+        update()
+        getData()
+    }else{
+        getMisses(e.counselorId,e.userId).then(res => {
         let currentMisses = res.data.currentMisses
         let misses = res.data.misses
 
@@ -170,6 +177,9 @@ const shiyue = (e) => {
         }
         
     })
+    }
+    
+    
     
 }
 </script>

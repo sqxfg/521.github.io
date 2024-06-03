@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-15 09:51:26
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-07 16:23:53
+ * @LastEditTime: 2024-05-29 17:17:43
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\consultationRoom\roomRank.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -407,10 +407,8 @@ const back = () => {
 .msgTitle{
     .line::before{
         content:'';
-        border:2px solid #797979;
-        border-left:2.5px solid #797979;
-        border-top: 0px;
-        border-bottom: 0px;
+        border:2px solid #3794fe;
+        border-radius: 10px;
         margin-right: 8px;
         
     }

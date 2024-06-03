@@ -60,12 +60,10 @@
 	const permissionStore = usePermissionStore()
 	const sidebarRouters = computed(() => permissionStore.sidebarRouters);
 	const pageSidebarRouters = computed(() => permissionStore.pageSidebarRouters);
-	
 	const showLogo = computed(() => settingsStore.sidebarLogo);
 	const sidebarSo = computed(() => appStore.sidebar)
 	const routeDatas=ref([]);//Object.entries(numbers)
 	routeDatas.value=JSON.parse(getMenuRoute("menuRoute"))
-	console.log(pageSidebarRouters.value,"++++++++++")
 	const sideTheme = computed(() => {
 		switch (settingsStore.sideTheme) {
 			case "theme-dark":
@@ -105,12 +103,15 @@
 		}
 		return path;
 	})
-	showLeader.value=getMenuStatus('MenuStatus')
+	// showLeader.value有时候拿不到缓存里的值 加一个异步操作可以
+	setTimeout(()=>{
+		showLeader.value=getMenuStatus('MenuStatus')
+		// console.log(showLeader.value,getMenuStatus('MenuStatus'),"showLeader.value");
+	},200)
 	watchEffect(() => {
 		if(!sidebarSo.value.opened){
 			pageSidebarRouters.value=JSON.parse(getMenuRoute("menuRoute"))//sidebarSo.value.MenuRoute;
 			showLeader.value=getMenuStatus('MenuStatus')//localStorage.getItem("MenuStatus")
-			console.log(pageSidebarRouters.value,"000000000")
 		}
 		
 	})

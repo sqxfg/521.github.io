@@ -13,8 +13,8 @@
 			</el-form-item>
 			<el-form-item prop="labelId" >
 				<el-select v-model="queryParams.labelId"  placeholder="请选择标签">
-					<el-option v-for="item in labelList" :key="item.labelId" :label="item.name"
-						:value="item.labelId" />
+					<el-option v-for="item in labelList" :key="item.id" :label="item.name"
+						:value="item.id" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="pickerVal">
@@ -143,7 +143,7 @@
 				</el-form-item>
 				<el-form-item label="标签:" prop="labelIds_" required >
 					<el-select v-model="addform.labelIds_" multiple placeholder="请选择标签" :multiple-limit='5' style="width: 100%;">
-						<el-option v-for="item in labelList" :key="item.labelId" :label="item.name" 
+						<el-option v-for="item in labelList" :key="item.id" :label="item.name" 
 							:value="item.labelId" />
 					</el-select>
 				</el-form-item>
@@ -652,13 +652,14 @@
 	getOrgNature()
 	/* 获取量表标签 */
 	const getLabelLists=()=>{
-		let orgId=getStorage("orgId")
-		 /* getLabelList(orgId).then(res=>{
+		let data={
+			orgId:getStorage("orgId")
+		}
+		 getLabelList(data).then(res=>{
 			labelList.value=res.rows;
-		}) */
-		 popularSelectLabelList(orgId).then(res=>{
-			labelList.value=res.data;
+			
 		})
+		
 	}
 	getList()
 	getLabelLists()

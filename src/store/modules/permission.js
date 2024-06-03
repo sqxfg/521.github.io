@@ -71,7 +71,6 @@ const usePermissionStore = defineStore(
 							}
 						})
 						setMenuRoute('menuRoute', sdata)
-						
 						const rdata = JSON.parse(JSON.stringify(res.data))
 						const defaultData = JSON.parse(JSON.stringify(res.data))
 						const pageSidebarRouters = filterAsyncRouter(sdata)
@@ -83,6 +82,7 @@ const usePermissionStore = defineStore(
 						this.setPageSidebarRouters(pageSidebarRouters)
 						this.pageSidebarRouters = JSON.parse(getMenuRoute("menuRoute"))
 						this.setDefaultRoutes(pageSidebarRouters)
+						
 						if (res.data && res.data.length) {
 							setMenuStatus('MenuStatus', true)
 							setStorage("menuId", roles.menuId)
