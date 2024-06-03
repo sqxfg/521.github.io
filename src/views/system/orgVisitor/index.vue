@@ -150,7 +150,7 @@
         <el-table-column prop="strName" label="所属组织" show-overflow-tooltip>
           <template #default="scope">
             <div>
-              {{ scope.row.strName.slice(0, -1) }}
+              {{ scope.row.strName }}
             </div>
           </template>
         </el-table-column>
