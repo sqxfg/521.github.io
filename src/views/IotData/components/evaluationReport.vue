@@ -3,7 +3,7 @@
         <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="108px">
             <el-form-item >
                 <el-input
-                        v-model="queryParams.touristName"
+                        v-model="queryParams.userName"
                         placeholder="请输入测评人姓名/账号"
                         clearable
                         style="width: 240px"
@@ -11,14 +11,12 @@
                 />
             </el-form-item>
             <el-form-item >
-                <el-select placeholder="请选择量表" clearable v-model="queryParams.status">
-                    <el-option label="启用" value="0" />
-                    <el-option label="禁用" value="1" />
+                <el-select placeholder="请选择量表" clearable v-model="queryParams.scaleId">
+                    <el-option v-for="item in  scaleList"  :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
             </el-form-item>
             <el-form-item   label="检测时间/区间" >      
-                <el-date-picker v-model="queryParams.status" clearable value-format="YYYY-MM-DD" type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
-
+                <el-date-picker v-model="data.time" clearable value-format="YYYY-MM-DD" type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
             </el-form-item>
             <el-form-item>
                 <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -35,19 +33,19 @@
                 </template>
 
             </el-table-column>
-            <el-table-column label="测评量表" align="center" prop="regTime" width="180">
-                <template #default="scope">
+            <el-table-column label="测评量表" align="center" prop="scaleName" width="180">
+                <!-- <template #default="scope">
                     <span>{{ parseTime(scope.row.regTime) }}</span>
-                </template>
+                </template> -->
             </el-table-column>
-            <el-table-column label="测评时间" align="center" prop="status" >
+            <el-table-column label="测评时间" align="center" prop="createTime" >
             </el-table-column>
-            <el-table-column label="测评人姓名" align="center" prop="loginTime" width="180"></el-table-column>
-            <el-table-column label="测评人账号" align="center" prop="loginTime" width="180"></el-table-column>
+            <el-table-column label="测评人姓名" align="center" prop="username" width="180"></el-table-column>
+            <el-table-column label="测评人账号" align="center" prop="nickName" width="180"></el-table-column>
             <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
                 <template #default="scope">
-                    <el-button v-if="scope.row.status == '0'" link type="primary" @click="handleUpdate(scope.row)" v-hasPermi="['system:tourist:edit']">禁用</el-button>
-                    <el-button v-if="scope.row.status == '1'" link type="primary" @click="handleUpdate(scope.row)" v-hasPermi="['system:tourist:edit']">启用</el-button>
+                    <el-button  type="primary"   text @click="handleUpdate(scope.row)" >查看报告</el-button>
+                    <el-button  type="primary"   text @click="handleUpdate(scope.row)" >下载报告</el-button>
                 </template>
             </el-table-column>
         </el-table>
@@ -62,10 +60,9 @@
     </div>
 </template>
 <script setup >
-import { listTourist, getTourist, delTourist, addTourist, updateTourist } from "@/api/system/tourist";
 import { inject,defineEmits, watch, onMounted,defineComponent   } from 'vue';
+import { getStorage }  from  '@/utils/auth'
 const { proxy } = getCurrentInstance();
-
 
 const props = defineProps({
     deviceType:{
@@ -80,16 +77,49 @@ const props = defineProps({
         type: Function,
        },
 	});
+    const scaleList=[
+    {
+        label:'气质测验',
+        value:'da8cd101148f45e88e9fcc18f02f580f',
+    },    {
+        label:'情绪稳定性测验',
+        value:'0d5bd8c978cb481380114fbffb0d7e45',
+    },    {
+        label:'阿森斯失眠量表（AIS）',
+        value:'9d615b7587f0415a9a391db1809f201a',
+    },    {
+        label:'症状自评量表（SCL-90成人版）',
+        value:'de98b0345dcc4876b88768abf842fa82',
+    },    {
+        label:'创伤后应激障碍自评量表（PCL-C）',
+        value:'75083df9498e4825b7938a9d2cdc19cc',
+    },   {
+        label:'MBTI职业性格测试-90成人版）',
+        value:'8e781fccf8f74eb6a2786cf6bfa16b91',
+    },    {
+        label:'人际关系综合诊断量表（同学关系测试）',
+        value:'9dbeaf1bd24f435cab3d097d5cd7d1bb',
+    },   {
+        label:'舒尔特方格',
+        value:'findScaleSubject09',
+    },
+    ]
+
     const data = reactive({
     titleChange:0,
     // 表单参数
     // 查询参数
     dataList:[],
+    time: [],
     queryParams: {
         current: 1,
         size: 10,
-        touristName: null,
-        status: null,
+        scaleId:null,
+        userName: null,
+    
+        startTime:'',
+        endTime:'',
+        orgId:'',
     },
     // 表单校验
 });
@@ -105,15 +135,16 @@ const multiple = ref(true);
 // 总条数
 const total = ref(0);
 
-// watch(props.dataType, (newValue, oldValue) => {
-//     data.dataList=props.dataType.dataList
-//            total.value = props.dataType.value;
-//             loading.value = props.dataType.loading;
-// })
 
 
 onMounted(()=>{
+   
+  
+ data.queryParams.orgId=getStorage("orgId")
     getLists()
+    setTimeout(() => {
+        console.log(props.dataType.addform)
+    }, 200);
 })
 
 const { queryParams, rules } = toRefs(data);
@@ -124,8 +155,16 @@ const getLists = () => {
 
 /** 搜索按钮操作 */
 function handleQuery() {
-    queryParams.current=1
-    queryParams.size=10
+    data.queryParams = {
+        current: 1,
+        size: 10,
+        scaleId:queryParams.value.scaleId,
+        userName: queryParams.value.userName,
+        startTime:data.time.length? data.time[0]:'',
+        endTime: data.time.length?data.time[1]:'',
+        orgId:getStorage("orgId"),
+    };
+    //       time:queryParams.value.time,
     getLists()
 }
 const lookRoprt=()=>{
@@ -138,38 +177,43 @@ const lookRoprt=()=>{
 }
 /** 重置按钮操作 */
 function resetQuery() {
+data.time=[]
     queryParams.value = {
+        orgId:getStorage("orgId"),
         current: 1,
         size: 10,
-        touristName: null,
-        status: null,
+        userName: null,
+        scaleId:null,
+        startTime:'',
+        endTime:'',
     };
-
+   
     handleQuery();
 }
-/** 多选框选中数据 */
-// function handleSelectionChange(selection) {
-//     ids.value = selection.map(item => item.id)
-//     single.value = selection.length !== 1;
-//     multiple.value = !selection.length;
-// }
-/** 修改按钮操作 */
-function handleUpdate(row) {
-    if (row.status === "0") {
-        row.status = "1";
-    } else if (row.status === "1") {
-        row.status = "0";
-    }
-    updateTourist(row).then(response => {
-        console.log("是否启用更新成功。")
-  
-    });
+const handleUpdate=(row)=>{
+ if(props.deviceType=='身心健康检测仪'||props.deviceType=='积极情绪训练系统'){
+    if (row.scaleName=='舒尔特方格') {
+        proxy.$router.push({
+path: '/IotData/report/physicalLookReport',
+query:{
+    reportId:row.testId,
+    type:'0',     //0舒尔特 1其他
 }
-/** 导出按钮操作 */
-function handleExport() {
-    proxy.download("system/tourist/export", {
-        ...queryParams.value
-    }, `tourist_${new Date().getTime()}.xlsx`);
+})
+    }else{
+        proxy.$router.push({
+path: '/IotData/report/physicalLookEvaluationReport',
+query:{
+    scaleId:row.scaleId,
+visitorId:row.visId, //用户id
+id:row.testId, //报告id
+}
+})
+  
+    }
+    }
+
+
 }
 
 </script>

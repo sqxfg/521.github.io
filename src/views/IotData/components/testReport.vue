@@ -3,7 +3,7 @@
         <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="108px">
             <el-form-item >
                 <el-input
-                        v-model="queryParams.username"
+                        v-model="queryParams.userName"
                         placeholder="请输入测评人姓名/账号"
                         clearable
                         style="width: 240px"
@@ -32,9 +32,12 @@
                     <span>{{ parseTime(scope.row.createTime) }}</span>
                 </template>
             </el-table-column>
-            <el-table-column label="检测姓名" align="center" prop="nickName" >
+    
+            <el-table-column label="检测姓名" align="center" prop="username"  v-if="props.deviceType=='积极情绪训练系统'" >
             </el-table-column>
-            <el-table-column label="检测账号" align="center" prop="userName" >
+            <el-table-column label="检测姓名" align="center" prop="userName" v-else >
+            </el-table-column>
+            <el-table-column label="检测账号" align="center" prop="nickName"  >
             </el-table-column>
             <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
                 <template #default="scope">
@@ -54,7 +57,6 @@
     </div>
 </template>
 <script setup >
-import { listTourist, getTourist, delTourist, addTourist, updateTourist } from "@/api/system/tourist";
 import { inject,defineEmits, watch, onMounted,defineComponent   } from 'vue';
 const { proxy } = getCurrentInstance();
 
@@ -80,7 +82,7 @@ const props = defineProps({
     queryParams: {
         current: 1,
         size: 10,
-        username: null,
+        userName: null,
         time: [],
         startTime:'',
         endTime:'',
@@ -117,7 +119,7 @@ function handleQuery() {
     data.queryParams = {
         current: 1,
         size: 10,
-        username: queryParams.username,
+        userName: queryParams.value.userName,
         time:queryParams.value.time,
         startTime:queryParams.value.time.length? queryParams.value.time[0]:'',
         endTime: queryParams.value.time.length?queryParams.value.time[1]:'',
@@ -129,7 +131,7 @@ function resetQuery() {
     queryParams.value = {
         current: 1,
         size: 10,
-        username: null,
+        userName: null,
         time: [],
         startTime:'',
         endTime:'',
@@ -158,6 +160,25 @@ path: '/IotData/report/physicalLookReport',
 query:{
     reportId:row.id
 }
+})
+   }else if(props.deviceType=='积极情绪训练系统'){
+    proxy.$router.push({
+path: '/IotData/report/positiveemoTrainingLookReport',
+query:{
+    reportId:row.psychologicalId
+}
+})
+   }else if(props.deviceType=='智能呐喊/击打宣泄仪'){
+    proxy.$router.push({
+path: '/IotData/report/screamStrikeRelDeviceLookReport',
+query:{
+    reportId:row.id
+}
+})
+   }else if(props.deviceType=='正念冥想放松仪'){
+    proxy.$router.push({
+path: '/IotData/report/mindfulnessMedRelaxDeviceLookReport',
+
 })
    }
 

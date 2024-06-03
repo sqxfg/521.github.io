@@ -1,16 +1,16 @@
 <template>
-  <div class="allContent">
+  <div class="allContent"  v-loading="dataDetail.Loading">
     <div class="_content">
       <div class="_top">
         <div class="scaleTitle">{{ dataDetail.nickName }} 的检测报告</div>
         <div class="titles">
           <div class="scaleTit">
-            <!-- <span v-if="data.dataDetail.userSex == 0">性别：男</span>
-            <span v-else>性别：女</span> -->
+            <span v-if="dataDetail.sex == 0">性别：男</span>
+            <span v-else>性别：女</span>
             <span>报告有效性：高</span>
           </div>
           <div class="scaleTit">
-            <!-- <span>检测时长：{{ data.dataDetail.trainDuration }}</span> -->
+            <!-- <span  v-if="type=='1'">检测时长：{{ dataDetail.trainDuration }}</span> -->
             <span>检测时间：{{ dataDetail.createTime }}</span>
           </div>
           <div class="scaleTit">
@@ -22,7 +22,7 @@
         <!-- <div class="scaleName"></div> -->
         <div class="intriduce border">
           <div class="topIcon">精神压力</div>
-          <div class="textStyle mgt10p">
+          <div class="textStyle mgt10p"  v-if="type=='1'">
             <div class="disflex h90p">
               <div>
                 <div class="w80p">疲劳指数</div>
@@ -170,8 +170,20 @@
                             </div>
                         </div>    -->
           </div>
+          <div class="textStyle  mgt10px" v-else>
+            <div style="display: flex; justify-content: space-around">
+            <div class="huan">
+              <span class="time"> {{ dataDetail.usrTime }}秒</span>
+              <div class="jg">本次训练结果</div>
+            </div>
+            <div class="huan" style="border-color: #78ced3">
+              <span class="time"> {{ dataDetail.fastTime }}秒</span>
+              <div class="jg">最佳训练结果</div>
+            </div>
+          </div>
+          </div>
         </div>
-        <div class="intriduce border" style="margin-bottom: 2vh">
+        <div class="intriduce border" style="margin-bottom: 2vh"  >
           <div class="topIcon">分析建议</div>
           <div class="textStyle">
             <div
@@ -180,6 +192,18 @@
               :key="index"
             >
               {{ item }}
+            </div>
+          </div>
+        </div>
+
+        <div class="intriduce border" style="margin-bottom: 2vh"  v-if="type==0">
+          <div class="topIcon">科普常识</div>
+          <div class="textStyle">
+            <div
+              class="recommend"
+          v-html="dataDetail.reamck"
+            >
+           
             </div>
           </div>
         </div>
@@ -217,9 +241,11 @@
 </template>
 
 <script setup>
-import { onMounted, reactive } from "vue";
-import { getPhysicalMentalHealthReport } from "@/api/lotData";
+import { onMounted, reactive, ref } from "vue";
+import { getPhysicalMentalHealthReport,getPesShuerteReport } from "@/api/lotData";
+const type=ref(1)
 const dataDetail = reactive({
+  Loading:true,
 	createTime:'',
 nickName:'',
   recommend: [],
@@ -241,12 +267,23 @@ nickName:'',
 const { proxy } = getCurrentInstance();
 onMounted(() => {
   let id = proxy.$route.query.reportId;
-  getReport(id);
+  console.log(proxy.$route.query.type)
+  type.value=proxy.$route.query.type?'0':'1';
+
+  if (type.value=='0') {
+    
+  getReports(id);
+  }else{
+
+    getReport(id);
+    console.log( type.value)
+  }
 });
 const  back = ()=>{
 	proxy.$router.back()
 }
 const getReport = (id) => {
+
   getPhysicalMentalHealthReport(id).then((res) => {
     if (res.data) {
 	
@@ -272,8 +309,28 @@ const getReport = (id) => {
           status: data.indexRelax,
         },
       ];
+    dataDetail.Loading=false
     }
   });
+};
+const getReports=  (id) => {
+  getPesShuerteReport(id).then(res=>{
+if(res.data){
+  let data = res.data;
+	  dataDetail.createTime=data.createTime
+    dataDetail.sex=data.sex
+		dataDetail.nickName=data.username
+    dataDetail.fastTime=data.fastTime
+    dataDetail.usrTime=data.usrTime
+    dataDetail.recommend = [
+        data.analyse.replace(/[\\]/g, "").replace(/[\\r]/g, "").replace(/[\\n]/g, ""),
+      ];
+
+      dataDetail.reamck=data.reamck.replace(/[\\r]/g, "<br>").replace(/[\\n]/g, "")
+      dataDetail.Loading=false
+}
+
+  })
 };
 </script>
 
@@ -598,6 +655,7 @@ const getReport = (id) => {
 	margin-top: 10px;
 	width: 583px;
 	padding: 13px;
+  border-radius: 5px;
   }
   .scaleTit{
 	  margin-top: 15px;
@@ -608,5 +666,19 @@ span{
  margin-right: 20px;
 }
 }
+.huan {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  padding-top: 38px;
 
+  text-align: center;
+  border: 18px solid #2ba2aa;
+  .time {
+    font-size: 40px;
+  }
+  .jg {
+    font-size: 15px;
+  }
+}
 </style>

@@ -45,16 +45,9 @@ const handleChildEvent=(item)=>{
 					message: '暂无数据',
 					type: 'warning'
 				})
-    // queryAllPage(item).then(res=>{
- 
-     
-    //         data.dataList.addform=res.data.records
-    //         data.dataList.total = res.data.total;
-    //         data.dataList.loading = false;
-      
-    // })
+
 }
-const handleChildEvents=(item)=>{
+  const handleChildEvents=(item)=>{
     queryAllPage(item).then(res=>{
         if(res.code==200){
 
@@ -65,6 +58,10 @@ const handleChildEvents=(item)=>{
     
     })
 }
+// async function handleChildEvents(item){
+//       let b = await queryAllPage(item)
+//       console.log(b,'2')
+// }
 const setData=(item)=>{
     if(item==0){
         data.type=evaluationReport
