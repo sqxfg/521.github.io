@@ -116,7 +116,7 @@
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
       <el-form-item style="float: right">
-        <el-button type="primary" plain @click="handleExport">充值</el-button>
+        <el-button type="primary" plain @click="openRecharge">充值</el-button>
       </el-form-item>
     </el-form>
     <el-table
@@ -156,6 +156,105 @@
       v-model:limit.sync="queryParams.pageSize"
       @pagination="getList"
     />
+    <!-- 充值弹窗 -->
+    <el-drawer
+      :title="title1"
+      v-model="open1"
+      @close="handleClose"
+      size="550"
+      modal-class="custom-drawer-modal custom-drawer-modal1"
+    >
+      <el-form
+        ref="addformRef"
+        :inline="true"
+        :rules="rules"
+        :model="addform"
+        class="el-form"
+        label-width="120px"
+        @submit.native.prevent
+      >
+        <el-form-item label="充值账号：" prop="userName">
+          <el-input
+            v-model="addform.userName"
+            @blur="showvalue"
+            disabled
+            placeholder="请输入充值账号"
+            clearable
+            style="width: 380px"
+          />
+        </el-form-item>
+        <el-form-item label="充值单位：" prop="orgName">
+          <el-input
+            v-model="addform.orgName"
+            placeholder="请输入充值单位"
+            clearable
+            disabled
+            style="width: 380px"
+          />
+        </el-form-item>
+        <el-form-item label="充值类型：" prop="rechargeType">
+          <el-select
+            v-model="addform.rechargeType"
+            placeholder="请选择充值类型"
+            style="width: 380px"
+            clearable
+          >
+            <el-option
+              v-for="dict in rechargeList"
+              :key="dict.dictValue"
+              :label="dict.dictLabel"
+              :value="dict.dictValue"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="充值分钟数：" prop="rechargeMinutes">
+          <el-input
+            v-model="addform.rechargeMinutes"
+            placeholder="请输入充值分钟数"
+            clearable
+            style="width: 380px"
+          />
+        </el-form-item>
+        <el-form-item label="充值人：" prop="rechargePersonal">
+          <el-input
+            v-model="addform.rechargePersonal"
+            placeholder="请输入充值人"
+            clearable
+            style="width: 380px"
+          />
+        </el-form-item>
+        <el-form-item label="充值金额：" prop="rechargeAmount">
+          <el-input
+            v-model="addform.rechargeAmount"
+            placeholder="请输入充值金额"
+            clearable
+            style="width: 380px"
+          />
+        </el-form-item>
+        <el-form-item label="证明资料：" prop="evidentiaryMaterial">
+          <image-upload v-model="addform.evidentiaryMaterial" />
+        </el-form-item>
+        <el-form-item label="备注：" prop="note">
+          <el-input
+            style="width: 380px"
+            type="textarea"
+            :rows="5"
+            maxlength="250"
+            show-word-limit
+            v-model="addform.note"
+            placeholder="请输入备注"
+          />
+        </el-form-item>
+      </el-form>
+      <div
+        slot="footer"
+        class="dialog-footer"
+        style="text-align: center; margin-top: 50px"
+      >
+        <el-button @click="cancel">取 消</el-button>
+        <el-button type="primary" @click="submitForm">保 存</el-button>
+      </div>
+    </el-drawer>
   </div>
 </template>
 
@@ -166,6 +265,7 @@ import {
   getBoundList,
   getcallerList,
   getBalanceInfo,
+  PostCallRecharge,
 } from "@/api/system/callRecord";
 import { getData } from "@/api/dictionaryTable";
 import { setStorage, getStorage } from "@/utils/auth";
@@ -173,6 +273,33 @@ export default {
   name: "orgEquipmentCallRecord",
   data() {
     return {
+      rechargeList: [],
+      rules: {
+        userName: [
+          { required: true, message: "充值账号不能为空", trigger: "blur" },
+        ],
+        orgName: [
+          { required: true, message: "充值单位不能为空", trigger: "blur" },
+        ],
+        rechargeType: [
+          { required: true, message: "充值类型不能为空", trigger: "blur" },
+        ],
+        rechargeMinutes: [
+          { required: true, message: "充值分钟数不能为空", trigger: "blur" },
+        ],
+        rechargePersonal: [
+          { required: true, message: "充值人不能为空", trigger: "blur" },
+        ],
+        rechargeAmount: [
+          { required: true, message: "充值金额不能为空", trigger: "blur" },
+        ],
+        evidentiaryMaterial: [
+          { required: true, message: "证明资料不能为空", trigger: "blur" },
+        ],
+      },
+      addform: {},
+      title1: "通话充值",
+      open1: false,
       formVal: {},
       callerList: [],
       BoundList: [],
@@ -190,10 +317,6 @@ export default {
         // orgId: getStorage("orgId"),
         params: { beginTime: undefined, endTime: undefined }, //{beginTime:发布开始时间，endTime：发布结束时间}
       },
-      // 表单参数
-      form: {},
-      // 表单校验
-      rules: {},
       orgId: "2a51fbe45380419889a7191ba6bc0422",
     };
   },
@@ -201,11 +324,31 @@ export default {
     this.getList();
     this.formVal = JSON.parse(this.$route.query.detail);
     console.log(this.formVal, "this.formVal");
+    this.addform.userName = this.formVal.userName || "";
+    this.addform.orgName = this.formVal.orgName || "";
     this.getBoundList();
     this.getcallerList();
     this.getBalanceInfo();
   },
   methods: {
+    submitForm() {
+      let query = {
+        orgId: this.formVal.orgId,
+        rechargeType: this.addform.rechargeType,
+        rechargeMinutes: this.addform.rechargeMinutes,
+        rechargePersonal: this.addform.rechargePersonal,
+        rechargeAmount: this.addform.rechargeAmount,
+        evidentiaryMaterial: this.addform.evidentiaryMaterial,
+        note: this.addform.note,
+      };
+      console.log(query, "query");
+      PostCallRecharge(query).then((response) => {
+        console.log(response, "response");
+      });
+    },
+    openRecharge() {
+      this.open1 = true;
+    },
     changeDis(item) {
       item.disabled = !item.disabled;
     },
@@ -262,6 +405,9 @@ export default {
       });
     },
     getList() {
+      getData("recharge_type").then((res) => {
+        this.rechargeList = res.data;
+      });
       let that = this;
       that.loading = true;
       getCallRechargeList(that.queryParams).then((response) => {

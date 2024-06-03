@@ -97,3 +97,18 @@ export function orgEquipmentPut(data) {
         data: data
     })
 }
+// 心理专线充值
+export function PostCallRecharge(data) {
+    return request({
+        url: '/system/orgEquipmentCallRecharge',
+        method: 'post',
+        data: data
+    })
+}
+// 根据充值账号获取充值单位
+export function getauthInfo(orgName) {
+    return request({
+        url: '/system/orgEquipmentCallRecord/getOrgInfo/' + orgName,
+        method: 'get',
+    })
+}

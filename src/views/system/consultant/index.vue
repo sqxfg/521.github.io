@@ -1,31 +1,76 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form
+      :model="queryParams"
+      ref="queryForm"
+      :inline="true"
+      v-show="showSearch"
+      label-width="68px"
+    >
       <el-form-item label="账号" prop="account">
-        <el-input v-model="queryParams.account" placeholder="请输入账号" clearable @keyup.enter.native="handleQuery" />
+        <el-input
+          v-model="queryParams.account"
+          placeholder="请输入账号"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
       </el-form-item>
       <el-form-item label="姓名" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入姓名" clearable @keyup.enter.native="handleQuery" />
+        <el-input
+          v-model="queryParams.name"
+          placeholder="请输入姓名"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
       </el-form-item>
       <el-form-item label="岗位" prop="post">
-        <el-select v-model="queryParams.post" placeholder="请选择岗位" clearable @keyup.enter.native="handleQuery">
-          <el-option v-for="item in postList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue" />
+        <el-select
+          v-model="queryParams.post"
+          placeholder="请选择岗位"
+          clearable
+          @keyup.enter.native="handleQuery"
+        >
+          <el-option
+            v-for="item in postList"
+            :key="item.dictValue"
+            :label="item.dictLabel"
+            :value="item.dictValue"
+          />
         </el-select>
       </el-form-item>
       <el-form-item label="资质职称" prop="professionalTitle">
-        <el-select v-model="queryParams.professionalTitle" placeholder="请选择资质职称" clearable @keyup.enter.native="handleQuery">
-          <el-option v-for="item in titleList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue" />
+        <el-select
+          v-model="queryParams.professionalTitle"
+          placeholder="请选择资质职称"
+          clearable
+          @keyup.enter.native="handleQuery"
+        >
+          <el-option
+            v-for="item in titleList"
+            :key="item.dictValue"
+            :label="item.dictLabel"
+            :value="item.dictValue"
+          />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+        <el-button type="primary" icon="Search" @click="handleQuery"
+          >搜索</el-button
+        >
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
 
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['system:consultant:add']">添加心理咨询师</el-button>
+        <el-button
+          type="primary"
+          plain
+          icon="Plus"
+          @click="handleAdd"
+          v-hasPermi="['system:consultant:add']"
+          >添加心理咨询师</el-button
+        >
       </el-col>
       <!--      <el-col :span="1.5">-->
       <!--        <el-button-->
@@ -38,15 +83,37 @@
       <!--        >修改</el-button>-->
       <!--      </el-col>-->
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete" v-hasPermi="['system:consultant:remove']">批量删除</el-button>
+        <el-button
+          type="danger"
+          plain
+          icon="Delete"
+          :disabled="multiple"
+          @click="handleDelete"
+          v-hasPermi="['system:consultant:remove']"
+          >批量删除</el-button
+        >
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['system:consultant:export']">数据导出</el-button>
+        <el-button
+          type="warning"
+          plain
+          icon="Download"
+          @click="handleExport"
+          v-hasPermi="['system:consultant:export']"
+          >数据导出</el-button
+        >
       </el-col>
-      <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
+      <right-toolbar
+        :showSearch.sync="showSearch"
+        @queryTable="getList"
+      ></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="consultantList" @selection-change="handleSelectionChange">
+    <el-table
+      v-loading="loading"
+      :data="consultantList"
+      @selection-change="handleSelectionChange"
+    >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" width="50" align="center" label="序号" />
       <el-table-column label="账号" align="center" prop="account" />
@@ -59,7 +126,9 @@
       <el-table-column label="岗位" align="center" prop="post">
         <template #default="scope">
           <span v-for="item of postList">
-            <span v-if="scope.row.post === item.dictValue">{{ item.dictLabel }}</span>
+            <span v-if="scope.row.post === item.dictValue">{{
+              item.dictLabel
+            }}</span>
           </span>
         </template>
       </el-table-column>
@@ -81,7 +150,12 @@
       </el-table-column>
       <el-table-column label="联系方式" align="center" prop="phone" />
       <el-table-column label="个人简介" align="center" prop="personalProfile" />
-      <el-table-column label="申请时间" align="center" prop="applyTime" width="180">
+      <el-table-column
+        label="申请时间"
+        align="center"
+        prop="applyTime"
+        width="180"
+      >
         <template #default="scope">
           <span>{{ parseTime(scope.row.applyTime) }}</span>
         </template>
@@ -97,35 +171,101 @@
       </el-table-column>
       <el-table-column label="失败原因" align="center" prop="failureReason">
         <template #default="scope">
-          <div v-if="scope.row.status === '2'">{{ scope.row.failureReason }}</div>
+          <div v-if="scope.row.status === '2'">
+            {{ scope.row.failureReason }}
+          </div>
           <div v-if="scope.row.status !== '2'"></div>
         </template>
       </el-table-column>
-      <el-table-column label="身份证人面图像路径" align="center" prop="imageFace" width="100">
+      <el-table-column
+        label="身份证人面图像路径"
+        align="center"
+        prop="imageFace"
+        width="100"
+      >
         <template #default="scope">
-          <image-preview :src="scope.row.imageFace" :width="50" :height="50" :preview-teleported="true" />
+          <image-preview
+            :src="scope.row.imageFace"
+            :width="50"
+            :height="50"
+            :preview-teleported="true"
+          />
         </template>
       </el-table-column>
-      <el-table-column label="身份证国徽图像路径" align="center" prop="imageEmblem" width="100">
+      <el-table-column
+        label="身份证国徽图像路径"
+        align="center"
+        prop="imageEmblem"
+        width="100"
+      >
         <template #default="scope">
-          <image-preview :src="scope.row.imageEmblem" :width="50" :height="50" :preview-teleported="true" />
+          <image-preview
+            :src="scope.row.imageEmblem"
+            :width="50"
+            :height="50"
+            :preview-teleported="true"
+          />
         </template>
       </el-table-column>
-      <el-table-column label="资质职称图像路径" align="center" prop="imageTitle" width="100">
+      <el-table-column
+        label="资质职称图像路径"
+        align="center"
+        prop="imageTitle"
+        width="100"
+      >
         <template #default="scope">
-          <image-preview :src="scope.row.imageTitle" :width="50" :height="50" :preview-teleported="true" />
+          <image-preview
+            :src="scope.row.imageTitle"
+            :width="50"
+            :height="50"
+            :preview-teleported="true"
+          />
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column
+        label="操作"
+        align="center"
+        class-name="small-padding fixed-width"
+      >
         <template #default="scope">
-          <el-button v-if="scope.row.status == 0" link type="primary" @click="handleUpdate(scope.row, '1')" v-hasPermi="['system:consultant:edit']">
-            审核</el-button>
-          <el-button v-if="scope.row.status == 2" link type="primary" @click="handleUpdate(scope.row, '1')" v-hasPermi="['system:consultant:edit']">
-            重新审核</el-button>
-          <el-button v-if="scope.row.status == 0 || scope.row.status == 1" link type="primary" @click="handleUpdate(scope.row, '2')" v-hasPermi="['system:consultant:edit']">编辑</el-button>
-          <el-button v-if="scope.row.status != 0" link type="primary" @click="handleUpdate(scope.row, '3')" v-hasPermi="['system:consultant:edit']">查看</el-button>
+          <el-button
+            v-if="scope.row.status == 0"
+            link
+            type="primary"
+            @click="handleUpdate(scope.row, '1')"
+            v-hasPermi="['system:consultant:edit']"
+          >
+            审核</el-button
+          >
+          <el-button
+            v-if="scope.row.status == 2"
+            link
+            type="primary"
+            @click="handleUpdate(scope.row, '1')"
+            v-hasPermi="['system:consultant:edit']"
+          >
+            重新审核</el-button
+          >
+          <el-button
+            v-if="scope.row.status == 0 || scope.row.status == 1"
+            link
+            type="primary"
+            @click="handleUpdate(scope.row, '2')"
+            v-hasPermi="['system:consultant:edit']"
+            >编辑</el-button
+          >
+          <el-button
+            v-if="scope.row.status != 0"
+            link
+            type="primary"
+            @click="handleUpdate(scope.row, '3')"
+            v-hasPermi="['system:consultant:edit']"
+            >查看</el-button
+          >
           <el-dropdown size="small" v-if="scope.row.status == 1">
-            <el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
+            <el-button size="small" type="primary" class="ellipsis" link
+              >• • •</el-button
+            >
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item @click="handleDelete(scope.row)">
@@ -141,7 +281,13 @@
       </el-table-column>
     </el-table>
 
-    <pagination v-show="total > 0" :total="total" v-model:page.sync="queryParams.pageNum" v-model:limit.sync="queryParams.pageSize" @pagination="getList" />
+    <pagination
+      v-show="total > 0"
+      :total="total"
+      v-model:page.sync="queryParams.pageNum"
+      v-model:limit.sync="queryParams.pageSize"
+      @pagination="getList"
+    />
 
     <!-- 添加或修改心理咨询师对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
@@ -160,24 +306,54 @@
         </el-form-item>
         <el-form-item label="岗位" prop="post">
           <el-select v-model="form.post" placeholder="请选择岗位">
-            <el-option v-for="item in postList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"></el-option>
+            <el-option
+              v-for="item in postList"
+              :key="item.dictValue"
+              :label="item.dictLabel"
+              :value="item.dictValue"
+            ></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="资质职称" prop="professionalTitle">
-          <el-select v-model="form.professionalTitle" placeholder="请选择资质职称">
-            <el-option v-for="item in titleList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"></el-option>
+          <el-select
+            v-model="form.professionalTitle"
+            placeholder="请选择资质职称"
+          >
+            <el-option
+              v-for="item in titleList"
+              :key="item.dictValue"
+              :label="item.dictLabel"
+              :value="item.dictValue"
+            ></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="擅长领域" prop="field">
-          <el-select v-model="form.field" placeholder="请选择擅长领域" multiple :multiple-limit="10">
-            <el-option v-for="item in fieldList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"></el-option>
+          <el-select
+            v-model="form.field"
+            placeholder="请选择擅长领域"
+            multiple
+            :multiple-limit="10"
+          >
+            <el-option
+              v-for="item in fieldList"
+              :key="item.dictValue"
+              :label="item.dictLabel"
+              :value="item.dictValue"
+            ></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="联系方式" prop="phone">
           <el-input v-model="form.phone" placeholder="请输入联系方式" />
         </el-form-item>
         <el-form-item label="个人简介" prop="personalProfile">
-          <el-input type="textarea" :rows="10" maxlength="250" show-word-limit v-model="form.personalProfile" placeholder="请输入个人简介" />
+          <el-input
+            type="textarea"
+            :rows="10"
+            maxlength="250"
+            show-word-limit
+            v-model="form.personalProfile"
+            placeholder="请输入个人简介"
+          />
         </el-form-item>
         <el-form-item label="身份证人面图像路径" prop="imageFace">
           <image-upload v-model="form.imageFace" />
