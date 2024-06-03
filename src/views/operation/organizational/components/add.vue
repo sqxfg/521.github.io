@@ -599,9 +599,7 @@ export default {
         }
       });
       this.formVal.areaRegion = areaRegion.join("-");
-      getDatabase(value[0]).then((res) => {
-        this.formVal.tenantName = res.data.tenantName;
-      });
+      this.formVal.tenantName = getStorage("tenantName");
     },
 
     // 添加/编辑框

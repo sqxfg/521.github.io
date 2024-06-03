@@ -496,9 +496,7 @@ export default {
         }
       });
       this.formVal.areaRegion = areaRegion.join("-");
-      getDatabase(value[0]).then((res) => {
-        this.formVal.tenantName = res.data.tenantName;
-      });
+      this.formVal.tenantName = getStorage("tenantName");
     },
 
     // 添加/编辑框
@@ -588,9 +586,7 @@ export default {
         this.showRuleInput = false;
       }
       this.formVal.user = {};
-      getDatabase(this.formVal.areaCode.split("-")[0]).then((res) => {
-        this.formVal.tenantName = res.data.tenantName;
-      });
+      this.formVal.tenantName = getStorage("tenantName");
       this.formVal.roleIds = this.formVal.roleId.replace(/,/g, "");
       let data = {
         pageNum: 1,
