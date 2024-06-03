@@ -1,18 +1,30 @@
 <template>
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="团体报告" direction="rtl" size="100%"
 		@closed="beforeClose" class="_bodyContent" @open="open">
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
+			label-width="68px">
+			<el-form-item prop="strName">
+				<el-input v-model="queryParams.strName" placeholder="请输入组织名称" class="_input" />
+			</el-form-item>
+			<el-form-item>
+				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
+				<el-button icon="refresh" @click="reset">重置</el-button>
+			</el-form-item>
+		</el-form>
+		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+			<el-col :span="1.5">
+				<el-button class="_btn" plain type="primary" @click="lookReport('0')">团体报告</el-button>
+			</el-col>
+			<el-col :span="1.5">
+				<el-button class="_btn" plain type="primary" @click="exportList">导出选项统计</el-button>
+			</el-col>
+			
+			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+		</el-row>
 		<div style="display: flex;">
-			<!-- <div class="_tree">
-				<el-input v-model="queryParams.orgName" placeholder="请输入组织名称" class="_input"  />
-				<el-tree :data="treeData" class="el_tree" @node-click="clickTree"></el-tree>
-			</div> -->
 			<div class="_table" style="width: 100%;">
-				<div class="_btn_flex">
-					<el-button class="_btn" type="primary" @click="lookReport('0')">团体报告</el-button>
-					<el-button class="_btn" type="primary" @click="exportList">导出选项统计</el-button>
-				</div>
 				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="strId"
-					border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe >
+					border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 					<el-table-column type="selection" width="55" />
 					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 						width="100" />
@@ -24,15 +36,14 @@
 					<el-table-column prop="testNum" label="参与人数" show-overflow-tooltip />
 					<el-table-column label="操作" width="150">
 						<template #default="scope">
-							<el-button size="small" type="primary" link
-								@click="lookReport('1',scope.row)">
+							<el-button size="small" type="primary" link @click="lookReport('1',scope.row)">
 								报告详情
 							</el-button>
 						</template>
 					</el-table-column>
 				</el-table>
-				<pagination :total="total" v-model:page="queryParams.pageNum"
-					v-model:limit="queryParams.pageSize" @pagination="getList" />
+				<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+					@pagination="getList" />
 			</div>
 		</div>
 	</el-drawer>
@@ -56,29 +67,33 @@
 				total: 0, //列表条数
 				tableData: [],
 				queryParams: {
-					orgName: "",
+					strName: "",
 					pageNum: 1,
 					pageSize: 10,
-					orgNature: "",
-					contractPeriod: "",
-					areaCode: [],
-					status: "",
-					searchValue: ""
 				}, //列表接口数据
 				treeData: [],
-				loading:""
+				loading: ""
 			}
 		},
-		props: ["checkDetail","taskId"],
+		props: ["checkDetail", "taskId"],
 
 		methods: {
-			exportList(){
+			search() {
+				
+				this.getList()
+			},
+			reset() {
+				this.$refs.queryForm.resetFields()
+				
+				this.getList()
+			},
+			exportList() {
 				let d = new Date();
 				let str = "";
 				str += d.getFullYear() + "-"; //获取当前年份
 				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
 				str += d.getDate() + " ";
-				
+
 				let data = {
 					taskId: this.tableData[0].taskId,
 				}
@@ -90,11 +105,11 @@
 					console.log(res, "res");
 				})
 			},
-			open(){
+			open() {
 				this.getList()
 			},
-			lookReport(index,row) {
-				if(index==0){
+			lookReport(index, row) {
+				if (index == 0) {
 					this.$router.push({
 						path: "teamReport",
 						query: {
@@ -103,7 +118,7 @@
 							scaleId: this.tableData[0].scaleId
 						}
 					})
-				}else{
+				} else {
 					this.$router.push({
 						path: "teamReport",
 						query: {
@@ -113,7 +128,7 @@
 						}
 					})
 				}
-				
+
 			},
 
 			clickTree(e) {
@@ -127,7 +142,7 @@
 			beforeClose() {
 				this.$parent.checkDetail = false
 			},
-			
+
 			changeVal(val) {
 				val.forEach(item => {
 					item.id = item.orgId
@@ -139,11 +154,11 @@
 			},
 			getList() {
 				this.loading = true
-				this.queryParams.taskId=this.taskId
-				this.queryParams.tenantName=getTenantName()
+				this.queryParams.taskId = this.taskId
+				this.queryParams.tenantName = getTenantName()
 				queryTaskReportTaskList(this.queryParams).then(res => {
 					this.tableData = res.rows
-					this.total=res.total
+					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -157,7 +172,7 @@
 			}
 		},
 		mounted() {
-			
+
 
 		}
 	}

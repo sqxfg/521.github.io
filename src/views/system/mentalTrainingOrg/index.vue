@@ -81,7 +81,7 @@
 					</template>
 				</el-table-column>
 					<el-table-column prop="uploadWayLabel" align="center" label="类别" ></el-table-column>
-			   <el-table-column prop="createTime" align="center" label="发布时间" >
+			   <el-table-column prop="upTime" align="center" label="发布时间" >
 				</el-table-column>   
 				<el-table-column prop="top" align="center" label="置顶">
 				    <template #default="scope">
@@ -314,10 +314,12 @@
 		open.value=true;
 		getAddTableList()
 	}
+	
 	//添加训练内容弹窗关闭
 	const handleClose=()=>{
 		proxy.$refs.addtableRef.clearSelection()
 		queryParams.value.labelId=""
+		addform.value.labels=""
 		open.value=false;
 		checkedList.value=[];
 	}
