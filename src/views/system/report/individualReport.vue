@@ -41,7 +41,7 @@
 				</div>
 				<div class="intriduce border">
 					<div class="topIcon">量表说明</div>
-					<div class="textStyle" v-html="item.instruction">
+					<div class="textStyle" v-html="item.readingnotes">
 
 					</div>
 				</div>
@@ -49,14 +49,18 @@
 					<div class="topIcon">测评结果</div>
 					<div class="titleStyle">
 						<div class="_display_row">
-							<div>
+							<div v-if="item.iswarning=='0'">
 								预警程度:{{item.scaleWarnLevelName}}
 							</div>
-							<div>
+							<div v-if="item.iswarning=='0'">
 								效度判定:{{item.validity}}
 							</div>
+							
+							<div v-else>
+								效度判定:无效度判定
+							</div>
 						</div>
-						<div class="_display_row">
+						<div class="_display_row" v-if="item.iswarning=='0'">
 							<div v-for="degreeItem of degree" class="everyOne">
 								<div class="icon" :style="{'background-color':degreeItem.color}"></div>
 								<div>{{degreeItem.value}}</div>
@@ -76,10 +80,10 @@
 									</div>
 								</template>
 							</el-table-column>
-							<el-table-column prop="scoreRegular" label="正常参考值" show-overflow-tooltip align="center" />
-							<el-table-column prop="scoreYellow" label="轻度参考值" show-overflow-tooltip align="center" />
-							<el-table-column prop="scoreOrange" label="中度参考值" show-overflow-tooltip align="center" />
-							<el-table-column prop="scoreRed" label="重度参考值" show-overflow-tooltip align="center" />
+							<el-table-column prop="scoreRegular" label="正常参考值" v-if="item.iswarning=='0'" show-overflow-tooltip align="center" />
+							<el-table-column prop="scoreYellow" label="轻度参考值" v-if="item.iswarning=='0'" show-overflow-tooltip align="center" />
+							<el-table-column prop="scoreOrange" label="中度参考值" v-if="item.iswarning=='0'" show-overflow-tooltip align="center" />
+							<el-table-column prop="scoreRed" label="重度参考值" v-if="item.iswarning=='0'" show-overflow-tooltip align="center" />
 
 						</el-table>
 					</div>
@@ -761,6 +765,7 @@
 		padding: 20px;
 		color: #fff;
 		font-size: 20px;
+		min-height: 350px;
 	}
 
 	._content {

@@ -90,10 +90,10 @@ function handleClose() {
 onMounted(() => {
   if (tableId) {
 	getScale(tableId).then(response => {
+		console.log(response,"1212")
 		response.data.labelId=response.data.labelId.split(",")
 		scaleInfo.value=response.data;
 		invalidSuggestion.value=response.data.invalidSuggestion
-		console.log(scaleInfo.value,"1212")
 		
    })
    

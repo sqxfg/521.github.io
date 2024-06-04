@@ -30,11 +30,11 @@
 				</div>
 				<div class="intriduce border">
 					<div class="topIcon">量表说明</div>
-					<div class="textStyle" v-html="item.instruction">
+					<div class="textStyle" v-html="item.readingnotes">
 
 					</div>
 				</div>
-				<div class="intriduce border">
+				<div class="intriduce border" v-if="item.iswarning=='0'">
 					<div class="topIcon">测评信息</div>
 					<div class="titleStyle">
 						以下结果统计均以有效测评人数为准
@@ -101,7 +101,30 @@
 						暂无
 					</div>
 				</div>
-				<div class="intriduce border" v-if="item.positiveFactorArr.length>0">
+				<div class="intriduce border" v-if="item.iswarning=='1'">
+					<div class="topIcon">测评信息</div>
+					<div class="titleStyle">
+						以下结果统计均以有效测评人数为准
+					</div>
+					<div>
+						<el-table :data="item.allArr" style="width: 100%; margin-bottom: 20px" border
+							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+							<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip />
+							<el-table-column prop="testNum" label="应测人数" show-overflow-tooltip />
+							<el-table-column prop="endNum" label="实测人数" show-overflow-tooltip />
+							<el-table-column prop="effectiveNum" label="有效测评" show-overflow-tooltip />
+							<el-table-column prop="invalidNum" label="无效测评" show-overflow-tooltip />
+							<el-table-column prop="normalNum" label="实际测评占比" show-overflow-tooltip />
+						</el-table>
+					</div>
+					<div class="titleStyle">
+						无效测评处理建议：
+					</div>
+					<div class="titleStyle">
+						暂无
+					</div>
+				</div>
+				<div class="intriduce border" v-if="item.positiveFactorArr.length>0&&item.iswarning=='0'">
 					<div class="topIcon">阳性检测状况统计表</div>
 
 					<div>
@@ -152,7 +175,7 @@
 					</div>
 				</div>
 
-				<div class="intriduce border" v-if="item.factorArr.length>0">
+				<div class="intriduce border" v-if="item.factorArr.length>0&&item.iswarning=='0'">
 					<div class="topIcon">因子统计分析</div>
 
 					<div v-for="(pp,Ind) of item.factorArr">
@@ -181,15 +204,37 @@
 						不同表格因上述原因展示的预警程度(纬度)也不同。
 					</div>
 				</div>
+				<!-- 非预警 -->
+				<div class="intriduce border" v-if="item.FactorStatisticalAnalysis.length>0&&item.iswarning=='1'">
+					<div class="topIcon">因子统计分析</div>
+
+					<el-table :data="item.FactorStatisticalAnalysis" style="width: 100%; margin-bottom: 20px"
+						row-key="orgId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+						<el-table-column prop="superior" label="组织名称/因子名称" show-overflow-tooltip />
+						<el-table-column :prop="'val'+index" :label="p.factor" v-for="(p,index) of item.factorDateArr"
+							show-overflow-tooltip />
+
+					</el-table>
+
+					<div>
+						说明一：不同量表之间因预警分值的不同，预警程度(纬度)不同;
+					</div>
+					<div>
+						说明二：同一量表内总分与因子分预警分值不同，预警程度(纬度)不同;。
+					</div>
+					<div>
+						说明三：黄色预警:轻度;橙色预警:中度，红色预警:重度。
+						不同表格因上述原因展示的预警程度(纬度)也不同。
+					</div>
+				</div>
 				<div class="intriduce border" v-if="item.factorDateArr&&item.factorDateArr.length>0">
 					<div class="topIcon">测评情况</div>
 					<div class="textStyle">该量表主要测查测试群体在十个因子上的情况，十个因子各自的定义如下：</div>
-
 					<div>
 						<el-table :data="item.factorDateArr" style="width: 100%; margin-bottom: 20px" row-key="orgId"
 							border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 							<el-table-column prop="factor" label="因子名称" show-overflow-tooltip />
-							<el-table-column prop="includenumber" label="设计题目" show-overflow-tooltip>
+							<el-table-column prop="includenumber" label="涉及题目" show-overflow-tooltip>
 								<template #default="scope">
 									<div>
 										{{scope.row.includenumber.replace(/#/g, ',')}}
@@ -257,11 +302,11 @@
 							<div class="contentStyle">
 								{{p.text}}
 							</div>
-							
+
 						</div>
 					</div>
 				</div>
-				<div class="intriduce border"  v-if="RecommendList.length>0">
+				<div class="intriduce border" v-if="RecommendList.length>0">
 					<div class="topIcon">专属推荐</div>
 					<div v-for="p of RecommendList" class="everyArticle">
 						<div class="_left_img">
@@ -272,7 +317,7 @@
 							<div class="contentStyle">
 								{{p.text}}
 							</div>
-							
+
 						</div>
 					</div>
 				</div>
@@ -306,11 +351,11 @@
 				scaleData: "",
 				factorDate: [],
 				taskName: "",
-				recommendList:[],
-				RecommendList:[]
+				recommendList: [],
+				RecommendList: []
 			}
 		},
-		
+
 		methods: {
 			getPopularScienceList(scaleId) {
 				let data = {}
@@ -318,7 +363,7 @@
 				data.scaleId = scaleId
 				data.orgNature = getStorage("orgNature")
 				data.stage = getStorage("stage") ? getStorage("stage") : ""
-				let userObj=JSON.parse(getStorage("userObj"))
+				let userObj = JSON.parse(getStorage("userObj"))
 				data.usePlatformArticle = userObj.usePlatformArticle
 				data.usePlatformAudio = userObj.usePlatformAudio
 				data.usePlatformVideo = userObj.usePlatformVideo
@@ -408,16 +453,20 @@
 								allObj.effectiveNum = pp.effectiveNum
 								allObj.invalidNum = pp.invalidNum
 								allObj.normalNum = pp.normalNum
-								allObj.normalProportion = pp.normalProportion=='NaN'?'0':pp.normalProportion
+								allObj.normalProportion = pp.normalProportion == 'NaN' ? '0' : pp
+									.normalProportion
 								allObj.warnNum = pp.warnNum
-								allObj.warnProportion = pp.warnProportion=='NaN'?'0':pp.warnProportion
+								allObj.warnProportion = pp.warnProportion == 'NaN' ? '0' : pp
+									.warnProportion
 								sexObj.scaleName = item.scaleName
 								sexObj.manNum = pp.manNum
-								sexObj.manProportion = pp.manProportion=='NaN'?'0':pp.manProportion
+								sexObj.manProportion = pp.manProportion == 'NaN' ? '0' : pp
+									.manProportion
 								sexObj.manNormal = pp.manNormal
 								sexObj.manWarn = pp.manWarn
 								sexObj.womanNum = pp.womanNum
-								sexObj.womanProportion =  pp.womanProportion=='NaN'?'0':pp.womanProportion
+								sexObj.womanProportion = pp.womanProportion == 'NaN' ? '0' : pp
+									.womanProportion
 								sexObj.womanNormal = pp.womanNormal
 								sexObj.womanWarn = pp.womanWarn
 								arr.push(allObj)
@@ -431,13 +480,15 @@
 
 
 						let factorArr = [];
+						let FactorStatisticalAnalysis = []; //非预警量表的因子统计分析
 						let scoreArr = []
-						res.factorStatistics.forEach(p => {
+						res.factorStatistics.forEach((p, indexxx) => {
 							if (p.scaleId == item.scaleId) {
 								if (p.factorStatisticsList[0].factorName == "总分") {
 									let ppp = p.factorStatisticsList[0]
 									let allObj = {};
 									let proportionObj = {}
+
 									let arr = []
 									allObj.factorName = ppp.factorName
 									proportionObj.factorName = ppp.factorName
@@ -470,7 +521,6 @@
 									let proportionObj = {}
 									let wholeTopObj = {}
 									let wholeBottomObj = {}
-
 									let arr = []
 									let ppp = p.factorStatisticsList[0]
 									let pppp = p.factorStatisticsList[1]
@@ -504,43 +554,106 @@
 										'NaN' ? '0' + "%" : ppp.factorNumProportion + "%"
 
 
-									wholeTopObj.factorName = pppp.factorName
-									wholeBottomObj.factorName = pppp.factorName
-									wholeTopObj.strName = pppp.superior
-									wholeBottomObj.strName = pppp.superior
-									wholeTopObj.header = "总人数"
-									wholeBottomObj.header = "总百分比"
-									wholeTopObj.factorRegular = pppp.factorRegular
-									wholeBottomObj.factorRegular = pppp.factorRegularProportion ==
-										'NaN' ? '0' + "%" : pppp.factorRegularProportion +
-										"%"
+									if (pppp) {
+										wholeTopObj.factorName = pppp.factorName
+										wholeBottomObj.factorName = pppp.factorName
+										wholeTopObj.strName = pppp.superior
+										wholeBottomObj.strName = pppp.superior
+										wholeTopObj.header = "总人数"
+										wholeBottomObj.header = "总百分比"
+										wholeTopObj.factorRegular = pppp.factorRegular
+										wholeBottomObj.factorRegular = pppp
+											.factorRegularProportion ==
+											'NaN' ? '0' + "%" : pppp.factorRegularProportion +
+											"%"
 
-									wholeTopObj.factorYellow = pppp.factorYellow
-									wholeBottomObj.factorYellow = pppp.factorYellowProportion ==
-										'NaN' ? '0' + "%" : pppp.factorYellowProportion +
-										"%"
-									wholeTopObj.factorOrange = pppp.factorOrange
-									wholeBottomObj.factorOrange = pppp.factorOrangeProportion ==
-										'NaN' ? '0' + "%" : pppp.factorOrangeProportion +
-										"%"
+										wholeTopObj.factorYellow = pppp.factorYellow
+										wholeBottomObj.factorYellow = pppp
+											.factorYellowProportion ==
+											'NaN' ? '0' + "%" : pppp.factorYellowProportion +
+											"%"
+										wholeTopObj.factorOrange = pppp.factorOrange
+										wholeBottomObj.factorOrange = pppp
+											.factorOrangeProportion ==
+											'NaN' ? '0' + "%" : pppp.factorOrangeProportion +
+											"%"
 
-									wholeTopObj.factorRed = pppp.factorRed
-									wholeBottomObj.factorRed = pppp.factorRedProportion == 'NaN' ?
-										'0' + "%" : pppp.factorRedProportion +
-										"%"
+										wholeTopObj.factorRed = pppp.factorRed
+										wholeBottomObj.factorRed = pppp.factorRedProportion ==
+											'NaN' ?
+											'0' + "%" : pppp.factorRedProportion +
+											"%"
 
-									wholeTopObj.factorNum = pppp.factorNum
-									wholeBottomObj.factorNum = pppp.factorNumProportion ==
-										'NaN' ? '0' + "%" : pppp.factorNumProportion + "%"
+										wholeTopObj.factorNum = pppp.factorNum
+										wholeBottomObj.factorNum = pppp.factorNumProportion ==
+											'NaN' ? '0' + "%" : pppp.factorNumProportion + "%"
+										arr.push(wholeTopObj)
+										arr.push(wholeBottomObj)
+									}
+
 									arr.push(allObj)
 									arr.push(proportionObj)
-									arr.push(wholeTopObj)
-									arr.push(wholeBottomObj)
+									/* ********************非预警量表 因子分析的数据处理 */
+									if (item.iswarning == '1') {
+										let ppp = p.factorStatisticsList[0]
+										let pppp = p.factorStatisticsList[1]
+										let noWarningObj = {}
+										let noWarningObj2 = {}
+										let noWarningArr = []
+										noWarningObj.key = ppp.factorName
+										noWarningObj.val = ppp.factorNum
+										noWarningObj.superior = ppp.superior
+										if (pppp) {
+											noWarningObj2.key = pppp.factorName
+											noWarningObj2.val = pppp.factorNum
+											noWarningObj2.superior = pppp.superior
+											noWarningArr.push(noWarningObj2)
+										}
+										noWarningArr.push(noWarningObj)
+										FactorStatisticalAnalysis.push(noWarningArr)
+									}
+									/* ******************** */
 									factorArr.push(arr)
 								}
 							}
 						})
-						console.log(factorArr, "factorArr");
+						/* ************************ */
+						let FactorNameArr = []
+						let FactorNumArr = []
+						let superiorArr = []
+						FactorStatisticalAnalysis.forEach(FactorItem => {
+							FactorNameArr.push(FactorItem[0].key)
+							let arr = []
+							let arr2 = []
+							FactorItem.forEach(iitem => {
+								arr.push(iitem.superior)
+								arr2.push(iitem.val)
+							})
+							FactorNumArr.push(arr2)
+							superiorArr.push(arr)
+						})
+						let FactorStatisticalAnalysisArr = []
+						if (item.iswarning == '1') {
+							superiorArr[0].forEach((pp, index) => {
+								let obj = {}
+								obj.superior = pp
+								let arr = []
+								FactorNumArr.forEach((item) => {
+									arr.push(item[index])
+								})
+								arr.forEach((item, indexx) => {
+									let name = "val" + indexx
+									obj[name] = item;
+
+								})
+								FactorStatisticalAnalysisArr.push(obj)
+							})
+						}
+						console.log(FactorStatisticalAnalysisArr, "FactorStatisticalAnalysis");
+						item.FactorStatisticalAnalysis = FactorStatisticalAnalysisArr ?
+							FactorStatisticalAnalysisArr : [];
+
+						/* ************************ 非预警量表 因子分析的数据处理*/
 						item.factorArr = factorArr ? factorArr : [];
 						item.scoreArr = scoreArr ? scoreArr : [];
 						let subArr = []
