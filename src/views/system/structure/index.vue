@@ -71,7 +71,7 @@
 							<el-button size="small" type="primary" link @click="add(scope.row,'1')">编辑
 							</el-button>
 							<!-- v-hasPermi="['system:structure:remove']" -->
-							<el-button size="small" type="primary" link @click="delect(scope.row)">删除
+							<el-button size="small" type="primary" link @click="delect(scope.row)" v-if="scope.row.upgrade === '1'">删除
 							</el-button>
 						</div>
 
@@ -79,8 +79,7 @@
 				</el-table-column>
 			</el-table>
 		</div>
-		<addOrg :rightDrawer="rightDrawer" ref="addOrg" :type="type" :userTreeList="userTreeList" :treeList="tableData"
-			:row="row">
+		<addOrg :rightDrawer="rightDrawer" ref="addOrg" :type="type" :userTreeList="userTreeList" :row="row">
 		</addOrg>
     <importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
                   :downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle">

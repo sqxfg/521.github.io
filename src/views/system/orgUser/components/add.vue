@@ -94,34 +94,34 @@
               </el-tree>
             </el-form-item>
           </el-col>
-          <el-col :span="6">
-            <el-form-item
-              :label="'是否设置负责人 ：'"
-              :prop="'xfxdyxInterviewPersonVos.' + index + '.isperson'"
-            >
-              <el-switch v-model="item.isperson" class="drawer-switch" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="6">
-            <el-form-item
-              :label="'请勾选您要负责的组织 ：'"
-              :prop="'xfxdyxInterviewPersonVos.' + index + '.xxxx'"
-              :rules="rules.xfxdyxInterviewPersonVos.xxxx"
-            >
-              <el-select
-                placeholder="请设置负责的组织"
-                v-model="item.xxxx"
-                @change="changeRole"
-              >
-                <el-option
-                  :label="item.roleName"
-                  :value="item.roleId"
-                  v-for="(item, index) of rowsList"
-                  :key="index"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
+<!--          <el-col :span="6">-->
+<!--            <el-form-item-->
+<!--              :label="'是否设置负责人 ：'"-->
+<!--              :prop="'xfxdyxInterviewPersonVos.' + index + '.isperson'"-->
+<!--            >-->
+<!--              <el-switch v-model="item.isperson" class="drawer-switch" />-->
+<!--            </el-form-item>-->
+<!--          </el-col>-->
+<!--          <el-col :span="6">-->
+<!--            <el-form-item-->
+<!--              :label="'请勾选您要负责的组织 ：'"-->
+<!--              :prop="'xfxdyxInterviewPersonVos.' + index + '.xxxx'"-->
+<!--              :rules="rules.xfxdyxInterviewPersonVos.xxxx"-->
+<!--            >-->
+<!--              <el-select-->
+<!--                placeholder="请设置负责的组织"-->
+<!--                v-model="item.xxxx"-->
+<!--                @change="changeRole"-->
+<!--              >-->
+<!--                <el-option-->
+<!--                  :label="item.roleName"-->
+<!--                  :value="item.roleId"-->
+<!--                  v-for="(item, index) of rowsList"-->
+<!--                  :key="index"-->
+<!--                />-->
+<!--              </el-select>-->
+<!--            </el-form-item>-->
+<!--          </el-col>-->
           <el-col :span="24">
             <el-button
               size="small"
@@ -308,6 +308,7 @@ export default {
       });
       arr = Array.from(new Set(arr));
       this.formVal.postIds = arr;
+      console.log(arr, "arr")
       if (arr.length == 0) {
         this.formVal.postIds = "";
       }
