@@ -61,7 +61,7 @@ spec:
         - bbt525.cn
       secretName: tls-https
   rules:
-    - host: bbt525.cn`
+    - host: bbt525.cn
       http:
         paths:
           - pathType: Prefix
