@@ -72,7 +72,6 @@ spec:
                 name: nginx
                 port:
                   number: 80
-  rules:
     - host: bbt525.cn
       http:
         paths:
