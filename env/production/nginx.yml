@@ -24,14 +24,14 @@ spec:
             httpGet:
               path: /index.html
               port: 80
-              scheme: HTTPS
+              scheme: HTTP
             initialDelaySeconds: 30
             periodSeconds: 5
           readinessProbe:
             httpGet:
               path: /index.html
               port: 80
-              scheme: HTTPS
+              scheme: HTTP
             initialDelaySeconds: 30
             periodSeconds: 5
           env:
