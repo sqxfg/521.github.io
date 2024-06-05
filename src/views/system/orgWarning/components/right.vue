@@ -107,17 +107,16 @@
 				<el-table-column label="操作" width="300">
 					<template #default="scope">
 
-						
+
 						<el-button size="small" v-if="scope.row.interveneStatus!=2" type="primary" link
 							@click="goWarningProcessing(scope.row,'0')">
 							预警处理
 						</el-button>
-						<el-button size="small" v-else type="primary" link
-							@click="goWarningProcessing(scope.row,'1')">
+						<el-button size="small" v-else type="primary" link @click="goWarningProcessing(scope.row,'1')">
 							查看干预记录
 						</el-button>
 						<el-button size="small" v-if="scope.row.warnSource==0" type="primary" link
-							@click="goDetail(scope.row.visId,'')">查看报告
+							@click="lookReport(scope.row,'')">查看报告
 						</el-button>
 						<!-- 来自哪里跳哪里的详情 -->
 						<el-button size="small" type="primary" link v-if="scope.row.warnSource!=0"
@@ -144,7 +143,9 @@
 		getStorage,
 		getTenantName
 	} from "@/utils/auth"
-	import { getPersonneTypeList } from "@/api/system/orgVisitor";
+	import {
+		getPersonneTypeList
+	} from "@/api/system/orgVisitor";
 	export default {
 		data() {
 			return {
@@ -163,13 +164,22 @@
 				loading: false,
 				dateRange: [], //日期筛选
 				detailRow: "",
-				typeNameList:""
+				typeNameList: ""
 			};
 		},
 		props: ["activeName"],
 
 		methods: {
-
+			lookReport(row, index) {
+				this.$router.push({
+					path: "individualReport",
+					query: {
+						visitorId: row.visId,
+						scaleId: row.scaleId,
+						id: row.sourceId
+					}
+				})
+			},
 			goWarningProcessing(row, type) {
 				// type 0 预警处理 1查看记录
 				this.$router.push({
@@ -204,6 +214,7 @@
 
 			goDetail(id, warnSource, sourceId) {
 				if (warnSource != 0) {
+
 					let index = ''
 					if (warnSource == 1) {
 						index = 0
@@ -234,13 +245,13 @@
 				})
 				// 人员类型
 				let data2 = {
-				  typeKey: "org_members",
-				  pageNum: 1,
-				  pageSize: 1000,
-				  orgId: localStorage.getItem("orgId"),
+					typeKey: "org_members",
+					pageNum: 1,
+					pageSize: 1000,
+					orgId: localStorage.getItem("orgId"),
 				};
 				getPersonneTypeList(data2).then((res) => {
-				  this.typeNameList = res.rows;
+					this.typeNameList = res.rows;
 				});
 			},
 		},

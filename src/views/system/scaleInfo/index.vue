@@ -12,7 +12,7 @@
         <scale-info-tab  :info="scaleInfo" />
       </el-tab-pane>
       <el-tab-pane label="量表题目管理" name="scaleSubject">
-        <scaleSubject  :rowId="tableId" :isCreateTask="isCreateTask"></scaleSubject>
+        <scaleSubject  :rowId="tableId" :isCreateTask="isCreateTask" :addtag="addtag"></scaleSubject>
       </el-tab-pane>
       <el-tab-pane label="量表因子管理" name="scaleFactor" v-if="addtag=='1'">
 		  <scaleFactor :rowId="tableId" :isCreateTask="isCreateTask"></scaleFactor>
@@ -59,7 +59,9 @@ const router = useRouter();
 const { proxy } = getCurrentInstance();
 const  tableId = proxy.$route.query.id//route.query && route.query.id;
 const  addtag = proxy.$route.query.addtag//是否是平台量表 1机构 0平台
-
+import useUserStore from '@/store/modules/user'
+	const userStore = useUserStore()
+const adminStatus = computed(() => userStore.adminStatus)
 const activeName = ref("scaleInfo");
 const tableHeight = ref(document.documentElement.scrollHeight - 245 + "px");
 const tables = ref([]);
@@ -71,10 +73,10 @@ const invalidSuggestion=ref(null)
 /** 返回按钮操作 */
 function handleClose() {
 	let obj ={}
-	if(addtag=='0'){
-		 obj = { path: "/scale/scale" };
-	}else if (addtag=='1'){
-		 obj = { path: "/scale/adminScale" };
+	if(adminStatus.value){
+		obj = { path: "/scale/adminScale" };
+	}else{
+		obj = { path: "/scale/scale" };
 	}
   proxy.$tab.closeOpenPage(obj);
 }

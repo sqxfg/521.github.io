@@ -70,7 +70,7 @@
 		  val.forEach((item,i)=>{
 			  arrIds.push(item.id)
 		  })
-		selectIds.value=arrIds.toString();
+		selectIds.value=arrIds
 	  }
 	  function resetQuery(){
 	  	proxy.resetForm("queryForm");
@@ -84,9 +84,14 @@
 		  return row.id
 	  }
 	  function submitForm(){
+		  console.log(selectIds.value,"selectIds.value");
+		  if(selectIds.value.length>3){
+			  proxy.$modal.msgError("最多绑定3个绑定量表");
+			  return false
+		  }
 		  let data={
 			  id:labelId.value,
-			  scaleIds:selectIds.value
+			  scaleIds:selectIds.value.toString()
 		  }
 		  if(!data.scaleIds){
 			  proxy.$modal.msgError("请选择绑定量表");
@@ -104,13 +109,14 @@
 	  };
 	  function getList(){
 		  queryParams.value.orgId=getStorage('orgId')
+		  queryParams.value.id=labelId.value
 		getRemdBindScaleList(queryParams.value).then(res=>{
 			scaleList.value = res.rows;
 			total.value = res.total;
 			loading.value = false;
 			nextTick(() => {
 				scaleList.value.forEach(row=>{
-					 if(row.recommendId.indexOf(labelId.value)>-1){
+					 if(row.recommendId&&row.recommendId.indexOf(labelId.value)>-1){
 						 tableRef.value.toggleRowSelection(row, true);
 					 }
 					 
