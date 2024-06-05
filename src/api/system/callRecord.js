@@ -112,3 +112,11 @@ export function getauthInfo(orgName) {
         method: 'get',
     })
 }
+
+// 通话配置绑定指引
+export function bindingDirective(orgId) {
+    return request({
+        url: '/system/orgEquipment/bindingDirective/' + orgId,
+        method: 'get',
+    })
+}

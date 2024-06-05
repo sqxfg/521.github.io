@@ -343,7 +343,12 @@ export default {
       };
       console.log(query, "query");
       PostCallRecharge(query).then((response) => {
-        console.log(response, "response");
+        this.$message({
+          message: response.msg || "保存成功",
+          type: "success",
+        });
+        this.open1 = false;
+        this.getList();
       });
     },
     openRecharge() {

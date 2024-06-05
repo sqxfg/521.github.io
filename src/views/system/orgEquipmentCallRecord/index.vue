@@ -81,12 +81,14 @@
 
 <script>
 import { callRecordList } from "@/api/system/callRecord";
+import useUserStore from "@/store/modules/user";
 import { getData } from "@/api/dictionaryTable";
-
+import { setStorage, getStorage } from "@/utils/auth";
 export default {
   name: "orgEquipmentCallRecord",
   data() {
     return {
+      adminStatus: "",
       // 显示搜索条件
       showSearch: true,
       // 总条数
@@ -108,6 +110,10 @@ export default {
     };
   },
   created() {
+    this.adminStatus = computed(() => useUserStore().adminStatus).value;
+    if (!this.adminStatus) {
+      this.queryParams.orgId = getStorage("orgId");
+    }
     this.getList();
   },
   methods: {

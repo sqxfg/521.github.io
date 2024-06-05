@@ -32,7 +32,15 @@
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
       <el-form-item style="float: right">
-        <el-button type="primary" plain @click="openRecharge">充值</el-button>
+        <el-button type="primary" v-if="adminStatus" plain @click="openRecharge"
+          >充值</el-button
+        >
+        <el-icon
+          style="font-size: 24px; cursor: pointer"
+          v-if="!adminStatus"
+          @click="handleToHome"
+          ><Question-Filled
+        /></el-icon>
       </el-form-item>
     </el-form>
 
@@ -69,20 +77,10 @@
         class-name="small-padding fixed-width"
       >
         <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            @click="handleUpdate(scope.row, '1')"
-            v-hasPermi="['system:consultant:edit']"
-          >
+          <el-button link type="primary" @click="handleUpdate(scope.row, '1')">
             查看</el-button
           >
-          <el-button
-            link
-            type="primary"
-            @click="handleUpdate(scope.row, '2')"
-            v-hasPermi="['system:consultant:edit']"
-          >
+          <el-button link type="primary" @click="handleUpdate(scope.row, '2')">
             配置</el-button
           >
         </template>
@@ -96,6 +94,27 @@
       v-model:limit.sync="queryParams.pageSize"
       @pagination="getList"
     />
+    <!-- 通话说明弹窗 -->
+    <el-dialog
+      :title="title2"
+      v-model="open2"
+      width="800px"
+      style="text-align: center"
+      append-to-body
+    >
+      <div style="text-align: left; margin: 10px">
+        1/单位剩余的的通话分钟数为主账号所剩余的通话分钟数，并非自己的通话分钟数。
+      </div>
+      <div style="text-align: left; margin: 10px">
+        2/自己单位可联系系统提供平台进行通话时长的充值服务，充值后通话时长仅自己单位享用，不进行共享。
+      </div>
+      <div style="text-align: left; margin: 10px">
+        3/单位通话分钟数优先使用主账号充值的分钟数，使用完毕后在使用自己充值的通话分钟数。
+      </div>
+      <div style="text-align: left; margin: 10px">
+        4/主账号展示绑定的设备数量为自己单位和附属单位绑定的设备总和。
+      </div>
+    </el-dialog>
     <!-- 充值弹窗 -->
     <el-drawer
       :title="title1"
@@ -201,7 +220,6 @@
       style="text-align: center"
       append-to-body
     >
-      <!-- 表格 带边框 -->
       <el-table :data="equPopupList" border>
         <el-table-column label="设备昵称" align="center" prop="equipmentName" />
         <el-table-column
@@ -227,6 +245,7 @@ import {
   getequPopupList,
   getauthInfo,
 } from "@/api/system/callRecord";
+import useUserStore from "@/store/modules/user";
 import { getData } from "@/api/dictionaryTable";
 import { setStorage, getStorage } from "@/utils/auth";
 export default {
@@ -256,8 +275,11 @@ export default {
           { required: true, message: "证明资料不能为空", trigger: "blur" },
         ],
       },
+      adminStatus: "",
       addform: {},
       title1: "通话充值",
+      title2: "通话说明",
+      open2: false,
       open1: false,
       open: false,
       title: "设备分布",
@@ -282,6 +304,7 @@ export default {
   },
   created() {
     this.getList();
+    this.adminStatus = computed(() => useUserStore().adminStatus).value;
   },
   methods: {
     showvalue(e) {
@@ -304,6 +327,9 @@ export default {
       });
       //   打开弹窗
       this.open = true;
+    },
+    handleToHome() {
+      this.open2 = true;
     },
     getList() {
       getData("recharge_type").then((res) => {
