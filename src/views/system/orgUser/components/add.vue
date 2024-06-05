@@ -29,6 +29,8 @@
             />
           </el-form-item>
         </el-col>
+      </el-row>
+      <el-row :gutter="24">
         <el-col :span="6">
           <el-form-item prop="userName" label="登录账号 : ">
             <el-input
@@ -40,12 +42,27 @@
             />
           </el-form-item>
         </el-col>
+      </el-row>
+      <el-row :gutter="24">
         <el-col :span="6">
           <el-form-item prop="nickName" label="姓名 : ">
             <el-input
               v-model="formVal.nickName"
               placeholder="请输入姓名"
               class="_input"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="24">
+        <el-col :span="6">
+          <el-form-item prop="remark" label="备注 : ">
+            <el-input
+                v-model="formVal.remark"
+                placeholder="请输入..."
+                class="_textarea"
+                maxlength="200"
+                type="textarea"
             />
           </el-form-item>
         </el-col>
@@ -94,48 +111,47 @@
               </el-tree>
             </el-form-item>
           </el-col>
+<!--          <el-col :span="6">-->
+<!--            <el-form-item-->
+<!--              :label="'是否设置负责人 ：'"-->
+<!--              :prop="'xfxdyxInterviewPersonVos.' + index + '.isperson'"-->
+<!--            >-->
+<!--              <el-switch v-model="item.isperson" class="drawer-switch" />-->
+<!--            </el-form-item>-->
+<!--          </el-col>-->
+<!--          <el-col :span="6">-->
+<!--            <el-form-item-->
+<!--              :label="'请勾选您要负责的组织 ：'"-->
+<!--              :prop="'xfxdyxInterviewPersonVos.' + index + '.xxxx'"-->
+<!--              :rules="rules.xfxdyxInterviewPersonVos.xxxx"-->
+<!--            >-->
+<!--              <el-select-->
+<!--                placeholder="请设置负责的组织"-->
+<!--                v-model="item.xxxx"-->
+<!--                @change="changeRole"-->
+<!--              >-->
+<!--                <el-option-->
+<!--                  :label="item.roleName"-->
+<!--                  :value="item.roleId"-->
+<!--                  v-for="(item, index) of rowsList"-->
+<!--                  :key="index"-->
+<!--                />-->
+<!--              </el-select>-->
+<!--            </el-form-item>-->
+<!--          </el-col>-->
           <el-col :span="6">
-            <el-form-item
-              :label="'是否设置负责人 ：'"
-              :prop="'xfxdyxInterviewPersonVos.' + index + '.isperson'"
-            >
-              <el-switch v-model="item.isperson" class="drawer-switch" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="6">
-            <el-form-item
-              :label="'请勾选您要负责的组织 ：'"
-              :prop="'xfxdyxInterviewPersonVos.' + index + '.xxxx'"
-              :rules="rules.xfxdyxInterviewPersonVos.xxxx"
-            >
-              <el-select
-                placeholder="请设置负责的组织"
-                v-model="item.xxxx"
-                @change="changeRole"
-              >
-                <el-option
-                  :label="item.roleName"
-                  :value="item.roleId"
-                  v-for="(item, index) of rowsList"
-                  :key="index"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
             <el-button
               size="small"
               type="danger"
-              style="float: right; margin-right: 20px"
+              style=""
               @click.prevent="removeDomain(item, index)"
               v-if="formVal.xfxdyxInterviewPersonVos.length > 1"
-              >删除</el-button
-            >
+              >删除</el-button>
           </el-col>
         </el-row>
       </div>
-      <el-form-item style="float: right">
-        <el-button @click="addDomain">Add domain</el-button>
+      <el-form-item style="float: left; margin-left: 100px">
+        <el-button @click="addDomain">添加多角色</el-button>
       </el-form-item>
       <el-form-item prop="attendantId" label="坐席工号 : " v-if="isAttendantId">
         <el-input
@@ -153,20 +169,9 @@
           type="textarea"
         />
       </el-form-item>
-      <el-form-item prop="remark" label="备注 : ">
-        <el-input
-          v-model="formVal.remark"
-          placeholder="请输入..."
-          class="_textarea"
-          maxlength="200"
-          type="textarea"
-        />
-      </el-form-item>
     </el-form>
     <div class="_btns">
-      <el-button type="primary" @click="cancel('formVal')" class="cancel"
-        >取消</el-button
-      >
+      <el-button type="primary" @click="cancel('formVal')" class="cancel">取消</el-button>
       <el-button type="primary" @click="submitForm('formVal')">保存</el-button>
     </div>
   </el-drawer>
@@ -308,6 +313,7 @@ export default {
       });
       arr = Array.from(new Set(arr));
       this.formVal.postIds = arr;
+      console.log(arr, "arr")
       if (arr.length == 0) {
         this.formVal.postIds = "";
       }
@@ -489,6 +495,7 @@ export default {
   mounted() {
     let data = {
       orgId: getStorage("orgId"),
+      status: '0'
     };
     getStructure(data).then((res) => {
       this.tableData = res.data;

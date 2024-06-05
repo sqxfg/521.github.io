@@ -88,6 +88,11 @@
           />
         </el-select>
       </el-form-item>
+
+      <el-form-item prop="grade" label="年级信息 : " v-if="type === '1'">
+        <el-input v-model="formVal.grade" placeholder="请输入年级信息" class="_input"/>
+      </el-form-item>
+
       <el-form-item prop="headUser" label="组织负责人 : ">
         <el-select placeholder="请选择组织负责人" v-model="formVal.headUser">
           <el-option
@@ -143,7 +148,7 @@ import {
   structureType,
   addStructureType,
   editStructureType,
-  delectStructureType,
+  delectStructureType, getStructure,
 } from "@/api/system/structure";
 
 import {
@@ -158,6 +163,7 @@ export default {
       isShow: false, //添加是否弹出
       isAdd: true, //是否添加
       isSchool: false, //是否显示升级按钮
+      treeList: [],
       orgNature: "",
       isDisabled: false,
       formVal: {
@@ -165,6 +171,7 @@ export default {
         SuperiorsId: "",
         strName: "",
         strType: "",
+        grade: "",
         headUser: "",
         upgrade: false,
         EidtVal: [],
@@ -195,7 +202,7 @@ export default {
       },
     };
   },
-  props: ["rightDrawer", "type", "userTreeList", "treeList", "row"],
+  props: ["rightDrawer", "type", "userTreeList", "row"],
   methods: {
     changeStr(e) {
       // 获取选中的对象数据
@@ -381,6 +388,16 @@ export default {
   },
   mounted() {
     this.orgNature = getStorage("orgNature");
+
+    let data = {
+      status: "0",
+      orgId: getStorage("orgId")
+    }
+    getStructure(data).then(res => {
+      this.treeList = res.data
+      setTimeout(() => {
+      }, 800)
+    })
   },
 };
 </script>
