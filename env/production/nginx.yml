@@ -23,15 +23,15 @@ spec:
           livenessProbe:
             httpGet:
               path: /index.html
-              port: 80
-              scheme: HTTP
+              port: 443
+              scheme: HTTPS
             initialDelaySeconds: 30
             periodSeconds: 5
           readinessProbe:
             httpGet:
               path: /index.html
-              port: 80
-              scheme: HTTP
+              port: 443
+              scheme: HTTPS
             initialDelaySeconds: 30
             periodSeconds: 5
           env:
@@ -47,8 +47,8 @@ spec:
     app: nginx
   ports:
     - protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 443
+      targetPort: 443
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -66,4 +66,4 @@ spec:
               service:
                 name: nginx
                 port:
-                  number: 80
+                  number: 443
