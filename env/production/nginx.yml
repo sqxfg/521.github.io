@@ -56,8 +56,12 @@ metadata:
   name: ingress-nginx
 spec:
   ingressClassName: nginx
+  tls:
+    - hosts:
+        - bbt525.cn
+      secretName: tls-https
   rules:
-    - host: bbt525.cn
+    - host: bbt525.cn`
       http:
         paths:
           - pathType: Prefix
