@@ -22,7 +22,7 @@
 					</el-select>
 				</el-form-item>
 				<el-form-item label="人员籍贯 :">
-					<el-cascader placeholder="请选择籍贯" v-model="queryParams.nativePlace" :options="options"
+					<el-cascader placeholder="请选择籍贯" v-model="queryParams.NativePlace" :options="options"
 						@change="handleChange" class="_inputWidth"
 						:props="{ emitPath: true,  value:'label',label:'label'}">
 					</el-cascader>
@@ -120,7 +120,8 @@
 					strId: "",
 					visId: "",
 					sex: "",
-					nativePlace: "",
+					NativePlace: "",
+					nativePlace:"",
 					address: "",
 					relevantUser: "",
 					phone: "",
