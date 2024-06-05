@@ -29,6 +29,8 @@
             />
           </el-form-item>
         </el-col>
+      </el-row>
+      <el-row :gutter="24">
         <el-col :span="6">
           <el-form-item prop="userName" label="登录账号 : ">
             <el-input
@@ -40,12 +42,27 @@
             />
           </el-form-item>
         </el-col>
+      </el-row>
+      <el-row :gutter="24">
         <el-col :span="6">
           <el-form-item prop="nickName" label="姓名 : ">
             <el-input
               v-model="formVal.nickName"
               placeholder="请输入姓名"
               class="_input"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="24">
+        <el-col :span="6">
+          <el-form-item prop="remark" label="备注 : ">
+            <el-input
+                v-model="formVal.remark"
+                placeholder="请输入..."
+                class="_textarea"
+                maxlength="200"
+                type="textarea"
             />
           </el-form-item>
         </el-col>
@@ -122,19 +139,18 @@
 <!--              </el-select>-->
 <!--            </el-form-item>-->
 <!--          </el-col>-->
-          <el-col :span="24">
+          <el-col :span="6">
             <el-button
               size="small"
               type="danger"
-              style="float: right; margin-right: 20px"
+              style=""
               @click.prevent="removeDomain(item, index)"
               v-if="formVal.xfxdyxInterviewPersonVos.length > 1"
-              >删除</el-button
-            >
+              >删除</el-button>
           </el-col>
         </el-row>
       </div>
-      <el-form-item style="float: right">
+      <el-form-item style="float: left; margin-left: 100px">
         <el-button @click="addDomain">添加多角色</el-button>
       </el-form-item>
       <el-form-item prop="attendantId" label="坐席工号 : " v-if="isAttendantId">
@@ -153,20 +169,9 @@
           type="textarea"
         />
       </el-form-item>
-      <el-form-item prop="remark" label="备注 : ">
-        <el-input
-          v-model="formVal.remark"
-          placeholder="请输入..."
-          class="_textarea"
-          maxlength="200"
-          type="textarea"
-        />
-      </el-form-item>
     </el-form>
     <div class="_btns">
-      <el-button type="primary" @click="cancel('formVal')" class="cancel"
-        >取消</el-button
-      >
+      <el-button type="primary" @click="cancel('formVal')" class="cancel">取消</el-button>
       <el-button type="primary" @click="submitForm('formVal')">保存</el-button>
     </div>
   </el-drawer>
