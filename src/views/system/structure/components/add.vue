@@ -98,11 +98,12 @@
           <el-option
             :label="item.nickName"
             :value="item.userId"
-            v-for="(item, index) of userTreeList"
+            v-for="(item, index) of userList"
             :key="index"
           />
         </el-select>
         <!-- <div>当前负责人未关联管理员角色，请及时关联对应账号角色</div> -->
+        <div style="color:red">负责人不存在的话，请在子管理员页面添加。</div>
       </el-form-item>
       <el-form-item prop="headUser" label="该负责人关联的角色 : ">
         <el-select
@@ -112,7 +113,7 @@
           <el-option
             :label="item.nickName"
             :value="item.userId"
-            v-for="(item, index) of userTreeList"
+            v-for="(item, index) of userList"
             :key="index"
           />
         </el-select>
@@ -157,6 +158,7 @@ import {
   validateOrgPeople,
   validateOrganization,
 } from "@/utils/reg.js";
+import {getListUser} from "@/api/system/orgUser";
 export default {
   data() {
     return {
@@ -166,6 +168,7 @@ export default {
       treeList: [],
       orgNature: "",
       isDisabled: false,
+      userList: "",
       formVal: {
         superiorsId: "",
         SuperiorsId: "",
@@ -202,7 +205,7 @@ export default {
       },
     };
   },
-  props: ["rightDrawer", "type", "userTreeList", "row"],
+  props: ["rightDrawer", "type", "row"],
   methods: {
     changeStr(e) {
       // 获取选中的对象数据
@@ -255,7 +258,6 @@ export default {
       });
     },
     openDrawer() {
-      console.log(this.userTreeList, "？？");
       this.getArchitecture();
       this.getRow(this.row);
     },
@@ -397,6 +399,15 @@ export default {
       this.treeList = res.data
       setTimeout(() => {
       }, 800)
+    })
+
+    let data2 = {}
+    data2.orgId = getStorage("orgId")
+    data2.status = '0'
+    data2.pageNum=1
+    data2.pageSize=1000
+    getListUser(data2).then(res => {
+      this.userList = res.rows;
     })
   },
 };
