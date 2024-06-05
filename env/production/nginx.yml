@@ -54,11 +54,19 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress-nginx
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$1
+    nginx.ingress.kubernetes.io/server-snippet: |
+      if ($host ~* ^www\.(.*)$) {
+          set $host_without_www $1;
+          rewrite ^(.*)$ $scheme://$host_without_www$1 permanent;
+      }
 spec:
   ingressClassName: nginx
   tls:
     - hosts:
         - bbt525.cn
+        - www.bbt525.cn
       secretName: tls-https
   rules:
     - host: bbt525.cn
