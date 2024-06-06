@@ -45,7 +45,7 @@ export default {
   data() {
     return {
       title: "通话配置绑定指引",
-      open: true,
+      open: false,
       adminStatus: "",
       list: [
         {

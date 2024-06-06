@@ -58,11 +58,11 @@
         <el-col :span="6">
           <el-form-item prop="remark" label="备注 : ">
             <el-input
-                v-model="formVal.remark"
-                placeholder="请输入..."
-                class="_textarea"
-                maxlength="200"
-                type="textarea"
+              v-model="formVal.remark"
+              placeholder="请输入..."
+              class="_textarea"
+              maxlength="200"
+              type="textarea"
             />
           </el-form-item>
         </el-col>
@@ -83,7 +83,7 @@
               <el-select
                 placeholder="请选择分配的角色"
                 v-model="item.RoleIds"
-                @change="changeRole"
+                @change="changeRole($event, index)"
               >
                 <el-option
                   :label="item.roleName"
@@ -99,46 +99,51 @@
             <el-form-item
               :label="'分配数据权限 ：'"
               :prop="'xfxdyxInterviewPersonVos.' + index + '.postIds'"
-              :rules="rules.xfxdyxInterviewPersonVos.postIds"
+              :rules="rules.xfxdyxInterviewPersonVos.RoleIds"
             >
               <el-tree
                 :data="tableData"
                 show-checkbox
                 node-key="strId"
-                ref="tree"
+                :ref="'tree' + index"
+                @check-change="
+                  (node, isSelect, isChildSelect) =>
+                    handleCheckChange(node, isSelect, index)
+                "
+                :props="{ label: 'label', children: 'children' }"
                 :default-checked-keys="roleMenuId"
               >
               </el-tree>
             </el-form-item>
           </el-col>
-<!--          <el-col :span="6">-->
-<!--            <el-form-item-->
-<!--              :label="'是否设置负责人 ：'"-->
-<!--              :prop="'xfxdyxInterviewPersonVos.' + index + '.isperson'"-->
-<!--            >-->
-<!--              <el-switch v-model="item.isperson" class="drawer-switch" />-->
-<!--            </el-form-item>-->
-<!--          </el-col>-->
-<!--          <el-col :span="6">-->
-<!--            <el-form-item-->
-<!--              :label="'请勾选您要负责的组织 ：'"-->
-<!--              :prop="'xfxdyxInterviewPersonVos.' + index + '.xxxx'"-->
-<!--              :rules="rules.xfxdyxInterviewPersonVos.xxxx"-->
-<!--            >-->
-<!--              <el-select-->
-<!--                placeholder="请设置负责的组织"-->
-<!--                v-model="item.xxxx"-->
-<!--                @change="changeRole"-->
-<!--              >-->
-<!--                <el-option-->
-<!--                  :label="item.roleName"-->
-<!--                  :value="item.roleId"-->
-<!--                  v-for="(item, index) of rowsList"-->
-<!--                  :key="index"-->
-<!--                />-->
-<!--              </el-select>-->
-<!--            </el-form-item>-->
-<!--          </el-col>-->
+          <!--          <el-col :span="6">-->
+          <!--            <el-form-item-->
+          <!--              :label="'是否设置负责人 ：'"-->
+          <!--              :prop="'xfxdyxInterviewPersonVos.' + index + '.isperson'"-->
+          <!--            >-->
+          <!--              <el-switch v-model="item.isperson" class="drawer-switch" />-->
+          <!--            </el-form-item>-->
+          <!--          </el-col>-->
+          <!--          <el-col :span="6">-->
+          <!--            <el-form-item-->
+          <!--              :label="'请勾选您要负责的组织 ：'"-->
+          <!--              :prop="'xfxdyxInterviewPersonVos.' + index + '.xxxx'"-->
+          <!--              :rules="rules.xfxdyxInterviewPersonVos.xxxx"-->
+          <!--            >-->
+          <!--              <el-select-->
+          <!--                placeholder="请设置负责的组织"-->
+          <!--                v-model="item.xxxx"-->
+          <!--                @change="changeRole"-->
+          <!--              >-->
+          <!--                <el-option-->
+          <!--                  :label="item.roleName"-->
+          <!--                  :value="item.roleId"-->
+          <!--                  v-for="(item, index) of rowsList"-->
+          <!--                  :key="index"-->
+          <!--                />-->
+          <!--              </el-select>-->
+          <!--            </el-form-item>-->
+          <!--          </el-col>-->
           <el-col :span="6">
             <el-button
               size="small"
@@ -146,7 +151,8 @@
               style=""
               @click.prevent="removeDomain(item, index)"
               v-if="formVal.xfxdyxInterviewPersonVos.length > 1"
-              >删除</el-button>
+              >删除</el-button
+            >
           </el-col>
         </el-row>
       </div>
@@ -171,7 +177,9 @@
       </el-form-item>
     </el-form>
     <div class="_btns">
-      <el-button type="primary" @click="cancel('formVal')" class="cancel">取消</el-button>
+      <el-button type="primary" @click="cancel('formVal')" class="cancel"
+        >取消</el-button
+      >
       <el-button type="primary" @click="submitForm('formVal')">保存</el-button>
     </div>
   </el-drawer>
@@ -208,9 +216,8 @@ export default {
         nickName: "",
         xfxdyxInterviewPersonVos: [
           {
-            RoleIds: [],
-            isperson: false,
-            xxxx: [],
+            RoleIds: "",
+            postIds: [],
           },
         ],
         // RoleIds: [],
@@ -246,11 +253,6 @@ export default {
         xfxdyxInterviewPersonVos: {
           RoleIds: {
             type: "array",
-            required: true,
-            validator: validateRole,
-            trigger: "change",
-          },
-          xxxx: {
             required: true,
             validator: validateRole,
             trigger: "change",
@@ -299,9 +301,21 @@ export default {
     },
     addDomain() {
       this.formVal.xfxdyxInterviewPersonVos.push({
-        RoleIds: [],
-        isperson: false,
-        xxxx: [],
+        RoleIds: "",
+        //   isperson: false,
+        postIds: [],
+        // xxxx: [],
+      });
+    },
+    handleCheckChange(node, isSelect, index) {
+      //   console.log(node, isSelect, index, "node, isSelect, index");
+      this.$nextTick(() => {
+        let checkedKeys = this.$refs["tree" + index][0].getCheckedKeys();
+        this.formVal.xfxdyxInterviewPersonVos[index].postIds = checkedKeys;
+        console.log(
+          this.formVal.xfxdyxInterviewPersonVos,
+          "this.formVal.xfxdyxInterviewPersonVos"
+        );
       });
     },
     handleChange(value) {
@@ -313,32 +327,38 @@ export default {
       });
       arr = Array.from(new Set(arr));
       this.formVal.postIds = arr;
-      console.log(arr, "arr")
+      console.log(arr, "arr");
       if (arr.length == 0) {
         this.formVal.postIds = "";
       }
     },
-    changeRole(e) {
-      var obj = [];
+    changeRole(value, index) {
+      console.log(value, index, "e");
       this.rowsList.forEach((item) => {
-        e.forEach((p) => {
-          if (item.roleId == p) {
-            obj.push(item);
-          }
-        });
-      });
-      if (e.indexOf("128") > -1) {
-        this.isIntroduce = true;
-      } else {
-        this.isIntroduce = false;
-      }
-      obj.forEach((item) => {
-        if (item.paging == 0) {
-          this.isAttendantId = true;
-        } else {
-          this.isAttendantId = false;
+        if (item.roleId == value) {
+          this.formVal.xfxdyxInterviewPersonVos[index].roleName = item.roleName;
         }
       });
+      //   var obj = [];
+      //   this.rowsList.forEach((item) => {
+      //     e.forEach((p) => {
+      //       if (item.roleId == p) {
+      //         obj.push(item);
+      //       }
+      //     });
+      //   });
+      //   if (e.indexOf("128") > -1) {
+      //     this.isIntroduce = true;
+      //   } else {
+      //     this.isIntroduce = false;
+      //   }
+      //   obj.forEach((item) => {
+      //     if (item.paging == 0) {
+      //       this.isAttendantId = true;
+      //     } else {
+      //       this.isAttendantId = false;
+      //     }
+      //   });
     },
     beforeClose() {
       this.isIntroduce = false;
@@ -360,55 +380,19 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate((val) => {
         this.formVal.tenantName = getTenantName();
+        this.formVal.orgId = getStorage("orgId");
         if (val) {
-          let checkedKeys = this.$refs.tree.getCheckedKeys();
-          if (checkedKeys.length == 0) {
-            this.$message({
-              message: "请选择权限",
-              type: "error",
-            });
-            return false;
-          }
-          this.formVal.postIds = checkedKeys;
-          this.formVal.orgId = getStorage("orgId");
-          if (this.formVal.roleIds.length == 0) {
-            this.formVal.roleIds = this.formVal.RoleIds;
-          }
-          console.log(this.formVal.roleIds, "？@@@");
-          if (this.type == 1) {
-            let arr = [];
-            this.formVal.postIds.forEach((item) => {
-              if (typeof item != "string") {
-                item.forEach((p) => {
-                  arr.push(p);
-                });
-              }
-            });
-            arr = Array.from(new Set(arr));
-            if (arr.length > 0) {
-              this.formVal.postIds = arr;
-            }
-
-            editRoletUser(this.formVal).then((res) => {
-              if (res.code == "200") {
-                this.$message({
-                  message: "编辑成功",
-                  type: "success",
-                });
-                this.$parent.rightDrawer = false;
-                this.$parent.getList();
-              }
-            });
-          } else {
+          console.log(this.formVal, "this.formVal");
+          console.log(this.type, "this.type");
+          if (!this.type) {
             RoletUser(this.formVal).then((res) => {
-              if (res.code == "200") {
-                this.$message({
-                  message: "添加成功",
-                  type: "success",
-                });
-                this.$refs.formVal.resetFields();
+              if (res.code == 200) {
+                this.$message.success("添加成功");
                 this.$parent.rightDrawer = false;
+                this.$refs.formVal.resetFields();
                 this.$parent.getList();
+              } else {
+                this.$message.error(res.msg);
               }
             });
           }
@@ -495,11 +479,12 @@ export default {
   mounted() {
     let data = {
       orgId: getStorage("orgId"),
-      status: '0'
+      status: "0",
     };
     getStructure(data).then((res) => {
       this.tableData = res.data;
       this.change(this.tableData);
+      console.log(this.tableData, "tableData");
     });
   },
 };

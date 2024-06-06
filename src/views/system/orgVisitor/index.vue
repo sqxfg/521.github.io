@@ -556,6 +556,7 @@ export default {
       this.loading = true;
       this.queryParams.orgId = getStorage("orgId");
       this.queryParams.userId = getStorage("userId");
+      this.queryParams.roleId = getStorage("roleId");
       // console.log(this.queryParams.dateRange, "this.queryParams.dateRange");
       getOrgVisitor(
         this.addDateRange(this.queryParams, this.queryParams.dateRange)
