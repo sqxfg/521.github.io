@@ -1,7 +1,7 @@
 <template>
   <div class="app-container">
     <div class="top-box">
-      <el-row :gutter="24">
+      <el-row :gutter="24" v-if="adminStatus">
         <el-col :span="12">
           <div class="top-item">
             <div class="text">
@@ -26,6 +26,32 @@
             <div class="text">
               <div>{{ rechargeAmount }}</div>
               <div>累计收入金额</div>
+            </div>
+          </div>
+        </el-col>
+      </el-row>
+      <el-row :gutter="24" v-if="!adminStatus">
+        <el-col :span="8">
+          <div class="top-item">
+            <div class="text">
+              <div>{{ totalTime }}</div>
+              <div>总通话分钟数</div>
+            </div>
+          </div>
+        </el-col>
+        <el-col :span="8">
+          <div class="top-item">
+            <div class="text">
+              <div>{{ usedTime }}</div>
+              <div>已通话分钟数</div>
+            </div>
+          </div>
+        </el-col>
+        <el-col :span="8">
+          <div class="top-item">
+            <div class="text">
+              <div>{{ timeBalance }}</div>
+              <div>未用通话分钟数</div>
             </div>
           </div>
         </el-col>
@@ -85,18 +111,35 @@
         prop="rechargeMinutes"
       />
       <el-table-column
+        v-if="adminStatus"
         label="充值类型"
         align="center"
         prop="rechargeTypeLabel"
       />
-      <el-table-column label="操作账号" align="center" prop="userName" />
       <el-table-column
+        v-if="adminStatus"
+        label="操作账号"
+        align="center"
+        prop="userName"
+      />
+      <el-table-column
+        v-if="adminStatus"
         label="充值金额(元)"
         align="center"
         prop="rechargeAmount"
       />
-      <el-table-column label="充值人" align="center" prop="rechargePersonal" />
-      <el-table-column label="备注" align="center" prop="note" />
+      <el-table-column
+        v-if="adminStatus"
+        label="充值人"
+        align="center"
+        prop="rechargePersonal"
+      />
+      <el-table-column
+        v-if="adminStatus"
+        label="备注"
+        align="center"
+        prop="note"
+      />
     </el-table>
 
     <pagination
@@ -110,13 +153,20 @@
 </template>
 
 <script>
-import { getAllDuration, getCallRechargeList } from "@/api/system/callRecord";
+import {
+  getAllDuration,
+  getCallRechargeList,
+  getCallRechargeListTob,
+  getOrgEquimentCallUseByOrgId,
+} from "@/api/system/callRecord";
+import useUserStore from "@/store/modules/user";
 import { getData } from "@/api/dictionaryTable";
 import { setStorage, getStorage } from "@/utils/auth";
 export default {
   name: "orgEquipmentCallRecord",
   data() {
     return {
+      adminStatus: "",
       // 显示搜索条件
       showSearch: true,
       // 总条数
@@ -128,6 +178,9 @@ export default {
       callRecordList: [],
       pickerVal: "",
       yearMonth: "",
+      timeBalance: "",
+      usedTime: "",
+      totalTime: "",
       // 查询参数
       queryParams: {
         pageNum: 1,
@@ -142,20 +195,38 @@ export default {
       rules: {},
     };
   },
-  created() {},
   mounted() {
+    this.adminStatus = computed(() => useUserStore().adminStatus).value;
     this.getAllDuration();
     this.getList();
+    this.getOrgEquimentCallUseByOrgId();
   },
   methods: {
+    getOrgEquimentCallUseByOrgId() {
+      const orgId = getStorage("orgId");
+      getOrgEquimentCallUseByOrgId(orgId).then((response) => {
+        console.log(response.data, "response");
+        this.timeBalance = response.data.orgEquimentCallUse.timeBalance;
+        this.usedTime = response.data.orgEquimentCallUse.usedTime;
+        this.totalTime = response.data.orgEquimentCallUse.totalTime;
+      });
+    },
     getList() {
       let that = this;
-      getCallRechargeList(that.queryParams).then((response) => {
-        console.log(response, "response");
-        that.callRecordList = response.rows;
-        that.total = response.total;
-        that.loading = false;
-      });
+      if (that.adminStatus) {
+        getCallRechargeList(that.queryParams).then((response) => {
+          that.callRecordList = response.rows;
+          that.total = response.total;
+          that.loading = false;
+        });
+      } else {
+        that.queryParams.orgId = getStorage("orgId");
+        getCallRechargeListTob(that.queryParams).then((response) => {
+          that.callRecordList = response.rows;
+          that.total = response.total;
+          that.loading = false;
+        });
+      }
     },
     getAllDuration() {
       let that = this;

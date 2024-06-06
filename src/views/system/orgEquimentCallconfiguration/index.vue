@@ -243,6 +243,7 @@
 import {
   callconfigurationList,
   getequPopupList,
+  getequPopupListTob,
   getauthInfo,
 } from "@/api/system/callRecord";
 import useUserStore from "@/store/modules/user";
@@ -305,6 +306,9 @@ export default {
   created() {
     this.getList();
     this.adminStatus = computed(() => useUserStore().adminStatus).value;
+    if (!this.adminStatus) {
+      this.queryParams.orgId = getStorage("orgId");
+    }
   },
   methods: {
     showvalue(e) {
@@ -322,9 +326,18 @@ export default {
       let data = {
         orgId: row.orgId,
       };
-      getequPopupList("2a51fbe45380419889a7191ba6bc0422").then((response) => {
-        this.equPopupList = response.rows;
-      });
+      if (this.adminStatus) {
+        getequPopupList("2a51fbe45380419889a7191ba6bc0422").then((response) => {
+          this.equPopupList = response.rows;
+        });
+      } else {
+        getequPopupListTob("2a51fbe45380419889a7191ba6bc0422").then(
+          (response) => {
+            this.equPopupList = response.rows;
+          }
+        );
+      }
+
       //   打开弹窗
       this.open = true;
     },
@@ -337,6 +350,7 @@ export default {
       });
       let that = this;
       that.loading = true;
+      console.log(that.queryParams, "that.queryParams");
       callconfigurationList(that.queryParams).then((response) => {
         that.callRecordList = response.rows;
         that.total = response.total;
