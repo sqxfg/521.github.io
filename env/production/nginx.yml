@@ -20,6 +20,7 @@ spec:
       containers:
         - name: nginx
           image: registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/nginx:pro-<BUILD_TAG>
+          terminationGracePeriodSeconds: 15
           livenessProbe:
             httpGet:
               path: /index.html
@@ -54,6 +55,14 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress-nginx
+  annotations:
+    nginx.ingress.kubernetes.io/affinity: "cookie"
+    nginx.ingress.kubernetes.io/session-cookie-name: "route"
+    nginx.ingress.kubernetes.io/session-cookie-hash: "sha1"
+    nginx.ingress.kubernetes.io/server-snippet: |
+      if ($host = "www.bbt525.cn") {
+        rewrite ^/(.*)$ https://bbt525.cn/$1 permanent;
+      }
 spec:
   ingressClassName: nginx
   tls:
@@ -62,7 +71,7 @@ spec:
         - www.bbt525.cn
       secretName: tls-https
   rules:
-    - host: www.bbt525.cn
+    - host: bbt525.cn
       http:
         paths:
           - pathType: Prefix
@@ -72,7 +81,7 @@ spec:
                 name: nginx
                 port:
                   number: 80
-    - host: bbt525.cn
+    - host: www.bbt525.cn
       http:
         paths:
           - pathType: Prefix
