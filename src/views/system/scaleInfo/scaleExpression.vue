@@ -233,6 +233,7 @@
 	function cancelfun() {
 	  open.value = false;
 	  reset();
+	  getList();
 	}
 	/* 表格修改事件 */
 	function handleUpdate(e){

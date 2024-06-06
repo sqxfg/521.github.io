@@ -23,15 +23,15 @@ spec:
           livenessProbe:
             httpGet:
               path: /index.html
-              port: 443
-              scheme: HTTPS
+              port: 80
+              scheme: HTTP
             initialDelaySeconds: 30
             periodSeconds: 5
           readinessProbe:
             httpGet:
               path: /index.html
-              port: 443
-              scheme: HTTPS
+              port: 80
+              scheme: HTTP
             initialDelaySeconds: 30
             periodSeconds: 5
           env:
@@ -47,8 +47,8 @@ spec:
     app: nginx
   ports:
     - protocol: TCP
-      port: 443
-      targetPort: 443
+      port: 80
+      targetPort: 80
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -56,7 +56,22 @@ metadata:
   name: ingress-nginx
 spec:
   ingressClassName: nginx
+  tls:
+    - hosts:
+        - bbt525.cn
+        - www.bbt525.cn
+      secretName: tls-https
   rules:
+    - host: www.bbt525.cn
+      http:
+        paths:
+          - pathType: Prefix
+            path: /
+            backend:
+              service:
+                name: nginx
+                port:
+                  number: 80
     - host: bbt525.cn
       http:
         paths:
@@ -66,4 +81,4 @@ spec:
               service:
                 name: nginx
                 port:
-                  number: 443
+                  number: 80

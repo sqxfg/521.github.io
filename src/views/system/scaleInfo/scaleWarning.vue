@@ -170,6 +170,7 @@
 		 reset();
 		title.value="添加量表表达式"
 		open.value=true;
+		
 	}
 	//批量删除事件
 	function BatchDeleteFun(){
@@ -197,6 +198,7 @@
 	function cancelfun() {
 	  open.value = false;
 	  reset();
+	  getList();
 	}
 	/* 表格修改事件 */
 	function handleUpdate(e){

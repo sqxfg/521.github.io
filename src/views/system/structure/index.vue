@@ -54,11 +54,16 @@
 				<el-table-column prop="visitorNum" label="人员数量" show-overflow-tooltip />
 				<el-table-column prop="headUser" label="负责人" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-for="(item ,index) in userTreeList">
-							<div v-if="item.userId==scope.row.headUser">
-								{{item.nickName}}
-							</div>
-						</div>
+            <div v-if="scope.row.headUser != null">
+              <div v-for="(item ,index) in userTreeList">
+                <div v-if="item.userId==scope.row.headUser">
+                  {{item.nickName}}
+                </div>
+              </div>
+            </div>
+            <div v-if="scope.row.level != '0' && scope.row.status==='0' && scope.row.headUser == null ">
+              <el-button size="small" type="danger" link @click="add(scope.row,'1')">设置负责人</el-button>
+            </div>
 					</template>
 				</el-table-column>
 				<el-table-column label="操作" width="300">
@@ -79,7 +84,7 @@
 				</el-table-column>
 			</el-table>
 		</div>
-		<addOrg :rightDrawer="rightDrawer" ref="addOrg" :type="type" :userTreeList="userTreeList" :row="row">
+		<addOrg :rightDrawer="rightDrawer" ref="addOrg" :type="type" :row="row">
 		</addOrg>
     <importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
                   :downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle">

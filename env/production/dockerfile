@@ -1,13 +1,13 @@
 # 基础镜像
 FROM registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/psyoa:nginx
-
+#kubectl -n default create secret tls tls-https  --key ./bbt525.cn.key  --cert ./bbt525.cn.pem
 
 # 创建目录
 RUN mkdir -p /home/daotu/projects/daotu-ui
 #复制打包完成的文件
 COPY ./dist /home/daotu/projects/daotu-ui
-COPY ./bbt525.cn.key /etc/nginx/
-COPY ./bbt525.cn.pem /etc/nginx/
+#COPY ./bbt525.cn.key /etc/nginx/
+#COPY ./bbt525.cn.pem /etc/nginx/
 #COPY ./BN9iQqSGGL.txt /home/daotu/projects/daotu-ui
 # 指定路径
 WORKDIR /home/daotu/projects/daotu-ui/

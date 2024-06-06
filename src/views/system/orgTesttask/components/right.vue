@@ -27,7 +27,7 @@
 			</el-form-item>
 			<el-form-item prop="visType">
 				<el-select placeholder="请选择人员类型" v-model="queryParams.visType">
-					<el-option :label="item.typeName" :value="item.typeName" v-for="(item,index) of typeNameList"
+					<el-option :label="item.typeName" :value="item.typeValue" v-for="(item,index) of typeNameList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
@@ -99,7 +99,7 @@
 						<div v-else-if="scope.row.taskStatus==3">
 							已停用
 						</div>
-						<div v-else>已完成</div>
+						<div v-else>已结束</div>
 					</template>
 				</el-table-column>
 				<el-table-column prop="status" label="报告状态" show-overflow-tooltip>
