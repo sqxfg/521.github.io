@@ -54,6 +54,9 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress-nginx
+  annotations:
+    nginx.ingress.kubernetes.io/server-snippet: |
+      rewrite ^/(.*)$ https://bbt525.cn/$1 permanent;
 spec:
   ingressClassName: nginx
   tls:
@@ -62,7 +65,7 @@ spec:
         - www.bbt525.cn
       secretName: tls-https
   rules:
-    - host: www.bbt525.cn
+    - host: bbt525.cn
       http:
         paths:
           - pathType: Prefix
@@ -72,7 +75,7 @@ spec:
                 name: nginx
                 port:
                   number: 80
-    - host: bbt525.cn
+    - host: www.bbt525.cn
       http:
         paths:
           - pathType: Prefix
