@@ -67,8 +67,8 @@
       <el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="60"/>
       <el-table-column prop="nickName" label="姓名" show-overflow-tooltip />
       <el-table-column prop="userName" label="登录账号" show-overflow-tooltip />
-      <el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip/>
-      <el-table-column prop="postNames" label="角色名称：数据权限" show-overflow-tooltip width="300" />
+      <el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip width="150" />
+      <el-table-column prop="postNames" label="角色名称：数据权限" show-overflow-tooltip width="400" />
       <el-table-column prop="status" label="账号状态" show-overflow-tooltip width="100">
         <template #default="scope">
           <div v-if="scope.row.status == 0">启用</div>

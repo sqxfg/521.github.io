@@ -208,7 +208,6 @@ export default {
       isIntroduce: false, //显示咨询师介绍
       isAttendantId: false, //显示坐席工号
       isShow: false, //添加是否弹出
-      roleMenuId: [],
       isShowInterView: true,
       formVal: {
         userName: "",
@@ -377,14 +376,6 @@ export default {
           } else {
             this.isIntroduce = false;
           }
-
-          let arr = this.formVal.structureIds.split(",");
-          let newArr = [];
-          arr.forEach((item) => {
-            newArr.push(this.changeCascader(item, this.tableData));
-          });
-          this.roleMenuId = arr;
-          this.formVal.postIds = arr;
         }
       });
     },

@@ -94,7 +94,11 @@
       </el-form-item>
 
       <el-form-item prop="headUser" label="组织负责人 : ">
-        <el-select placeholder="请选择组织负责人" v-model="formVal.headUser">
+        <el-select
+            placeholder="请选择组织负责人"
+            v-model="formVal.headUser"
+            @change="changeHeadUser($event)"
+        >
           <el-option
             :label="item.nickName"
             :value="item.userId"
@@ -105,15 +109,15 @@
         <!-- <div>当前负责人未关联管理员角色，请及时关联对应账号角色</div> -->
         <div style="color:red">负责人不存在的话，请在子管理员页面添加。</div>
       </el-form-item>
-      <el-form-item prop="headUser" label="该负责人关联的角色 : ">
+      <el-form-item prop="headUserRoleId" label="该负责人关联的角色 : " v-if="this.roleList !== '' && this.roleList.length > 1">
         <el-select
           placeholder="请选择该负责人关联的角色"
-          v-model="formVal.xxxx"
+          v-model="formVal.headUserRoleId"
         >
           <el-option
-            :label="item.nickName"
-            :value="item.userId"
-            v-for="(item, index) of userList"
+            :label="item.roleName"
+            :value="item.RoleId"
+            v-for="(item, index) of roleList"
             :key="index"
           />
         </el-select>
@@ -126,8 +130,7 @@
 
     <el-form-item>
       <el-button type="primary" v-if="isAdd" @click="addElement" class=" "
-        >添加</el-button
-      >
+        >添加</el-button>
     </el-form-item>
     <div class="_btns" v-if="type != '3'">
       <el-button type="primary" @click="cancel('formVal')" class="cancel"
@@ -169,6 +172,7 @@ export default {
       orgNature: "",
       isDisabled: false,
       userList: "",
+      roleList: "",
       formVal: {
         superiorsId: "",
         SuperiorsId: "",
@@ -176,6 +180,7 @@ export default {
         strType: "",
         grade: "",
         headUser: "",
+        headUserRoleId: "",
         upgrade: false,
         EidtVal: [],
         level: "",
@@ -185,6 +190,13 @@ export default {
           {
             required: true,
             validator: validateOrganization,
+            trigger: "blur",
+          },
+        ],
+        headUserRoleId: [
+          {
+            required: true,
+            message: "请选择负责人的角色",
             trigger: "blur",
           },
         ],
@@ -332,6 +344,8 @@ export default {
     },
     getRow(val) {
       this.$nextTick(() => {
+        this.formVal.headUserRoleId = "";
+        this.roleList = "";
         if (this.type == "3") {
           if (
             this.formVal.EidtVal.length == 20 ||
@@ -355,6 +369,17 @@ export default {
 
             this.formVal.SuperiorsId = val.superiorsId;
             this.getArchitecture();
+            if (val.headUser !== '' ) {
+              this.userList.forEach((item) => {
+                if (val.headUser === item.userId) {
+                  this.roleList = item.roleStructureJson;
+                  if (this.roleList.length === 1) {
+                    this.formVal.headUserRoleId = item.roleStructureJson[0].RoleId;
+                  }
+                }
+              });
+            }
+
           } else if (val && this.type == "2") {
             //添加下级
             this.formVal.SuperiorsId = val.strId;
@@ -381,6 +406,19 @@ export default {
         });
       });
     },
+
+    changeHeadUser(val) {
+      this.userList.forEach((item) => {
+        if (val === item.userId) {
+          this.roleList = item.roleStructureJson;
+          if (this.roleList.length === 1) {
+            this.formVal.headUserRoleId = item.roleStructureJson[0].RoleId;
+          } else {
+            this.formVal.headUserRoleId = "";
+          }
+        }
+      });
+    }
   },
 
   watch: {
@@ -403,6 +441,7 @@ export default {
 
     let data2 = {}
     data2.orgId = getStorage("orgId")
+    // 过滤掉禁用的子管理员
     data2.status = '0'
     data2.pageNum=1
     data2.pageSize=1000
