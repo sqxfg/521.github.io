@@ -55,7 +55,7 @@ kind: Ingress
 metadata:
   name: ingress-nginx
   annotations:
-    nginx.ingress.kubernetes.io/proxy-body-size: "400m"
+    nginx.ingress.kubernetes.io/use-forwarded-headers: "true"
 spec:
   ingressClassName: nginx
   rules:
