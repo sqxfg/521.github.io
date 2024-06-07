@@ -55,6 +55,7 @@ kind: Ingress
 metadata:
   name: ingress-nginx
   annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "400m"
     nginx.ingress.kubernetes.io/server-snippet: |
       if ($host = "www.bbt525.cn") {
         rewrite ^/(.*)$ https://bbt525.cn/$1 permanent;
