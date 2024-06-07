@@ -355,7 +355,8 @@ export default {
         this.download(
           "system/orgVisitor/export",
           {
-            ...data,...this.queryParams
+            ...data,
+            ...this.queryParams,
           },
           `人员列表${str}.xlsx`
         ).then((res) => {

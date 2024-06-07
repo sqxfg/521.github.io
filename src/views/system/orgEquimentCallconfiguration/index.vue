@@ -54,7 +54,14 @@
       <el-table-column label="单位名称" align="center" prop="orgName" />
       <el-table-column label="单位账号" align="center" prop="userName" />
       <el-table-column
+        v-if="adminStatus"
         label="设备类型"
+        align="center"
+        prop="softwareBrandLabel"
+      />
+      <el-table-column
+        v-if="!adminStatus"
+        label="设备名称"
         align="center"
         prop="softwareBrandLabel"
       />
@@ -70,7 +77,12 @@
       </el-table-column>
       <el-table-column label="剩余分钟数" align="center" prop="balanceTime" />
       <el-table-column label="使用分钟数" align="center" prop="usedTime" />
-      <el-table-column label="总时长" align="center" prop="totalTime" />
+      <el-table-column
+        v-if="adminStatus"
+        label="总时长"
+        align="center"
+        prop="totalTime"
+      />
       <el-table-column
         label="操作"
         align="center"
@@ -221,7 +233,24 @@
       append-to-body
     >
       <el-table :data="equPopupList" border>
-        <el-table-column label="设备昵称" align="center" prop="equipmentName" />
+        <el-table-column
+          v-if="!adminStatus"
+          label="单位名称"
+          align="center"
+          prop="orgName"
+        />
+        <el-table-column
+          v-if="!adminStatus"
+          label="单位账号"
+          align="center"
+          prop="userName"
+        />
+        <el-table-column
+          v-if="adminStatus"
+          label="设备昵称"
+          align="center"
+          prop="equipmentName"
+        />
         <el-table-column
           label="设备名称"
           align="center"
@@ -233,7 +262,12 @@
           align="center"
           prop="zFQY7FsaWOw4CZ8L"
         />
-        <el-table-column label="绑定时间" align="center" prop="createTime" />
+        <el-table-column
+          v-if="adminStatus"
+          label="绑定时间"
+          align="center"
+          prop="createTime"
+        />
       </el-table>
     </el-dialog>
   </div>
