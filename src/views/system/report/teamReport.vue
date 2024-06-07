@@ -28,7 +28,7 @@
 					<div class="textStyle" v-html="item.instruction">
 					</div>
 				</div>
-				<div class="intriduce border">
+				<div class="intriduce border" v-if="item.readingnotes">
 					<div class="topIcon">量表说明</div>
 					<div class="textStyle" v-html="item.readingnotes">
 
@@ -438,7 +438,15 @@
 				}
 				getWebGroupData(data).then(res => {
 					this.scaleData = res.scaleData
-
+					// 推荐
+					let scaleIdsArr=[]
+					this.scaleData.forEach(item => {
+						scaleIdsArr.push(item.scaleId)
+					})
+					this.scaleId = this.$route.query.scaleId
+					let scaleIdVal=this.scaleId?this.scaleId:scaleIdsArr.join(",")
+					this.getPopularScienceList(scaleIdVal)
+					// 推荐
 					this.scaleData.forEach(item => {
 
 						let allObj = {};
@@ -727,7 +735,6 @@
 
 		mounted() {
 			this.getReport()
-			this.getPopularScienceList()
 		},
 
 

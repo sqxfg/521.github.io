@@ -32,7 +32,7 @@ let sliderObj={
 	textColor:'',
 	logoTitleColor:''
 }
-const title = import.meta.env.VITE_APP_TITLE;
+const title = "心理生态云平台";
 const settingsStore = useSettingsStore();
 const sideTheme = computed(() => {
 	switch (settingsStore.sideTheme){
