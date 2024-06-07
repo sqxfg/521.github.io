@@ -515,7 +515,7 @@ export default {
         let id = item.id;
         let answeringMode = this.answeringMode;
         getcallerDtail(id, answeringMode).then((response) => {
-          this.formCaller = response.data;
+          this.formCaller = response.data.sysEquipmentCall;
         });
       }
     },

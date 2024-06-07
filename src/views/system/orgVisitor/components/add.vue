@@ -58,6 +58,7 @@
         v-if="specification === '4' || specification === '5'"
       >
         <el-input
+          disabled
           v-model="formVal.nickName"
           placeholder="请输入人员账号"
           class="_input"
@@ -328,10 +329,9 @@ export default {
     },
     // 添加/编辑框
     submitForm(formName) {
-		console.log(this.formVal,"this.formVal");
+      console.log(this.formVal, "this.formVal");
       this.$refs[formName].validate((valid) => {
         if (valid) {
-			
           this.formVal.orgId = localStorage.getItem("orgId");
 
           this.formVal.tenantName = getTenantName();
@@ -350,7 +350,6 @@ export default {
           } else {
             orgVisitor(this.formVal).then((res) => {
               if (res.code == "200") {
-                
                 if (this.formVal.joinTask && this.formVal.joinTask == "0") {
                   // 走加入测评
                   let data = {};
