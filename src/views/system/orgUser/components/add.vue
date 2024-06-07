@@ -71,18 +71,18 @@
         <el-row
           :gutter="24"
           style="align-items: center"
-          v-for="(item, index) of formVal.xfxdyxInterviewPersonVos"
+          v-for="(item, index) of formVal.roleStructureJson"
           :key="index"
         >
           <el-col :span="6">
             <el-form-item
               :label="'分配角色 ：'"
-              :prop="'xfxdyxInterviewPersonVos.' + index + '.RoleIds'"
-              :rules="rules.xfxdyxInterviewPersonVos.RoleIds"
+              :prop="'roleStructureJson.' + index + '.RoleId'"
+              :rules="rules.roleStructureJson.RoleId"
             >
               <el-select
                 placeholder="请选择分配的角色"
-                v-model="item.RoleIds"
+                v-model="item.RoleId"
                 @change="changeRole($event, index)"
               >
                 <el-option
@@ -98,8 +98,8 @@
           <el-col :span="6">
             <el-form-item
               :label="'分配数据权限 ：'"
-              :prop="'xfxdyxInterviewPersonVos.' + index + '.postIds'"
-              :rules="rules.xfxdyxInterviewPersonVos.RoleIds"
+              :prop="'roleStructureJson.' + index + '.postIds'"
+              :rules="rules.roleStructureJson.postIds"
             >
               <el-tree
                 :data="tableData"
@@ -111,7 +111,7 @@
                     handleCheckChange(node, isSelect, index)
                 "
                 :props="{ label: 'label', children: 'children' }"
-                :default-checked-keys="roleMenuId"
+                :default-checked-keys='item.postIds.split(",")'
               >
               </el-tree>
             </el-form-item>
@@ -150,7 +150,7 @@
               type="danger"
               style=""
               @click.prevent="removeDomain(item, index)"
-              v-if="formVal.xfxdyxInterviewPersonVos.length > 1"
+              v-if="formVal.roleStructureJson.length > 1"
               >删除</el-button
             >
           </el-col>
@@ -214,15 +214,13 @@ export default {
         userName: "",
         phonenumber: "",
         nickName: "",
-        xfxdyxInterviewPersonVos: [
+        roleStructureJson:[
           {
-            RoleIds: "",
-            postIds: [],
+            RoleId: "",
+            postIds: "",
+            roleName: "",
           },
         ],
-        // RoleIds: [],
-        roleIds: [],
-        postIds: "",
         attendantId: "",
         introduce: "",
         remark: "",
@@ -250,34 +248,18 @@ export default {
             trigger: "blur",
           },
         ],
-        xfxdyxInterviewPersonVos: {
-          RoleIds: {
-            type: "array",
+        roleStructureJson: {
+          RoleId: {
             required: true,
             validator: validateRole,
             trigger: "change",
           },
           postIds: {
-            type: "array",
             required: true,
             validator: validateDataPower,
             trigger: "change",
           },
         },
-        // RoleIds: [
-        //   {
-        //     type: "array",
-        //     required: true,
-        //     validator: validateRole,
-        //     trigger: "change",
-        //   },
-        // ],
-        // postIds: [{
-        // 	type: 'array',
-        // 	required: true,
-        // 	validator: validateDataPower,
-        // 	trigger: 'change'
-        // }],
         attendantId: [
           {
             required: true,
@@ -297,82 +279,43 @@ export default {
   props: ["rightDrawer", "type", "rowsList", "row"],
   methods: {
     removeDomain(item, index) {
-      this.formVal.xfxdyxInterviewPersonVos.splice(index, 1);
+      this.formVal.roleStructureJson.splice(index, 1);
     },
     addDomain() {
-      this.formVal.xfxdyxInterviewPersonVos.push({
-        RoleIds: "",
-        //   isperson: false,
-        postIds: [],
-        // xxxx: [],
+      this.formVal.roleStructureJson.push({
+        RoleId: "",
+        postIds: "",
       });
     },
     handleCheckChange(node, isSelect, index) {
-      //   console.log(node, isSelect, index, "node, isSelect, index");
       this.$nextTick(() => {
         let checkedKeys = this.$refs["tree" + index][0].getCheckedKeys();
-        this.formVal.xfxdyxInterviewPersonVos[index].postIds = checkedKeys;
+        this.formVal.roleStructureJson[index].postIds = checkedKeys.toString();
         console.log(
-          this.formVal.xfxdyxInterviewPersonVos,
-          "this.formVal.xfxdyxInterviewPersonVos"
+          this.formVal.roleStructureJson,
+          "this.formVal.roleStructureJson"
         );
       });
     },
-    handleChange(value) {
-      let arr = [];
-      value.forEach((item) => {
-        item.forEach((p) => {
-          arr.push(p);
-        });
-      });
-      arr = Array.from(new Set(arr));
-      this.formVal.postIds = arr;
-      console.log(arr, "arr");
-      if (arr.length == 0) {
-        this.formVal.postIds = "";
-      }
-    },
     changeRole(value, index) {
-      console.log(value, index, "e");
       this.rowsList.forEach((item) => {
         if (item.roleId == value) {
-          this.formVal.xfxdyxInterviewPersonVos[index].roleName = item.roleName;
+          this.formVal.roleStructureJson[index].roleName = item.roleName;
         }
       });
-      //   var obj = [];
-      //   this.rowsList.forEach((item) => {
-      //     e.forEach((p) => {
-      //       if (item.roleId == p) {
-      //         obj.push(item);
-      //       }
-      //     });
-      //   });
-      //   if (e.indexOf("128") > -1) {
-      //     this.isIntroduce = true;
-      //   } else {
-      //     this.isIntroduce = false;
-      //   }
-      //   obj.forEach((item) => {
-      //     if (item.paging == 0) {
-      //       this.isAttendantId = true;
-      //     } else {
-      //       this.isAttendantId = false;
-      //     }
-      //   });
     },
     beforeClose() {
       this.isIntroduce = false;
       this.isAttendantId = false;
       this.$parent.rightDrawer = false;
       this.$refs.formVal.resetFields();
-      this.$refs.tree.setCheckedKeys([]);
+      // this.$refs.tree.setCheckedKeys([]);
     },
     openDrawer() {
       if (!this.type) {
         this.$refs.formVal.resetFields();
         this.formVal.attendantId = "";
         this.isAttendantId = false;
-        this.formVal.roleIds = "";
       }
       this.getRow(this.row);
     },
@@ -382,9 +325,18 @@ export default {
         this.formVal.tenantName = getTenantName();
         this.formVal.orgId = getStorage("orgId");
         if (val) {
-          console.log(this.formVal, "this.formVal");
-          console.log(this.type, "this.type");
-          if (!this.type) {
+          if (this.type == 1) {
+            editRoletUser(this.formVal).then((res) => {
+              if (res.code == "200") {
+                this.$message({
+                  message: "编辑成功",
+                  type: "success",
+                });
+                this.$parent.rightDrawer = false;
+                this.$parent.getList();
+              }
+            });
+          } else {
             RoletUser(this.formVal).then((res) => {
               if (res.code == 200) {
                 this.$message.success("添加成功");
@@ -411,7 +363,7 @@ export default {
         if (val && this.type == "1") {
           this.formVal = JSON.parse(JSON.stringify(val));
 
-          this.formVal.RoleIds = this.formVal.userRoleIds
+          this.formVal.RoleId = this.formVal.userRoleIds
             .split(",")
             .filter((element) => element !== "");
 
@@ -426,7 +378,6 @@ export default {
             this.isIntroduce = false;
           }
 
-          this.formVal.roleIds = [];
           let arr = this.formVal.structureIds.split(",");
           let newArr = [];
           arr.forEach((item) => {
@@ -484,7 +435,6 @@ export default {
     getStructure(data).then((res) => {
       this.tableData = res.data;
       this.change(this.tableData);
-      console.log(this.tableData, "tableData");
     });
   },
 };
