@@ -20,13 +20,13 @@
 			</el-table-column>
 			<el-table-column prop="strId" label="预警处理状况" show-overflow-tooltip>
 				<template #default="scope">
-					<div v-if="scope.row.warnStatus==0">
+					<div v-if="scope.row.interveneStatus==0">
 						未处理
 					</div>
-					<div v-else-if="scope.row.warnStatus==1">
+					<div v-else-if="scope.row.interveneStatus==1">
 						干预中
 					</div>
-					<div v-else>
+					<div v-else-if="scope.row.interveneStatus==2">
 						已解除
 					</div>
 				</template>

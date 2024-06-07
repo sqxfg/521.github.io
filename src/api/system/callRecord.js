@@ -36,6 +36,15 @@ export function getCallRechargeList(query) {
     })
 }
 
+// 充值记录列表TOB
+export function getCallRechargeListTob(query) {
+    return request({
+        url: '/system/orgEquipmentCallRecharge/orgGetRechargeList',
+        method: 'get',
+        params: query
+    })
+}
+
 // 查询平台通话默认设置
 export function getSysEquipmentCallSetInfo(query) {
     return request({
@@ -63,6 +72,15 @@ export function getequPopupList(orgId) {
     })
 }
 
+//TOB端（单位端）设备分布弹窗
+export function getequPopupListTob(orgId) {
+    return request({
+        url: '/system/orgEquipment/equDistributePopupList/' + orgId,
+        method: 'get',
+        // params: query
+    })
+}
+
 //查询单位和设备关联数据列表
 export function getBoundList(query) {
     return request({
@@ -73,11 +91,10 @@ export function getBoundList(query) {
 }
 
 // 查询心理专线虚拟电话接听人列表
-export function getcallerList(query) {
+export function getcallerList(orgId) {
     return request({
-        url: '/system/sysEquipmentCall/callerList',
+        url: '/system/sysEquipmentCall/callerList/' + orgId,
         method: 'get',
-        params: query
     })
 }
 
@@ -118,5 +135,56 @@ export function bindingDirective(orgId) {
     return request({
         url: '/system/orgEquipment/bindingDirective/' + orgId,
         method: 'get',
+    })
+}
+
+// TOB端（单位端）通话余额
+export function getOrgEquimentCallUseByOrgId(orgId) {
+    return request({
+        url: '/system/orgEquimentCallUse/getOrgEquimentCallUseByOrgId/' + orgId,
+        method: 'get',
+    })
+}
+
+// TOB端 获取单位配置的接听方式
+export function getOrgAnsweringMode(orgId) {
+    return request({
+        url: '/system/organizational/getOrgAnsweringMode/' + orgId,
+        method: 'get',
+    })
+}
+
+//TOB端  修改心理专线虚拟电话接听人 Put请求
+export function sysEquipmentCall(data) {
+    return request({
+        url: '/system/sysEquipmentCall',
+        method: 'put',
+        data: data
+    })
+}
+
+//TOB端 删除心理专线虚拟电话接听人
+export function deleteCall(ids) {
+    return request({
+        url: '/system/sysEquipmentCall/' + ids,
+        method: 'delete'
+    })
+}
+
+//TOB端 根据id获取心理专线虚拟电话接听人信息
+export function getcallerDtail(id, answeringMode) {
+    return request({
+        url: '/system/sysEquipmentCall/callerDtail/' + id + '/' + answeringMode,
+        method: 'get',
+        // params: query
+    })
+}
+
+//TOB端 新增心理专线虚拟通话接听人
+export function addCall(data) {
+    return request({
+        url: '/system/sysEquipmentCall/add',
+        method: 'post',
+        data: data
     })
 }

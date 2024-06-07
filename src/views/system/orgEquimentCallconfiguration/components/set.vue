@@ -47,6 +47,7 @@
           <div class="t-title">通话终端号码 {{ index + 1 }}：</div>
           <div style="margin-left: 20px">{{ item.phone }}</div>
         </div>
+
         <div class="text">
           <div class="t-title">姓氏：</div>
           <div style="margin-left: 20px">{{ item.lastName }}</div>
@@ -55,13 +56,72 @@
           <div class="t-title">名字：</div>
           <div style="margin-left: 20px">{{ item.firstName }}</div>
         </div>
+        <div class="caozuo">
+          <span style="margin-right: 20px" @click="showcaller('1', item)"
+            >编辑</span
+          >
+          <span @click="deletecaller(item)">删除</span>
+        </div>
+      </div>
+      <div
+        class="add-box"
+        v-if="!adminStatus && callerList.length < 3"
+        @click="showcaller('0')"
+      >
+        添加号码
       </div>
     </div>
-    <div class="top">
+    <!-- 添加/编辑 弹窗  -->
+    <el-dialog
+      :title="callertitle"
+      v-model="showdiv"
+      width="500px"
+      style="text-align: center"
+      append-to-body
+    >
+      <el-form
+        label-width="130px"
+        class="_addInputs"
+        :model="formCaller"
+        ref="formCaller"
+        :rules="rulescaller"
+      >
+        <el-form-item prop="phone" label="通话终端号码 : ">
+          <el-input
+            v-model="formCaller.phone"
+            placeholder="请输入通话终端号码"
+            class="_input"
+          />
+        </el-form-item>
+        <el-form-item prop="lastName" label="姓氏 : ">
+          <el-input
+            v-model="formCaller.lastName"
+            placeholder="请输入姓氏"
+            class="_input"
+          />
+        </el-form-item>
+        <el-form-item prop="firstName" label="名字 : ">
+          <el-input
+            v-model="formCaller.firstName"
+            placeholder="请输入名字"
+            class="_input"
+          />
+        </el-form-item>
+      </el-form>
+      <div
+        slot="footer"
+        class="dialog-footer"
+        style="text-align: center; margin-top: 50px"
+      >
+        <el-button @click="showdiv = false">取 消</el-button>
+        <el-button type="primary" @click="submitcaller">确 定</el-button>
+      </div>
+    </el-dialog>
+    <div class="top" v-if="adminStatus">
       <div class="span"></div>
       <div class="title">余额配置</div>
     </div>
-    <div class="flex-box">
+    <div class="flex-box" v-if="adminStatus">
       <div
         class="flex-item"
         style="flex-direction: row; justify-content: space-around"
@@ -92,6 +152,7 @@
       </div>
     </div>
     <el-form
+      v-if="adminStatus"
       style="margin-top: 40px"
       :model="queryParams"
       ref="queryForm"
@@ -120,6 +181,7 @@
       </el-form-item>
     </el-form>
     <el-table
+      v-if="adminStatus"
       v-loading="loading"
       :data="callRecordList"
       @selection-change="handleSelectionChange"
@@ -150,6 +212,7 @@
     </el-table>
 
     <pagination
+      v-if="adminStatus"
       v-show="total > 0"
       :total="total"
       v-model:page.sync="queryParams.pageNum"
@@ -266,13 +329,21 @@ import {
   getcallerList,
   getBalanceInfo,
   PostCallRecharge,
+  getOrgAnsweringMode,
+  sysEquipmentCall,
+  addCall,
+  deleteCall,
+  getcallerDtail,
 } from "@/api/system/callRecord";
+import useUserStore from "@/store/modules/user";
 import { getData } from "@/api/dictionaryTable";
 import { setStorage, getStorage } from "@/utils/auth";
 export default {
   name: "orgEquipmentCallRecord",
   data() {
     return {
+      adminStatus: "",
+      answeringMode: "",
       rechargeList: [],
       rules: {
         userName: [
@@ -297,6 +368,26 @@ export default {
           { required: true, message: "证明资料不能为空", trigger: "blur" },
         ],
       },
+      rulescaller: {
+        phone: [
+          { required: true, message: "请输入手机号", trigger: "blur" },
+          {
+            pattern: /^1[34578]\d{9}$/,
+            message: "请输入正确的手机号",
+            trigger: "blur",
+          },
+        ],
+        lastName: [
+          { required: true, message: "姓氏不能为空", trigger: "blur" },
+        ],
+        firstName: [
+          { required: true, message: "名字不能为空", trigger: "blur" },
+        ],
+      },
+      callertitle: "",
+      callertype: "",
+      formCaller: {},
+      showdiv: false,
       addform: {},
       title1: "通话充值",
       open1: false,
@@ -321,6 +412,7 @@ export default {
     };
   },
   mounted() {
+    this.adminStatus = computed(() => useUserStore().adminStatus).value;
     this.getList();
     this.formVal = JSON.parse(this.$route.query.detail);
     console.log(this.formVal, "this.formVal");
@@ -329,6 +421,7 @@ export default {
     this.getBoundList();
     this.getcallerList();
     this.getBalanceInfo();
+    this.getOrgAnsweringMode();
   },
   methods: {
     submitForm() {
@@ -351,6 +444,81 @@ export default {
         this.getList();
       });
     },
+    submitcaller() {
+      console.log(this.callertype, this.formCaller, "this.callertype");
+      //   完成校验后执行
+      this.$refs.formCaller.validate((valid) => {
+        if (valid) {
+          if (this.callertype == 1) {
+            sysEquipmentCall(this.formCaller).then((response) => {
+              this.$message({
+                message: "修改成功",
+                type: "success",
+              });
+              this.showdiv = false;
+              this.getcallerList();
+            });
+          } else {
+            let data = {
+              orgId: this.formVal.orgId,
+              answeringMode: this.answeringMode,
+              phone: this.formCaller.phone,
+              lastName: this.formCaller.lastName,
+              firstName: this.formCaller.firstName,
+            };
+            addCall(data).then((response) => {
+              this.$message({
+                message: "添加成功",
+                type: "success",
+              });
+              this.showdiv = false;
+              this.getcallerList();
+            });
+          }
+        }
+      });
+    },
+    deletecaller(item) {
+      this.$confirm("确认删除该条数据吗？", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+      })
+        .then(() => {
+          let ids = item.id;
+          deleteCall(ids).then((response) => {
+            this.$message({
+              message: "删除成功",
+              type: "success",
+            });
+            this.getcallerList();
+          });
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消删除",
+          });
+        });
+    },
+    showcaller(type, item) {
+      this.callertype = type;
+      this.showdiv = true;
+      if (type == 0) {
+        this.callertitle = "新增";
+        this.formCaller = {};
+      } else {
+        this.callertitle = "编辑";
+        // let data = {
+        //   id: item.id,
+        //   answeringMode: this.answeringMode,
+        // };
+        let id = item.id;
+        let answeringMode = this.answeringMode;
+        getcallerDtail(id, answeringMode).then((response) => {
+          this.formCaller = response.data;
+        });
+      }
+    },
     openRecharge() {
       this.open1 = true;
     },
@@ -370,6 +538,17 @@ export default {
         item.disabled = true;
       });
     },
+    getOrgAnsweringMode() {
+      const orgId = this.formVal.orgId;
+      getOrgAnsweringMode(orgId).then((response) => {
+        this.answeringMode = response.data.answeringMode;
+        if (this.answeringMode == 0) {
+          console.log("心理专线");
+        } else {
+          console.log("虚拟通话");
+        }
+      });
+    },
     getBalanceInfo() {
       const orgId = this.formVal.orgId;
       getBalanceInfo(orgId).then((response) => {
@@ -377,10 +556,11 @@ export default {
       });
     },
     getcallerList() {
-      let data = {
-        orgId: this.formVal.orgId,
-      };
-      getcallerList(data).then((response) => {
+      //   let data = {
+      //     orgId: this.formVal.orgId,
+      //   };
+      let orgId = this.formVal.orgId;
+      getcallerList(orgId).then((response) => {
         this.callerList = response.rows;
       });
     },
@@ -490,12 +670,20 @@ export default {
   flex-wrap: wrap;
   .flex-item {
     width: 20%;
+    position: relative;
     padding: 20px;
     margin-bottom: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
+    .caozuo {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      color: #00bfbf;
+      cursor: pointer;
+    }
     .time {
       font-size: 14px;
       color: #ccc;
@@ -522,6 +710,13 @@ export default {
     ::v-deep .el-input__inner {
       text-align: center;
     }
+  }
+  .add-box {
+    width: 20%;
+    text-align: right;
+    margin-top: 20px;
+    cursor: pointer;
+    color: #00bfbf;
   }
 }
 </style>

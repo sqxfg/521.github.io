@@ -39,7 +39,7 @@
 
 					</div>
 				</div>
-				<div class="intriduce border">
+				<div class="intriduce border" v-if="item.readingnotes">
 					<div class="topIcon">量表说明</div>
 					<div class="textStyle" v-html="item.readingnotes">
 
@@ -328,8 +328,18 @@
 					scaleId: this.$route.query.scaleId
 				}
 				getWebSeparateData(data).then(res => {
-
 					this.scaleData = res.scaleData
+					// 推荐
+					let scaleIdsArr=[]
+					this.scaleData.forEach(item => {
+						scaleIdsArr.push(item.scaleId)
+					})
+					this.scaleId = this.$route.query.scaleId
+					let scaleIdVal=this.scaleId?this.scaleId:scaleIdsArr.join(",")
+					this.getPopularScienceList(scaleIdVal)
+					// 推荐
+					
+					
 					this.factorData = res.factorData
 					this.factorAnalysis = res.factorAnalysis
 					this.factorAnswer = res.factorAnswer
@@ -488,6 +498,7 @@
 								}
 							})
 							this.factorAnswer.forEach(p2 => {
+								console.log(p2,"p2");
 								if (p2.scaleId == item.scaleId) {
 									// 合并三个数组为一个数组
 									let combined = p2.topicNumber.map((num, index) => {
@@ -497,7 +508,7 @@
 											topicNumber: num
 										};
 									});
-
+									
 									// 根据topicNumber进行排序
 									combined.sort((a, b) => a.topicNumber - b.topicNumber);
 
@@ -546,9 +557,7 @@
 		mounted() {
 			this.templateId = this.$route.query.templateId
 			this.taskId = this.$route.query.taskId
-			this.scaleId = this.$route.query.scaleId
-			let scaleIds=this.$route.query.scaleIds
-			this.getPopularScienceList(this.scaleId?this.scaleId:scaleIds)
+			
 			if (this.taskId != null) {
 				this.getReport()
 				this.getTemDetaill()
