@@ -20,7 +20,6 @@ spec:
       containers:
         - name: nginx
           image: registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/nginx:pro-<BUILD_TAG>
-          terminationGracePeriodSeconds: 15
           livenessProbe:
             httpGet:
               path: /index.html
