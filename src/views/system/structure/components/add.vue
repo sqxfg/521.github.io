@@ -57,7 +57,7 @@
     >
       <el-form-item
         prop="SuperiorsId"
-        label="※上级组织 : "
+        label="上级组织 : "
         v-if="formVal.superiorsId != '0'"
       >
         <el-cascader
@@ -70,7 +70,7 @@
           v-model="formVal.SuperiorsId"
         ></el-cascader>
       </el-form-item>
-      <el-form-item prop="strName" label="※组织名称 : ">
+      <el-form-item prop="strName" label="组织名称 : ">
         <el-input
           v-model="formVal.strName"
           placeholder="请输入组织名称"
@@ -78,7 +78,7 @@
         />
       </el-form-item>
 
-      <el-form-item prop="strType" label="※组织类型 : ">
+      <el-form-item prop="strType" label="组织类型 : ">
         <el-select placeholder="请选择组织类型" v-model="formVal.strType">
           <el-option
             :label="item.typeName"
@@ -89,7 +89,7 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item prop="grade" label="年级信息 : " v-if="type === '1'">
+      <el-form-item prop="grade" label="年级信息 : " v-if="this.orgNature === '0' && type === '1'">
         <el-input v-model="formVal.grade" placeholder="请输入年级信息" class="_input"/>
       </el-form-item>
 

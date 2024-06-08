@@ -30,7 +30,7 @@
 		</el-row>
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 		<div>
-			<el-table :data="tableData" v-loading="loading" row-key="strId" style="width: 100%; margin-bottom: 20px"
+			<el-table :data="tableData" v-loading="loading" row-key="strId" default-expand-all style="width: 100%; margin-bottom: 20px"
 				border stripe>
 				<el-table-column prop="strName" label="组织名称" show-overflow-tooltip />
 				<el-table-column prop="strType" label="组织类型" show-overflow-tooltip>
@@ -50,19 +50,15 @@
             <div v-if="scope.row.status==2">已毕业</div>
           </template>
         </el-table-column>
-        <el-table-column prop="grade" label="年级信息" show-overflow-tooltip />
+        <el-table-column prop="grade" label="年级信息" v-if="this.orgNature === '0'" show-overflow-tooltip />
 				<el-table-column prop="visitorNum" label="人员数量" show-overflow-tooltip />
 				<el-table-column prop="headUser" label="负责人" show-overflow-tooltip>
 					<template #default="scope">
             <div v-if="scope.row.headUser != null">
-              <div v-for="(item ,index) in userTreeList">
-                <div v-if="item.userId==scope.row.headUser">
-                  {{item.nickName}}
-                </div>
-              </div>
+                  {{scope.row.headUserName}}
             </div>
             <div v-if="scope.row.level != '0' && scope.row.status==='0' && scope.row.headUser == null ">
-              <el-button size="small" type="danger" link @click="add(scope.row,'1')">设置负责人</el-button>
+              <el-button size="small" type="danger" link @click="add(scope.row,'1')">请设置负责人</el-button>
             </div>
 					</template>
 				</el-table-column>
@@ -97,13 +93,9 @@ import {
   getStorage, getTenantName, getToken
 } from "@/utils/auth"
 	import {
-		getData,
-	} from "@/api/dictionaryTable";
-	import {
 		getListUser,
 	} from "@/api/system/orgUser";
 	import {
-		getStructureTree,
 		getStructure,
 		structureType
 	} from "@/api/system/structure";
@@ -122,6 +114,8 @@ import {
 				type: "",
 				row: "",
 				loading: true,
+        // 单位性质
+        orgNature: "",
 
         // 导入
         openImportDialog: false,
@@ -145,8 +139,6 @@ import {
         },
         actionUrl: import.meta.env.VITE_APP_BASE_API + "/system/structure/importData/" + getStorage("orgId"),
         downLoadUrl: "system/structure/importTemplate", //模板下载地址
-
-				userTreeList: "",
 				architectureList: [],
 				queryParams: {
 					pageNum: 1,
@@ -205,6 +197,7 @@ import {
 
 			getList() {
 				this.loading = true
+        this.orgNature = getStorage("orgNature")
 				this.queryParams.orgId = getStorage("orgId")
 				getStructure(this.queryParams).then(res => {
 					this.tableData = res.data
@@ -213,19 +206,9 @@ import {
 					}, 800)
 				})
 			},
-			getTree() {
-				let data = {}
-				data.orgId = getStorage("orgId")
-				data.pageNum=1
-				data.pageSize=1000
-				getListUser(data).then(res => {
-					this.userTreeList = res.rows
-				})
-			},
 			getArchitecture() {
 				//组织类型
 				let data = {
-					typeKeytypeKey: "org_architecture",
 					orgId: getStorage("orgId")
 				}
 				structureType(data).then(res => {
@@ -238,8 +221,6 @@ import {
 		mounted() {
 			this.getArchitecture()
 			this.getList()
-			this.getTree()
-
 		}
 	};
 </script>

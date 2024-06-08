@@ -115,6 +115,7 @@
         style="width: 100%; margin-bottom: 20px"
         row-key="orgId"
         border
+        default-expand-all
         :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
         stripe
       >
