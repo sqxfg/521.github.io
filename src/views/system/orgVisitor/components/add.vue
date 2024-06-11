@@ -45,6 +45,7 @@
         v-if="specification === '3'"
       >
         <el-input
+          :disabled="this.type == 1"
           v-model="formVal.identity"
           placeholder="请输入身份证号"
           class="_input"
@@ -58,7 +59,7 @@
         v-if="specification === '4' || specification === '5'"
       >
         <el-input
-          disabled
+          :disabled="this.type == 1"
           v-model="formVal.nickName"
           placeholder="请输入人员账号"
           class="_input"
@@ -323,6 +324,9 @@ export default {
           if (this.type == "1" || this.type == "2") {
             this.formVal = JSON.parse(JSON.stringify(val));
             this.formVal.StrId = this.formVal.strId.split(",");
+            if (!this.formVal.identity || this.formVal.identity == null) {
+              this.formVal.identity = this.formVal.nickName;
+            }
           }
         }
       });
