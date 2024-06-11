@@ -55,7 +55,7 @@
 							<div v-if="item.iswarning=='0'">
 								效度判定:{{item.validity}}
 							</div>
-							
+
 							<div v-else>
 								效度判定:无效度判定
 							</div>
@@ -80,10 +80,14 @@
 									</div>
 								</template>
 							</el-table-column>
-							<el-table-column prop="scoreRegular" label="正常参考值" v-if="item.iswarning=='0'" show-overflow-tooltip align="center" />
-							<el-table-column prop="scoreYellow" label="轻度参考值" v-if="item.iswarning=='0'" show-overflow-tooltip align="center" />
-							<el-table-column prop="scoreOrange" label="中度参考值" v-if="item.iswarning=='0'" show-overflow-tooltip align="center" />
-							<el-table-column prop="scoreRed" label="重度参考值" v-if="item.iswarning=='0'" show-overflow-tooltip align="center" />
+							<el-table-column prop="scoreRegular" label="正常参考值" v-if="item.iswarning=='0'"
+								show-overflow-tooltip align="center" />
+							<el-table-column prop="scoreYellow" label="轻度参考值" v-if="item.iswarning=='0'"
+								show-overflow-tooltip align="center" />
+							<el-table-column prop="scoreOrange" label="中度参考值" v-if="item.iswarning=='0'"
+								show-overflow-tooltip align="center" />
+							<el-table-column prop="scoreRed" label="重度参考值" v-if="item.iswarning=='0'"
+								show-overflow-tooltip align="center" />
 
 						</el-table>
 					</div>
@@ -91,7 +95,7 @@
 						提示：轻中重度参考值，仅作为测评人员在本次测评活动中心理健康状态的评估参考。
 					</div>
 				</div>
-				<div class="intriduce border">
+				<div class="intriduce border" v-if="item.factorAnalysis.length>0">
 					<div class="topIcon">因子分析</div>
 					<div class="titleStyle" style="justify-content: end;">
 						<div class="_display_row">
@@ -183,11 +187,11 @@
 							<div class="contentStyle">
 								{{p.text}}
 							</div>
-							
+
 						</div>
 					</div>
 				</div>
-				<div class="intriduce border"  v-if="RecommendList.length>0">
+				<div class="intriduce border" v-if="RecommendList.length>0">
 					<div class="topIcon">专属推荐</div>
 					<div v-for="p of RecommendList" class="everyArticle">
 						<div class="_left_img">
@@ -198,7 +202,7 @@
 							<div class="contentStyle">
 								{{p.text}}
 							</div>
-							
+
 						</div>
 					</div>
 				</div>
@@ -260,14 +264,13 @@
 				scaleData: "",
 				factorData: "",
 				factorAnalysis: "",
-				factorAnalysis: "",
 				templates: "",
 				showDialog: false,
 				factorNameArr: [],
 				templateId: "",
 				formVal: "",
-				recommendList:[],
-				RecommendList:[]
+				recommendList: [],
+				RecommendList: []
 			}
 		},
 		methods: {
@@ -277,7 +280,7 @@
 				data.scaleId = scaleId
 				data.orgNature = getStorage("orgNature")
 				data.stage = getStorage("stage") ? getStorage("stage") : ""
-				let userObj=JSON.parse(getStorage("userObj"))
+				let userObj = JSON.parse(getStorage("userObj"))
 				data.usePlatformArticle = userObj.usePlatformArticle
 				data.usePlatformAudio = userObj.usePlatformAudio
 				data.usePlatformVideo = userObj.usePlatformVideo
@@ -301,7 +304,7 @@
 					detail.forEach((item, index) => {
 						let data = {}
 						data.key = item + " : "
-						data.val = content[index]=='null'?'暂无':content[index]
+						data.val = content[index] == 'null' ? '暂无' : content[index]
 						arr.push(data)
 					})
 					this.formVal = arr
@@ -331,16 +334,16 @@
 				getWebSeparateData(data).then(res => {
 					this.scaleData = res.scaleData
 					// 推荐
-					let scaleIdsArr=[]
+					let scaleIdsArr = []
 					this.scaleData.forEach(item => {
 						scaleIdsArr.push(item.scaleId)
 					})
 					this.scaleId = this.$route.query.scaleId
-					let scaleIdVal=this.scaleId?this.scaleId:scaleIdsArr.join(",")
+					let scaleIdVal = this.scaleId ? this.scaleId : scaleIdsArr.join(",")
 					this.getPopularScienceList(scaleIdVal)
 					// 推荐
-					
-					
+
+
 					this.factorData = res.factorData
 					this.factorAnalysis = res.factorAnalysis
 					this.factorAnswer = res.factorAnswer
@@ -499,7 +502,7 @@
 								}
 							})
 							this.factorAnswer.forEach(p2 => {
-								console.log(p2,"p2");
+								console.log(p2, "p2");
 								if (p2.scaleId == item.scaleId) {
 									// 合并三个数组为一个数组
 									let combined = p2.topicNumber.map((num, index) => {
@@ -509,7 +512,7 @@
 											topicNumber: num
 										};
 									});
-									
+
 									// 根据topicNumber进行排序
 									combined.sort((a, b) => a.topicNumber - b.topicNumber);
 
@@ -541,14 +544,17 @@
 							value: this.templates.sex
 						}]
 						this.scaleData.forEach(p => {
-							if (p.factorData[0].scaleWarnLevel == "0") {
-								p.scaleWarnLevelName = "正常"
-							} else if (p.factorData[0].scaleWarnLevel == "1") {
-								p.scaleWarnLevelName = "轻度"
-							} else if (p.factorData[0].scaleWarnLevel == "2") {
-								p.scaleWarnLevelName = "中度"
-							} else if (p.factorData[0].scaleWarnLevel == "3") {
-								p.scaleWarnLevelName = "重度"
+							if (p.factorData[0]) {
+
+								if (p.factorData[0].scaleWarnLevel == "0") {
+									p.scaleWarnLevelName = "正常"
+								} else if (p.factorData[0].scaleWarnLevel == "1") {
+									p.scaleWarnLevelName = "轻度"
+								} else if (p.factorData[0].scaleWarnLevel == "2") {
+									p.scaleWarnLevelName = "中度"
+								} else if (p.factorData[0].scaleWarnLevel == "3") {
+									p.scaleWarnLevelName = "重度"
+								}
 							}
 						})
 					}
@@ -558,7 +564,7 @@
 		mounted() {
 			this.templateId = this.$route.query.templateId
 			this.taskId = this.$route.query.taskId
-			
+
 			if (this.taskId != null) {
 				this.getReport()
 				this.getTemDetaill()
