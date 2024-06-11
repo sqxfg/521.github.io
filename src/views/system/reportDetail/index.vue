@@ -307,7 +307,7 @@
 						taskId: row.taskId,
 						visitorId: row.visId,
 						scaleId: scaleId,
-						templateId: row.orgTesttask.templateId
+						templateId: row.orgTesttask.templateId,
 					}
 				})
 			},

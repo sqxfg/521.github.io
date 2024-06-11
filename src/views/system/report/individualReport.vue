@@ -292,7 +292,7 @@
 				let obj = {
 					temId: this.templateId,
 					perId: this.$route.query.visitorId,
-					tenantName: getTenantName()
+					tenantName: getTenantName(),
 				};
 				getTemInfo(obj).then((res) => {
 					let detail = res.rows[0].fieldName.slice(0, -1).split("#")
@@ -325,7 +325,8 @@
 					taskId: this.taskId,
 					tenantName: getTenantName(),
 					visitorId: this.$route.query.visitorId,
-					scaleId: this.$route.query.scaleId
+					scaleId: this.$route.query.scaleId,
+					id: this.$route.query.id
 				}
 				getWebSeparateData(data).then(res => {
 					this.scaleData = res.scaleData
