@@ -55,6 +55,9 @@ kind: Ingress
 metadata:
   name: ingress-nginx
   annotations:
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "120s"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "90s"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "90s"
     nginx.ingress.kubernetes.io/proxy-body-size: "400m"
     nginx.ingress.kubernetes.io/server-snippet: |
       if ($host = "www.bbt525.cn") {
