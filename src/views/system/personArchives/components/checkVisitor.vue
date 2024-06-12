@@ -278,6 +278,7 @@
         }
 				let data = {
           "orgId": getStorage("orgId"),
+          "roleId": getStorage("roleId"),
           "userId": userId,
           "status": "0",
 					"superiorsId": strId,

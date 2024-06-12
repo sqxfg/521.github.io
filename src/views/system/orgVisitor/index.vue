@@ -591,6 +591,7 @@ export default {
       data.orgId = getStorage("orgId");
       if ("02" === getStorage("userType")) {
         data.userId = getStorage("userId");
+        data.roleId = getStorage("roleId");
       }
       // 过滤掉已毕业、停用的组织
       data.status = "0";

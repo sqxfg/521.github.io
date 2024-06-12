@@ -284,6 +284,7 @@
 				data.orgId = getStorage("orgId")
 				if ('02' === getStorage("userType")) {
 					data.userId = getStorage("userId");
+          data.roleId = getStorage("roleId");
 				}
 				getStructure(data).then(res => {
 					this.treeList = res.data
