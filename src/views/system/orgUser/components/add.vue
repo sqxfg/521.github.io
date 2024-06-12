@@ -290,10 +290,6 @@ export default {
       this.$nextTick(() => {
         let checkedKeys = this.$refs["tree" + index][0].getCheckedKeys();
         this.formVal.roleStructureJson[index].postIds = checkedKeys.toString();
-        console.log(
-          this.formVal.roleStructureJson,
-          "this.formVal.roleStructureJson"
-        );
       });
     },
     changeRole(value, index) {
@@ -312,9 +308,19 @@ export default {
     },
     openDrawer() {
       if (!this.type) {
+        // 添加
+        console.log("添加")
         this.$refs.formVal.resetFields();
         this.formVal.attendantId = "";
         this.isAttendantId = false;
+        this.formVal.roleStructureJson = [
+          {
+            RoleId: "",
+            postIds: "",
+            roleName: "",
+          },
+        ]
+        console.log(this.formVal.roleStructureJson)
       }
       this.getRow(this.row);
     },
