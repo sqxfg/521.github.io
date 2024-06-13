@@ -88,6 +88,7 @@
                 <el-option
                   :label="item.roleName"
                   :value="item.roleId"
+                  :disabled="item.disabled"
                   v-for="(item, index) of rowsList"
                   :key="index"
                 />
@@ -298,6 +299,16 @@ export default {
           this.formVal.roleStructureJson[index].roleName = item.roleName;
         }
       });
+      this.formVal.roleStructureJson.forEach((item) => {
+        if (item.RoleId) {
+          this.rowsList.forEach((row) => {
+            if (row.roleId == item.RoleId) {
+              row.disabled = true;
+            }
+          });
+        }
+      });
+      console.log(this.formVal.roleStructureJson, "123");
     },
     beforeClose() {
       console.log("离开");
