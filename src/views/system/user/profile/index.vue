@@ -100,6 +100,8 @@
                   <span v-if="item.orgId == getStorage('orgId')">当前登录</span>
                   <span v-else>正常</span>
                 </template>
+                <template v-if="item.status == '1'">禁用中
+                </template>
               </div>
               <div class="selectdiv">
                 <el-select
@@ -147,7 +149,7 @@ import resetUsername from "./resetUsername";
 import useUserStore from "@/store/modules/user";
 import { getUserProfile } from "@/api/system/user";
 import { updateUserProfile } from "@/api/system/user";
-import { getStorage, getTenantName } from "@/utils/auth";
+import {getStorage, getTenantName, setStorage} from "@/utils/auth";
 import usePermissionStore from "@/store/modules/permission";
 import logo from "@/assets/logo/orgLogo.png";
 import { reactive, ref } from "vue";
@@ -246,7 +248,14 @@ getUser();
 
 function changeRole(value) {
   roleIds.value = value;
-  console.log(value);
+  setStorage("roleId", value)
+  const roleData = {
+    orgId: getStorage("orgId"),
+    roleId: getStorage("roleId"),
+  };
+  usePermissionStore().generateRoutes(roleData);
+  proxy.$modal.msgSuccess("角色切换成功。");
+  // back()
 }
 </script>
 <style>
