@@ -102,7 +102,12 @@
                 </template>
               </div>
               <div class="selectdiv">
-                <el-select v-model="roleId" class="m-2" placeholder="Select">
+                <el-select
+                  v-model="roleId"
+                  class="m-2"
+                  placeholder="Select"
+                  @change="changeRole($event)"
+                >
                   <el-option
                     v-for="roleList in item.roles"
                     :key="roleList.roleId"
@@ -235,6 +240,11 @@ function cancle() {
   updateTitle.value = "编辑";
 }
 getUser();
+
+function changeRole(value) {
+      // this.roleId = value;
+  console.log(value)
+}
 </script>
 <style>
 .mrlf15 {

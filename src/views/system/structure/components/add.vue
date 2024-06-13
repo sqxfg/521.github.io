@@ -303,8 +303,8 @@ export default {
           } else {
             this.formVal.superiorsId = this.formVal.SuperiorsId;
           }
-          this.formVal.level = parseInt(parseInt(this.formVal.level) + 1);
           if (this.type == 0 || this.type == 2) {
+            this.formVal.level = parseInt(parseInt(this.formVal.level) + 1);
             structure(this.formVal).then((res) => {
               if (res.code == "200") {
                 this.$message({
