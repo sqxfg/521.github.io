@@ -111,7 +111,7 @@
                     handleCheckChange(node, isSelect, index)
                 "
                 :props="{ label: 'label', children: 'children' }"
-                :default-checked-keys='item.postIds.split(",")'
+                :default-checked-keys="item.postIds.split(',')"
               >
               </el-tree>
             </el-form-item>
@@ -213,7 +213,7 @@ export default {
         userName: "",
         phonenumber: "",
         nickName: "",
-        roleStructureJson:[
+        roleStructureJson: [
           {
             RoleId: "",
             postIds: "",
@@ -304,19 +304,37 @@ export default {
       });
     },
     beforeClose() {
-      this.isIntroduce = false;
-      this.isAttendantId = false;
+      console.log("离开");
+      this.formVal.roleStructureJson = [
+        {
+          RoleId: "",
+          postIds: "",
+          roleName: "",
+        },
+      ];
+      // 取消树选中
+      this.$refs["tree" + 0][0].setCheckedKeys([]);
       this.$parent.rightDrawer = false;
       this.$refs.formVal.resetFields();
-      // this.$refs.tree.setCheckedKeys([]);
+      this.isIntroduce = false;
+      this.isAttendantId = false;
     },
     openDrawer() {
-      if (!this.type) {
-        this.$refs.formVal.resetFields();
-        this.formVal.attendantId = "";
-        this.isAttendantId = false;
+      let that = this;
+      if (!that.type) {
+        console.log("添加");
+        that.$refs.formVal.resetFields();
+        that.formVal.attendantId = "";
+        that.isAttendantId = false;
+        that.formVal.roleStructureJson = [
+          {
+            RoleId: "",
+            postIds: "",
+            roleName: "",
+          },
+        ];
       }
-      this.getRow(this.row);
+      that.getRow(that.row);
     },
     // 添加/编辑框
     submitForm(formName) {
@@ -339,6 +357,8 @@ export default {
             RoletUser(this.formVal).then((res) => {
               if (res.code == 200) {
                 this.$message.success("添加成功");
+                // 取消树选中
+                this.$refs["tree" + index][0].setCheckedKeys([]);
                 this.$parent.rightDrawer = false;
                 this.$refs.formVal.resetFields();
                 this.$parent.getList();
@@ -376,6 +396,7 @@ export default {
           } else {
             this.isIntroduce = false;
           }
+        } else {
         }
       });
     },
