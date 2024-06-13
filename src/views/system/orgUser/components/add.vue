@@ -308,19 +308,12 @@ export default {
           });
         }
       });
-      console.log(this.formVal.roleStructureJson, "123");
     },
     beforeClose() {
-      console.log("离开");
-      this.formVal.roleStructureJson = [
-        {
-          RoleId: "",
-          postIds: "",
-          roleName: "",
-        },
-      ];
       // 取消树选中
-      this.$refs["tree" + 0][0].setCheckedKeys([]);
+      for (let i = 0; i < this.formVal.roleStructureJson.length; i++) {
+        this.$refs["tree" + i][0].setCheckedKeys([]);
+      }
       this.$parent.rightDrawer = false;
       this.$refs.formVal.resetFields();
       this.isIntroduce = false;
@@ -329,7 +322,6 @@ export default {
     openDrawer() {
       let that = this;
       if (!that.type) {
-        console.log("添加");
         that.$refs.formVal.resetFields();
         that.formVal.attendantId = "";
         that.isAttendantId = false;
@@ -340,7 +332,6 @@ export default {
             roleName: "",
           },
         ];
-        console.log(this.formVal.roleStructureJson);
       }
       that.getRow(that.row);
     },
@@ -366,7 +357,13 @@ export default {
               if (res.code == 200) {
                 this.$message.success("添加成功");
                 // 取消树选中
-                this.$refs["tree" + index][0].setCheckedKeys([]);
+                for (
+                  let i = 0;
+                  i < this.formVal.roleStructureJson.length;
+                  i++
+                ) {
+                  this.$refs["tree" + i][0].setCheckedKeys([]);
+                }
                 this.$parent.rightDrawer = false;
                 this.$refs.formVal.resetFields();
                 this.$parent.getList();
@@ -404,7 +401,6 @@ export default {
           } else {
             this.isIntroduce = false;
           }
-        } else {
         }
       });
     },
