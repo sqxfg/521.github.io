@@ -47,6 +47,7 @@
 
 <script setup name="AuthRole">
 import { getAuthRole, updateAuthRole } from "@/api/system/user";
+import {getStorage} from "@/utils/auth";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
@@ -83,8 +84,9 @@ function close() {
 /** 提交按钮 */
 function submitForm() {
   const userId = form.value.userId;
+  const orgId = getStorage("orgId");
   const rIds = roleIds.value.join(",");
-  updateAuthRole({ userId: userId, roleIds: rIds }).then(response => {
+  updateAuthRole({ userId: userId, orgId: orgId, roleIds: rIds }).then(response => {
     proxy.$modal.msgSuccess("授权成功");
     close();
   });

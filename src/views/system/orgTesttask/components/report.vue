@@ -28,7 +28,7 @@
 						</el-form-item>
 						<el-form-item label="报告生成时间 : " class="form_item_content">
 							<div class="item_content">
-								{{detail.createTime}}
+								{{convertMillisecondsToDateTime(detail.createTime)}}
 							</div>
 						</el-form-item>
 					</el-form>
@@ -57,7 +57,8 @@
 					<div class="intriduce border">
 						<div class="topIcon">正态分布图</div>
 						<div class="Echart">
-							<v-chart class="chart" :option="getOptions(item.inspectSampleBasicsList[0].distribution)"></v-chart>
+							<v-chart class="chart"
+								:option="getOptions(item.inspectSampleBasicsList[0].distribution)"></v-chart>
 						</div>
 
 					</div>
@@ -88,7 +89,8 @@
 									<p>结论：按0.05水准不能拒绝H0，即两个组在该项可能没有显著差异。（拒绝零假设为“否”时，即p＞0.05时）</p>
 								</div>
 								<div class="Echart">
-									<v-chart class="chart" :option="getOptions(item.inspectSampleFactorList[INDEX].distribution)"></v-chart>
+									<v-chart class="chart"
+										:option="getOptions(item.inspectSampleFactorList[INDEX].distribution)"></v-chart>
 								</div>
 							</div>
 						</div>
@@ -163,12 +165,23 @@
 			}
 		},
 		methods: {
+			convertMillisecondsToDateTime(ms) {
+				let date = new Date(ms);
+				let year = date.getFullYear();
+				let month = ("0" + (date.getMonth() + 1)).slice(-2); // getMonth() returns 0-11, so we add 1
+				let day = ("0" + date.getDate()).slice(-2);
+				let hours = ("0" + date.getHours()).slice(-2);
+				let minutes = ("0" + date.getMinutes()).slice(-2);
+				let seconds = ("0" + date.getSeconds()).slice(-2);
+
+				return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+			},
 			getOptions(dataVal) {
-				let arr=[]
-				dataVal.forEach(item=>{
+				let arr = []
+				dataVal.forEach(item => {
 					arr.push(parseInt(item))
 				})
-				console.log(dataVal,arr,"dataVal");
+				console.log(dataVal, arr, "dataVal");
 				let options = {
 					title: {
 						text: '正态分布值'

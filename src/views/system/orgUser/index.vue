@@ -76,7 +76,7 @@
         </template>
       </el-table-column>
       <el-table-column prop="createTime" label="创建时间" show-overflow-tooltip/>
-      <el-table-column label="操作" width="200">
+      <el-table-column label="操作" width="300">
         <template #default="scope">
           <!-- v-hasPermi="['system:orgUser:edit']" -->
           <el-button

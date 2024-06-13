@@ -290,10 +290,6 @@ export default {
       this.$nextTick(() => {
         let checkedKeys = this.$refs["tree" + index][0].getCheckedKeys();
         this.formVal.roleStructureJson[index].postIds = checkedKeys.toString();
-        console.log(
-          this.formVal.roleStructureJson,
-          "this.formVal.roleStructureJson"
-        );
       });
     },
     changeRole(value, index) {
@@ -333,6 +329,7 @@ export default {
             roleName: "",
           },
         ];
+        console.log(this.formVal.roleStructureJson);
       }
       that.getRow(that.row);
     },

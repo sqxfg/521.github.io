@@ -114,13 +114,15 @@
         @pagination="getList"
       />
     </div>
+	<div v-if="showShadow" class="shadow">
+	  <el-button type="primary" link
+	    >游客功能已关闭，如需使用请在 “人员名册 - 设置 - 游客模块设置”
+	    中打开~</el-button
+	  >
+	</div>
   </div>
-  <div v-if="showShadow" class="shadow">
-    <el-button type="primary" link
-      >游客功能已关闭，如需使用请在 “人员名册 - 设置 - 游客模块设置”
-      中打开~</el-button
-    >
-  </div>
+  
+  
 </template>
 
 <script>
