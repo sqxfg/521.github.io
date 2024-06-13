@@ -239,7 +239,24 @@
 				}
 			},
 			// *****************
-			submit() {				console.log(this.$parent,"this.$parent");				let PersonArr = []				let OrgArr = []				let arr = []				this.checkboxListPerson.forEach(item => {					arr.push(item.label)					PersonArr.push(item.id)				})				this.checkboxListOrg.forEach(item => {					arr.push(item.label)					OrgArr.push(item.id)				})				this.$parent.queryParams.followStudent = arr				// this.$parent.queryParams.visitorIds = PersonArr				// this.$parent.queryParams.strIds = OrgArr				this.$parent.showVisitor = false			},
+			submit() {
+				console.log(this.$parent,"this.$parent");
+				let PersonArr = []
+				let OrgArr = []
+				let arr = []
+				this.checkboxListPerson.forEach(item => {
+					arr.push(item.label)
+					PersonArr.push(item.id)
+				})
+				this.checkboxListOrg.forEach(item => {
+					arr.push(item.label)
+					OrgArr.push(item.id)
+				})
+				this.$parent.queryParams.followStudent = arr
+				// this.$parent.queryParams.visitorIds = PersonArr
+				// this.$parent.queryParams.strIds = OrgArr
+				this.$parent.showVisitor = false
+			},
 			clickBreadcrumb(item, index) {
 				let level = ""
 				if (index == 0) {
@@ -253,12 +270,16 @@
 			},
 			getList() {
 				this.queryParams.orgId=getStorage("orgId")
+        this.queryParams.userId=getStorage("userId")
+        this.queryParams.roleId=getStorage("roleId")
 				getOrgVisitor(this.queryParams).then(res => {
 					this.tableData = res.rows
 				})
 			},
 			getVisitorList(strId) {
-				
+        this.queryParams.orgId=getStorage("orgId")
+        this.queryParams.userId=getStorage("userId")
+        this.queryParams.roleId=getStorage("roleId")
 				this.queryParams.strId = strId
 				getOrgVisitor(this.queryParams).then(res => {
 

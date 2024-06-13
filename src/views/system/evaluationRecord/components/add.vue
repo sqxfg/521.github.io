@@ -157,7 +157,9 @@
 			let data = {
 				pageNum: 1,
 				pageSize: 300,
-				orgId:getStorage("orgId")
+				orgId: getStorage("orgId"),
+        userId: getStorage("userId"),
+        roleId: getStorage("roleId")
 			}
 			getOrgVisitor(data).then(res => {
 				this.visitorList = res.rows

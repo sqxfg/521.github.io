@@ -413,6 +413,8 @@
 				this.getTaskConsultationData("0");
 				let data = {};
 				data.orgId = getStorage("orgId");
+        data.userId = getStorage("userId");
+        data.roleId = getStorage("roleId");
 				data.visitorId = this.visId;
 
 				getOrgVisitor(data).then((res) => {
