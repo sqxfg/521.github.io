@@ -103,7 +103,7 @@
               </div>
               <div class="selectdiv">
                 <el-select
-                  v-model="roleId"
+                  v-model="roleIds"
                   class="m-2"
                   placeholder="Select"
                   @change="changeRole($event)"
@@ -150,7 +150,7 @@ import { updateUserProfile } from "@/api/system/user";
 import { getStorage, getTenantName } from "@/utils/auth";
 import usePermissionStore from "@/store/modules/permission";
 import logo from "@/assets/logo/orgLogo.png";
-import { ref } from "vue";
+import { reactive, ref } from "vue";
 import { computed } from "vue";
 
 const { proxy } = getCurrentInstance();
@@ -166,9 +166,11 @@ const openResetUsername = ref(false);
 const pwDialog = reactive({
   value: false,
 });
+
 const roleId = computed(() => {
   return getStorage("roleId");
 });
+const roleIds = ref(roleId.value);
 const router = useRouter();
 const orgList = ref([]);
 const updateTitle = ref("编辑");
@@ -222,6 +224,7 @@ function getlist() {
       state.user.passwords = "******";
       if (res.orgList && res.orgList.length) {
         orgList.value = res.orgList;
+        console.log(res.orgList, "orgList");
       }
     });
 }
@@ -242,8 +245,8 @@ function cancle() {
 getUser();
 
 function changeRole(value) {
-      // this.roleId = value;
-  console.log(value)
+  roleIds.value = value;
+  console.log(value);
 }
 </script>
 <style>
