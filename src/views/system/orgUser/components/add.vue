@@ -314,6 +314,9 @@ export default {
       for (let i = 0; i < this.formVal.roleStructureJson.length; i++) {
         this.$refs["tree" + i][0].setCheckedKeys([]);
       }
+      this.rowsList.forEach((item) => {
+        item.disabled = false;
+      });
       this.$parent.rightDrawer = false;
       this.$refs.formVal.resetFields();
       this.isIntroduce = false;
@@ -321,6 +324,7 @@ export default {
     },
     openDrawer() {
       let that = this;
+
       if (!that.type) {
         that.$refs.formVal.resetFields();
         that.formVal.attendantId = "";
@@ -401,6 +405,15 @@ export default {
           } else {
             this.isIntroduce = false;
           }
+          this.formVal.roleStructureJson.forEach((item) => {
+            if (item.RoleId) {
+              this.rowsList.forEach((row) => {
+                if (row.roleId == item.RoleId) {
+                  row.disabled = true;
+                }
+              });
+            }
+          });
         }
       });
     },
