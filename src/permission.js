@@ -82,7 +82,6 @@ router.beforeEach((to, from, next) => {
 								router.addRoute(route) // 动态添加可访问路由表
 							}
 						})
-						console.log(router.getRoutes(), "router");
 						next({
 							...to,
 							replace: true
