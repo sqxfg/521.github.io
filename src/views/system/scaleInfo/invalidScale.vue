@@ -2,7 +2,7 @@
 	<div>
 		<el-form :model="addform" class="myform" ref="addformRef" :rules="rules" label-width="150px" style="width: 90%;">
 			<el-form-item label="无效测评处理意见" prop="invalidSuggestion" required >
-				<el-input v-model="addform.invalidSuggestion"  maxlength="500" show-word-limit type="textarea" placeholder="请输入无效测评处理意见" style="min-height:30vh;height: 30vh;"/>
+				<el-input v-model="addform.invalidSuggestion"  maxlength="1500" show-word-limit type="textarea" placeholder="请输入无效测评处理意见" style="min-height:30vh;height: 30vh;"/>
 			</el-form-item>
 			<div slot="footer" class="dialog-footer" style="margin-top: 50px;margin-left: 150px;">
 				<el-button type="primary" @click="submitForm">确 定</el-button>

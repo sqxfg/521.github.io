@@ -41,7 +41,7 @@
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
-					<el-table-column prop="userName" label="上报人" show-overflow-tooltip />
+				<el-table-column prop="userName" label="上报人" show-overflow-tooltip />
 				<el-table-column prop="userName" label="谈话对象" show-overflow-tooltip />
 				<el-table-column prop="phonenumber" label="上报时间" show-overflow-tooltip />
 				<el-table-column prop="phonenumber" label="谈话时间" show-overflow-tooltip />
@@ -53,28 +53,49 @@
 						<el-button size="small" type="primary" link @click="goDetail()">
 							查看
 						</el-button>
-						<el-button size="small" type="primary" link @click="operateBtn('0')">干预
+
+						<el-button size="small" type="primary" link @click="operateBtn()">上报
 						</el-button>
-						<el-button size="small" type="primary" link @click="operateBtn('1')">上报
-						</el-button>
-						<el-button size="small" type="primary" link @click="operateBtn('2')">调整
-						</el-button>
+
 					</template>
 				</el-table-column>
 			</el-table>
-			<pagination  :total="total" v-model:page="queryParams.pageNum"
-				v-model:limit="queryParams.pageSize" @pagination="getList" />
+			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+				@pagination="getList" />
 		</div>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail">
 		</checkDetail>
-		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
-
+		<!-- 上报 -->
+		<el-dialog class="custom-dialog-modal" v-model="showDialog" width="45%" @closed="beforeClose"
+			@open="beforeOpen">
+			<template #header>
+				<span class="_title">数据调整</span>
+			</template>
+			<el-form label-width="220px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+				<el-form-item prop="mentalityStatus" label="请标记该人员的心理状态 : ">
+					<el-radio-group v-model="formVal.mentalityStatus" @change="changeStatus">
+						<el-radio label="0">正常</el-radio>
+						<el-radio label="1">异常</el-radio>
+					</el-radio-group>
+				</el-form-item>
+				<el-form-item prop="mentalityWarn" label="请选择预警程度 : " v-if="showInput">
+					<el-select placeholder="请选择性别" v-model="formVal.mentalityWarn" class="_inputWidth">
+						<el-option label="轻度" value="1" />
+						<el-option label="中度" value="2" />
+						<el-option label="重度" value="3" />
+					</el-select>
+				</el-form-item>
+			</el-form>
+			<div class="_btns" style="margin-top: 50px;">
+				<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
+				<el-button type="primary" @click="submitForm('formVal')">确定</el-button>
+			</div>
+		</el-dialog>
 	</div>
 </template>
 
 <script>
 	import checkDetail from "./checkDetail"
-	import Dialog from "./Dialog"
 
 	import {
 		getData,
@@ -104,13 +125,51 @@
 				checkDetail: false,
 				loading: true,
 				dateRange: [], //日期筛选
+				showDialog: false,
+				formVal: {
+					mentalityStatus: '',
+					mentalityWarn: ""
+				},
+				showInput: false,
+				rules: {
+					mentalityWarn: [{
+						required: true,
+						message: "请选择预警程度",
+						trigger: "change"
+					}]
+				}
 			};
 		},
 		components: {
 			checkDetail,
-			Dialog
 		},
 		methods: {
+			beforeClose(){},
+			beforeOpen(){},
+			cancel(e) {
+				this.showDialog = false
+				this.$refs[e].resetFields()
+			},
+			submitForm(e) {
+				this.$refs[e].validate((val) => {
+					if(val){
+						console.log(val, "？？提交");
+					}
+				})
+			},
+			changeStatus(e) {
+				if (e == '1') {
+					this.showInput = true
+					// 禁止隐私 显示状态
+				} else {
+					this.showInput = false
+					this.formVal.mentalityWarn = ""
+				}
+			},
+			
+			operateBtn() {
+				this.showDialog = true
+			},
 			search() {
 				if (this.createTime) {
 					this.dateRange[0] = this.createTime[0]
@@ -128,28 +187,7 @@
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
-			operateBtn(type) {
-				// 干预上报调整
-				this.dialogVisible = true
-				if (type == 0) {
-					this.dialogData = {
-						dialogTitle: "数据干预",
-						btnContent: "干预",
-					}
-				} else if (type == 1) {
-					this.dialogData = {
-						dialogTitle: "数据上报",
-						btnContent: "上报",
-					}
-				} else {
-					this.dialogData = {
-						dialogTitle: "数据调整",
-						btnContent: "确定",
-					}
-				}
-				this.dialogData.type = type
 
-			},
 			goDetail(row) {
 				this.checkDetail = true
 			},
@@ -166,15 +204,15 @@
 				}
 
 			},
-			goList(){
+			goList() {
 				this.$router.push({
 					path: "psychologyStuList",
 					name: ""
-				
+
 				});
 			},
 			getList() {
-				this.loading = true
+				// this.loading = true
 				getOrganizational(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					// this.tableData = res.data
 					setTimeout(() => {
