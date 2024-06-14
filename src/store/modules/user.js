@@ -121,6 +121,7 @@ const useUserStore = defineStore(
 						this.permissions = []
 						localStorage.removeItem("roleIds")
 						removeStorage('specification')
+						removeStorage('currentRoleId')
 						removeStorage('subordinateLimitation')
 						removeToken()
 						removeTenantName()
