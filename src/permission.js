@@ -46,35 +46,34 @@ router.beforeEach((to, from, next) => {
 					if(getStorage("currentRoleId") ){
 						currentRoleId=getStorage("currentRoleId")
 					}else{
-						currentRoleId=res.orgList[0].roles[0].roleId
+						if (res.orgList && res.orgList.length) {
+							currentRoleId = res.orgList[0].roles[0].roleId
+						} else {
+							// 超级管理员和系统管理员的时候
+							currentRoleId = res.user.roles[0].roleId
+						}
 					}
 					// currentRoleId在个人中心选择角色赋值
 					 let OgrId=""
 					 if(getStorage("orgIdNum")){
 					 	OgrId=res.orgList[getStorage("orgIdNum")].orgId
-					 }else{
-					 	OgrId=res.orgList[0].orgId
+					 } else {
+						 if (res.orgList && res.orgList.length) {
+							 OgrId = res.orgList[0].orgId;
+						 } else {
+							 // 超级管理员和系统管理员的时候
+							 OgrId = res.user.orgId;
+						 }
 					 }
-					if (res.orgList && res.orgList.length) {
-						setStorage("orgId", OgrId)
-						setStorage("userId", res.user.userId)
-						setStorage("userType", res.user.userType)
-						setStorage("roleId", currentRoleId)
-						roleData.value = {
-							orgId: getStorage("orgId"),
-							roleId: getStorage("roleId")
-						}
-					} else {
-						setStorage("orgId", OgrId)
-						setStorage("userId", res.user.userId)
-						setStorage("userType", res.user.userType)
-						setStorage("roleId", currentRoleId)
-						roleData.value = {
-							orgId: getStorage("orgId"),
-							roleId: getStorage("roleId")
-						}
+
+					setStorage("orgId", OgrId)
+					setStorage("userId", res.user.userId)
+					setStorage("userType", res.user.userType)
+					setStorage("roleId", currentRoleId)
+					roleData.value = {
+						orgId: getStorage("orgId"),
+						roleId: getStorage("roleId")
 					}
-					console.log("?zoule");
 					isRelogin.show = false
 					usePermissionStore().generateRoutes(roleData.value).then(accessRoutes => {
 						// 根据roles权限生成可访问的路由表
