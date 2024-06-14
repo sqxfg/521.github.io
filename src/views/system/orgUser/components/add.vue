@@ -279,6 +279,12 @@ export default {
   props: ["rightDrawer", "type", "rowsList", "row"],
   methods: {
     removeDomain(item, index) {
+      this.rowsList.forEach((row) => {
+        if (row.roleId == item.RoleId) {
+          row.disabled = false;
+        }
+      });
+      this.$refs["tree" + index][0].setCheckedKeys([]);
       this.formVal.roleStructureJson.splice(index, 1);
     },
     addDomain() {
