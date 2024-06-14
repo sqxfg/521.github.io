@@ -54,7 +54,7 @@ export default {
         },
         {
           title: "添加人员",
-          router: "authority/user",
+          router: "visitor/orgVisitor",
         },
         {
           title: "预约记录",
@@ -62,7 +62,7 @@ export default {
         },
         {
           title: "创建测评",
-          router: "",
+          router: "testTask/orgTesttask",
         },
         {
           title: "人员排班",
@@ -70,7 +70,7 @@ export default {
         },
         {
           title: "添加科普",
-          router: "popular/handpick",
+          router: "popular/content",
         },
       ],
     };
