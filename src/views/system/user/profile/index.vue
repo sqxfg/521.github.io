@@ -64,7 +64,8 @@
 						<span>所在企业</span>
 					</div>
 					<ul class="orgList">
-						<li class="orgLi" v-for="(item, index) in orgList" :key="item.orgId">
+						<li class="orgLi" v-for="(item, index) in orgList" :key="item.orgId"
+							@click="changeOrg(item,index)" :class="[activeOrg==index?'orgLi_active':'orgLi_un_active']" >
 							<div class="el-avatar-div">
 								<el-avatar :size="50" :src="item.orgLogo ? item.orgLogo : logo" />
 							</div>
@@ -143,6 +144,8 @@
 	});
 
 	const openResetPhone = ref(false);
+	const activeOrg = ref("0");
+	
 	const openResetUsername = ref(false);
 	const pwDialog = reactive({
 		value: false,
@@ -213,6 +216,11 @@
 				state.user.passwords = "******";
 				if (res.orgList && res.orgList.length) {
 					orgList.value = res.orgList;
+					res.orgList.forEach((item,index)=>{
+						if(getStorage("orgId")==item.orgId){
+							activeOrg.value=index
+						}
+					})
 					console.log(res.orgList, "orgList");
 				}
 			});
@@ -235,6 +243,18 @@
 	}
 	getUser();
 
+	function changeOrg(item, index) {
+		activeOrg.value=index
+		// 第几个机构
+		setStorage("orgIdNum", index)
+		setStorage("orgId", item.orgId)
+		proxy.$modal.msgSuccess("机构切换成功。");
+		setTimeout(res=>{
+			back()
+			window.location.reload()
+		},500)
+		
+	}
 	function changeRole(value, item) {
 		roleIds.value = value;
 		setStorage("roleId", value)
@@ -242,27 +262,6 @@
 		proxy.$modal.msgSuccess("角色切换成功。");
 		back()
 		window.location.reload()
-		// const roleData = {
-		// 	orgId: getStorage("orgId"),
-		// 	roleId: getStorage("roleId"),
-		// };
-		// console.log(roleData,"roleDataroleData");
-		// usePermissionStore().generateRoutes(roleData).then(accessRoutes => {
-		// 	ROUTER.getRoutes().forEach(item=>{
-		// 		ROUTER.removeRoute(item);
-		// 	})
-		// 	console.log(ROUTER.getRoutes(),"ROUTER",accessRoutes);
-		//   // 根据roles权限生成可访问的路由表
-		//   accessRoutes.forEach(route => {
-		//     if (!isHttp(route.path)) {
-		//       ROUTER.addRoute(route) // 动态添加可访问路由表
-		//     }
-		//   })
-		//   proxy.$modal.msgSuccess("角色切换成功。");
-		//   back()
-
-		// })
-
 
 	}
 </script>
@@ -311,9 +310,13 @@
 	.orgList {
 		display: flex;
 		justify-content: flex-start;
-
+		.orgLi_active{
+			border: 1px solid var(--el-color-primary) !important;
+		}
+		.orgLi_un_active{
+			border: 1px solid var(--el-text-color-placeholder);;
+		}
 		.orgLi {
-			border: 1px solid var(--el-color-primary);
 			border-radius: 5px;
 			height: 200px;
 			width: 200px;

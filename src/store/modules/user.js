@@ -67,7 +67,6 @@ const useUserStore = defineStore(
 						const avatar = (user.avatar == "" || user.avatar == null) ? defAva : user
 							.avatar;
 						const stage = (user.stage == "" || user.stage == null) ? '' : user.stage;
-						setStorage("orgId", user.orgId)
 						setStorage("orgNature", user.org.orgNature)
 						// 是否开启游客测评功能
 						setStorage("touristTask", user.org.touristTask)
@@ -77,11 +76,19 @@ const useUserStore = defineStore(
 						setStorage("userName", user.userName)
 						this.userDetail=user
 						if (res.orgList && res.orgList.length) {
-							setStorage("orgName", res.orgList[0].orgName)
-							// 账号生成方式
-							setStorage("specification", res.orgList[0].specification)
-							// 是否开启 附属单位菜单
-							setStorage("subordinateLimitation", res.orgList[0].subordinateLimitation)
+							if(getStorage("orgIdNum")){
+								setStorage("orgName", res.orgList[getStorage("orgIdNum")].orgName)
+								// 账号生成方式
+								setStorage("specification", res.orgList[getStorage("orgIdNum")].specification)
+								// 是否开启 附属单位菜单
+								setStorage("subordinateLimitation", res.orgList[getStorage("orgIdNum")].subordinateLimitation)
+							}else{
+								setStorage("orgName", res.orgList[0].orgName)
+								// 账号生成方式
+								setStorage("specification", res.orgList[0].specification)
+								// 是否开启 附属单位菜单
+								setStorage("subordinateLimitation", res.orgList[0].subordinateLimitation)
+							}
 							res.orgList.forEach((item, index) => {
 								if (item.orgId == getStorage("orgId")) {
 									this.organInfo = item;

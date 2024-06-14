@@ -42,16 +42,21 @@ router.beforeEach((to, from, next) => {
 				// 判断当前用户是否已拉取完user_info信息
 				useUserStore().getInfo().then((res) => {
 					const roleData = ref({})
-					
+					let currentRoleId ="";
+					if(getStorage("currentRoleId") ){
+						currentRoleId=getStorage("currentRoleId")
+					}else{
+						currentRoleId=res.orgList[0].roles[0].roleId
+					}
+					// currentRoleId在个人中心选择角色赋值
+					 let OgrId=""
+					 if(getStorage("orgIdNum")){
+					 	OgrId=res.orgList[getStorage("orgIdNum")].orgId
+					 }else{
+					 	OgrId=res.orgList[0].orgId
+					 }
 					if (res.orgList && res.orgList.length) {
-						let currentRoleId ="";
-						if(getStorage("currentRoleId") ){
-							currentRoleId=getStorage("currentRoleId")
-						}else{
-							currentRoleId=res.orgList[0].roles[0].roleId
-						}
-						 // currentRoleId在个人中心选择角色赋值
-						setStorage("orgId", res.orgList[0].orgId)
+						setStorage("orgId", OgrId)
 						setStorage("userId", res.user.userId)
 						setStorage("userType", res.user.userType)
 						setStorage("roleId", currentRoleId)
@@ -60,14 +65,7 @@ router.beforeEach((to, from, next) => {
 							roleId: getStorage("roleId")
 						}
 					} else {
-						let currentRoleId ="";
-						if(getStorage("currentRoleId") ){
-							currentRoleId=getStorage("currentRoleId")
-						}else{
-							currentRoleId=res.orgList[0].roles[0].roleId
-						}
-						 
-						setStorage("orgId", res.user.orgId)
+						setStorage("orgId", OgrId)
 						setStorage("userId", res.user.userId)
 						setStorage("userType", res.user.userType)
 						setStorage("roleId", currentRoleId)
