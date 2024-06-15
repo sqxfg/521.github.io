@@ -1,7 +1,8 @@
 <template>
   <div class="allContent"  v-loading="dataDetail.Loading">
     <div class="_content">
-      <div class="_top">
+      <div  id="exportfileOne">
+        <div class="_top">
         <div class="scaleTitle">{{ dataDetail.nickName }} 的检测报告</div>
         <div class="titles">
           <div class="scaleTit">
@@ -208,11 +209,13 @@
           </div>
         </div>
       </div>
+      </div>
+
     </div>
     <div class="_btns">
-      <!-- <el-button class="_btn" plain type="primary" @click="goExports()"
+      <el-button class="_btn" plain type="primary" @click="newimge()"
         >导出</el-button
-      > -->
+      >
       <el-button class="_btn" plain type="primary" @click="back()"
         >返回</el-button
       >
@@ -241,6 +244,8 @@
 </template>
 
 <script setup>
+import html2canvas   from 'html2canvas'
+import jsPDF from 'jspdf'
 import { onMounted, reactive, ref } from "vue";
 import { getPhysicalMentalHealthReport,getPesShuerteReport } from "@/api/lotData";
 const type=ref(1)
@@ -279,6 +284,68 @@ onMounted(() => {
     console.log( type.value)
   }
 });
+
+const	newimge=()=>{
+       return new Promise(resolve => {
+          setTimeout(() =>{
+              html2canvas(document.querySelector('#exportfileOne'),{
+                     background: "#ffffff",
+                    backgroundColor: 'white',
+                    useCORS: true, //支持图片跨域
+                    allowTaint: true,
+                    scale:0.8, //设置放大的倍数
+                    scrollY: 0.8,
+                    height: document.getElementById('exportfileOne').offsetHeight,
+                    windowHeight:document.getElementById('exportfileOne').scrollHeight,
+               
+              }).then(canvas => {
+			        	let histoyImage=''
+                histoyImage=canvas.toDataURL("image/png")
+				        convertToPDF(histoyImage)
+              }).catch((e) => {})
+          
+          },200);
+		})
+    }
+ 
+  
+
+    const convertToPDF = (base64Str) => {
+      // 创建一个Image对象来处理Base64图片
+      const img = new Image();
+
+      // 确保图片加载完成后再进行操作
+      img.onload = () => {
+        // 创建一个与图片尺寸相同的Canvas
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+
+        // 设置Canvas尺寸
+        canvas.width = img.width+100;
+        canvas.height = img.height+100;
+
+        // 绘制图片到Canvas
+        ctx.drawImage(img, 0, 0);
+
+        // 创建PDF文档
+        const pdf = new jsPDF({
+          orientation: 'p', // 可以是 'p'（竖向）或 'l'（横向）
+          unit: 'px',
+          format: [img.width+100, img.height+100] // 设置PDF页面大小与图片一致
+        });
+
+        // 将Canvas内容添加到PDF
+        pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, img.width+100, img.height+100);
+
+        // 保存PDF
+        let name =dataDetail.nickName +'的报告.pdf'
+        pdf.save(name);
+        dataDetail.Loading=false
+      };
+
+      // 设置Image对象的src属性为Base64字符串
+      img.src = base64Str
+     };
 const  back = ()=>{
 	proxy.$router.back()
 }

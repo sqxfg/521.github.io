@@ -13,7 +13,7 @@
 import { ref, reactive, toRefs, watch, onMounted,provide } from "vue";
 import evaluationReport from './components/evaluationReport'
 import testReport from './components/testReport'
-import {queryAllPage  } from "@/api/lotData";
+import {whoopReportList  } from "@/api/lotData";
 import {ElMessage} from 'element-plus'
 const data = reactive({
     deviceType:'正念冥想放松仪',
@@ -48,7 +48,7 @@ const handleChildEvent=(item)=>{
 
 }
   const handleChildEvents=(item)=>{
-    queryAllPage(item).then(res=>{
+    whoopReportList(item).then(res=>{
         if(res.code==200){
 
             data.dataLists.addform=res.data.records

@@ -42,7 +42,7 @@
             <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
                 <template #default="scope">
                     <el-button  type="primary"   text @click="handleUpdate(scope.row)" >查看报告</el-button>
-                    <el-button  type="primary"   text @click="handleUpdate(scope.row)" >下载报告</el-button>
+                    <!-- <el-button  type="primary"   text @click="handleUpdate(scope.row)" >下载报告</el-button> -->
                 </template>
             </el-table-column>
         </el-table>
@@ -60,7 +60,8 @@
 import { inject,defineEmits, watch, onMounted,defineComponent   } from 'vue';
 const { proxy } = getCurrentInstance();
 
-
+import useUserStore from '@/store/modules/user'
+	const userStore = useUserStore()
 const props = defineProps({
     deviceType:{
             type:String,
@@ -104,6 +105,14 @@ const total = ref(0);
 
 
 onMounted(()=>{
+    if(userStore.userDetail.userType=='00'){
+        data.queryParams.type='3'
+        data.queryParams.orgId=userStore.organInfo.orgId
+    }else if(userStore.userDetail.userType=='02'){
+        data.queryParams.type='2'
+        data.queryParams.userId=userStore.userDetail.userId
+    }
+  
     getLists()
 
 })
@@ -124,6 +133,14 @@ function handleQuery() {
         startTime:queryParams.value.time.length? queryParams.value.time[0]:'',
         endTime: queryParams.value.time.length?queryParams.value.time[1]:'',
     };
+    if(userStore.userDetail.userType=='00'){
+        data.queryParams.type='3'
+        data.queryParams.orgId=userStore.organInfo.orgId
+    }else if(userStore.userDetail.userType=='02'){
+        data.queryParams.type='2'
+        data.queryParams.userId=userStore.userDetail.userId
+    }
+  
     getLists()
 }
 /** 重置按钮操作 */
@@ -147,7 +164,7 @@ function resetQuery() {
 // }
 /** 查看操作 */
 const handleUpdate=(row)=>{
-   if (props.deviceType=='生物生理反馈训练系统') {
+   if (props.deviceType=='生物生理反馈训练系统'||props.deviceType=='智能身心训练调养舱系统'||props.deviceType=='新零重力心理专用咨询椅系统') {
     proxy.$router.push({
 path: '/IotData/report/biofeedbackLookReport',
 query:{
@@ -178,7 +195,9 @@ query:{
    }else if(props.deviceType=='正念冥想放松仪'){
     proxy.$router.push({
 path: '/IotData/report/mindfulnessMedRelaxDeviceLookReport',
-
+query:{
+    reportId:row.id
+}
 })
    }
 

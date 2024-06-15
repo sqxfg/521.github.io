@@ -98,3 +98,28 @@ export const getMethodId = (id) => {
   })
 }
 
+export const whoopReportList = (data) => {
+  return request({
+    url: '/hardware/positiveMeditation/whoopReportList',
+    method: 'post',
+    data
+  })
+}
+
+export const getDetailById = (id) => {
+  return request({
+    url: '/hardware/positiveMeditation/getDetailById?id='+id,
+    method: 'get',
+
+  })
+}
+
+export const reportPdfExport = (data) => {
+  return request({
+    url: '/hardware/testRecord/reportPdfExport',
+    method: 'post',
+    
+    data
+  })
+}
+

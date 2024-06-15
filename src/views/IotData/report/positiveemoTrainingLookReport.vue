@@ -612,7 +612,7 @@ const setTofixed=(item)=>{
 	return Number(item).toFixed(2)
 }
 const	back=()=> {
-				data.$router.go(-1)
+				proxy.$router.go(-1)
 			}
 
 const getReport=()=>{

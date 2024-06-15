@@ -45,7 +45,7 @@
             <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
                 <template #default="scope">
                     <el-button  type="primary"   text @click="handleUpdate(scope.row)" >查看报告</el-button>
-                    <el-button  type="primary"   text @click="handleUpdate(scope.row)" >下载报告</el-button>
+                    <!-- <el-button  type="primary"   text @click="handleUpdate(scope.row)" >下载报告</el-button> -->
                 </template>
             </el-table-column>
         </el-table>
@@ -63,7 +63,8 @@
 import { inject,defineEmits, watch, onMounted,defineComponent   } from 'vue';
 import { getStorage }  from  '@/utils/auth'
 const { proxy } = getCurrentInstance();
-
+import useUserStore from '@/store/modules/user'
+	const userStore = useUserStore()
 const props = defineProps({
     deviceType:{
             type:String,
@@ -138,9 +139,15 @@ const total = ref(0);
 
 
 onMounted(()=>{
-   
+    if(userStore.userDetail.userType=='00'){
+        data.queryParams.type='3'
+        data.queryParams.orgId=userStore.organInfo.orgId
+    }else if(userStore.userDetail.userType=='02'){
+        data.queryParams.type='2'
+        data.queryParams.userId=userStore.userDetail.userId
+    }
   
- data.queryParams.orgId=getStorage("orgId")
+
     getLists()
     setTimeout(() => {
         console.log(props.dataType.addform)
@@ -162,8 +169,16 @@ function handleQuery() {
         userName: queryParams.value.userName,
         startTime:data.time.length? data.time[0]:'',
         endTime: data.time.length?data.time[1]:'',
-        orgId:getStorage("orgId"),
+      
     };
+    if(userStore.userDetail.userType=='00'){
+        data.queryParams.type='3'
+        data.queryParams.orgId=userStore.organInfo.orgId
+    }else if(userStore.userDetail.userType=='02'){
+        data.queryParams.type='2'
+        data.queryParams.userId=userStore.userDetail.userId
+    }
+  
     //       time:queryParams.value.time,
     getLists()
 }

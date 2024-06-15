@@ -3,32 +3,80 @@
 	<div class="allContent" v-loading="data.Loading">
 
 		<div class="_content">
-			<div class="_top">
-				<div class="scaleTitle">
-					<!-- {{data.templates.visitorName}}  -->
-                    的个体报告
+      <div id="exportfileOne">
+        
+      <div class="_top">
+       
+            <div class="scaleTitle">
+					{{ data.info.nickName }} 的检测报告
 				</div>
-				<!-- <el-form class="_form information " label-position="left" v-if="data.informationArr.length>0">
-	
-					<el-form-item prop="userName" :label="item.label  " v-for="item of data.informationArr" :key="item.label"
-						class="form_item_content">
-						<div class="item_content">
-							{{item.value}}
-						</div>
-					</el-form-item>
+				<div  class="titles">
 
-				</el-form> -->
-
+			
+                <div class="scaleTit">
+                    <span >性别：{{ data.info.sex==0?'男':'女' }}</span>
+              <span>年龄：{{data.info.age}}岁</span>
+              <span>训练项目：{{data.info.name}}</span>
+                </div>
+				<div class="scaleTit">
+					<span>检测时长：{{data.info.useTime}}秒</span>
+				<span>记录时间：{{data.info.createTime}}</span>
+				
+                </div>
+				<div class="scaleTit">
+					<span>检测项目名称：{{data.info.startTime}}--{{ data.info.endTime }}</span>
+			
+				
+                </div>
+			</div>
 
 			</div>
+      <div class="intriduce border">
+					<div class="topIcon">训练参数</div>
+					<div class="" >
+
+                        <el-table :data="data.averageList" style="width: 100%">
+							<el-table-column prop="label" label=" " align="center"></el-table-column>
+                    <el-table-column prop="ave" label="平均值" align="center">
+      
+                    </el-table-column>
+                    <el-table-column prop="max" label="最大值" align="center"></el-table-column>
+                    <el-table-column prop="min" label="最小值" align="center"></el-table-column>
+                    <el-table-column prop="sqr" label="标准差" align="center"></el-table-column>
+                    <el-table-column prop="mean" label="差异系数" align="center"></el-table-column>
+                
+  </el-table>
+					</div>
+				</div>
+        <div class="intriduce border">
+					<div class="topIcon">数据统计</div>
+					<div class="" >
+
+                        <el-table :data="data.statistList" style="width: 100%">
+							<el-table-column prop="numList" label="数值范围" align="center"></el-table-column>
+                    <el-table-column prop="degree" label=" " align="center">
+      
+                    </el-table-column>
+                    <el-table-column prop="attList" label="专注度统计数据" align="center"></el-table-column>
+                    <el-table-column prop="meiList" label="放松度统计数据" align="center"></el-table-column>
+
+                
+  </el-table>
+					</div>
+				</div>
             <div class="intriduce border">
-					<div class="topIcon">量表说明</div>
+					<div class="topIcon">专注度区间分布图</div>
 					<div class="textStyle" >
                         <div class="chartsItem" ref="mycharts" id="myChart" style="width:100%;height:350px;"></div>
 					</div>
 				</div>
+          
+      </div>
+          <div id="exportfileTwo">
+
+         
                 <div class="intriduce border">
-					<div class="topIcon">量表说明</div>
+					<div class="topIcon">放松度区间分布图</div>
 					<div class="textStyle" >
                
         <div class="chartsItem" ref="mychartTwo" id="myChartTwo" style="width:100%;height:300px;"></div>
@@ -36,22 +84,27 @@
 
 					</div>
 				</div>
+				
                 <div class="intriduce border">
-					<div class="topIcon">量表说明</div>
+					<div class="topIcon">专注度曲线</div>
 					<div class="textStyle" >
                         <div class="chartsItem" ref="myChartThree" id="myChartThree" style="width:100%;height:300px;"></div>
                         <div><span  class="blueLine">——</span> 专注度曲线</div>
 					</div>
 				</div>
                 <div class="intriduce border">
-					<div class="topIcon">量表说明</div>
+					<div class="topIcon">放松度曲线</div>
 					<div class="textStyle" >
                         <div class="chartsItem" ref="myChartFour" id="myChartFour" style="width:100%;height:300px;"></div>
                         <div><span  class="blueLine">——</span> 放松度曲线</div>
 					</div>
 				</div>
+      </div>
+          <div id="exportfileThree">
+
+       
 				<div class="intriduce border">
-					<div class="topIcon">量表说明</div>
+					<div class="topIcon">专注度数值分布图</div>
 					<div class="textStyle" >
                
         <div class="chartsItem" ref="myChartFive" id="myChartFive" style="width:100%;height:300px;"></div>
@@ -60,16 +113,15 @@
 					</div>
 				</div>
 				<div class="intriduce border">
-					<div class="topIcon">量表说明</div>
+					<div class="topIcon">放松度数值分布图</div>
 					<div class="textStyle" >
-               
-        <div class="chartsItem" ref="myChartSix" id="myChartSix" style="width:100%;height:350px;"></div>
-
+            <div class="chartsItem" ref="myChartSix" id="myChartSix" style="width:100%;height:300px;"></div>
+      
 
 					</div>
 				</div>
         <div class="intriduce border">
-					<div class="topIcon">量表说明</div>
+					<div class="topIcon">EEG曲线</div>
 					<div class="textStyle" >
                
         <div class="chartsItem" ref="myChartSeven" id="myChartSeven" style="width:100%;height:350px;"></div>
@@ -77,106 +129,55 @@
 
 					</div>
 				</div>
-        
-			<!-- <div class="_body" v-for="(item,index) of data.scaleData" :key="index">
-				<div class="intriduce border">
-					<div class="topIcon">量表说明</div>
+      </div>
+      <div id="exportfileFour">
+
+ 
+        <div class="intriduce border">
+					<div class="topIcon">EEG能量谱</div>
 					<div class="textStyle" >
+               
+        <div class="chartsItem" ref="myChartEight" id="myChartEight" style="width:100%;height:350px;"></div>
+
 
 					</div>
 				</div>
-				<div class="intriduce border">
-					<div class="topIcon">测评结果</div>
-					<div class="titleStyle">
-						<div class="_display_row">
-							<div>
-								预警程度:{{item.scaleWarnLevelName}}
-							</div>
-							<div>
-								效度判定:{{item.validity}}
-							</div>
-						</div>
-						<div class="_display_row">
-							<div v-for="(degreeItem,i) of degree" :key='i' class="everyOne">
-								<div class="icon" :style="{'background-color':degreeItem.color}"></div>
-								<div>{{degreeItem.value}}</div>
-							</div>
-						</div>
-					</div>
-					<div>
-						<el-table :data="item.factorData" style="width: 100%; margin-bottom: 20px" row-key="scaleId"
-							border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-							<el-table-column prop="factorName" label="因子名称" show-overflow-tooltip align="center" />
-							<el-table-column prop="originalScore" label="原始分" show-overflow-tooltip align="center" />
-							<el-table-column prop="factorScore" label="标准分" show-overflow-tooltip align="center">
-								<template #default="scope">
-									<div
-										:style="[{'background-color':scope.row.color},{'color':scope.row.color?'#fff':'#000'}]">
-										{{scope.row.factorScore}}
-									</div>
-								</template>
-							</el-table-column>
-							<el-table-column prop="scoreRegular" label="正常参考值" show-overflow-tooltip align="center" />
-							<el-table-column prop="scoreYellow" label="轻度参考值" show-overflow-tooltip align="center" />
-							<el-table-column prop="scoreOrange" label="中度参考值" show-overflow-tooltip align="center" />
-							<el-table-column prop="scoreRed" label="重度参考值" show-overflow-tooltip align="center" />
+        <div class="intriduce border"   >
+          <div class="topIcon">复合评价</div>
+          <div class="textStyle">
+            本测试项目为{{data.info.name}}，测试时间为：{{data.info.useTime}}秒。本次测试中，您的专注度平均值为：{{data.averageList[0].ave}}；专注度最高值为：{{data.averageList[0].max}}；专注度最低值为：{{data.averageList[0].min}}。
+            专注度水平处于“很高”、“较高”、“一般”、“较低”、“很低”状态下的时间分别是{{setattLists(data.statistList[4].attList)}}、{{setattLists(data.statistList[3].attList)}}、{{setattLists(data.statistList[2].attList)}}、{{setattLists(data.statistList[1].attList)}}、{{setattLists(data.statistList[0].attList)}}
+            <div
+              class="recommend"
+          v-html="data.resStr"
+            >
+           
+            </div>
+          </div>
+        </div>
 
-						</el-table>
-					</div>
-					<div>
-						提示：轻中重度参考值，仅作为测评人员在本次测评活动中心理健康状态的评估参考。
-					</div>
-				</div>
-
-
-			</div> -->
-			<div class="_foot">
-				<div class="intriduce border">
-					<div class="topIcon">心理训练</div>
-					<div v-for="(p,i) of 3" :key="i" class="everyArticle">
-						<div class="_left_img">
-							<img class="images" src="../../../assets/images/bgImage/reportBG.png" alt="" srcset="">
-						</div>
-						<div class="articleContent">
-							<div class="articleTitle">如何正确的看待心理健康</div>
-							<div class="contentStyle">
-								测验结果表明被测试者在最近一段时间内具有相当程度的孤立状态，与最亲近的人之间情绪表达的氛围很不好，沟通交流的渠道很不畅通。您会觉得那些值得依赖和信任的亲密他人总是在疏远自己，他们与自己相处的时间在逐渐减少...测验结果表明被测试者在最近一段时间内具有相当程度的孤立状态，与最亲近的人之间情绪表达的氛围很不好，沟通交流的渠道很不畅通。您会觉得那些值得依赖和信任的亲密他人总是在疏远自己，他们与自己相处的时间在逐渐减少...
-							</div>
-							<div class="love">
-								<div class="iconBox">
-									<img class="images" src="../../../assets/icons/love.png" alt="" srcset="">
-								</div>
-								<div>999</div>
-							</div>
-						</div>
-
-					</div>
-
-				</div>
-				<div class="intriduce border">
-					<div class="topIcon">专属推荐</div>
-					<div v-for="(p,i) of 3" :key="i" class="everyArticle">
-						<div class="_left_img">
-							<img class="images" src="../../../assets/images/bgImage/reportBG.png" alt="" srcset="">
-						</div>
-						<div class="articleContent">
-							<div class="articleTitle">如何正确的看待心理健康</div>
-							<div class="contentStyle">
-								测验结果表明被测试者在最近一段时间内具有相当程度的孤立状态，与最亲近的人之间情绪表达的氛围很不好，沟通交流的渠道很不畅通。您会觉得那些值得依赖和信任的亲密他人总是在疏远自己，他们与自己相处的时间在逐渐减少...测验结果表明被测试者在最近一段时间内具有相当程度的孤立状态，与最亲近的人之间情绪表达的氛围很不好，沟通交流的渠道很不畅通。您会觉得那些值得依赖和信任的亲密他人总是在疏远自己，他们与自己相处的时间在逐渐减少...
-							</div>
-							<div class="love">
-								<div class="iconBox">
-									<img class="images" src="../../../assets/icons/love.png" alt="" srcset="">
-								</div>
-								<div>999</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
+        <div class="intriduce border" style="margin-bottom: 2vh" >
+          <div class="topIcon">科普常识</div>
+          <div class="textStyle">
+            <div
+              class="recommend"
+     
+            >
+            <div>
+              “专注度”指使用者在训练过程中的“专注程度”或“专心程度”，该参数反映了使用者当前的注意力集中程度。心烦意乱、精神恍惚、精力分散以及焦虑等精神状态都将降低专注度参数的数值。<br>
+“放松度”指使用者在训练过程中的“平静程度”或者“放松程度”。放松度反映的是使用者的精神状态，而不是身体状态，所以，简单地进行全身肌肉放松并不能快速地提高放松度水平。然而，对大多数人来说，在正常的环境下，进行身体放松通常有助于精神状态的放松。放松度水平的提高与大脑活动的减少有明显的关联。长期观察结果表明：闭上眼睛可以使得大脑无需处理通过眼睛看到的景象从而降低大脑精神活动水平。所以，闭上眼睛通常是提高放松度值的有效方法。心烦意乱、精神恍惚、焦虑、激动不安等精神状态以及感官刺激等都将降低放松度参数的数值。
+            </div>
+         <div>
+          “专注度”和“放松度”参数均以1到100之间的具体数值来指示用户的专注度水平和放松度水平。数值在40和60之间表示此刻该项参数的值处于中间范围。数值在60—79之间表示此刻该项参数的值处于“较高值区”，也就是说略高于正常水平。数值在80—100之间表示处于“高值区”，它表示你的专注度或放松度达到了非常高的水平，即处于非常专注的状态或者是非常放松的状态。数值在20—39之间则表示此时该项参数的值处于“较低值区”，数值在1—19则意味着处于“低值区”
+ 
+         </div>
+           </div>
+          </div>
+        </div>
+      </div>
 		</div>
 		<div class="_btns">
-			<!-- <el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button> -->
+			<el-button class="_btn" plain type="primary" @click="newimge()">导出</el-button>
 			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
 		</div>
 		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
@@ -207,36 +208,474 @@
     </div>
 </template> -->
 <script  setup>
+	import {
+		queryReportPopularScienceList,
+		reportMentalTrainingOrg
+	} from "@/api/system/orgTesttask";
+  import { getDetailById,reportPdfExport } from "@/api/lotData";
+  import html2canvas   from 'html2canvas'
 import * as echarts from 'echarts';
 import { onMounted,reactive } from 'vue';
+import { ElMessage } from 'element-plus'
+const {proxy } =getCurrentInstance()
 const    colorList = [
                             '#6BE61A', '#4474BB', '#AA7755', '#BB5C44', '#E61A1A'
                         ];
-
                         const data=reactive({
+                        
+                          recommendList:[],
+                          resStr:'',
+RecommendList:[],
+averageList:[
+  {
+    label:undefined,
+      ave:undefined,
+      max:undefined,
+      min:undefined,
+      sqr:undefined,
+      mean:undefined,
+  },
+  {
+    label:undefined,
+      ave:undefined,
+      max:undefined,
+      min:undefined,
+      sqr:undefined,
+      mean:undefined,
+  },
+],//参数
+statistList:[
+{
+    numList:undefined,
+    degree:undefined,
+    attList:undefined,
+    meiList:undefined,
+  },{
+    numList:undefined,
+    degree:undefined,
+    attList:undefined,
+    meiList:undefined,
+  },{
+    numList:undefined,
+    degree:undefined,
+    attList:undefined,
+    meiList:undefined,
+  },{
+    numList:undefined,
+    degree:undefined,
+    attList:undefined,
+    meiList:undefined,
+  },{
+    numList:undefined,
+    degree:undefined,
+    attList:undefined,
+    meiList:undefined,
+  },
+],//统计次数
+attentionList:[],//专注度  
+meitatiamyList:[],//放松度
+info:{},    //个人信息
                             Loading:false,
                         })
 onMounted(()=>{
-    drawLine(        [
-    { value: 1048, name: '很高' },
-          { value: 735, name: '较高' },
-          { value: 580, name: '很高1' },
-          { value: 484, name: '很高2' },
-          { value: 300, name: '很高3' }
-    ])
-    drawsLine(        [
-    { value: 1048, name: '很高' },
-          { value: 735, name: '较高' },
-          { value: 580, name: '很高1' },
-          { value: 484, name: '很高2' },
-          { value: 300, name: '很高3' }
-    ])
-    threeLine()
-	fourLine()
-	fiveLine()
-  sixLine()
-  sevenLine()
+  let id = proxy.$route.query.reportId
+  setData(id)
 })
+const setData=(id)=>{
+  getDetailById(id).then(res=>{
+    if(res.data){
+      let datas=res.data
+data.info={
+  nickName:datas.userName,
+age :new Date().getFullYear() - datas.birthday.substring(0,4),
+createTime:datas.createTime,
+startTime:datas.measureStartTime,
+endTime:datas.measureEndTime,
+sex:datas.sex,
+useTime:datas.useTime,
+name:datas.name
+}
+let list =JSON.parse(res.data.meSense)
+let meegPower=JSON.parse(res.data.meegPower)
+setSevEightList(meegPower)
+list.forEach(el => {
+  data.attentionList.push(el.attention)
+  data.meitatiamyList.push(el.meditation)
+});
+    data.averageList=[{
+      label:'专注度',
+      ave:average(data.attentionList),
+      max:Math.max.apply(null, data.attentionList),
+      min:Math.min.apply(null, data.attentionList),
+      sqr:stdDev( data.attentionList),
+      mean:calculateCoefficientOfVariation(data.attentionList),
+    },
+    
+    {
+      label:'放松度',
+      ave:average(data.meitatiamyList),
+      max:Math.max.apply(null, data.meitatiamyList),
+      min:Math.min.apply(null, data.meitatiamyList),
+      sqr:stdDev( data.meitatiamyList),
+      mean:calculateCoefficientOfVariation(data.meitatiamyList),
+    },
+  ]
+  setRate(average(data.attentionList))
+  data.statistList=[{
+    numList:'0-19',
+    degree:'很低',
+    attList:countOccurrences(data.attentionList,0,19),
+    meiList:countOccurrences(data.meitatiamyList,0,19),
+  },{
+    numList:'20-39',
+    degree:'较低',
+    attList:countOccurrences(data.attentionList,20,39),
+    meiList:countOccurrences(data.meitatiamyList,20,39),
+  },{
+    numList:'40-59',
+    degree:'一般',
+    attList:countOccurrences(data.attentionList,40,59),
+    meiList:countOccurrences(data.meitatiamyList,40,59),
+  },{
+    numList:'60-79',
+    degree:'较高',
+    attList:countOccurrences(data.attentionList,60,79),
+    meiList:countOccurrences(data.meitatiamyList,60,79),
+  },{
+    numList:'80-100',
+    degree:'很高',
+    attList:countOccurrences(data.attentionList,80,100),
+    meiList:countOccurrences(data.meitatiamyList,80,100),
+  },
+
+]
+let drawLineList=[]
+let drawLinesList=[]
+data.statistList.forEach(el=>{
+  el.attList
+  drawLinesList.push(
+    {
+    name:el.degree,
+    value:el.meiList
+  }
+  )
+  drawLineList.push({
+    name:el.degree,
+    value:el.attList
+  })
+})
+drawLine(drawLineList)
+drawsLine(drawLinesList)
+threeLine(data.attentionList)
+fourLine(data.meitatiamyList)
+let fiveList=[]
+let sixList=[] 
+ for (let i = 0; i < drawLineList.length; i++) {
+          sixList.push({
+          value: drawLinesList[i].value,
+          itemStyle: {
+            color:colorList[i]
+          }
+        })
+          fiveList.push({
+          value: drawLineList[i].value,
+          itemStyle: {
+            color: colorList[i]
+          }
+        })
+          
+ }
+fiveLine(fiveList)
+sixLine(sixList)
+    }
+  })
+}
+const setattLists=(item)=>{
+  let allNum=0
+  data.statistList.forEach(el=>{
+    allNum=el.attList+allNum
+
+  })
+  return ((item/allNum)*100).toFixed(2)+'%'
+}
+const  back = ()=>{
+	proxy.$router.back()
+}
+const	newimgeOne=()=>{
+       return new Promise(resolve => {
+          setTimeout(() =>{
+              html2canvas(document.querySelector('#exportfileOne'),{
+                     background: "#ffffff",
+                    backgroundColor: 'white',
+                    useCORS: true, //支持图片跨域
+                    allowTaint: true,
+                    scale:0.8, //设置放大的倍数
+                    scrollY: 1,
+                    height: document.getElementById('exportfileOne').offsetHeight,
+                    windowHeight:document.getElementById('exportfileOne').scrollHeight,
+               
+              }).then(canvas => {
+			        	let histoyImage=''
+                histoyImage=canvas.toDataURL("image/png")
+				
+                resolve(histoyImage)
+              }).catch((e) => {})
+          
+          },200);
+		})
+    }
+    
+
+
+    const	newimgeTwo=()=>{
+       return new Promise(resolve => {
+          setTimeout(() =>{
+              html2canvas(document.querySelector('#exportfileTwo'),{
+                     background: "#ffffff",
+                    backgroundColor: 'white',
+                    useCORS: true, //支持图片跨域
+                    allowTaint: true,
+                    scale:0.8, //设置放大的倍数
+                    scrollY: 1,
+                    height: document.getElementById('exportfileTwo').offsetHeight,
+                    windowHeight:document.getElementById('exportfileTwo').scrollHeight,
+               
+              }).then(canvas => {
+			        	let histoyImage=''
+                histoyImage=canvas.toDataURL("image/png")
+					
+                resolve(histoyImage)
+              }).catch((e) => {})
+          
+          },200);
+		})
+    }
+    
+
+
+    const	newimgeThree=()=>{
+       return new Promise(resolve => {
+          setTimeout(() =>{
+              html2canvas(document.querySelector('#exportfileThree'),{
+                     background: "#ffffff",
+                    backgroundColor: 'white',
+                    useCORS: true, //支持图片跨域
+                    allowTaint: true,
+                    scale:0.8, //设置放大的倍数
+                    scrollY: 0.8,
+                    height: document.getElementById('exportfileThree').offsetHeight,
+                    windowHeight:document.getElementById('exportfileThree').scrollHeight,
+               
+              }).then(canvas => {
+			        	let histoyImage=''
+                histoyImage=canvas.toDataURL("image/png")
+		
+                resolve(histoyImage)
+              }).catch((e) => {})
+          
+          },200);
+		})
+    }
+    const	newimgeFour=()=>{
+       return new Promise(resolve => {
+          setTimeout(() =>{
+              html2canvas(document.querySelector('#exportfileFour'),{
+                     background: "#ffffff",
+                    backgroundColor: 'white',
+                    useCORS: true, //支持图片跨域
+                    allowTaint: true,
+                    scale:0.8, //设置放大的倍数
+                    scrollY: 0.8,
+                    height: document.getElementById('exportfileFour').offsetHeight,
+                    windowHeight:document.getElementById('exportfileFour').scrollHeight,
+               
+              }).then(canvas => {
+			        	let histoyImage=''
+                histoyImage=canvas.toDataURL("image/png")
+					
+                resolve(histoyImage)
+              }).catch((e) => {})
+          
+          },200);
+		})
+    } 
+
+    const	newimge=()=>{
+      data.Loading=true
+		let image1=''
+		let image2=''
+		let image3=''
+		let image4=''
+		newimgeOne().then(res=>{
+			image1=res
+			console.log(res,'1')
+		}).catch((e) => {})
+		newimgeTwo().then(result=>{
+			image2=result
+				console.log(result,'2')
+
+			}).catch((e) => {
+				console.log(e)
+			})
+	    newimgeThree().then(res=>{
+			image3=res
+			console.log(res,'1')
+		}).catch((e) => {})
+    newimgeFour().then(res=>{
+			image4=res
+      if(image1&&image2&&image3&&image4){
+					const img=ref([image1,image2,image3,image4])
+					downloadPDF(img)
+			}
+			console.log(res,'1')
+		}).catch((e) => {})
+    }
+    const downloadPDF = async (base64Images) => {
+		await	reportPdfExport({files:base64Images.value}).then(res=>{
+				if(res.code==200){
+					ElMessage({
+    message: '导出成功',
+    type: 'success',
+  })
+					window.location.href = res.data.data
+				}else{
+					let msg=res.msg?res.msg:'导出失败'
+					ElMessage.error(msg)
+				}
+			
+			data.Loading=false
+		})
+    };
+const  setRate=(num)=>{
+ let avgAtt=Number(num).toFixed(0)
+ 
+ 
+if (0 <= avgAtt && avgAtt <= 19) {//很低
+            data.resStr = "你的专注力明显不足，也许是内心太过浮躁，缺乏目标、持久力以及自我控制力。在日常生活中，也许你大部分时间关注外界的诱惑，难以让自己的内心真正平静下来，于是做事常常三心二意，对于事物的认知流于表面，缺乏深度思考。\n" +
+                    "提升专注力得方法有很多，平时尽量保证睡眠充足，健康饮食，经常运动，多对自己进行积极的心理暗示，进行科学的训练，都可以起到一定得促进作用。";
+        } else if (20 <= avgAtt && avgAtt <= 39) {//较低
+            data.resStr = "你的专注力不太理想，做事情常常缺乏一种目标力和持久力，虽然也偶尔计划一些方案，但是往往一遇到困难就退缩了，也许这会让你觉得缺乏成就感，时常被挫败感围绕，容易导致前期热情高涨，后期疲软无力的局面。\n" +
+                    "提升专注力得方法有很多，平时尽量保证睡眠充足，健康饮食，经常运动，多对自己进行积极的心理暗示，进行科学的训练，都可以起到一定得促进作用。";
+        } else if (40 <= avgAtt && avgAtt <= 59) {//一般
+            data.resStr = "你的专注力水平一般，虽然偶尔也会浮躁，但好在你懂得如何调适自己的情绪，有一定的自我控制力，能够清晰的明白自己该做什么，不该做什么。同时，你有较高的内在驱动力，从而促使自己不断的进步，这是非常重要的，只是遇事还缺乏一些沉稳和冷静。\n" +
+                    "提升专注力得方法有很多，平时尽量保证睡眠充足，健康饮食，经常运动，多对自己进行积极的心理暗示，进行科学的训练，都可以起到一定得促进作用。";
+        } else if (60 <= avgAtt && avgAtt <= 79) {//较高
+            data.resStr = "你的专注力水平还不错，你不仅有着良好的自我控制力，还有强大的目标力和持久力。你做事情时很少受到外界的打扰，且可以坚持到最后。重要的是，在你身上，这种力量可以不断增强，形成一种良性的循环。\n" +
+                    "提升专注力得方法有很多，平时尽量保证睡眠充足，健康饮食，经常运动，多对自己进行积极的心理暗示，进行科学的训练，都可以起到一定得促进作用。";
+        } else if (80 <= avgAtt && avgAtt <= 100) {//很高
+            data.resStr = "恭喜你，你的专注力水平已经超过了大多数人。你的行事风格十分沉稳，喜怒不形于色，凭借这种专注力你可以轻松地应对任何问题，以更高效率的学习知识和技能。\n" +
+                    "提升专注力得方法有很多，平时尽量保证睡眠充足，健康饮食，经常运动，多对自己进行积极的心理暗示，进行科学的训练，都可以起到一定得促进作用。";
+        }
+        console.log(avgAtt,data.resStr)
+}
+const setSevEightList=(data)=>{
+  let list={
+    deltaList:[],
+
+highAlphaList:[],
+
+highBetaList:[],
+
+lowAlphaList:[],
+
+lowBetaList:[],
+
+lowGammaList:[],
+
+middleGammaList:[],
+
+
+thetaList:[],
+
+  }
+
+data.forEach(el=>{
+  list.deltaList.push(el.delta)
+  list.highAlphaList.push(el.highAlpha)
+  list.highBetaList.push(el.highBeta)
+  list.lowAlphaList.push(el.lowAlpha)
+  list.lowBetaList.push(el.lowBeta)
+  list.lowGammaList.push(el.lowGamma)
+  list.middleGammaList.push(el.middleGamma)
+  list.thetaList.push(el.theta)
+})
+let eightList=[{
+          value: average(list.deltaList),  
+          itemStyle: {
+            color: '#B8264B'
+          }
+        },{
+          value: average(list.thetaList),  
+          itemStyle: {
+            color: '#64AA86'
+          }
+        },{
+          value: average(list.lowAlphaList),  
+          itemStyle: {
+            color: '#29C7D3'
+          }
+        },{
+          value: average(list.highAlphaList),  
+          itemStyle: {
+            color: '#095D4E'
+          }
+        },{
+          value: average(list.lowBetaList),  
+          itemStyle: {
+            color: '#00A076'
+          }
+        },{
+          value: average(list.highBetaList),  
+          itemStyle: {
+            color: '#B5BD05'
+          }
+        },{
+          value: average(list.lowGammaList),  
+          itemStyle: {
+            color: '#BA008E'
+          }
+        },{
+          value: average(list.middleGammaList),  
+          itemStyle: {
+            color: '#91FF00'
+          }
+        },
+        
+      
+      ]
+
+
+
+sevenLine(list)
+eightLine(eightList)
+}
+const countOccurrences=(arr,min,max)=> {
+  return arr.filter(num => num>min&&num<max).length;
+}
+// 求差异系数
+const calculateCoefficientOfVariation=(arr)=> {
+    const mean = arr.reduce((a, b) => a + b) / arr.length;
+    const stdDev = Math.sqrt(arr.reduce((sq, n) => sq + Math.pow(n - mean, 2), 0) / arr.length);
+    const std =(stdDev / mean).toFixed(4)
+    return std*100+'%';
+}
+ 
+
+// 求标准差
+const stdDev=(arr)=>{
+  const mean = arr.reduce((a, b) => a + b) / arr.length;
+  const variance = arr.reduce((sq, val) => sq + (val - mean) ** 2, 0) / arr.length;
+  return Math.sqrt(variance).toFixed(2);
+}
+//  求平均
+const average=(arr)=> {
+  if (arr.length === 0) {
+    return 0; // 当数组为空时，平均值为0
+  }
+  
+  const sum = arr.reduce((total, num) => total + num);
+  return (sum / arr.length).toFixed(2);
+}
 
 const  drawLine=(data)=>{
                 let myChart = echarts.init(document.getElementById('myChart'))
@@ -309,46 +748,63 @@ itemStyle: {
     ]
   },true)
             }
-			const  fiveLine=()=>{
+			const  fiveLine=(list)=>{
+
+       
 				let myChartFive = echarts.init(document.getElementById('myChartFive'))
                 // 直方图
                 myChartFive.setOption({
   xAxis: {
     type: 'category',
-    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    data: ['0-19', '20-39', '40-59', '60-79', '80-100',]
   },
   yAxis: {
     type: 'value'
   },
   series: [
     {
-      data: [
-        120,
-        {
-          value: 200,
-          itemStyle: {
-            color: '#a90000'
-          }
-        },
-        150,
-        80,
-        70,
-        110,
-        130
-      ],
-      type: 'bar'
+      data: list,
+      type: 'bar',
+      label: {
+            show: true, // 显示数值
+            position: 'top' // 在顶部显示
+        }
     }
   ]
 })
 		
             }
-			const sixLine=()=>{
+            const  sixLine=(list)=>{
+
 				let myChartSix = echarts.init(document.getElementById('myChartSix'))
-				myChartSix.setOption(
+				myChartSix.setOption({
+xAxis: {
+type: 'category',
+data: ['0-19', '20-39', '40-59', '60-79', '80-100',]
+},
+yAxis: {
+type: 'value'
+},
+series: [
+{
+data: list,
+type: 'bar',
+label: {
+    show: true, // 显示数值
+    position: 'top' // 在顶部显示
+}
+}
+]
+})
+
+    }
+			const sevenLine=(data)=>{
+        let myChartSeven = echarts.init(document.getElementById('myChartSeven'))
+				myChartSeven.setOption(
 					 {
 
   title: {
-    text: 'Stacked Line'
+    text: ''
   },
   tooltip: {
     trigger: 'axis'
@@ -357,7 +813,7 @@ itemStyle: {
     x:'left',
         y:'bottom',
     
-    data: ['Email', 'Union Ads', 'Video Ads', 'Direct', 'Search Engine']
+    data: ['δ曲线', 'θ曲线', 'α1曲线', 'α2曲线', 'β1曲线','β2曲线','γ1曲线','γ2曲线']
   },
   grid: {
     left: '3%',
@@ -366,6 +822,7 @@ itemStyle: {
     containLabel: true
   },
   toolbox: {
+    show:false,
     feature: {
       saveAsImage: {}
     }
@@ -373,52 +830,79 @@ itemStyle: {
   xAxis: {
     type: 'category',
     boundaryGap: false,
-    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    data: ['0', '100', '200', '300', '400', '500' ]
   },
   yAxis: {
     type: 'value'
   },
   series: [
     {
-      name: 'Email',
+      name: 'δ曲线',
       type: 'line',
       stack: 'Total',
-      data: [120, 132, 101, 134, 90, 230, 210]
+      data: data.deltaList
     },
     {
-      name: 'Union Ads',
+      name: 'θ曲线',
       type: 'line',
       stack: 'Total',
-      data: [220, 182, 191, 234, 290, 330, 310]
+      data: data.thetaList
     },
     {
-      name: 'Video Ads',
+      name: 'α1曲线',
       type: 'line',
       stack: 'Total',
-      data: [150, 232, 201, 154, 190, 330, 410]
+      data: data.lowAlphaList,
     },
     {
-      name: 'Direct',
+      name: 'α2曲线',
       type: 'line',
       stack: 'Total',
-      data: [320, 332, 301, 334, 390, 330, 320]
+      data: data.highAlphaList,
     },
     {
-      name: 'Search Engine',
+      name: 'β1曲线',
       type: 'line',
       stack: 'Total',
-      data: [820, 932, 901, 934, 1290, 1330, 1320]
-    }
+      data: data.lowBetaList,
+    },
+    {
+      name: 'β2曲线',
+      type: 'line',
+      stack: 'Total',
+      data: data.highBetaList,
+    },
+    {
+      name: 'γ1曲线',
+      type: 'line',
+      stack: 'Total',
+      data: data.lowGammaList,
+    },
+    {
+      name: 'γ2曲线',
+      type: 'line',
+      stack: 'Total',
+      data: data.middleGammaList,
+    },
   ]
 }
+
 				)
 			}
-      const sevenLine=()=>{
-        let myChartSeven = echarts.init(document.getElementById('myChartSeven'))
+      const eightLine=(list)=>{
+        
+        let myChartEight = echarts.init(document.getElementById('myChartEight'))
         const labelRight = {
   position: 'top'
 };
-        myChartSeven.setOption( {
+myChartEight.setOption( {
+  legend: {
+    show:true,
+    x:'left',
+        y:'bottom',
+    
+    data: ['δ', 'θ', 'α1', 'α2', 'β1','β2','γ1','γ2']
+  },
   title: {
     text: ''
   },
@@ -432,9 +916,11 @@ itemStyle: {
     top: 80,
     bottom: 30
   },
+
   yAxis: {
     type: 'value',
     position: 'top',
+
     splitLine: {
       lineStyle: {
         type: 'dashed'
@@ -443,44 +929,23 @@ itemStyle: {
   },
   xAxis: {
     type: 'category',
-    axisLine: { show: false },
-    axisLabel: { show: false },
-    axisTick: { show: false },
-    splitLine: { show: false },
+
     data: [
-      'ten',
-      'nine',
-      'eight',
-      'seven',
-      'six',
-      'five',
-      'four',
-      'three',
-      'two',
-      'one'
+    'δ', 'θ', 'α1', 'α2', 'β1','β2','γ1','γ2'
     ]
   },
   series: [
     {
-      name: 'Cost',
+   
       type: 'bar',
+
       stack: 'Total',
       label: {
         show: true,
-        formatter: '{b}'
+        position: 'top', // 在顶部显示
+    
       },
-      data: [
-        { value: -0.07, label: labelRight },
-        { value: -0.09, label: labelRight },
-        0.2,
-        0.44,
-        { value: -0.23, label: labelRight },
-        0.08,
-        { value: -0.17, label: labelRight },
-        0.47,
-        { value: -0.36, label: labelRight },
-        0.18
-      ]
+      data: list
     }
   ]
 })
@@ -509,8 +974,7 @@ itemStyle: {
     align: "center"//对齐方式
   }
 },
-    series: [
-        
+    series: [    
       {
         // 绿色  蓝色  咖色  浅咖   红色
 itemStyle: {
@@ -549,19 +1013,11 @@ itemStyle: {
     ]
   },true)
             }
-const threeLine=()=>{
+const threeLine=(data)=>{
     let myChartThree = echarts.init(document.getElementById('myChartThree'))
                 // 直方图
-             
-    let base = +new Date(1968, 9, 3);
-let oneDay = 24 * 3600 * 1000;
-let date = [];
-let data = [Math.random() * 300];
-for (let i = 1; i < 20000; i++) {
-  var now = new Date((base += oneDay));
-  date.push([now.getFullYear(), now.getMonth() + 1, now.getDate()].join('/'));
-  data.push(Math.round((Math.random() - 0.5) * 20 + data[i - 1]));
-}
+        
+let date = [0,100,200,300,400,500];
 myChartThree.setOption({
   tooltip: {
     trigger: 'axis',
@@ -574,6 +1030,7 @@ myChartThree.setOption({
     // text: 'Large Area Chart'
   },
   toolbox: {
+    show:false,
     feature: {
       dataZoom: {
         yAxisIndex: 'none'
@@ -595,16 +1052,16 @@ myChartThree.setOption({
     {
       type: 'inside',
       start: 0,
-      end: 10
+      end: 100
     },
     {
       start: 0,
-      end: 10
+      end: 100
     }
   ],
   series: [
     {
-      name: 'Fake Data',
+      name: '专注度',
       type: 'line',
       symbol: 'none',
       sampling: 'lttb',
@@ -630,19 +1087,12 @@ myChartThree.setOption({
 )
 
 }
-const fourLine=()=>{
-    let myChartFour = echarts.init(document.getElementById('myChartFour'))
-                // 直方图
-             
-    let base = +new Date(1968, 9, 3);
-let oneDay = 24 * 3600 * 1000;
-let date = [];
-let data = [Math.random() * 300];
-for (let i = 1; i < 20000; i++) {
-  var now = new Date((base += oneDay));
-  date.push([now.getFullYear(), now.getMonth() + 1, now.getDate()].join('/'));
-  data.push(Math.round((Math.random() - 0.5) * 20 + data[i - 1]));
-}
+const fourLine=(data)=>{
+  let myChartFour = echarts.init(document.getElementById('myChartFour'))
+   
+      
+        
+let date = [0,100,200,300,400,500];
 myChartFour.setOption({
   tooltip: {
     trigger: 'axis',
@@ -655,6 +1105,7 @@ myChartFour.setOption({
     // text: 'Large Area Chart'
   },
   toolbox: {
+    show:false,
     feature: {
       dataZoom: {
         yAxisIndex: 'none'
@@ -670,22 +1121,22 @@ myChartFour.setOption({
   },
   yAxis: {
     type: 'value',
-    boundaryGap: [0, '100%']
+    boundaryGap: [0, '10%']
   },
   dataZoom: [
     {
       type: 'inside',
       start: 0,
-      end: 10
+      end: 100
     },
     {
       start: 0,
-      end: 10
+      end: 100
     }
   ],
   series: [
     {
-      name: 'Fake Data',
+      name: '放松度',
       type: 'line',
       symbol: 'none',
       sampling: 'lttb',
@@ -711,10 +1162,11 @@ myChartFour.setOption({
 )
 
 }
+
 </script>
 
 
-<style scoped>
+<style  lang="scss" scoped>
 .blueLine{
     font-size: 18px;
     font-weight: bolder;
@@ -946,4 +1398,20 @@ myChartFour.setOption({
 		display: flex;
 		justify-content: center;
 	}
+  .titles{
+	border: 1px dashed #fff;
+	margin-top: 10px;
+	width: 583px;
+	padding: 13px;
+  border-radius: 5px;
+  }
+  .scaleTit{
+	  margin-top: 15px;
+ width: 90%;
+ display: flex;
+ font-size: 14px;
+span{
+ margin-right: 20px;
+}
+}
 </style>
