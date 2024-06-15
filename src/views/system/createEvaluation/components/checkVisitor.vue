@@ -290,13 +290,17 @@
 
 			},
 			getList() {
+        this.queryParams.userId = getStorage("userId")
 				this.queryParams.orgId = getStorage("orgId")
+        this.queryParams.roleId = getStorage("roleId")
 				getOrgVisitor(this.queryParams).then(res => {
 					this.tableData = res.rows
 				})
 			},
 			getVisitorList(strId) {
+        this.queryParams.userId = getStorage("userId")
 				this.queryParams.orgId = getStorage("orgId")
+        this.queryParams.roleId = getStorage("roleId")
 				this.queryParams.strId = strId
 				getOrgVisitor(this.queryParams).then(res => {
 

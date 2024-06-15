@@ -268,7 +268,10 @@ function setSubTableColumns(value) {
 }
 /** 查询菜单下拉树结构 */
 function getMenuTreeselect() {
-  listMenu().then(response => {
+  const data = {
+    orgId: getStorage("orgId")
+  };
+  listMenu(data).then(response => {
     menuOptions.value = proxy.handleTree(response.data, "menuId");
   });
 }

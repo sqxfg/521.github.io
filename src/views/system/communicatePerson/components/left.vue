@@ -8,7 +8,7 @@
 			<el-form-item prop="dateRange">
 				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD"
 					value-format="YYYY-MM-DD" range-separator="至" start-placeholder="上报时间" end-placeholder="上报时间"
-					align="right" >
+					align="right">
 				</el-date-picker>
 			</el-form-item>
 			<el-form-item prop="communicateDate">
@@ -38,8 +38,8 @@
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id"
-				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe ref="TABLE">
+			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id" border
+				:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe ref="TABLE">
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
@@ -68,14 +68,15 @@
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
 							查看
 						</el-button>
-						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
+						<!-- 待审核状态下展示 -->
+						<el-button size="small" type="primary" link @click="goSubmit(scope.row)">
 							确认
 						</el-button>
 					</template>
 				</el-table-column>
 			</el-table>
-			<pagination  :total="total" v-model:page="queryParams.pageNum"
-				v-model:limit="queryParams.pageSize" @pagination="getList" />
+			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+				@pagination="getList" />
 		</div>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :detailRow="detailRow">
 		</checkDetail>
@@ -107,19 +108,29 @@
 					pageSize: 10,
 					communicateDate: "",
 					mentalityStatus: "",
-					dateRange:""
+					dateRange: ""
 				}, //列表接口数据
 				total: 0, //列表条数
 				tableData: [],
 				checkDetail: false,
 				loading: true,
-				detailRow:""
+				detailRow: "",
+				
 			};
 		},
 		components: {
 			checkDetail,
 		},
 		methods: {
+			
+			// **************
+			goSubmit() {
+				this.$modal.confirm('是否确认当前记录？').then(() => {
+					// 确认逻辑
+					this.$modal.msgSuccess("审核成功");
+					this.getList();
+				}).catch(() => {});
+			},
 			search() {
 				this.getList()
 			},
@@ -135,7 +146,7 @@
 
 			goDetail(row) {
 				this.checkDetail = true
-				this.detailRow=row
+				this.detailRow = row
 			},
 			AddTalk() {
 				this.$router.push({

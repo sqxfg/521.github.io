@@ -716,6 +716,8 @@
 
 	}
 	const getList = () => {
+		queryParams.value.orgNature= getStorage("orgNature")
+		queryParams.value.stage=getStorage("stage")
 		getPopularList(queryParams.value).then(res => {
 			tableList.value = res.rows
 			total.value = res.total

@@ -68,7 +68,7 @@
                   <p class="agreeText">
                     我已阅读并接收
                     <span class="color-text" @click="handleUserAgrement"
-                      >《道图心里用户服务协议》</span
+                      >《道图心理用户服务协议》</span
                     >、
                     <span class="color-text">《道图心理用户隐私协议》</span>
                   </p>

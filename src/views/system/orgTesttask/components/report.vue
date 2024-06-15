@@ -177,11 +177,7 @@
 				return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 			},
 			getOptions(dataVal) {
-				let arr = []
-				dataVal.forEach(item => {
-					arr.push(parseInt(item))
-				})
-				console.log(dataVal, arr, "dataVal");
+				
 				let options = {
 					title: {
 						text: '正态分布值'
@@ -214,7 +210,7 @@
 					series: [{
 						type: 'line',
 						smooth: true,
-						data: arr,
+						data: dataVal,
 						itemStyle: {
 							color: 'rgba(255, 145, 146, 0.4)',
 						},
@@ -245,11 +241,12 @@
 					this.detail = JSON.parse(res.rows[0].inspectContent).taskInspect
 					this.orgTesttaskList = this.detail.orgTesttaskList
 					this.inspectGroupList = this.detail.inspectGroupList
-
-					let dataVal = []
-					let factorVal = []
+					console.log(this.inspectGroupList, "？？");
 					let arr = ["样本数", "平均值", "标准差", "方差", "a显著性水平", "F值", "P值(F,双尾)", "t值", "p值(T,双尾)", "拒绝零假设"]
 					this.inspectGroupList.forEach((item, idx) => {
+						console.log(item.inspectSampleBasicsList,"item.inspectSampleBasicsList");
+						let dataVal = []
+						let factorVal = []
 						arr.forEach((pp, index) => {
 							let dataObj = {}
 							dataObj.leftName = pp
@@ -268,15 +265,15 @@
 							} else if (index == 4) {
 								dataObj.val1 = "0.05(固定值)"
 							} else if (index == 5) {
-								dataObj.val1 = item.inspectSampleBasicsList[idx]['fValue']
+								dataObj.val1 = item.inspectSampleBasicsList[0]['fValue']
 							} else if (index == 6) {
-								dataObj.val1 = item.inspectSampleBasicsList[idx]['fPValue']
+								dataObj.val1 = item.inspectSampleBasicsList[0]['fPValue']
 							} else if (index == 7) {
-								dataObj.val1 = item.inspectSampleBasicsList[idx]['tValue']
+								dataObj.val1 = item.inspectSampleBasicsList[0]['tValue']
 							} else if (index == 8) {
-								dataObj.val1 = item.inspectSampleBasicsList[idx]['tPValue']
+								dataObj.val1 = item.inspectSampleBasicsList[0]['tPValue']
 							} else if (index == 9) {
-								dataObj.val1 = item.inspectSampleBasicsList[idx]['hypothesis']
+								dataObj.val1 = item.inspectSampleBasicsList[0]['hypothesis']
 							}
 
 							dataVal.push(dataObj)
@@ -316,13 +313,14 @@
 								factorVal.push(factorObj)
 
 							})
+
 						})
 						item.dataVal = dataVal
+						console.log(dataVal, "？？");
 						item.factorVal = []
 						item.factorVal.push(factorVal)
 					})
 
-					console.log(this.detail, "？？");
 					this.inspectName = res.rows[0].inspectName
 					this.sampleNum = this.detail.sampleNum
 				})

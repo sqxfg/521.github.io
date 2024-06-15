@@ -389,6 +389,7 @@
 				this.loading = true
 				this.queryParams.orgId = getStorage("orgId")
 				this.queryParams.userId = getStorage("userId")
+        this.queryParams.roleId = getStorage("roleId")
 				getOrgVisitor(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total

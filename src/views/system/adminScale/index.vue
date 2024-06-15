@@ -137,7 +137,7 @@
 				<el-form-item label="量表总分设置" prop="scorenum" required>
 					<el-input v-model="form.scorenum" placeholder="请输入量表字典" />
 				</el-form-item>
-				<el-form-item label="量表类型" prop="scaletype" required>
+				<el-form-item label="量表类型" prop="scaletype" >
 					<el-select v-model="form.scaletype" class="m-2" placeholder="请选择量表类型">
 						<el-option label="总分量表" value="0" />
 						<el-option label="平均分量表" value="1" />
@@ -291,11 +291,7 @@
 						message: "总分设置不能为空",
 						trigger: "blur"
 					}],
-					scaletype: [{
-						required: true,
-						message: "量表类型不能为空",
-						trigger: "blur"
-					}],
+					
 					iswarning: [{
 						required: true,
 						message: "请选择",

@@ -29,6 +29,9 @@
 					<div v-else-if="scope.row.interveneStatus==2">
 						已解除
 					</div>
+					<div v-else>
+						未测评
+					</div>
 				</template>
 			</el-table-column>
 			<el-table-column prop="interveneNum" label="干预次数" show-overflow-tooltip />

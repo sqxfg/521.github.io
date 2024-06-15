@@ -314,7 +314,9 @@
 					commissionerStr: strId,
 					pageNum: 1,
 					pageSize: 300,
+          userId: getStorage("userId"),
 					orgId: getStorage("orgId"),
+          roleId: getStorage("roleId")
 				}
 				getOrgVisitor(visData).then(res => {
 					this.visitorList = res.rows

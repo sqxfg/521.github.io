@@ -138,6 +138,8 @@
 					pageNum: 1,
 					pageSize: 300,
 					orgId: getStorage("orgId"),
+          userId: getStorage("userId"),
+          roleId: getStorage("roleId")
 				}
 				getOrgVisitor(visData).then(res => {
 					this.visitorList = res.rows

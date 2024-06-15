@@ -1,9 +1,10 @@
 import request from '@/utils/request'
 //获取菜单树
-export function getTrees() {
+export function getTrees(data) {
 	return request({
 		url: '/system/menu/treeselect',
 		method: 'get',
+		params: data
 	})
 }
 // 查询角色列表

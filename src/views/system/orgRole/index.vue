@@ -79,6 +79,7 @@
 		getOrgRole,
 		getTrees
 	} from "@/api/system/orgRole";
+  import {getStorage} from "@/utils/auth";
 	export default {
 		data() {
 			return {
@@ -179,7 +180,10 @@
 				})
 			},
 			getTree() {
-				getTrees().then(res => {
+        const data = {
+          orgId: getStorage("orgId")
+        };
+				getTrees(data).then(res => {
 					this.treeList = res.data
 				})
 			},

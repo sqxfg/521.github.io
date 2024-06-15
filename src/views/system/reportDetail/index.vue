@@ -263,6 +263,25 @@
 		},
 		methods: {
 			exportView(e) {
+				if (e == '1') {
+					let d = new Date();
+					let str = "";
+					str += d.getFullYear() + "-"; //获取当前年份
+					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+					str += d.getDate() + " ";
+				
+					let data = {
+						taskId: this.queryParams.taskId,
+					}
+				
+					this.download(
+						"testtask/testtask/exportTaskTester", {
+							...data
+						}, `任务列表${str}.xlsx`
+					).then(res => {
+						console.log(res, "res");
+					})
+				}else 
 				if (e == '2') {
 					let d = new Date();
 					let str = "";

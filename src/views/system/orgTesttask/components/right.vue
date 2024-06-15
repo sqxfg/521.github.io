@@ -49,7 +49,7 @@
 					</el-button>
 					<template #dropdown>
 						<el-dropdown-menu>
-							<el-dropdown-item @click="exportView('0')">导出报告</el-dropdown-item>
+							<!-- <el-dropdown-item @click="exportView('0')">导出报告</el-dropdown-item> -->
 							<el-dropdown-item @click="exportView('1')">导出列表</el-dropdown-item>
 							<el-dropdown-item @click="exportView('2')">导出原始数据</el-dropdown-item>
 							<el-dropdown-item @click="exportView('3')">导出选项统计</el-dropdown-item>

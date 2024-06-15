@@ -179,6 +179,7 @@ import {
   validateIdNumber,
   validateSelectRegular,
   validateNickName,
+  validateNickNameOther,
 } from "@/utils/reg.js";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 import { editorgVisitor, orgVisitor } from "@/api/system/orgVisitor";
@@ -428,7 +429,7 @@ export default {
       this.rules.nickName = [
         {
           required: true,
-          validator: validateNickName,
+          validator: validateNickNameOther,
           trigger: "blur",
         },
       ];

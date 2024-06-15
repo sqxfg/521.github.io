@@ -368,7 +368,8 @@
 			return
 		}
 		let id=e.id || ''
-		let status=e.status=="0"?'1':'0'
+		let status=e.status=="0"?'1':e.status=="1"?'2':'1'
+		
 		let tip=e.status=='0'?'确认上架该心理训练？':'确认下架该心理训练？'
 		proxy.$modal.confirm(tip).then(function () {
 		  return setUpData(id,status)

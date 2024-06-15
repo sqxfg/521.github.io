@@ -88,6 +88,7 @@
                 <el-option
                   :label="item.roleName"
                   :value="item.roleId"
+                  :disabled="item.disabled"
                   v-for="(item, index) of rowsList"
                   :key="index"
                 />
@@ -111,7 +112,7 @@
                     handleCheckChange(node, isSelect, index)
                 "
                 :props="{ label: 'label', children: 'children' }"
-                :default-checked-keys='item.postIds.split(",")'
+                :default-checked-keys="item.postIds.split(',')"
               >
               </el-tree>
             </el-form-item>
@@ -213,7 +214,7 @@ export default {
         userName: "",
         phonenumber: "",
         nickName: "",
-        roleStructureJson:[
+        roleStructureJson: [
           {
             RoleId: "",
             postIds: "",
@@ -278,6 +279,12 @@ export default {
   props: ["rightDrawer", "type", "rowsList", "row"],
   methods: {
     removeDomain(item, index) {
+      this.rowsList.forEach((row) => {
+        if (row.roleId == item.RoleId) {
+          row.disabled = false;
+        }
+      });
+      this.$refs["tree" + index][0].setCheckedKeys([]);
       this.formVal.roleStructureJson.splice(index, 1);
     },
     addDomain() {
@@ -298,31 +305,45 @@ export default {
           this.formVal.roleStructureJson[index].roleName = item.roleName;
         }
       });
+      this.formVal.roleStructureJson.forEach((item) => {
+        if (item.RoleId) {
+          this.rowsList.forEach((row) => {
+            if (row.roleId == item.RoleId) {
+              row.disabled = true;
+            }
+          });
+        }
+      });
     },
     beforeClose() {
-      this.isIntroduce = false;
-      this.isAttendantId = false;
+      // 取消树选中
+      for (let i = 0; i < this.formVal.roleStructureJson.length; i++) {
+        this.$refs["tree" + i][0].setCheckedKeys([]);
+      }
+      this.rowsList.forEach((item) => {
+        item.disabled = false;
+      });
       this.$parent.rightDrawer = false;
       this.$refs.formVal.resetFields();
-      // this.$refs.tree.setCheckedKeys([]);
+      this.isIntroduce = false;
+      this.isAttendantId = false;
     },
     openDrawer() {
-      if (!this.type) {
-        // 添加
-        console.log("添加")
-        this.$refs.formVal.resetFields();
-        this.formVal.attendantId = "";
-        this.isAttendantId = false;
-        this.formVal.roleStructureJson = [
+      let that = this;
+
+      if (!that.type) {
+        that.$refs.formVal.resetFields();
+        that.formVal.attendantId = "";
+        that.isAttendantId = false;
+        that.formVal.roleStructureJson = [
           {
             RoleId: "",
             postIds: "",
             roleName: "",
           },
-        ]
-        console.log(this.formVal.roleStructureJson)
+        ];
       }
-      this.getRow(this.row);
+      that.getRow(that.row);
     },
     // 添加/编辑框
     submitForm(formName) {
@@ -345,6 +366,14 @@ export default {
             RoletUser(this.formVal).then((res) => {
               if (res.code == 200) {
                 this.$message.success("添加成功");
+                // 取消树选中
+                for (
+                  let i = 0;
+                  i < this.formVal.roleStructureJson.length;
+                  i++
+                ) {
+                  this.$refs["tree" + i][0].setCheckedKeys([]);
+                }
                 this.$parent.rightDrawer = false;
                 this.$refs.formVal.resetFields();
                 this.$parent.getList();
@@ -382,6 +411,15 @@ export default {
           } else {
             this.isIntroduce = false;
           }
+          this.formVal.roleStructureJson.forEach((item) => {
+            if (item.RoleId) {
+              this.rowsList.forEach((row) => {
+                if (row.roleId == item.RoleId) {
+                  row.disabled = true;
+                }
+              });
+            }
+          });
         }
       });
     },

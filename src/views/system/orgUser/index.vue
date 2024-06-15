@@ -45,7 +45,9 @@
     </el-form>
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button class="_btn" type="primary" plain @click="addUser('')">添加用户</el-button>
+        <el-button class="_btn" type="primary" plain @click="addUser('')"
+          >添加用户</el-button
+        >
       </el-col>
 
       <right-toolbar
@@ -64,18 +66,48 @@
       stripe
       row-key="userId"
     >
-      <el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="60"/>
+      <el-table-column
+        label="序号"
+        type="index"
+        prop="num"
+        :index="indexMethod"
+        show-overflow-tooltip
+        width="60"
+      />
       <el-table-column prop="nickName" label="姓名" show-overflow-tooltip />
       <el-table-column prop="userName" label="登录账号" show-overflow-tooltip />
-      <el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip width="150" />
-      <el-table-column prop="postNames" label="角色名称：数据权限" show-overflow-tooltip width="400" />
-      <el-table-column prop="status" label="账号状态" show-overflow-tooltip width="100">
+      <el-table-column
+        prop="phonenumber"
+        label="手机号"
+        show-overflow-tooltip
+        width="150"
+      />
+      <el-table-column
+        prop="postNames"
+        label="角色名称：数据权限"
+        show-overflow-tooltip
+        width="400"
+      >
+        <template #default="scope">
+          <div style="white-space: pre-wrap" v-html="scope.row.postNames"></div>
+        </template>
+      </el-table-column>
+      <el-table-column
+        prop="status"
+        label="账号状态"
+        show-overflow-tooltip
+        width="100"
+      >
         <template #default="scope">
           <div v-if="scope.row.status == 0">启用</div>
           <div v-else>停用</div>
         </template>
       </el-table-column>
-      <el-table-column prop="createTime" label="创建时间" show-overflow-tooltip/>
+      <el-table-column
+        prop="createTime"
+        label="创建时间"
+        show-overflow-tooltip
+      />
       <el-table-column label="操作" width="300">
         <template #default="scope">
           <!-- v-hasPermi="['system:orgUser:edit']" -->
@@ -122,12 +154,12 @@
       </el-table-column>
     </el-table>
 
-<!--    <pagination-->
-<!--      :total="total"-->
-<!--      v-model:page="queryParams.pageNum"-->
-<!--      v-model:limit="queryParams.pageSize"-->
-<!--      @pagination="getList"-->
-<!--    />-->
+    <!--    <pagination-->
+    <!--      :total="total"-->
+    <!--      v-model:page="queryParams.pageNum"-->
+    <!--      v-model:limit="queryParams.pageSize"-->
+    <!--      @pagination="getList"-->
+    <!--    />-->
     <addUser
       :rightDrawer="rightDrawer"
       :rowsList="rowsList"
@@ -269,6 +301,7 @@ export default {
         this.addDateRange(this.queryParams, this.queryParams.dateRange)
       ).then((res) => {
         this.tableData = res.rows;
+        console.log(this.tableData, "res.rows");
         this.total = res.total;
         let data = {
           pageNum: 1,

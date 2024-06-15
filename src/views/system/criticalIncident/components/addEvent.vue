@@ -203,7 +203,9 @@
 			changeStr(e) {
 				this.queryParams.visId=""
 				let data = {}
-				data.orgId = getStorage("orgId")
+        data.userId = getStorage("userId")
+        data.orgId = getStorage("orgId")
+				data.roleId = getStorage("roleId")
 				data.strId = e.join(",")
 				data.pageNu = 1
 				data.pageSize = 300

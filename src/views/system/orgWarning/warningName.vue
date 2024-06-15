@@ -335,10 +335,9 @@
 
 			getAgainTestNum(data).then(res => {
 
-				if (res.rows.length == 2) {
+				if (res.rows.length == 1) {
 					this.isDisabled = true
 					return false
-
 				}
 				if ((this.taskStatus == '2' || this.taskStatus == '4') && this.taskParent == null) {
 					this.isDisabled = false
