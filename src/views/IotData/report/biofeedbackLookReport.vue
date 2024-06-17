@@ -1,8 +1,9 @@
 <template>
 	<div class="allContent"  v-loading="data.Loading">
-
-		<div class="_content">
-			<div class="_top">
+		<!-- <canvas id="canvas"></canvas> -->
+		<div class="_content" >
+			<div id="exportfileOne">
+				<div class="_top" >
 				<div class="scaleTitle">
 					{{ data.dataDetail.nickName }} 的检测报告
 				</div>
@@ -29,11 +30,8 @@
 
 				
 			</div>
-			<div class="_body">
-				<!-- <div class="scaleName">
-
-                </div> -->
-                <div class="intriduce border">
+			<div class="_body" >
+				<div class="intriduce border">
 					<div class="topIcon">生理数据</div>
 					<div class="textStyle" >
                         <el-table :data="data.dataDetail.physiologyData" style="width: 100%">
@@ -49,7 +47,13 @@
                   <!-- <echarts ref="newEcharts" :frequencyX="dataDetail.freq" :frequencyY="dataDetail.psd" :electroencephalogram="dataDetail.eeg" :histogramGraph="dataDetail.rrY"></echarts>-->
 					<echarts  :scatterGraph="data.dataDetail.scatterGraph" :histogramGraph="data.dataDetail.histogramGraph" :balanceGraph="data.dataDetail.balanceGraph"></echarts>
                 </div> 
-				</div>        
+				</div>   
+			</div>
+			</div>
+	
+			<div class="_body" id="exportfileTwo"  ref="exportfile">
+	
+     
 				<div class="intriduce border">
 					<div class="topIcon">精神压力</div>
 					<div class="textStyle" >
@@ -128,7 +132,7 @@
                         </div>   
 					</div>
 				</div>
-				<div class="intriduce border">
+				<div class="intriduce border" >
 					<div class="topIcon">分析建议</div>
 					<div class="textStyle" >
                         <div class="suggesOne">
@@ -181,10 +185,10 @@
 			</div>
 
 		</div>
-		<!-- <div class="_btns">
-			<el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button>-->
+	<div class="_btns">
+			<el-button class="_btn" plain type="primary" @click="newimge()">导出</el-button>
 			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
-		<!-- </div>  -->
+		 </div> 
 		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
 			<span>请选择报告类型</span>
 			<div>
@@ -202,14 +206,23 @@
 				</div>
 			</template>
 		</el-dialog>
+	
 	</div>
 
 </template>
 
 <script setup>
-    import { getCurrentInstance, reactive } from 'vue';
+
+import { PDFDocument, rgb } from 'pdf-lib'
+
+import html2canvas   from 'html2canvas'
+import jsPDF from 'jspdf'
+import { ElMessage } from 'element-plus'
+    import { getCurrentInstance, reactive,nextTick } from 'vue';
 import echarts from '../asEchars/echarts'
-    import {queryReportDetail} from '@/api/lotData'
+    import {queryReportDetail,reportPdfExport } from '@/api/lotData'
+import { resultProps } from 'element-plus';
+import { dataTool } from 'echarts';
     const encycontent='心率是指每分钟心搏次数，正常人在安静、清醒的情况下心率范围为60-100次/分。心动过缓可见于健康青年人、运动员及睡眠状态。其他原因心动过缓包括颅内疾患、严重缺氧、低温、甲状腺功能减退以及某些减低心率的药物等。心动过速也可分为生理性、病理性两种。生理性的心动过速可见于健康人吸烟、饮茶、饮酒，体力劳动及情绪激动时。病理性心动过速可见发热、甲状腺功能亢进、贫血、疼痛、心衰、休克、某些药物应用等。无症状的心动过速或心动过缓一般无需治疗，但若有心慌、胸闷、气短等不适症状者，建议及时就诊。'
 const tableData = [
   {
@@ -242,19 +255,109 @@ onMounted(()=>{
 let id= proxy.$route.query.did
 setData(id)
  })
- const	back=()=> {
-				this.$router.go(-1)
-			}
  const setData=(id)=>{
-    queryReportDetail(id).then(res=>{
-        if(res.data){
-           data.dataDetail=res.data
-          data.Loading=false
-                    // data.dataDetail.userSex=res.data.userSex
-       
-        }
-    })
- }
+
+queryReportDetail(id).then(res=>{
+	if(res.data){
+	   data.dataDetail=res.data
+	  data.Loading=false
+				// data.dataDetail.userSex=res.data.userSex
+   
+	}
+})
+}
+ const	back=()=> {
+				proxy.$router.go(-1)
+			}
+
+
+			const	newimgeOne=()=>{
+       return new Promise(resolve => {
+          setTimeout(() =>{
+              html2canvas(document.querySelector('#exportfileOne'),{
+                     background: "#ffffff",
+                    backgroundColor: 'white',
+                    useCORS: true, //支持图片跨域
+                    allowTaint: true,
+                    scale:1, //设置放大的倍数
+                    scrollY: 0,
+                    height: document.getElementById('exportfileOne').offsetHeight,
+                    windowHeight:document.getElementById('exportfileOne').scrollHeight,
+               
+              }).then(canvas => {
+				let histoyImage=''
+                histoyImage=canvas.toDataURL("image/png")
+				
+                resolve(histoyImage)
+              }).catch((e) => {})
+          
+          },200);
+		})
+    }
+		const	newimgeTwo=()=>{
+       return new Promise(resolve => {
+          setTimeout(() =>{
+  
+              html2canvas(document.querySelector('#exportfileTwo'),{
+                     background: "#ffffff",
+                    backgroundColor: 'white',
+                    useCORS: true, //支持图片跨域
+                    allowTaint: true,
+                    scale:1, //设置放大的倍数
+                    scrollY: 0,
+                    height: document.getElementById('exportfileTwo').offsetHeight,
+                    windowHeight:document.getElementById('exportfileTwo').scrollHeight,
+  
+              }).then(canvas => {
+				let histoyImage=''
+                histoyImage=canvas.toDataURL("image/png")
+ 
+                resolve(histoyImage)
+              }).catch((e) => {})
+          
+          },200);
+		})
+    }
+	const	newimge=()=>{
+		data.Loading=true
+		let image1='1'
+		let image2='2'
+
+		newimgeOne().then(res=>{
+			image1=res
+			console.log(res,'1')
+		}).catch((e) => {})
+		newimgeTwo().then(result=>{
+			image2=result
+				console.log(result,'2')
+				if(image1&&image2){
+					const img=ref([image1,image2])
+					downloadPDF(img)
+			}
+			}).catch((e) => {
+				console.log(e)
+			})
+	
+    }
+	const downloadPDF = async (base64Images) => {
+		await	reportPdfExport({files:base64Images.value}).then(res=>{
+				if(res.code==200){
+					ElMessage({
+    message: '导出成功',
+    type: 'success',
+  })
+					window.location.href = res.data.data
+				}else{
+					let msg=res.msg?res.msg:'导出失败'
+					ElMessage.error(msg)
+				}
+			
+			data.Loading=false
+		})
+    };
+
+
+
 </script>
 
 <style lang="scss" scoped>

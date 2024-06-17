@@ -55,15 +55,16 @@ router.beforeEach((to, from, next) => {
 					}
 					// currentRoleId在个人中心选择角色赋值
 					 let OgrId=""
-					 if(getStorage("orgIdNum")){
-					 	OgrId=res.orgList[getStorage("orgIdNum")].orgId
-					 } else {
-						 if (res.orgList && res.orgList.length) {
-							 OgrId = res.orgList[0].orgId;
+					 if (res.orgList && res.orgList.length) {
+						 if(getStorage("orgIdNum")
+							 && getStorage("orgIdNum") < res.orgList.length ) {
+							 OgrId=res.orgList[getStorage("orgIdNum")].orgId
 						 } else {
-							 // 超级管理员和系统管理员的时候
-							 OgrId = res.user.orgId;
+							 OgrId = res.orgList[0].orgId;
 						 }
+					 } else {
+						 // 超级管理员和系统管理员的时候
+						 OgrId = res.user.orgId;
 					 }
 
 					setStorage("orgId", OgrId)

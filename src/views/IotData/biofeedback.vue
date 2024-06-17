@@ -15,6 +15,7 @@ import evaluationReport from './components/evaluationReport'
 import testReport from './components/testReport'
 import {queryAllPage  } from "@/api/lotData";
 import {ElMessage} from 'element-plus'
+
 const data = reactive({
     deviceType:'生物生理反馈训练系统',
     type:evaluationReport,
@@ -48,6 +49,8 @@ const handleChildEvent=(item)=>{
 
 }
   const handleChildEvents=(item)=>{
+
+    item.source='2'
     queryAllPage(item).then(res=>{
         if(res.code==200){
 

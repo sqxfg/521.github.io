@@ -76,7 +76,8 @@ const useUserStore = defineStore(
 						setStorage("userName", user.userName)
 						this.userDetail=user
 						if (res.orgList && res.orgList.length) {
-							if(getStorage("orgIdNum")){
+							if(getStorage("orgIdNum")
+								&& getStorage("orgIdNum") < res.orgList.length) {
 								setStorage("orgName", res.orgList[getStorage("orgIdNum")].orgName)
 								// 账号生成方式
 								setStorage("specification", res.orgList[getStorage("orgIdNum")].specification)

@@ -14,6 +14,8 @@ import {  reactive, onMounted } from "vue";
 import evaluationReport from './components/evaluationReport'
 import testReport from './components/testReport'
 import {physicalHealthPage,testPhysicalHealthPage  } from "@/api/lotData";
+import useUserStore from '@/store/modules/user'
+	const userStore = useUserStore()
 const data = reactive({
     deviceType:'身心健康检测仪',
     type:evaluationReport,
@@ -47,6 +49,7 @@ const handleChildEvent=(item)=>{
     })
 }
 const handleChildEvents=(item)=>{
+    item.orgId=userStore.organInfo.orgId
     physicalHealthPage(item).then(res=>{
         if(res.code==200){
 
