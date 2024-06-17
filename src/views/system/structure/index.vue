@@ -72,7 +72,7 @@
 							<el-button size="small" type="primary" link @click="add(scope.row,'1')" v-hasPermi="['system:structure:edit']" >编辑
 							</el-button>
 							<!-- v-hasPermi="['system:structure:remove']" -->
-							<el-button size="small" type="primary" link @click="delect(scope.row)" v-if="scope.row.upgrade === '1'" v-hasPermi="['system:structure:delete']" >删除
+							<el-button size="small" type="primary" link @click="delect(scope.row)" v-if="scope.row.upgrade === '1'" v-hasPermi="['system:structure:remove']" >删除
 							</el-button>
 						</div>
 
