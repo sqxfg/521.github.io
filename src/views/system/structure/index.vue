@@ -18,7 +18,7 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
-				<el-button class="" type="primary" plain @click="add('','0')">添加组织</el-button>
+				<el-button class="" type="primary" plain @click="add('','0')" v-hasPermi="['system:structure:add']" >添加组织</el-button>
 			</el-col>
       <el-col :span="1.5">
         <el-button class=" " type="primary" plain @click="importVal">导入组织</el-button>
@@ -58,7 +58,7 @@
                   {{scope.row.headUserName}}
             </div>
             <div v-if="scope.row.level != '0' && scope.row.status==='0' && scope.row.headUser == null ">
-              <el-button size="small" type="danger" link @click="add(scope.row,'1')">请设置负责人</el-button>
+              <el-button size="small" type="danger" link @click="add(scope.row,'1')" v-hasPermi="['system:structure:add']">请设置负责人</el-button>
             </div>
 					</template>
 				</el-table-column>
@@ -66,13 +66,13 @@
 					<template #default="scope">
 						<div v-if="scope.row.superiorsId !== '0' && scope.row.status==='0'">
 							<!-- v-hasPermi="['system:structure:add']" -->
-							<el-button size="small" type="primary" link @click="add(scope.row,'2')">添加下级
+							<el-button size="small" type="primary" link @click="add(scope.row,'2')" v-hasPermi="['system:structure:add']" >添加下级
 							</el-button>
 							<!-- v-hasPermi="['system:structure:edit']" -->
-							<el-button size="small" type="primary" link @click="add(scope.row,'1')">编辑
+							<el-button size="small" type="primary" link @click="add(scope.row,'1')" v-hasPermi="['system:structure:edit']" >编辑
 							</el-button>
 							<!-- v-hasPermi="['system:structure:remove']" -->
-							<el-button size="small" type="primary" link @click="delect(scope.row)" v-if="scope.row.upgrade === '1'">删除
+							<el-button size="small" type="primary" link @click="delect(scope.row)" v-if="scope.row.upgrade === '1'" v-hasPermi="['system:structure:delete']" >删除
 							</el-button>
 						</div>
 
@@ -92,9 +92,6 @@
 import {
   getStorage, getTenantName, getToken
 } from "@/utils/auth"
-	import {
-		getListUser,
-	} from "@/api/system/orgUser";
 	import {
 		getStructure,
 		structureType

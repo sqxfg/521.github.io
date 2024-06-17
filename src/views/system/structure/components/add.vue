@@ -270,6 +270,16 @@ export default {
       });
     },
     openDrawer() {
+      let data2 = {}
+      data2.orgId = getStorage("orgId")
+      // 过滤掉禁用的子管理员
+      data2.status = '0'
+      data2.pageNum=1
+      data2.pageSize=1000
+      getListUser(data2).then(res => {
+        this.userList = res.rows;
+      })
+
       this.getArchitecture();
       this.getRow(this.row);
     },
@@ -368,7 +378,7 @@ export default {
             }
 
             this.formVal.SuperiorsId = val.superiorsId;
-            this.getArchitecture();
+
             if (val.headUser !== '' ) {
               this.userList.forEach((item) => {
                 if (val.headUser === item.userId) {
@@ -437,16 +447,6 @@ export default {
       this.treeList = res.data
       setTimeout(() => {
       }, 800)
-    })
-
-    let data2 = {}
-    data2.orgId = getStorage("orgId")
-    // 过滤掉禁用的子管理员
-    data2.status = '0'
-    data2.pageNum=1
-    data2.pageSize=1000
-    getListUser(data2).then(res => {
-      this.userList = res.rows;
     })
   },
 };
