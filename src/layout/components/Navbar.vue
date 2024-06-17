@@ -172,9 +172,10 @@ const {proxy}=getCurrentInstance()
 	}
 	 const unreadNum=ref('')
 	const param=computed(()=>userStore.userDetail.userName)
-	const iframeUrl=computed(()=>{
-		return `http://192.168.10.156:8081/?param=${param.value}`
-	})
+	// 一直调用 生产环境会报错原因是链接的本地地址
+	// const iframeUrl=computed(()=>{
+	// 	return `http://192.168.10.156:8081/?param=${param.value}`
+	// })
 	const chatVisible=ref(false)
 	const orgName = computed(() => {
 		if (getStorage("orgName")) {
