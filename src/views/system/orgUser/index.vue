@@ -24,7 +24,8 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
-				<el-button class="_btn" type="primary" plain @click="addUser('')">添加用户</el-button>
+				<el-button class="_btn" type="primary" plain v-hasPermi="['system:orgUser:add']"
+					@click="addUser('')">添加用户</el-button>
 			</el-col>
 
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
@@ -52,13 +53,13 @@
 			<el-table-column label="操作" width="300">
 				<template #default="scope">
 					<!-- v-hasPermi="['system:orgUser:edit']" -->
-					<el-button size="small" type="primary" link @click="addUser(scope.row, '1')">编辑
+					<el-button size="small" type="primary" v-hasPermi="['system:orgUser:edit']" link @click="addUser(scope.row, '1')">编辑
 					</el-button>
 					<el-button size="small" type="primary" v-if="scope.row.status == 1" link
 						@click="NoUse(scope.row)">启用</el-button>
 					<el-button size="small" type="primary" v-else link @click="NoUse(scope.row)">禁用
 					</el-button>
-					<el-button size="small" type="primary" v-if="scope.row.status == 1" link
+					<el-button size="small" type="primary" v-hasPermi="['system:orgUser:remove']" v-if="scope.row.status == 1" link
 						@click="delect(scope.row)">删除
 					</el-button>
 					<!-- v-hasPermi="['system:orgUser:remove']" -->

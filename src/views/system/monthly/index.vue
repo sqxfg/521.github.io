@@ -14,8 +14,8 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="escalationTime">
-				<el-date-picker v-model="queryParams.escalationTime" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right"
-					placeholder="请选择提交时间">
+				<el-date-picker v-model="queryParams.escalationTime" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
+					align="right" placeholder="请选择提交时间">
 				</el-date-picker>
 			</el-form-item>
 
@@ -26,7 +26,8 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5">
-				<el-button class="_btn" plain type="primary" @click="addMonthly('')">添加心理月报</el-button>
+				<el-button class="_btn" plain type="primary" @click="addMonthly('')"
+					v-hasPermi="['system:monthly:addWeekly']">添加心理月报</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="_btn" plain type="warning" @click="exportList('')">导出心理月报</el-button>
@@ -34,8 +35,8 @@
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id"
-				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe ref="TABLE">
+			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id" border
+				:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe ref="TABLE">
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="80" />
@@ -43,38 +44,39 @@
 				<el-table-column prop="createBy" label="提交人" show-overflow-tooltip />
 				<el-table-column prop="escalationTime" label="提交时间" show-overflow-tooltip />
 				<el-table-column prop="followStudent" label="特别关注对象" show-overflow-tooltip />
-				<el-table-column prop="reportStatus" label="状态" show-overflow-tooltip >
+				<el-table-column prop="reportStatus" label="状态" show-overflow-tooltip>
 					<template #default="scope">
 						<!-- （1=待上级确认，2待确认，3已完成） -->
-							<div v-if="scope.row.reportStatus==1">
-								待上级确认
-							</div>
-							<div v-else-if="scope.row.reportStatus==2">
-								待确认
-							</div>
-							<div v-else-if="scope.row.reportStatus==3">
-								已完成
-							</div>
-						</template>
-					</el-table-column>
+						<div v-if="scope.row.reportStatus==1">
+							待上级确认
+						</div>
+						<div v-else-if="scope.row.reportStatus==2">
+							待确认
+						</div>
+						<div v-else-if="scope.row.reportStatus==3">
+							已完成
+						</div>
+					</template>
+				</el-table-column>
 				<el-table-column prop="evaluation" label="本月总结" show-overflow-tooltip />
-				
+
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
 							查看
 						</el-button>
 						<!-- 只有待确认状态下展示 -->
-						<el-button size="small" type="primary" :disabled="scope.row.reportStatus==1||scope.row.reportStatus==3" link @click="confirm()">确认
+						<el-button size="small" type="primary"
+							:disabled="scope.row.reportStatus==1||scope.row.reportStatus==3" link @click="confirm()">确认
 						</el-button>
 					</template>
 				</el-table-column>
 			</el-table>
-			<pagination :total="total" v-model:page="queryParams.pageNum"
-				v-model:limit="queryParams.pageSize" @pagination="getList" />
+			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+				@pagination="getList" />
 		</div>
 		<checkDetail :checkDetail="checkDetail" :detailRow="detailRow"></checkDetail>
-		
+
 	</div>
 </template>
 
@@ -97,15 +99,15 @@
 					pageSize: 10,
 					searchValue: "",
 					escalationTime: "",
-					reportStatus:"",
-					reportType:"1"
-				},  //列表接口数据
+					reportStatus: "",
+					reportType: "1"
+				}, //列表接口数据
 				total: 0, //列表条数
 				tableData: [],
 				checkDetail: false,
-				showAdd:false,
+				showAdd: false,
 				loading: true,
-				detailRow:""
+				detailRow: ""
 			};
 		},
 		components: {
@@ -130,11 +132,11 @@
 				});
 			},
 			confirm(row) {
-				
+
 				console.log("确认");
 			},
 			goDetail(row) {
-				this.detailRow=row
+				this.detailRow = row
 				this.checkDetail = true
 			},
 			//点击导出
@@ -146,8 +148,8 @@
 				str += d.getDate() + " ";
 				let data = {
 					orgId: getStorage("orgId"),
-					tenantName:getTenantName(),
-					reportType:"1"
+					tenantName: getTenantName(),
+					reportType: "1"
 				}
 				this.download("/testtask/summaryReport/export", {
 					...data
@@ -157,7 +159,7 @@
 			},
 			getList() {
 				this.loading = true
-				this.queryParams.tenantName=getTenantName()
+				this.queryParams.tenantName = getTenantName()
 				this.queryParams.orgId = getStorage("orgId")
 				getSummaryReportList(this.queryParams).then(res => {
 					this.tableData = res.rows

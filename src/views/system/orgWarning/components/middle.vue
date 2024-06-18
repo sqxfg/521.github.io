@@ -101,7 +101,7 @@
 				</el-table-column> -->
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="goWarningProcessing('0',scope.row)">
+						<el-button size="small" type="primary" v-hasPermi="['system:orgWarning:warningProcessing']" link @click="goWarningProcessing('0',scope.row)">
 							预警处理
 						</el-button>
 						<el-button size="small" v-if="scope.row.orgTaskTester[0].interveneStatus==2" type="primary" link @click="goWarningProcessing('1')">

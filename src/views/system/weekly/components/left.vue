@@ -27,7 +27,7 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5">
-				<el-button class="_btn" plain type="primary" @click="addWeekly()">添加心理周报</el-button>
+				<el-button class="_btn" plain type="primary" @click="addWeekly()" v-hasPermi="['system:weekly:addWeekly']" >添加心理周报</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="_btn" plain type="warning" @click="exportList('')">导出心理周报</el-button>

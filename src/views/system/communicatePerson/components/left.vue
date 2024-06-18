@@ -29,7 +29,9 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5">
-				<el-button class="_btn" plain type="primary" @click="AddTalk('')">添加谈话记录</el-button>
+				<el-button class="_btn" plain type="primary" @click="AddTalk('')"
+					v-hasPermi="['system:communicatePerson:addTalk']">添加谈话记录</el-button>
+
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="_btn" plain type="warning" @click="exportTalk('')">导出谈话记录</el-button>
@@ -80,7 +82,7 @@
 		</div>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :detailRow="detailRow">
 		</checkDetail>
-		
+
 	</div>
 </template>
 
@@ -115,14 +117,14 @@
 				checkDetail: false,
 				loading: true,
 				detailRow: "",
-				
+
 			};
 		},
 		components: {
 			checkDetail,
 		},
 		methods: {
-			
+
 			// **************
 			goSubmit() {
 				this.$modal.confirm('是否确认当前记录？').then(() => {

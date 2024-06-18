@@ -108,14 +108,14 @@
 					<template #default="scope">
 
 
-						<el-button size="small" v-if="scope.row.interveneStatus!=2" type="primary" link
+						<el-button size="small" v-hasPermi="['system:orgWarning:warningProcessing']" v-if="scope.row.interveneStatus!=2" type="primary" link
 							@click="goWarningProcessing(scope.row,'0')">
 							预警处理
 						</el-button>
 						<el-button size="small" v-else type="primary" link @click="goWarningProcessing(scope.row,'1')">
 							查看干预记录
 						</el-button>
-						<el-button size="small" v-if="scope.row.warnSource==0" type="primary" link
+						<el-button size="small" v-if="scope.row.warnSource==0" v-hasPermi="['system:report:individualReport']" type="primary" link
 							@click="lookReport(scope.row,'')">查看报告
 						</el-button>
 						<!-- 来自哪里跳哪里的详情 -->

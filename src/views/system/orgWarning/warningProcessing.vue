@@ -8,7 +8,7 @@
 			</el-steps>
 			<div v-if="active==1">
 				<div class="_report">
-					<el-button size="small" type="primary" link @click="lookReport">
+					<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link @click="lookReport">
 						查看人员报告
 					</el-button>
 				</div>

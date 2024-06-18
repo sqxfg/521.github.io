@@ -113,12 +113,13 @@
 					<el-table-column label="操作" width="150">
 						<template #default="scope">
 							<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
-								<el-button size="small" type="primary" link @click="userReport(scope.row, '0')">
+								<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']"
+									link @click="userReport(scope.row, '0')">
 									报告详情
 								</el-button>
 							</div>
-							<div class="border_t spanRowView" v-for="item of scope.row.scaleName.split(',').length -
-                scope.row.orgTaskReportList.length">
+							<div class="border_t spanRowView" v-hasPermi="['system:report:individualReport']"
+								v-for="item of scope.row.scaleName.split(',').length - scope.row.orgTaskReportList.length">
 								<el-button size="small" type="primary" link disabled>
 									报告详情
 								</el-button>
@@ -191,7 +192,7 @@
 
 					<el-table-column label="操作" width="150">
 						<template #default="scope">
-							<el-button size="small" type="primary" link @click="userReport(scope.row, '1')">
+							<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link @click="userReport(scope.row, '1')">
 								报告详情
 							</el-button>
 						</template>
@@ -251,7 +252,7 @@
 				this.getList(index);
 			},
 			userReport(row, type) {
-				if(type=='0'){
+				if (type == '0') {
 					this.$router.push({
 						path: "/testTask/individualReport",
 						query: {
@@ -259,20 +260,20 @@
 							visitorId: row.visId,
 							scaleId: row.scaleId,
 							templateId: row.orgTesttask.templateId,
-							id:row.id
+							id: row.id
 						},
 					});
-				}else{
+				} else {
 					this.$router.push({
 						path: "/testTask/individualReport",
 						query: {
 							visitorId: row.visId,
 							scaleId: row.scaleId,
-							id:row.id
+							id: row.id
 						},
 					});
 				}
-				
+
 			},
 			getList(e) {
 				if (e == 0) {
@@ -315,7 +316,7 @@
 				);
 			},
 			changeTabs(e) {
-				this.queryParams.pageNum=1
+				this.queryParams.pageNum = 1
 				if (e.props.name == "left") {
 					this.getList("0");
 				} else {
