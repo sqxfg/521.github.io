@@ -265,7 +265,7 @@
 							type: type,
 							interveneStatus: row.interveneStatus,
 							visId: row.visId,
-							taskId: this.$route.query.taskId,
+							taskId: row.id,
 							templateId: this.$route.query.templateId
 						}
 					});

@@ -242,7 +242,7 @@
 		console.log(Arr,"ooo")
 		let sendData=[]
 		 Arr.forEach(item=>{
-			sendData.push({id:item.id,orgId:item.orgId,handpick:item.handpickval})
+			sendData.push({id:item.id,orgId:getStorage("orgId"),handpick:item.handpickval})
 		})
 		console.log(sendData,"ssss")
 		let array=JSON.stringify(sendData)

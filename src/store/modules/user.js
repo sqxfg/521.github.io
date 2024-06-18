@@ -67,6 +67,8 @@ const useUserStore = defineStore(
 						const avatar = (user.avatar == "" || user.avatar == null) ? defAva : user
 							.avatar;
 						const stage = (user.stage == "" || user.stage == null) ? '' : user.stage;
+						setStorage("userCount", res.userCount)
+						setStorage("visitorCount", res.visitorCount)
 						setStorage("orgNature", user.org.orgNature)
 						// 是否开启游客测评功能
 						setStorage("touristTask", user.org.touristTask)
