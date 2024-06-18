@@ -1,5 +1,6 @@
 <template>
 	<div class="app-container">
+		<el-button class="btn" type="primary" plain @click="back()">返回</el-button>
 		<el-steps :space="800" :active="active" finish-status="success" align-center class="el-steps-style">
 			<el-step title="选择人员"></el-step>
 			<el-step title="下载模板"></el-step>
@@ -82,10 +83,10 @@
 </template>
 
 <script>
-import {
-  getPersonneTypeAllList,
-  getPersonneTypeList,
-} from "@/api/system/orgVisitor";
+	import {
+		getPersonneTypeAllList,
+		getPersonneTypeList,
+	} from "@/api/system/orgVisitor";
 	import {
 		getToken,
 		getTenantName
@@ -117,7 +118,7 @@ import {
 						required: true,
 						validator: validateMultipleRegular,
 						trigger: 'blur',
-						regName:"人员类型"
+						regName: "人员类型"
 					}],
 					orgIds: [{
 						required: true,
@@ -137,6 +138,9 @@ import {
 			checkVisitor
 		},
 		methods: {
+			back(){
+				this.$router.go(-1)
+			},
 			// 第四步
 			againImport() {
 
@@ -220,7 +224,7 @@ import {
 				pageSize: 10,
 				orgId: localStorage.getItem("orgId")
 			}
-      getPersonneTypeAllList(data).then(res => {
+			getPersonneTypeAllList(data).then(res => {
 				this.typeNameList = res.rows
 
 			})
