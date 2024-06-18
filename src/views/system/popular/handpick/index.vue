@@ -318,7 +318,18 @@
 	
 	//获取添加精选的列表
 	const getAddhandpickList=()=>{
-		addhandpickList(addform.value.orgId,addform.value.title).then(res=>{
+		let data={
+			orgId:addform.value.orgId,
+			title:addform.value.title
+		}
+		data.orgNature = getStorage("orgNature")
+		data.stage = getStorage("stage") ? getStorage("stage") : ""
+		let userObj=JSON.parse(getStorage("userObj"))
+		data.usePlatformArticle = userObj.usePlatformArticle
+		data.usePlatformAudio = userObj.usePlatformAudio
+		data.usePlatformVideo = userObj.usePlatformVideo
+		
+		addhandpickList(data).then(res=>{
 			res.data.forEach(item=>{
 				item.handpickStatus=item.handpick=='1'?true:false
 			})
