@@ -270,6 +270,16 @@ export default {
       });
     },
     openDrawer() {
+      let data = {
+        status: "0",
+        orgId: getStorage("orgId")
+      }
+      getStructure(data).then(res => {
+        this.treeList = res.data
+        setTimeout(() => {
+        }, 800)
+      })
+
       let data2 = {}
       data2.orgId = getStorage("orgId")
       // 过滤掉禁用的子管理员
@@ -438,16 +448,6 @@ export default {
   },
   mounted() {
     this.orgNature = getStorage("orgNature");
-
-    let data = {
-      status: "0",
-      orgId: getStorage("orgId")
-    }
-    getStructure(data).then(res => {
-      this.treeList = res.data
-      setTimeout(() => {
-      }, 800)
-    })
   },
 };
 </script>
