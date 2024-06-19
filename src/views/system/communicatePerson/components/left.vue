@@ -186,6 +186,8 @@
 				this.loading = true
 				this.queryParams.tenantName = getTenantName()
 				this.queryParams.orgId = getStorage("orgId")
+				this.queryParams.communicateType = "0"
+				
 				getCommunicateList(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total

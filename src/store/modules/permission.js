@@ -80,6 +80,7 @@ const usePermissionStore = defineStore(
 							router.addRoute(route)
 						})
 						this.setPageSidebarRouters(pageSidebarRouters)
+						
 						this.pageSidebarRouters = JSON.parse(getMenuRoute("menuRoute"))
 						this.setDefaultRoutes(pageSidebarRouters)
 						
@@ -155,7 +156,10 @@ const usePermissionStore = defineStore(
 							router.addRoute(route)
 						})
 						this.setRoutes(rewriteRoutes)
-						this.setSidebarRouters(constantRoutes.concat(sidebarRoutes))
+						// 导航展示去除首页
+						const newRouter=constantRoutes.filter(item=>item.name!="homePage")
+						
+						this.setSidebarRouters(newRouter.concat(sidebarRoutes))
 						this.setDefaultRoutes(sidebarRoutes)
 						this.setTopbarRoutes(defaultRoutes)
 						resolve(rewriteRoutes)
