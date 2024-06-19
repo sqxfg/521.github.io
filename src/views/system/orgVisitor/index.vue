@@ -60,7 +60,12 @@
     </el-form>
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']"  plain @click="addUser('', '0')"
+        <el-button
+          class="_btn"
+          type="primary"
+          v-hasPermi="['system:orgVisitor:add']"
+          plain
+          @click="addUser('', '0')"
           >添加人员</el-button
         >
       </el-col>
@@ -178,8 +183,7 @@
               type="primary"
               link
               @click="userDetail(scope.row)"
-			  
-			  v-hasPermi="['system:orgVisitor:detail']"
+              v-hasPermi="['system:orgVisitor:detail']"
               >查看
             </el-button>
             <el-button
@@ -187,7 +191,7 @@
               type="primary"
               link
               @click="addUser(scope.row, '1')"
-			  v-hasPermi="['system:orgVisitor:edit']"
+              v-hasPermi="['system:orgVisitor:edit']"
               >编辑
             </el-button>
 
@@ -209,7 +213,7 @@
                     >停用</el-dropdown-item
                   >
                   <el-dropdown-item
-				  v-hasPermi="['system:orgVisitor:remove']"
+                    v-hasPermi="['system:orgVisitor:remove']"
                     v-if="scope.row.status == '1'"
                     @click="delect(scope.row)"
                     >删除
@@ -483,7 +487,7 @@ export default {
         this.dialogVisible = true;
         this.dialogData = {
           dialogTitle: "重置密码",
-          dialogContent: `你确定要重置${val.visitorName}的密码吗？重置后密码将修改为账号后六位 `,
+          dialogContent: `你确定要重置${val.visitorName}的密码吗？重置后密码将修改为XLjk@2024! `,
           btnContent: "重置密码",
           visitorId: val.visitorId,
           isChange: true,
