@@ -86,8 +86,9 @@
 			<div class="tip-div" style="user-select: none">
 				<div class="tip-title">关于心理生态云平台的介绍</div>
 				<div class="tip-content">
-					关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介关于心理生态云平台的介绍关于心理生态云平台的介绍关于心理生态云平台的介绍关于心理生态云平台的介绍
+					心理生态云平台始终坚持走在行业的最前沿，做最实用普惠的践行者;<br />始终坚持四位一体的心理工作体系，让心理工作变的更加容易!
 				</div>
+				
 			</div>
 			<div class="image_view_group">
 				<div class="image_view">

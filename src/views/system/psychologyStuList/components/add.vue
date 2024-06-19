@@ -56,7 +56,8 @@
 				formVal: {
 					Members: [],
 					userId: "",
-					
+          orgId: "",
+          strId: "",
 				},
 				userList:"",
 				visList:"",
@@ -88,6 +89,8 @@
 				this.userList.map(res =>{
 					if(res.visitorId==e){
 						strId=res.strId
+            this.formVal.strId = res.strId;
+            console.log(this.formVal.strId)
 					}
 				})
 				this.getVisList(strId)
@@ -119,7 +122,7 @@
 					if (valid) {
 						
 						this.formVal.members = this.formVal.Members.join(",")
-						
+            this.formVal.orgId = getStorage('orgId');
 						addCommissioner(this.formVal).then(res => {
 							if (res.code == "200") {
 								this.$message({

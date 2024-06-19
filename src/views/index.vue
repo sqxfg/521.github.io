@@ -63,7 +63,7 @@
 					</div>
 				</div>
 				<div class="task_ul" v-else>
-					<div class="image_content" >
+					<div class="image_content">
 						<img src="../assets/images/bgImage/notHave.png" style="width: 100%;height: 100%;" />
 					</div>
 				</div>
@@ -95,12 +95,7 @@
 	import {
 		getTestTask
 	} from "@/api/system/orgTesttask";
-	import {
-		getOrgVisitor
-	} from "@/api/system/orgVisitor";
-	import {
-		getListUser
-	} from "@/api/system/orgUser";
+
 	import {
 		bindingDirective
 	} from "@/api/system/callRecord";
@@ -174,26 +169,10 @@
 				getTestTask(data).then(res => {
 					this.taskList = res.rows
 				})
-				let Data = {
-					pageNum: 1,
-					pageSize: 4,
-					orgId: getStorage("orgId"),
-					userId: getStorage("userId"),
-					roleId: getStorage("roleId"),
-				}
-				getOrgVisitor(Data).then(res => {
-					this.leftNum = res.total
-				})
-				let DATA = {
-					pageNum: 1,
-					pageSize: 10,
-					orgId: getStorage("orgId")
-				}
-				getListUser(DATA).then(res => {
-					this.rightNum = res.total
-				})
-				getOrgVisitor
-				getListUser
+
+				this.leftNum = getStorage("userCount")
+				this.rightNum = getStorage("visitorCount")
+
 			},
 			toRouter(index) {
 				if (index == '4') {
@@ -253,11 +232,13 @@
 
 		.task_ul {
 			display: flex;
-			.image_content{
+
+			.image_content {
 				width: 220px;
 				height: 200px;
 				margin: 0 auto;
 			}
+
 			.li_view {
 				position: relative;
 				margin-top: 12px;

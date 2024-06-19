@@ -112,10 +112,11 @@ export function handpickCancelTop(id){
 	})
 }
 /* /content​/popularScienceList​/{orgId}​/{title}添加科普精选选择列表 */
-export function addhandpickList(orgId,title){
+export function addhandpickList(query){
 	return request({
-		url:"/popular/content/popularScienceList/"+orgId+"/"+title,
-		method:'get'
+		url:"/popular/content/popularScienceList",
+		method:'get',
+		params: query
 	})
 }
 /* 科普精选删除 /handpick/{ids}*/

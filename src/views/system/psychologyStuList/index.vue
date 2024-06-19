@@ -25,6 +25,7 @@
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="80" />
 				<el-table-column prop="userName" label="姓名" show-overflow-tooltip />
+        <el-table-column prop="strName" label="所属组织机构" show-overflow-tooltip />
         <el-table-column prop="memberNames" label="负责成员" show-overflow-tooltip width="400" />
 				<el-table-column prop="talkNum" label="谈话上报数量" show-overflow-tooltip />
 				<el-table-column prop="weeklyNum" label="周报上报数量" show-overflow-tooltip />
@@ -101,7 +102,9 @@
 
 			getList() {
 				this.loading = true
-				this.queryParams.orgId=getStorage('orgId')
+				this.queryParams.orgId=getStorage('orgId');
+        this.queryParams.userId=getStorage('userId');
+        this.queryParams.roleId=getStorage('roleId');
 				listCommissioner(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total=res.total
