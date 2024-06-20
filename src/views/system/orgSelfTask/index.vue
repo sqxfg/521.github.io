@@ -37,7 +37,7 @@
 				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip>
 					<template #default="scope">
 						<div>
-							{{scope.row.visTypeName.length>0?scope.row.visTypeName.join(','):""}}
+							{{scope.row.visTypeName&&scope.row.visTypeName.length>0?scope.row.visTypeName.join(','):""}}
 						</div>
 					</template>
 				</el-table-column>
@@ -153,27 +153,37 @@
 			},
 			getList() {
 				this.loading = true
-				this.queryParams.orgId = localStorage.getItem("orgId")
-				getSelfTaskList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
-					this.tableData = res.rows
-					this.tableData.forEach(item => {
-						item.visTypeName = []
-						if (item.visType) {
-							item.visType.split(",").forEach(p => {
-								this.typeNameList.forEach(pp => {
-									if (p == pp.typeValue) {
-										item.visTypeName.push(pp.typeName)
-									}
+				let data = {
+					typeKey: "org_members",
+					pageNum: 1,
+					pageSize: 100,
+					orgId: localStorage.getItem("orgId")
+				}
+				getPersonneTypeList(data).then(res => {
+					this.typeNameList = res.rows
+					this.queryParams.orgId = localStorage.getItem("orgId")
+					getSelfTaskList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
+						this.tableData = res.rows
+						this.tableData.forEach(item => {
+							item.visTypeName = []
+							if (item.visType) {
+								item.visType.split(",").forEach(p => {
+									this.typeNameList.forEach(pp => {
+										if (p == pp.typeValue) {
+											item.visTypeName.push(pp.typeName)
+										}
+									})
 								})
-							})
-						}
+							}
+						})
+						console.log(this.tableData,"this.tableData");
+						this.total = res.total
+						setTimeout(() => {
+							this.loading = false
+						}, 800)
 					})
-					console.log(this.tableData,"this.tableData");
-					this.total = res.total
-					setTimeout(() => {
-						this.loading = false
-					}, 800)
 				})
+				
 			},
 		},
 		mounted() {
@@ -184,15 +194,7 @@
 			getData("org_nature").then(res => {
 				this.natureList = res.data;
 			})
-			let data = {
-				typeKey: "org_members",
-				pageNum: 1,
-				pageSize: 100,
-				orgId: localStorage.getItem("orgId")
-			}
-			getPersonneTypeList(data).then(res => {
-				this.typeNameList = res.rows
-			})
+			
 			this.getList()
 		}
 	};

@@ -1,702 +1,603 @@
 <template>
-  <div class="app-container">
-    <el-form
-      :model="queryParams"
-      ref="queryForm"
-      :inline="true"
-      class="_form"
-      v-show="showSearch"
-      label-width="68px"
-    >
-      <el-form-item prop="searchValue">
-        <el-input
-          v-model="queryParams.searchValue"
-          placeholder="请输入账号/姓名"
-        />
-      </el-form-item>
-      <el-form-item prop="sex">
-        <el-select placeholder="请选择性别" v-model="queryParams.sex">
-          <el-option
-            :label="item.dictLabel"
-            :value="item.dictValue"
-            v-for="(item, index) of sexList"
-            :key="index"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item prop="strId">
-        <el-cascader
-          :options="treeList"
-          :props="{ checkStrictly: true, value: 'strId', label: 'strName' }"
-          clearable
-          placeholder="请选择所属组织"
-          v-model="queryParams.strId"
-        ></el-cascader>
-      </el-form-item>
-      <el-form-item prop="dateRange">
-        <el-date-picker
-          v-model="queryParams.dateRange"
-          type="daterange"
-          format="YYYY/MM/DD"
-          value-format="YYYY-MM-DD"
-          range-separator="至"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          align="right"
-        >
-        </el-date-picker>
-      </el-form-item>
-      <el-form-item prop="status">
-        <el-select placeholder="请选择状态" v-model="queryParams.status">
-          <el-option label="启用" value="0" />
-          <el-option label="停用" value="1" />
-          <el-option label="已毕业" value="2" />
-        </el-select>
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" icon="Search" @click="search">搜索</el-button>
-        <el-button icon="refresh" @click="reset">重置</el-button>
-      </el-form-item>
-    </el-form>
-    <el-row :gutter="10" class="mb8">
-      <el-col :span="1.5">
-        <el-button
-          class="_btn"
-          type="primary"
-          v-hasPermi="['system:orgVisitor:add']"
-          plain
-          @click="addUser('', '0')"
-          >添加人员</el-button
-        >
-      </el-col>
-      <el-col :span="1.5">
-        <el-dropdown size="small">
-          <el-button type="warning" plain>
-            更多操作<el-icon class="el-icon--right">
-              <arrow-down />
-            </el-icon>
-          </el-button>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item @click="importVal(1)"
-                >数据导入</el-dropdown-item
-              >
-              <el-dropdown-item @click="importVal(0)"
-                >数据导出</el-dropdown-item
-              >
-              <el-dropdown-item @click="delect('', true)"
-                >批量删除</el-dropdown-item
-              >
-              <el-dropdown-item>批量人员转移</el-dropdown-item>
-              <el-dropdown-item @click="NoUse('', true)"
-                >批量停用</el-dropdown-item
-              >
-              <el-dropdown-item @click="changePassWord('', true)"
-                >批量重置密码</el-dropdown-item
-              >
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
-      </el-col>
+	<div class="app-container">
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+			label-width="68px">
+			<el-form-item prop="searchValue">
+				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" />
+			</el-form-item>
+			<el-form-item prop="sex">
+				<el-select placeholder="请选择性别" v-model="queryParams.sex">
+					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item, index) of sexList"
+						:key="index" />
+				</el-select>
+			</el-form-item>
+			<!-- strId -->
+			<el-form-item prop="commissioner">
+				<el-cascader :options="treeList" ref="cascader" @change="changeStr" :props="{ checkStrictly: true, value: 'strId', label: 'strName' }"
+					clearable placeholder="请选择所属组织" v-model="queryParams.commissioner"  ></el-cascader>
+			</el-form-item>
+			<el-form-item prop="dateRange">
+				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD"
+					value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期"
+					align="right">
+				</el-date-picker>
+			</el-form-item>
+			<el-form-item prop="status">
+				<el-select placeholder="请选择状态" v-model="queryParams.status">
+					<el-option label="启用" value="0" />
+					<el-option label="停用" value="1" />
+					<el-option label="已毕业" value="2" />
+				</el-select>
+			</el-form-item>
+			<el-form-item>
+				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
+				<el-button icon="refresh" @click="reset">重置</el-button>
+			</el-form-item>
+		</el-form>
+		<el-row :gutter="10" class="mb8">
+			<el-col :span="1.5">
+				<el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
+					@click="addUser('', '0')">添加人员</el-button>
+			</el-col>
+			<el-col :span="1.5">
+				<el-dropdown size="small">
+					<el-button type="warning" plain>
+						更多操作<el-icon class="el-icon--right">
+							<arrow-down />
+						</el-icon>
+					</el-button>
+					<template #dropdown>
+						<el-dropdown-menu>
+							<el-dropdown-item @click="importVal(1)">数据导入</el-dropdown-item>
+							<el-dropdown-item @click="importVal(0)">数据导出</el-dropdown-item>
+							<el-dropdown-item @click="delect('', true)">批量删除</el-dropdown-item>
+							<el-dropdown-item>批量人员转移</el-dropdown-item>
+							<el-dropdown-item @click="NoUse('', true)">批量停用</el-dropdown-item>
+							<el-dropdown-item @click="changePassWord('', true)">批量重置密码</el-dropdown-item>
+						</el-dropdown-menu>
+					</template>
+				</el-dropdown>
+			</el-col>
 
-      <right-toolbar
-        v-model:showSearch="showSearch"
-        @queryTable="getList"
-      ></right-toolbar>
-    </el-row>
-    <!-- 点击导出 -->
-    <Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
-    <!-- 点击ICON -->
-    <div>
-      <el-table
-        v-loading="loading"
-        :data="tableData"
-        style="width: 100%; margin-bottom: 20px"
-        row-key="visitorId"
-        border
-        stripe
-        ref="TABLE"
-        @select="selectVal"
-        @select-all="getSelectAllVal"
-      >
-        <el-table-column type="selection" width="55" reserve-selection />
-        <el-table-column
-          label="序号"
-          type="index"
-          prop="num"
-          :index="indexMethod"
-          show-overflow-tooltip
-          width="100"
-        />
-        <el-table-column
-          prop="nickName"
-          label="人员账号"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          prop="visitorName"
-          label="姓名"
-          show-overflow-tooltip
-        />
-        <el-table-column prop="sex" label="性别" show-overflow-tooltip>
-          <template #default="scope">
-            <div v-for="item of sexList">
-              <div v-if="scope.row.sex == item.dictValue">
-                {{ item.dictLabel }}
-              </div>
-            </div>
-          </template>
-        </el-table-column>
-        <el-table-column
-          prop="createTime"
-          label="创建时间"
-          show-overflow-tooltip
-        />
-        <el-table-column prop="strName" label="所属组织" show-overflow-tooltip>
-          <template #default="scope">
-            <div>
-              {{ scope.row.strName }}
-            </div>
-          </template>
-        </el-table-column>
-        <el-table-column prop="visType" label="人员类型" show-overflow-tooltip>
-          <template #default="scope">
-            <div v-for="item of typeNameList">
-              <div v-if="scope.row.visType === item.typeValue">
-                {{ item.typeName }}
-              </div>
-            </div>
-          </template>
-        </el-table-column>
-        <el-table-column prop="status" label="账号状态" show-overflow-tooltip>
-          <template #default="scope">
-            <div v-if="scope.row.status == 0">启用</div>
-            <div v-if="scope.row.status == 1">停用</div>
-            <div v-if="scope.row.status == 2">已毕业</div>
-          </template>
-        </el-table-column>
-        <el-table-column label="操作" width="150">
-          <template #default="scope">
-            <!-- v-hasPermi="['system:orgVisitor:edit']" -->
-            <el-button
-              size="small"
-              type="primary"
-              link
-              @click="userDetail(scope.row)"
-              v-hasPermi="['system:orgVisitor:detail']"
-              >查看
-            </el-button>
-            <el-button
-              size="small"
-              type="primary"
-              link
-              @click="addUser(scope.row, '1')"
-              v-hasPermi="['system:orgVisitor:edit']"
-              >编辑
-            </el-button>
+			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+		</el-row>
+		<!-- 点击导出 -->
+		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
+		<!-- 点击ICON -->
+		<div>
+			<el-table v-loading="loading" :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="visitorId"
+				border stripe ref="TABLE" @select="selectVal" @select-all="getSelectAllVal">
+				<el-table-column type="selection" width="55" reserve-selection />
+				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+					width="100" />
+				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
+				<el-table-column prop="visitorName" label="姓名" show-overflow-tooltip />
+				<el-table-column prop="sex" label="性别" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-for="item of sexList">
+							<div v-if="scope.row.sex == item.dictValue">
+								{{ item.dictLabel }}
+							</div>
+						</div>
+					</template>
+				</el-table-column>
+				<el-table-column prop="createTime" label="创建时间" show-overflow-tooltip />
+				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip>
+					<template #default="scope">
+						<div>
+							{{ scope.row.strName }}
+						</div>
+					</template>
+				</el-table-column>
+				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-for="item of typeNameList">
+							<div v-if="scope.row.visType === item.typeValue">
+								{{ item.typeName }}
+							</div>
+						</div>
+					</template>
+				</el-table-column>
+				<el-table-column prop="status" label="账号状态" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-if="scope.row.status == 0">启用</div>
+						<div v-if="scope.row.status == 1">停用</div>
+						<div v-if="scope.row.status == 2">已毕业</div>
+					</template>
+				</el-table-column>
+				<el-table-column label="操作" width="150">
+					<template #default="scope">
+						<!-- v-hasPermi="['system:orgVisitor:edit']" -->
+						<el-button size="small" type="primary" link @click="userDetail(scope.row)"
+							v-hasPermi="['system:orgVisitor:detail']">查看
+						</el-button>
+						<el-button size="small" type="primary" link @click="addUser(scope.row, '1')"
+							v-hasPermi="['system:orgVisitor:edit']">编辑
+						</el-button>
 
-            <el-dropdown size="small">
-              <el-button size="small" type="primary" class="ellipsis" link
-                >• • •</el-button
-              >
-              <template #dropdown>
-                <el-dropdown-menu>
-                  <el-dropdown-item @click="moveUser(scope.row)"
-                    >人员转移</el-dropdown-item
-                  >
-                  <el-dropdown-item
-                    v-if="scope.row.status == '1'"
-                    @click="NoUse(scope.row)"
-                    >启用
-                  </el-dropdown-item>
-                  <el-dropdown-item v-else @click="NoUse(scope.row)"
-                    >停用</el-dropdown-item
-                  >
-                  <el-dropdown-item
-                    v-hasPermi="['system:orgVisitor:remove']"
-                    v-if="scope.row.status == '1'"
-                    @click="delect(scope.row)"
-                    >删除
-                  </el-dropdown-item>
-                  <el-dropdown-item @click="changePassWord(scope.row, '')"
-                    >重置密码</el-dropdown-item
-                  >
-                </el-dropdown-menu>
-              </template>
-            </el-dropdown>
-          </template>
-        </el-table-column>
-      </el-table>
-      <pagination
-        :total="total"
-        v-model:page="queryParams.pageNum"
-        v-model:limit="queryParams.pageSize"
-        @pagination="getList"
-      />
-    </div>
-    <addUser
-      :rightDrawer="rightDrawer"
-      :type="type"
-      ref="addUser"
-      :sexList="sexList"
-      :treeList="treeList"
-      :row="row"
-    ></addUser>
-    <moveUser
-      :moveUserShow="moveUserShow"
-      ref="moveUser"
-      :treeList="treeList"
-      :row="row"
-    ></moveUser>
-    <checkVisitor :dialogVisible="true"></checkVisitor>
-    <importDialog
-      v-model:outerVisible="openImportDialog"
-      ref="ImportDialogRef"
-      :action="actionUrl"
-      :downLoadUrl="downLoadUrl"
-      @childEvent="getList"
-      :upload="uploadData"
-      :BtnText="importTitle"
-    >
-    </importDialog>
-  </div>
+						<el-dropdown size="small">
+							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
+							<template #dropdown>
+								<el-dropdown-menu>
+									<el-dropdown-item @click="moveUser(scope.row)">人员转移</el-dropdown-item>
+									<el-dropdown-item v-if="scope.row.status == '1'" @click="NoUse(scope.row)">启用
+									</el-dropdown-item>
+									<el-dropdown-item v-else @click="NoUse(scope.row)">停用</el-dropdown-item>
+									<el-dropdown-item v-hasPermi="['system:orgVisitor:remove']"
+										v-if="scope.row.status == '1'" @click="delect(scope.row)">删除
+									</el-dropdown-item>
+									<el-dropdown-item @click="changePassWord(scope.row, '')">重置密码</el-dropdown-item>
+								</el-dropdown-menu>
+							</template>
+						</el-dropdown>
+					</template>
+				</el-table-column>
+			</el-table>
+			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+				@pagination="getList" />
+		</div>
+		<addUser :rightDrawer="rightDrawer" :type="type" ref="addUser" :sexList="sexList" :treeList="treeList"
+			:row="row"></addUser>
+		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :row="row"></moveUser>
+		<checkVisitor :dialogVisible="true"></checkVisitor>
+		<importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
+			:downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle">
+		</importDialog>
+	</div>
 </template>
 
 <script>
-import importDialog from "@/components/importDialog";
-import addUser from "./components/add";
-import moveUser from "./components/moveUser";
-import Dialog from "./components/Dialog";
-import checkVisitor from "./components/checkVisitor";
-import { getToken, getTenantName, getStorage } from "@/utils/auth";
-import { getOrgVisitor, getPersonneTypeList } from "@/api/system/orgVisitor";
-import { getStructure, getStructureTree } from "@/api/system/structure";
-import { getData } from "@/api/dictionaryTable";
+	import importDialog from "@/components/importDialog";
+	import addUser from "./components/add";
+	import moveUser from "./components/moveUser";
+	import Dialog from "./components/Dialog";
+	import checkVisitor from "./components/checkVisitor";
+	import {
+		getToken,
+		getTenantName,
+		getStorage
+	} from "@/utils/auth";
+	import {
+		getOrgVisitor,
+		getPersonneTypeList
+	} from "@/api/system/orgVisitor";
+	import {
+		getStructure,
+		getStructureTree
+	} from "@/api/system/structure";
+	import {
+		getData
+	} from "@/api/dictionaryTable";
 
-export default {
-  data() {
-    return {
-      showSearch: true,
-      queryParams: {
-        dateRange: [],
-        searchValue: "",
-        pageNum: 1,
-        pageSize: 10,
-        sex: "",
-        status: "",
-        strId: "",
-        userId: "",
-      }, //列表接口数据
-      isNo: false,
-      dialogVisible: false,
-      tableData: [],
-      structureTreeList: [],
-      rightDrawer: false,
-      moveUserShow: false,
-      dialogData: {}, //对话框内容
-      total: 0, //列表条数
-      tableCheckedVal: [],
-      type: "", //编辑还是添加
-      treeList: [],
-      strTreeList: "",
-      typeNameList: "",
-      row: "",
-      loading: true,
-      sexList: "",
-      // 导入
-      openImportDialog: false,
-      importTitle: "人员导入",
-      uploadData: {
-        // 是否显示弹出层（用户导入）
-        open: false,
-        // 弹出层标题（用户导入）
-        title: "",
-        // 是否禁用上传
-        isUploading: false,
-        // 是否更新已经存在的用户数据
-        updateSupport: 0,
-        // 设置上传的请求头部
-        headers: {
-          Authorization: "Bearer " + getToken(),
-          Tenantname: getTenantName(),
-        },
-        // 上传的地址
-        url:
-          import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData",
-      },
-      actionUrl:
-        import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData",
-      downLoadUrl: "system/orgVisitor/importTemplate", //模板下载地址
-    };
-  },
-  components: {
-    addUser,
-    Dialog,
-    moveUser,
-    checkVisitor,
-    importDialog,
-  },
-  methods: {
-    userDetail(row) {
-      this.$router.push({
-        path: "visDetail",
-        name: "",
-        query: {
-          detail: JSON.stringify(row),
-        },
-      });
-    },
-    importVal(e) {
-      if (e == 1) {
-        this.openImportDialog = true;
-      } else {
-        let d = new Date();
-        let str = "";
-        str += d.getFullYear() + "-"; //获取当前年份
-        str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
-        str += d.getDate() + " ";
-        let data = {
-          visitorId: this.tableCheckedVal.join(","),
-          orgId: getStorage("orgId"),
-        };
-        this.download(
-          "system/orgVisitor/export",
-          {
-            ...data,
-            ...this.queryParams,
-          },
-          `人员列表${str}.xlsx`
-        ).then((res) => {
-          this.$refs.TABLE.clearSelection();
-        });
-      }
-    },
-    search() {
-      if (this.queryParams.strId) {
-        this.queryParams.strId = this.queryParams.strId.slice(-1).join(",");
-      }
-      this.getList();
-    },
-    reset() {
-      this.$refs.queryForm.resetFields();
-      this.createTime = "";
-      this.getList();
-    },
-    moveUser(row) {
-      this.row = row;
-      this.moveUserShow = true;
-    },
-    //单选操作
-    selectVal(rows, row) {
-      let selected = rows.length && rows.indexOf(row) !== -1;
+	export default {
+		data() {
+			return {
+				showSearch: true,
+				queryParams: {
+					dateRange: [],
+					searchValue: "",
+					pageNum: 1,
+					pageSize: 10,
+					sex: "",
+					status: "",
+					commissioner: "",
+					commissionerStr:"",
+					userId: "",
+				}, //列表接口数据
+				isNo: false,
+				dialogVisible: false,
+				tableData: [],
+				structureTreeList: [],
+				rightDrawer: false,
+				moveUserShow: false,
+				dialogData: {}, //对话框内容
+				total: 0, //列表条数
+				tableCheckedVal: [],
+				type: "", //编辑还是添加
+				treeList: [],
+				strTreeList: "",
+				typeNameList: "",
+				row: "",
+				loading: true,
+				sexList: "",
+				// 导入
+				openImportDialog: false,
+				importTitle: "人员导入",
+				uploadData: {
+					// 是否显示弹出层（用户导入）
+					open: false,
+					// 弹出层标题（用户导入）
+					title: "",
+					// 是否禁用上传
+					isUploading: false,
+					// 是否更新已经存在的用户数据
+					updateSupport: 0,
+					// 设置上传的请求头部
+					headers: {
+						Authorization: "Bearer " + getToken(),
+						Tenantname: getTenantName(),
+					},
+					// 上传的地址
+					url: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData",
+				},
+				actionUrl: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData",
+				downLoadUrl: "system/orgVisitor/importTemplate", //模板下载地址
+			};
+		},
+		components: {
+			addUser,
+			Dialog,
+			moveUser,
+			checkVisitor,
+			importDialog,
+		},
+		methods: {
+			changeStr(e) {
+			  this.$refs.cascader.togglePopperVisible(false) 
+			},
+			userDetail(row) {
+				this.$router.push({
+					path: "visDetail",
+					name: "",
+					query: {
+						detail: JSON.stringify(row),
+					},
+				});
+			},
+			importVal(e) {
+				if (e == 1) {
+					this.openImportDialog = true;
+				} else {
+					let d = new Date();
+					let str = "";
+					str += d.getFullYear() + "-"; //获取当前年份
+					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+					str += d.getDate() + " ";
+					let data = {
+						visitorId: this.tableCheckedVal.join(","),
+						orgId: getStorage("orgId"),
+					};
+					this.download(
+						"system/orgVisitor/export", {
+							...data,
+							...this.queryParams,
+						},
+						`人员列表${str}.xlsx`
+					).then((res) => {
+						this.$refs.TABLE.clearSelection();
+					});
+				}
+			},
+			search() {
+				
+				this.getList();
+			},
+			reset() {
+				this.$refs.queryForm.resetFields();
+				
+				this.getList();
+			},
+			moveUser(row) {
+				this.row = row;
+				this.moveUserShow = true;
+			},
+			//单选操作
+			selectVal(rows, row) {
+				let selected = rows.length && rows.indexOf(row) !== -1;
 
-      if (selected == true) {
-        // 如果没有row的ID就添加
-        if (this.tableCheckedVal.indexOf(row.visitorId) < 0) {
-          this.tableCheckedVal.push(row.visitorId);
-        }
-      } else {
-        this.tableCheckedVal.forEach((item, index) => {
-          if (item == row.visitorId) {
-            this.tableCheckedVal.splice(index, 1);
-          }
-        });
-        // 如果有row的ID就删除
-      }
-    },
-    //全选
-    getSelectAllVal(val) {
-      if (val.length == 0) {
-        this.tableCheckedVal = [];
-      } else {
-        val.forEach((item) => {
-          this.tableCheckedVal.push(item.visitorId);
-        });
-      }
-      console.log(this.tableCheckedVal, "this.tableCheckedVal");
-    },
-    //序号Index 翻页递增  currentPage 当前页, pagesize 当前页显示条数
-    indexMethod(index) {
-      return (
-        (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1
-      );
-    },
+				if (selected == true) {
+					// 如果没有row的ID就添加
+					if (this.tableCheckedVal.indexOf(row.visitorId) < 0) {
+						this.tableCheckedVal.push(row.visitorId);
+					}
+				} else {
+					this.tableCheckedVal.forEach((item, index) => {
+						if (item == row.visitorId) {
+							this.tableCheckedVal.splice(index, 1);
+						}
+					});
+					// 如果有row的ID就删除
+				}
+			},
+			//全选
+			getSelectAllVal(val) {
+				if (val.length == 0) {
+					this.tableCheckedVal = [];
+				} else {
+					val.forEach((item) => {
+						this.tableCheckedVal.push(item.visitorId);
+					});
+				}
+				console.log(this.tableCheckedVal, "this.tableCheckedVal");
+			},
+			//序号Index 翻页递增  currentPage 当前页, pagesize 当前页显示条数
+			indexMethod(index) {
+				return (
+					(this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1
+				);
+			},
 
-    //列表操作栏
-    delect(val, isBatch) {
-      if (isBatch) {
-        if (this.tableCheckedVal.length == 0) {
-          this.$message.error("请选择数据后再进行批量操作");
-          return false;
-        }
-        let isHasStatus = false;
-        this.tableCheckedVal.forEach((item) => {
-          this.tableData.forEach((p) => {
-            if (item == p.visitorId) {
-              if (p.status == 0) {
-                isHasStatus = true;
-              }
-            }
-          });
-        });
-        if (isHasStatus) {
-          this.$message.error("启用状态的账号不可删除");
-        } else {
-          this.dialogVisible = true;
-          this.dialogData = {
-            dialogTitle: "数据删除",
-            dialogContent: `你是否要删除选中的${this.tableCheckedVal.length}人，删除后该人员数据及档案数据将清空，不可恢复。
+			//列表操作栏
+			delect(val, isBatch) {
+				if (isBatch) {
+					if (this.tableCheckedVal.length == 0) {
+						this.$message.error("请选择数据后再进行批量操作");
+						return false;
+					}
+					let isHasStatus = false;
+					this.tableCheckedVal.forEach((item) => {
+						this.tableData.forEach((p) => {
+							if (item == p.visitorId) {
+								if (p.status == 0) {
+									isHasStatus = true;
+								}
+							}
+						});
+					});
+					if (isHasStatus) {
+						this.$message.error("启用状态的账号不可删除");
+					} else {
+						this.dialogVisible = true;
+						this.dialogData = {
+							dialogTitle: "数据删除",
+							dialogContent: `你是否要删除选中的${this.tableCheckedVal.length}人，删除后该人员数据及档案数据将清空，不可恢复。
 					您是否要进行删除？ `,
-            btnContent: "删除",
-            isBatch: isBatch,
-            visitorId: this.tableCheckedVal,
-            isDelect: true,
-          };
-        }
+							btnContent: "删除",
+							isBatch: isBatch,
+							visitorId: this.tableCheckedVal,
+							isDelect: true,
+						};
+					}
 
-        return false;
-      } else {
-        this.dialogVisible = true;
-        this.dialogData = {
-          dialogTitle: "数据删除",
-          dialogContent: `你是否要删除${val.visitorName}的信息，删除后该人员数据及档案数据将清空，不可恢复。
+					return false;
+				} else {
+					this.dialogVisible = true;
+					this.dialogData = {
+						dialogTitle: "数据删除",
+						dialogContent: `你是否要删除${val.visitorName}的信息，删除后该人员数据及档案数据将清空，不可恢复。
 					您是否要进行删除？ `,
-          btnContent: "删除",
-          visitorId: val.visitorId,
-          isDelect: true,
-        };
-        return false;
-      }
-    },
-    changePassWord(val, isBatch) {
-      if (isBatch) {
-        if (this.tableCheckedVal.length == 0) {
-          this.$message.error("请选择数据后再进行批量操作");
-          return false;
-        }
-        this.dialogVisible = true;
-        this.dialogData = {
-          dialogTitle: "重置密码",
-          dialogContent: `您一共选中${this.tableCheckedVal.length}人，请确定是否要重置这些人员的账号数据。重置后密码将修改为账号后六位`,
-          btnContent: "重置密码",
-          visitorId: this.tableCheckedVal,
-          isChange: true,
-          isBatch: isBatch,
-        };
-      } else {
-        this.dialogVisible = true;
-        this.dialogData = {
-          dialogTitle: "重置密码",
-          dialogContent: `你确定要重置${val.visitorName}的密码吗？重置后密码将修改为XLjk@2024! `,
-          btnContent: "重置密码",
-          visitorId: val.visitorId,
-          isChange: true,
-          pasword: val.nickName.slice(-6),
-        };
-      }
-    },
-    addUser(row, type) {
-      this.rightDrawer = true;
-      this.type = type;
-      this.row = row;
-    },
-    NoUse(val, isBatch) {
-      // isBatch 是否批量
-      if (isBatch) {
-        if (this.tableCheckedVal.length == 0) {
-          this.$message.error("请选择数据后再进行批量操作");
-          return false;
-        }
-        let isHasnum = 0;
-        this.tableCheckedVal.forEach((item) => {
-          this.tableData.forEach((p) => {
-            if (item == p.visitorId) {
-              if (p.status == 0) {
-                isHasnum++;
-              }
-            }
-          });
-        });
+						btnContent: "删除",
+						visitorId: val.visitorId,
+						isDelect: true,
+					};
+					return false;
+				}
+			},
+			changePassWord(val, isBatch) {
+				if (isBatch) {
+					if (this.tableCheckedVal.length == 0) {
+						this.$message.error("请选择数据后再进行批量操作");
+						return false;
+					}
+					this.dialogVisible = true;
+					this.dialogData = {
+						dialogTitle: "重置密码",
+						dialogContent: `您一共选中${this.tableCheckedVal.length}人，请确定是否要重置这些人员的账号数据。重置后密码将修改为账号后六位`,
+						btnContent: "重置密码",
+						visitorId: this.tableCheckedVal,
+						isChange: true,
+						isBatch: isBatch,
+					};
+				} else {
+					this.dialogVisible = true;
+					this.dialogData = {
+						dialogTitle: "重置密码",
+						dialogContent: `你确定要重置${val.visitorName}的密码吗？重置后密码将修改为XLjk@2024! `,
+						btnContent: "重置密码",
+						visitorId: val.visitorId,
+						isChange: true,
+						pasword: val.nickName.slice(-6),
+					};
+				}
+			},
+			addUser(row, type) {
+				this.rightDrawer = true;
+				this.type = type;
+				this.row = row;
+			},
+			NoUse(val, isBatch) {
+				// isBatch 是否批量
+				if (isBatch) {
+					if (this.tableCheckedVal.length == 0) {
+						this.$message.error("请选择数据后再进行批量操作");
+						return false;
+					}
+					let isHasnum = 0;
+					this.tableCheckedVal.forEach((item) => {
+						this.tableData.forEach((p) => {
+							if (item == p.visitorId) {
+								if (p.status == 0) {
+									isHasnum++;
+								}
+							}
+						});
+					});
 
-        if (isHasnum == 0) {
-          this.$message.error(
-            "你选择的均为停用状态数据，请选择启用状态的数据操作"
-          );
-          return false;
-        } else {
-          this.dialogVisible = true;
-          this.dialogData = {
-            dialogTitle: "停用账号",
-            dialogContent: `你已选择${isHasnum}个启用状态的账号，是否要停用这些人员的账号数据？停用后将不可再登录该系统   `,
-            btnContent: "停用",
-            visitorId: this.tableCheckedVal,
-            status: 1,
-            isBatch: isBatch,
-            isNo: true,
-          };
-        }
-      } else {
-        this.dialogVisible = true;
-        if (val.status == 0) {
-          this.dialogData = {
-            dialogTitle: "停用账号",
-            dialogContent: `你确定要停用${val.visitorName}的账号吗？   `,
-            btnContent: "停用",
-            isNo: true,
-            visitorId: val.visitorId,
-            status: 1,
-          };
-          return false;
-        }
+					if (isHasnum == 0) {
+						this.$message.error(
+							"你选择的均为停用状态数据，请选择启用状态的数据操作"
+						);
+						return false;
+					} else {
+						this.dialogVisible = true;
+						this.dialogData = {
+							dialogTitle: "停用账号",
+							dialogContent: `你已选择${isHasnum}个启用状态的账号，是否要停用这些人员的账号数据？停用后将不可再登录该系统   `,
+							btnContent: "停用",
+							visitorId: this.tableCheckedVal,
+							status: 1,
+							isBatch: isBatch,
+							isNo: true,
+						};
+					}
+				} else {
+					this.dialogVisible = true;
+					if (val.status == 0) {
+						this.dialogData = {
+							dialogTitle: "停用账号",
+							dialogContent: `你确定要停用${val.visitorName}的账号吗？   `,
+							btnContent: "停用",
+							isNo: true,
+							visitorId: val.visitorId,
+							status: 1,
+						};
+						return false;
+					}
 
-        this.dialogData = {
-          dialogTitle: "启用账号",
-          dialogContent: `你确定要启用${val.visitorName}的账号吗？  `,
-          btnContent: "启用",
-          isNo: true,
-          visitorId: val.visitorId,
-          status: 0,
-        };
-      }
-    },
+					this.dialogData = {
+						dialogTitle: "启用账号",
+						dialogContent: `你确定要启用${val.visitorName}的账号吗？  `,
+						btnContent: "启用",
+						isNo: true,
+						visitorId: val.visitorId,
+						status: 0,
+					};
+				}
+			},
 
-    getList() {
-      this.loading = true;
-      this.queryParams.orgId = getStorage("orgId");
-      this.queryParams.userId = getStorage("userId");
-      this.queryParams.roleId = getStorage("roleId");
-      // console.log(this.queryParams.dateRange, "this.queryParams.dateRange");
-      getOrgVisitor(
-        this.addDateRange(this.queryParams, this.queryParams.dateRange)
-      ).then((res) => {
-        this.tableData = res.rows;
-        // console.log(this.tableData, "this.tableData");
-        this.total = res.total;
-        setTimeout(() => {
-          this.loading = false;
-        }, 800);
-        this.$nextTick(() => {
-          console.log(
-            this.tableCheckedVal,
-            "this.tableCheckedValthis.tableCheckedVal"
-          );
-          if (this.tableCheckedVal.length == 0) {
-            this.$refs.TABLE.clearSelection();
-          }
-          this.tableData.forEach((item, index) => {
-            this.tableCheckedVal.forEach((p, j) => {
-              if (item.visitorId == p) {
-                this.$refs.TABLE.toggleRowSelection(item, true); //这步操作是让  页面显示选中的数据
-              }
-            });
-          });
-        });
-      });
-    },
-    getTree() {
-      let data = {};
-      data.orgId = getStorage("orgId");
-      if ("02" === getStorage("userType")) {
-        data.userId = getStorage("userId");
-        data.roleId = getStorage("roleId");
-      }
-      // 过滤掉已毕业、停用的组织
-      data.status = "0";
-      getStructure(data).then((res) => {
-        this.treeList = res.data;
-      });
-      getStructureTree(getStorage("orgId")).then((res) => {
-        this.strTreeList = res.data;
-      });
-      //性别
-      getData("sys_user_sex").then((res) => {
-        this.sexList = res.data;
-      });
+			getList() {
+				this.loading = true;
+				this.queryParams.orgId = getStorage("orgId");
+				this.queryParams.userId = getStorage("userId");
+				this.queryParams.roleId = getStorage("roleId");
+				if (this.queryParams.commissioner) {
+					this.queryParams.commissionerStr = this.queryParams.commissioner.join(",");
+				}else{
+					this.queryParams.commissionerStr=""
+				}
+				getOrgVisitor(
+					this.addDateRange(this.queryParams, this.queryParams.dateRange)
+				).then((res) => {
+					this.tableData = res.rows;
+					// console.log(this.tableData, "this.tableData");
+					this.total = res.total;
+					setTimeout(() => {
+						this.loading = false;
+					}, 800);
+					this.$nextTick(() => {
+						console.log(
+							this.tableCheckedVal,
+							"this.tableCheckedValthis.tableCheckedVal"
+						);
+						if (this.tableCheckedVal.length == 0) {
+							this.$refs.TABLE.clearSelection();
+						}
+						this.tableData.forEach((item, index) => {
+							this.tableCheckedVal.forEach((p, j) => {
+								if (item.visitorId == p) {
+									this.$refs.TABLE.toggleRowSelection(item,
+									true); //这步操作是让  页面显示选中的数据
+								}
+							});
+						});
+					});
+				});
+			},
+			getTree() {
+				let data = {};
+				data.orgId = getStorage("orgId");
+				if ("02" === getStorage("userType")) {
+					data.userId = getStorage("userId");
+					data.roleId = getStorage("roleId");
+				}
+				// 过滤掉已毕业、停用的组织
+				data.status = "0";
+				getStructure(data).then((res) => {
+					this.treeList = res.data;
+				});
+				getStructureTree(getStorage("orgId")).then((res) => {
+					this.strTreeList = res.data;
+				});
+				//性别
+				getData("sys_user_sex").then((res) => {
+					this.sexList = res.data;
+				});
 
-      // 人员类型
-      let data2 = {
-        typeKey: "org_members",
-        pageNum: 1,
-        pageSize: 1000,
-        orgId: localStorage.getItem("orgId"),
-      };
-      getPersonneTypeList(data2).then((res) => {
-        this.typeNameList = res.rows;
-      });
-    },
-  },
-  mounted() {
-    this.getList();
-    this.getTree();
-  },
-};
+				// 人员类型
+				let data2 = {
+					typeKey: "org_members",
+					pageNum: 1,
+					pageSize: 1000,
+					orgId: localStorage.getItem("orgId"),
+				};
+				getPersonneTypeList(data2).then((res) => {
+					this.typeNameList = res.rows;
+				});
+			},
+		},
+		mounted() {
+			this.getList();
+			this.getTree();
+		},
+	};
 </script>
 <style></style>
 <style scoped>
-.ellipsis {
-  margin: 3px 0 0 12px;
-}
-/* ------------------------- */
-:deep(.is-text) {
-  width: 40px !important;
-}
+	.ellipsis {
+		margin: 3px 0 0 12px;
+	}
 
-:deep(.asterisk-left) {
-  margin-top: 10px !important;
-}
+	/* ------------------------- */
+	:deep(.is-text) {
+		width: 40px !important;
+	}
 
-/* 	:deep(.el-dialog:not(.is-fullscreen)) {
+	:deep(.asterisk-left) {
+		margin-top: 10px !important;
+	}
+
+	/* 	:deep(.el-dialog:not(.is-fullscreen)) {
 		margin-top: 30vh !important;
 	}
  */
-.closeBtn {
-  width: 15px;
-  height: 15px;
-  line-height: 11px;
-  border: 1px solid #aaa;
-  border-radius: 50%;
-  margin-left: 8px;
-  cursor: pointer;
-  text-align: center;
-  font-size: 12px;
-}
+	.closeBtn {
+		width: 15px;
+		height: 15px;
+		line-height: 11px;
+		border: 1px solid #aaa;
+		border-radius: 50%;
+		margin-left: 8px;
+		cursor: pointer;
+		text-align: center;
+		font-size: 12px;
+	}
 
-.numColor {
-  color: #eb6100;
-}
+	.numColor {
+		color: #eb6100;
+	}
 
-.conditions {
-  width: 170px;
-  color: #aaaaaa;
-  margin-left: 20px;
-  height: 40px;
-  line-height: 40px;
-  display: flex;
-  align-items: center;
-  margin-top: 10px;
-}
+	.conditions {
+		width: 170px;
+		color: #aaaaaa;
+		margin-left: 20px;
+		height: 40px;
+		line-height: 40px;
+		display: flex;
+		align-items: center;
+		margin-top: 10px;
+	}
 
-.btn_position {
-  position: absolute;
-  right: 4%;
-  margin-top: 10px;
-}
+	.btn_position {
+		position: absolute;
+		right: 4%;
+		margin-top: 10px;
+	}
 
-.el-form-item {
-  margin-bottom: 0px !important;
-  margin-top: 20px;
-  align-items: center;
-}
+	.el-form-item {
+		margin-bottom: 0px !important;
+		margin-top: 20px;
+		align-items: center;
+	}
 
-:deep(.el-form-item__content) {
-  margin-left: 0px !important;
-}
+	:deep(.el-form-item__content) {
+		margin-left: 0px !important;
+	}
 
-._more {
-  color: #00bfbf;
-}
+	._more {
+		color: #00bfbf;
+	}
 
-._pointer {
-  cursor: pointer;
-}
+	._pointer {
+		cursor: pointer;
+	}
 </style>

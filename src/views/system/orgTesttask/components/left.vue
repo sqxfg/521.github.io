@@ -32,8 +32,8 @@
 			</el-form-item>
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
-			<el-col :span="1.5">
-				<el-button class="_btn" plain type="primary" @click="addUser('')" v-hasPermi="['testtask:testtask:add']" >创建测评数据</el-button>
+			<el-col :span="1.5" v-hasPermi="['testtask:testtask:add']">
+				<el-button class="_btn" plain type="primary" @click="addUser('')"  >创建测评数据</el-button>
 			</el-col>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
@@ -96,9 +96,11 @@
 				</el-table-column>
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" v-hasPermi="['system:reportDetail:index']"  link @click="goReportDetail(scope.row)">
-							报告明细
-						</el-button>
+						<text v-hasPermi="['system:reportDetail:index']">
+							<el-button size="small" type="primary"   link @click="goReportDetail(scope.row)">
+								报告明细
+							</el-button>
+						</text>
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">团体报告
 						</el-button>
 						<el-dropdown size="small">
@@ -107,9 +109,12 @@
 								<el-dropdown-menu>
 									<el-dropdown-item @click="testDetail(scope.row)">测评信息
 									</el-dropdown-item>
-									<el-dropdown-item v-hasPermi="['system:orgTesttask:components:TCheckAnalysis']" v-if="scope.row.taskStatus==2||scope.row.taskStatus==4"
-										@click="testAnalyse(scope.row)">测评分析
-									</el-dropdown-item>
+									<div v-hasPermi="['system:orgTesttask:components:TCheckAnalysis']">
+										<el-dropdown-item  v-if="scope.row.taskStatus==2||scope.row.taskStatus==4"
+											@click="testAnalyse(scope.row)">测评分析
+										</el-dropdown-item>
+									</div>
+									
 									<el-dropdown-item v-if="scope.row.taskStatus!=3&&scope.row.taskStatus!=4"
 										@click="NoUse(scope.row)"> 停用</el-dropdown-item>
 									<el-dropdown-item v-else @click="delect(scope.row)">删除
@@ -329,56 +334,40 @@
 			},
 			getList() {
 				this.loading = true
-				getTestTask(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
-					this.tableData = res.rows
-					this.tableData.forEach(item => {
-						item.visTypeName = []
-						if (item.visType) {
-							item.visType.split(",").forEach(p => {
-								this.typeNameList.forEach(pp => {
-									if (p == pp.typeValue) {
-										item.visTypeName.push(pp.typeName)
-									}
+				let data = {
+					typeKey: "org_members",
+					pageNum: 1,
+					pageSize: 100,
+					orgId: localStorage.getItem("orgId")
+				}
+				getPersonneTypeList(data).then(res => {
+					this.typeNameList = res.rows
+					getTestTask(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
+						this.tableData = res.rows
+						this.tableData.forEach(item => {
+							item.visTypeName = []
+							if (item.visType) {
+								item.visType.split(",").forEach(p => {
+									this.typeNameList.forEach(pp => {
+										if (p == pp.typeValue) {
+											item.visTypeName.push(pp.typeName)
+										}
+									})
 								})
-							})
-						}
+							}
+						})
+						this.total = res.total
+						setTimeout(() => {
+							this.loading = false
+						}, 800)
 					})
-					this.total = res.total
-					setTimeout(() => {
-						this.loading = false
-					}, 800)
 				})
+				
 			},
 		},
 		mounted() {
 			this.getList()
-			let array = [{
-				key: 'apple',
-				value: 1
-			}, {
-				key: 'banana',
-				value: 2
-			}, {
-				key: 'orange',
-				value: 3
-			}];
-			let obj = array.reduce((acc, {
-				key,
-				value
-			}) => {
-				acc[key] = value; // 或者使用其他适当的值
-				return acc;
-			}, {});
-			let data = {
-				typeKey: "org_members",
-				pageNum: 1,
-				pageSize: 100,
-				orgId: localStorage.getItem("orgId")
-			}
-			getPersonneTypeList(data).then(res => {
-				this.typeNameList = res.rows
-				
-			})
+			
 
 		}
 	};

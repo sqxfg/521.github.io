@@ -3,6 +3,20 @@
 		<el-drawer @close="handleClose" v-model="showLeader" style="position: absolute;" direction="ltr"
 			:wrapperClosable="false" :modal-append-to-body="false" :append-to-body="false" :visible.sync="visible"
 			size="900">
+			<div class="manipulate">
+				<div class="manipulate-lf">快捷操作</div>
+				<div class="manipulate-rg">
+					<div v-for="(p,index) of moduleList" @click="toRouter(index)" class="manipulate-module">{{p.title}}
+					</div>
+				</div>
+			</div>
+			<div class="topSearch">
+				<div class="topSearch_left" @click="goIndex">首页</div>
+				<div class="topSearch_right">
+					<el-input placeholder="菜单搜索" v-model="moduleValue" @input="inputModule" style="height: 100%;" clearable>
+					</el-input>
+				</div>
+			</div>
 			<div :class="{ 'has-logo': showLogo }" style="background-color: #fff;" class="leader-menu">
 				<el-scrollbar :class="sideTheme.class" wrap-class="scrollbar-wrapper">
 					<div class="leader-menu-box">
@@ -11,7 +25,6 @@
 								<div class="leader-list">
 									<div class="leader-list-lf">
 										<!-- 登陆单位没有附属单位菜单权限的判断 -->
-										
 										<app-link @click="firstFun(route)"
 											:to=" route.name=='OrgAuthority'&&route.children[0].hidden?route.children[1].pathTo:route.path+route.redirect">
 											<div v-if="route.meta">{{route.meta.title}}</div>
@@ -69,11 +82,17 @@
 		removeStorage
 	} from "@/utils/auth"
 	import AppLink from './Link'
+	import {
+		ref
+	} from 'vue'
 	let sliderObj = {
 		sliderBg: '',
 		textColor: '',
 		class: ''
 	}
+	const {
+		proxy
+	} = getCurrentInstance();
 	const visible = ref(false);
 	//let showLeader=ref(true);
 	const sidebar = computed(() => useAppStore().sidebar);
@@ -81,7 +100,12 @@
 	const appStore = useAppStore()
 	const settingsStore = useSettingsStore()
 	const permissionStore = usePermissionStore()
-	const sidebarRouters = computed(() => permissionStore.sidebarRouters);
+	// const sidebarRouters = computed(() => permissionStore.sidebarRouters);
+	// 可在前端筛选
+	const oldSidebarRouters = computed(() => permissionStore.sidebarRouters);
+	const sidebarRouters = ref("")
+	 sidebarRouters.value=oldSidebarRouters.value
+	
 	const showLogo = computed(() => settingsStore.sidebarLogo);
 	const sidebarSo = computed(() => appStore.sidebar)
 	const emit = defineEmits()
@@ -89,7 +113,36 @@
 		const barStatus = sidebarSo.value.opened
 		return barStatus
 	})
-	console.log(showLeader.value, "showLeader-----------", sidebarRouters.value)
+
+	const moduleList = ref([])
+	
+	moduleList.value = [{
+			title: "创建测评",
+			router: "testTask/orgTesttask",
+			menuId: "47af1701f58d442bbf8db1ba1eb1fdd6",
+		},
+		{
+			title: "预警处理",
+			router: "testTask/orgWarning",
+			menuId: "47af1701f58d442bbf8db1ba1eb1fdd6",
+		},
+		{
+			title: "添加人员",
+			router: "visitor/orgVisitor",
+			menuId: "e79f0415148d4698841d3be4ed37a037"
+		},
+		{
+			title: "添加组织",
+			router: "orgAuthority/structure",
+			menuId: "e1b4f171ec8648ad827a23777d36d094"
+		},
+
+		{
+			title: "预约咨询",
+			router: "popular/content",
+			src: "../assets/images/bgImage/indexIocn5.png"
+		},
+	]
 	let menuArr = []
 	const sideTheme = computed(() => {
 		switch (settingsStore.sideTheme) {
@@ -118,7 +171,12 @@
 	})
 	const theme = computed(() => settingsStore.theme);
 	const isCollapse = computed(() => !appStore.sidebar.opened);
-
+	
+	const moduleValue =ref("")
+	function inputModule(e){
+		console.log("e",e);
+		sidebarRouters.value = oldSidebarRouters.value.filter(item => item.meta && item.meta.title.indexOf(e) > -1)
+	}
 	const activeMenu = computed(() => {
 		const {
 			meta,
@@ -131,6 +189,45 @@
 		return path;
 	})
 	const onlyOneChild = ref({});
+
+	function goIndex() {
+		proxy.$router.push({
+			path: "/index",
+		})
+		handleClose()
+	}
+
+	function toRouter(index) {
+		if (index == '4') {
+			proxy.$modal.msgWarning("暂未上线，敬请期待！");
+			return false
+		}
+		let url = moduleList.value[index].router
+		let menuId = moduleList.value[index].menuId
+		let routers = usePermissionStore().routes
+		let found = routers.find(item => item.menuId === menuId);
+		if (found) {
+			let data = {
+				orgId: getStorage("orgId"),
+				roleId: getStorage("roleId"),
+				menuId: menuId
+			}
+			usePermissionStore().getRoutersParamFun(data)
+			proxy.$router.push({
+				path: "/index",
+			});
+			setTimeout(res => {
+				proxy.$router.push({
+					path: url,
+				});
+			}, 10)
+		} else {
+
+			proxy.$modal.msgWarning("您暂未开通此权限！");
+			return false
+		}
+		handleClose()
+	}
 
 	function hasOneShowingChild(children = [], parent) {
 		if (!children) {
@@ -229,7 +326,7 @@
 			roleId: getStorage("roleId"),
 			menuId: e.menuId
 		}
-		console.log(e,"??",getStorage("menuId"));
+		console.log(e, "??", getStorage("menuId"));
 		// e1b4f171ec8648ad827a23777d36d094
 		if (e.menuId == getStorage("menuId")) {
 			if (appStore.sidebar.opened) {
@@ -238,8 +335,8 @@
 			return false
 		}
 		console.log("??zouma ");
-		if(e.name=="homePage"){
-			roleData.value.menuId='SY';
+		if (e.name == "homePage") {
+			roleData.value.menuId = 'SY';
 			removeStorage("menuId")
 		}
 		console.log("??zouma 2");
@@ -270,6 +367,63 @@
 	}
 </style>
 <style lang="scss">
+	.el-drawer__body {
+		padding-top: 0 !important;
+	}
+
+	.topSearch {
+		display: flex;
+		margin-top: 30px;
+		align-items: center;
+
+		.topSearch_left {
+			width: 120px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background-color: #D8EAFF;
+			padding: 10px 0;
+			cursor: pointer;
+		}
+
+		.topSearch_right {
+			width: 725px;
+			height: 42px;
+			margin-left: 10px;
+		}
+	}
+
+	.manipulate {
+		display: flex;
+
+		.manipulate-lf {
+			width: 120px;
+			text-align: center;
+			color: #3794FE;
+			padding: 8px 14px;
+		}
+
+		.manipulate-rg {
+			width: 700px;
+			display: flex;
+			margin-left: 10px;
+			justify-content: space-between;
+
+			.manipulate-module {
+				background: rgba(55, 148, 254, 0.6);
+				color: #fff;
+				padding: 8px 14px;
+				width: 100px;
+				text-align: center;
+				border-radius: 8px;
+				cursor: pointer;
+
+			}
+		}
+	}
+
+
+
 	.leader-menu-box {
 		display: flex;
 		width: 100%;
@@ -279,7 +433,6 @@
 		.leader-list {
 			width: calc(50% - 7.5px);
 			display: flex;
-			background-color: #ECF4FF;
 			margin-top: 15px;
 			min-height: 90px;
 			//height: 110px;
@@ -300,6 +453,8 @@
 				justify-content: flex-start;
 				align-items: center;
 				padding: 8px 0;
+				background-color: #ECF4FF;
+				margin-left: 10px;
 
 				.leader-item-div {
 					padding: 5px;

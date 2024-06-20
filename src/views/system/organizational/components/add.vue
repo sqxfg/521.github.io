@@ -67,6 +67,7 @@
           :disabled="isDisabled2"
           placeholder="请选择上级单位"
           v-model="formVal.ParentId"
+		  ref="cascader"
         ></el-cascader>
       </el-form-item>
       <el-form-item prop="orgNature" label="单位性质 : ">
@@ -126,6 +127,7 @@
           v-model="formVal.AreaCode"
           :options="options"
           @change="handleChange"
+		  
         >
         </el-cascader>
       </el-form-item>
@@ -391,6 +393,7 @@ export default {
     },
 
     onSelectPMenu(e) {
+		this.$refs.cascader.togglePopperVisible(false)
       getOrganizationalDetail(e).then(res => {
         if (this.subordinateLevel > 0 && res.data.level >= (this.subordinateLevel - 1)) {
           this.disabledswitch = false;

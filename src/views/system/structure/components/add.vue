@@ -68,6 +68,7 @@
           @change="changeStr"
           placeholder="请选择上级组织"
           v-model="formVal.SuperiorsId"
+		  ref="cascader"
         ></el-cascader>
       </el-form-item>
       <el-form-item prop="strName" label="组织名称 : ">
@@ -132,11 +133,11 @@
       <el-button type="primary" v-if="isAdd" @click="addElement" class=" "
         >添加</el-button>
     </el-form-item>
-    <div class="_btns" v-if="type != '3'">
+    <div class="_btns">
       <el-button type="primary" @click="cancel('formVal')" class="cancel"
         >取消</el-button
       >
-      <el-button @click="submitForm('formVal', '0')" type="primary" class="">
+      <el-button  v-if="type != '3'" @click="submitForm('formVal', '0')" type="primary" class="">
         保存</el-button
       >
     </div>
@@ -222,6 +223,7 @@ export default {
     changeStr(e) {
       // 获取选中的对象数据
       this.formVal.level = this.findSelectedData(this.treeList, e).level;
+	  this.$refs.cascader.togglePopperVisible(false)
     },
     findSelectedData(options, value) {
       // 递归查找选中的数据

@@ -29,8 +29,8 @@
 				</template>
 			</el-table-column>
 		</el-table>
-		<pagination  :total="total" v-model:page="queryParams.pageNum"
-			v-model:limit="queryParams.pageSize" @pagination="getList" />
+		<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+			@pagination="getList" />
 		<div class="_btns">
 			<el-button type="primary" @click="cancel" class=" cancel">取消</el-button>
 			<el-button type="primary" @click="submitForm" class="">确定</el-button>
@@ -42,6 +42,9 @@
 	import {
 		orgListScale
 	} from "@/api/system/scale"
+	import {
+		getStorage
+	} from '@/utils/auth'
 	export default {
 		data() {
 			return {
@@ -95,7 +98,7 @@
 						this.tableCheckedVal.push(p)
 					})
 				}
-				
+
 			},
 			submitForm() {
 				let arr = []
@@ -154,7 +157,7 @@
 					});
 				}
 			},
-			
+
 			searchVal() {
 				this.getList()
 			},
@@ -165,7 +168,7 @@
 
 			getList() {
 				this.loading = true;
-				
+				this.queryParams.orgId = getStorage("orgId")
 				orgListScale(this.queryParams).then(response => {
 					this.scaleList = response.rows;
 					this.total = response.total;

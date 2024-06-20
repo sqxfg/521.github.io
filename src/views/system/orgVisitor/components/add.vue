@@ -135,7 +135,7 @@
         </el-select>
       </el-form-item>
       <el-form-item prop="StrId" label="所属组织 : ">
-        <el-cascader
+        <el-cascader ref="cascader"
           :options="treeList"
           :props="{
             value: 'strId',
@@ -281,11 +281,11 @@ export default {
           this.showJoin = true;
         }
       });
+	  this.$refs.cascader.togglePopperVisible(false) 
     },
     openDrawer() {
       this.isRead = false;
       this.showJoin = false;
-
       if (this.type == 0) {
         this.title = "添加人员";
       } else if (this.type == 1) {

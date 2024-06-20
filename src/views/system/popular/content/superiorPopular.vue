@@ -80,9 +80,6 @@
 			<el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
 				<template #default="scope">
 					<el-button link type="primary" @click="handleLook(scope.row)">查看</el-button>
-
-					<el-button link type="primary" v-hasPermi="['popular:content:edit']"
-						@click="handleUpdate(scope.row)">编辑</el-button>
 					<div class="custom-btn-more-div">
 						<el-button type='primary' link v-hasPermi="['popular:content:cancelTop']"
 							v-if="scope.row.top=='1'" @click="handleCancelTop(scope.row)">取消置顶</el-button>
