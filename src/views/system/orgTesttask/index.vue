@@ -4,15 +4,15 @@
 		    <el-tab-pane label="团体测评" name="left" >
 		    	<el-alert title="团体测评将以组织架构为单位进行批量测评处理；数据统计也将以分组为单位进行统计和展示" type="success"  show-icon />
 				<div>
-					<team></team>
+					<!-- <team></team> -->
 				</div>
 		    </el-tab-pane>
-		    <el-tab-pane label="个体测评" name="right">
+		    <!-- <el-tab-pane label="个体测评" name="right">
 		    	<el-alert title="个体测评是以平台中所有的人员为单位发起的测评，所有测评数据均在此列表中进行数据统计及展示" type="success"  show-icon />
 				<div>
 					<individual :activeName="activeName"></individual>
 				</div>
-		    </el-tab-pane>
+		    </el-tab-pane> -->
 		  </el-tabs>
 	</div>
 </template>
