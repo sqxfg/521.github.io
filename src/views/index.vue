@@ -199,7 +199,7 @@
 					});
 					setTimeout(res=>{
 						usePermissionStore().getRoutersParamFun(data)
-					},100)
+					},1000)
 				}else{
 					this.$message({
 						message: "您暂未开通此权限！",

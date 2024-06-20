@@ -55,6 +55,7 @@ const usePermissionStore = defineStore(
 				// return new Promise(resolve => {
 				// 向后端请求路由数据
 				if (roles.menuId) {
+					console.log("@@#!#!@#!fun");
 					getRoutersParam(roles).then(res => {
 						const sdata = JSON.parse(JSON.stringify(res.data))
 						sdata.forEach((item, index) => {
