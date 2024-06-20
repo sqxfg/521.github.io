@@ -67,7 +67,8 @@
 				</el-table-column>
 				<el-table-column label="操作" width="100">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="lookReport(scope.row)">
+						<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']"
+ link @click="lookReport(scope.row)">
 							查看报告
 						</el-button>
 					</template>

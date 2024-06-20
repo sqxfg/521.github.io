@@ -325,7 +325,27 @@ export default {
       formVal: {},
       natureList: "",
       quantityLevelList: ["3", "4", "5", "6", "7", "8"],
-      quantityList: ["3", "4", "5", "6", "7", "8", "9", "10", "15", "20", "25", "30", "40", "50", "60", "70", "80", "90", "100"],
+      quantityList: [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "15",
+        "20",
+        "25",
+        "30",
+        "40",
+        "50",
+        "60",
+        "70",
+        "80",
+        "90",
+        "100",
+      ],
       ruleList: "",
       modeList: [],
       orgNatureVal: false, //教育阶段是否展示
@@ -445,7 +465,7 @@ export default {
 
   methods: {
     changeRule(e) {
-      if (e == 1 || e == 0) {
+      if (e == 1 || e == 0 || e == 5) {
         this.showRuleInput = true;
       } else {
         this.showRuleInput = false;

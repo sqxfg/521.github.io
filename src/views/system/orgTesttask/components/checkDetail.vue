@@ -36,7 +36,7 @@
 					<el-table-column prop="testNum" label="参与人数" show-overflow-tooltip />
 					<el-table-column label="操作" width="150">
 						<template #default="scope">
-							<el-button size="small" type="primary" link @click="lookReport('1',scope.row)">
+							<el-button size="small" type="primary" v-hasPermi="['system:report:teamReport']"  link @click="lookReport('1',scope.row)">
 								报告详情
 							</el-button>
 						</template>

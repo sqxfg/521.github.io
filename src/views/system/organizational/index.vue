@@ -1,12 +1,25 @@
 <template>
   <div class="app-container">
     <!-- 超级管理员和系统管理员用-->
-    <el-form :model="adminParams" ref="adminQueryForm" :inline="true" class="_form" v-show="adminUserFlag" label-width="68px">
+    <el-form
+      :model="adminParams"
+      ref="adminQueryForm"
+      :inline="true"
+      class="_form"
+      v-show="adminUserFlag"
+      label-width="68px"
+    >
       <el-form-item prop="orgId">
-        <el-input v-model="adminParams.orgId" placeholder="请参照客户页面输入单位ID" class="_input"/>
+        <el-input
+          v-model="adminParams.orgId"
+          placeholder="请参照客户页面输入单位ID"
+          class="_input"
+        />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="adminSearch">搜索</el-button>
+        <el-button type="primary" icon="Search" @click="adminSearch"
+          >搜索</el-button
+        >
         <el-button icon="refresh" @click="adminReset">重置</el-button>
       </el-form-item>
     </el-form>
@@ -51,28 +64,28 @@
         </el-select>
       </el-form-item>
 
-<!--      <el-form-item prop="address">-->
-<!--        <el-cascader-->
-<!--          placeholder="请选择单位地址"-->
-<!--          v-model="queryParams.address"-->
-<!--          :options="options"-->
-<!--          @change="handleChange"-->
-<!--        >-->
-<!--        </el-cascader>-->
-<!--      </el-form-item>-->
-<!--      <el-form-item prop="dateRange">-->
-<!--        <el-date-picker-->
-<!--          v-model="queryParams.dateRange"-->
-<!--          type="daterange"-->
-<!--          format="YYYY/MM/DD"-->
-<!--          value-format="YYYY-MM-DD"-->
-<!--          range-separator="至"-->
-<!--          start-placeholder="开始日期"-->
-<!--          end-placeholder="结束日期"-->
-<!--          align="right"-->
-<!--        >-->
-<!--        </el-date-picker>-->
-<!--      </el-form-item>-->
+      <!--      <el-form-item prop="address">-->
+      <!--        <el-cascader-->
+      <!--          placeholder="请选择单位地址"-->
+      <!--          v-model="queryParams.address"-->
+      <!--          :options="options"-->
+      <!--          @change="handleChange"-->
+      <!--        >-->
+      <!--        </el-cascader>-->
+      <!--      </el-form-item>-->
+      <!--      <el-form-item prop="dateRange">-->
+      <!--        <el-date-picker-->
+      <!--          v-model="queryParams.dateRange"-->
+      <!--          type="daterange"-->
+      <!--          format="YYYY/MM/DD"-->
+      <!--          value-format="YYYY-MM-DD"-->
+      <!--          range-separator="至"-->
+      <!--          start-placeholder="开始日期"-->
+      <!--          end-placeholder="结束日期"-->
+      <!--          align="right"-->
+      <!--        >-->
+      <!--        </el-date-picker>-->
+      <!--      </el-form-item>-->
       <el-form-item prop="status">
         <el-select placeholder="请选择启/停用状态" v-model="queryParams.status">
           <el-option label="启用" value="0" />
@@ -119,13 +132,35 @@
         :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
         stripe
       >
-        <el-table-column prop="orgName" label="单位名称" width="200" show-overflow-tooltip/>
+        <el-table-column
+          prop="orgName"
+          label="单位名称"
+          width="200"
+          show-overflow-tooltip
+        />
         <el-table-column prop="userName" label="用户名" show-overflow-tooltip />
-        <el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip/>
+        <el-table-column
+          prop="phonenumber"
+          label="手机号"
+          show-overflow-tooltip
+        />
         <el-table-column prop="nickName" label="姓名" show-overflow-tooltip />
-        <el-table-column prop="areaRegion" label="单位地址" show-overflow-tooltip/>
-        <el-table-column prop="contractPeriod" label="合同期限" width="200" show-overflow-tooltip />
-        <el-table-column prop="orgNature" label="单位性质" show-overflow-tooltip>
+        <el-table-column
+          prop="areaRegion"
+          label="单位地址"
+          show-overflow-tooltip
+        />
+        <el-table-column
+          prop="contractPeriod"
+          label="合同期限"
+          width="200"
+          show-overflow-tooltip
+        />
+        <el-table-column
+          prop="orgNature"
+          label="单位性质"
+          show-overflow-tooltip
+        >
           <template #default="scope">
             <div v-for="(item, index) in natureList">
               <div v-if="item.dictValue == scope.row.orgNature">
@@ -140,7 +175,11 @@
             <div v-else>停用</div>
           </template>
         </el-table-column>
-        <el-table-column prop="userNum" label="单位人数" show-overflow-tooltip/>
+        <el-table-column
+          prop="userNum"
+          label="单位人数"
+          show-overflow-tooltip
+        />
         <el-table-column label="操作" width="200">
           <template #default="scope">
             <el-button
@@ -234,7 +273,8 @@ import Dialog from "./components/Dialog";
 import { getTenantName, getStorage } from "@/utils/auth";
 import { getData } from "@/api/dictionaryTable";
 import {
-  getOrganizational, getOrganizationalParent,
+  getOrganizational,
+  getOrganizationalParent,
   getRootOrgDetail,
 } from "@/api/system/orgAnizational";
 export default {
@@ -247,7 +287,7 @@ export default {
       showSearch: true,
       // 系统管理员用
       adminParams: {
-        orgId: ""
+        orgId: "",
       },
       queryParams: {
         ancestors: "",
@@ -312,7 +352,7 @@ export default {
     },
     adminReset() {
       this.$refs.adminQueryForm.resetFields();
-      this.queryParams.ancestors = '';
+      this.queryParams.ancestors = "";
       this.queryParams.areaRegion = "";
       this.getList();
     },
@@ -331,7 +371,7 @@ export default {
       this.dialogVisible = true;
       this.dialogData = {
         dialogTitle: "重置密码",
-        dialogContent: `你确定要重置${val.orgName}的账号密码吗？重置后密码将修改为手机号后六位`,
+        dialogContent: `你确定要重置${val.orgName}的账号密码吗？重置后密码将修改为XLjk@2024!`,
         btnContent: "重置密码",
         isChange: true,
         userId: val.userId,
@@ -342,14 +382,28 @@ export default {
       this.showMove = true;
     },
     addUser(row, type) {
-      if (this.subordinateNum > 0 && this.childrenNum >= this.subordinateNum && type !== '1') {
-        this.$modal.confirm("已达到最大的下属单位数量，如有需要，可以联系管理员进行扩充。")
-            .catch(() => {});
+      if (
+        this.subordinateNum > 0 &&
+        this.childrenNum >= this.subordinateNum &&
+        type !== "1"
+      ) {
+        this.$modal
+          .confirm(
+            "已达到最大的下属单位数量，如有需要，可以联系管理员进行扩充。"
+          )
+          .catch(() => {});
         return;
       }
       // 获取根单位信息：层级权限数量、下层单位数量等信息
-      if (this.subordinateLevel > 0 && this.level >= this.subordinateLevel && type !== '1') {
-        this.$modal.confirm("已达到最大的单位层级权限数量，如有需要，可以联系管理员进行扩充。")
+      if (
+        this.subordinateLevel > 0 &&
+        this.level >= this.subordinateLevel &&
+        type !== "1"
+      ) {
+        this.$modal
+          .confirm(
+            "已达到最大的单位层级权限数量，如有需要，可以联系管理员进行扩充。"
+          )
           .catch(() => {});
       } else {
         this.rightDrawer = true;
@@ -431,11 +485,11 @@ export default {
     getList() {
       this.loading = true;
       // 指定客户的时候
-      if (this.adminParams.orgId !== '') {
+      if (this.adminParams.orgId !== "") {
         this.queryParams.ancestors = this.adminParams.orgId;
         this.nowOrgId = this.adminParams.orgId;
       } else {
-        if (this.queryParams.ancestors === '') {
+        if (this.queryParams.ancestors === "") {
           this.queryParams.ancestors = getStorage("orgId");
         }
         this.nowOrgId = getStorage("orgId");
@@ -464,9 +518,9 @@ export default {
       }
       this.parentQueryParams.ancestors = this.nowOrgId;
       // 不包括禁用的单位
-      this.parentQueryParams.status = '0';
+      this.parentQueryParams.status = "0";
       getOrganizationalParent(
-          this.addDateRange(this.parentQueryParams, this.queryParams.dateRange)
+        this.addDateRange(this.parentQueryParams, this.queryParams.dateRange)
       ).then((res) => {
         // 全部信息的上级单位树
         this.parentListAll = res.data.parentList;

@@ -32,7 +32,7 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
-				<el-button class="_btn" type="warning" plain @click="improveArchives">批量完善档案信息</el-button>
+				<el-button class="_btn" type="warning" plain v-hasPermi="['system:personArchives:batchPerfection']"  @click="improveArchives">批量完善档案信息</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-dropdown size="small">

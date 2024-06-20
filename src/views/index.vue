@@ -7,7 +7,7 @@
 					<!-- 框+内容 -->
 					<div class="home_border">
 						<div class="home_border_view">
-							<div class="home_border_num">{{leftNum}}</div>
+							<div class="home_border_num">{{ leftNum?leftNum:"暂无"}}</div>
 							<div class="home_border_text">当前平台总人数</div>
 						</div>
 					</div>
@@ -18,7 +18,7 @@
 					<!-- 框+内容 -->
 					<div class="home_border">
 						<div class="home_border_view">
-							<div class="home_border_num">{{rightNum}}</div>
+							<div class="home_border_num">{{rightNum?rightNum:"暂无"}}</div>
 							<div class="home_border_text">平台管理员人数</div>
 						</div>
 					</div>
@@ -26,7 +26,7 @@
 					<div class="home_text">此人数只包含子管理员列表中的人员数量； 只包含本单位的人数不包含附属单位中的人员数量</div>
 				</div>
 			</div>
-			<div class="image_view">
+			<div class="image_view_index">
 				<div class="image_content" @click="toRouter('0')">
 					<img src="../assets/images/bgImage/indexIocn1.png" style="width: 100%;height: 100%;" />
 				</div>
@@ -52,7 +52,7 @@
 						更多测评记录
 					</div>
 				</div>
-				<div class="task_ul">
+				<div class="task_ul" v-if="taskList.length>0">
 					<div class="li_view" v-for="(item,index) in taskList">
 						<div style="font-weight: bold;font-size: 16px;">{{item.taskName?item.taskName:item.taskRange}}
 						</div>
@@ -60,6 +60,11 @@
 						<div>测评状态：<span style="color: #3794FE;">进行中</span></div>
 						<div class="goDetail" @click="toRouter('0')">查看详情</div>
 						<div class="right_top_icon">{{item.taskType=='1'?'团体测评':'个体测评'}}</div>
+					</div>
+				</div>
+				<div class="task_ul" v-else>
+					<div class="image_content">
+						<img src="../assets/images/bgImage/notHave.png" style="width: 100%;height: 100%;" />
 					</div>
 				</div>
 			</div>
@@ -90,12 +95,7 @@
 	import {
 		getTestTask
 	} from "@/api/system/orgTesttask";
-	import {
-		getOrgVisitor
-	} from "@/api/system/orgVisitor";
-	import {
-		getListUser
-	} from "@/api/system/orgUser";
+
 	import {
 		bindingDirective
 	} from "@/api/system/callRecord";
@@ -111,7 +111,7 @@
 				title: "通话配置绑定指引",
 				open: false,
 				adminStatus: "",
-				taskList: "",
+				taskList: [],
 				leftNum: "",
 				rightNum: "",
 				list: [{
@@ -169,28 +169,13 @@
 				getTestTask(data).then(res => {
 					this.taskList = res.rows
 				})
-				let Data = {
-					pageNum: 1,
-					pageSize: 4,
-					orgId: getStorage("orgId"),
-					userId: getStorage("userId"),
-					roleId: getStorage("roleId"),
-				}
-				getOrgVisitor(Data).then(res => {
-					this.leftNum = res.total
-				})
-				let DATA = {
-					pageNum: 1,
-					pageSize: 10,
-					orgId: getStorage("orgId")
-				}
-				getListUser(DATA).then(res => {
-					this.rightNum = res.total
-				})
-				getOrgVisitor
-				getListUser
+
+				this.rightNum= getStorage("userCount")
+				this.leftNum = getStorage("visitorCount")
+
 			},
 			toRouter(index) {
+				console.log(usePermissionStore().routes);
 				if (index == '4') {
 					this.$message({
 						message: "暂未上线，敬请期待！",
@@ -200,15 +185,26 @@
 				}
 				let url = this.list[index].router
 				let menuId = this.list[index].menuId
-				let data = {
-					orgId: getStorage("orgId"),
-					roleId: getStorage("roleId"),
-					menuId: menuId
+				let routers=usePermissionStore().routes
+				let found = routers.find(item => item.menuId === menuId);
+				if(found){
+					let data = {
+						orgId: getStorage("orgId"),
+						roleId: getStorage("roleId"),
+						menuId: menuId
+					}
+					usePermissionStore().getRoutersParamFun(data)
+					this.$router.push({
+						path: url,
+					});
+				}else{
+					this.$message({
+						message: "您暂未开通此权限！",
+						type: "warning",
+					});
+					return false
 				}
-				usePermissionStore().getRoutersParamFun(data)
-				this.$router.push({
-					path: url,
-				});
+				
 
 			},
 			toCallrecord() {
@@ -248,6 +244,12 @@
 
 		.task_ul {
 			display: flex;
+
+			.image_content {
+				width: 220px;
+				height: 200px;
+				margin: 0 auto;
+			}
 
 			.li_view {
 				position: relative;
@@ -315,7 +317,7 @@
 
 		}
 
-		.image_view {
+		.image_view_index {
 			display: flex;
 			margin-top: 50px;
 

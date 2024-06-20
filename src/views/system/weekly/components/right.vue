@@ -2,7 +2,6 @@
 	<div>
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
-			
 			<el-form-item prop="status">
 				<el-select placeholder="请选择状态" v-model="queryParams.status">
 					<el-option label="待确认" value="0" />
@@ -10,17 +9,16 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="createTime">
-				<el-date-picker v-model="createTime" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right" placeholder="请选择提交时间">
-					</el-date-picker>
+				<el-date-picker v-model="createTime" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right"
+					placeholder="请选择提交时间">
+				</el-date-picker>
 			</el-form-item>
-			
 			<el-form-item>
 				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
-			
 			<el-col :span="1.5">
 				<el-button class="_btn" plain type="warning" @click="exportList('')">导出心理周报</el-button>
 			</el-col>
@@ -47,24 +45,26 @@
 			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail"  :detailRow="detailRow">
+		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :detailRow="detailRow">
 		</checkDetail>
-	
+
 
 	</div>
 </template>
 
 <script>
 	import checkDetail from "./checkDetail"
-
+	import {
+		getStorage,
+		getTenantName
+	} from '@/utils/auth'
 
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
 	import {
-		
-		getTestTask
-	} from "@/api/system/orgTesttask";
+		getSummaryReportList
+	} from "@/api/system/psychologicalWork";
 	export default {
 		data() {
 
@@ -89,7 +89,7 @@
 		},
 		components: {
 			checkDetail,
-			
+
 		},
 		methods: {
 			search() {
@@ -112,7 +112,7 @@
 			goDetail(row) {
 				this.checkDetail = true
 			},
-			
+
 
 
 
@@ -122,8 +122,11 @@
 			},
 			getList() {
 				this.loading = true
-				getTestTask(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
-					this.tableData = res.data
+				this.queryParams.tenantName = getTenantName()
+				this.queryParams.orgId = getStorage("orgId")
+				getSummaryReportList(this.queryParams).then(res => {
+					this.tableData = res.rows
+					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -131,7 +134,7 @@
 			},
 		},
 		mounted() {
-			// this.getList()
+			this.getList()
 		}
 	};
 </script>

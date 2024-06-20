@@ -33,7 +33,7 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5">
-				<el-button class="_btn" plain type="primary" @click="addUser('')">创建测评数据</el-button>
+				<el-button class="_btn" plain type="primary" @click="addUser('')" v-hasPermi="['testtask:testtask:add']" >创建测评数据</el-button>
 			</el-col>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
@@ -96,7 +96,7 @@
 				</el-table-column>
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="goReportDetail(scope.row)">
+						<el-button size="small" type="primary" v-hasPermi="['system:reportDetail:index']"  link @click="goReportDetail(scope.row)">
 							报告明细
 						</el-button>
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">团体报告
@@ -107,7 +107,7 @@
 								<el-dropdown-menu>
 									<el-dropdown-item @click="testDetail(scope.row)">测评信息
 									</el-dropdown-item>
-									<el-dropdown-item v-if="scope.row.taskStatus==2||scope.row.taskStatus==4"
+									<el-dropdown-item v-hasPermi="['system:orgTesttask:components:TCheckAnalysis']" v-if="scope.row.taskStatus==2||scope.row.taskStatus==4"
 										@click="testAnalyse(scope.row)">测评分析
 									</el-dropdown-item>
 									<el-dropdown-item v-if="scope.row.taskStatus!=3&&scope.row.taskStatus!=4"

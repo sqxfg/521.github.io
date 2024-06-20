@@ -227,6 +227,7 @@ const {proxy}=getCurrentInstance()
 	}
 	
 	function toggleSideBar() {
+		
 		appStore.toggleSideBar()
 	}
 

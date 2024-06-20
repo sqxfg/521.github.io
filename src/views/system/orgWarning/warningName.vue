@@ -5,7 +5,7 @@
 				<el-button class="" type="primary" plain @click="back()">返回</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-button class="" :disabled="isDisabled" type="primary" plain @click="AgainTest()">再次测评</el-button>
+				<el-button class="" :disabled="isDisabled"  v-hasPermi="['system:orgWarning:againTest']" type="primary" plain @click="AgainTest()">再次测评</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="" type="warning" plain @click="exportWarningName()">导出预警名单</el-button>
@@ -122,12 +122,12 @@
 						<div style="display: flex;">
 							<div style="display: flex; flex-direction: column; margin-right: 12px;">
 								<div class="border_t spanRowView" v-for="(item,index) of scope.row.orgTaskReportList">
-									<el-button size="small" type="primary" link @click="lookReport(scope.row,index)">
+									<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link @click="lookReport(scope.row,index)">
 										查看报告
 									</el-button>
 								</div>
 							</div>
-							<el-button size="small" type="primary" link @click="goWarningProcessing('0',scope.row)">
+							<el-button size="small" type="primary" v-hasPermi="['system:orgWarning:warningProcessing']" link @click="goWarningProcessing('0',scope.row)">
 								预警处理
 							</el-button>
 							<el-button size="small" type="primary" link @click="goWarningProcessing('1',scope.row)"
@@ -265,7 +265,7 @@
 							type: type,
 							interveneStatus: row.interveneStatus,
 							visId: row.visId,
-							taskId: this.$route.query.taskId,
+							taskId: row.id,
 							templateId: this.$route.query.templateId
 						}
 					});

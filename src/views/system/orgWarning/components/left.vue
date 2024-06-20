@@ -41,7 +41,7 @@
 				<el-table-column prop="untreatedNum" label="未处理" show-overflow-tooltip />
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="goWarningName(scope.row)">
+						<el-button size="small" v-hasPermi="['system:orgWarning:warningName']" type="primary" link @click="goWarningName(scope.row)">
 							预警名单
 						</el-button>
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">团体报告

@@ -101,8 +101,12 @@
 		getData,
 	} from "@/api/dictionaryTable";
 	import {
-		getOrganizational,
-	} from "@/api/system/orgAnizational";
+		getCommunicateList,
+	} from "@/api/system/psychologicalWork";
+	import {
+		getTenantName,
+		getStorage
+	} from "@/utils/auth"
 	export default {
 		data() {
 
@@ -212,9 +216,14 @@
 				});
 			},
 			getList() {
-				// this.loading = true
-				getOrganizational(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
-					// this.tableData = res.data
+				this.loading = true
+				this.queryParams.tenantName = getTenantName()
+				this.queryParams.orgId = getStorage("orgId")
+				this.queryParams.communicateType = "1"
+				
+				getCommunicateList(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
+					this.tableData = res.rows
+					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)

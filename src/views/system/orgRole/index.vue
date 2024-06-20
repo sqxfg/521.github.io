@@ -13,7 +13,8 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
-				<el-button class="_btn" plain type="primary" @click="addOrg('')">新增角色</el-button>
+				<el-button class="_btn" plain type="primary" @click="addOrg('')"
+					v-hasPermi="['system:orgRole:add']">新增角色</el-button>
 			</el-col>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
@@ -37,12 +38,16 @@
 				<el-table-column prop="remark" label="备注" show-overflow-tooltip />
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="addOrg(scope.row,'2')">查看
+						<el-button size="small" type="primary" link @click="addOrg(scope.row,'2')"
+							>查看
 						</el-button>
-						<el-button size="small" type="primary" link v-if="scope.row.dataScope=='4'" @click="addOrg(scope.row,'1')"
-							>编辑
+						<el-button size="small" type="primary" link v-if="scope.row.dataScope=='4'"
+							@click="addOrg(scope.row,'1')" v-hasPermi="['system:orgRole:edit']">编辑
+
 						</el-button>
-						<el-button size="small" type="primary" v-if="scope.row.dataScope=='4'" link @click="delect(scope.row)">删除
+						<el-button size="small" type="primary" v-if="scope.row.dataScope=='4'" link
+							@click="delect(scope.row)" v-hasPermi="['system:orgRole:remove']">删除
+
 						</el-button>
 					</template>
 				</el-table-column>
@@ -79,11 +84,13 @@
 		getOrgRole,
 		getTrees
 	} from "@/api/system/orgRole";
-  import {getStorage} from "@/utils/auth";
+	import {
+		getStorage
+	} from "@/utils/auth";
 	export default {
 		data() {
 			return {
-				showSearch:true,
+				showSearch: true,
 				userList: [
 
 				],
@@ -168,7 +175,7 @@
 
 			getList() {
 				this.loading = true
-				this.queryParams.orgId=localStorage.getItem("orgId")
+				this.queryParams.orgId = localStorage.getItem("orgId")
 				getOrgRole(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
@@ -180,9 +187,9 @@
 				})
 			},
 			getTree() {
-        const data = {
-          orgId: getStorage("orgId")
-        };
+				const data = {
+					orgId: getStorage("orgId")
+				};
 				getTrees(data).then(res => {
 					this.treeList = res.data
 				})

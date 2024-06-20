@@ -111,11 +111,11 @@
 	})
 	const rules={
 		factorid: [{ required: true, message: "因子名称不能为空", trigger: "blur" }],
-		fascoperegular: [{ required: true, message: "因子预警临界值不能为空", trigger: "blur" }],
-		fascopeyellow: [{ required: true, message: "黄色因子预警范围值不能为空", trigger: "blur" }],
-		fascopeorange: [{ required: true, message: "橙色因子预警范围值不能为空", trigger: "blur" }],
-		fascopered: [{ required: true, message: "红色因子预警范围值不能为空", trigger: "blur" }],
-		redtime: [{ required: true, message: "红色时间预警范围值不能为空", trigger: "blur" }]
+		fascoperegular: [{ required: false, message: "因子预警临界值不能为空", trigger: "blur" }],
+		fascopeyellow: [{ required: false, message: "黄色因子预警范围值不能为空", trigger: "blur" }],
+		fascopeorange: [{ required: false, message: "橙色因子预警范围值不能为空", trigger: "blur" }],
+		fascopered: [{ required: false, message: "红色因子预警范围值不能为空", trigger: "blur" }],
+		redtime: [{ required: false, message: "红色时间预警范围值不能为空", trigger: "blur" }]
 	}
 	const ids=ref([])
 	const single = ref(true);
