@@ -193,7 +193,7 @@
 						roleId: getStorage("roleId"),
 						menuId: menuId
 					}
-					usePermissionStore().getRoutersParamFun(data)
+					// usePermissionStore().getRoutersParamFun(data)
 					this.$router.push({
 						path: url,
 					});
