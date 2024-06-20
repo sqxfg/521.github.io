@@ -502,50 +502,50 @@ const	newimgeOne=()=>{
 
     const	newimge=()=>{
       data.Loading=true
-		let image1=''
+      pdList()
+    };
+    let image1=''
 		let image2=''
 		let image3=''
 		let image4=''
-		newimgeOne().then(res=>{
-			image1=res
-			console.log(res,'1')
-		}).catch((e) => {})
-		newimgeTwo().then(result=>{
+        const pdList=()=>{
+            if(image1){
+                if(image2){ 
+                    if(image3){
+                        if(image4){
+                            const img=ref([image1,image2,image3,image4])
+                            downloadPDF(img)
+                        }else{
+                            newimgeFour().then(res=>{
+                                image4=res 
+                                pdList() 
+                            })  
+                            
+                        }
+                    }else{
+                            newimgeThree().then(res=>{
+                                image3=res  
+                                pdList() 
+                            })
+                        }
+                }else{
+                    newimgeTwo().then(result=>{
 			image2=result
 				console.log(result,'2')
+                pdList() 
 
 			}).catch((e) => {
 				console.log(e)
 			})
-	    newimgeThree().then(res=>{
-			image3=res
+                }
+            }else{
+                newimgeOne().then(res=>{
+			image1=res
 			console.log(res,'1')
+            pdList() 
 		}).catch((e) => {})
-    newimgeFour().then(res=>{
-			image4=res
-      if(image1&&image2&&image3&&image4){
-					const img=ref([image1,image2,image3,image4])
-					downloadPDF(img)
-			}
-			console.log(res,'1')
-		}).catch((e) => {})
-    }
-    const downloadPDF = async (base64Images) => {
-		await	reportPdfExport({files:base64Images.value}).then(res=>{
-				if(res.code==200){
-					ElMessage({
-    message: '导出成功',
-    type: 'success',
-  })
-					window.location.href = res.data.data
-				}else{
-					let msg=res.msg?res.msg:'导出失败'
-					ElMessage.error(msg)
-				}
-			
-			data.Loading=false
-		})
-    };
+            }
+        }
 const  setRate=(num)=>{
  let avgAtt=Number(num).toFixed(0)
  

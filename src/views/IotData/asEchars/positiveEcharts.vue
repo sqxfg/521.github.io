@@ -42,7 +42,7 @@
 
 <script setup>
 import * as echarts from 'echarts';
-import { getCurrentInstance, onMounted } from "vue"
+import { getCurrentInstance, onMounted,onBeforeUnmount } from "vue"
 const { proxy } = getCurrentInstance();
 const rrX = [100, 200, 300, 400, 500, 600, 700, 800, 900]
 const numList = []
@@ -50,10 +50,12 @@ const props = defineProps({
     frequencyX:{
 	     type: Array,
 	     default: null
-	   },frequencyY:{
+	   },
+       frequencyY:{
 	     type: Array,
 	     default: null
-	   },electroencephalogram:{
+	   },
+       electroencephalogram:{
 	     type: Array,
 	     default: null
 	   },
@@ -64,22 +66,32 @@ const props = defineProps({
 	});
     let mychartss=echarts
 onBeforeUnmount(()=>{
-    mychartss.dispose
+    var doms = document.getElementsByTagName('*');
+    // 遍历所有 DOM 元素
+for (var i = 0; i < doms.length; i++) {
+    // 通过 ECharts 实例的 dom 获取实例
+    var chart = echarts.getInstanceByDom(doms[i]);
+    if (chart) {
+        // 如果获取到实例，则销毁它
+        chart.dispose();
+    }
+}
 })
+watch(()=>props.electroencephalogram,(newValue,oldValue)=>{
+    Balanceline(newValue)
+},{deep:true})
+watch(()=>props.histogramGraph,(newValue,oldValue)=>{
+
+    drawLine(newValue)
+
+     
+},{deep:true})
      watch(()=>props.frequencyX,(newValue,oldValue)=>{
         Scatterline(props.frequencyX,props.frequencyY)
         console.log(newValue)
 
 },{deep:true})
-watch(()=>props.electroencephalogram,(newValue,oldValue)=>{
-    Balanceline(props.electroencephalogram)
-},{deep:true})
-watch(()=>props.histogramGraph,(newValue,oldValue)=>{
 
-    drawLine(props.histogramGraph)
-
-     
-},{deep:true})
 
 onMounted(()=>{
                 for (let index = 0; index <= 2500; index++) {
@@ -87,8 +99,9 @@ onMounted(()=>{
             }
 })
        const drawLine=(data)=>{
-            
+  console.log('drawLine')
                 let myChart = echarts.init(document.getElementById('myChart'))
+           
                 // 直方图
                 myChart.setOption({
                     xAxis: {

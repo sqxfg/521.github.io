@@ -1,7 +1,8 @@
 <template>
-	<div class="allContent">
+	<div class="allContent" v-loading="data.Loading">
 
 		<div class="_content">
+            <div id="exportfileOne">
 			<div class="_top">
         <div class="scaleTitle">{{ data.username }} 的检测报告</div>
         <div class="titles">
@@ -63,6 +64,13 @@
   </el-table>
 					</div>
 				</div>
+            </div>
+        </div>
+            <div>
+<div id="exportfileTwo">
+
+
+
                 <div class="intriduce border">
 					<div class="topIcon">时域指标分析</div>
 					<div class="textStyle" >
@@ -162,6 +170,10 @@
   </el-table>
 					</div>
 				</div>
+            </div>
+            <div  id="exportfileThree">
+
+           
                 <div class="intriduce border">
 					<div class="topIcon">精神压力分析</div>
 					<div class="textStyle" >
@@ -314,19 +326,23 @@
   </el-table>
 					</div>
 				</div>
+            </div>
+            <div  id="exportfileFour">
                 <div class="intriduce border ">
 					<div class="topIcon">结论</div>
 					<div class="textStyle" v-html="data.dataDetail.conclusion" >
 
 					</div>
 				</div>
+            </div>
+      
 
                 
 			</div>
 
 		</div>
 		<div class="_btns">
-			<!-- <el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button> -->
+			<el-button class="_btn" plain type="primary" @click="newimge()">导出</el-button>
 			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
 		</div>
 		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
@@ -356,7 +372,10 @@
 		getStorage
 	} from '@/utils/auth'
 	import echarts from '../asEchars/positiveEcharts';
+    import html2canvas   from 'html2canvas'
+    import { getDetailById,reportPdfExport } from "@/api/lotData";
 	import { getReportDetail } from "@/api/lotData";
+    import { ElMessage } from 'element-plus'
 import { getCurrentInstance, onMounted, reactive, watch } from 'vue'
 const tableData = [
   {
@@ -381,6 +400,7 @@ const tableData = [
   },
 ]
 const data=reactive({
+    Loading:false,
 	username:'',
 	Electroencephalogram:[
                     {
@@ -608,11 +628,21 @@ onMounted(()=>{
 	getReport()
 })
 
+onBeforeUnmount(()=>{
+    data.dataDetail.freq=[],
+    data.dataDetail.psd=[],
+    data.dataDetail.eeg=[],
+    data.dataDetail.rrY=[]
+})
 const setTofixed=(item)=>{
 	return Number(item).toFixed(2)
 }
+
+
 const	back=()=> {
-				proxy.$router.go(-1)
+				proxy.$router.replace({
+                    path:'/IotData/positiveemoTraining'
+                })
 			}
 
 const getReport=()=>{
@@ -679,7 +709,171 @@ const formatDate = (time) => {
   const second = s < 10 ? `0${s}` : s
   return `${year}-${month}-${day} ${hour}:${minute}:${second}`
 }
- 
+
+const	newimgeOne=()=>{
+       return new Promise(resolve => {
+          setTimeout(() =>{
+              html2canvas(document.querySelector('#exportfileOne'),{
+                     background: "#ffffff",
+                    backgroundColor: 'white',
+                    useCORS: true, //支持图片跨域
+                    allowTaint: true,
+                    scale:0.8, //设置放大的倍数
+                    scrollY: 1,
+                    height: document.getElementById('exportfileOne').offsetHeight,
+                    windowHeight:document.getElementById('exportfileOne').scrollHeight,
+               
+              }).then(canvas => {
+			        	let histoyImage=''
+                histoyImage=canvas.toDataURL("image/png")
+				
+                resolve(histoyImage)
+              }).catch((e) => {})
+          
+          },200);
+		})
+    }
+    
+
+
+    const	newimgeTwo=()=>{
+       return new Promise(resolve => {
+          setTimeout(() =>{
+              html2canvas(document.querySelector('#exportfileTwo'),{
+                     background: "#ffffff",
+                    backgroundColor: 'white',
+                    useCORS: true, //支持图片跨域
+                    allowTaint: true,
+                    scale:0.8, //设置放大的倍数
+                    scrollY: 1,
+                    height: document.getElementById('exportfileTwo').offsetHeight,
+                    windowHeight:document.getElementById('exportfileTwo').scrollHeight,
+               
+              }).then(canvas => {
+			        	let histoyImage=''
+                histoyImage=canvas.toDataURL("image/png")
+					
+                resolve(histoyImage)
+              }).catch((e) => {})
+          
+          },200);
+		})
+    }
+    
+
+
+    const	newimgeThree=()=>{
+       return new Promise(resolve => {
+          setTimeout(() =>{
+              html2canvas(document.querySelector('#exportfileThree'),{
+                     background: "#ffffff",
+                    backgroundColor: 'white',
+                    useCORS: true, //支持图片跨域
+                    allowTaint: true,
+                    scale:0.8, //设置放大的倍数
+                    scrollY: 0.8,
+                    height: document.getElementById('exportfileThree').offsetHeight,
+                    windowHeight:document.getElementById('exportfileThree').scrollHeight,
+               
+              }).then(canvas => {
+			        	let histoyImage=''
+                histoyImage=canvas.toDataURL("image/png")
+		
+                resolve(histoyImage)
+              }).catch((e) => {})
+          
+          },200);
+		})
+    }
+    const	newimgeFour=()=>{
+       return new Promise(resolve => {
+          setTimeout(() =>{
+              html2canvas(document.querySelector('#exportfileFour'),{
+                     background: "#ffffff",
+                    backgroundColor: 'white',
+                    useCORS: true, //支持图片跨域
+                    allowTaint: true,
+                    scale:0.8, //设置放大的倍数
+                    scrollY: 0.8,
+                    height: document.getElementById('exportfileFour').offsetHeight,
+                    windowHeight:document.getElementById('exportfileFour').scrollHeight,
+               
+              }).then(canvas => {
+			        	let histoyImage=''
+                histoyImage=canvas.toDataURL("image/png")
+					
+                resolve(histoyImage)
+              }).catch((e) => {})
+          
+          },200);
+		})
+    } 
+
+    const	newimge=()=>{
+      data.Loading=true
+	
+      pdList()
+	
+    }
+    const downloadPDF = async (base64Images) => {
+        console.log(123)
+		await	reportPdfExport({files:base64Images}).then(res=>{
+				if(res.code==200){
+					ElMessage({
+    message: '导出成功',
+    type: 'success',
+  })
+					window.location.href = res.data.data
+				}else{
+					let msg=res.msg?res.msg:'导出失败'
+					ElMessage.error(msg)
+				}
+			
+			data.Loading=false
+		})
+    };
+     let image1=''
+		let image2=''
+		let image3=''
+		let image4=''
+        const pdList=()=>{
+            if(image1){
+                if(image2){ 
+                    if(image3){
+                        if(image4){
+                            const img=ref([image1,image2,image3,image4])
+                            downloadPDF(img)
+                        }else{
+                            newimgeFour().then(res=>{
+                                image4=res 
+                                pdList() 
+                            })  
+                            
+                        }
+                    }else{
+                            newimgeThree().then(res=>{
+                                image3=res  
+                                pdList() 
+                            })
+                        }
+                }else{
+                    newimgeTwo().then(result=>{
+			image2=result
+				console.log(result,'2')
+                pdList() 
+
+			}).catch((e) => {
+				console.log(e)
+			})
+                }
+            }else{
+                newimgeOne().then(res=>{
+			image1=res
+			console.log(res,'1')
+            pdList() 
+		}).catch((e) => {})
+            }
+        }
 </script>
 
 <style lang="scss" scoped>

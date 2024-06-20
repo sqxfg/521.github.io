@@ -231,6 +231,7 @@
 		reportMentalTrainingOrg
 	} from "@/api/system/orgTesttask";
 import { webSelfData } from '@/api/lotData';
+import { ElMessage } from 'element-plus'
 	import {
 		getStorage
 	} from '@/utils/auth'
@@ -319,7 +320,7 @@ RecommendList:[],
 						value: data.templates.age
 					}, {
 						label: "测评时间 :",
-						value: data.templates.taskStartAndEndTime
+						value: data.templates.taskCreateTime
 					},
 					{
 						label: "测评用时 :",
