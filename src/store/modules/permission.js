@@ -55,46 +55,50 @@ const usePermissionStore = defineStore(
 				// return new Promise(resolve => {
 				// 向后端请求路由数据
 				if (roles.menuId) {
-					console.log("@@#!#!@#!fun");
-					getRoutersParam(roles).then(res => {
-						const sdata = JSON.parse(JSON.stringify(res.data))
-						sdata.forEach((item, index) => {
-							if (item.children && item.children.length) {
-								item.children.forEach((el, i) => {
-									//判断该登陆单位是否有 附属单位管理 菜单权限
-									if (el.menuId ==
-										'10979a6763bb4bdabc05f9552ae7f1d8' && getStorage(
-											'subordinateLimitation') == '1'
-									) {
-										el.hidden = true
-									}
-								})
+					setTimeout(res => {
+
+
+						getRoutersParam(roles).then(res => {
+							const sdata = JSON.parse(JSON.stringify(res.data))
+							sdata.forEach((item, index) => {
+								if (item.children && item.children.length) {
+									item.children.forEach((el, i) => {
+										//判断该登陆单位是否有 附属单位管理 菜单权限
+										if (el.menuId ==
+											'10979a6763bb4bdabc05f9552ae7f1d8' &&
+											getStorage(
+												'subordinateLimitation') == '1'
+										) {
+											el.hidden = true
+										}
+									})
+								}
+							})
+							setMenuRoute('menuRoute', sdata)
+							const rdata = JSON.parse(JSON.stringify(res.data))
+							const defaultData = JSON.parse(JSON.stringify(res.data))
+							const pageSidebarRouters = filterAsyncRouter(sdata)
+							const defaultRoutes = filterAsyncRouter(defaultData)
+							const asyncRoutes = filterDynamicRoutes(dynamicRoutes)
+							asyncRoutes.forEach(route => {
+								router.addRoute(route)
+							})
+							this.setPageSidebarRouters(pageSidebarRouters)
+
+							this.pageSidebarRouters = JSON.parse(getMenuRoute("menuRoute"))
+							this.setDefaultRoutes(pageSidebarRouters)
+
+							if (res.data && res.data.length) {
+								setMenuStatus('MenuStatus', true)
+								setStorage("menuId", roles.menuId)
+							} else {
+								setMenuStatus('MenuStatus', false)
+								//removeMenuRoute("menuRoute");
+								//removeStorage("menuId")
+
 							}
 						})
-						setMenuRoute('menuRoute', sdata)
-						const rdata = JSON.parse(JSON.stringify(res.data))
-						const defaultData = JSON.parse(JSON.stringify(res.data))
-						const pageSidebarRouters = filterAsyncRouter(sdata)
-						const defaultRoutes = filterAsyncRouter(defaultData)
-						const asyncRoutes = filterDynamicRoutes(dynamicRoutes)
-						asyncRoutes.forEach(route => {
-							router.addRoute(route)
-						})
-						this.setPageSidebarRouters(pageSidebarRouters)
-						
-						this.pageSidebarRouters = JSON.parse(getMenuRoute("menuRoute"))
-						this.setDefaultRoutes(pageSidebarRouters)
-						
-						if (res.data && res.data.length) {
-							setMenuStatus('MenuStatus', true)
-							setStorage("menuId", roles.menuId)
-						} else {
-							setMenuStatus('MenuStatus', false)
-							//removeMenuRoute("menuRoute");
-							//removeStorage("menuId")
-							
-						}
-					})
+					}, 1000)
 				} else {
 					setMenuStatus('MenuStatus', false)
 					setMenuRoute('menuRoute', [])
@@ -118,7 +122,7 @@ const usePermissionStore = defineStore(
 										getStorage('subordinateLimitation') == '1'
 									) {
 										el.hidden = true
-										
+
 									}
 									if (i == 0) {
 										item.redirect = '/' + el.path;
@@ -158,8 +162,8 @@ const usePermissionStore = defineStore(
 						})
 						this.setRoutes(rewriteRoutes)
 						// 导航展示去除首页
-						const newRouter=constantRoutes.filter(item=>item.name!="homePage")
-						
+						const newRouter = constantRoutes.filter(item => item.name != "homePage")
+
 						this.setSidebarRouters(newRouter.concat(sidebarRoutes))
 						this.setDefaultRoutes(sidebarRoutes)
 						this.setTopbarRoutes(defaultRoutes)

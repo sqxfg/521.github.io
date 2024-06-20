@@ -170,7 +170,7 @@
 					this.taskList = res.rows
 				})
 
-				this.rightNum= getStorage("userCount")
+				this.rightNum = getStorage("userCount")
 				this.leftNum = getStorage("visitorCount")
 
 			},
@@ -185,29 +185,27 @@
 				}
 				let url = this.list[index].router
 				let menuId = this.list[index].menuId
-				let routers=usePermissionStore().routes
+				let routers = usePermissionStore().routes
 				let found = routers.find(item => item.menuId === menuId);
-				if(found){
+				if (found) {
 					let data = {
 						orgId: getStorage("orgId"),
 						roleId: getStorage("roleId"),
 						menuId: menuId
 					}
-					
+
 					this.$router.push({
 						path: url,
 					});
-					setTimeout(res=>{
-						usePermissionStore().getRoutersParamFun(data)
-					},1000)
-				}else{
+					usePermissionStore().getRoutersParamFun(data)
+				} else {
 					this.$message({
 						message: "您暂未开通此权限！",
 						type: "warning",
 					});
 					return false
 				}
-				
+
 
 			},
 			toCallrecord() {
