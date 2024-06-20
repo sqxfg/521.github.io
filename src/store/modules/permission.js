@@ -79,9 +79,9 @@ const usePermissionStore = defineStore(
 						const pageSidebarRouters = filterAsyncRouter(sdata)
 						const defaultRoutes = filterAsyncRouter(defaultData)
 						const asyncRoutes = filterDynamicRoutes(dynamicRoutes)
-						// asyncRoutes.forEach(route => {
-						// 	router.addRoute(route)
-						// })
+						asyncRoutes.forEach(route => {
+							router.addRoute(route)
+						})
 						this.setPageSidebarRouters(pageSidebarRouters)
 
 						this.pageSidebarRouters = JSON.parse(getMenuRoute("menuRoute"))
