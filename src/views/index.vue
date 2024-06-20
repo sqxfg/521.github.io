@@ -196,10 +196,7 @@
 					this.$router.push({
 						path: url,
 					});
-					setTimeout(res=>{
-						usePermissionStore().getRoutersParamFun(data)
-						window.location.reload()
-					},500)
+						// usePermissionStore().getRoutersParamFun(data)
 				} else {
 					this.$message({
 						message: "您暂未开通此权限！",
