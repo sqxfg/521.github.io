@@ -75,6 +75,9 @@
 
 	function handleLink(item) {
 		if (!inThrottle.value) {
+			if (appStore.sidebar.opened) {
+				appStore.sidebar.opened = !appStore.sidebar.opened
+			}
 			console.log("点击面包");
 			const {
 				redirect,

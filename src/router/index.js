@@ -58,14 +58,14 @@ export const constantRoutes = [
     hidden: true
   },
   {
-    path: '',
+    path: '/index',
     component: Layout,
-    redirect: '/index',
+    redirect: '/index/index',
 	name:'homePage',
 	meta: { title: '首页', icon: 'dashboard', affix: true },
     children: [
       {
-        path: '/index',
+        path: '/index/index',
         component: () => import('@/views/index'),
         name: 'Index',
         meta: { title: '首页', icon: 'dashboard', affix: true }
