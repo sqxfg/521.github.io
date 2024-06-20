@@ -75,6 +75,7 @@
 
 	function handleLink(item) {
 		if (!inThrottle.value) {
+			console.log("点击面包");
 			const {
 				redirect,
 				path
