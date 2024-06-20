@@ -65,7 +65,9 @@ const props = defineProps({
  	});
 let mychartss=echarts
 onBeforeUnmount(()=>{
+    console.log(mychartss,'123')
     mychartss.dispose
+    console.log(mychartss,'456')
 })
      watch(()=>props.balanceGraph,(newValue,oldValue)=>{
    Balanceline(newValue)

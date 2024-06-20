@@ -15,7 +15,7 @@
 				<el-button class="" type="primary" plain @click="back()">返回</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-button type="primary" plain @click="addCommissioner()" v-hasPermi="['testtask:commissioner:add']" >添加心理委员</el-button>
+				<el-button type="primary" plain @click="addCommissioner()"  >添加心理委员</el-button>
 			</el-col>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>

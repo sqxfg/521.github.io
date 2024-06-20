@@ -10,10 +10,13 @@
                         @keyup.enter="handleQuery"
                 />
             </el-form-item>
-
+            <el-form-item>
+            <el-select placeholder="请选择类型" v-if="props.deviceType=='心脑协调放松仪'" clearable v-model="data.flag">
+                    <el-option v-for="item in  data.type"  :key="item.value" :label="item.label" :value="item.value" />
+                </el-select>
+            </el-form-item>
             <el-form-item   label="检测时间/区间" >      
                 <el-date-picker v-model="queryParams.time" clearable value-format="YYYY-MM-DD" type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
-
             </el-form-item>
             <el-form-item>
                 <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -76,6 +79,29 @@ const props = defineProps({
        },
 	});
     const data = reactive({
+        flag:'-1',
+        type:[
+        {
+            value:'-1',
+            label:'全部'
+        },
+        {
+            value:'0',
+            label:'心理测评'
+        },
+        {
+            value:'1',
+            label:'健康监测'
+        },
+        {
+            value:'2',
+            label:'训练方案'
+        },
+        {
+            value:'3',
+            label:'松弛调节'
+        }
+    ],
     titleChange:0,
     // 表单参数
     // 查询参数
@@ -140,7 +166,9 @@ function handleQuery() {
         data.queryParams.type='2'
         data.queryParams.userId=userStore.userDetail.userId
     }
-  
+  if(props.deviceType=='心脑协调放松仪'){
+    data.queryParams.flag=data.flag
+}
     getLists()
 }
 /** 重置按钮操作 */
@@ -195,6 +223,13 @@ query:{
    }else if(props.deviceType=='正念冥想放松仪'){
     proxy.$router.push({
 path: '/IotData/report/mindfulnessMedRelaxDeviceLookReport',
+query:{
+    reportId:row.id
+}
+})
+   }else if(props.deviceType=='心脑协调放松仪'){
+    proxy.$router.push({
+path: '/IotData/report/heartBrainDeviceReport',
 query:{
     reportId:row.id
 }

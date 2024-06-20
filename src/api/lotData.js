@@ -122,4 +122,32 @@ export const reportPdfExport = (data) => {
     data
   })
 }
+//心脑协调放松仪 分页
+export const heartBqueryPage = (data) => {
+  return request({
+    url: '/hardware/heartBrainCoordination/queryPage',
+    method: 'post',
+    
+    data
+  })
+}
+
+//心脑协调放松仪 报告
+
+
+export const getheartReportDetail = (id) => {
+  return request({
+    url: '/hardware/heartBrainCoordination/getReportDetail?id='+id,
+    method: 'get',
+
+  })
+}
+//心脑协调放松仪 导出PDF报告
+export const exportPDF = (data) => {
+  return request({
+    url: '/hardware/heartBrainCoordination/export',
+    method: 'post',
+data
+  })
+}
 

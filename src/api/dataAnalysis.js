@@ -13,6 +13,149 @@ export function getAdministratorSynthesis() {
 		method: 'get',
 	})
 }
+// 综合统计 测评预警人数统计分析
+export function selectEvaluationWarning() {
+	return request({
+		url: '/dataanalysis/synthesis/selectEvaluationWarning',
+		method: 'get',
+	})
+}
+
+
+
+
+// 综合统计 心理预约数据统计
+export function selectAppointment() {
+	return request({
+		url: '/dataanalysis/synthesis/selectAppointment',
+		method: 'get',
+	})
+}
+
+
+// 综合统计 心理预约数据统计
+export function selectPersonnelData() {
+	return request({
+		url: '/dataanalysis/personnelData/selectPersonnelData',
+		method: 'get',
+	})
+}
+
+// 人员统计 总数统计
+export function selectPersonnelTissue() {
+	return request({
+		url: '/dataanalysis/personnelData/selectPersonnelTissue',
+		method: 'get',
+	})
+}
+
+// 人员统计 人员类别统计
+export function selectPersonRoll() {
+	return request({
+		url: '/dataanalysis/personnelData/selectPersonRoll',
+		method: 'get',
+	})
+}
+// 人员统计 历年人员增长情况数据分析
+export function selectPersonYear() {
+	return request({
+		url: '/dataanalysis/personnelData/selectPersonYear',
+		method: 'get',
+	})
+}
+
+// 预约统计 近一年预约数据分析
+export function selectConsultPersonYear() {
+	return request({
+		url: '/dataanalysis/consult/selectConsultPersonYear',
+		method: 'get',
+	})
+}
+// 预约统计 总览
+export function selectConsultPeople() {
+	return request({
+		url: '/dataanalysis/consult/selectConsultPeople',
+		method: 'get',
+	})
+}
+
+// 预约统计 不同维度男女占比总览
+export function selectConsultDimensions() {
+	return request({
+		url: '/dataanalysis/consult/selectConsultDimensions',
+		method: 'get',
+	})
+}
+
+
+// 谈心谈话 总览
+export function selectHeartTalk() {
+	return request({
+		url: '/dataanalysis/heartToHeartTalk/selectHeartTalk',
+		method: 'get',
+	})
+}
+
+// 谈心谈话 预警人员分析
+export function selectHeartTalkWarning() {
+	return request({
+		url: '/dataanalysis/heartToHeartTalk/selectHeartTalkWarning',
+		method: 'get',
+	})
+}
+
+// 谈心谈话 预警干预处理情况
+export function selectHeartTalkIntervene() {
+	return request({
+		url: '/dataanalysis/heartToHeartTalk/selectHeartTalkIntervene',
+		method: 'get',
+	})
+}
+
+
+// 谈心谈话 每月次数折
+export function setAppointment() {
+	return request({
+		url: '/dataanalysis/heartToHeartTalk/selectAppointment',
+		method: 'get',
+	})
+}
+
+
+// 预警统计 预警人员统计分析
+export function selectWarningIntervention() {
+	return request({
+		url: '/dataanalysis/warningIntervention/selectWarningIntervention',
+		method: 'get',
+	})
+}
+
+// 预警统计 预警干预处理情况分析
+
+export function selectHeartTalkInterveneWarning() {
+	return request({
+		url: '/dataanalysis/warningIntervention/selectHeartTalkIntervene',
+		method: 'get',
+	})
+}
+// 预警统计 各组织危机干预人数和次数对比统计
+
+export function selectInterventionTissue() {
+	return request({
+		url: '/dataanalysis/warningIntervention/selectInterventionTissue',
+		method: 'get',
+	})
+}
+
+
+// 预警统计   总览
+
+export function selectIntervention() {
+	return request({
+		url: '/dataanalysis/warningIntervention/selectIntervention',
+		method: 'get',
+	})
+}
 
 
 

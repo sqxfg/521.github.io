@@ -80,3 +80,11 @@ export function getStructureTree(data) {
 		method: 'get',
 	})
 }
+
+//删除用户
+export function getStructureByStrId(strId) {
+	return request({
+		url: '/system/structure/'+strId,
+		method: 'get',
+	})
+}

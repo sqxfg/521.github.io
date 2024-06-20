@@ -246,8 +246,9 @@
 <script setup>
 import html2canvas   from 'html2canvas'
 import jsPDF from 'jspdf'
+import { ElMessage } from 'element-plus'
 import { onMounted, reactive, ref } from "vue";
-import { getPhysicalMentalHealthReport,getPesShuerteReport } from "@/api/lotData";
+import { getPhysicalMentalHealthReport,getPesShuerteReport,reportPdfExport } from "@/api/lotData";
 const type=ref(1)
 const dataDetail = reactive({
   Loading:true,
@@ -301,7 +302,7 @@ const	newimge=()=>{
               }).then(canvas => {
 			        	let histoyImage=''
                 histoyImage=canvas.toDataURL("image/png")
-				        convertToPDF(histoyImage)
+				        downloadPDF(histoyImage)
               }).catch((e) => {})
           
           },200);
@@ -309,43 +310,24 @@ const	newimge=()=>{
     }
  
   
+    const downloadPDF = async (base64Images) => {
+        console.log(123)
+		await	reportPdfExport({files:base64Images}).then(res=>{
+				if(res.code==200){
+					ElMessage({
+    message: '导出成功',
+    type: 'success',
+  })
+					window.location.href = res.data.data
+				}else{
+					let msg=res.msg?res.msg:'导出失败'
+					ElMessage.error(msg)
+				}
+			
+			data.Loading=false
+		})
+    };
 
-    const convertToPDF = (base64Str) => {
-      // 创建一个Image对象来处理Base64图片
-      const img = new Image();
-
-      // 确保图片加载完成后再进行操作
-      img.onload = () => {
-        // 创建一个与图片尺寸相同的Canvas
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-
-        // 设置Canvas尺寸
-        canvas.width = img.width+100;
-        canvas.height = img.height+100;
-
-        // 绘制图片到Canvas
-        ctx.drawImage(img, 0, 0);
-
-        // 创建PDF文档
-        const pdf = new jsPDF({
-          orientation: 'p', // 可以是 'p'（竖向）或 'l'（横向）
-          unit: 'px',
-          format: [img.width+100, img.height+100] // 设置PDF页面大小与图片一致
-        });
-
-        // 将Canvas内容添加到PDF
-        pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, img.width+100, img.height+100);
-
-        // 保存PDF
-        let name =dataDetail.nickName +'的报告.pdf'
-        pdf.save(name);
-        dataDetail.Loading=false
-      };
-
-      // 设置Image对象的src属性为Base64字符串
-      img.src = base64Str
-     };
 const  back = ()=>{
 	proxy.$router.back()
 }

@@ -10,14 +10,24 @@
                         @keyup.enter="handleQuery"
                 />
             </el-form-item>
-            <el-form-item >
-                <el-select placeholder="请选择量表" clearable v-model="queryParams.scaleId">
+            <el-form-item v-if="props.deviceType=='心脑协调放松仪'" >
+                <el-select placeholder="请选择量表" clearable v-model="queryParams.scaleId"  >
                     <el-option v-for="item in  scaleList"  :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
             </el-form-item>
+            <el-form-item  v-else>
+            <el-select placeholder="请选择量表" clearable v-model="queryParams.scaleId"  >
+                    <el-option v-for="item in  scaleLists"  :key="item.value" :label="item.label" :value="item.value" />
+                </el-select>
+            </el-form-item>
+            
+            
             <el-form-item   label="检测时间/区间" >      
                 <el-date-picker v-model="data.time" clearable value-format="YYYY-MM-DD" type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
             </el-form-item>
+            <!-- <el-form-item   label="类型" v-if="props.deviceType=='心脑协调放松仪'" >      
+                <el-option v-for="item in  scaleList"  :key="item.value" :label="item.label" :value="item.value" />
+            </el-form-item> -->
             <el-form-item>
                 <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
                 <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -40,7 +50,8 @@
             </el-table-column>
             <el-table-column label="测评时间" align="center" prop="createTime" >
             </el-table-column>
-            <el-table-column label="测评人姓名" align="center" prop="username" width="180"></el-table-column>
+            <el-table-column label="测评人姓名" align="center" v-if="props.deviceType=='心脑协调放松仪'"   prop="userName" width="180"></el-table-column>
+            <el-table-column label="测评人姓名" align="center" v-else prop="username" width="180"></el-table-column>
             <el-table-column label="测评人账号" align="center" prop="nickName" width="180"></el-table-column>
             <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
                 <template #default="scope">
@@ -79,6 +90,37 @@ const props = defineProps({
        },
 	});
     const scaleList=[
+    {
+        label:'情绪-社交孤独问卷',
+        value:'fe087576ddcd444ab0962a206f16b7e7',
+    },    {
+        label:'情绪紧张度测验',
+        value:'d88ca044f953477a8a2a97a76be4082a',
+    },    {
+        label:'领悟社会支持量表',
+        value:'dfe04264988241bd862c553323a9a5e4',
+    },    {
+        label:'交往焦虑量表（IAS）',
+        value:'193c20f45019452c9179cb7f248fc370',
+    },    {
+        label:'社交回避及苦恼量表',
+        value:'f67ee7d9de154e4c814728da92cc4826',
+    },   {
+        label:'阿森斯失眠量表',
+        value:'9d615b7587f0415a9a391db1809f201a',
+    },    {
+        label:'社交回避及苦恼量表',
+        value:'f67ee7d9de154e4c814728da92cc4826',
+    },   {
+        label:'匹兹堡睡眠质量指数',
+        value:'6eda6dd9e1a84d99bf76d34d20204611',
+    },
+    {
+        label:'心理承受能力测评',
+        value:'d88a65586f574d9f8d8a59833cee81c0',
+    },
+    ]
+    const scaleLists=[
     {
         label:'气质测验',
         value:'da8cd101148f45e88e9fcc18f02f580f',
@@ -226,7 +268,14 @@ id:row.testId, //报告id
 })
   
     }
-    }
+    }else if(props.deviceType=='心脑协调放松仪'){
+    proxy.$router.push({
+path: '/IotData/report/heartBrainDeviceReport',
+query:{
+    reportId:row.id
+}
+})
+   }
 
 
 }

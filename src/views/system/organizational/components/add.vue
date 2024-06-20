@@ -62,7 +62,7 @@
         <el-cascader
           :options="parentIdList"
           @change="onSelectPMenu"
-          :props="{ checkStrictly: true, value: 'orgId', label: 'orgName' }"
+          :props="{ checkStrictly: true, value: 'orgId', label: 'orgName', emitPath: false }"
           clearable
           :disabled="isDisabled2"
           placeholder="请选择上级单位"
@@ -200,9 +200,8 @@ import {
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 import city from "@/assets/city/code.json";
 import {
-  editOrgAnizational,
+  editOrgAnizational, getOrganizationalDetail,
   orgAnizational,
-  getOrgTree,
 } from "@/api/system/orgAnizational";
 
 import { getData, getDatabase } from "@/api/dictionaryTable";
@@ -283,7 +282,6 @@ export default {
       stageVal: false,
       stageList: "",
       educationalList: "",
-      orgTree: "", //上级单位列表
       isDisabled: false, //是否禁用上级单位选项框
       isDisabled2: false,
       rules: {
@@ -393,11 +391,13 @@ export default {
     },
 
     onSelectPMenu(e) {
-      if (this.subordinateLevel > 0 && e.length == this.subordinateLevel) {
-        this.disabledswitch = false;
-      } else {
-        this.disabledswitch = true;
-      }
+      getOrganizationalDetail(e).then(res => {
+        if (this.subordinateLevel > 0 && res.data.level >= (this.subordinateLevel - 1)) {
+          this.disabledswitch = false;
+        } else {
+          this.disabledswitch = true;
+        }
+      })
     },
     changeOrgNature(e) {
       let obj = this.changeVal(this.natureList, e);
@@ -410,7 +410,6 @@ export default {
       this.formVal.stage = "";
     },
     changeStage(e) {
-      console.log(e);
       if (e === "0") {
         this.stageVal = true;
         this.educationalList = educationalList0.value;
@@ -616,14 +615,6 @@ export default {
       getData("num_rule").then(res => {
         this.ruleList = res.data;
       })
-
-      //上级组织
-      let orgId = this.$route.query.roleId
-        ? this.$route.query.roleId
-        : localStorage.getItem("orgId");
-      getOrgTree(orgId).then((res) => {
-        this.orgTree = res.data;
-      });
     },
   },
   watch: {
