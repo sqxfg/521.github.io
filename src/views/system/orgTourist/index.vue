@@ -114,15 +114,13 @@
         @pagination="getList"
       />
     </div>
-	<div v-if="showShadow" class="shadow">
-	  <el-button type="primary" link
-	    >游客功能已关闭，如需使用请在 “人员名册 - 设置 - 游客模块设置”
-	    中打开~</el-button
-	  >
-	</div>
+    <div v-if="showShadow" class="shadow">
+      <el-button type="primary" link
+        >游客功能已关闭，如需使用请在 “人员名册 - 设置 - 游客模块设置”
+        中打开~</el-button
+      >
+    </div>
   </div>
-  
-  
 </template>
 
 <script>
@@ -280,7 +278,7 @@ export default {
 
 <style scoped>
 .shadow {
-  width: 100%;
+  width: calc(100% - 180px);
   height: 100%;
   background-color: #000;
   opacity: 0.5;
@@ -288,6 +286,8 @@ export default {
   justify-content: center;
   align-items: center;
   position: fixed;
+  top: 0;
+  right: 0%;
   z-index: 999;
   font-size: 25px;
 }

@@ -397,7 +397,27 @@ export default {
       modeList: [],
       natureList: "",
       quantityLevelList: ["3", "4", "5", "6", "7", "8"],
-      quantityList: ["3", "4", "5", "6", "7", "8", "9", "10", "15", "20", "25", "30", "40", "50", "60", "70", "80", "90", "100"],
+      quantityList: [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "15",
+        "20",
+        "25",
+        "30",
+        "40",
+        "50",
+        "60",
+        "70",
+        "80",
+        "90",
+        "100",
+      ],
       ruleList: "",
       orgNatureVal: false, //教育阶段是否展示
       stageVal: false,
@@ -697,6 +717,8 @@ export default {
     },
   },
   mounted() {
+    // 默认接听方式 ： 心理专线
+    this.formVal.answeringMode = "0";
     this.getList();
   },
 };
