@@ -729,9 +729,12 @@
 	/* 获取量表标签 */
 	const getLabelLists = () => {
 		let data = {
-			orgId: getStorage("orgId")
+			orgId: getStorage("orgId"),
+			pageNum: 1,
+			pageSize: 100
 		}
 		getLabelList(data).then(res => {
+			console.log(res,"resss123124134");
 			labelList.value = res.rows;
 
 		})

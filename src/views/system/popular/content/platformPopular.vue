@@ -747,6 +747,7 @@
 		popularSelectLabelList(orgId).then(res => {
 			labelList.value = res.data;
 		})
+		
 	}
 	getList()
 	getLabelLists()
