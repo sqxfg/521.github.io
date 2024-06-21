@@ -32,9 +32,10 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
-				<el-button class="_btn" type="warning" plain v-hasPermi="['system:personArchives:batchPerfection']"  @click="improveArchives">批量完善档案信息</el-button>
-        <el-button class="_btn" type="warning" plain @click="importArchives">批量导出档案</el-button>
-        <el-button class="_btn" type="warning" plain @click="sendArchives('','1')">批量发送档案完善</el-button>
+				<el-button class="_btn" type="warning" plain v-hasPermi="['system:personArchives:batchPerfection']"
+					@click="improveArchives">批量完善档案信息</el-button>
+				<el-button class="_btn" type="warning" plain @click="importArchives">批量导出档案</el-button>
+				<el-button class="_btn" type="warning" plain @click="sendArchives('','1')">批量发送档案完善</el-button>
 			</el-col>
 
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
@@ -112,7 +113,7 @@
 		<importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
 			:downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle">
 		</importDialog>
-		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @open="open">
+		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @open="open" @close="closed"> 
 			<template #header>
 				<span class="_title">发送档案完善</span>
 			</template>
@@ -243,6 +244,9 @@
 			openPersonList() {
 				this.showPerson = !this.showPerson
 			},
+			closed() {
+				this.tableCheckedVal = []
+			},
 			open() {
 				this.$refs['formVal'].resetFields();
 				if (this.tableCheckedVal && this.tableCheckedVal.length > 0) {
@@ -294,9 +298,9 @@
 				str += d.getDate() + " ";
 				let data = {
 					visitorId: this.tableCheckedVal.join(","),
-          orgId: getStorage("orgId"),
-          userId: getStorage("userId"),
-          roleId: getStorage("roleId")
+					orgId: getStorage("orgId"),
+					userId: getStorage("userId"),
+					roleId: getStorage("roleId")
 				}
 				this.download("system/orgVisitor/export", {
 					...data
@@ -379,7 +383,7 @@
 				this.loading = true
 				this.queryParams.orgId = getStorage("orgId")
 				this.queryParams.userId = getStorage("userId")
-        this.queryParams.roleId = getStorage("roleId")
+				this.queryParams.roleId = getStorage("roleId")
 				getOrgVisitor(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total

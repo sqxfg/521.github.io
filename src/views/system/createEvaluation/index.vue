@@ -150,7 +150,7 @@
 				checkboxListPersonStr: [], //测评对象展示数组
 				orgTree: [],
 				checkVisitor: false,
-				taskGroup2:false,
+				taskGroup2: false,
 				typeNameList: "",
 				rules: {
 					contractPeriod: [{
@@ -194,22 +194,22 @@
 		},
 
 		methods: {
-			changeTaskGroup(e){
-				if(e=='2'){
-					this.formVal.taskType='1'
-					this.taskGroup2=true
-				}else{
-					this.taskGroup2=false
+			changeTaskGroup(e) {
+				if (e == '2') {
+					this.formVal.taskType = '1'
+					this.taskGroup2 = true
+				} else {
+					this.taskGroup2 = false
 				}
-				if(e=='1'){
-					let arr=[]
-					this.typeNameList.forEach(item=>{
-						if(item.increaseType=='0'){
+				if (e == '1') {
+					let arr = []
+					this.typeNameList.forEach(item => {
+						if (item.increaseType == '0') {
 							arr.push(item)
 						}
 					})
-					this.typeNameList=arr
-				}else{
+					this.typeNameList = arr
+				} else {
 					this.getTypeList()
 				}
 			},
@@ -265,7 +265,7 @@
 			},
 			// 创建测评
 			submitForm(formName) {
-				console.log(this.formVal.OrgIds,"this.formVal.OrgIds");
+				console.log(this.formVal.OrgIds, "this.formVal.OrgIds");
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
 						if (this.formVal.contractPeriod) {
@@ -305,9 +305,9 @@
 							this.formVal.strIds = []
 							this.formVal.visitorIds = []
 						}
-						if (this.formVal.isOpen == true ) {
+						if (this.formVal.isOpen == true) {
 							this.formVal.scaleIntroduce = '0'
-						}else{
+						} else {
 							this.formVal.scaleIntroduce = '1'
 						}
 
@@ -374,7 +374,7 @@
 							arr.push(item)
 						}
 					})
-					let arr2=[]
+					let arr2 = []
 					this.groupList.forEach(item => {
 						if (item.dictValue == '0') {
 							arr2.push(item)
@@ -382,21 +382,24 @@
 					})
 					if (getStorage(
 							'subordinateLimitation') == '1') {
-						this.groupList = arr
-					} else if(getStorage('touristTask')=='0'&&this.formVal.taskType == '0'){
-						this.groupList = arr2
-					}else {
+						if (getStorage('touristTask') == '1') {
+							this.groupList = arr2
+						} else {
+							this.groupList = arr
+						}
+
+					} else {
 						if (this.formVal.taskType == 0) {
 							this.groupList = arr
 						} else {
 							this.groupList = res.data
 						}
 					}
-				
-					
+
+
 				})
 			},
-			getTypeList(){
+			getTypeList() {
 				let data = {
 					typeKey: "org_members",
 					pageNum: 1,
@@ -405,10 +408,10 @@
 				}
 				getPersonneTypeList(data).then(res => {
 					this.typeNameList = res.rows
-				
+
 				})
 			}
-			
+
 
 
 		},
@@ -422,7 +425,7 @@
 				this.orgTree = res.data
 			})
 			this.formVal.taskType = this.$route.query.taskType
-			
+
 			this.getTask_group()
 			if (localStorage.getItem("formVal")) {
 				this.formVal = JSON.parse(localStorage.getItem("formVal"))
@@ -435,7 +438,7 @@
 				this.tableCheckedVal = JSON.parse(this.$route.query.tableCheckedVal)
 			}
 			this.getTypeList()
-			
+
 		},
 
 	}

@@ -70,7 +70,7 @@ const useUserStore = defineStore(
 						setStorage("userCount", res.userCount)
 						setStorage("visitorCount", res.visitorCount)
 						setStorage("orgNature", user.org.orgNature)
-						// 是否开启游客测评功能
+						// 是否开启游客测评功能 0开启 1关闭
 						setStorage("touristTask", user.org.touristTask)
 						setStorage("stage", stage)
 						// 功能权限

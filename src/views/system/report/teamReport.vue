@@ -300,7 +300,7 @@
 						<div class="articleContent">
 							<div class="articleTitle">{{p.title}}</div>
 							<div class="contentStyle">
-								{{p.text}}
+								{{p.intriduce}}
 							</div>
 
 						</div>
@@ -368,10 +368,10 @@
 				data.usePlatformAudio = userObj.usePlatformAudio
 				data.usePlatformVideo = userObj.usePlatformVideo
 				queryReportPopularScienceList(data).then(res => {
-					this.recommendList = res.data.recommendList
+					this.RecommendList = res.data.recommendList
 				})
 				reportMentalTrainingOrg(data).then(res => {
-					this.RecommendList = res.data.recommendList
+					this.recommendList = res.data.recommendList
 				})
 			},
 			getLabel(item, index) {
