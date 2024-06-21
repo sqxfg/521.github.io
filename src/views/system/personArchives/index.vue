@@ -33,21 +33,8 @@
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
 				<el-button class="_btn" type="warning" plain v-hasPermi="['system:personArchives:batchPerfection']"  @click="improveArchives">批量完善档案信息</el-button>
-			</el-col>
-			<el-col :span="1.5">
-				<el-dropdown size="small">
-					<el-button type="warning" plain>
-						更多操作<el-icon class="el-icon--right">
-							<arrow-down />
-						</el-icon>
-					</el-button>
-					<template #dropdown>
-						<el-dropdown-menu>
-							<el-dropdown-item @click="importArchives">批量导出档案</el-dropdown-item>
-							<el-dropdown-item @click="sendArchives('','1')">批量发送档案完善</el-dropdown-item>
-						</el-dropdown-menu>
-					</template>
-				</el-dropdown>
+        <el-button class="_btn" type="warning" plain @click="importArchives">批量导出档案</el-button>
+        <el-button class="_btn" type="warning" plain @click="sendArchives('','1')">批量发送档案完善</el-button>
 			</el-col>
 
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
@@ -306,7 +293,10 @@
 				str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
 				str += d.getDate() + " ";
 				let data = {
-					visitorId: this.tableCheckedVal.join(",")
+					visitorId: this.tableCheckedVal.join(","),
+          orgId: getStorage("orgId"),
+          userId: getStorage("userId"),
+          roleId: getStorage("roleId")
 				}
 				this.download("system/orgVisitor/export", {
 					...data

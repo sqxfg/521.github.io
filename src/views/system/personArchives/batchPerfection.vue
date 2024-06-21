@@ -87,10 +87,10 @@
 		getPersonneTypeAllList,
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
-	import {
-		getToken,
-		getTenantName
-	} from "@/utils/auth";
+  import {
+    getToken,
+    getTenantName, getStorage
+  } from "@/utils/auth";
 	import {
 		validateSelectRegular,
 		validateMultipleRegular
@@ -103,8 +103,8 @@
 				formVal: {
 					orgIds: "",
 					VisType: "",
-					visitorIds: "",
-					strIds: ""
+					visitorId: "",
+					strId: ""
 				},
 				valNum: "10",
 				failNum: "10",
@@ -181,14 +181,20 @@
 				// 0 下载模板 1下载失败数据
 				if (downType == 0) {
 					let data = {
-						visitorId: ""
+						visitorId: "",
+            orgId: getStorage("orgId"),
+            userId: getStorage("userId"),
+            roleId: getStorage("roleId")
 					}
 					this.download("system/orgVisitor/export", {
 						...data
 					}, `档案完善模板.xlsx`)
 				} else {
 					let data = {
-						visitorId: ""
+						visitorId: "",
+            orgId: getStorage("orgId"),
+            userId: getStorage("userId"),
+            roleId: getStorage("roleId")
 					}
 					this.download("system/orgVisitor/export", {
 						...data
