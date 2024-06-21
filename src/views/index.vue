@@ -188,10 +188,6 @@
 				let routers = usePermissionStore().routes
 				let found = routers.find(item => item.menuId === menuId);
 				if (found) {
-					// if ( menuId== getStorage("menuId")) {
-						
-					// 	return false
-					// }
 					let data = {
 						orgId: getStorage("orgId"),
 						roleId: getStorage("roleId"),
@@ -200,6 +196,10 @@
 					this.$router.push({
 						path: url,
 					});
+					if ( menuId== getStorage("menuId")) {
+						return false
+					}
+					
 					usePermissionStore().getRoutersParamFun(data)
 				} else {
 					this.$message({
