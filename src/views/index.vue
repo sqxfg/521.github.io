@@ -26,22 +26,28 @@
 					<div class="home_text">此人数只包含子管理员列表中的人员数量； 只包含本单位的人数不包含附属单位中的人员数量</div>
 				</div>
 			</div>
+				<router-link to="testTask/orgTesttask">
+					<div class="image_content">
+						<img src="../assets/images/bgImage/indexIocn1.png" style="width: 100%;height: 100%;" />
+					</div>
+				</router-link>
 			<div class="image_view_index">
-				<div class="image_content" @click="toRouter('0')">
-					<img src="../assets/images/bgImage/indexIocn1.png" style="width: 100%;height: 100%;" />
-				</div>
-				<div class="image_content" style=" margin-top: 40px;" @click="toRouter('1')">
-					<img src="../assets/images/bgImage/indexIocn2.png" style="width: 100%;height: 100%;" />
-				</div>
-				<div class="image_content" style="margin-top: 80px;" @click="toRouter('2')">
-					<img src="../assets/images/bgImage/indexIocn3.png" style="width: 100%;height: 100%;" />
-				</div>
-				<div class="image_content" style=" margin-top: 40px;" @click="toRouter('3')">
-					<img src="../assets/images/bgImage/indexIocn4.png" style="width: 100%;height: 100%;" />
-				</div>
-				<div class="image_content" @click="toRouter('4')">
-					<img src="../assets/images/bgImage/indexIocn5.png" style="width: 100%;height: 100%;" />
-				</div>
+				
+				<!-- 	<div class="image_content">
+						<img src="../assets/images/bgImage/indexIocn1.png" style="width: 100%;height: 100%;" />
+					</div>
+					<div class="image_content" style=" margin-top: 40px;" @click="toRouter('1')">
+						<img src="../assets/images/bgImage/indexIocn2.png" style="width: 100%;height: 100%;" />
+					</div>
+					<div class="image_content" style="margin-top: 80px;" @click="toRouter('2')">
+						<img src="../assets/images/bgImage/indexIocn3.png" style="width: 100%;height: 100%;" />
+					</div>
+					<div class="image_content" style=" margin-top: 40px;" @click="toRouter('3')">
+						<img src="../assets/images/bgImage/indexIocn4.png" style="width: 100%;height: 100%;" />
+					</div>
+					<div class="image_content" @click="toRouter('4')">
+						<img src="../assets/images/bgImage/indexIocn5.png" style="width: 100%;height: 100%;" />
+					</div> -->
 			</div>
 			<div class="task_list">
 				<div class="task_top">
@@ -175,6 +181,14 @@
 
 			},
 			toRouter(index) {
+				// let menuId = this.list[index].menuId
+				let data = {
+					orgId: getStorage("orgId"),
+					roleId: getStorage("roleId"),
+					menuId: "47af1701f58d442bbf8db1ba1eb1fdd6"
+				}
+				usePermissionStore().getRoutersParamFun(data)
+				return false
 				console.log(usePermissionStore().routes);
 				if (index == '4') {
 					this.$message({
