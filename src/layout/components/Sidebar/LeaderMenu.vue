@@ -212,7 +212,6 @@
 				roleId: getStorage("roleId"),
 				menuId: menuId
 			}
-			// usePermissionStore().getRoutersParamFun(data)
 			proxy.$router.push({
 				path: "/index",
 			});
@@ -220,6 +219,10 @@
 				proxy.$router.push({
 					path: url,
 				});
+				if ( menuId== getStorage("menuId")) {
+					return false
+				}
+				usePermissionStore().getRoutersParamFun(data)
 			}, 10)
 		} else {
 

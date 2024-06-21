@@ -199,7 +199,6 @@
 					if ( menuId== getStorage("menuId")) {
 						return false
 					}
-					
 					usePermissionStore().getRoutersParamFun(data)
 				} else {
 					this.$message({
