@@ -26,13 +26,13 @@
 					<div class="home_text">此人数只包含子管理员列表中的人员数量； 只包含本单位的人数不包含附属单位中的人员数量</div>
 				</div>
 			</div>
-				<router-link to="testTask/orgTesttask">
-					<div class="image_content">
-						<img src="../assets/images/bgImage/indexIocn1.png" style="width: 100%;height: 100%;" />
-					</div>
-				</router-link>
+			<router-link to="testTask/orgTesttask" @click="toRouter" >
+				<div class="image_content">
+					<img src="../assets/images/bgImage/indexIocn1.png" style="width: 100%;height: 100%;" />
+				</div>
+			</router-link>
 			<div class="image_view_index">
-				
+
 				<!-- 	<div class="image_content">
 						<img src="../assets/images/bgImage/indexIocn1.png" style="width: 100%;height: 100%;" />
 					</div>
