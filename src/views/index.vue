@@ -193,10 +193,10 @@
 						roleId: getStorage("roleId"),
 						menuId: menuId
 					}
-					this.$router.push({
-						path: url,
-					});
-						// usePermissionStore().getRoutersParamFun(data)
+					// this.$router.push({
+					// 	path: url,
+					// });
+					usePermissionStore().getRoutersParamFun(data)
 				} else {
 					this.$message({
 						message: "您暂未开通此权限！",
