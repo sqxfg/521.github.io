@@ -103,7 +103,7 @@
       <noSign></noSign>
     </el-drawer>
     <el-drawer title="新增预约" v-model="showMakeAppointment" @close="handleClose" size="550" modal-class="custom-drawer-modal">
-      <makeAppointmentBox :msgObj="msg" @closeAppoint="closeAppointBox"></makeAppointmentBox>
+      <makeAppointmentBox :msgObj="msg" @closeAppoint="closeAppointBox" ref="appointBoxRef"></makeAppointmentBox>
     </el-drawer>
     <!-- <el-drawer title="预约详情" v-model="appointDetail" @close="handleClose" size="calc( 100% - 150px )" modal-class="custom-drawer-modal">
       <appointmentDetailsBox @closeDetail="closeAppointDetail" :detailMsg="details"></appointmentDetailsBox>
@@ -154,6 +154,7 @@ const query = ref({
 const msg = ref({})
 const details = ref({})
 const nosign = ref(false)
+const appointBoxRef = ref(null)
 const showMakeAppointment = ref(false)
 const appointDetail = ref(false)
 // 取消参数
@@ -242,6 +243,7 @@ const handleCloseSign = () => {
   getList(0)
 }
 const handleClose = () => {
+  appointBoxRef.value.clearData()
   getList(0)
 }
 const router = useRouter()
@@ -276,6 +278,7 @@ function makeAppointment(data){
 }
 const closeAppointBox = () => {
   showMakeAppointment.value = false
+  appointBoxRef.value.clearData()
   getList(0)
 }
 function appointmentDetails(data){

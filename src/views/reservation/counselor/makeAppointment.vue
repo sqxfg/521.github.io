@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-09 10:45:59
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-09 11:25:38
+ * @LastEditTime: 2024-06-24 15:58:12
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\components\makeAppointment.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -82,10 +82,8 @@ import { ref,onMounted,computed  ,watch,defineProps,defineEmits} from 'vue'
 import { useRouter ,useRoute} from 'vue-router'
 import { getVisitorList ,getDictDataList,appointments} from '@/api/reservation/counselor.js'
 import {
-    validateDimension,
 	validateInputRegular,
-	validateMultipleRegular,
-    validateTime
+	validateMultipleRegular
 } from "@/utils/reg.js"
 const {proxy} =getCurrentInstance()
 
@@ -129,6 +127,10 @@ onMounted(() => {
     appoint.value.appointmentDate = props.msgObj.date
     appoint.value.counselorId = props.msgObj.counselorId
     appoint.value.modelDetailId = props.msgObj.id
+    appoint.value.appointmentDate = ''
+          appoint.value.counselorId = ''
+          appoint.value.modelDetailId = ''
+          appoint.value.counselingDimensionId = ''
   // }
   getVistors()
   getDictList()
@@ -215,7 +217,7 @@ const cancle = () => {
   clearName()
   name.value = ''
   selectName.value = ''
-  emit('closeAppoint');
+  // emit('closeAppoint');
   showDia.value = false
   
 }
@@ -226,7 +228,9 @@ const makeSure = () => {
   selectName1.value = selectName.value
   showDia.value = false
 }
-
+const clearData = () => {
+  formRef.value.resetFields();  
+}
 // 新增预约
 const submitForm = () => {
   formRef.value.validate((valid) => {
@@ -246,6 +250,7 @@ const submitForm = () => {
       appointments(appoint.value).then(res => {
         if(res.code == 200){
           proxy.$modal.msgSuccess("预约成功！")
+          formRef.value.resetFields();  
           emit('closeAppoint');
           // router.back()
         }else{
@@ -273,6 +278,7 @@ const resetForm = () => {
   counselingDimension:[],//
   }
   formRef.value.clearValidate()
+  emit('closeAppoint');
   cancle()
   // searchName.value =  ''
   // showDia.value = false
@@ -286,6 +292,9 @@ const resetForm = () => {
 //   showDia.value = false
 //   router.back()
 // }
+defineExpose({  
+  clearData  
+}); 
 </script>
 
 <style lang="scss" scoped>
