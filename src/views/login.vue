@@ -84,7 +84,6 @@
 				<el-image :src="imageUrl" fit="contain"></el-image>
 			</div>
 			<div class="tip-div" style="user-select: none">
-				<div class="tip-title">关于心理生态云平台的介绍</div>
 				<div class="tip-content">
 					心理生态云平台始终坚持走在行业的最前沿，做最实用普惠的践行者;<br />始终坚持四位一体的心理工作体系，让心理工作变的更加容易!
 				</div>
@@ -467,7 +466,7 @@
 				/* 	position: absolute;
 				bottom: 6vh; */
 				width: 100%;
-
+				margin-top: 20px;
 				.tip-title {
 					font-size: 24px;
 					color: #fff;
