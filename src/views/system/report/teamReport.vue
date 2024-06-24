@@ -485,8 +485,6 @@
 
 
 						})
-
-
 						let factorArr = [];
 						let FactorStatisticalAnalysis = []; //非预警量表的因子统计分析
 						let scoreArr = []
@@ -641,7 +639,7 @@
 							superiorArr.push(arr)
 						})
 						let FactorStatisticalAnalysisArr = []
-						if (item.iswarning == '1') {
+						if (item.iswarning == '1'&&superiorArr.length>0) {
 							superiorArr[0].forEach((pp, index) => {
 								let obj = {}
 								obj.superior = pp
@@ -657,7 +655,6 @@
 								FactorStatisticalAnalysisArr.push(obj)
 							})
 						}
-						console.log(FactorStatisticalAnalysisArr, "FactorStatisticalAnalysis");
 						item.FactorStatisticalAnalysis = FactorStatisticalAnalysisArr ?
 							FactorStatisticalAnalysisArr : [];
 
