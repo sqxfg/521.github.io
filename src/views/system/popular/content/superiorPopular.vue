@@ -89,7 +89,7 @@
 					</div>
 					<div class="custom-btn-more-div">
 						<el-button type='primary' link v-hasPermi="['popular:content:setShelf']"
-							v-if="scope.row.status=='1'" @click="handleDisabled(scope.row)">禁用</el-button>
+							v-if="scope.row.enable=='0'" @click="handleDisabled(scope.row)">禁用</el-button>
 						<el-button type='primary' link v-hasPermi="['popular:content:cancelShelf']" v-else
 							@click="handleEnable(scope.row)">启用</el-button>
 					</div>
@@ -120,7 +120,9 @@
 		popularSelectLabelList,
 		popularOffShelf,
 		popularCancelTop,
-		popularSetTop
+		popularSetTop,
+		popularEnable,
+		popularDisabled
 	} from "@/api/system/popularScience"
 	import popularInfo from "./popularInfo.vue"
 	import {
@@ -228,11 +230,25 @@
 	}
 	//禁用
 	const handleDisabled = (e) => {
-
+		let rowId = e.id
+		let orgId = getStorage('orgId')
+		proxy.$modal.confirm('确认禁用此科普？').then(function() {
+			return popularDisabled(rowId, orgId)
+		}).then(() => {
+			getList();
+			proxy.$modal.msgSuccess("操作成功");
+		}).catch(() => {});
 	}
 	//启用
 	const handleEnable = (e) => {
-
+		let rowId = e.id
+		let orgId = getStorage('orgId')
+		proxy.$modal.confirm('确认启用此科普？').then(function() {
+			return popularEnable(rowId, orgId)
+		}).then(() => {
+			getList();
+			proxy.$modal.msgSuccess("操作成功");
+		}).catch(() => {});
 	}
 	//取消-置顶
 	const handleCancelTop = (e) => {
@@ -290,8 +306,8 @@
 		open.value = false;
 	}
 	const getList = () => {
-		queryParams.value.orgNature= getStorage("orgNature")
-		queryParams.value.stage=getStorage("stage")
+		queryParams.value.orgNature = getStorage("orgNature")
+		queryParams.value.stage = getStorage("stage")
 		getPopularList(queryParams.value).then(res => {
 			tableList.value = res.rows
 			total.value = res.total
