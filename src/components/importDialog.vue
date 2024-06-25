@@ -4,7 +4,7 @@
 	    <template #default>
 			<div class="tipsTitle">导入说明：</div>
 			<p class="tipsText">1.先下载模板文档</p>
-      <el-button type="primary" plain @click="downLoadTemplate" :loading="loading">下载模板</el-button>
+      <el-button type="primary" plain @click="downLoadFun" :loading="loading">下载模板</el-button>
 
 			<p class="tipsText">2.基于模版文档填入数据，并选择编辑后的文档</p>
 			<el-upload
@@ -57,12 +57,8 @@ const {proxy} =getCurrentInstance()
 		proxy.download(downLoadUrl.value, {
 		}, `${BtnText.value}-${new Date().getTime()}.xlsx`)
 		loading.value=false;
+
 	}
-  const downLoadTemplate=()=>{
-    loading.value=true;
-    proxy.download("system/structure/downloadTemplate/1", {}, `组织机构导入用模版-${new Date().getTime()}.xlsx`)
-    loading.value=false;
-  }
 	const importFun=()=>{
 		 proxy.$refs["uploadRef"].submit();
 	}
