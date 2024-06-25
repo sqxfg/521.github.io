@@ -241,7 +241,6 @@
 					this.detail = JSON.parse(res.rows[0].inspectContent).taskInspect
 					this.orgTesttaskList = this.detail.orgTesttaskList
 					this.inspectGroupList = this.detail.inspectGroupList
-					console.log(this.inspectGroupList, "？？");
 					let arr = ["样本数", "平均值", "标准差", "方差", "a显著性水平", "F值", "P值(F,双尾)", "t值", "p值(T,双尾)", "拒绝零假设"]
 					this.inspectGroupList.forEach((item, idx) => {
 						console.log(item.inspectSampleBasicsList,"item.inspectSampleBasicsList");
@@ -275,10 +274,9 @@
 							} else if (index == 9) {
 								dataObj.val1 = item.inspectSampleBasicsList[0]['hypothesis']
 							}
-
 							dataVal.push(dataObj)
+							let factorObj = {}
 							item.inspectSampleFactorList.forEach((ITEM, INDEX) => {
-								let factorObj = {}
 								factorObj.leftName = pp
 								factorObj.factorName = ITEM.factorName
 								if (index == 0) {
@@ -310,17 +308,14 @@
 								} else if (index == 9) {
 									factorObj.val1 = ITEM['hypothesis']
 								}
-								factorVal.push(factorObj)
-
 							})
-
+							factorVal.push(factorObj)
 						})
 						item.dataVal = dataVal
-						console.log(dataVal, "？？");
 						item.factorVal = []
 						item.factorVal.push(factorVal)
 					})
-
+					console.log(this.inspectGroupList, "inspectGroupList");
 					this.inspectName = res.rows[0].inspectName
 					this.sampleNum = this.detail.sampleNum
 				})

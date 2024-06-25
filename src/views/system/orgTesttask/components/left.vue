@@ -33,7 +33,7 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5" v-hasPermi="['testtask:testtask:add']">
-				<el-button class="_btn" plain type="primary" @click="addUser('')"  >创建测评数据</el-button>
+				<el-button class="_btn" plain type="primary" @click="addUser('')">创建测评数据</el-button>
 			</el-col>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
@@ -97,7 +97,7 @@
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
 						<text v-hasPermi="['system:reportDetail:index']">
-							<el-button size="small" type="primary"   link @click="goReportDetail(scope.row)">
+							<el-button size="small" type="primary" link @click="goReportDetail(scope.row)">
 								报告明细
 							</el-button>
 						</text>
@@ -110,11 +110,12 @@
 									<el-dropdown-item @click="testDetail(scope.row)">测评信息
 									</el-dropdown-item>
 									<div v-hasPermi="['system:orgTesttask:components:TCheckAnalysis']">
-										<el-dropdown-item  v-if="scope.row.visType!='18'&&(scope.row.taskStatus==2||scope.row.taskStatus==4)"
+										<el-dropdown-item
+											v-if="scope.row.visType!='18'&&(scope.row.taskStatus==2||scope.row.taskStatus==4)"
 											@click="testAnalyse(scope.row)">测评分析
 										</el-dropdown-item>
 									</div>
-									
+
 									<el-dropdown-item v-if="scope.row.taskStatus!=3&&scope.row.taskStatus!=4"
 										@click="NoUse(scope.row)"> 停用</el-dropdown-item>
 									<el-dropdown-item v-else @click="delect(scope.row)">删除
@@ -134,10 +135,10 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail"  ref="checkDetail" :taskId="taskId">
+		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :taskId="taskId">
 		</checkDetail>
-		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow" :typeNameList="typeNameList"
-			ref="EvaluationInformation" >
+		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow"
+			:typeNameList="typeNameList" ref="EvaluationInformation">
 		</EvaluationInformation>
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
@@ -292,25 +293,25 @@
 					path: "reportDetail",
 					query: {
 						taskId: row.taskId,
-						repairState:row.repairState
+						repairState: row.repairState
 					}
 				});
 			},
 			goDetail(row) {
 				// 18代表游客测评
-				if(row.visType=='18'){
+				if (row.visType == '18') {
 					this.$router.push({
 						path: "teamReport",
 						query: {
 							taskId: row.taskId,
 						}
 					});
-				}else{
+				} else {
 					this.taskId = row.taskId
 					this.checkDetail = true
 				}
-			
-				
+
+
 			},
 			NoUse(val) {
 				this.dialogVisible = true
@@ -362,12 +363,12 @@
 						}, 800)
 					})
 				})
-				
+
 			},
 		},
 		mounted() {
 			this.getList()
-			
+
 
 		}
 	};
