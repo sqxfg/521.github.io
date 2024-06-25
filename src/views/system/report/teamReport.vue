@@ -183,7 +183,8 @@
 							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
 							:span-method="objectSpanMethod()">
 							<!--  -->
-							<!-- <el-table-column prop="factorName" label="" show-overflow-tooltip /> -->
+							<!-- <el-table-column prop="factorName" label="因子名称" show-overflow-tooltip /> -->
+								
 							<el-table-column prop="strName" :label="getLabel(pp)" show-overflow-tooltip />
 							<el-table-column prop="header" label="" show-overflow-tooltip />
 							<el-table-column prop="factorRegular" label="正常" show-overflow-tooltip />
@@ -408,9 +409,14 @@
 					// 第一列的合并逻辑
 					if (columnIndex === 0) {
 						if (rowIndex % 2 === 0) {
-							// 第一行的第一列单元格占据所有行  length ?
 							return {
 								rowspan: 2,
+								colspan: 1
+							};
+						}
+						if(rowIndex===0){
+							return {
+								rowspan: 0,
 								colspan: 1
 							};
 						}
@@ -439,12 +445,12 @@
 				getWebGroupData(data).then(res => {
 					this.scaleData = res.scaleData
 					// 推荐
-					let scaleIdsArr=[]
+					let scaleIdsArr = []
 					this.scaleData.forEach(item => {
 						scaleIdsArr.push(item.scaleId)
 					})
 					this.scaleId = this.$route.query.scaleId
-					let scaleIdVal=this.scaleId?this.scaleId:scaleIdsArr.join(",")
+					let scaleIdVal = this.scaleId ? this.scaleId : scaleIdsArr.join(",")
 					this.getPopularScienceList(scaleIdVal)
 					// 推荐
 					this.scaleData.forEach(item => {
@@ -559,7 +565,8 @@
 									proportionObj.factorNum = ppp.factorNumProportion ==
 										'NaN' ? '0' + "%" : ppp.factorNumProportion + "%"
 
-
+									arr.push(proportionObj)
+									arr.push(allObj)
 									if (pppp) {
 										wholeTopObj.factorName = pppp.factorName
 										wholeBottomObj.factorName = pppp.factorName
@@ -596,9 +603,7 @@
 										arr.push(wholeTopObj)
 										arr.push(wholeBottomObj)
 									}
-
-									arr.push(allObj)
-									arr.push(proportionObj)
+									
 									/* ********************非预警量表 因子分析的数据处理 */
 									if (item.iswarning == '1') {
 										let ppp = p.factorStatisticsList[0]
@@ -639,7 +644,7 @@
 							superiorArr.push(arr)
 						})
 						let FactorStatisticalAnalysisArr = []
-						if (item.iswarning == '1'&&superiorArr.length>0) {
+						if (item.iswarning == '1' && superiorArr.length > 0) {
 							superiorArr[0].forEach((pp, index) => {
 								let obj = {}
 								obj.superior = pp

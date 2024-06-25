@@ -222,7 +222,7 @@ export function validateCounselorIntroduce(rule, value, callback) {
 
 //手机号
 export function validateTelNum(rule, value, callback) {
-    let reg = /^[1][3,4,5,6.7,8,9][0-9]{9}$/
+    let reg = /^[1][3,4,5,6,7,8,9][0-9]{9}$/
     if (rule.required) {
         if (value.length != 11) {
             callback(new Error('请输入规范的手机号'));

@@ -110,7 +110,7 @@
 									<el-dropdown-item @click="testDetail(scope.row)">测评信息
 									</el-dropdown-item>
 									<div v-hasPermi="['system:orgTesttask:components:TCheckAnalysis']">
-										<el-dropdown-item  v-if="scope.row.taskStatus==2||scope.row.taskStatus==4"
+										<el-dropdown-item  v-if="scope.row.visType!='18'&&(scope.row.taskStatus==2||scope.row.taskStatus==4)"
 											@click="testAnalyse(scope.row)">测评分析
 										</el-dropdown-item>
 									</div>
