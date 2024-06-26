@@ -38,6 +38,10 @@
 			<el-col :span="1.5">
 				<el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
 					@click="addUser('', '0')">添加人员</el-button>
+        <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
+          @click="importVal(1)">数据导入</el-button>
+        <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
+          @click="importVal(0)">数据导出</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-dropdown size="small">
@@ -48,8 +52,6 @@
 					</el-button>
 					<template #dropdown>
 						<el-dropdown-menu>
-							<el-dropdown-item @click="importVal(1)">数据导入</el-dropdown-item>
-							<el-dropdown-item @click="importVal(0)">数据导出</el-dropdown-item>
 							<el-dropdown-item @click="delect('', true)">批量删除</el-dropdown-item>
 							<el-dropdown-item>批量人员转移</el-dropdown-item>
 							<el-dropdown-item @click="NoUse('', true)">批量停用</el-dropdown-item>
@@ -218,9 +220,9 @@
 						Tenantname: getTenantName(),
 					},
 					// 上传的地址
-					url: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData",
+					url: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData/" + getStorage("orgId"),
 				},
-				actionUrl: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData",
+				actionUrl: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData/" + getStorage("orgId"),
 				downLoadUrl: "system/orgVisitor/importTemplate", //模板下载地址
 			};
 		},
