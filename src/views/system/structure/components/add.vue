@@ -290,10 +290,10 @@ export default {
       data2.pageSize=1000
       getListUser(data2).then(res => {
         this.userList = res.rows;
-      })
 
-      this.getArchitecture();
-      this.getRow(this.row);
+        this.getArchitecture();
+        this.getRow(this.row);
+      })
     },
     beforeClose() {
       if (this.type == "3") {
