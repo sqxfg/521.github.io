@@ -245,9 +245,10 @@
 				this.showPerson = !this.showPerson
 			},
 			closed() {
-				this.tableCheckedVal = []
+				// this.tableCheckedVal = []
 			},
 			open() {
+				this.personList=[]
 				this.$refs['formVal'].resetFields();
 				if (this.tableCheckedVal && this.tableCheckedVal.length > 0) {
 					this.tableCheckedVal.forEach(item => {

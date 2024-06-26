@@ -74,6 +74,8 @@
 						let arr=this.formVal.fieldIds.split("#")
 						arr=arr.filter(item=>item != "")
 						this.formVal.FieldIds=arr
+					}else{
+						this.formVal.fieldIds=[]
 					}
 				})
 			},

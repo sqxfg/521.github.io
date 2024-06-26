@@ -19,7 +19,7 @@
 				<el-button class="_btn" plain type="primary" @click="exportList">导出选项统计</el-button>
 			</el-col>
 			
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+			<!-- <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar> -->
 		</el-row>
 		<div style="display: flex;">
 			<div class="_table" style="width: 100%;">
@@ -36,9 +36,13 @@
 					<el-table-column prop="testNum" label="参与人数" show-overflow-tooltip />
 					<el-table-column label="操作" width="150">
 						<template #default="scope">
-							<el-button size="small" type="primary" v-hasPermi="['system:report:teamReport']"  link @click="lookReport('1',scope.row)">
-								报告详情
-							</el-button>
+							<div v-hasPermi="['system:report:teamReport']">
+								<!--  v-if="scope.row.reportStatus=='1'" -->
+								<el-button size="small" type="primary" v-if="scope.row.endNum!='0'"   link @click="lookReport('1',scope.row)">
+									报告详情
+								</el-button>
+							</div>
+							
 						</template>
 					</el-table-column>
 				</el-table>
@@ -115,7 +119,7 @@
 						query: {
 							taskId: this.tableData[0].taskId,
 							taskName: this.tableData[0].taskName,
-							scaleId: this.tableData[0].scaleId
+							strId:this.tableData[0].strId
 						}
 					})
 				} else {
@@ -124,7 +128,8 @@
 						query: {
 							taskId: row.taskId,
 							taskName: row.taskName,
-							scaleId: row.scaleId
+							scaleId: row.scaleId,
+							strId:row.strId
 						}
 					})
 				}

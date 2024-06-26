@@ -323,9 +323,9 @@
 					</div>
 				</div>
 			</div>
-			<div class="intriduce border remarks">
+			<!-- <div class="intriduce border remarks">
 				<div class="topIcon">备注</div>
-			</div>
+			</div> -->
 		</div>
 	</div>
 
@@ -353,7 +353,8 @@
 				factorDate: [],
 				taskName: "",
 				recommendList: [],
-				RecommendList: []
+				RecommendList: [],
+				strId:""
 			}
 		},
 
@@ -438,9 +439,11 @@
 			getReport() {
 				this.taskId = this.$route.query.taskId
 				this.taskName = this.$route.query.taskName
+				this.strId = this.$route.query.strId
 				let data = {
 					taskId: this.taskId,
 					tenantName: getTenantName(),
+					strId:this.strId
 				}
 				getWebGroupData(data).then(res => {
 					this.scaleData = res.scaleData
