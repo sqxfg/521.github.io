@@ -45,6 +45,15 @@ router.beforeEach((to, from, next) => {
 					let currentRoleId ="";
 					if(getStorage("currentRoleId") ){
 						currentRoleId=getStorage("currentRoleId")
+						// if(res.orgList && res.orgList.length){
+						// 	res.orgList.forEach(item=>{
+						// 		item.roles.forEach(pp=>{
+						// 			if(pp.roleId==getStorage("currentRoleId")){
+						// 				currentRoleId=getStorage("currentRoleId")
+						// 			}
+						// 		})
+						// 	})
+						// }
 					}else{
 						if (res.orgList && res.orgList.length) {
 							currentRoleId = res.orgList[0].roles[0].roleId

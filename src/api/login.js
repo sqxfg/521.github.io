@@ -1,4 +1,12 @@
 import request from '@/utils/request'
+// 选择角色改变token
+export function changeToken(data) {
+  return request({
+    url: '/auth/changeToken',
+    method: 'post',
+    data: data
+  })
+}
 
 // 登录方法
 export function login(username, phonenumber,password, code, uuid) {

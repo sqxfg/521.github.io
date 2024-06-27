@@ -208,6 +208,7 @@
 						}, 800)
 					})
 				} else {
+					this.queryParams.persionType="0"
 					getTemplateList(this.queryParams).then(res => {
 						this.tableData = res.rows
 						this.total = res.total
