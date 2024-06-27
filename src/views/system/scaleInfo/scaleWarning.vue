@@ -218,7 +218,23 @@
 	}
 	/* 提交事件 */
 	function submitForm(){
-		addForm.value.scaleid=props.rowId;
+		addForm.value.scaleid=props.rowId; 
+		if (addForm.value.fascoperegular !== null && addForm.value.fascoperegular !== undefined) {
+			addForm.value.fascoperegular = encodeURIComponent(addForm.value.fascoperegular);
+		}
+		if (addForm.value.fascopeyellow !== null && addForm.value.fascopeyellow !== undefined) {
+			addForm.value.fascopeyellow = encodeURIComponent(addForm.value.fascopeyellow);
+		}
+		if (addForm.value.fascopeorange !== null && addForm.value.fascopeorange !== undefined) {
+			addForm.value.fascopeorange = encodeURIComponent(addForm.value.fascopeorange);
+		}
+		if (addForm.value.fascopered !== null && addForm.value.fascopered !== undefined) {
+			addForm.value.fascopered = encodeURIComponent(addForm.value.fascopered);
+		}
+		if (addForm.value.redtime !== null && addForm.value.redtime !== undefined) {
+			addForm.value.redtime = encodeURIComponent(addForm.value.redtime);
+		}
+			
 		proxy.$refs['formRef'].validate(valid=>{
 			if(valid){
 				if(addForm.value.id){
