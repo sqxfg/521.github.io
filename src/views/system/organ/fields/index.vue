@@ -1,7 +1,7 @@
 <template>
 	<div class="app-container">
 		<el-form :model="queryParams" ref="queryForm" :inline="true" label-width="68px" @submit.native.prevent>
-			<el-form-item prop="name">
+			<el-form-item prop="add_name">
 				<el-input v-model="queryParams.name" placeholder="请输入标签名称" clearable @clear="handleClear"
 					style="width: 200px;" @keyup.enter="searchFun" />
 			</el-form-item>
@@ -49,22 +49,22 @@
 		<el-drawer :title="title" v-model="open" size="500px" @close="handleClose" @open="openDrawer"
 			modal-class="custom-drawer-modal">
 			<el-form ref="formAdd" :model="addform" label-width="80px" :rules="rules">
-				<el-form-item label="字段名称:" label-width="90" prop="name" required>
-					<el-input v-model="addform.name" placeholder="请输入字段名称" />
+				<el-form-item label="字段名称:" label-width="90" prop="add_name" required>
+					<el-input v-model="addform.add_name" placeholder="请输入字段名称" />
 				</el-form-item>
-				<el-form-item label="引用控件:" label-width="90" required prop="TYPES">
-					<el-select v-model="addform.TYPES" style="width: 100%;" @change="selectChange">
+				<el-form-item label="引用控件:" label-width="90" required prop="add_types">
+					<el-select v-model="addform.add_types" style="width: 100%;" @change="selectChange">
 						<el-option v-for="dict in control_type" :key="dict.value" :value="dict.value"
 							:label="dict.label">{{ dict.label }}</el-option>
 					</el-select>
 				</el-form-item>
-				<el-form-item label="提示说明:" label-width="90" prop="reminder">
-					<el-input v-model="addform.reminder" placeholder="请输入字段名称" />
+				<el-form-item label="提示说明:" label-width="90" prop="add_reminder">
+					<el-input v-model="addform.add_reminder" placeholder="请输入字段名称" />
 				</el-form-item>
-				<el-form-item label="对应字段名:" label-width="90" prop="labelName" v-hasPermi="['system:fields:showInput']">
-					<el-input v-model="addform.labelName" placeholder="请输入字段名称" />
+				<el-form-item label="对应字段名:" label-width="90" prop="add_labelName" v-hasPermi="['system:fields:showInput']">
+					<el-input v-model="addform.add_labelName" placeholder="请输入字段名称" />
 				</el-form-item>
-				<div v-if="addform.TYPES=='radio'||addform.TYPES=='checkbox'">
+				<div v-if="addform.add_types=='radio'||addform.add_types=='checkbox'">
 					<el-form-item v-for="(item,index) in optionArr" label="选择项:" label-width="90" prop="content">
 						<el-input style="width:calc(100% - 50px);" v-model="item.content"
 							:placeholder="'请输入选项'+(index+1)" />
@@ -75,29 +75,29 @@
 					</div>
 
 				</div>
-				<div v-show="addform.TYPES=='date'">
+				<div v-show="addform.add_types=='date'">
 					<el-form-item label="实例展示:" label-width="90">
 						<el-date-picker type="date" placeholder="Pick a day" />
 					</el-form-item>
 				</div>
-				<div v-show="addform.TYPES=='daterange'">
+				<div v-show="addform.add_types=='daterange'">
 					<el-form-item label="实例展示:" label-width="90">
 						<el-date-picker v-model="value1" type="daterange" range-separator="To" start-placeholder="开始时间"
 							end-placeholder="结束时间" placeholder="Pick a day" />
 					</el-form-item>
 				</div>
-				<div v-show="addform.TYPES=='datetime'">
+				<div v-show="addform.add_types=='datetime'">
 					<el-form-item label="实例展示:" label-width="90">
 						<el-date-picker v-model="value2" type="datetime" placeholder="Pick a day" />
 					</el-form-item>
 				</div>
-				<div v-show="addform.TYPES=='datetimerange'">
+				<div v-show="addform.add_types=='datetimerange'">
 					<el-form-item label="实例展示:" label-width="90">
 						<el-date-picker v-model="value3" range-separator="To" start-placeholder="开始时间"
 							end-placeholder="结束时间" type="datetimerange" placeholder="Pick a day" />
 					</el-form-item>
 				</div>
-				<el-form-item label="是否必填:" label-width="90" prop="required">
+				<el-form-item label="是否必填:" label-width="90" prop="add_required">
 					<el-switch v-model="required" @change="switchChange" active-text="是" inactive-text="否" />
 				</el-form-item>
 			</el-form>
@@ -140,7 +140,7 @@
 		hostId: getStorage("orgId"),
 		pageNum: 1,
 		pageSize: 10,
-		name: undefined,
+		add_name: undefined,
 		enter: 1
 	})
 	const value0 = ref('')
@@ -158,20 +158,19 @@
 	const required = ref(false)
 	const rowId = ref('')
 	const addform = ref({
-		name: undefined,
-		types: undefined,
-		TYPES: undefined,
-		reminder: undefined,
-		labelName: undefined,
-		required: undefined
+		add_name: undefined,
+		add_types: undefined,
+		add_reminder: undefined,
+		add_labelName: undefined,
+		add_required: undefined
 	})
 	const rules = {
-		name: [{
+		add_name: [{
 			required: true,
 			message: "字段名称不能为空",
 			trigger: "blur"
 		}],
-		TYPES: [{
+		add_types: [{
 			required: true,
 			message: "引用控件不能为空",
 			trigger: "blur"
@@ -182,8 +181,14 @@
 		rowId.value = e.id;
 		open.value = true
 		title.value = "修改字段"
-		addform.value = e;
-		addform.value.TYPES = e.types;
+		addform.value.add_name =e.name
+		addform.value.add_types=e.types
+		addform.value.add_reminder=e.reminder
+		addform.value.add_labelName= e.labelName
+		addform.value.add_required= e.required
+		required.value= e.required=='0'?true:false
+		console.log(addform.value,"addform.value");
+		addform.value.id= e.id
 		optionArr.value = []
 		let arr = []
 		if (e.content) {
@@ -220,7 +225,7 @@
 		open.value = true;
 	}
 	const switchChange = (val) => {
-		addform.value.required = val ? "0" : "1";
+		addform.value.add_required = val ? "0" : "1";
 	}
 	const handleClear = () => {
 		proxy.resetForm("queryForm");
@@ -233,15 +238,12 @@
 			if (valid) {
 				const optionStr = ref('')
 				let arr = []
-				addform.value.hostId = getStorage("orgId")
-				addform.value.types = addform.value.TYPES
 				if (selectVal.value == "radio" || selectVal.value == "checkbox") {
 					if (optionArr.value.length < 1) {
 						proxy.$modal.msgError("选择项至少一条！")
 						return false
 					} else {
 						optionArr.value.forEach((item, index) => {
-
 							arr.push(item.content)
 						})
 					}
@@ -253,14 +255,25 @@
 				}
 				optionStr.value = arr.join("#")
 				addform.value.content = optionStr.value
+				console.log(addform.value,"addform.value");
+				let data={
+					name:addform.value.add_name,
+					types:addform.value.add_types,
+					reminder:addform.value.add_reminder,
+					labelName:addform.value.add_labelName,
+					content:optionStr.value,
+					required:addform.value.add_required,
+					hostId:getStorage("orgId"),
+					id:addform.value.id
+				}
 				if (rowId.value) {
-					updateFields(addform.value).then(res => {
+					updateFields(data).then(res => {
 						proxy.$modal.msgSuccess("修改成功");
 						open.value = false;
 						getList()
 					})
 				} else {
-					addFields(addform.value).then(res => {
+					addFields(data).then(res => {
 						proxy.$modal.msgSuccess("新增成功");
 						open.value = false;
 						getList()
@@ -282,7 +295,7 @@
 
 			let optionStr = []
 			let arr = []
-			if (addform.value.TYPES == "radio" || addform.value.TYPES == "checkbox") {
+			if (addform.value.add_types == "radio" || addform.value.add_types == "checkbox") {
 				if (optionArr.value.length < 1) {
 					proxy.$modal.msgError("选择项至少一条！")
 				} else {
@@ -296,7 +309,7 @@
 			}
 			optionStr.value = arr.join("#")
 			addform.value.content = optionStr.value
-			selectVal.value = addform.value.TYPES
+			selectVal.value = addform.value.add_types
 		}
 
 	}
@@ -322,14 +335,14 @@
 
 	function reset() {
 		addform.value = {
-			name: undefined,
-			types: undefined,
-			TYPES: undefined,
-			reminder: undefined,
-			labelName: undefined,
-			required: undefined
+			add_name: undefined,
+			add_types: undefined,
+			add_reminder: undefined,
+			add_labelName: undefined,
+			add_required: undefined
 		};
 		rowId.value = '';
+		required.value=false
 		optionArr.value = []
 		proxy.resetForm("formAdd");
 	};

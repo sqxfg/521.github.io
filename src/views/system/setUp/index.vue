@@ -102,6 +102,7 @@
 					})
 					this.typeNameArr = arr
 				})
+				data.persionType="0"
 				getTemplateList(data).then(res => {
 					let tableData = res.rows
 					let arr = []

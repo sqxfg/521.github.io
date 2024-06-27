@@ -21,7 +21,7 @@
 				<div style="width: 250px;">
 					<el-date-picker v-model="formVal.contractPeriod" :disabled-date="disabledDate" type="datetimerange"
 						range-separator="~" start-placeholder="开始时间" end-placeholder="结束时间"
-						value-format="YYYY-MM-DD HH:mm:ss" />
+						value-format="YYYY-MM-DD HH:mm:ss"  :default-time="defaultTime"/>
 				</div>
 			</el-form-item>
 			<el-form-item prop="supplement " label="补充信息 : ">
@@ -152,6 +152,7 @@
 				checkVisitor: false,
 				taskGroup2: false,
 				typeNameList: "",
+				defaultTime:[new Date(0,0,0,0,0,0), new Date(0,0,0,23,59,59)],
 				rules: {
 					contractPeriod: [{
 						required: true,
