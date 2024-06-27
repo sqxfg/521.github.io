@@ -448,8 +448,17 @@ const makeModel = type => {
                 return
             }
             
+        }else if(data.value.startdateAm == data.value.enddateAm){
+            if(data.value.modelScenario == 0){
+                proxy.$modal.msgError("上班时间和下班时间不能相同！")
+                return
+            }else{
+                proxy.$modal.msgError("开始时间和结束时间不能相同！")
+                return
+            }
         }
-        amForm.value.validate(async(valid) => {
+
+        amForm.value.validate((valid) => {
             if(valid){
                 loadAm.value = true
                 modelData.value.startTime = data.value.startdateAm,
@@ -457,7 +466,8 @@ const makeModel = type => {
                 data.value.modelScenario == 0 ? modelData.value.reservationNum = 1 :  modelData.value.reservationNum = data.value.roomReservationNumAm
                 modelData.value.workInterval = data.value.periodAm
                 modelData.value.breakTime = data.value.resttimeAm
-                amTable.value = await getModel(modelData.value)
+                getModel(modelData.value,'am')
+                console.log(amTable.value,470)
                 setTimeout(() => {
 	            	loadAm.value = false
 	            }, 800)
@@ -485,8 +495,16 @@ const makeModel = type => {
                 return
             }
             
+        }else if(data.value.startdatePm == data.value.enddatePm){
+            if(data.value.modelScenario == 0){
+                proxy.$modal.msgError("上班时间和下班时间不能相同！")
+                return
+            }else{
+                proxy.$modal.msgError("开始时间和结束时间不能相同！")
+                return
+            }
         }
-        pmForm?.value.validate(async(valid) => {
+        pmForm?.value.validate((valid) => {
             if(valid){
                 loadPm.value = true
                 modelData.value.startTime = data.value.startdatePm,
@@ -494,7 +512,7 @@ const makeModel = type => {
                 data.value.modelScenario == 0 ? modelData.value.reservationNum = 1 :  modelData.value.reservationNum = data.value.roomReservationNumPm
                 modelData.value.workInterval = data.value.periodPm
                 modelData.value.breakTime = data.value.resttimePm
-                pmTable.value = await getModel(modelData.value)
+                getModel(modelData.value,'pm')
                 setTimeout(() => {
 	            	loadPm.value = false
 	            }, 800)
@@ -504,15 +522,29 @@ const makeModel = type => {
     }
 }
 // 生成模版
-async function getModel(data){
-     const res = await getSchedulingInformation(data)
-     return res
+function getModel(data,time){
+    getSchedulingInformation(data).then(res => {
+        if(res.code == 200){
+            if(time == 'am'){
+                amTable.value = res.data
+            }else{
+                pmTable.value = res.data
+            }
+        }else{
+            if(time == 'am'){
+                amTable.value = []
+            }else{
+                pmTable.value = []
+            }
+        }
+    })
+     
 }
 // 保存模版
 const onSubmit = () => {
     addForm.value.validate((valid) => {
         if(valid){
-            if(amTable.value.length > 0 && pmTable.value.length > 0){
+            if(amTable.value.length > 0 || pmTable.value.length > 0){
                 if(
                     compareTimeStrings(data.value.startdateAm,data.value.enddateAm) || 
                     compareTimeStrings(data.value.enddateAm,data.value.startdatePm) || 
@@ -527,6 +559,19 @@ const onSubmit = () => {
                 // 判断是否是编辑
                 if(isEdit.value){
                     data.value.id = route.query.id
+                }
+                if(amTable.value.length == 0){
+                    data.value.enddateAm = ''
+                    data.value.periodAm = ''
+                    data.value.resttimeAm = ''
+                    data.value.roomReservationNumAm = ''
+                    data.value.startdateAm = ''
+                }else if(pmTable.value.length == 0){
+                    data.value.enddatePm = ''
+                    data.value.periodPm = ''
+                    data.value.resttimePm = ''
+                    data.value.roomReservationNumPm = ''
+                    data.value.startdatePm = ''
                 }
                 addModel(data.value).then(res => {
                     router.push('timeTemplate')
