@@ -80,7 +80,7 @@
 								</template>
 								<template v-if="item.status == '1'">禁用中 </template>
 							</div>
-							<div class="selectdiv">
+							<div class="selectdiv" v-if="item.orgId == getStorage('orgId')">
 								<el-select v-model="roleIds" class="m-2" placeholder="Select"
 									@change="changeRole($event, item)">
 									<el-option v-for="roleList in item.roles" :key="roleList.roleId"
@@ -250,10 +250,10 @@
 		setStorage("orgIdNum", index);
 		setStorage("orgId", item.orgId);
 		proxy.$modal.msgSuccess("机构切换成功。");
-		setTimeout((res) => {
+		// setTimeout((res) => {
 			back();
 			window.location.reload();
-		}, 500);
+		// }, 500);
 	}
 
 	function changeRole(value, item) {
@@ -266,10 +266,10 @@
 			setStorage("currentRoleId", value);
 			proxy.$modal.msgSuccess("角色切换成功。");
 			setToken(res.data.access_token)
-			setTimeout((res) => {
+			// setTimeout((res) => {
 				back();
 				window.location.reload();
-			}, 500);
+			// }, 500);
 			console.log(res.data.access_token, "res");
 		})
 
