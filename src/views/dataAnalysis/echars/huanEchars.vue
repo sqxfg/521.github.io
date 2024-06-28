@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div class="chartsItem" ref="mycharts" :id="ids" style="width:40vw;height:250px;"></div>
+        <div class="chartsItem" ref="mycharts" :id="ids" style="width:100%;height:30vh;"></div>
     </div>
 
 </template>

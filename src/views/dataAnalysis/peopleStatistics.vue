@@ -16,21 +16,21 @@
             <div> <img src="@/assets/dataAnalysis/icon/peopleNum.png" alt=""></div>
             <div class="rightNum">
                 <div  class="name">人员名册总人数</div>
-                <div  class="eveNums">234575 <span class="littles">人</span></div>
+                <div  class="eveNums">{{data.peopleNumber}} <span class="littles">人</span></div>
             </div>
         </div>
         <div class="eveOne">
             <div> <img src="@/assets/dataAnalysis/icon/manNum.png" alt=""></div>
             <div class="rightNum">
                 <div  class="name">男性总人数</div>
-                <div  class="eveNums">234575 <span class="littles">人</span></div>
+                <div  class="eveNums">{{data.manPortNumber}} <span class="littles">人</span></div>
             </div>
         </div>
         <div class="eveOne">
             <div> <img src="@/assets/dataAnalysis/icon/womanNum.png" alt=""></div>
             <div class="rightNum">
                 <div class="name">女性总人数</div>
-                <div  class="eveNums">234575 <span  class="littles">人</span></div>
+                <div  class="eveNums">{{data.womanPortNumber}} <span  class="littles">人</span></div>
             </div>
         </div>
       </div>
@@ -43,7 +43,8 @@
 
       </div>
       <div>
-        <huanEchars :ids="'peopleId'"></huanEchars>
+        <ZhuEchars   :ids="'peopleId'" :list='data.personList'></ZhuEchars>
+
       </div>
 
         
@@ -56,7 +57,7 @@
 
       </div>
       <div>
-        <huanEchars   :ids="'adminId'"></huanEchars>
+        <yuanEchars   :ids="'sexId'"  :list="data.sexList"  ></yuanEchars>
       </div>
 
         
@@ -64,8 +65,8 @@
                         </div>
                   
                     </div>
-                    <div class="cen_echar">
-                        <div class="every">
+                    <div class="cen_echar h40v" >
+                        <div class="every h40v ovflewYauto" >
                             <div class="topLine">
                                 <div  style="display: flex;">
                                     <div class="line"></div>
@@ -76,8 +77,16 @@
            </div>
 
       </div>
-      <div>
-        <ZhuEchars   :ids="'warningZhu'"></ZhuEchars>
+      <div  class="mgT4">
+        <div  v-for="(item,index) in  data.peopTypeList" :key="index">
+          <div class="diflex scale">
+            <div class='indexs' >{{index+1}}</div>
+            <div class="scaleName">{{item.roleName}}</div>
+            <el-progress :text-inside="true" :stroke-width="15" :percentage="item.pro" />
+            <div  class="scaleNum">{{item.peopleNum}}</div>
+          </div>
+   
+        </div>
       </div>
 
         
@@ -95,7 +104,7 @@
 
       </div>
       <div>
-        <ZhuEchars   :ids="'psyAppointment'"></ZhuEchars>
+        <foldLineEchars   :ids="'psyAppointment'"  :list='data.psyAppList'></foldLineEchars>
       </div>
 
         
@@ -108,10 +117,100 @@
 </template>
 <script setup>
 import huanEchars from './echars/huanEchars'
+import yuanEchars from './echars/yuanEchars'
 import ZhuEchars from './echars/zhuEchars.vue';
+import foldLineEchars from './echars/foldLineEchars'
 import { getStorage } from "@/utils/auth";
-
+import {selectPersonnelData,selectPersonnelTissue,selectPersonRoll,selectPersonYear  } from '@/api/dataAnalysis'
+import { onMounted, reactive } from 'vue';
 const orgNature = getStorage("orgNature");
+
+const data=reactive({
+    manPortNumber:0,
+    peopleNumber:0,
+    womanPortNumber:0,
+    personList:{},
+    sexList:[],
+    psyAppList:{},
+    peopTypeList:[
+{roleName: "学生心理辅导员", peopleNum: "0",pro:0},
+]
+})
+
+
+onMounted(()=>{
+    setData()
+    selectPerson()
+    selectRoll()
+    setPersonYear()
+})
+
+const setData=()=>{
+    selectPersonnelData().then(res=>{
+     data.manPortNumber=res.data.manPortNumber
+     data.peopleNumber=res.data.peopleNumber
+     data.womanPortNumber=res.data.womanPortNumber
+     data.sexList=[{name:'男',value:data.manPortNumber,itemStyle: {color: '#3794FE'}},{name:'女',value:data.womanPortNumber,itemStyle: {color: '#DE8CFE'}}]
+    })
+}
+
+const selectPerson=()=>{
+    selectPersonnelTissue().then(res=>{
+        let lists=res.data
+        let arr=[],arr1=[]
+        lists.forEach(el=>{
+            arr.push(el.tissue)
+            arr1.push(el.peopleNum)
+        })
+        data.personList={
+            xName:'组织',
+            yName:'人数',
+           
+            name:arr,
+            value:arr1
+        }
+    })
+}
+
+const  selectRoll=()=>{
+    selectPersonRoll().then(res=>{
+       data.peopTypeList=res.data
+       data.peopTypeList=data.peopTypeList.sort(compare("peopleNum")).slice(0,8)
+       data.peopTypeList.forEach(el=>{
+            el.pro=el.peopleNum==0?'0':(el.peopleNum/data.peopleNumber*100).toFixed(2)
+        })
+  
+    })
+}
+const setPersonYear=()=>{
+    selectPersonYear().then(res=>{
+        let lists =res.data
+        let arr=[],arr1=[]
+        lists.forEach(el=>{
+            arr.push(el.year)
+            arr1.push(el.peopleNum)
+        })
+     data.psyAppList={
+        xName:'年份',
+        yName:'人数',
+        name:arr,
+        value:arr1,
+     }
+    })
+}
+
+const compare=(property)=>{
+  return function (a, b) {
+    var value1 = a[property];
+    var value2 = b[property];
+    return  value2 - value1;
+  }
+}
+
+
+
+
+
 </script>
 <style lang="scss" scoped>
 .topLine{
@@ -157,7 +256,8 @@ text-transform: none;
     margin: 0.5vh   0.3vw ;
     width: 88.3vw;
     height: 100vh;
-    overflow-y: auto !important;
+    // overflow-y: auto !important;
+    padding-bottom:35px;
     .top_tit{
         width: 100%;
         height: 18.5vh;
@@ -222,7 +322,6 @@ text-transform: none;
      justify-content: space-between;
 
      margin-top: 2.1vh ;
-     overflow-y: auto;
      .every{
         width: 49.3%;
         padding:2.1vh  1vw ;
@@ -235,5 +334,37 @@ border-radius: 5px 5px 5px 5px;
 }
      }
     }
+}
+.diflex{
+    display: flex;
+
+}
+.scale{
+    margin: 10px 0 5px; 
+}
+.el-progress--line {
+  margin:5px 15px 15px;
+  max-width: 600px;
+  width: 35vw;
+
+}
+.mb15{
+    margin-bottom: 15px;
+}
+.scaleName{
+    width:120px
+}
+.indexs{
+    width:30px
+}
+.h40v{
+  
+    margin-bottom:20px
+}
+.ovflewYauto{
+    overflow-y: auto !important;
+}
+.mgT4{
+   margin-top:  4%
 }
 </style>

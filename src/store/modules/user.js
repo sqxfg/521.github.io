@@ -78,20 +78,11 @@ const useUserStore = defineStore(
 						setStorage("userName", user.userName)
 						this.userDetail=user
 						if (res.orgList && res.orgList.length) {
-							if(getStorage("orgIdNum")
-								&& getStorage("orgIdNum") < res.orgList.length) {
-								setStorage("orgName", res.orgList[getStorage("orgIdNum")].orgName)
-								// 账号生成方式
-								setStorage("specification", res.orgList[getStorage("orgIdNum")].specification)
-								// 是否开启 附属单位菜单
-								setStorage("subordinateLimitation", res.orgList[getStorage("orgIdNum")].subordinateLimitation)
-							}else{
-								setStorage("orgName", res.orgList[0].orgName)
-								// 账号生成方式
-								setStorage("specification", res.orgList[0].specification)
-								// 是否开启 附属单位菜单
-								setStorage("subordinateLimitation", res.orgList[0].subordinateLimitation)
-							}
+							setStorage("orgName", res.orgList[0].orgName)
+							// 账号生成方式
+							setStorage("specification", res.orgList[0].specification)
+							// 是否开启 附属单位菜单
+							setStorage("subordinateLimitation", res.orgList[0].subordinateLimitation)
 							res.orgList.forEach((item, index) => {
 								if (item.orgId == getStorage("orgId")) {
 									this.organInfo = item;
@@ -131,7 +122,6 @@ const useUserStore = defineStore(
 						this.permissions = []
 						localStorage.removeItem("roleIds")
 						removeStorage('specification')
-						removeStorage('currentRoleId')
 						removeStorage('subordinateLimitation')
 						removeToken()
 						removeTenantName()

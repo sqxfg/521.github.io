@@ -181,7 +181,7 @@ function resetQuery() {
         startTime:'',
         endTime:'',
     };
-
+    data.flag='-1'
     handleQuery();
 }
 /** 多选框选中数据 */
