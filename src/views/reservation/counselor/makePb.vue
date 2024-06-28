@@ -18,6 +18,7 @@
                   value-format="YYYY-MM-DD"
                   start-placeholder="开始日期"
                   end-placeholder="结束日期"
+                  :disabled-date="disabledDate"
                 />
             </el-form-item>
 
@@ -73,7 +74,7 @@
 </template>
 
 <script setup>
-import { ref,onMounted ,watch} from 'vue';
+import { ref,onMounted ,watch, computed} from 'vue';
 import { useRouter,useRoute } from 'vue-router';
 import { getCounselorList,scheduling } from '@/api/reservation/counselor.js';
 import { getModelList } from '@/api/reservation/roomManage.js'
@@ -96,6 +97,10 @@ const data = ref({
     counselorProfile:''
 })
 
+
+const disabledDate = (time) => {
+  return time.getTime() <= Date.now()
+}
 
 // 可选排班人员
 const peopleList = ref([]) 
