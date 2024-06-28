@@ -410,21 +410,24 @@ const handleInput2 = (value) => {
     data.value.roomReservationNumPm = value.replace(/[^\d]/g, '')
 }
 // 比较时间大小
-function compareTimeStrings(time1, time2) {  
-    const [hour1, minute1] = time1.split(':').map(Number);  
-    const [hour2, minute2] = time2.split(':').map(Number);  
-  
-    const date1 = new Date();  
-    date1.setHours(hour1, minute1, 0, 0);  
-  
-    const date2 = new Date();  
-    date2.setHours(hour2, minute2, 0, 0);  
-  
-    if (date1 > date2) {  
-        return true
-    } else {  
-        return false
+function compareTimeStrings(time1, time2) { 
+    if(time1 && time2){
+        const [hour1, minute1] = time1.split(':').map(Number);  
+        const [hour2, minute2] = time2.split(':').map(Number);  
+        
+        const date1 = new Date();  
+        date1.setHours(hour1, minute1, 0, 0);  
+        
+        const date2 = new Date();  
+        date2.setHours(hour2, minute2, 0, 0);  
+        
+        if (date1 > date2) {  
+            return true
+        } else {  
+            return false
+        } 
     } 
+    
 }  
  
 
@@ -448,6 +451,14 @@ const makeModel = type => {
                 return
             }
             
+        }else if(!data.value.startdateAm || !data.value.enddateAm){
+            if(data.value.modelScenario == 0){
+                proxy.$modal.msgError("上班时间或下班时间不能为空！")
+                return
+            }else{
+                proxy.$modal.msgError("开始时间或结束时间不能为空！")
+                return
+            }
         }else if(data.value.startdateAm == data.value.enddateAm){
             if(data.value.modelScenario == 0){
                 proxy.$modal.msgError("上班时间和下班时间不能相同！")
@@ -495,6 +506,14 @@ const makeModel = type => {
                 return
             }
             
+        }else if(!data.value.startdatePm || !data.value.enddatePm){
+            if(data.value.modelScenario == 0){
+                proxy.$modal.msgError("上班时间或下班时间不能为空！")
+                return
+            }else{
+                proxy.$modal.msgError("开始时间或结束时间不能为空！")
+                return
+            }
         }else if(data.value.startdatePm == data.value.enddatePm){
             if(data.value.modelScenario == 0){
                 proxy.$modal.msgError("上班时间和下班时间不能相同！")
@@ -540,11 +559,74 @@ function getModel(data,time){
     })
      
 }
+const emptyOrValue = (arr) =>  {  
+    console.log(arr,564)
+    let empty = 0
+    let value = 0
+    arr.forEach(item => {
+        if(item === "" || item === null || item === undefined || item === 0){
+            empty += 1
+        }else{
+            value += 1
+        }
+    })
+
+    if(empty == 0 || value == 0) {
+        return true
+    }else{
+        return false
+    }
+
+  }  
+
+
 // 保存模版
 const onSubmit = () => {
     addForm.value.validate((valid) => {
         if(valid){
+            // 只要四个值都为空或者四个值都有才能保存
+            // 只要四个值有一个值不为空其余为空 就让用户生成模版
+            if(queryDataEdit.value.id){
+                if(data.value.modelScenario == 0){
+                    if(emptyOrValue([data.value.enddateAm,data.value.periodAm,data.value.resttimeAm,data.value.startdateAm]) &&
+                    emptyOrValue([data.value.enddatePm,data.value.periodPm,data.value.resttimePm,data.value.startdatePm])){
+
+                    }else{
+                        proxy.$modal.msgError("请先生成时间模版！")
+                        return
+                    }
+                    console.log(emptyOrValue([data.value.enddateAm,data.value.periodAm,data.value.resttimeAm,data.value.startdateAm]),emptyOrValue([data.value.enddatePm,data.value.periodPm,data.value.resttimePm,data.value.startdatePm]))
+                }else{
+                    if(emptyOrValue([data.value.enddateAm,data.value.periodAm,data.value.resttimeAm,data.value.startdateAm,roomReservationNumAm]) &&
+                    emptyOrValue([data.value.enddatePm,data.value.periodPm,data.value.resttimePm,data.value.startdatePm,roomReservationNumPm])){
+
+                    }else{
+                        proxy.$modal.msgError("请先生成时间模版！")
+                        return
+                    }
+                }
+            }
+            // 只要四个值都是空 就清除校验让用户保存
+            if(data.value.enddateAm == '' && data.value.periodAm == '' && data.value.resttimeAm == '' && data.value.roomReservationNumAm == '' &&  data.value.startdateAm == ''){
+                amForm.value.resetFields()
+            }
+            if(data.value.enddatePm == '' && data.value.periodPm == '' && data.value.resttimePm == '' && data.value.roomReservationNumPm == '' &&  data.value.startdatePm == ''){
+                pmForm.value.resetFields()
+            }
+            // 只要任意一个值不为空 就提示用户生成模版
+            if((data.value.enddateAm || data.value.periodAm || data.value.resttimeAm || data.value.roomReservationNumAm || data.value.startdateAm) && amTable.value.length == 0){
+                proxy.$modal.msgError("请先生成时间模版！")
+                return 
+            }
+            if((data.value.enddatePm || data.value.periodPm || data.value.resttimePm || data.value.roomReservationNumPm || data.value.startdatePm) && pmTable.value.length == 0){
+                proxy.$modal.msgError("请先生成时间模版！")
+                return 
+            }
             if(amTable.value.length > 0 || pmTable.value.length > 0){
+                if(data.value.startdateAm == data.value.startdatePm || data.value.enddateAm == data.value.startdatePm || data.value.startdateAm == data.value.enddatePm || data.value.enddateAm == data.value.enddatePm){
+                    proxy.$modal.msgError('所选时间存在冲突，请重新选择！')
+                    return
+                }
                 if(
                     compareTimeStrings(data.value.startdateAm,data.value.enddateAm) || 
                     compareTimeStrings(data.value.enddateAm,data.value.startdatePm) || 
@@ -560,19 +642,22 @@ const onSubmit = () => {
                 if(isEdit.value){
                     data.value.id = route.query.id
                 }
-                if(amTable.value.length == 0){
-                    data.value.enddateAm = ''
-                    data.value.periodAm = ''
-                    data.value.resttimeAm = ''
-                    data.value.roomReservationNumAm = ''
-                    data.value.startdateAm = ''
-                }else if(pmTable.value.length == 0){
-                    data.value.enddatePm = ''
-                    data.value.periodPm = ''
-                    data.value.resttimePm = ''
-                    data.value.roomReservationNumPm = ''
-                    data.value.startdatePm = ''
-                }
+                // if(amTable.value.length == 0){
+                //     data.value.enddateAm = ''
+                //     data.value.periodAm = ''
+                //     data.value.resttimeAm = ''
+                //     data.value.roomReservationNumAm = ''
+                //     data.value.startdateAm = ''
+                //     amForm.value.clearValidate()
+                // }else if(pmTable.value.length == 0){
+                //     data.value.enddatePm = ''
+                //     data.value.periodPm = ''
+                //     data.value.resttimePm = ''
+                //     data.value.roomReservationNumPm = ''
+                //     data.value.startdatePm = ''
+                //     pmForm.value.clearValidate()
+                // }
+                // addForm.value.clearValidate()
                 addModel(data.value).then(res => {
                     router.push('timeTemplate')
                     cancle()
