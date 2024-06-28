@@ -103,7 +103,7 @@
       <el-table-column label="通话结束时间" align="center" prop="endTime" />
       <el-table-column label="通话时长" align="center" prop="callDuration" />
       <el-table-column label="接听人" align="center" prop="answerPerson" />
-      <el-table-column label="通话文件" align="center" prop="fileUrl " />
+      <!-- <el-table-column label="通话文件" align="center" prop="fileUrl " /> -->
     </el-table>
 
     <pagination
