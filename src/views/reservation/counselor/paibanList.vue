@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-16 09:37:46
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-28 16:31:50
+ * @LastEditTime: 2024-06-28 09:21:06
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\paiban.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -12,10 +12,10 @@
         <div class="topBox">
           <div class="line1">
             <el-input placeholder="请输入排班人员姓名" v-model="data.counselorName"></el-input>
-            <el-button type="primary" style="margin-left:2vw" @click="searchByName">搜索</el-button>
-            <el-button type="" @click="reset">重置</el-button>
+            <el-button type="primary" style="margin-left:2vw" @click="searchByName" icon="Search">搜索</el-button>
+            <el-button type="" @click="reset" icon="refresh">重置</el-button>
           </div>
-            <el-button @click="goPaiBan">人员排班</el-button>
+            <el-button @click="goPaiBan" type="primary">人员排班</el-button>
         </div>
 
         <el-table v-if="tableData.length == 0" style="margin-top:4vh">
