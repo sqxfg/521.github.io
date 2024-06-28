@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-15 14:16:48
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-29 17:18:23
+ * @LastEditTime: 2024-06-28 14:21:26
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\consultSetting\index.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -82,11 +82,6 @@ const data = ref({
 })
 
 const settingMsg = ref([])
-// 心理预约须知内容
-const noticeContext = ref('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus accumsan et viverra justo commodo. Proin sodales pulvinar sic tempor. Sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nam fermentum, nulla luctus pharetra vulputate, felis tellus mollis orci, sed rhoncus pronin sapien nunc accuan eget.')
-
-// 心理预约须知内容
-const noticeRoomContext = ref('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus accumsan et viverra justo commodo. Proin sodales pulvinar sic tempor. Sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nam fermentum, nulla luctus pharetra vulputate, felis tellus mollis orci, sed rhoncus pronin sapien nunc accuan eget.')
 
 // 失信人员name
 const names = ref([])
@@ -207,18 +202,8 @@ const getSettingInfo = () => {
 // 调用 编辑内容接口  
 const getSetting = () =>{
     setting(data.value).then(res => {
-
         getSettingInfo()
-        // settingMsg.value = res.data
-        // data.value.counselorActive = settingMsg.value.counselorActive ? settingMsg.value.counselorActive : ''
-        // data.value.counselorNotice = settingMsg.value.counselorNotice ? settingMsg.value.counselorNotice : ''
-        // data.value.consultationActive = settingMsg.value.consultationActive ? settingMsg.value.consultationActive : ''
-        // data.value.consultationNotice = settingMsg.value.consultationNotice ? settingMsg.value.consultationNotice : ''
-        // data.value.misses = settingMsg.value.misses ? settingMsg.value.misses : ''
-        // data.value.id = settingMsg.value.id ? settingMsg.value.id : ''
-
-        // notice.value = settingMsg.value.counselorActive || settingMsg.value.counselorActive == 0? false : true
-        // roomNotice.value = settingMsg.value.consulationActive || settingMsg.value.consulationActive == 0 ? false : true
+        getBlacks()
     })
 }
 // 初始化数据
