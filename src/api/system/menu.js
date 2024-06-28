@@ -58,3 +58,12 @@ export function delMenu(menuId) {
     method: 'delete'
   })
 }
+
+// 更新update_time
+export function setUpdateTime(data) {
+  return request({
+    url: '/system/menu/setUpdateTime',
+    method: 'get',
+    params: data
+  })
+}
