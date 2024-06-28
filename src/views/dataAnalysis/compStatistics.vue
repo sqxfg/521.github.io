@@ -4,7 +4,7 @@
                 <div class="top_tit">
       <div class="top">
         <div class="line"></div>
-           <div class="bigTit">数据总览 <span class="littTit">数据只统计近一年(12个月)的咨询预约数据</span> </div>
+           <div class="bigTit">数据总览 <span class="littTit"></span> </div>
         
       </div>
       <div  class="num">
@@ -31,7 +31,7 @@
            <div class="bigTit">人员名册数据统计 </div>
 
       </div>
-      <div>
+      <div class="everyEchars">
         <huanEchars :ids="'peopleId'"  :list="data.personRollList" ></huanEchars>
       </div>
 
@@ -44,7 +44,7 @@
            <div class="bigTit">管理员数据统计 </div>
 
       </div>
-      <div>
+      <div class="everyEchars">
         <huanEchars   :ids="'adminId'"  :list="data.adminList" ></huanEchars>
       </div>
 
@@ -58,15 +58,15 @@
                             <div class="topLine">
                                 <div  style="display: flex;">
                                     <div class="line"></div>
-                       <div class="bigTit">单位预警人数统计 </div>
+                       <div class="bigTit">测评预警人数统计分析 </div>
                                 </div>
            <div class="littTit">
             只统计个体测评和团体测评的预警人员数据
            </div>
 
       </div>
-      <div>
-        <ZhuEchars   :ids="'warningZhu'"></ZhuEchars>
+      <div class="everyEchars">
+        <ZhuEchars   :ids="'warningZhu'" :list="data.warningList"></ZhuEchars>
       </div>
 
         
@@ -83,8 +83,8 @@
            </div>
 
       </div>
-      <div>
-        <ZhuEchars   :ids="'psyAppointment'"></ZhuEchars>
+      <div class="everyEchars">
+        <doubleZhuEchars   :ids="'psyAppointment'"   :list="data.appointmentList"></doubleZhuEchars>
       </div>
 
         
@@ -98,7 +98,8 @@
 <script setup>
 import huanEchars from './echars/huanEchars'
 import ZhuEchars from './echars/zhuEchars.vue';
-import {getPersonSynthesis,getAdministratorSynthesis} from '@/api/dataAnalysis'
+import doubleZhuEchars from './echars/doubleZhuEchars.vue';
+import {getPersonSynthesis,getAdministratorSynthesis,selectEvaluationWarning,selectAppointment} from '@/api/dataAnalysis'
 import { onMounted, reactive } from 'vue';
 
 const data=reactive({
@@ -106,6 +107,8 @@ const data=reactive({
     adminNum:'',//管理员数量
     personRollList:[],//人员列表
     adminList:[],//管理员列表
+    warningList:{},//预警列表
+    appointmentList:{},//    预约列表
 })
 
 
@@ -113,7 +116,53 @@ const data=reactive({
 onMounted(()=>{
     setpeopleData()
     setAdminData()
+    yJData()
 })
+const yJData=()=>{
+    selectAppointment().then(res=>{
+        if(res.data){
+            let list =res.data
+            let arr3=[], arr1=[], arr2=[]
+            list.forEach(el=>{
+          
+                arr1.push(el.peopleNum)
+                arr2.push(el.personNum)
+                arr3.push(el.month+'月')
+
+            })
+            data.appointmentList={
+                listOne:{
+                    data:arr1,
+                    name:'次数',
+                },
+                listTwo:{
+                    data:arr2,
+                    name:'人数'
+                },
+                listThree:arr3,
+            }
+              console.log(res,'1')
+        }
+    })
+    selectEvaluationWarning().then(res=>{
+        if(res.data){
+          let list=res.data
+          let personList=[], warnList=[]
+          list.forEach(el=>{
+       
+            personList.push(el.person)
+            warnList.push(el.warnStatus)
+          })
+          data.warningList={
+            xName:'预警程度',
+            yName:'数值',
+            name:warnList,
+            value: personList,
+          }
+  
+        }
+    })
+}
 const  setpeopleData=()=>{
     getPersonSynthesis().then(res=>{
     data.peopleNum=res.data.personNum
@@ -142,24 +191,35 @@ const  setpeopleData=()=>{
 const setAdminData=()=>{
     getAdministratorSynthesis().then(res=>{
         data.adminNum=res.data.personNum
-    let lists=[]
-     let list= res.data.personRollList.filter(el=>el.peopleNum!=0).sort(compare("peopleNum"))
-        if(list.length>7){
-            lists=list.slice(0,7)
-            lists.push({
-             roleName:'其他',
-            peopleNum:list.slice(7,list.length).reduce((a,b)=>a+Number(b.peopleNum),0)
-        })
-        }else{
-            lists=list
-            console.log(lists)
-        }
-        lists.forEach(el => {
-      data.adminList.push({
-    value:el.peopleNum,
-    name:el.roleName
-  })
-});
+    
+        let aggregatedLists = [];
+let filteredAndSortedList = [];
+
+if (res && res.data && Array.isArray(res.data.personRollList)) {
+    filteredAndSortedList = res.data.personRollList
+        .filter(el => el.peopleNum !== 0) // 过滤掉 peopleNum 为 0 的项
+        .sort(compare("peopleNum")); // 使用提供的 compare 函数进行降序排序
+
+    if (filteredAndSortedList.length > 7) {
+        aggregatedLists = filteredAndSortedList.slice(0, 7).concat({
+            roleName: '其他',
+            peopleNum: filteredAndSortedList.slice(7).reduce((acc, curr) => acc + Number(curr.peopleNum), 0) // 累加剩余的 peopleNum
+        });
+    } else {
+        aggregatedLists = filteredAndSortedList;
+    }
+} else {
+    console.error('res.data.personRollList is not available or is not an array.');
+}
+
+// 将处理后的结果整合到一个新的数组中，保持原始data.personRollList不变
+const processedPersonRollList = aggregatedLists.map(el => ({
+    value: el.peopleNum,
+    name: el.roleName
+}));
+
+// 如果需要，可以将processedPersonRollList赋值给data.personRollList或其他变量，这里为了遵循不修改输入的原则，我们不直接修改原data
+data.adminList = processedPersonRollList; // 或者使用其他合适的字段名
 
     })
 }
@@ -293,5 +353,10 @@ border-radius: 5px 5px 5px 5px;
 }
      }
     }
+}
+.everyEchars{
+    margin: 0 auto;
+    // display: flex;
+    // justify-content: center;
 }
 </style>

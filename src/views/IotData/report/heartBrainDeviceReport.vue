@@ -1,7 +1,7 @@
 <!-- 物联数据--智能呐喊/击打宣泄仪 -->
 <template>
     <div class="allContent"  v-loading="dataDetail.Loading">
-        <div>
+        <div class="reportImg">
             <img :src="dataDetail.reportImg" alt="">
         </div>
  
@@ -105,6 +105,12 @@
   </script>
   
   <style lang="scss" scoped>
+  .reportImg{
+    padding-bottom: 10vh;
+    height: 100vh;
+    overflow-y: auto;
+    background: #fff;
+  }
   .w80p{
       width: 80px;
   

@@ -1,3 +1,4 @@
+
 import request from '@/utils/request'
 // 综合统计 人员名册
 export function getPersonSynthesis() {
@@ -87,6 +88,15 @@ export function selectConsultDimensions() {
 	})
 }
 
+// 预约统计 排班人员预约统计排名情况
+export function selectAppointmentScheduling() {
+	return request({
+		url: '/dataanalysis/consult/selectAppointmentScheduling',
+		method: 'get',
+	})
+}
+
+
 
 // 谈心谈话 总览
 export function selectHeartTalk() {
@@ -156,6 +166,114 @@ export function selectIntervention() {
 		method: 'get',
 	})
 }
+
+
+// 科普统计   总览
+
+export function selectPopularStatistics() {
+	return request({
+		url: '/dataanalysis/popularization/selectPopularStatistics',
+		method: 'get',
+	})
+}
+
+
+// 科普统计   标签
+
+export function selectPopularTags() {
+	return request({
+		url: '/dataanalysis/popularization/selectPopularTags',
+		method: 'get',
+	})
+}
+
+
+
+
+// 科普统计   近一年每月科普浏览情况统计
+
+export function selectPopularMonth() {
+	return request({
+		url: '/dataanalysis/popularization/selectPopularMonth',
+		method: 'get',
+	})
+}
+
+
+
+// 科普统计   近一个月科普标签排名情况统计分析
+
+export function selectPopularProportion() {
+	return request({
+		url: '/dataanalysis/popularization/selectPopularProportion',
+		method: 'get',
+	})
+}
+// 科普统计   平台科普资源数据统计
+
+export function selectPopularStatisticsList() {
+	return request({
+		url: '/dataanalysis/popularization/selectPopularStatisticsList',
+		method: 'get',
+	})
+}
+
+
+
+// 测评统计   总览
+
+export function selectEvaluationActivityPerson() {
+	return request({
+		url: '/dataanalysis/evaluationActivity/selectEvaluationActivityPerson',
+		method: 'get',
+	})
+}
+
+
+
+
+
+// 测评统计  近一年团体测评
+
+export function selectEvaluationActivityYearList() {
+	return request({
+		url: '/dataanalysis/evaluationActivity/selectEvaluationActivityYearList',
+		method: 'get',
+	})
+}
+
+
+// 测评统计  近一年测评量表使用情况排行榜
+
+export function selectEvaluationScaleList() {
+	return request({
+		url: '/dataanalysis/evaluationActivity/selectEvaluationScaleList',
+		method: 'get',
+	})
+}
+
+
+// 测评统计  近一年团体测评活动状态统计
+
+export function selectEvaluationRoundList() {
+	return request({
+		url: '/dataanalysis/evaluationActivity/selectEvaluationRoundList',
+		method: 'get',
+	})
+}
+
+
+
+// 测评统计  心理健康与行为问题统计分析
+
+export function selectEvaluationFactorList() {
+	return request({
+		url: '/dataanalysis/evaluationActivity/selectEvaluationFactorList',
+		method: 'get',
+	})
+}
+
+
 
 
 

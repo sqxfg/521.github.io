@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div class="chartsItem" ref="mycharts" :id="ids" style="width:40vw;height:280px;"></div>
+        <div class="chartsItem" ref="mycharts" :id="ids"  style="width:100%;height:30vh;"></div>
     </div>
 
 </template>
@@ -13,18 +13,40 @@ const props = defineProps({
 	     type: String,
 	     default: null
 	   },
+     list:{
+         type: Object,
+         default: null
+     }
  	});
+   watch(()=>props.list,(newValue,oldValue)=>{
+    console.log(newValue,'1')
+    drawLine(newValue)
+},{deep:true})
+
 onBeforeUnmount(()=>{
     mychartss.dispose
 })
-onMounted(()=>{
+let axisLabel={
+            show: true, // 确保标签显示
+   
 
-    drawLine()
-})
+        }
+if(props.ids=='popularMonthId'||props.ids=='popularLabelId'){
+ axisLabel={
+            show: true, // 确保标签显示
+            rotate: 45, // 旋转标签可以节省空间
+        
+
+        }
+}
 const  drawLine=(data)=>{
                 let myChart = echarts.init(document.getElementById(props.ids))
                 // 直方图
                 myChart.setOption({
+                  tooltip: {
+        // 触发类型，默认数据触发，可选为：'item' | 'axis'
+        trigger: 'axis'
+    },
                     grid: {
 
         bottom: '5%', // 距离底部的距离
@@ -34,18 +56,27 @@ const  drawLine=(data)=>{
 
      top:'10%',
   },
+  
   xAxis: {
     type: 'category',
-    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    data: data.name,
+    name:data.xName,
+
+    axisLabel:axisLabel
   },
   yAxis: {
-    type: 'value'
+    type: 'value',
+    name:data.yName
   },
   series: [
+
     {
-      data: [120, 200, 150, 80, 70, 110, 130],
+      data: data.value,
       type: 'bar',
       barWidth:20,
+      itemStyle:{
+        color:'#3794FE'
+      }
     },
 
   ]
