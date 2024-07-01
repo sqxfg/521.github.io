@@ -6,14 +6,14 @@
 				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" />
 			</el-form-item>
 			<el-form-item prop="sex">
-				<el-select placeholder="请选择性别" v-model="queryParams.sex">
+				<el-select placeholder="请选择性别" v-model="queryParams.sex" style="width: 120px;">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item, index) of sexList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 			<!-- strId -->
 			<el-form-item prop="commissioner">
-				<el-cascader :options="treeList" ref="cascader" @change="changeStr" :props="{ checkStrictly: true, value: 'strId', label: 'strName' }"
+				<el-cascader style="width: 260px;" :options="treeList" ref="cascader" @change="changeStr" :props="{ checkStrictly: true, value: 'strId', label: 'strName' }"
 					clearable placeholder="请选择所属组织" v-model="queryParams.commissioner"  ></el-cascader>
 			</el-form-item>
 			<el-form-item prop="dateRange">
@@ -23,7 +23,7 @@
 				</el-date-picker>
 			</el-form-item>
 			<el-form-item prop="status">
-				<el-select placeholder="请选择状态" v-model="queryParams.status">
+				<el-select placeholder="请选择状态" v-model="queryParams.status"  style="width: 120px;">
 					<el-option label="启用" value="0" />
 					<el-option label="停用" value="1" />
 					<el-option label="已毕业" value="2" />
@@ -183,7 +183,7 @@
 					sex: "",
 					status: "",
 					commissioner: "",
-					commissionerStr:"",
+					strId:"",
 					userId: "",
 				}, //列表接口数据
 				isNo: false,
@@ -255,6 +255,11 @@
 					str += d.getFullYear() + "-"; //获取当前年份
 					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
 					str += d.getDate() + " ";
+          if (this.queryParams.commissioner) {
+            this.queryParams.strId = this.queryParams.commissioner.join(",");
+          }else{
+            this.queryParams.strId=""
+          }
 					let data = {
 						visitorId: this.tableCheckedVal.join(","),
 						orgId: getStorage("orgId"),
@@ -463,9 +468,9 @@
 				this.queryParams.userId = getStorage("userId");
 				this.queryParams.roleId = getStorage("roleId");
 				if (this.queryParams.commissioner) {
-					this.queryParams.commissionerStr = this.queryParams.commissioner.join(",");
+					this.queryParams.strId = this.queryParams.commissioner.join(",");
 				}else{
-					this.queryParams.commissionerStr=""
+					this.queryParams.strId=""
 				}
 				getOrgVisitor(
 					this.addDateRange(this.queryParams, this.queryParams.dateRange)
