@@ -15,7 +15,7 @@
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item prop="pickerVal">
+      <!-- <el-form-item prop="pickerVal">
         <el-date-picker
           @change="pickerChange"
           v-model="pickerVal"
@@ -24,7 +24,7 @@
           start-placeholder="开始时间"
           end-placeholder="结束时间"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery"
           >查询</el-button
@@ -338,11 +338,11 @@ export default {
     };
   },
   created() {
-    this.getList();
     this.adminStatus = computed(() => useUserStore().adminStatus).value;
     if (!this.adminStatus) {
       this.queryParams.orgId = getStorage("orgId");
     }
+    this.getList();
   },
   methods: {
     showvalue(e) {
@@ -361,15 +361,13 @@ export default {
         orgId: row.orgId,
       };
       if (this.adminStatus) {
-        getequPopupList("2a51fbe45380419889a7191ba6bc0422").then((response) => {
+        getequPopupList(row.orgId).then((response) => {
           this.equPopupList = response.rows;
         });
       } else {
-        getequPopupListTob("2a51fbe45380419889a7191ba6bc0422").then(
-          (response) => {
-            this.equPopupList = response.rows;
-          }
-        );
+        getequPopupListTob(row.orgId).then((response) => {
+          this.equPopupList = response.rows;
+        });
       }
 
       //   打开弹窗
