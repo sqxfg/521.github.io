@@ -702,6 +702,12 @@ const refresh = () => {
     addForm.value.clearValidate()
     amForm.value.clearValidate()
     pmForm.value.clearValidate()
+    addForm.value.resetFields()
+    amForm.value.resetFields()
+    pmForm.value.resetFields()
+
+    pmTable.value = []
+    amTable.value = []
 
 }
 // 取消

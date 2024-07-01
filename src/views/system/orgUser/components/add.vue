@@ -364,8 +364,8 @@ export default {
             });
           } else {
             RoletUser(this.formVal).then((res) => {
-              if (res.code == 200) {
-                this.$message.success("添加成功");
+              if (res.code == "200") {
+                this.$message.success(res.msg);
                 // 取消树选中
                 for (
                   let i = 0;
