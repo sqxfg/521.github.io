@@ -405,7 +405,7 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
-        // orgId: getStorage("orgId"),
+        orgId: getStorage("orgId"),
         params: { beginTime: undefined, endTime: undefined }, //{beginTime:发布开始时间，endTime：发布结束时间}
       },
       orgId: "2a51fbe45380419889a7191ba6bc0422",
