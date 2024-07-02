@@ -7,7 +7,7 @@
           <div class="bigTit">
             数据总览
             <span class="littTit"
-              >数据仅统计近一年十二个月份的数据；包含所有的测评活动数据</span
+              ></span
             >
           </div>
         </div>
