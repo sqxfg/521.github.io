@@ -45,6 +45,15 @@ export function getCallRechargeListTob(query) {
     })
 }
 
+// 根据充值账号获取充值单位
+export function getAuthentication(query) {
+    return request({
+        url: '/system/orgEquipment/authentication',
+        method: 'get',
+        params: query
+    })
+}
+
 // 查询平台通话默认设置
 export function getSysEquipmentCallSetInfo(query) {
     return request({

@@ -148,7 +148,7 @@
         style="flex-direction: row; justify-content: space-around"
       >
         <div>充值总金额</div>
-        <div>{{ BalanceInfo.TotalRecharge }} 元</div>
+        <div>{{ BalanceInfo.totalRecharge }} 元</div>
       </div>
     </div>
     <el-form
@@ -405,7 +405,7 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
-        // orgId: getStorage("orgId"),
+        orgId: getStorage("orgId"),
         params: { beginTime: undefined, endTime: undefined }, //{beginTime:发布开始时间，endTime：发布结束时间}
       },
       orgId: "2a51fbe45380419889a7191ba6bc0422",
@@ -435,13 +435,20 @@ export default {
         note: this.addform.note,
       };
       console.log(query, "query");
-      PostCallRecharge(query).then((response) => {
-        this.$message({
-          message: response.msg || "保存成功",
-          type: "success",
-        });
-        this.open1 = false;
-        this.getList();
+      this.$refs.addformRef.validate((valid) => {
+        if (valid) {
+          PostCallRecharge(query).then((response) => {
+            this.$message({
+              message: response.msg || "保存成功",
+              type: "success",
+            });
+            this.addform = {};
+            this.open1 = false;
+            this.getList();
+          });
+        } else {
+          return false;
+        }
       });
     },
     submitcaller() {
@@ -627,6 +634,7 @@ export default {
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.pageNum = 1;
+      this.queryParams.pageSize = 10;
       this.getList();
     },
     /** 重置按钮操作 */
@@ -636,6 +644,7 @@ export default {
       };
       this.pickerVal = "";
       this.queryParams.pageNum = 1;
+      this.queryParams.pageSize = 10;
       this.getList();
     },
     // 多选框选中数据

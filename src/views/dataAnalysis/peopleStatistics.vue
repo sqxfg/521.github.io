@@ -5,7 +5,7 @@
       <div class="top">
         <div class="line"></div>
            <div class="bigTit">数据总览 
-            <span class="littTit"  v-if="orgNature=='0'">数据统计人员名册中的总人数（不包含禁用和已毕业用户）</span>
+            <span class="littTit"  v-if="orgNature==0">数据统计人员名册中的总人数（不包含禁用和已毕业用户）</span>
             <span class="littTit"  v-else>数据统计人员名册中的总人数（不包含禁用用户）</span>
 
          </div>
@@ -73,7 +73,7 @@
                        <div class="bigTit">人员类别统计图 </div>
                                 </div>
            <div class="littTit">
-         
+            仅统计存在用户的人员类别
            </div>
 
       </div>
@@ -81,8 +81,17 @@
         <div  v-for="(item,index) in  data.peopTypeList" :key="index">
           <div class="diflex scale">
             <div class='indexs' >{{index+1}}</div>
-            <div class="scaleName">{{item.roleName}}</div>
-            <el-progress :text-inside="true" :stroke-width="15" :percentage="item.pro" />
+            <div class="scaleName"  v-if="item.roleName.length<8">{{ item.roleName }}</div> 
+                <el-tooltip
+        class="box-item"
+        effect="dark"
+        :content="item.roleName"
+        placement="top-start"
+      >
+      <div class="scaleName ovHidden"  v-if="item.roleName.length>7">{{ item.roleName }}</div> 
+      </el-tooltip>
+
+            <el-progress :text-inside="true" :stroke-width="15" :percentage=" item.percent" />
             <div  class="scaleNum">{{item.peopleNum}}</div>
           </div>
    
@@ -171,14 +180,12 @@ const selectPerson=()=>{
         }
     })
 }
-
+const peopNumPr=(num,peopleNum)=>{
+        return (Number(num)/Number(peopleNum)*100).toFixed(2)
+}
 const  selectRoll=()=>{
     selectPersonRoll().then(res=>{
        data.peopTypeList=res.data
-       data.peopTypeList=data.peopTypeList.sort(compare("peopleNum")).slice(0,8)
-       data.peopTypeList.forEach(el=>{
-            el.pro=el.peopleNum==0?'0':(el.peopleNum/data.peopleNumber*100).toFixed(2)
-        })
   
     })
 }
@@ -366,5 +373,11 @@ border-radius: 5px 5px 5px 5px;
 }
 .mgT4{
    margin-top:  4%
+}
+.ovHidden{
+    white-space: nowrap;
+
+	overflow: hidden;         
+	text-overflow: ellipsis;      
 }
 </style>
