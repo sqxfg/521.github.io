@@ -66,7 +66,7 @@
       <el-table-column label="通话时长" align="center" prop="callDuration" />
       <el-table-column label="总时长" align="center" prop="callDuration" />
       <el-table-column label="接听人" align="center" prop="answerPerson" />
-      <el-table-column label="通话文件" align="center" prop="fileUrl" />
+      <!-- <el-table-column label="通话文件" align="center" prop="fileUrl" /> -->
     </el-table>
 
     <pagination
@@ -143,6 +143,7 @@ export default {
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.pageNum = 1;
+      this.queryParams.pageSize = 10;
       this.getList();
     },
     /** 重置按钮操作 */
@@ -154,6 +155,7 @@ export default {
       };
       this.pickerVal = "";
       this.queryParams.pageNum = 1;
+      this.queryParams.pageSize = 10;
       this.getList();
     },
     // 多选框选中数据

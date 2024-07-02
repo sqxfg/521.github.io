@@ -42,35 +42,17 @@ router.beforeEach((to, from, next) => {
 				// 判断当前用户是否已拉取完user_info信息
 				useUserStore().getInfo().then((res) => {
 					const roleData = ref({})
-					let currentRoleId ="";
-					if(getStorage("currentRoleId") ){
-						currentRoleId=getStorage("currentRoleId")
-						// if(res.orgList && res.orgList.length){
-						// 	res.orgList.forEach(item=>{
-						// 		item.roles.forEach(pp=>{
-						// 			if(pp.roleId==getStorage("currentRoleId")){
-						// 				currentRoleId=getStorage("currentRoleId")
-						// 			}
-						// 		})
-						// 	})
-						// }
-					}else{
-						if (res.orgList && res.orgList.length) {
-							currentRoleId = res.orgList[0].roles[0].roleId
-						} else {
-							// 超级管理员和系统管理员的时候
-							currentRoleId = res.user.roles[0].roleId
-						}
+					let roleId ="";
+					if (res.orgList && res.orgList.length) {
+						roleId = res.orgList[0].roles[0].roleId
+					} else {
+						// 超级管理员和系统管理员的时候
+						roleId = res.user.roles[0].roleId
 					}
-					// currentRoleId在个人中心选择角色赋值
+
 					 let OgrId=""
 					 if (res.orgList && res.orgList.length) {
-						 if(getStorage("orgIdNum")
-							 && getStorage("orgIdNum") < res.orgList.length ) {
-							 OgrId=res.orgList[getStorage("orgIdNum")].orgId
-						 } else {
-							 OgrId = res.orgList[0].orgId;
-						 }
+						 OgrId = res.orgList[0].orgId;
 					 } else {
 						 // 超级管理员和系统管理员的时候
 						 OgrId = res.user.orgId;
@@ -79,7 +61,7 @@ router.beforeEach((to, from, next) => {
 					setStorage("orgId", OgrId)
 					setStorage("userId", res.user.userId)
 					setStorage("userType", res.user.userType)
-					setStorage("roleId", currentRoleId)
+					setStorage("roleId", roleId)
 					roleData.value = {
 						orgId: getStorage("orgId"),
 						roleId: getStorage("roleId")

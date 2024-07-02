@@ -133,6 +133,7 @@
 	import {
 		computed
 	} from "vue";
+  import {setUpdateTime} from "@/api/system/menu";
 
 	const {
 		proxy
@@ -246,14 +247,20 @@
 
 	function changeOrg(item, index) {
 		activeOrg.value = index;
-		// 第几个机构
-		setStorage("orgIdNum", index);
-		setStorage("orgId", item.orgId);
-		proxy.$modal.msgSuccess("机构切换成功。");
-		// setTimeout((res) => {
-			back();
-			window.location.reload();
-		// }, 500);
+    setStorage("orgId", item.orgId);
+    // 切换角色，默认目标机构的第一个角色
+    roleIds.value = item.roles[0].roleId;
+    setStorage("roleId", item.roles[0].roleId);
+
+    let data = {
+      orgId: item.orgId,
+      roleId: item.roles[0].roleId
+    }
+    setUpdateTime(data).then(res => {
+      back();
+      window.location.reload();
+      proxy.$modal.msgSuccess("机构切换成功。");
+    })
 	}
 
 	function changeRole(value, item) {
@@ -262,17 +269,19 @@
 			currentRole: value
 		}
 		changeToken(data).then(res => {
-			setStorage("roleId", value);
-			setStorage("currentRoleId", value);
-			proxy.$modal.msgSuccess("角色切换成功。");
-			setToken(res.data.access_token)
-			// setTimeout((res) => {
-				back();
-				window.location.reload();
-			// }, 500);
-			console.log(res.data.access_token, "res");
-		})
+      setStorage("roleId", value);
+			setToken(res.data.access_token);
 
+      let data2 = {
+        orgId: getStorage("orgId"),
+        roleId: value
+      }
+      setUpdateTime(data2).then(res => {
+        back();
+        window.location.reload();
+        proxy.$modal.msgSuccess("角色切换成功。");
+      })
+		})
 	}
 </script>
 <style>
