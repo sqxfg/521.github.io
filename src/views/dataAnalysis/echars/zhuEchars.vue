@@ -31,7 +31,10 @@ let axisLabel={
    
 
         }
-if(props.ids=='popularMonthId'||props.ids=='popularLabelId'){
+
+
+const  drawLine=(data)=>{
+  if(props.ids=='popularMonthId'||props.ids=='popularLabelId'){
  axisLabel={
             show: true, // 确保标签显示
             rotate: 45, // 旋转标签可以节省空间
@@ -39,7 +42,7 @@ if(props.ids=='popularMonthId'||props.ids=='popularLabelId'){
 
         }
 }
-const  drawLine=(data)=>{
+
                 let myChart = echarts.init(document.getElementById(props.ids))
                 // 直方图
                 myChart.setOption({
@@ -64,6 +67,10 @@ const  drawLine=(data)=>{
 
     axisLabel:axisLabel
   },
+  tooltip: {
+          trigger: "item",
+          formatter: props.ids=='popularLabelId'? '{c}'+'个':'{c}'+'人',
+        },
   yAxis: {
     type: 'value',
     name:data.yName

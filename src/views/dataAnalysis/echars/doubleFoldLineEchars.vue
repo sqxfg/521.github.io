@@ -6,7 +6,7 @@
 
 <template>
     <div>
-        <div class="chartsItem" ref="mycharts" :id="ids" style="width:100%;height:32vh;"></div>
+        <div class="chartsItem" ref="mycharts" :id="ids" style="width:100%;height:30vh;"></div>
     </div>
 
 </template>

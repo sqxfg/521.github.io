@@ -7,7 +7,7 @@
             <div class="bigTit">
               数据总览
               <span class="littTit"
-                ></span
+                >数据只统计近一年（12个月）的数据</span
               >
             </div>
           </div>
@@ -50,7 +50,7 @@
                 <div class="line"></div>
                 <div class="bigTit">谈心谈话预警人员统计分析</div>
               </div>
-              <div class="littTit"></div>
+              <div class="littTit">数据只统计近一年（12个月）的数据</div>
             </div>
             <div>
               <ZhuEchars :ids="'yearAllEval'" :list="data.heartTalkList"></ZhuEchars>
@@ -68,11 +68,14 @@
         </div>
         <div class="cen_echar">
           <div class="bottom">
-              <div class="top">
-              <div class="line"></div>
+              <div class="topLine">
+                <div style="display: flex;">
+                  <div class="line"></div>
               <div class="bigTit">近一年谈心谈话每月次数折线图</div>
+                </div>
+        
               <div>
-             
+                <div class="littTit">次数根据谈心谈话添加的记录进行统计</div>
             </div>
             </div>
             <div>

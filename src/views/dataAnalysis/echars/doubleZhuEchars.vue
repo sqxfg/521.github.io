@@ -26,8 +26,23 @@ const props = defineProps({
 onBeforeUnmount(()=>{
     mychartss.dispose
 })
+let axisLabel={
+            show: true, // 确保标签显示
+   
+
+        }
+
+
 
 const  drawLine=(data)=>{
+  if(props.ids=='noSexPeople'&&data.listThree.length>5){
+ axisLabel={
+            show: true, // 确保标签显示
+            rotate: 45, // 旋转标签可以节省空间
+        
+
+        }
+}
                 let myChart = echarts.init(document.getElementById(props.ids))
                 // 直方图
                 myChart.setOption({
@@ -47,7 +62,8 @@ const  drawLine=(data)=>{
   xAxis: {
     name:'',
     type: 'category',
-    data: data.listThree
+    data: data.listThree,
+    axisLabel:axisLabel
   },
   yAxis: {
     name:'',

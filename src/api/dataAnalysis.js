@@ -1,9 +1,16 @@
 
 import request from '@/utils/request'
+import {
+	getStorage
+
+} from "@/utils/auth.js"
+const currentRoleId= getStorage("currentRoleId")?getStorage("currentRoleId"):getStorage("roleId")
 // 综合统计 人员名册
+
+
 export function getPersonSynthesis() {
 	return request({
-		url: '/dataanalysis/synthesis/getPersonSynthesis',
+		url: '/dataanalysis/synthesis/getPersonSynthesis/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -17,7 +24,7 @@ export function getAdministratorSynthesis() {
 // 综合统计 测评预警人数统计分析
 export function selectEvaluationWarning() {
 	return request({
-		url: '/dataanalysis/synthesis/selectEvaluationWarning',
+		url: '/dataanalysis/synthesis/selectEvaluationWarning/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -28,7 +35,7 @@ export function selectEvaluationWarning() {
 // 综合统计 心理预约数据统计
 export function selectAppointment() {
 	return request({
-		url: '/dataanalysis/synthesis/selectAppointment',
+		url: '/dataanalysis/synthesis/selectAppointment/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -37,7 +44,7 @@ export function selectAppointment() {
 // 综合统计 心理预约数据统计
 export function selectPersonnelData() {
 	return request({
-		url: '/dataanalysis/personnelData/selectPersonnelData',
+		url: '/dataanalysis/personnelData/selectPersonnelData/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -45,7 +52,7 @@ export function selectPersonnelData() {
 // 人员统计 总数统计
 export function selectPersonnelTissue() {
 	return request({
-		url: '/dataanalysis/personnelData/selectPersonnelTissue',
+		url: '/dataanalysis/personnelData/selectPersonnelTissue/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -53,14 +60,14 @@ export function selectPersonnelTissue() {
 // 人员统计 人员类别统计
 export function selectPersonRoll() {
 	return request({
-		url: '/dataanalysis/personnelData/selectPersonRoll',
+		url: '/dataanalysis/personnelData/selectPersonRoll/'+currentRoleId,
 		method: 'get',
 	})
 }
 // 人员统计 历年人员增长情况数据分析
 export function selectPersonYear() {
 	return request({
-		url: '/dataanalysis/personnelData/selectPersonYear',
+		url: '/dataanalysis/personnelData/selectPersonYear/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -68,14 +75,14 @@ export function selectPersonYear() {
 // 预约统计 近一年预约数据分析
 export function selectConsultPersonYear() {
 	return request({
-		url: '/dataanalysis/consult/selectConsultPersonYear',
+		url: '/dataanalysis/consult/selectConsultPersonYear/'+currentRoleId,
 		method: 'get',
 	})
 }
 // 预约统计 总览
 export function selectConsultPeople() {
 	return request({
-		url: '/dataanalysis/consult/selectConsultPeople',
+		url: '/dataanalysis/consult/selectConsultPeople/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -83,7 +90,7 @@ export function selectConsultPeople() {
 // 预约统计 不同维度男女占比总览
 export function selectConsultDimensions() {
 	return request({
-		url: '/dataanalysis/consult/selectConsultDimensions',
+		url: '/dataanalysis/consult/selectConsultDimensions/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -101,7 +108,7 @@ export function selectAppointmentScheduling() {
 // 谈心谈话 总览
 export function selectHeartTalk() {
 	return request({
-		url: '/dataanalysis/heartToHeartTalk/selectHeartTalk',
+		url: '/dataanalysis/heartToHeartTalk/selectHeartTalk/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -109,7 +116,7 @@ export function selectHeartTalk() {
 // 谈心谈话 预警人员分析
 export function selectHeartTalkWarning() {
 	return request({
-		url: '/dataanalysis/heartToHeartTalk/selectHeartTalkWarning',
+		url: '/dataanalysis/heartToHeartTalk/selectHeartTalkWarning/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -117,7 +124,7 @@ export function selectHeartTalkWarning() {
 // 谈心谈话 预警干预处理情况
 export function selectHeartTalkIntervene() {
 	return request({
-		url: '/dataanalysis/heartToHeartTalk/selectHeartTalkIntervene',
+		url: '/dataanalysis/heartToHeartTalk/selectHeartTalkIntervene/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -126,7 +133,7 @@ export function selectHeartTalkIntervene() {
 // 谈心谈话 每月次数折
 export function setAppointment() {
 	return request({
-		url: '/dataanalysis/heartToHeartTalk/selectAppointment',
+		url: '/dataanalysis/heartToHeartTalk/selectAppointment/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -135,7 +142,7 @@ export function setAppointment() {
 // 预警统计 预警人员统计分析
 export function selectWarningIntervention() {
 	return request({
-		url: '/dataanalysis/warningIntervention/selectWarningIntervention',
+		url: '/dataanalysis/warningIntervention/selectWarningIntervention/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -144,7 +151,7 @@ export function selectWarningIntervention() {
 
 export function selectHeartTalkInterveneWarning() {
 	return request({
-		url: '/dataanalysis/warningIntervention/selectHeartTalkIntervene',
+		url: '/dataanalysis/warningIntervention/selectHeartTalkIntervene/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -152,7 +159,7 @@ export function selectHeartTalkInterveneWarning() {
 
 export function selectInterventionTissue() {
 	return request({
-		url: '/dataanalysis/warningIntervention/selectInterventionTissue',
+		url: '/dataanalysis/warningIntervention/selectInterventionTissue/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -162,7 +169,7 @@ export function selectInterventionTissue() {
 
 export function selectIntervention() {
 	return request({
-		url: '/dataanalysis/warningIntervention/selectIntervention',
+		url: '/dataanalysis/warningIntervention/selectIntervention/'+currentRoleId,
 		method: 'get',
 	})
 }
