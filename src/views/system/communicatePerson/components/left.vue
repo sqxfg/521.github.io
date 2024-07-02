@@ -30,8 +30,7 @@
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5">
 				<!-- v-hasPermi="['system:communicatePerson:addTalk']" -->
-				<el-button class="_btn" plain type="primary" @click="AddTalk('')"
-					>添加谈话记录</el-button>
+				<el-button class="_btn" plain type="primary" @click="AddTalk('')">添加谈话记录</el-button>
 
 			</el-col>
 			<el-col :span="1.5">
@@ -64,16 +63,20 @@
 						<div v-html="scope.row.communicateText"></div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="communicateText" label="审核状态" show-overflow-tooltip />
+				<el-table-column prop="workflowStatus" label="审核状态" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-if="scope.row.workflowStatus==0">{{scope.row.level=='0'?'待确认':'待上报'}}</div>
+						<div v-if="scope.row.workflowStatus==1">{{scope.row.level=='0'?'已确认':'已上报'}}</div>
+					</template>
+				</el-table-column>
 				<el-table-column prop="communicateText" label="审核人" show-overflow-tooltip />
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
 							查看
 						</el-button>
-						<!-- 待审核状态下展示 -->
-						<el-button size="small" type="primary" link @click="goSubmit(scope.row)">
-							确认
+						<el-button size="small" type="primary" v-if="scope.row.workflowStatus=='0'" link
+							@click="operateBtn(scope.row)">{{scope.row.level=='0'?'确认':'上报'}}
 						</el-button>
 					</template>
 				</el-table-column>
@@ -83,7 +86,32 @@
 		</div>
 		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :detailRow="detailRow">
 		</checkDetail>
-
+		<!-- 上报 -->
+		<el-dialog class="custom-dialog-modal" v-model="showDialog" width="45%" @closed="beforeClose"
+			@open="beforeOpen">
+			<template #header>
+				<span class="_title">数据调整</span>
+			</template>
+			<el-form label-width="220px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+				<el-form-item prop="mentalityStatus" label="请标记该人员的心理状态 : ">
+					<el-radio-group v-model="formVal.mentalityStatus" @change="changeStatus">
+						<el-radio label="0">正常</el-radio>
+						<el-radio label="1">异常</el-radio>
+					</el-radio-group>
+				</el-form-item>
+				<el-form-item prop="mentalityWarn" label="请选择预警程度 : " v-if="showInput">
+					<el-select placeholder="请选择预警程度" v-model="formVal.mentalityWarn" class="_inputWidth">
+						<el-option label="轻度" value="1" />
+						<el-option label="中度" value="2" />
+						<el-option label="重度" value="3" />
+					</el-select>
+				</el-form-item>
+			</el-form>
+			<div class="_btns" style="margin-top: 50px;">
+				<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
+				<el-button type="primary" @click="submitForm('formVal')">确定</el-button>
+			</div>
+		</el-dialog>
 	</div>
 </template>
 
@@ -95,6 +123,7 @@
 	} from "@/api/dictionaryTable";
 	import {
 		getCommunicateList,
+		editCommunicate
 	} from "@/api/system/psychologicalWork";
 	import {
 		getTenantName,
@@ -118,22 +147,72 @@
 				checkDetail: false,
 				loading: true,
 				detailRow: "",
-
+				commissioner: "", //提交人Id
+				showDialog: false,
+				formVal: {
+					mentalityStatus: '',
+					mentalityWarn: ""
+				},
+				showInput: false,
+				rules: {
+					mentalityWarn: [{
+						required: true,
+						message: "请选择预警程度",
+						trigger: "change"
+					}]
+				},
+				rows: ""
 			};
 		},
 		components: {
 			checkDetail,
 		},
 		methods: {
-
-			// **************
-			goSubmit() {
-				this.$modal.confirm('是否确认当前记录？').then(() => {
-					// 确认逻辑
-					this.$modal.msgSuccess("审核成功");
-					this.getList();
-				}).catch(() => {});
+			beforeClose() {
+				this.$refs['formVal'].resetFields()
+				this.showInput = false
 			},
+			beforeOpen() {},
+			cancel(e) {
+				this.beforeClose()
+				this.showDialog = false
+			},
+			operateBtn(item) {
+				this.showDialog = true
+				this.rows = item
+			},
+			submitForm(e) {
+				this.$refs[e].validate((val) => {
+					if (val) {
+						console.log(this.rows, "this.rows");
+						this.formVal.id = this.rows.id
+						this.formVal.orgId = getStorage("orgId")
+						this.formVal.strId = this.rows.strId
+						this.formVal.flowId = this.rows.flowId
+						this.formVal.level = this.rows.level
+						this.formVal.tenantName = getTenantName()
+						editCommunicate(this.formVal).then(res => {
+							this.$message({
+								message: '上报成功',
+								type: 'success'
+							});
+							this.cancel()
+							this.getList()
+						})
+					}
+				})
+			},
+			changeStatus(e) {
+				if (e == '1') {
+					this.showInput = true
+					// 禁止隐私 显示状态
+				} else {
+					this.showInput = false
+					this.formVal.mentalityWarn = ""
+				}
+			},
+			// **************
+
 			search() {
 				this.getList()
 			},
@@ -186,8 +265,8 @@
 				this.loading = true
 				this.queryParams.tenantName = getTenantName()
 				this.queryParams.orgId = getStorage("orgId")
-				this.queryParams.communicateType = "0"
-				
+				this.queryParams.personnelType = "0"
+
 				getCommunicateList(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
@@ -200,7 +279,7 @@
 		mounted() {
 
 			this.getList()
-
+			this.commissioner = getStorage("userId")
 
 		}
 	};
