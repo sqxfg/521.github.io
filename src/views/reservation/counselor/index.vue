@@ -53,10 +53,10 @@
                 <el-button v-if="scope.row.status == 0" type="" @click="makeAppointment(scope.row)">预约</el-button>
                 <el-button v-if="scope.row.status == 1" type="" @click="makeAppointment(scope.row)">取消预约</el-button> -->
                 <span v-if="scope.row.status !== 0" type="" @click="appointmentDetails(scope.row)" class="handleLabel" style="margin-left:0" :class="{'noclick':scope.row.currentReservationNum == 0}">预约详情</span>
-                <span v-if="scope.row.status == 0" type="" @click="makeAppointment(scope.row)" class="handleLabel" >预约</span>
-                <span v-if="scope.row.status == 1" @click="updateAppoint(scope.row,5)" class="handleLabel" >取消预约</span>
-                <span v-if="scope.row.status == 3 && scope.row.isUpdate == 0" @click="updateAppoint(scope.row,2)" class="handleLabel" >签到</span>
-                <span v-if="scope.row.status == 3 && scope.row.isUpdate == 0 " @click="updateAppoint(scope.row,3)" class="handleLabel" >失约</span>
+                <span v-if="scope.row.status == 0 " type="" @click="makeAppointment(scope.row)" class="handleLabel" >预约</span>
+                <span v-if="scope.row.status == 1 " @click="updateAppoint(scope.row,5)" class="handleLabel" >取消预约</span>
+                <span v-if="(scope.row.status == 3 && scope.row.isUpdate == 0)" @click="updateAppoint(scope.row,2)" class="handleLabel" >签到</span>
+                <span v-if="(scope.row.status == 3 && scope.row.isUpdate == 0)  " @click="updateAppoint(scope.row,3)" class="handleLabel" >失约</span>
                 <!-- <span v-if="scope.row.status == 1" @click="cancleAppoint(scope.row)" style="cursor: pointer;margin-left:1vw">取消预约</span> -->
             </template>
             
