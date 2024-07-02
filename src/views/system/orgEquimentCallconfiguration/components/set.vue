@@ -148,7 +148,7 @@
         style="flex-direction: row; justify-content: space-around"
       >
         <div>充值总金额</div>
-        <div>{{ BalanceInfo.TotalRecharge }} 元</div>
+        <div>{{ BalanceInfo.totalRecharge }} 元</div>
       </div>
     </div>
     <el-form
@@ -435,13 +435,20 @@ export default {
         note: this.addform.note,
       };
       console.log(query, "query");
-      PostCallRecharge(query).then((response) => {
-        this.$message({
-          message: response.msg || "保存成功",
-          type: "success",
-        });
-        this.open1 = false;
-        this.getList();
+      this.$refs.addformRef.validate((valid) => {
+        if (valid) {
+          PostCallRecharge(query).then((response) => {
+            this.$message({
+              message: response.msg || "保存成功",
+              type: "success",
+            });
+            this.addform = {};
+            this.open1 = false;
+            this.getList();
+          });
+        } else {
+          return false;
+        }
       });
     },
     submitcaller() {

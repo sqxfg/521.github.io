@@ -155,8 +155,9 @@
         </el-form-item>
         <el-form-item label="充值单位：" prop="orgName">
           <el-input
+            disabled
             v-model="addform.orgName"
-            placeholder="请输入充值单位"
+            placeholder=""
             clearable
             style="width: 380px"
           />
@@ -278,6 +279,8 @@ import {
   callconfigurationList,
   getequPopupList,
   getequPopupListTob,
+  PostCallRecharge,
+  getAuthentication,
   getauthInfo,
 } from "@/api/system/callRecord";
 import useUserStore from "@/store/modules/user";
@@ -347,7 +350,34 @@ export default {
   methods: {
     showvalue(e) {
       getauthInfo(this.addform.userName).then((response) => {
-        console.log(response, "response");
+        this.addform.orgName = response.data.orgInfo.orgName;
+        this.orgId = response.data.orgInfo.orgId;
+      });
+    },
+    submitForm() {
+      let query = {
+        orgId: this.orgId,
+        rechargeType: this.addform.rechargeType,
+        rechargeMinutes: this.addform.rechargeMinutes,
+        rechargePersonal: this.addform.rechargePersonal,
+        rechargeAmount: this.addform.rechargeAmount,
+        evidentiaryMaterial: this.addform.evidentiaryMaterial,
+        note: this.addform.note,
+      };
+      this.$refs.addformRef.validate((valid) => {
+        if (valid) {
+          PostCallRecharge(query).then((response) => {
+            this.$message({
+              message: response.msg || "保存成功",
+              type: "success",
+            });
+            this.addform = {};
+            this.open1 = false;
+            this.getList();
+          });
+        } else {
+          return false;
+        }
       });
     },
     cancel() {
