@@ -56,7 +56,7 @@
                 <span v-if="scope.row.status == 0" type="" @click="makeAppointment(scope.row)" class="handleLabel" >预约</span>
                 <span v-if="scope.row.status == 1" @click="updateAppoint(scope.row,5)" class="handleLabel" >取消预约</span>
                 <span v-if="scope.row.status == 3 && scope.row.isUpdate == 0" @click="updateAppoint(scope.row,2)" class="handleLabel" >签到</span>
-                <span v-if="scope.row.status == 3 && scope.row.isUpdate == 0" @click="updateAppoint(scope.row,3)" class="handleLabel" >失约</span>
+                <span v-if="scope.row.status == 3 && scope.row.isUpdate == 0 " @click="updateAppoint(scope.row,3)" class="handleLabel" >失约</span>
                 <!-- <span v-if="scope.row.status == 1" @click="cancleAppoint(scope.row)" style="cursor: pointer;margin-left:1vw">取消预约</span> -->
             </template>
             
@@ -311,11 +311,11 @@ const dataList = ref()
 // 获取可预约列表
 const getList = (type) => {
   
-  names.value = []
+  // names.value = []
 
   getAppointmentRecordList(query.value).then(res => {
     tables.value = []
-    if(type !== 1){
+    if(type == 0){
       // 不需要重新搜索names
       names.value = []
       res.data.forEach(item => {
@@ -324,10 +324,13 @@ const getList = (type) => {
           counselorId:item.counselorId
         })
       })
-      names.value.unshift({
-        counselorName:'全部',
-        counselorId:''
-      })
+      if(names.value.length > 0){
+        names.value.unshift({
+          counselorName:'全部',
+          counselorId:''
+        })
+      }
+      
     }
     
     res.data.forEach(item => {
@@ -339,6 +342,7 @@ const getList = (type) => {
           e.modelId = item.modelId
           e.time = e.startDate + '-' + e.endDate
           e.date = item.date
+          // e.otherFlag = item.otherFlag
         })
         tables.value = [...tables.value,...item.reservationModelDetailList]
     })
@@ -376,7 +380,7 @@ const select = (index,name) => {
         query.value.counselorName = name
     }
     counIndex.value = index
-    getList(0)
+    getList(1)
 }
 // 切换周后进行咨询室查询
 const changeDay = async(d) => {
