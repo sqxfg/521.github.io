@@ -103,6 +103,7 @@
       <el-table-column label="通话结束时间" align="center" prop="endTime" />
       <el-table-column label="通话时长" align="center" prop="callDuration" />
       <el-table-column label="接听人" align="center" prop="answerPerson" />
+      <el-table-column label="拨打人" align="center" prop="callPerson" />
       <!-- <el-table-column label="通话文件" align="center" prop="fileUrl " /> -->
     </el-table>
 
@@ -153,7 +154,7 @@ export default {
   methods: {
     /** 导出按钮操作 */
     handleExport() {
-      this.queryParams.orgId = getStorage("orgId");
+      this.queryParams.orgId = this.formVal.orgId;
       this.download(
         "system/orgEquipmentCallRecord/export",
         {
