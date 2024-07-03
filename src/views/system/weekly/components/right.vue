@@ -2,15 +2,17 @@
 	<div>
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
-			<el-form-item prop="status">
-				<el-select placeholder="请选择状态" v-model="queryParams.status">
+			<el-form-item prop="workflowStatus">
+				<el-select placeholder="请选择状态" v-model="queryParams.workflowStatus">
+					<!-- （1=待上级确认，2待确认，3已完成） -->
 					<el-option label="待确认" value="0" />
-					<el-option label="待上级确认" value="1" />
+					<el-option label="已确认" value="1" />
+					
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="createTime">
-				<el-date-picker v-model="createTime" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right"
-					placeholder="请选择提交时间">
+			<el-form-item prop="escalationTime">
+				<el-date-picker v-model="queryParams.escalationTime" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
+					align="right" placeholder="请选择提交时间">
 				</el-date-picker>
 			</el-form-item>
 			<el-form-item>
@@ -30,15 +32,26 @@
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="80" />
-				<el-table-column prop="taskName" label="周报名称" show-overflow-tooltip />
-				<el-table-column prop="userName" label="提交人" show-overflow-tooltip />
-				<el-table-column prop="phonenumber" label="提交时间" show-overflow-tooltip />
-				<el-table-column prop="areaRegion" label="学生情况汇总" show-overflow-tooltip />
+				<el-table-column prop="reportCode" label="周报名称" show-overflow-tooltip />
+				<el-table-column prop="createBy" label="提交人" show-overflow-tooltip />
+				<el-table-column prop="createTime" label="提交时间" show-overflow-tooltip />
+				<el-table-column prop="studentTrends" label="学生情况汇总" show-overflow-tooltip />
+				<el-table-column prop="reportStatus" label="状态" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-if="scope.row.workflowStatus==0">{{scope.row.level=='0'?'待确认':'待上报'}}</div>
+						<div v-if="scope.row.workflowStatus==1">{{scope.row.level=='0'?'已确认':'已上报'}}</div>
+					</template>
+				</el-table-column>
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="goDetail()">
+						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
 							查看
 						</el-button>
+
+						<el-button size="small" type="primary" v-if="scope.row.workflowStatus=='0'" link
+							@click="operateBtn(scope.row)">{{scope.row.level=='0'?'确认':'上报'}}
+						</el-button>
+
 					</template>
 				</el-table-column>
 			</el-table>
@@ -63,7 +76,8 @@
 		getData,
 	} from "@/api/dictionaryTable";
 	import {
-		getSummaryReportList
+		getSummaryReportList,
+		editSummaryReport
 	} from "@/api/system/psychologicalWork";
 	export default {
 		data() {
@@ -71,13 +85,10 @@
 			return {
 				showSearch: true,
 				queryParams: {
-					orgName: "",
 					pageNum: 1,
 					pageSize: 10,
-					orgNature: "",
-					contractPeriod: "",
-					areaCode: [],
-					status: "",
+					workflowStatus: "",
+					escalationTime:""
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
@@ -85,6 +96,7 @@
 				checkDetail: false,
 				loading: true,
 				dateRange: [], //日期筛选
+				detailRow:""
 			};
 		},
 		components: {
@@ -92,6 +104,27 @@
 
 		},
 		methods: {
+			operateBtn(item) {
+				// this.$modal.confirm('是否确认删除心理量表名为"' + row.name + '"的数据项？').then(function() {
+				// 	return delScale(ids);
+				// })
+				let data = {}
+				data.id = item.id
+				data.reportType = "0"
+				data.orgId = getStorage("orgId")
+				data.strId = item.strId
+				data.flowId = item.flowId
+				data.level = item.level
+				data.tenantName = getTenantName()
+				editSummaryReport(data).then(res => {
+					this.$message({
+						message: '上报成功',
+						type: 'success'
+					});
+					this.getList()
+				})
+
+			},
 			search() {
 				if (this.createTime) {
 					this.dateRange[0] = this.createTime[0]
@@ -110,20 +143,34 @@
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
 			goDetail(row) {
+				this.detailRow = row
 				this.checkDetail = true
 			},
 
-
-
-
 			//点击导出
 			exportList() {
-				console.log("导出");
+				let d = new Date()
+				let str = ""
+				str += d.getFullYear() + '-'; //获取当前年份
+				str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
+				str += d.getDate() + " ";
+				let data = {
+					orgId: getStorage("orgId"),
+					tenantName: getTenantName(),
+					reportType: "0",
+					personnelType: "1"
+				}
+				this.download("/testtask/summaryReport/export", {
+					...data
+				}, `心理委员周报${str}.xlsx`).then(res => {
+					this.$refs.TABLE.clearSelection();
+				})
 			},
 			getList() {
 				this.loading = true
 				this.queryParams.tenantName = getTenantName()
 				this.queryParams.orgId = getStorage("orgId")
+				this.queryParams.personnelType = "1"
 				getSummaryReportList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
