@@ -257,7 +257,6 @@
 			currentRole: item.roles[0].roleId
 		}
 		changeToken(dataObj).then(res => {
-			setStorage("roleId", value);
 			setToken(res.data.access_token);
 			let data = {
 				orgId: item.orgId,
