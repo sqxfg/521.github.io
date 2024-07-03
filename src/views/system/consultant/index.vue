@@ -223,6 +223,16 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="申请终端"
+        align="center"
+        prop="source"
+        width="100"
+      >
+        <template #default="scope">
+          {{ scope.row.source == 0 ? '小程序' : '网站' }}
+        </template>
+      </el-table-column>
+      <el-table-column
         label="操作"
         align="center"
         class-name="small-padding fixed-width"
@@ -451,15 +461,15 @@ export default {
       //擅长领域列表
       getData("consultant_field").then((res) => {
         that.fieldList = res.data;
-      });
 
-      listConsultant(that.queryParams).then((response) => {
+        listConsultant(that.queryParams).then((response) => {
         that.consultantList = response.rows;
         that.consultantList.forEach((item) => {
           let arr = [];
           if (item.field) {
             item.field = item.field.split(",");
             item.field.forEach((Item) => {
+              console.log(that.fieldList,474)
               that.fieldList.forEach((p) => {
                 if (Item == p.dictValue) {
                   arr.push(p.dictLabel);
@@ -472,6 +482,9 @@ export default {
         that.total = response.total;
         that.loading = false;
       });
+      });
+
+      
     },
     // 取消按钮
     cancel() {
