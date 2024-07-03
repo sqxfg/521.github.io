@@ -231,7 +231,7 @@ export function selectPopularStatisticsList() {
 
 export function selectEvaluationActivityPerson() {
 	return request({
-		url: '/dataanalysis/evaluationActivity/selectEvaluationActivityPerson',
+		url: '/dataanalysis/evaluationActivity/selectEvaluationActivityPerson/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -244,7 +244,7 @@ export function selectEvaluationActivityPerson() {
 
 export function selectEvaluationActivityYearList() {
 	return request({
-		url: '/dataanalysis/evaluationActivity/selectEvaluationActivityYearList',
+		url: '/dataanalysis/evaluationActivity/selectEvaluationActivityYearList/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -254,7 +254,7 @@ export function selectEvaluationActivityYearList() {
 
 export function selectEvaluationScaleList() {
 	return request({
-		url: '/dataanalysis/evaluationActivity/selectEvaluationScaleList',
+		url: '/dataanalysis/evaluationActivity/selectEvaluationScaleList/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -264,7 +264,7 @@ export function selectEvaluationScaleList() {
 
 export function selectEvaluationRoundList() {
 	return request({
-		url: '/dataanalysis/evaluationActivity/selectEvaluationRoundList',
+		url: '/dataanalysis/evaluationActivity/selectEvaluationRoundList/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -275,7 +275,7 @@ export function selectEvaluationRoundList() {
 
 export function selectEvaluationFactorList() {
 	return request({
-		url: '/dataanalysis/evaluationActivity/selectEvaluationFactorList',
+		url: '/dataanalysis/evaluationActivity/selectEvaluationFactorList/'+currentRoleId,
 		method: 'get',
 	})
 }
