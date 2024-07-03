@@ -5,13 +5,13 @@
 			<span class="_title">人员转移</span>
 		</template>
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-			<el-form-item prop="oldStrId" label="所属组织 : ">
+			<el-form-item prop="oldStrId" label="所属组织 : " v-if=" visitorIdList === '' ">
 				<el-cascader :options="treeList" :props="{ value:'strId',label:'strName',checkStrictly:'true'}"
-					clearable disabled placeholder="请选择所属组织" v-model="formVal.oldStrId"></el-cascader>
+					clearable disabled placeholder="请选择所属组织" v-model="formVal.oldStrId" style="width: 300px"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="StrId" label="※转移后组织 : ">
 				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
-					clearable placeholder="请选择所属组织" v-model="formVal.StrId" @change="changeStr"></el-cascader>
+					clearable placeholder="请选择所属组织" v-model="formVal.StrId" @change="changeStr" style="width: 300px"></el-cascader>
 			</el-form-item>
 			<!-- 存在测评时展示 -->
 			<el-form-item prop="joinTask" v-if="showJoin">
@@ -39,11 +39,11 @@
 		getStorage,
 		getTenantName
 	} from "@/utils/auth";
-	import {
-		editorgVisitor,
-		getTaskTesterList,
-		addTaskTesterList
-	} from "@/api/system/orgVisitor";
+  import {
+    editorgVisitor,
+    getTaskTesterList,
+    addTaskTesterList, moveStructure
+  } from "@/api/system/orgVisitor";
 	export default {
 		data() {
 			return {
@@ -64,7 +64,7 @@
 				}
 			}
 		},
-		props: ["moveUserShow", "treeList", "row"],
+		props: ["moveUserShow", "treeList", "visitorIdList", "row"],
 		methods: {
 			changeStr(e) {
 				let data = {}
@@ -81,8 +81,10 @@
 				})
 			},
 			openDrawer() {
-				let oldStrId = this.row.strId.split(",")
-				this.formVal.oldStrId = oldStrId[oldStrId.length - 1]
+        if (this.visitorIdList === "") {
+          let oldStrId = this.row.strId.split(",")
+          this.formVal.oldStrId = oldStrId[oldStrId.length - 1]
+        }
 			},
 			beforeClose() {
 				this.$parent.moveUserShow = false
@@ -93,31 +95,48 @@
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
 						this.formVal.strId = this.formVal.StrId.join(",")
-						this.formVal.visitorId = this.row.visitorId
-						editorgVisitor(this.formVal).then(res => {
-							if (res.code == "200") {
-								if (this.formVal.joinTask && this.formVal.joinTask == '0') {
-									// 走加入测评
-									let data = {}
-									data.strId = this.formVal.StrId.join(",")
-									data.orgId = getStorage("orgId")
-									data.taskStatus = 1
-									data.taskType = 1
-									data.tenantName = getTenantName();
-									data.visId = this.row.visitorId
-									addTaskTesterList(data).then(res => {
+            // 指定人员转移
+            if (this.visitorIdList === "") {
+              this.formVal.visitorId = this.row.visitorId
+              editorgVisitor(this.formVal).then(res => {
+                if (res.code == "200") {
+                  if (this.formVal.joinTask && this.formVal.joinTask == '0') {
+                    // 走加入测评
+                    let data = {}
+                    data.strId = this.formVal.StrId.join(",")
+                    data.orgId = getStorage("orgId")
+                    data.taskStatus = 1
+                    data.taskType = 1
+                    data.tenantName = getTenantName();
+                    data.visId = this.row.visitorId
+                    addTaskTesterList(data).then(res => {
 
-									})
-								}
-								this.$message({
-									message: '转移成功',
-									type: 'success'
-								});
-								this.$refs.formVal.resetFields()
-								this.$parent.moveUserShow = false
-								this.$parent.getList()
-							}
-						})
+                    })
+                  }
+                  this.$message({
+                    message: '转移成功',
+                    type: 'success'
+                  });
+                  this.$refs.formVal.resetFields()
+                  this.$parent.moveUserShow = false
+                  this.$parent.getList()
+                }
+              })
+            } else {
+              // 批量人员转移
+              this.formVal.visitorId = this.visitorIdList
+              moveStructure(this.formVal).then(res => {
+                if (res.code == "200") {
+                  this.$message({
+                    message: '批量转移成功',
+                    type: 'success'
+                  });
+                  this.$refs.formVal.resetFields()
+                  this.$parent.moveUserShow = false
+                  this.$parent.getList()
+                }
+              })
+            }
 					}
 				});
 			},

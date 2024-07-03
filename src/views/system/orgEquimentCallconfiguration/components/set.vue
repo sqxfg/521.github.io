@@ -5,8 +5,16 @@
       <div class="title">通话配置</div>
     </div>
     <div class="flex-box">
-      <div class="flex-item" v-for="(item, index) in BoundList" :key="index">
-        <el-icon size="100px"><Platform /></el-icon>
+      <div
+        class="flex-item border-box"
+        v-for="(item, index) in BoundList"
+        :key="index"
+      >
+        <!-- <el-icon size="100px"><Platform /></el-icon> -->
+        <img
+          style="width: 145px; height: 82px"
+          src="../../../../assets/images/image44.png"
+        />
         <div class="time">{{ item.createTime }}</div>
         <div class="equipmentCode">{{ item.equipmentCode }}</div>
         <div class="equipmentName">
@@ -36,7 +44,42 @@
       <div class="span"></div>
       <div class="title">以下为单位绑定的接听老师</div>
     </div>
-    <div class="flex-box">
+    <div style="padding: 20px 0; position: relative">
+      <el-table
+        :data="callerList"
+        :header-cell-style="{ background: '#E3F0FF !important' }"
+      >
+        <el-table-column label="通话终端号码" align="center" prop="phone" />
+        <el-table-column label="姓" align="center" prop="lastName" />
+        <el-table-column label="名" align="center" prop="firstName" />
+        <el-table-column label="操作" align="center" width="200">
+          <template #default="scope">
+            <el-button
+              size="small"
+              type="primary"
+              link
+              @click="showcaller('1', scope.row)"
+              v-hasPermi="['system:orgRole:edit']"
+              >编辑
+            </el-button>
+            <el-button
+              size="small"
+              type="danger"
+              link
+              @click="deletecaller(scope.row)"
+              v-hasPermi="['system:orgRole:remove']"
+              >删除
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <div class="add-box" v-if="!adminStatus && callerList.length < 3">
+        <el-button type="primary" plain @click="showcaller('0')"
+          >添加号码</el-button
+        >
+      </div>
+    </div>
+    <!-- <div class="flex-box">
       <div
         class="flex-item"
         style="width: 25%"
@@ -70,7 +113,7 @@
       >
         添加号码
       </div>
-    </div>
+    </div> -->
     <!-- 添加/编辑 弹窗  -->
     <el-dialog
       :title="callertitle"
@@ -113,7 +156,7 @@
         class="dialog-footer"
         style="text-align: center; margin-top: 50px"
       >
-        <el-button @click="showdiv = false">取 消</el-button>
+        <el-button @click="cancelFun">取 消</el-button>
         <el-button type="primary" @click="submitcaller">确 定</el-button>
       </div>
     </el-dialog>
@@ -123,32 +166,40 @@
     </div>
     <div class="flex-box" v-if="adminStatus">
       <div
-        class="flex-item"
+        class="flex-item background-box"
         style="flex-direction: row; justify-content: space-around"
       >
-        <div>使用分钟数</div>
-        <div>{{ BalanceInfo.usedTime }} 分钟</div>
+        <div style="margin-bottom: 10px">使用分钟数</div>
+        <div>
+          <span class="color-span">{{ BalanceInfo.usedTime }}</span> 分钟
+        </div>
       </div>
       <div
-        class="flex-item"
+        class="flex-item background-box"
         style="flex-direction: row; justify-content: space-around"
       >
-        <div>剩余分钟数</div>
-        <div>{{ BalanceInfo.timeBalance }} 分钟</div>
+        <div style="margin-bottom: 10px">剩余分钟数</div>
+        <div>
+          <span class="color-span">{{ BalanceInfo.timeBalance }}</span> 分钟
+        </div>
       </div>
       <div
-        class="flex-item"
+        class="flex-item background-box"
         style="flex-direction: row; justify-content: space-around"
       >
-        <div>总时长</div>
-        <div>{{ BalanceInfo.totalTime }} 分钟</div>
+        <div style="margin-bottom: 10px">总时长</div>
+        <div>
+          <span class="color-span">{{ BalanceInfo.totalTime }}</span> 分钟
+        </div>
       </div>
       <div
-        class="flex-item"
+        class="flex-item background-box"
         style="flex-direction: row; justify-content: space-around"
       >
-        <div>充值总金额</div>
-        <div>{{ BalanceInfo.TotalRecharge }} 元</div>
+        <div style="margin-bottom: 10px">充值总金额</div>
+        <div>
+          <span class="color-span">{{ BalanceInfo.totalRecharge }}</span> 元
+        </div>
       </div>
     </div>
     <el-form
@@ -405,7 +456,7 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
-        // orgId: getStorage("orgId"),
+        orgId: getStorage("orgId"),
         params: { beginTime: undefined, endTime: undefined }, //{beginTime:发布开始时间，endTime：发布结束时间}
       },
       orgId: "2a51fbe45380419889a7191ba6bc0422",
@@ -435,14 +486,29 @@ export default {
         note: this.addform.note,
       };
       console.log(query, "query");
-      PostCallRecharge(query).then((response) => {
-        this.$message({
-          message: response.msg || "保存成功",
-          type: "success",
-        });
-        this.open1 = false;
-        this.getList();
+      this.$refs.addformRef.validate((valid) => {
+        if (valid) {
+          PostCallRecharge(query).then((response) => {
+            this.$message({
+              message: response.msg || "保存成功",
+              type: "success",
+            });
+            this.addform = {};
+            this.open1 = false;
+            this.getList();
+          });
+        } else {
+          return false;
+        }
       });
+    },
+    cancel() {
+      this.addform = {};
+      this.open1 = false;
+    },
+    cancelFun() {
+      this.$refs.formCaller.clearValidate();
+      this.showdiv = false;
     },
     submitcaller() {
       console.log(this.callertype, this.formCaller, "this.callertype");
@@ -655,9 +721,10 @@ export default {
   align-items: center;
   padding: 20px;
   .span {
-    width: 10px;
-    height: 24px;
-    background-color: #00bfbf;
+    width: 4px;
+    height: 18px;
+    border-radius: 5px;
+    background-color: #3794fe;
   }
   .title {
     width: 280px;
@@ -713,12 +780,31 @@ export default {
       text-align: center;
     }
   }
-  .add-box {
-    width: 20%;
-    text-align: right;
-    margin-top: 20px;
-    cursor: pointer;
-    color: #00bfbf;
+  .background-box {
+    padding: 40px 0;
+    border: 1px solid #3794fe;
+    width: 22%;
+    border-radius: 10px;
+    margin-right: 30px;
+    display: flex;
+    flex-direction: column !important;
+    background: linear-gradient(to bottom, #e3f0ff, #fcfdff);
+    .color-span {
+      font-size: 30px;
+      color: #3794fe;
+    }
   }
+  .border-box {
+    width: 22%;
+    border-radius: 10px;
+    margin-right: 30px;
+    border: 1px solid #3794fe;
+  }
+}
+
+.add-box {
+  width: 100%;
+  text-align: right;
+  margin-top: 20px;
 }
 </style>

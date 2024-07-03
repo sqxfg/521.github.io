@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-09 11:45:44
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-06-11 14:20:08
+ * @LastEditTime: 2024-07-03 09:44:03
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\appointmentDetails.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -15,7 +15,7 @@
             </div>
             <div class="rightBtns">
                 <el-button type="" @click="qiandao" v-if="(!msg.cancelReason)  && ( (msg.status == 1 && can)|| (msg.status == 3 && msg.isUpdate == 0))">签到</el-button>
-                <el-button type="" @click="addNote" v-if="(!msg.cancelReason) && msg.status != 3 && msg.status != 5 && (can || can2)" v-hasPermi="['system:appointments:addRecord']">添加咨询记录</el-button>
+                <el-button type="" @click="addNote" v-if="(!msg.cancelReason) && msg.status != 3 && msg.status != 5 && (can || can2)">添加咨询记录</el-button>
             </div>
         </div>
         <!-- 本次咨询信息 -->
@@ -127,7 +127,7 @@
         </el-row> -->
 
         <!-- 左侧抽屉 -->
-        <el-drawer v-model="showDrawer" modal-class="custom-drawer-modal" size="500px" title="添加记录">
+        <el-drawer v-model="showDrawer" @closed="cancle" modal-class="custom-drawer-modal" size="500px" title="添加记录">
           <el-form label-width="130px" :model="addData" rules="rules" ref="formRef">
             <el-form-item label="※记录内容：" prop="recordContent">
               <el-input type="textarea" v-model="addData.recordContent"></el-input>
@@ -229,7 +229,9 @@ function isTodayGreaterThan(dateString) {
     // 所以我们可以直接比较这两个Date对象  
     return today >= inputDate;  
 }  
-
+const handleClose = () => {
+  cancle()
+}
 const isDay = (date1, date2) => {  
     return (  
         date1.getFullYear() > date2.getFullYear() &&  
@@ -276,6 +278,10 @@ const addNote = () => {
 const radio = ref('')
 const yujing = ref('')
 const yj_options = ref([
+  {
+    lavel:'正常',
+    value:'正常'
+  },
   {
     lavel:'轻度',
     value:'轻度'

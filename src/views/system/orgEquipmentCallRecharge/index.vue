@@ -43,7 +43,7 @@
           <div class="top-item">
             <div class="text">
               <div>{{ usedTime }}</div>
-              <div>已通话分钟数</div>
+              <div>已用通话分钟数</div>
             </div>
           </div>
         </el-col>

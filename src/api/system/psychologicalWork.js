@@ -25,6 +25,14 @@ export function getCommunicateDetail(data) {
 		method: 'get',
 	})
 }
+// 上报
+export function editCommunicate(data) {
+	return request({
+		url: '/testtask/communicate',
+		method: 'PUT',
+		data: data
+	})
+}
 // 添加谈话
 export function addCommunicate(data) {
 	return request({
@@ -33,12 +41,21 @@ export function addCommunicate(data) {
 		data: data
 	})
 }
+
 //谈话列表
 export function getCommunicateList(data) {
 	return request({
 		url: '/testtask/communicate/list',
 		method: 'get',
 		params: data
+	})
+}
+// 编辑周/月报
+export function editSummaryReport(data) {
+	return request({
+		url: '/testtask/summaryReport',
+		method: 'PUT',
+		data: data
 	})
 }
 // 添加周/月报

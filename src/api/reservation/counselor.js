@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-20 17:21:13
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-07 09:03:54
+ * @LastEditTime: 2024-07-03 09:51:27
  * @FilePath: \daotu-cloud-vue3\src\api\reservation\counselor.js
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  */
@@ -70,9 +70,9 @@ export function updateStatusBatch(data){
 }
 
 //新增预约的时候，选择内部人员查询列表接口/appointments/getVisitorList/{name}
-export function getVisitorList(name){
+export function getVisitorList(name,date){
     return request({
-        url:`/system/appointments/getVisitorList?name=${name}`,
+        url:`/system/appointments/getVisitorList?name=${name}&date=${date}`,
         method:'get'
     })
 }
@@ -159,5 +159,13 @@ export function scheduledListByModelId(query){
         url:`/system/scheduling/scheduledListByModelId`,
         method:'get',
         params:query
+    })
+}
+
+// 排班时候查询用户多角色
+export function getUserRoleList(userId){
+    return request({
+        url:`/system/user/getUserRoleList?userId=${userId}`,
+        method:'get'
     })
 }
