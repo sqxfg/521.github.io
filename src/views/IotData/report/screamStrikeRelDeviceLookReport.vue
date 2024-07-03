@@ -123,8 +123,8 @@ import jsPDF from 'jspdf'
               }).then(canvas => {
 			        	let histoyImage=''
                 histoyImage=canvas.toDataURL("image/png")
-                console.log(histoyImage)
-				        downloadPDF(histoyImage)
+                const img=ref([histoyImage])
+				        downloadPDF(img)
               }).catch((e) => {})
           
           },200);

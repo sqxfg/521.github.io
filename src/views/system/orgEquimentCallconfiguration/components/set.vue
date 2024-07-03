@@ -52,7 +52,7 @@
         <el-table-column label="通话终端号码" align="center" prop="phone" />
         <el-table-column label="姓" align="center" prop="lastName" />
         <el-table-column label="名" align="center" prop="firstName" />
-        <el-table-column label="操作" width="200">
+        <el-table-column label="操作" align="center" width="200">
           <template #default="scope">
             <el-button
               size="small"
@@ -64,7 +64,7 @@
             </el-button>
             <el-button
               size="small"
-              type="primary"
+              type="danger"
               link
               @click="deletecaller(scope.row)"
               v-hasPermi="['system:orgRole:remove']"
@@ -156,7 +156,7 @@
         class="dialog-footer"
         style="text-align: center; margin-top: 50px"
       >
-        <el-button @click="showdiv = false">取 消</el-button>
+        <el-button @click="cancelFun">取 消</el-button>
         <el-button type="primary" @click="submitcaller">确 定</el-button>
       </div>
     </el-dialog>
@@ -501,6 +501,14 @@ export default {
           return false;
         }
       });
+    },
+    cancel() {
+      this.addform = {};
+      this.open1 = false;
+    },
+    cancelFun() {
+      this.$refs.formCaller.clearValidate();
+      this.showdiv = false;
     },
     submitcaller() {
       console.log(this.callertype, this.formCaller, "this.callertype");
