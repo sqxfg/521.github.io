@@ -88,7 +88,7 @@
               <div class="line"></div>
               <div class="bigTit">近一个月科普标签排名情况统计分析</div>
             </div>
-            <div class="littTit">数据统计近十二个月的所有数据
+            <div class="littTit">
 </div>
           </div>
           <div  class="mgT4" >

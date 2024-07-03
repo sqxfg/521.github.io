@@ -801,8 +801,8 @@ const	newimgeOne=()=>{
               }).then(canvas => {
 			        	let histoyImage=''
                 histoyImage=canvas.toDataURL("image/png")
-					
-                resolve(histoyImage)
+                const img=ref([histoyImage])
+				        downloadPDF(img)
               }).catch((e) => {})
           
           },200);
@@ -817,7 +817,7 @@ const	newimgeOne=()=>{
     }
     const downloadPDF = async (base64Images) => {
         console.log(123)
-		await	reportPdfExport({files:base64Images}).then(res=>{
+		await	reportPdfExport({files:base64Images.value}).then(res=>{
 				if(res.code==200){
 					ElMessage({
     message: '导出成功',
