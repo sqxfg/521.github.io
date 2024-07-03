@@ -110,16 +110,16 @@
 		font-size: 14px;
 		line-height: 50px;
 		margin-left: 8px;
-
+		color: #fff !important;
 		.no-redirect {
-			color: #97a8be;
+			color: #fff !important;
 			cursor: text;
 		}
 
 		.el-breadcrumb__item {
 			.el-breadcrumb__inner {
 				a {
-					color: #97a8be
+					color: #fff !important;
 				}
 
 			}

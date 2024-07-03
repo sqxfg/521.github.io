@@ -75,7 +75,13 @@
 				</el-tabs>
 			</div>
 
-
+			<div class="dowanLoadDiv">
+				<span>访问时推荐使用谷歌浏览器</span>
+				<a href="https://www.google.cn/chrome/" target="_blank">
+					<el-image style="width: 22px; height: 22px; margin: 0 15px; opacity: 1" class="googleLogo"
+						:src="google" />
+				</a>
+			</div>
 
 		</div>
 		<div class="right-view">
@@ -87,7 +93,7 @@
 				<div class="tip-content">
 					心理生态云平台始终坚持走在行业的最前沿，做最实用普惠的践行者;<br />始终坚持四位一体的心理工作体系，让心理工作变的更加容易!
 				</div>
-				
+
 			</div>
 			<div class="image_view_group">
 				<div class="image_view">
@@ -107,13 +113,7 @@
 					<div style="opacity: 0.8; margin-top: 2px;">干预处置</div>
 				</div>
 			</div>
-			<div class="dowanLoadDiv">
-				<span>访问时推荐使用谷歌浏览器</span>
-				<a href="https://www.google.cn/chrome/" target="_blank">
-					<el-image style="width: 22px; height: 22px; margin: 0 15px; opacity: 1" class="googleLogo"
-						:src="google" />
-				</a>
-			</div>
+
 		</div>
 	</div>
 </template>
@@ -414,7 +414,7 @@
 
 		.left-view {
 			width: 45%;
-
+			height: 50%;
 			.title {
 				margin: 0px auto 30px auto;
 				text-align: left;
@@ -434,7 +434,14 @@
 				}
 			}
 		}
-
+		.dowanLoadDiv {
+			display: flex;
+			justify-content: center;
+			color: #5fa9fe;
+			font-size: 14px;
+			width: 100%;
+			margin-top: 130px;
+		}
 		.right-view {
 			width: 55%;
 			background-color: #5fa9fe;
@@ -467,6 +474,7 @@
 				bottom: 6vh; */
 				width: 100%;
 				margin-top: 20px;
+
 				.tip-title {
 					font-size: 24px;
 					color: #fff;
@@ -486,14 +494,7 @@
 				}
 			}
 
-			.dowanLoadDiv {
-				display: flex;
-				justify-content: center;
-				color: #fff;
-				font-size: 14px;
-				width: 100%;
-				margin-top: 30px;
-			}
+			
 		}
 	}
 

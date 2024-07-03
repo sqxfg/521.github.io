@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-16 09:37:46
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-06-28 09:21:06
+ * @LastEditTime: 2024-07-03 09:21:38
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\paiban.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -55,15 +55,17 @@
                     </template>
                     <!-- 0未排班 1可预约 2已取消  -->
                    <template #default="scope">
+                     
                     <view v-if="scope.row.dateWeekVoList[j].isSchedule == 0 && !(new Date(Date.parse(scope.row.dateWeekVoList[j].date)) <= Date.now())" class="curson seeModel" @click="goPaiBan2(scope.row)">
                       <view>未排班</view>
                       <view class="red" >立即排班</view>
                     </view>
-                    <view v-if="scope.row.dateWeekVoList[j].isSchedule == 0 && new Date(Date.parse(scope.row.dateWeekVoList[j].date)) <= Date.now()" class="curson seeModel" >
+                    <view v-else-if="scope.row.dateWeekVoList[j].isSchedule == 0 && new Date(Date.parse(scope.row.dateWeekVoList[j].date)) <= Date.now()" class="curson seeModel" >
                       <view>未排班</view>
                     </view>
-                    <span v-if="scope.row.dateWeekVoList[j].isSchedule == 1" class="blue curson" @click="cancelPb(scope.row,scope.row.dateWeekVoList[j])">可预约</span>
-                    <view v-if="scope.row.dateWeekVoList[j].isSchedule == 3" class="seeModel curson" @click="changeModel(scope.row,index,j)">
+                    <span v-if="scope.row.dateWeekVoList[j].isSchedule == 1 && !(new Date(Date.parse(scope.row.dateWeekVoList[j].date)) <= Date.now())" class="blue curson" @click="cancelPb(scope.row,scope.row.dateWeekVoList[j])">可预约</span>
+                    <span v-else-if="scope.row.dateWeekVoList[j].isSchedule == 1 && new Date(Date.parse(scope.row.dateWeekVoList[j].date)) <= Date.now()" class="curson">可预约</span>
+                    <view v-if="scope.row.dateWeekVoList[j].isSchedule == 3 " class="seeModel curson" @click="changeModel(scope.row,index,j)">
                       <view>时间模版不符</view>
                       <view class="fw">立即查看</view>
                     </view>
@@ -134,17 +136,18 @@ onMounted(() => {
 const Index = ref('')
 // 切换上一周下一周
 const changeWeek = (type,e,index) => {
-  data.value.offset = e.offSet
+  console.log(type,e.offSet,index,139)
+  // data.value.offset = e.offSet
   if(type == -1){
     // 上一周
-    data.value.offset--
+    data.value.offset = e.offSet - 1
     data.value.counselorId = e.counselorId
     data.value.modelId = e.modelId
     Index.value = index
     init(1)
   }else if(type ==1){
     // 下一周
-    data.value.offset++
+    data.value.offset = e.offSet + 1
     data.value.counselorId = e.counselorId
     data.value.modelId = e.modelId
     Index.value = index
@@ -191,7 +194,8 @@ const changeModel = (e,index,j) => {
   const query = {
     counselorId:e.counselorId,
     date:e.dateWeekVoList[0].date,
-    modelId:e.dateWeekVoList[j].modelId
+    modelId:e.dateWeekVoList[j].modelId,
+    offSet:data.value.offset
   }
   scheduledListByModelId(query).then(res => {
     // res.data.forEach((item,i) => {

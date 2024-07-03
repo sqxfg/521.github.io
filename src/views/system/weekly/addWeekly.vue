@@ -17,7 +17,7 @@
 			<el-form-item prop="followStudent" label="特别关注对象 : ">
 				<view  class="_personList">
 					<el-tooltip class="item" effect="dark" :content="warnVisList.toString()" placement="top-start">
-						{{warnVisList.toString()}}
+						{{warnVisList.toString()?warnVisList.toString():'暂无'}}
 					</el-tooltip>
 				</view>
 			</el-form-item>
@@ -180,6 +180,10 @@
 				this.queryParams.tenantName = getTenantName()
 				this.queryParams.escalationTime = year + "-" + month + "-" + day
 				this.queryParams.orgId = getStorage("orgId")
+				this.queryParams.personnelType = "0"
+				this.queryParams.commissioner = getStorage("userId") 
+				this.queryParams.strId = getStorage("strId") 
+				
 				this.$refs[queryForm].validate((val) => {
 					if (val) {
 						this.queryParams.reportCode = this.weekNumber + "-" + this.queryParams.code
