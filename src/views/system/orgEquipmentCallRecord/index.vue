@@ -66,6 +66,7 @@
       <el-table-column label="通话时长" align="center" prop="callDuration" />
       <el-table-column label="总时长" align="center" prop="callDuration" />
       <el-table-column label="接听人" align="center" prop="answerPerson" />
+      <el-table-column label="拨打人" align="center" prop="callPerson" />
       <!-- <el-table-column label="通话文件" align="center" prop="fileUrl" /> -->
     </el-table>
 

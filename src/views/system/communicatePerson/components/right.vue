@@ -41,20 +41,38 @@
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
-				<el-table-column prop="userName" label="上报人" show-overflow-tooltip />
-				<el-table-column prop="userName" label="谈话对象" show-overflow-tooltip />
-				<el-table-column prop="phonenumber" label="上报时间" show-overflow-tooltip />
-				<el-table-column prop="phonenumber" label="谈话时间" show-overflow-tooltip />
-				<el-table-column prop="nickName" label="学生心理状态" show-overflow-tooltip />
-				<el-table-column prop="areaRegion" label="数据状态" show-overflow-tooltip />
-				<el-table-column prop="areaRegion" label="谈话内容" show-overflow-tooltip />
+				<el-table-column prop="createBy" label="上报人" show-overflow-tooltip />
+				<el-table-column prop="visName" label="谈话对象" show-overflow-tooltip />
+				<el-table-column prop="createTime" label="上报时间" show-overflow-tooltip />
+				<el-table-column prop="communicateDate" label="谈话时间" show-overflow-tooltip />
+				<el-table-column prop="mentalityStatus" label="学生心理状态" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-if="scope.row.mentalityStatus==0">正常</div>
+						<div v-else-if="scope.row.mentalityStatus==1&&scope.row.mentalityWarn==1">异常(轻度)</div>
+						<div v-else-if="scope.row.mentalityStatus==1&&scope.row.mentalityWarn==2">异常(中度)</div>
+						<div v-else-if="scope.row.mentalityStatus==1&&scope.row.mentalityWarn==3">异常(重度)</div>
+					</template>
+				</el-table-column>
+				<el-table-column prop="workflowStatus" label="审核状态" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-if="scope.row.workflowStatus==0">{{scope.row.level=='0'?'待确认':'待上报'}}</div>
+						<div v-if="scope.row.workflowStatus==1">{{scope.row.level=='0'?'已确认':'已上报'}}</div>
+					</template>
+				</el-table-column>
+				<el-table-column prop="communicateText" label="谈话内容" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-html="scope.row.communicateText"></div>
+
+					</template>
+				</el-table-column>
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="goDetail()">
+						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
 							查看
 						</el-button>
 
-						<el-button size="small" type="primary" link @click="operateBtn()">上报
+						<el-button size="small" type="primary" v-if="scope.row.workflowStatus=='0'" link
+							@click="operateBtn(scope.row)">{{scope.row.level=='0'?'确认':'上报'}}
 						</el-button>
 
 					</template>
@@ -63,7 +81,7 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail">
+		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :detailRow="detailRow">
 		</checkDetail>
 		<!-- 上报 -->
 		<el-dialog class="custom-dialog-modal" v-model="showDialog" width="45%" @closed="beforeClose"
@@ -79,7 +97,7 @@
 					</el-radio-group>
 				</el-form-item>
 				<el-form-item prop="mentalityWarn" label="请选择预警程度 : " v-if="showInput">
-					<el-select placeholder="请选择性别" v-model="formVal.mentalityWarn" class="_inputWidth">
+					<el-select placeholder="请选择预警程度" v-model="formVal.mentalityWarn" class="_inputWidth">
 						<el-option label="轻度" value="1" />
 						<el-option label="中度" value="2" />
 						<el-option label="重度" value="3" />
@@ -102,6 +120,7 @@
 	} from "@/api/dictionaryTable";
 	import {
 		getCommunicateList,
+		editCommunicate
 	} from "@/api/system/psychologicalWork";
 	import {
 		getTenantName,
@@ -141,23 +160,42 @@
 						message: "请选择预警程度",
 						trigger: "change"
 					}]
-				}
+				},
+				detailRow: "",
+				rows: ""
 			};
 		},
 		components: {
 			checkDetail,
 		},
 		methods: {
-			beforeClose(){},
-			beforeOpen(){},
+			beforeClose() {
+				this.$refs['formVal'].resetFields()
+				this.showInput = false
+			},
+			beforeOpen() {},
 			cancel(e) {
+				this.beforeClose()
 				this.showDialog = false
-				this.$refs[e].resetFields()
 			},
 			submitForm(e) {
 				this.$refs[e].validate((val) => {
-					if(val){
-						console.log(val, "？？提交");
+					if (val) {
+						console.log(this.rows, "this.rows");
+						this.formVal.id = this.rows.id
+						this.formVal.orgId = getStorage("orgId")
+						this.formVal.strId = this.rows.strId
+						this.formVal.flowId = this.rows.flowId
+						this.formVal.level = this.rows.level
+						this.formVal.tenantName = getTenantName()
+						editCommunicate(this.formVal).then(res => {
+							this.$message({
+								message: '上报成功',
+								type: 'success'
+							});
+							this.cancel()
+							this.getList()
+						})
 					}
 				})
 			},
@@ -170,9 +208,10 @@
 					this.formVal.mentalityWarn = ""
 				}
 			},
-			
-			operateBtn() {
+
+			operateBtn(item) {
 				this.showDialog = true
+				this.rows = item
 			},
 			search() {
 				if (this.createTime) {
@@ -194,6 +233,7 @@
 
 			goDetail(row) {
 				this.checkDetail = true
+				this.detailRow = row
 			},
 
 
@@ -219,8 +259,8 @@
 				this.loading = true
 				this.queryParams.tenantName = getTenantName()
 				this.queryParams.orgId = getStorage("orgId")
-				this.queryParams.communicateType = "1"
-				
+				this.queryParams.personnelType = "1"
+
 				getCommunicateList(this.addDateRange(this.queryParams, this.queryParams.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
