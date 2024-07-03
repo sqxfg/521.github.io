@@ -147,9 +147,9 @@ export default {
     };
   },
   mounted() {
-    this.getList();
     this.formVal = JSON.parse(this.$route.query.detail);
     console.log(this.formVal, "this.formVal");
+    this.getList();
   },
   methods: {
     /** 导出按钮操作 */
@@ -168,6 +168,7 @@ export default {
     getList() {
       let that = this;
       that.loading = true;
+      that.queryParams.orgId = that.formVal.orgId;
       callRecordList(that.queryParams).then((response) => {
         console.log(response, "response");
         that.callRecordList = response.rows;

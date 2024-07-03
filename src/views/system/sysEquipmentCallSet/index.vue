@@ -5,9 +5,16 @@
         <div class="top">
           <div class="span"></div>
           <div class="title">{{ item.title }}</div>
-          <div v-if="item.disabled" class="text" @click="editfun(item)">
+          <!-- <div v-if="item.disabled" class="text" @click="editfun(item)">
             编辑
-          </div>
+          </div> -->
+          <el-button
+            type="primary"
+            plain
+            v-if="item.disabled"
+            @click="editfun(item)"
+            >编辑</el-button
+          >
         </div>
         <div class="text-p">
           {{ item.text }}
@@ -22,11 +29,19 @@
           >
           </el-input>
           <span style="margin-left: 5px">分钟</span>
-          <span
+          <!-- <span
             v-if="!item.disabled"
             style="color: #00bfbf; cursor: pointer; margin-left: 80px"
             @click="savefun(item)"
             >保存</span
+          > -->
+          <el-button
+            type="primary"
+            plain
+            style="margin-left: 80px"
+            v-if="!item.disabled"
+            @click="savefun(item)"
+            >保存</el-button
           >
         </div>
       </div>
@@ -34,7 +49,10 @@
         <div class="top">
           <div class="span"></div>
           <div class="title">默认通话方式</div>
-          <div v-if="disabled" class="text" @click="editfun1">编辑</div>
+          <!-- <div v-if="disabled" class="text" @click="editfun1">编辑</div> -->
+          <el-button type="primary" plain v-if="disabled" @click="editfun1"
+            >编辑</el-button
+          >
         </div>
         <div class="value">
           <span>专线电话</span>
@@ -66,11 +84,19 @@
             <el-option label="2" value="2"></el-option>
             <el-option label="3" value="3"></el-option>
           </el-select>
-          <span
+          <!-- <span
             v-if="!disabled"
             style="color: #00bfbf; cursor: pointer; margin-left: 80px"
             @click="savefun1"
             >保存</span
+          > -->
+          <el-button
+            type="primary"
+            plain
+            style="margin-left: 80px"
+            v-if="!disabled"
+            @click="savefun1"
+            >保存</el-button
           >
         </div>
       </div>
@@ -195,9 +221,10 @@ export default {
       display: flex;
       align-items: center;
       .span {
-        width: 10px;
-        height: 24px;
-        background-color: #00bfbf;
+        width: 4px;
+        height: 18px;
+        border-radius: 5px;
+        background-color: #3794fe;
       }
       .title {
         width: 280px;
