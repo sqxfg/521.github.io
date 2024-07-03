@@ -47,7 +47,7 @@
 					width="100" />
 				<el-table-column prop="visName" label="谈话对象" show-overflow-tooltip />
 				<el-table-column prop="createTime" label="上报时间" show-overflow-tooltip />
-				<el-table-column prop="createTime" label="上报人" show-overflow-tooltip />
+				<el-table-column prop="createBy" label="上报人" show-overflow-tooltip />
 				<el-table-column prop="communicateDate" label="谈话时间" show-overflow-tooltip />
 				<el-table-column prop="mentalityStatus" label="学生心理状态" show-overflow-tooltip>
 					<!-- （0正常1异常） -->
@@ -254,6 +254,7 @@
 				let data = {
 					orgId: getStorage("orgId"),
 					tenantName: getTenantName(),
+					personnelType : "0"
 				}
 				this.download("/testtask/communicate/export", {
 					...data

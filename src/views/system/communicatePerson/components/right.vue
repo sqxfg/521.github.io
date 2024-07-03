@@ -2,21 +2,22 @@
 	<div>
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
-			<el-form-item prop="orgName">
-				<el-input v-model="queryParams.orgName" placeholder="请输入上报人/谈话对象" class="_input" />
+			<el-form-item prop="searchValue">
+				<el-input v-model="queryParams.searchValue" placeholder="请输入上报人/谈话对象" class="_input" />
 			</el-form-item>
-			<el-form-item prop="createTime">
-				<el-date-picker v-model="createTime" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right"
-					placeholder="请选择上报时间">
+			<el-form-item prop="dateRange">
+				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD"
+					value-format="YYYY-MM-DD" range-separator="至" start-placeholder="上报时间" end-placeholder="上报时间"
+					align="right">
 				</el-date-picker>
 			</el-form-item>
-			<el-form-item prop="createTime">
-				<el-date-picker v-model="createTime" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right"
-					placeholder="请选择谈话时间">
+			<el-form-item prop="communicateDate">
+				<el-date-picker v-model="queryParams.communicateDate" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
+					align="right" placeholder="请选择谈话时间">
 				</el-date-picker>
 			</el-form-item>
-			<el-form-item prop="status">
-				<el-select placeholder="请选择当前心理状态" v-model="queryParams.status">
+			<el-form-item prop="mentalityStatus">
+				<el-select placeholder="请选择当前心理状态" v-model="queryParams.mentalityStatus">
 					<el-option label="正常" value="0" />
 					<el-option label="异常" value="1" />
 				</el-select>
@@ -28,7 +29,7 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5">
-				<el-button class="_btn" plain type="warning" @click="addUser('')">导出谈话记录</el-button>
+				<el-button class="_btn" plain type="warning" @click="exportTalk('')">导出谈话记录</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="_btn" plain type="primary" @click="goList('')">心理委员列表</el-button>
@@ -132,13 +133,12 @@
 			return {
 				showSearch: true,
 				queryParams: {
-					orgName: "",
+					searchValue: "",
 					pageNum: 1,
 					pageSize: 10,
-					orgNature: "",
-					contractPeriod: "",
-					areaCode: [],
-					status: "",
+					communicateDate: "",
+					mentalityStatus: "",
+					dateRange: ""
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
@@ -197,6 +197,29 @@
 							this.getList()
 						})
 					}
+				})
+			},
+			exportTalk() {
+				// this.dialogVisible = true
+				// this.dialogData = {
+				// 	dialogTitle: "数据导出",
+				// 	dialogContent: "您是否要导出列表中的所有单位数据 ? ",
+				// 	btnContent: "导出"
+				// }
+				let d = new Date()
+				let str = ""
+				str += d.getFullYear() + '-'; //获取当前年份
+				str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
+				str += d.getDate() + " ";
+				let data = {
+					orgId: getStorage("orgId"),
+					tenantName: getTenantName(),
+					personnelType : "0"
+				}
+				this.download("/testtask/communicate/export", {
+					...data
+				}, `谈心谈话${str}.xlsx`).then(res => {
+					this.$refs.TABLE.clearSelection();
 				})
 			},
 			changeStatus(e) {
