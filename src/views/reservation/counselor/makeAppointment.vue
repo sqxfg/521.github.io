@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-09 10:45:59
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-06-24 15:58:12
+ * @LastEditTime: 2024-07-02 19:54:43
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\components\makeAppointment.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -166,7 +166,7 @@ const rules = ref({
 const vistorsList = ref([])
 // 查询内部人员
 const getVistors = () => {
-  getVisitorList(name.value).then(res => {
+  getVisitorList(name.value,msg.value.date).then(res => {
     vistorsList.value = res
   })
 }
@@ -230,6 +230,7 @@ const makeSure = () => {
 }
 const clearData = () => {
   formRef.value.resetFields();  
+  selectName.value = ''
 }
 // 新增预约
 const submitForm = () => {
@@ -277,6 +278,7 @@ const resetForm = () => {
   status:'1',//状态 
   counselingDimension:[],//
   }
+  selectName.value = ''
   formRef.value.clearValidate()
   emit('closeAppoint');
   cancle()
