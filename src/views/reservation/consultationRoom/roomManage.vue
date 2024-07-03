@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-12 08:37:21
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-07 10:18:37
+ * @LastEditTime: 2024-07-03 19:17:02
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\consultationRoom\roomManage.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -44,7 +44,7 @@
           <el-table-column label=""></el-table-column>
         </el-table>
         
-        <el-drawer v-model="show" modal-class="custom-drawer-modal" size="500px" :title="id ? '编辑咨询室' : '添加咨询室'">
+        <el-drawer v-model="show" modal-class="custom-drawer-modal" size="500px" :title="id ? '编辑咨询室' : '添加咨询室'" @close="closeRoom">
             <el-form label-width="120px" :rules="rules" :model="data" ref="formRef">
               <el-form-item label="咨询室名称：" prop="consultingName">
                 <el-input placeholder="请输入咨询室名称" v-model="data.consultingName"></el-input>
@@ -170,7 +170,9 @@ const rules = ref({
     // ],
     image:[
         {
-            required:true
+            required:true,
+            trigger: ['blur','change'],
+            message:'请上传封面图片'
         }
     ]
 })
@@ -296,7 +298,10 @@ const refreshForm = () => {
 
     show.value = false
 }
-
+const closeRoom = () => {
+    formRef.value.resetFields()
+    refreshForm()
+}
 // 编辑咨询室
 const editRoomById = async(roomId) => {
     id.value = roomId
