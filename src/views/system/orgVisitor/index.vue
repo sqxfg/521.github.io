@@ -53,7 +53,7 @@
 					<template #dropdown>
 						<el-dropdown-menu>
 							<el-dropdown-item @click="delect('', true)">批量删除</el-dropdown-item>
-							<el-dropdown-item>批量人员转移</el-dropdown-item>
+							<el-dropdown-item @click="moveUser('', true)">批量人员转移</el-dropdown-item>
 							<el-dropdown-item @click="NoUse('', true)">批量停用</el-dropdown-item>
 							<el-dropdown-item @click="changePassWord('', true)">批量重置密码</el-dropdown-item>
 						</el-dropdown-menu>
@@ -140,7 +140,7 @@
 		</div>
 		<addUser :rightDrawer="rightDrawer" :type="type" ref="addUser" :sexList="sexList" :treeList="treeList"
 			:row="row"></addUser>
-		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :row="row"></moveUser>
+		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :visitorIdList="visitorIdList" :row="row"></moveUser>
 		<checkVisitor :dialogVisible="true"></checkVisitor>
 		<importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
 			:downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle">
@@ -199,6 +199,7 @@
 				treeList: [],
 				strTreeList: "",
 				typeNameList: "",
+        visitorIdList: "",  // 批量转移用
 				row: "",
 				loading: true,
 				sexList: "",
@@ -284,9 +285,19 @@
 				
 				this.getList();
 			},
-			moveUser(row) {
-				this.row = row;
-				this.moveUserShow = true;
+			moveUser(row, isBatch) {
+        if (isBatch) {
+          if (this.tableCheckedVal.length == 0) {
+            this.$message.error("请选择数据后再进行批量操作");
+            return false;
+          }
+          this.visitorIdList = this.tableCheckedVal.join(",");
+          this.moveUserShow = true;
+        } else {
+          this.row = row;
+          this.moveUserShow = true;
+          this.visitorIdList = "";
+        }
 			},
 			//单选操作
 			selectVal(rows, row) {

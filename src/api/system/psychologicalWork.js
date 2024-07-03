@@ -25,6 +25,14 @@ export function getCommunicateDetail(data) {
 		method: 'get',
 	})
 }
+// 上报
+export function editCommunicate(data) {
+	return request({
+		url: '/testtask/communicate',
+		method: 'PUT',
+		data: data
+	})
+}
 // 添加谈话
 export function addCommunicate(data) {
 	return request({

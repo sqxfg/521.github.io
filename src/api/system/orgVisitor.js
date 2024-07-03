@@ -141,6 +141,16 @@ export function editorgVisitor(data) {
 		data: data
 	})
 }
+
+//编辑用户
+export function moveStructure(data) {
+	return request({
+		url: '/system/orgVisitor/moveStructure',
+		method: 'POST',
+		data: data
+	})
+}
+
 // 添加
 export function orgVisitor(data) {
 	return request({

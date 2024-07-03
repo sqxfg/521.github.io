@@ -206,7 +206,8 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
-
+						this.queryParams.personnelType = "0"
+						this.queryParams.tenantName = getTenantName()
 						this.queryParams.strId = this.queryParams.StrId.join(',')
 						let talkContent = this.queryParams.communicateText.replace(/<[^>]*>/g, '') //去标签
 							.replace(/&nbsp;/gi, '') //去nbsp
@@ -284,7 +285,7 @@
 				data.orgId = getStorage("orgId")
 				if ('02' === getStorage("userType")) {
 					data.userId = getStorage("userId");
-          data.roleId = getStorage("roleId");
+					data.roleId = getStorage("roleId");
 				}
 				getStructure(data).then(res => {
 					this.treeList = res.data
@@ -314,9 +315,9 @@
 					commissionerStr: strId,
 					pageNum: 1,
 					pageSize: 300,
-          userId: getStorage("userId"),
+					userId: getStorage("userId"),
 					orgId: getStorage("orgId"),
-          roleId: getStorage("roleId")
+					roleId: getStorage("roleId")
 				}
 				getOrgVisitor(visData).then(res => {
 					this.visitorList = res.rows
