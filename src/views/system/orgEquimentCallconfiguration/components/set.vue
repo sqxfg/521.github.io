@@ -456,7 +456,6 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
-        orgId: getStorage("orgId"),
         params: { beginTime: undefined, endTime: undefined }, //{beginTime:发布开始时间，endTime：发布结束时间}
       },
       orgId: "2a51fbe45380419889a7191ba6bc0422",
@@ -464,11 +463,12 @@ export default {
   },
   mounted() {
     this.adminStatus = computed(() => useUserStore().adminStatus).value;
-    this.getList();
+
     this.formVal = JSON.parse(this.$route.query.detail);
     console.log(this.formVal, "this.formVal");
     this.addform.userName = this.formVal.userName || "";
     this.addform.orgName = this.formVal.orgName || "";
+    this.getList();
     this.getBoundList();
     this.getcallerList();
     this.getBalanceInfo();
@@ -632,8 +632,7 @@ export default {
     },
     getBoundList() {
       let data = {
-        // orgId: this.formVal.orgId,
-        orgId: this.orgId,
+        orgId: this.formVal.orgId,
       };
       getBoundList(data).then((response) => {
         this.BoundList = response.rows;
@@ -661,6 +660,7 @@ export default {
       });
       let that = this;
       that.loading = true;
+      that.queryParams.orgId = that.formVal.orgId;
       getCallRechargeList(that.queryParams).then((response) => {
         that.callRecordList = response.rows;
         that.total = response.total;
