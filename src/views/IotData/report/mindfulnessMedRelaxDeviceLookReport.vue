@@ -546,6 +546,22 @@ const	newimgeOne=()=>{
 		}).catch((e) => {})
             }
         }
+        const downloadPDF = async (base64Images) => {
+		await	reportPdfExport({files:base64Images.value}).then(res=>{
+				if(res.code==200){
+					ElMessage({
+    message: '导出成功',
+    type: 'success',
+  })
+					window.location.href = res.data.data
+				}else{
+					let msg=res.msg?res.msg:'导出失败'
+					ElMessage.error(msg)
+				}
+			
+			data.Loading=false
+		})
+    };
 const  setRate=(num)=>{
  let avgAtt=Number(num).toFixed(0)
  

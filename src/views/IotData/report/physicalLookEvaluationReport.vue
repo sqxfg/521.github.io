@@ -201,7 +201,7 @@
 			</div>
 		</div>
 		<div class="_btns">
-			<el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button>
+			<!-- <el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button> -->
 			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
 		</div>
 		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">

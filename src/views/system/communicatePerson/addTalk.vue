@@ -312,7 +312,7 @@
 			},
 			getPerson(strId) {
 				let visData = {
-					commissionerStr: strId,
+          strId: strId,
 					pageNum: 1,
 					pageSize: 300,
 					userId: getStorage("userId"),

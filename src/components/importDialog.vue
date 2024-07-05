@@ -54,10 +54,13 @@ const {proxy} =getCurrentInstance()
 	const { outerVisible,upload,BtnText,action,downLoadUrl} =toRefs(props);
 	const downLoadFun=()=>{
 		loading.value=true;
-		proxy.download(downLoadUrl.value, {
-		}, `${BtnText.value}-${new Date().getTime()}.xlsx`)
-		loading.value=false;
-
+		// proxy.download(downLoadUrl.value, {}, `${BtnText.value}-${new Date().getTime()}.xlsx`)
+    if (BtnText.value === "导入组织") {
+      window.open("https://dtxl.oss-cn-qingdao.aliyuncs.com/templates/%E5%AF%BC%E5%85%A5%E7%BB%84%E7%BB%87%E7%94%A8%E6%96%87%E4%BB%B6%E6%A8%A1%E7%89%88.xlsx", '_self')
+    } else if (BtnText.value === "人员导入") {
+      window.open("https://dtxl.oss-cn-qingdao.aliyuncs.com/templates/%E4%BA%BA%E5%91%98%E5%AF%BC%E5%85%A5%E7%94%A8%E6%96%87%E4%BB%B6%E6%A8%A1%E7%89%88.xlsx", '_self')
+    }
+    loading.value=false;
 	}
 	const importFun=()=>{
 		 proxy.$refs["uploadRef"].submit();
