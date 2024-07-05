@@ -258,11 +258,7 @@
           prop="softwareBrandlabels"
         />
         <el-table-column label="机器标识" align="center" prop="equipmentCode" />
-        <el-table-column
-          label="识别码"
-          align="center"
-          prop="zFQY7FsaWOw4CZ8L"
-        />
+        <el-table-column label="识别码" align="center" prop="randomcode" />
         <el-table-column
           v-if="adminStatus"
           label="绑定时间"
