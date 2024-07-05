@@ -459,6 +459,9 @@ export default {
         keyWord: "",
         params: { beginTime: undefined, endTime: undefined },
       };
+      if (!this.adminStatus) {
+        this.queryParams.orgId = getStorage("orgId");
+      }
       this.pickerVal = "";
       this.queryParams.pageNum = 1;
       this.queryParams.pageSize = 10;
