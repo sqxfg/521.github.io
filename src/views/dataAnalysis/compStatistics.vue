@@ -103,8 +103,8 @@ import {getPersonSynthesis,getAdministratorSynthesis,selectEvaluationWarning,sel
 import { onMounted, reactive } from 'vue';
 
 const data=reactive({
-    peopleNum:'',//人员数量
-    adminNum:'',//管理员数量
+    peopleNum:0,//人员数量
+    adminNum:0,//管理员数量
     personRollList:[],//人员列表
     adminList:[],//管理员列表
     warningList:{},//预警列表
