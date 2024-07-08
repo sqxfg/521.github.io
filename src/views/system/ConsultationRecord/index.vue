@@ -159,6 +159,7 @@
 			getList() {
 				this.loading = true
 				this.queryParams.orgId=getStorage("orgId")
+        this.queryParams.roleId=getStorage("roleId")
 				getConsultRecordList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total=res.total

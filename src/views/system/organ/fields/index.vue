@@ -5,6 +5,13 @@
 				<el-input v-model="queryParams.name" placeholder="请输入标签名称" clearable @clear="handleClear"
 					style="width: 200px;" @keyup.enter="searchFun" />
 			</el-form-item>
+      <el-form-item prop="add_enter">
+        <el-select v-model="queryParams.enter" placeholder="请选择录入类型" clearable @clear="handleClear"
+           style="width: 200px;">
+          <el-option label="平台" value="0" />
+          <el-option label="单位" value="1" />
+        </el-select>
+      </el-form-item>
 			<el-form-item>
 				<div>
 					<el-button type="primary" icon="Search" @click="searchFun">搜索</el-button>
@@ -32,12 +39,18 @@
 					<p v-else>否</p>
 				</template>
 			</el-table-column>
+      <el-table-column prop="enter" align="center" label="字段录入类型">
+        <template #default="scope">
+          <p v-if="scope.row.enter=='0'">平台</p>
+          <p v-if="scope.row.enter=='1'">单位</p>
+        </template>
+      </el-table-column>
 			<el-table-column prop="createTime" align="center" label="添加时间" />
 			<el-table-column label="操作" align="center" class-name="small-padding fixed-width">
 				<template #default="scope">
 					<div v-if="adminStatus||scope.row.enter=='1'">
-						<el-button link type="primary" @click="handleUpdate(scope.row)">修改</el-button>
-						<el-button link type="primary" @click="handleDelete(scope.row)">删除</el-button>
+						<el-button link type="primary" v-if="scope.row.enter==='1' || userType ==='01' || userType ==='11' " @click="handleUpdate(scope.row)">修改</el-button>
+						<el-button link type="primary" v-if="scope.row.enter==='1'" @click="handleDelete(scope.row)">删除</el-button>
 					</div>
 
 				</template>
@@ -58,6 +71,12 @@
 							:label="dict.label">{{ dict.label }}</el-option>
 					</el-select>
 				</el-form-item>
+        <el-form-item label="录入类型:" label-width="90" prop="add_enter" v-if="userType ==='01' || userType ==='11'">
+          <el-select style="width: 100%;" placeholder="请选择录入类型" v-model="addform.add_enter">
+            <el-option label="平台" value="0" />
+            <el-option label="单位" value="1" />
+          </el-select>
+        </el-form-item>
 				<el-form-item label="提示说明:" label-width="90" prop="add_reminder">
 					<el-input v-model="addform.add_reminder" placeholder="请输入字段名称" />
 				</el-form-item>
@@ -140,8 +159,8 @@
 		hostId: getStorage("orgId"),
 		pageNum: 1,
 		pageSize: 10,
-		add_name: undefined,
-		enter: 1
+		name: undefined,
+		enter: undefined
 	})
 	const value0 = ref('')
 	const value1 = ref([])
@@ -151,6 +170,7 @@
 	const customTitle = ref("")
 	const open = ref(false)
 	const total = ref(0)
+  const userType = ref(getStorage("userType"));
 	const tableList = ref([]);
 	const loading = ref(false)
 	const selectVal = ref("")
@@ -162,6 +182,7 @@
 		add_types: undefined,
 		add_reminder: undefined,
 		add_labelName: undefined,
+    add_enter: undefined,
 		add_required: undefined
 	})
 	const rules = {
@@ -175,7 +196,11 @@
 			message: "引用控件不能为空",
 			trigger: "blur"
 		}],
-
+    add_enter: [{
+      required: true,
+      message: "录入类型不能为空",
+      trigger: "blur"
+    }],
 	}
 	const handleUpdate = (e) => {
 		rowId.value = e.id;
@@ -186,6 +211,7 @@
 		addform.value.add_reminder=e.reminder
 		addform.value.add_labelName= e.labelName
 		addform.value.add_required= e.required
+    addform.value.add_enter= e.enter
 		required.value= e.required=='0'?true:false
 		console.log(addform.value,"addform.value");
 		addform.value.id= e.id
@@ -263,6 +289,7 @@
 					labelName:addform.value.add_labelName,
 					content:optionStr.value,
 					required:addform.value.add_required,
+          enter:addform.value.add_enter,
 					hostId:getStorage("orgId"),
 					id:addform.value.id
 				}
@@ -339,6 +366,7 @@
 			add_types: undefined,
 			add_reminder: undefined,
 			add_labelName: undefined,
+      add_enter: undefined,
 			add_required: undefined
 		};
 		rowId.value = '';
