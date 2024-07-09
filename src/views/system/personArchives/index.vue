@@ -260,9 +260,10 @@
 				let data = {
 					pageNum: 1,
 					pageSize: 100,
-					orgId: localStorage.getItem("orgId")
+					orgId: localStorage.getItem("orgId"),
+					persionType:"0"
 				}
-				getTemplateList(this.queryParams).then(res => {
+				getTemplateList(data).then(res => {
 					this.TemList = res.rows
 				})
 			},
