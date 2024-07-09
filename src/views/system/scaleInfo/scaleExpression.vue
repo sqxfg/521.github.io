@@ -256,7 +256,10 @@
 		addForm.value.scaleid=props.rowId;
 		proxy.$refs['formRef'].validate(valid=>{
 			if(valid){
-				if(addForm.value.id){
+				if (addForm.value.expression !== null && addForm.value.expression !== undefined) {
+					addForm.value.expression = encodeURIComponent(addForm.value.expression);
+				}
+				if(addForm.value.id){					
 					expressionUpdate(addForm.value).then(res=>{
 						proxy.$modal.msgSuccess("修改成功")
 						open.value=false;

@@ -24,6 +24,7 @@
 		</el-form>
 		<el-table :data="tableList" style="width: 100%">
 			<el-table-column prop="name" align="center" label="字段名称" />
+      <el-table-column prop="labelName" align="center" label="字段名" />
 			<el-table-column prop="types" align="center" label="控件名称">
 				<template #default="scope">
 					<div v-for="item in control_type">

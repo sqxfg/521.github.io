@@ -6,7 +6,7 @@
 			<p class="tipsText">1.先下载模板文档</p>
       <el-button type="primary" plain @click="downLoadFun" :loading="loading">下载模板</el-button>
 
-			<p class="tipsText">2.基于模版文档填入数据，并选择编辑后的文档</p>
+			<p class="tipsText">2.基于模板文档填入数据，并选择编辑后的文档</p>
 			<el-upload
 				ref="uploadRef"
 			    class="upload-demo"
