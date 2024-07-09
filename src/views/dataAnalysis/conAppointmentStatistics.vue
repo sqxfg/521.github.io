@@ -135,10 +135,10 @@ const data=reactive({
     womanPro:0,
     yyList:{},//预约列表
     appointmentList:{},//    预约列表
-    consultFrequency:'',
-consultTotal:'',
-manNumber:'',
-womanNumber:'',
+    consultFrequency:0,
+consultTotal:0,
+manNumber:0,
+womanNumber:0,
 })
 
 

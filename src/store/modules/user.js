@@ -1,138 +1,138 @@
 import {
-	login,
-	logout,
-	getInfo,
-	getOrgList
+    login,
+    logout,
+    getInfo,
+    getOrgList
 } from '@/api/login'
 import {
-	getToken,
-	setToken,
-	removeToken,
-	setTenantName,
-	removeTenantName,
-	setStorage,
-	removeStorage,
-	getStorage
+    getToken,
+    setToken,
+    removeToken,
+    setTenantName,
+    removeTenantName,
+    setStorage,
+    removeStorage,
+    getStorage
 } from '@/utils/auth'
-import defAva from '@/assets/images/profile.jpg'
+import defAva from '@/assets/images/profile.png'
 
 const useUserStore = defineStore(
-	'user', {
-		state: () => ({
-			token: getToken(),
-			name: '',
-			avatar: '',
-			roles: [],
-			permissions: [],
-			adminStatus: '',
-			organInfo: {},
-			userDetail:{}
-		}),
-		actions: {
-			// 登录
-			login(userInfo) {
-				const username = userInfo.username.trim()
-				const password = userInfo.password
-				const code = userInfo.code
-				const uuid = userInfo.uuid
-				const phonenumber = userInfo.phonenumber
-				//{'username':username,'phonenumber':phonenumber, 'password':password, 'code':code, uuid:uuid}
-				return new Promise((resolve, reject) => {
-					login(username, phonenumber, password, code, uuid).then(res => {
-						let data = res.data
-						// localStorage.setItem("tenantName",data.tenantName)
-						setStorage("tenantName", data.tenantName)
-						setToken(data.access_token)
-						setTenantName(data.tenantName)
-						this.token = data.access_token
-						resolve()
-					}).catch(error => {
-						reject(error)
-					})
-				})
-			},
-			//获取机构列表
-			getOrgListFun() {
-				return new Promise((resolve, reject) => {
-					getOrgList().then(res => {
-						console.log(res, '0000')
-					})
-				})
-			},
-			// 获取用户信息
-			getInfo() {
-				return new Promise((resolve, reject) => {
-					getInfo().then(res => {
-						const user = res.user
-						const avatar = (user.avatar == "" || user.avatar == null) ? defAva : user
-							.avatar;
-						const stage = (user.stage == "" || user.stage == null) ? '' : user.stage;
-						setStorage("userCount", res.userCount)
-						setStorage("visitorCount", res.visitorCount)
-						setStorage("orgNature", user.org.orgNature)
-						// 是否开启游客测评功能 0开启 1关闭
-						setStorage("touristTask", user.org.touristTask)
-						setStorage("stage", stage)
-						// 功能权限
-						setStorage("userObj", JSON.stringify(user.org))
-						setStorage("userName", user.userName)
-						setStorage("strId", user.strIds)
-						this.userDetail=user
-						if (res.orgList && res.orgList.length) {
-							setStorage("orgName", res.orgList[0].orgName)
-							// 账号生成方式
-							setStorage("specification", res.orgList[0].specification)
-							// 是否开启 附属单位菜单
-							setStorage("subordinateLimitation", res.orgList[0].subordinateLimitation)
-							res.orgList.forEach((item, index) => {
-								if (item.orgId == getStorage("orgId")) {
-									this.organInfo = item;
-								}
-							})
-						}else{
-							removeStorage("orgName")
-						}
-						let roleIds = []; //创建单位所传
-						user.roles.forEach(item=>{
-							roleIds.push(item.roleId) 
-						})
-						setStorage("roleIds", roleIds)
-						
-						if (res.roles && res.roles.length > 0) { // 验证返回的roles是否是一个非空数组
-							
-							this.roles = res.roles
-							this.permissions = res.permissions
-						} else {
-							this.roles = ['ROLE_DEFAULT']
-						}
-						this.name = user.userName
-						this.avatar = avatar;
-						this.adminStatus = user.admin
-						resolve(res)
-					}).catch(error => {
-						reject(error)
-					})
-				})
-			},
-			// 退出系统
-			logOut() {
-				return new Promise((resolve, reject) => {
-					logout(this.token).then(() => {
-						this.token = ''
-						this.roles = []
-						this.permissions = []
-						localStorage.removeItem("roleIds")
-						removeStorage('specification')
-						removeStorage('subordinateLimitation')
-						removeToken()
-						removeTenantName()
-						resolve()
-					}).catch(error => {
-						reject(error)
-					})
-				})
-			}
-		}
-	})
+    'user', {
+    state: () => ({
+        token: getToken(),
+        name: '',
+        avatar: '',
+        roles: [],
+        permissions: [],
+        adminStatus: '',
+        organInfo: {},
+        userDetail: {}
+    }),
+    actions: {
+        // 登录
+        login(userInfo) {
+            const username = userInfo.username.trim()
+            const password = userInfo.password
+            const code = userInfo.code
+            const uuid = userInfo.uuid
+            const phonenumber = userInfo.phonenumber
+            //{'username':username,'phonenumber':phonenumber, 'password':password, 'code':code, uuid:uuid}
+            return new Promise((resolve, reject) => {
+                login(username, phonenumber, password, code, uuid).then(res => {
+                    let data = res.data
+                    // localStorage.setItem("tenantName",data.tenantName)
+                    setStorage("tenantName", data.tenantName)
+                    setToken(data.access_token)
+                    setTenantName(data.tenantName)
+                    this.token = data.access_token
+                    resolve()
+                }).catch(error => {
+                    reject(error)
+                })
+            })
+        },
+        //获取机构列表
+        getOrgListFun() {
+            return new Promise((resolve, reject) => {
+                getOrgList().then(res => {
+                    console.log(res, '0000')
+                })
+            })
+        },
+        // 获取用户信息
+        getInfo() {
+            return new Promise((resolve, reject) => {
+                getInfo().then(res => {
+                    const user = res.user
+                    const avatar = (user.avatar == "" || user.avatar == null) ? defAva : user
+                        .avatar;
+                    const stage = (user.stage == "" || user.stage == null) ? '' : user.stage;
+                    setStorage("userCount", res.userCount)
+                    setStorage("visitorCount", res.visitorCount)
+                    setStorage("orgNature", user.org.orgNature)
+                    // 是否开启游客测评功能 0开启 1关闭
+                    setStorage("touristTask", user.org.touristTask)
+                    setStorage("stage", stage)
+                    // 功能权限
+                    setStorage("userObj", JSON.stringify(user.org))
+                    setStorage("userName", user.userName)
+                    setStorage("strId", user.strIds)
+                    this.userDetail = user
+                    if (res.orgList && res.orgList.length) {
+                        setStorage("orgName", res.orgList[0].orgName)
+                        // 账号生成方式
+                        setStorage("specification", res.orgList[0].specification)
+                        // 是否开启 附属单位菜单
+                        setStorage("subordinateLimitation", res.orgList[0].subordinateLimitation)
+                        res.orgList.forEach((item, index) => {
+                            if (item.orgId == getStorage("orgId")) {
+                                this.organInfo = item;
+                            }
+                        })
+                    } else {
+                        removeStorage("orgName")
+                    }
+                    let roleIds = []; //创建单位所传
+                    user.roles.forEach(item => {
+                        roleIds.push(item.roleId)
+                    })
+                    setStorage("roleIds", roleIds)
+
+                    if (res.roles && res.roles.length > 0) { // 验证返回的roles是否是一个非空数组
+
+                        this.roles = res.roles
+                        this.permissions = res.permissions
+                    } else {
+                        this.roles = ['ROLE_DEFAULT']
+                    }
+                    this.name = user.userName
+                    this.avatar = avatar;
+                    this.adminStatus = user.admin
+                    resolve(res)
+                }).catch(error => {
+                    reject(error)
+                })
+            })
+        },
+        // 退出系统
+        logOut() {
+            return new Promise((resolve, reject) => {
+                logout(this.token).then(() => {
+                    this.token = ''
+                    this.roles = []
+                    this.permissions = []
+                    localStorage.removeItem("roleIds")
+                    removeStorage('specification')
+                    removeStorage('subordinateLimitation')
+                    removeToken()
+                    removeTenantName()
+                    resolve()
+                }).catch(error => {
+                    reject(error)
+                })
+            })
+        }
+    }
+})
 
 export default useUserStore

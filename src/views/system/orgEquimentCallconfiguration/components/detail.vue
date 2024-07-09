@@ -93,11 +93,7 @@
     >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" width="50" align="center" label="序号" />
-      <el-table-column
-        label="设备昵称"
-        align="center"
-        prop="softwareBrandLabel"
-      />
+      <el-table-column label="设备昵称" align="center" prop="equipmentName" />
       <el-table-column label="机器标识" align="center" prop="equipmentCode" />
       <el-table-column label="通话开始时间" align="center" prop="startTime" />
       <el-table-column label="通话结束时间" align="center" prop="endTime" />

@@ -99,8 +99,8 @@ const data=reactive({
     heartTalkList:{},
     appointmentList:{},
     talkWarningNum:'',
-    talkPeopleNum:'',
-    talkRecordNum:''
+    talkPeopleNum:0,
+    talkRecordNum:0
 })
 onMounted(() => {
     setData()

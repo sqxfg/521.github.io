@@ -34,7 +34,7 @@
 		   <el-table-column prop="orgName" align="center" label="单位名称" ></el-table-column>  
 		   <el-table-column label="操作" align="center" width="150"  class-name="small-padding fixed-width">
 				<template #default="scope">
-					<el-button link type="primary" v-hasPermi="['system:equipment:remove']"  @click="handleDel(scope.row)">解除绑定</el-button>
+					<el-button link type="primary" v-hasPermi="['system:orgEquipment:remove']"  @click="handleDel(scope.row)">解除绑定</el-button>
 				</template>
 		   </el-table-column>
 		 </el-table>
@@ -49,6 +49,9 @@
 </template>
 
 <script setup>
+	import {
+		getStorage
+	} from "@/utils/auth"
 	import {equipmentList,equipmentDel} from "@/api/system/equipment"
 	const { proxy } = getCurrentInstance();
 	const queryParams=ref({
@@ -90,6 +93,7 @@
 		}).catch(() => {});
 	}
 	function getList(){
+		queryParams.value.orgId=getStorage("orgId")
 		equipmentList(queryParams.value).then(res=>{
 			console.log(res,"0000")
 			tableList.value=res.rows;

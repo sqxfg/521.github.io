@@ -258,11 +258,7 @@
           prop="softwareBrandlabels"
         />
         <el-table-column label="机器标识" align="center" prop="equipmentCode" />
-        <el-table-column
-          label="识别码"
-          align="center"
-          prop="zFQY7FsaWOw4CZ8L"
-        />
+        <el-table-column label="识别码" align="center" prop="randomcode" />
         <el-table-column
           v-if="adminStatus"
           label="绑定时间"
@@ -463,6 +459,9 @@ export default {
         keyWord: "",
         params: { beginTime: undefined, endTime: undefined },
       };
+      if (!this.adminStatus) {
+        this.queryParams.orgId = getStorage("orgId");
+      }
       this.pickerVal = "";
       this.queryParams.pageNum = 1;
       this.queryParams.pageSize = 10;

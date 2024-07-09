@@ -21,7 +21,7 @@
 	const route = useRoute();
 	const router = useRouter();
 	const levelList = ref([])
-	const inThrottle=ref(false);
+	const inThrottle = ref(false);
 	let sliderObj = {
 		sliderBg: '',
 		textColor: ''
@@ -61,8 +61,21 @@
 				}
 			}].concat(matched)
 		}
+		let matchedVal = matched.filter(item => item.meta && item.meta.title && item.meta.breadcrumb !== false)
 
-		levelList.value = matched.filter(item => item.meta && item.meta.title && item.meta.breadcrumb !== false)
+		let allIndex = matchedVal.every(function(element) {
+			return element.meta.title === "首页";
+		});
+		if (allIndex) {
+			levelList.value = [{
+				path: '/index',
+				meta: {
+					title: '首页'
+				}
+			}]
+		} else {
+			levelList.value = matchedVal
+		}
 	}
 
 	function isDashboard(route) {
@@ -99,7 +112,7 @@
 		if (route.path.startsWith('/redirect/')) {
 			return
 		}
-		getBreadcrumb()
+		// getBreadcrumb()
 	})
 	getBreadcrumb();
 </script>
@@ -111,6 +124,7 @@
 		line-height: 50px;
 		margin-left: 8px;
 		color: #fff !important;
+
 		.no-redirect {
 			color: #fff !important;
 			cursor: text;

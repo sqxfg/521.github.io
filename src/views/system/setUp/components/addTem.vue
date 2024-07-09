@@ -64,6 +64,10 @@
 		props: ["showTem", "type","row"],
 		methods: {
 			open(){
+        this.formVal.fieldIds=[];
+        this.formVal.FieldIds=[];
+        this.formVal.pageNum=1;
+        this.formVal.pageSize=100;
 				this.formVal.hostId=getStorage("orgId")
 				fieldList(this.formVal).then(res => {
 					this.tableList = res.rows
