@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-15 09:51:26
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-29 17:17:43
+ * @LastEditTime: 2024-07-09 15:14:33
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\consultationRoom\roomRank.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -46,6 +46,7 @@
                       value-format="YYYY-MM-DD"
                       start-placeholder="开始日期"
                       end-placeholder="结束日期"
+                      :disabled-date="disabledDate"
                     />
                 </el-form-item>
                 <el-form-item label="请选择排班模版：" prop="model">
@@ -156,7 +157,9 @@ const date = ref('')
 const model = ref('')
 // 1是新增 0是编辑
 const type = ref('0')
-
+const disabledDate = (time) => {
+  return time.getTime() <= Date.now()
+}
 const fromData = ref({
     date:'',
     model:''

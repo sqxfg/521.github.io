@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-09 10:45:59
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-07-02 19:54:43
+ * @LastEditTime: 2024-07-04 17:05:41
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\components\makeAppointment.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -34,16 +34,20 @@
                 <el-input v-model="appoint.counselingContent"  type="textarea" maxlength="10000"></el-input>
               </el-form-item>
               <el-form-item label="※预约人群:" prop="appointmentType">
-                <el-radio-group v-model="appoint.appointmentType">
+                <el-radio-group v-model="appoint.appointmentType" @change="changeType">
                   <el-radio  :label="'0'">单位内部人员</el-radio>
                   <el-radio  :label="'1'">社会游客人员</el-radio>
                 </el-radio-group>
               </el-form-item>
-              <el-form-item label="※预约人员:" prop="people" v-if="appoint.appointmentType === '0'">
-                <span v-if="selectName" @click="showDia = true" class="people">{{ selectName }}</span>
-                <el-button v-else @click="showDia = true">选择预约人员</el-button>
+              <el-form-item label="※预约人员:" prop="people" v-if="appoint.appointmentType == 0">
+                <span v-if="selectName" @click="clicklPeople" class="people">{{ selectName }}</span>
+                <el-button v-else @click="clicklPeople">选择预约人员</el-button>
               </el-form-item>
-
+              <el-form-item label="※预约人员:" prop="people"  v-if="appoint.appointmentType == 1">
+                <el-select v-model="appoint.userId">
+                  <el-option v-for="item in visList" :key="item.visitorId" :label="item.visitorName" :value="item.visitorId"></el-option>
+                </el-select>
+              </el-form-item>
               <el-form-item class="lastItem foot">
                 <el-button @click="resetForm()">取消</el-button>
                 <el-button type="primary" @click="submitForm()">保存</el-button>
@@ -80,7 +84,7 @@
 <script setup>
 import { ref,onMounted,computed  ,watch,defineProps,defineEmits} from 'vue'
 import { useRouter ,useRoute} from 'vue-router'
-import { getVisitorList ,getDictDataList,appointments} from '@/api/reservation/counselor.js'
+import { getVisitorList ,getDictDataList,appointments,getOrgVisitor} from '@/api/reservation/counselor.js'
 import {
 	validateInputRegular,
 	validateMultipleRegular
@@ -103,6 +107,7 @@ const appoint = ref({
   appointmentType:'',//人员类型 0单位 1社会
   status:'1',//状态 
   counselingDimension:[],//维度 多选数组
+  counselorRoleId:''
 })
 
 const msg = ref({
@@ -116,26 +121,38 @@ const route = useRoute()
 const props = defineProps({
   msgObj:Object
 })
-watch:{
-  
-}
+
 onMounted(() => {
   // if(route.query){
     msg.value.name = props.msgObj.counselorName
     msg.value.date = props.msgObj.date
     msg.value.time = props.msgObj.startDate + '-' + props.msgObj.endDate
-    appoint.value.appointmentDate = props.msgObj.date
-    appoint.value.counselorId = props.msgObj.counselorId
-    appoint.value.modelDetailId = props.msgObj.id
-    appoint.value.appointmentDate = ''
-          appoint.value.counselorId = ''
-          appoint.value.modelDetailId = ''
-          appoint.value.counselingDimensionId = ''
+    // appoint.value.appointmentDate = props.msgObj.date
+    // appoint.value.counselorId = props.msgObj.counselorId
+    // appoint.value.modelDetailId = props.msgObj.id
+
+    // appoint.value.appointmentDate = ''
+    //       appoint.value.counselorId = ''
+    //       appoint.value.modelDetailId = ''
+    //       appoint.value.counselingDimensionId = ''
   // }
   getVistors()
   getDictList()
+
+  
   
 })
+const visList = ref({})
+const changeType = (e) => {
+  if(e == 1) {
+    getVistorList()
+  }
+}
+const getVistorList = () => {
+  getOrgVisitor().then(res => {
+    visList.value = res.data
+  })
+}
 const rules = ref({
   counselingDimension:[
       {
@@ -166,7 +183,7 @@ const rules = ref({
 const vistorsList = ref([])
 // 查询内部人员
 const getVistors = () => {
-  getVisitorList(name.value,msg.value.date).then(res => {
+  getVisitorList(name.value,msg.value.date,props.msgObj.counselorId,props.msgObj.counselorRoleId).then(res => {
     vistorsList.value = res
   })
 }
@@ -240,22 +257,30 @@ const submitForm = () => {
       appoint.value.counselorId = props.msgObj.counselorId
       appoint.value.modelDetailId = props.msgObj.id
       appoint.value.counselingDimensionId = appoint.value.counselingDimension.join('#')
-       
+       appoint.value.counselorRoleId = props.msgObj.counselorRoleId
       if(appoint.value.appointmentType == 0){
         if(!selectName.value){
           proxy.$modal.msgError("请选择人员！")
           return        
         }
       }
+      if(appoint.value.appointmentType == 1){
+        if(!appoint.value.userId){
+          proxy.$modal.msgError("请选择人员！")
+          return  
+        }
+      }
 
       appointments(appoint.value).then(res => {
         if(res.code == 200){
           proxy.$modal.msgSuccess("预约成功！")
-          formRef.value.resetFields();  
+          resetForm()
+          formRef.value.resetFields();
           emit('closeAppoint');
           // router.back()
         }else{
           proxy.$modal.msgError("预约失败！")
+          resetForm()
           emit('closeAppoint');
           // router.back()
         }
@@ -263,6 +288,11 @@ const submitForm = () => {
 
     }
   })
+}
+// 选择人员
+const clicklPeople = () => {
+  showDia.value = true
+  getVistors()
 }
 const router = useRouter()
 // 重置form
@@ -295,7 +325,7 @@ const resetForm = () => {
 //   router.back()
 // }
 defineExpose({  
-  clearData  
+  clearData
 }); 
 </script>
 

@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-16 15:47:46
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-29 16:58:38
+ * @LastEditTime: 2024-07-03 18:54:49
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\noSign.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -54,7 +54,7 @@
 </template>
 
 <script setup>
-import { ref , onMounted } from 'vue';
+import { ref , onMounted,defineProps } from 'vue';
 import { getUnSignList ,updateStatusBatch,getMisses} from '@/api/reservation/counselor.js'
 const {proxy} =getCurrentInstance()
 
@@ -62,9 +62,13 @@ const {proxy} =getCurrentInstance()
 const queryData = ref({
     pageNum:'1',
     pageSize:'10',
-    searchValue:''
+    searchValue:'',
+    counselorRoleId:'',
+    counselorId:''
 })
-
+const props = defineProps({
+  msg:Object
+})
 const data = ref({
     ids:[],
     status:''
@@ -78,6 +82,8 @@ const total = ref(0)
 // 已经选中的行数
 const selectionRows = ref([])
 onMounted(() => {
+    queryData.value.counselorId = props.msg.counselorId
+    queryData.value.counselorRoleId = props.msg.counselorRoleId
     getData()
 })
 // 搜索
@@ -89,7 +95,9 @@ const reset = () => {
     queryData.value = {
         pageNum:'1',
         pageSize:'10',
-        searchValue:''
+        searchValue:'',
+        counselorRoleId:'',
+        counselorId:''
     }
     getData()
 }
