@@ -27,7 +27,7 @@
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5">
 				<el-button class="_btn" plain type="primary" @click="addMonthly('')"
-					v-hasPermi="['system:monthly:addWeekly']">添加心理月报</el-button>
+					v-hasPermi="['system:monthly:addMonthly']">添加心理月报</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="_btn" plain type="warning" @click="exportList('')">导出心理月报</el-button>
