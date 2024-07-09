@@ -4,8 +4,14 @@
     <div class="app-container">
         <el-form :rules="rules" label-width="7vw" :model="data" ref="formRef">
             <el-form-item label="请选择排班人员：" prop="counselorId">
-                <el-select v-model="data.counselorId"  placeholder="请选择排班人员">
+                <el-select v-model="data.counselorId"  placeholder="请选择排班人员" @change="selectUser">
                   <el-option v-for="item in peopleList" :label="item.label" :value="item.value" :key="item.value"></el-option>
+                </el-select>
+            </el-form-item>
+
+            <el-form-item label="请选择排班角色：" prop="roleId">
+                <el-select v-model="data.roleId"  placeholder="请选择排班角色" >
+                  <el-option v-for="item in roleList" :label="item.roleName" :value="item.roleId" :key="item.roleId"></el-option>
                 </el-select>
             </el-form-item>
 
@@ -76,7 +82,7 @@
 <script setup>
 import { ref,onMounted ,watch, computed} from 'vue';
 import { useRouter,useRoute } from 'vue-router';
-import { getCounselorList,scheduling } from '@/api/reservation/counselor.js';
+import { getCounselorList,scheduling,getUserRoleList } from '@/api/reservation/counselor.js';
 import { getModelList } from '@/api/reservation/roomManage.js'
 import {
 	validateSelectRegular,
@@ -87,6 +93,7 @@ const { proxy } = getCurrentInstance();
 const router = useRouter()
 const data = ref({
     counselorId:'',
+    roleId:'',
     startTime:'',
     endTime:'',
     modelId:'',
@@ -125,7 +132,15 @@ const rules = ref({
             required: true,
 			validator: validateSelectRegular,
 			trigger: 'blur',
-		    regName: "排班模版"
+		    regName: "排班人员"
+        }
+    ],
+    roleId:[
+        {
+            required: true,
+			validator: validateSelectRegular,
+			trigger: 'blur',
+		    regName: "排班角色"
         }
     ],
     date:[
@@ -168,12 +183,21 @@ const changeType = state => {
 
 const route = useRoute()
 onMounted(() => {
-    if(route.query){
+    if(route.query.id){
         data.value.counselorId = route.query.id
+        selectUser(data.value.counselorId)
     }
     getAllList()
     getModels()
 })
+const roleList = ref({})
+// 选择人员
+const selectUser = (e) => {
+    console.log(e,179)
+    getUserRoleList(e).then(res => {
+        roleList.value = res.data
+    })
+}
 
 // 选择模版
 const selectModel = () => {

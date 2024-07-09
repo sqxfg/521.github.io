@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-16 09:37:46
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-07-03 09:21:38
+ * @LastEditTime: 2024-07-09 09:07:33
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\paiban.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -136,7 +136,7 @@ onMounted(() => {
 const Index = ref('')
 // 切换上一周下一周
 const changeWeek = (type,e,index) => {
-  console.log(type,e.offSet,index,139)
+  console.log(type,e.offSet,index,139,e)
   // data.value.offset = e.offSet
   if(type == -1){
     // 上一周
@@ -168,6 +168,7 @@ const init = (a) => {
         el.counselorName = item.counselorName
         el.counselorId = item.counselorId
         el.modelId = item.modelId
+        el.counselorRoleId = item.counselorRoleId
       })
       // item.reservationModelDetailList[0].dateWeekVoList.forEach(e => {
 
@@ -191,11 +192,13 @@ const init = (a) => {
 }
 // 时间模版不符
 const changeModel = (e,index,j) => {
+  console.log(e,194)
   const query = {
     counselorId:e.counselorId,
     date:e.dateWeekVoList[0].date,
     modelId:e.dateWeekVoList[j].modelId,
-    offSet:data.value.offset
+    offSet:data.value.offset,
+    counselorRoleId:e.counselorRoleId
   }
   scheduledListByModelId(query).then(res => {
     // res.data.forEach((item,i) => {
@@ -204,6 +207,7 @@ const changeModel = (e,index,j) => {
         el.counselorName = res.data.counselorName
         el.counselorId = res.data.counselorId
         el.modelId = res.data.modelId
+        el.counselorRoleId = res.data.counselorRoleId
       })
     // })
 

@@ -30,8 +30,8 @@
         <div class="title">
             <span class="des">今日排班人员：</span>
             <div class="names">
-                <div class="nameItem cur" v-for="(item,index) in names" :key="index">
-                    <span :class="{'bgBlue':index == counIndex}"  @click="select(index,item.counselorName)">{{ item.counselorName }}</span><span v-if="index < names.length - 1">、</span>
+                <div class="nameItem cur" v-for="(item,index) in names" :key="item.counselorId">
+                    <span :class="{'bgBlue':index == counIndex}"  @click="select(index,item.counselorName,item)">{{ item.counselorName }}</span><span v-if="index < names.length - 1">、</span>
                 </div>
             </div>
             <el-button type="primary" class="noSign" @click="goNoSign">未签到人员名单</el-button>
@@ -52,11 +52,11 @@
                 <!-- <el-button v-if="scope.row.status !== 0" type="" @click="appointmentDetails(scope.row)">预约详情</el-button>
                 <el-button v-if="scope.row.status == 0" type="" @click="makeAppointment(scope.row)">预约</el-button>
                 <el-button v-if="scope.row.status == 1" type="" @click="makeAppointment(scope.row)">取消预约</el-button> -->
-                <span v-if="scope.row.status !== 0" type="" @click="appointmentDetails(scope.row)" class="handleLabel" style="margin-left:0" :class="{'noclick':scope.row.currentReservationNum == 0}">预约详情</span>
-                <span v-if="scope.row.status == 0 " type="" @click="makeAppointment(scope.row)" class="handleLabel" >预约</span>
-                <span v-if="scope.row.status == 1 " @click="updateAppoint(scope.row,5)" class="handleLabel" >取消预约</span>
-                <span v-if="(scope.row.status == 3 && scope.row.isUpdate == 0)" @click="updateAppoint(scope.row,2)" class="handleLabel" >签到</span>
-                <span v-if="(scope.row.status == 3 && scope.row.isUpdate == 0)  " @click="updateAppoint(scope.row,3)" class="handleLabel" >失约</span>
+                <span v-if="scope.row.status !== 0 " type="" @click="appointmentDetails(scope.row)" class="handleLabel" style="margin-left:0" :class="{'noclick':scope.row.currentReservationNum == 0}">预约详情</span>
+                <span v-if="scope.row.status == 0 && scope.row.otherFlag != 1" type="" @click="makeAppointment(scope.row)" class="handleLabel" >预约</span>
+                <span v-if="scope.row.status == 1 && scope.row.otherFlag != 1" @click="updateAppoint(scope.row,5)" class="handleLabel" >取消预约</span>
+                <span v-if="(scope.row.status == 3 && scope.row.isUpdate == 0) && scope.row.otherFlag != 1" @click="updateAppoint(scope.row,2)" class="handleLabel" >签到</span>
+                <span v-if="(scope.row.status == 3 && scope.row.isUpdate == 0)  && scope.row.otherFlag != 1" @click="updateAppoint(scope.row,3)" class="handleLabel" >失约</span>
                 <!-- <span v-if="scope.row.status == 1" @click="cancleAppoint(scope.row)" style="cursor: pointer;margin-left:1vw">取消预约</span> -->
             </template>
             
@@ -100,7 +100,7 @@
             </el-form>
     </el-drawer>
     <el-drawer title="未签到名单" v-model="nosign" @close="handleCloseSign" size="calc( 100% - 150px )" modal-class="custom-drawer-modal">
-      <noSign></noSign>
+      <noSign :msg="idArr"></noSign>
     </el-drawer>
     <el-drawer title="新增预约" v-model="showMakeAppointment" @close="handleClose" size="550" modal-class="custom-drawer-modal">
       <makeAppointmentBox :msgObj="msg" @closeAppoint="closeAppointBox" ref="appointBoxRef"></makeAppointmentBox>
@@ -138,7 +138,8 @@ import noSign from './noSign.vue';
 import makeAppointmentBox from './makeAppointment.vue';
 // import appointmentDetailsBox from './appointmentDetails.vue';
 import { getWeeks } from '@/api/reservation/roomManage.js'
-import { getAppointmentRecordList,getVisitorList,getDictDataList ,appointments,cancelAppointment,updateStatusBatch,getMisses} from '@/api/reservation/counselor.js'
+import { getStorage } from "@/utils/auth"
+import { getAppointmentRecordList,getDictDataList ,appointments,cancelAppointment,updateStatusBatch,getMisses} from '@/api/reservation/counselor.js'
 const {proxy} =getCurrentInstance()
 
 // 今日日期
@@ -149,7 +150,9 @@ const name = ref('')
 // 可预约参数
 const query = ref({
   counselorName:'',
-  date:''
+  date:'',
+  roleId:'',
+  userId:''
 })
 const msg = ref({})
 const details = ref({})
@@ -169,12 +172,14 @@ const cancleData = ref({
 const showPeople = ref(false)
 // 取消
 const cancleDia = ref(false)
+const idArr = ref({})
 onMounted (() => {
     // setTimeList()
     query.value.date = getNowDay()
     getDate(1)
     getNowDay()
-    getVistors()
+    query.value.roleId = getStorage('roleId')
+    // getVistors()
     getDictList()
     getList(0)
     nowDay.value = getNowDay()
@@ -250,31 +255,6 @@ const router = useRouter()
 function makeAppointment(data){
   msg.value = data
   showMakeAppointment.value = true
-  // msg.value.date = data.date
-  // msg.value.counselorId = data.counselorId
-  // msg.value.modelDetailId = data.modelDetailId
-  // msg.value.name = data.counselorName
-  // msg.value.startDate = data.startDate
-
-  // router.push({ 
-  //     path: "makeAppointment",
-  //     query:{
-  //       date:data.date,
-  //       counselorId:data.counselorId,
-  //       modelDetailId:data.id,
-  //       name:data.counselorName,
-  //       startDate:data.startDate,
-  //       endDate:data.endDate
-  //     }
-  //   })
-    // router.push({ path: "makeAppointment"})
-    // open.value = true
-    // appoint.value.counselorId = data.counselorId
-    // appoint.value.userId = data.userId
-    // appoint.value.modelDetailId = data.id
-    // appoint.value.appointmentDate = data.date
-    // appoint.value.status = data.status
-
 }
 const closeAppointBox = () => {
   showMakeAppointment.value = false
@@ -310,27 +290,36 @@ const offset = ref(0)
 const dataList = ref()
 // 获取可预约列表
 const getList = (type) => {
-  
   // names.value = []
 
   getAppointmentRecordList(query.value).then(res => {
+    console.log(type,296)
+    idArr.value.counselorRoleId = res.data[0].counselorRoleId
+    idArr.value.counselorId = res.data[0].counselorId
     tables.value = []
-    if(type == 0){
-      // 不需要重新搜索names
+    if(!type != 0){
       names.value = []
-      res.data.forEach(item => {
+      if(res.data.length == 0){
+        return
+      }else{
+        res.data.forEach(item => {
         names.value.push({
           counselorName:item.counselorName,
-          counselorId:item.counselorId
+          counselorId:item.counselorId,
+          roleId:item.counselorRoleId
         })
       })
-      if(names.value.length > 0){
+      // if(names.value.length > 0){
         names.value.unshift({
           counselorName:'全部',
-          counselorId:''
+          counselorId:'',
+          roleId:''
         })
+      // }
       }
+      // 
       
+      console.log(names.value,320)
     }
     
     res.data.forEach(item => {
@@ -342,7 +331,8 @@ const getList = (type) => {
           e.modelId = item.modelId
           e.time = e.startDate + '-' + e.endDate
           e.date = item.date
-          // e.otherFlag = item.otherFlag
+          e.otherFlag = item.otherFlag
+          e.counselorRoleId = item.counselorRoleId
         })
         tables.value = [...tables.value,...item.reservationModelDetailList]
     })
@@ -373,11 +363,15 @@ const getDate = async(type) => {
 }
 
 // 按照咨询室name进行查询
-const select = (index,name) => {
+const select = (index,name,e) => {
     if(index == 0){
         query.value.counselorName = ''
+        query.value.userId = ''
+        query.value.roleId = getStorage('roleId')
     }else{
         query.value.counselorName = name
+        query.value.userId = e.counselorId
+        query.value.roleId = e.roleId
     }
     counIndex.value = index
     getList(1)
@@ -387,6 +381,7 @@ const changeDay = async(d) => {
     nowDay.value = d
     query.value.date = d
     query.value.counselorName = ''
+    query.value.roleId = getStorage('roleId')
     counIndex.value = 0
     getList(0)
     // initData(0)
@@ -397,6 +392,7 @@ const changeDay = async(d) => {
 const beforeWeek = async() => {
     offset.value--
     query.value.counselorName = ''
+    query.value.roleId = getStorage('roleId')
     getDate(0)
     getList(1)
 }
@@ -404,6 +400,7 @@ const beforeWeek = async() => {
 const afterWeek = async() => {
     offset.value++
     query.value.counselorName = ''
+    query.value.roleId = getStorage('roleId')
     getDate(0)
     getList(1)
 }
@@ -411,6 +408,7 @@ const afterWeek = async() => {
 const currentWeek = async() => {
     offset.value = 0
     query.value.counselorName = ''
+    query.value.roleId = getStorage('roleId')
     query.value.date = getNowDay()
     nowDay.value = getNowDay()
     getDate(1)
@@ -450,11 +448,11 @@ const rules = ref({
 })
 
 // 查询内部人员
-const getVistors = () => {
-  getVisitorList(name.value).then(res => {
+// const getVistors = () => {
+//   getVisitorList(name.value,).then(res => {
 
-  })
-}
+//   })
+// }
 // 维度List
 const dictList = ref([])
 // 查询咨询维度
@@ -522,12 +520,13 @@ const getNow = () => {
 		// 输出结果  
 		return formattedHours + ':' + formattedMinutes
 }
+const cId = ref('')
 // 取消预约
 const updateAppoint = (e,status) => {
-  if (compareTime(e.endDate, getNow()) < 0 && (new Date(e.date) < new Date())) {
-    proxy.$modal.msgError('该时间段已过,请到后台未签到名单进行操作')
-		return
-	}
+  // if (compareTime(e.endDate, getNow()) < 0 && (new Date(e.date) < new Date())) {
+  //   proxy.$modal.msgError('该时间段已过,请到后台未签到名单进行操作')
+	// 	return
+	// }
   // cancleDia.value = true
   if(status == 5){
     if(e.date == getNowDay()){
@@ -535,7 +534,10 @@ const updateAppoint = (e,status) => {
 	  	return
 	  }else{
       proxy.$modal.confirm(`您是否要取消此次预约?`).then(() => {
-        changeStatus([e.appointmentId],5)
+        cancleData.value.userId = e.userId
+        cancleData.value.counselorId = e.counselorId
+        cancleData.value.appointmentDate = e.date
+        cancleDia.value = true
       })
 	  }
   }else
