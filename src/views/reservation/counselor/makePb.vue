@@ -276,9 +276,12 @@ const addScheduling = () => {
             scheduling(data.value).then(res => {
                 if(res.code == 200){
                     proxy.$modal.msgSuccess('添加成功！')
+                    router.back()
+                }else{
+
                 }
             })
-        router.back()
+        
         }
     })
 }
