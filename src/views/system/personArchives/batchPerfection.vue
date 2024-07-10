@@ -25,9 +25,9 @@
 								v-for="(item,index) of typeNameList" :key="index" />
 						</el-select>
 					</el-form-item>
-					<el-form-item prop="orgIds" label="※请选择模板 : ">
-						<el-select placeholder="请选择模板" v-model="formVal.orgIds">
-							<el-option label="1" value="1" />
+					<el-form-item prop="templateId" label="※请选择模板 : ">
+						<el-select placeholder="请选择模板" v-model="formVal.templateId">
+							<el-option :label="item.temName" :value="item.temId" v-for="(item, index) of templateList" :key="index" />
 						</el-select>
 					</el-form-item>
 				</el-form>
@@ -96,12 +96,13 @@
 		validateMultipleRegular
 	} from "@/utils/reg.js"
 	import checkVisitor from "./components/checkVisitor"
+  import {getTemplateList} from "@/api/system/orgTesttask";
 	export default {
 		data() {
 			return {
 				active: 1,
 				formVal: {
-					orgIds: "",
+					templateId: "",
 					VisType: "",
 					visitorId: "",
 					strId: ""
@@ -111,6 +112,7 @@
 				successNum: "10",
 				checkboxListPersonStr: [],
 				typeNameList: "",
+        templateList: "",
 				checkVisitor: false,
 				rules: {
 					VisType: [{
@@ -120,10 +122,11 @@
 						trigger: 'blur',
 						regName: "人员类型"
 					}],
-					orgIds: [{
+					templateId: [{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'change'
+            trigger: "blur",
+            regName: "模板",
 					}],
 				},
 				fileList: [],
@@ -234,6 +237,13 @@
 				this.typeNameList = res.rows
 
 			})
+
+      let data2 = {
+        orgId: localStorage.getItem("orgId")
+      }
+      getTemplateList(data2).then(res => {
+        this.templateList = res.rows
+      })
 		}
 	}
 </script>

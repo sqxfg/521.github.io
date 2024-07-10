@@ -136,7 +136,7 @@ import jsPDF from 'jspdf'
     const downloadPDF = async (base64Images) => {
         console.log(123)
 		await	reportPdfExport({files:base64Images.value}).then(res=>{
-				if(res.code==200){
+      if(res.data.code==200&&res.code==200){
 					ElMessage({
     message: '导出成功',
     type: 'success',
