@@ -8,8 +8,8 @@
 			<el-form-item prop="workflowStatus">
 				<el-select placeholder="请选择状态" v-model="queryParams.workflowStatus">
 					<!-- （1=待上级确认，2待确认，3已完成） -->
-					<el-option label="待确认" value="0" />
-					<el-option label="已确认" value="1" />
+					<el-option label="待上报" value="0" />
+					<el-option label="已上报" value="1" />
 					
 				</el-select>
 			</el-form-item>

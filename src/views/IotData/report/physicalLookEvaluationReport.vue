@@ -1,17 +1,13 @@
 <template>
 	<div class="allContent" v-loading="data.Loading">
 
-		<div class="_content">
-			<div class="_top">
+		<div class="_content" >
+			<div id="exportfileOne">
+			<div class="_top" >
 				<div class="scaleTitle">
 					{{data.templates.visitorName}} 的个体报告
 				</div>
 				<el-form class="_form information " label-position="left" v-if="data.informationArr.length>0">
-					<!-- <el-form-item prop="userName" :label="item.key  " v-for="item of formVal" class="form_item_content">
-						<div class="item_content">
-							{{item.val}}
-						</div>
-					</el-form-item> -->
 					<el-form-item prop="userName" :label="item.label  " v-for="item of data.informationArr" :key="item.label"
 						class="form_item_content">
 						<div class="item_content">
@@ -20,18 +16,8 @@
 					</el-form-item>
 
 				</el-form>
-
-
-				<!-- <el-form class="_form information " label-position="left" v-if="informationArr2.length>0">
-					<el-form-item prop="userName" :label="item.label  " v-for="item of informationArr2"
-						class="form_item_content">
-						<div class="item_content">
-							{{item.value}}
-						</div>
-					</el-form-item> -->
-				<!-- </el-form> -->
 			</div>
-			<div class="_body" v-for="(item,index) of data.scaleData" :key="index">
+			<div class="_body"  v-for="(item,index) of data.scaleData" :key="index">
 				<div class="scaleName">{{item.scaleName}}</div>
 				<div class="intriduce border">
 					<div class="topIcon">量表介绍</div>
@@ -117,7 +103,13 @@
 						</div>
 					</div>
 				</div>
-				<div class="intriduce border">
+			</div>
+		</div>
+		<div id="exportfileTwo">
+			
+	
+		<div class="_body"  v-for="(item,index) of data.scaleData" :key="index">
+				<div class="intriduce border"  >
 					<div class="topIcon">答题情况</div>
 					<div class="titleStyle">
 						<div class="_display_row" style="width: 380px;">
@@ -164,10 +156,11 @@
 							</el-table-column>
 						</el-table>
 					</div>
-				</div>
-
+	
 			</div>
-			<div class="_foot">
+		</div>
+	</div>
+			<div class="_foot" id="exportfileThree" v-if="data.recommendList.length>0||data.RecommendList.length>0">
 				<div class="intriduce border" v-if="data.recommendList.length>0">
 					<div class="topIcon">心理训练</div>
 					<div v-for="(p,i) of data.recommendList" :key="i" class="everyArticle">
@@ -201,7 +194,7 @@
 			</div>
 		</div>
 		<div class="_btns">
-			<!-- <el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button> -->
+			<el-button class="_btn" plain type="primary" @click="newimge()">导出</el-button>
 			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
 		</div>
 		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
@@ -230,7 +223,8 @@
 		queryReportPopularScienceList,
 		reportMentalTrainingOrg
 	} from "@/api/system/orgTesttask";
-import { webSelfData } from '@/api/lotData';
+	import html2canvas   from 'html2canvas'
+import { webSelfData,reportPdfExport } from '@/api/lotData';
 import { ElMessage } from 'element-plus'
 	import {
 		getStorage
@@ -302,6 +296,82 @@ RecommendList:[],
 					data.RecommendList = res.data.recommendList
 				})
 			}
+			const	newimgeOne=()=>{
+       return new Promise(resolve => {
+          setTimeout(() =>{
+              html2canvas(document.querySelector('#exportfileOne'),{
+                     background: "#ffffff",
+                    backgroundColor: 'white',
+                    useCORS: true, //支持图片跨域
+                    allowTaint: true,
+                    scale:1, //设置放大的倍数
+                    scrollY: 0,
+                    height: document.getElementById('exportfileOne').offsetHeight,
+                    windowHeight:document.getElementById('exportfileOne').scrollHeight,
+               
+              }).then(canvas => {
+				let histoyImage=''
+                histoyImage=canvas.toDataURL("image/png")
+				
+                resolve(histoyImage)
+              }).catch((e) => {})
+          
+          },200);
+		})
+    }
+		const	newimgeTwo=()=>{
+       return new Promise(resolve => {
+          setTimeout(() =>{
+  
+              html2canvas(document.querySelector('#exportfileTwo'),{
+                     background: "#ffffff",
+                    backgroundColor: 'white',
+                    useCORS: true, //支持图片跨域
+                    allowTaint: true,
+                    scale:1, //设置放大的倍数
+                    scrollY: 0,
+                    height: document.getElementById('exportfileTwo').offsetHeight,
+                    windowHeight:document.getElementById('exportfileTwo').scrollHeight,
+  
+              }).then(canvas => {
+				let histoyImage=''
+                histoyImage=canvas.toDataURL("image/png")
+ 
+                resolve(histoyImage)
+              }).catch((e) => {})
+          
+          },200);
+		})
+    }
+	const	newimgeThree=()=>{
+       return new Promise(resolve => {
+          setTimeout(() =>{
+  
+              html2canvas(document.querySelector('#exportfileThree'),{
+                     background: "#ffffff",
+                    backgroundColor: 'white',
+                    useCORS: true, //支持图片跨域
+                    allowTaint: true,
+                    scale:1, //设置放大的倍数
+                    scrollY: 0,
+                    height: document.getElementById('exportfileThree').offsetHeight,
+                    windowHeight:document.getElementById('exportfileThree').scrollHeight,
+  
+              }).then(canvas => {
+				let histoyImage=''
+                histoyImage=canvas.toDataURL("image/png")
+ 
+                resolve(histoyImage)
+              }).catch((e) => {})
+          
+          },200);
+		})
+    }
+	const newimge=()=>{
+		console.log(data.Loading) 
+		pdList()
+	
+    }
         const setData=(item)=>{
             webSelfData(item).then(res=>{
                 if(res.code=='200'){
@@ -408,6 +478,65 @@ if (p.factorData[0]) {
         
     })
 }
+		let image1=''
+		let image2=''
+		let image3=''
+
+        const pdList=()=>{
+            if(image1){
+                if(image2){ 
+					if(data.recommendList.length>0||data.RecommendList.length>0){
+						if(image3){
+                            const img=ref([image1,image2,image3])
+                            downloadPDF(img)
+            
+                    }else{
+                            newimgeThree().then(res=>{
+                                image3=res  
+                                pdList() 
+                            })
+                        }
+					}else{
+						const img=ref([image1,image2])
+                            downloadPDF(img)
+            
+					}
+                
+                }else{
+                    newimgeTwo().then(result=>{
+			image2=result
+				console.log(result,'2')
+                pdList() 
+
+			}).catch((e) => {
+				console.log(e)
+			})
+                }
+            }else{
+                newimgeOne().then(res=>{
+			image1=res
+			console.log(res,'1')
+            pdList() 
+		}).catch((e) => {})
+            }
+        }
+		const downloadPDF = async (base64Images) => {
+
+		await	reportPdfExport({files:base64Images.value}).then(res=>{
+			if(res.data.code==200&&res.code==200){
+					ElMessage({
+    message: '导出成功',
+    type: 'success',
+  })
+					window.location.href = res.data.data
+				}else{
+					let msg=res.msg?res.msg:'导出失败'
+					ElMessage.error(msg)
+				}
+			
+			data.Loading=false
+		})
+    };
 			const exportsReport=()=> {
 				console.log(this.reportTemplate, "？？");
 			}

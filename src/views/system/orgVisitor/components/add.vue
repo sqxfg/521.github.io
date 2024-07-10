@@ -232,6 +232,14 @@ export default {
             regName: "性别",
           },
         ],
+        visType: [
+          {
+            required: true,
+            validator: validateSelectRegular,
+            trigger: "blur",
+            regName: "人员类型",
+          },
+        ],
         StrId: [
           {
             required: true,

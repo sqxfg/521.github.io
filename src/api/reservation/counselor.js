@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-20 17:21:13
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-07-03 09:51:27
+ * @LastEditTime: 2024-07-04 16:39:19
  * @FilePath: \daotu-cloud-vue3\src\api\reservation\counselor.js
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  */
@@ -46,7 +46,7 @@ export function scheduling(data){
 // 预约记录列表
 export function getAppointmentRecordList(query){
     return request({
-        url:`/system/appointments/getAppointmentRecordList?counselorName=${query.counselorName}&date=${query.date}`,
+        url:`/system/appointments/getAppointmentRecordList?counselorName=${query.counselorName}&date=${query.date}&roleId=${query.roleId}&source=''&userId=${query.userId}`,
         method:'get'
     })
 }                                                                                                                                                                                                                                         
@@ -70,9 +70,9 @@ export function updateStatusBatch(data){
 }
 
 //新增预约的时候，选择内部人员查询列表接口/appointments/getVisitorList/{name}
-export function getVisitorList(name,date){
+export function getVisitorList(name,date,counselorId,counselorRoleId){
     return request({
-        url:`/system/appointments/getVisitorList?name=${name}&date=${date}`,
+        url:`/system/appointments/getVisitorList?name=${name}&date=${date}&counselorId=${counselorId}&counselorRoleId=${counselorRoleId}`,
         method:'get'
     })
 }
@@ -166,6 +166,14 @@ export function scheduledListByModelId(query){
 export function getUserRoleList(userId){
     return request({
         url:`/system/user/getUserRoleList?userId=${userId}`,
+        method:'get'
+    })
+}
+
+//  获取游客人员列表 
+export function getOrgVisitor(){
+    return request({
+        url:`/system/orgTourist/getOrgVisitor`,
         method:'get'
     })
 }

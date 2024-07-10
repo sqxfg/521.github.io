@@ -73,8 +73,8 @@
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
 				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
-				<el-table-column prop="visitorName" label="姓名" show-overflow-tooltip />
-				<el-table-column prop="sex" label="性别" show-overflow-tooltip>
+				<el-table-column prop="visitorName" label="姓名" width="200px" show-overflow-tooltip />
+				<el-table-column prop="sex" label="性别" width="100px" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-for="item of sexList">
 							<div v-if="scope.row.sex == item.dictValue">
@@ -83,7 +83,7 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="createTime" label="创建时间" show-overflow-tooltip />
+				<el-table-column prop="createTime" label="创建时间" width="200px" show-overflow-tooltip />
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip>
 					<template #default="scope">
 						<div>
@@ -91,7 +91,7 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip>
+				<el-table-column prop="visType" label="人员类型" width="100px" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-for="item of typeNameList">
 							<div v-if="scope.row.visType === item.typeValue">
@@ -100,7 +100,7 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="status" label="账号状态" show-overflow-tooltip>
+				<el-table-column prop="status" label="账号状态" width="100px" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-if="scope.row.status == 0">启用</div>
 						<div v-if="scope.row.status == 1">停用</div>

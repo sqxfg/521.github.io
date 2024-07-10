@@ -287,6 +287,7 @@ onMounted(() => {
 });
 
 const	newimge=()=>{
+  dataDetail.Loading=true
        return new Promise(resolve => {
           setTimeout(() =>{
               html2canvas(document.querySelector('#exportfileOne'),{
@@ -312,9 +313,11 @@ const	newimge=()=>{
  
   
     const downloadPDF = async (base64Images) => {
+      		
+			
         console.log(123)
 		await	reportPdfExport({files:base64Images.value}).then(res=>{
-				if(res.code==200){
+      if(res.data.code==200&&res.code==200){
 					ElMessage({
     message: '导出成功',
     type: 'success',
@@ -325,7 +328,7 @@ const	newimge=()=>{
 					ElMessage.error(msg)
 				}
 			
-			data.Loading=false
+        dataDetail.Loading=false
 		})
     };
 

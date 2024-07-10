@@ -597,8 +597,8 @@ const onSubmit = () => {
                     }
                     console.log(emptyOrValue([data.value.enddateAm,data.value.periodAm,data.value.resttimeAm,data.value.startdateAm]),emptyOrValue([data.value.enddatePm,data.value.periodPm,data.value.resttimePm,data.value.startdatePm]))
                 }else{
-                    if(emptyOrValue([data.value.enddateAm,data.value.periodAm,data.value.resttimeAm,data.value.startdateAm,roomReservationNumAm]) &&
-                    emptyOrValue([data.value.enddatePm,data.value.periodPm,data.value.resttimePm,data.value.startdatePm,roomReservationNumPm])){
+                    if(emptyOrValue([data.value.enddateAm,data.value.periodAm,data.value.resttimeAm,data.value.startdateAm,data.value.roomReservationNumAm]) &&
+                    emptyOrValue([data.value.enddatePm,data.value.periodPm,data.value.resttimePm,data.value.startdatePm,data.value.roomReservationNumPm])){
 
                     }else{
                         proxy.$modal.msgError("请先生成时间模版！")
