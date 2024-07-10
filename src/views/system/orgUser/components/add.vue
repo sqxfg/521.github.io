@@ -305,6 +305,15 @@ export default {
           this.formVal.roleStructureJson[index].roleName = item.roleName;
         }
       });
+      this.rowsList.forEach((row) => {
+        this.formVal.roleStructureJson.forEach((item) => {
+          if (item.RoleId == row.roleId) {
+            row.disabled = true;
+          } else {
+            row.disabled = false;
+          }
+        });
+      });
       this.formVal.roleStructureJson.forEach((item) => {
         if (item.RoleId) {
           this.rowsList.forEach((row) => {
