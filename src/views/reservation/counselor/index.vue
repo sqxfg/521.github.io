@@ -293,15 +293,12 @@ const getList = (type) => {
   // names.value = []
 
   getAppointmentRecordList(query.value).then(res => {
-    console.log(type,296)
+    
     idArr.value.counselorRoleId = res.data[0].counselorRoleId
     idArr.value.counselorId = res.data[0].counselorId
     tables.value = []
     if(!type != 0){
       names.value = []
-      if(res.data.length == 0){
-        return
-      }else{
         res.data.forEach(item => {
         names.value.push({
           counselorName:item.counselorName,
@@ -316,7 +313,7 @@ const getList = (type) => {
           roleId:''
         })
       // }
-      }
+
       // 
       
       console.log(names.value,320)
@@ -336,8 +333,13 @@ const getList = (type) => {
         })
         tables.value = [...tables.value,...item.reservationModelDetailList]
     })
+
+    if(res.data.length == 0){
+      names.value = []
+    }
   }).catch(() => {
     tables.value = []
+    names.value = []
     return
   })
 }
@@ -412,7 +414,7 @@ const currentWeek = async() => {
     query.value.date = getNowDay()
     nowDay.value = getNowDay()
     getDate(1)
-    getList(1)
+    getList(0)
 }
 // 去未签到名单
 const goNoSign = () => {
