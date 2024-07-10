@@ -801,8 +801,8 @@ const	newimgeOne=()=>{
               }).then(canvas => {
 			        	let histoyImage=''
                 histoyImage=canvas.toDataURL("image/png")
-                const img=ref([histoyImage])
-				        downloadPDF(img)
+     
+                resolve(histoyImage)
               }).catch((e) => {})
           
           },200);
@@ -830,6 +830,7 @@ const	newimgeOne=()=>{
 				}
 			
 			data.Loading=false
+
 		})
     };
      let image1=''
@@ -842,10 +843,12 @@ const	newimgeOne=()=>{
                     if(image3){
                         if(image4){
                             const img=ref([image1,image2,image3,image4])
+                            console.log(img)
                             downloadPDF(img)
                         }else{
                             newimgeFour().then(res=>{
                                 image4=res 
+                                console.log(res,'4')
                                 pdList() 
                             })  
                             
@@ -853,6 +856,7 @@ const	newimgeOne=()=>{
                     }else{
                             newimgeThree().then(res=>{
                                 image3=res  
+                                console.log(res,'3')
                                 pdList() 
                             })
                         }
