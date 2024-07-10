@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-09 10:45:59
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-07-04 17:05:41
+ * @LastEditTime: 2024-07-10 09:12:56
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\components\makeAppointment.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -123,19 +123,9 @@ const props = defineProps({
 })
 
 onMounted(() => {
-  // if(route.query){
     msg.value.name = props.msgObj.counselorName
     msg.value.date = props.msgObj.date
     msg.value.time = props.msgObj.startDate + '-' + props.msgObj.endDate
-    // appoint.value.appointmentDate = props.msgObj.date
-    // appoint.value.counselorId = props.msgObj.counselorId
-    // appoint.value.modelDetailId = props.msgObj.id
-
-    // appoint.value.appointmentDate = ''
-    //       appoint.value.counselorId = ''
-    //       appoint.value.modelDetailId = ''
-    //       appoint.value.counselingDimensionId = ''
-  // }
   getVistors()
   getDictList()
 
@@ -183,6 +173,9 @@ const rules = ref({
 const vistorsList = ref([])
 // 查询内部人员
 const getVistors = () => {
+  msg.value.name = props.msgObj.counselorName
+    msg.value.date = props.msgObj.date
+    msg.value.time = props.msgObj.startDate + '-' + props.msgObj.endDate
   getVisitorList(name.value,msg.value.date,props.msgObj.counselorId,props.msgObj.counselorRoleId).then(res => {
     vistorsList.value = res
   })
