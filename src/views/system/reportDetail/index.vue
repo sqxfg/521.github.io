@@ -338,7 +338,11 @@
 			goRepairTest() {
 				this.showRepairTest = true
 			},
-			searchVal() {
+			searchVal(e) {
+				if(e==""){
+					this.queryParams.strName = ""
+					this.queryParams.strId = ""
+				}
 				this.getTreeList()
 			},
 			//单选操作

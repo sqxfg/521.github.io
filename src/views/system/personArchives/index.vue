@@ -32,10 +32,10 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
-				<el-button class="_btn" type="warning" plain v-hasPermi="['system:personArchives:batchPerfection']"
-					@click="improveArchives">批量完善档案信息</el-button>
-				<el-button class="_btn" type="warning" plain @click="importArchives">批量导出档案</el-button>
+				<el-button class="_btn" type="primary" plain @click="importArchives">批量导出档案</el-button>
 				<el-button class="_btn" type="warning" plain @click="sendArchives('','1')">批量发送档案完善</el-button>
+        <el-button class="_btn" type="warning" plain v-hasPermi="['system:personArchives:batchPerfection']"
+                   @click="improveArchives">批量完善档案信息</el-button>
 			</el-col>
 
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
@@ -45,27 +45,24 @@
 			<el-table v-loading="loading" :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="visitorId"
 				border stripe ref="TABLE" @select="selectVal" @select-all="getSelectAllVal">
 				<el-table-column type="selection" width="55" reserve-selection />
-				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
-					width="100" />
+				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip	width="100" />
 				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
 				<el-table-column prop="visitorName" label="姓名" show-overflow-tooltip />
-
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip>
 					<template #default="scope">
 						<div>
 							{{scope.row.strName}}
 						</div>
-
 					</template>
 				</el-table-column>
-				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip>
+				<el-table-column prop="visType" label="人员类型" width="100" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-for="item of typeNameList">
 							<div v-if="scope.row.visType === item.typeValue">{{item.typeName}}</div>
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="perfectType" label="档案完善状态" show-overflow-tooltip>
+				<el-table-column prop="perfectType" label="档案完善状态" width="120" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-if="scope.row.fieldId">已完善</div>
 						<div v-else>未完善</div>
@@ -427,7 +424,10 @@
 				getPersonneTypeList(data2).then((res) => {
 					this.typeNameList = res.rows;
 				});
-			}
+			},
+      cancel() {
+        this.isShow = false;
+      }
 		},
 		mounted() {
 			this.getList()
