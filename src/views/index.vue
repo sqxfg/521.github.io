@@ -226,6 +226,7 @@
 	}
 
 	.task_list {
+		max-width: 100%;
 		width: 1500px;
 		height: 230px;
 		background-color: #fff;
@@ -321,6 +322,7 @@
 		}
 
 		.image_view_index {
+			max-width: 100%;
 			display: flex;
 			margin-top: 50px;
 
@@ -388,13 +390,12 @@
 
 	.home {
 		width: 100%;
-		height: 100vh;
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		background: url("../assets/images/bgImage/indexBgImg.png") no-repeat center center;
 		background-size: 100%;
-		overflow: hidden;
+		overflow-y: auto;
 		padding: 0 !important;
 
 		.h-image {
