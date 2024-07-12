@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-09 11:45:44
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-07-11 17:03:10
+ * @LastEditTime: 2024-07-12 15:02:07
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\appointmentDetails.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -14,8 +14,8 @@
               <el-button type="primary" plain style="margin: 0 auto;" @click="backPage">返回</el-button>
             </div>
             <div class="rightBtns">
-                <el-button type="" @click="qiandao" v-if="(!msg.cancelReason)  && ( (msg.status == 1 && can)|| (msg.status == 3 && msg.isUpdate == 0))">签到</el-button>
-                <el-button type="" @click="addNote" v-if="(!msg.cancelReason) && msg.status != 3 && msg.status != 5 && (can || can2)">添加咨询记录</el-button>
+                <el-button type="" @click="qiandao" v-if="(!msg.cancelReason)  && ( (msg.status == 1 && can)|| (msg.status == 3 && msg.isUpdate == 0)) && otherFlag != 1">签到</el-button>
+                <el-button type="" @click="addNote" v-if="(!msg.cancelReason) && msg.status != 3 && msg.status != 5 && (can || can2) && otherFlag != 1">添加咨询记录</el-button>
             </div>
         </div>
         <!-- 本次咨询信息 -->
@@ -168,6 +168,7 @@ const data = ref({
   counselorId:'',
   modelDetailId:''
 })
+const otherFlag = ref('')
 // 是否能签到
 const can = ref(false)
 const can2 = ref(false)
@@ -185,6 +186,7 @@ onMounted(() => {
     data.value.date = route.query.date
     data.value.counselorId = route.query.counselorId
     data.value.modelDetailId =route.query.modelDetailId
+    otherFlag.value = route.query.otherFlag
     getDetails(data.value.date,data.value.counselorId,data.value.modelDetailId)
   }
   

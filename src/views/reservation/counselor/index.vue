@@ -273,7 +273,8 @@ function appointmentDetails(data){
       query:{
         date:data.date,
         counselorId:data.counselorId,
-        modelDetailId:data.id
+        modelDetailId:data.id,
+        otherFlag:data.otherFlag
       }
     })
 }
