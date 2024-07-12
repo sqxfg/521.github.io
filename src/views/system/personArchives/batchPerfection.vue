@@ -185,11 +185,12 @@
 				if (downType == 0) {
 					let data = {
 						visitorId: "",
+            temId : this.formVal.templateId,
             orgId: getStorage("orgId"),
             userId: getStorage("userId"),
             roleId: getStorage("roleId")
 					}
-					this.download("system/orgVisitor/export", {
+					this.download("system/orgVisitor/exportTemplate", {
 						...data
 					}, `档案完善模板.xlsx`)
 				} else {

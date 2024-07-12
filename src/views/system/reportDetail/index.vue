@@ -471,7 +471,13 @@
 		}
 	}
 </script>
+
 <style scoped>
+	:deep(.el-tree-node__label){
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
 	.spanRowView {
 		width: 100%;
 		white-space: nowrap;

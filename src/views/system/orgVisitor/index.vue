@@ -3,7 +3,7 @@
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
 			<el-form-item prop="searchValue">
-				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" />
+				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" style="width: 160px;"/>
 			</el-form-item>
 			<el-form-item prop="sex">
 				<el-select placeholder="请选择性别" v-model="queryParams.sex" style="width: 120px;">
