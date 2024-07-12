@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-16 09:37:46
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-07-11 09:56:23
+ * @LastEditTime: 2024-07-12 17:31:56
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\paiban.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -37,11 +37,10 @@
                         <div class="top">日期</div>
                       <div class="bottom">时间段</div>
                       </div>
-                      
                     </template>
                   </el-table-column>
                   <el-table-column 
-                    v-for="(week,j) in table.reservationModelDetailList[index].dateWeekVoList" 
+                    v-for="(week,j) in table.reservationModelDetailList[0].dateWeekVoList" 
                     :key="week"
                      align="center"
                      class="bgColumn"
@@ -147,6 +146,7 @@ const changeWeek = (type,e,index) => {
     data.value.offset = e.offSet - 1
     data.value.counselorId = e.counselorId
     data.value.modelId = e.modelId
+    data.value.counselorRoleId = e.counselorRoleId
     Index.value = index
     init(1)
   }else if(type ==1){
@@ -154,6 +154,7 @@ const changeWeek = (type,e,index) => {
     data.value.offset = e.offSet + 1
     data.value.counselorId = e.counselorId
     data.value.modelId = e.modelId
+    data.value.counselorRoleId = e.counselorRoleId
     Index.value = index
     init(1)
   }
@@ -184,7 +185,6 @@ const init = (a) => {
     }else{
       tableData.value =  res.data
     }
-    
     
   })
 
