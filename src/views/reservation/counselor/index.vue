@@ -274,7 +274,8 @@ function appointmentDetails(data){
         date:data.date,
         counselorId:data.counselorId,
         modelDetailId:data.id,
-        otherFlag:data.otherFlag
+        otherFlag:data.otherFlag,
+        status:data.status
       }
     })
 }
