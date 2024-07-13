@@ -85,7 +85,7 @@
 <script>
 	import {
 		getPersonneTypeAllList,
-		getPersonneTypeList,
+		getPersonneTypeList,importVisitorTemplate,
 	} from "@/api/system/orgVisitor";
   import {
     getToken,
@@ -155,6 +155,12 @@
 			importVal() {
 				// 导入
 				this.active = parseInt(this.active) + 1
+        importVisitorTemplate(this.formVal.templateId)
+          .then(res => {
+            if (res.code === '200') {
+              this.successNum = res.data.successNum;
+            }
+          });
 			},
 			handleRemove(file, fileList) {
 				this.fileList = fileList
@@ -181,6 +187,8 @@
 			},
 			// 第二步
 			downTemplate(downType) {
+        let d = new Date();
+        let str = d.getTime();
 				// 0 下载模板 1下载失败数据
 				if (downType == 0) {
 					let data = {
@@ -192,17 +200,18 @@
 					}
 					this.download("system/orgVisitor/exportTemplate", {
 						...data
-					}, `档案完善模板.xlsx`)
+					}, `档案完善模板-${str}.xlsx`)
 				} else {
 					let data = {
 						visitorId: "",
+            temId : this.formVal.templateId,
             orgId: getStorage("orgId"),
             userId: getStorage("userId"),
             roleId: getStorage("roleId")
 					}
-					this.download("system/orgVisitor/export", {
+					this.download("system/orgVisitor/exportTemplate", {
 						...data
-					}, `档案完善模板.xlsx`)
+					}, `档案完善模板-${str}.xlsx`)
 				}
 
 			},
