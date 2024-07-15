@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-08 09:08:17
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-05-20 09:28:49
+ * @LastEditTime: 2024-07-10 13:54:55
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\consultationRoom\index.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -104,11 +104,11 @@ onMounted(() => {
 const initData = (type) => {
     loading.value = true
     tables.value = []
-    names.value = []
+    
     getConsultingRoomList(data.value).then(res => {
         if(type !== 1){
             // 不需要重新搜索names
-
+            names.value = []
             res.data.forEach(item => {
                 names.value.push(item.consultingName)
             })
@@ -126,6 +126,10 @@ const initData = (type) => {
             })
 
         })
+    }).catch(() => {
+            names.value = []
+            tables.value = []
+            return
     })
     
     
@@ -169,7 +173,7 @@ const selectRoom = async(index,name) => {
         data.value.consultingName = name
     }
     roomIndex.value = index
-    initData(0)
+    initData(1)
 }
 
 // 切换周后进行咨询室查询

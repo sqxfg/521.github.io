@@ -188,6 +188,8 @@
 						this.formVal.flowId = this.rows.flowId
 						this.formVal.level = this.rows.level
 						this.formVal.tenantName = getTenantName()
+						this.formVal.visId = this.rows.visId
+						
 						editCommunicate(this.formVal).then(res => {
 							this.$message({
 								message: '上报成功',
@@ -233,8 +235,29 @@
 			},
 
 			operateBtn(item) {
-				this.showDialog = true
-				this.rows = item
+				if(item.updateTime){
+					this.formVal.id = item.id
+					this.formVal.orgId = getStorage("orgId")
+					this.formVal.strId = item.strId
+					this.formVal.flowId = item.flowId
+					this.formVal.level = item.level
+					this.formVal.mentalityStatus = item.mentalityStatus
+					this.formVal.mentalityWarn =item.mentalityWarn
+					this.formVal.tenantName = getTenantName()
+					this.formVal.visId = item.visId
+					
+					editCommunicate(this.formVal).then(res => {
+						this.$message({
+							message: '上报成功',
+							type: 'success'
+						});
+						this.getList()
+					})
+				}else{
+					this.showDialog = true
+					this.rows = item
+				}
+				
 			},
 			search() {
 				if (this.createTime) {

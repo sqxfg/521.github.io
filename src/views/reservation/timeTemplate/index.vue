@@ -47,7 +47,7 @@
             </el-table-column>
         </el-table>
         <pagination :total="total" v-model:page="queryData.pageNum"
-				v-model:limit="queryData.pageSize" @pagination="getModel" />
+				v-model:limit="queryData.pageSize" @pagination="getModel(queryData)" />
     </div>
 
 </template>

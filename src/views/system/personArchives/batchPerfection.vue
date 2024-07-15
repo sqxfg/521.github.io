@@ -25,9 +25,9 @@
 								v-for="(item,index) of typeNameList" :key="index" />
 						</el-select>
 					</el-form-item>
-					<el-form-item prop="orgIds" label="※请选择模板 : ">
-						<el-select placeholder="请选择模板" v-model="formVal.orgIds">
-							<el-option label="1" value="1" />
+					<el-form-item prop="templateId" label="※请选择模板 : ">
+						<el-select placeholder="请选择模板" v-model="formVal.templateId" @change="templateSelect">
+							<el-option :label="item.temName" :value="item.temId" v-for="(item, index) of templateList" :key="index" />
 						</el-select>
 					</el-form-item>
 				</el-form>
@@ -49,9 +49,9 @@
 			</div>
 		</div>
 		<div v-else-if="active==3" class="div_content">
-			<el-upload :action="uploadUrl" accept=".xlsx,.excel,.doc,.docx" :before-upload="handleUploadImgBefore"
-				class="avatar-uploader" :headers="headers" :limit="1" :on-success="handleUploadSuccess"
-				:on-remove="handleRemove" :file-list="fileList">
+			<el-upload ref="uploadRef" :action="uploadUrl" accept=".xlsx,.excel,.doc,.docx" :before-upload="handleUploadImgBefore"
+				class="avatar-uploader" :headers="headers" :limit="1" :on-success="handleUploadSuccess" :auto-upload="false"
+				:file-list="fileList">
 				<el-button size="default" v-if="fileList.length==0">点击上传</el-button>
 				<template #tip>
 					<div class="el-upload__tip">
@@ -85,7 +85,6 @@
 <script>
 	import {
 		getPersonneTypeAllList,
-		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
   import {
     getToken,
@@ -96,12 +95,13 @@
 		validateMultipleRegular
 	} from "@/utils/reg.js"
 	import checkVisitor from "./components/checkVisitor"
+  import {getTemplateList} from "@/api/system/orgTesttask";
 	export default {
 		data() {
 			return {
 				active: 1,
 				formVal: {
-					orgIds: "",
+					templateId: "",
 					VisType: "",
 					visitorId: "",
 					strId: ""
@@ -111,6 +111,8 @@
 				successNum: "10",
 				checkboxListPersonStr: [],
 				typeNameList: "",
+        templateList: "",
+        templateName: "",
 				checkVisitor: false,
 				rules: {
 					VisType: [{
@@ -120,14 +122,15 @@
 						trigger: 'blur',
 						regName: "人员类型"
 					}],
-					orgIds: [{
+					templateId: [{
 						required: true,
 						validator: validateSelectRegular,
-						trigger: 'change'
+            trigger: "blur",
+            regName: "模板",
 					}],
 				},
 				fileList: [],
-				uploadUrl: import.meta.env.VITE_APP_BASE_API + "/file/upload",
+				uploadUrl: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importTemplate/",
 				headers: {
 					Authorization: "Bearer " + getToken(),
 					Tenantname: getTenantName()
@@ -151,19 +154,22 @@
 			// 第三步
 			importVal() {
 				// 导入
-				this.active = parseInt(this.active) + 1
-			},
-			handleRemove(file, fileList) {
-				this.fileList = fileList
+				this.active = parseInt(this.active) + 1;
+        this.$refs["uploadRef"].submit();
 			},
 
+      templateSelect(e) {
+        this.uploadUrl += e;
+        this.templateList.forEach((item) => {
+          if (item.temId === e) {
+            this.templateName = item.temName;
+          }
+        });
+      },
+
 			handleUploadSuccess(res, file) {
-				if (res.code === 200) {
-					let data = {
-						name: res.data.name,
-						url: res.data.url
-					}
-					this.fileList.push(data)
+				if (res.code === '200') {
+          this.successNum = '11'
 				}
 			},
 
@@ -178,27 +184,31 @@
 			},
 			// 第二步
 			downTemplate(downType) {
+        let d = new Date();
+        let str = d.getTime();
 				// 0 下载模板 1下载失败数据
 				if (downType == 0) {
 					let data = {
 						visitorId: "",
+            temId : this.formVal.templateId,
             orgId: getStorage("orgId"),
             userId: getStorage("userId"),
             roleId: getStorage("roleId")
 					}
-					this.download("system/orgVisitor/export", {
+					this.download("system/orgVisitor/exportTemplate", {
 						...data
-					}, `档案完善模板.xlsx`)
+					}, this.templateName +`-${str}.xlsx`)
 				} else {
 					let data = {
 						visitorId: "",
+            temId : this.formVal.templateId,
             orgId: getStorage("orgId"),
             userId: getStorage("userId"),
             roleId: getStorage("roleId")
 					}
-					this.download("system/orgVisitor/export", {
+					this.download("system/orgVisitor/exportTemplate", {
 						...data
-					}, `档案完善模板.xlsx`)
+					}, this.templateName +`-${str}.xlsx`)
 				}
 
 			},
@@ -234,6 +244,13 @@
 				this.typeNameList = res.rows
 
 			})
+
+      let data2 = {
+        orgId: localStorage.getItem("orgId")
+      }
+      getTemplateList(data2).then(res => {
+        this.templateList = res.rows
+      })
 		}
 	}
 </script>

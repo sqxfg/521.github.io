@@ -3,7 +3,7 @@
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
 			<el-form-item prop="workflowStatus">
-				<el-select placeholder="请选择状态" v-model="queryParams.workflowStatus">
+				<el-select placeholder="请选择心理状态" v-model="queryParams.workflowStatus">
 					<!-- （1=待上级确认，2待确认，3已完成） -->
 					<el-option label="待上报" value="0" />
 					<el-option label="已上报" value="1" />
@@ -58,7 +58,7 @@
 			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :detailRow="detailRow">
+		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :detailRow="detailRow" isStu="1">
 		</checkDetail>
 
 

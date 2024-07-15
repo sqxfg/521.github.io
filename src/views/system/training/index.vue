@@ -163,7 +163,7 @@
 				
 				<el-form-item label="上传方式:" prop="uploadWay" required  style="display: flex;align-items: center;">
 					<el-radio-group v-model="addform.uploadWay" @change="radioChange">
-						<el-radio v-for="(item,index) in popular_science_type"  size="large" :label="item.value" >{{item.label}}</el-radio>
+						<el-radio v-for="(item,index) in mental_training_upload_way"  size="large" :label="item.value" >{{item.label}}</el-radio>
 					</el-radio-group>
 				</el-form-item>
 				<div v-if="addform.uploadWay=='1'">
@@ -254,14 +254,14 @@ import { nextTick } from "vue"
 	const { proxy } = getCurrentInstance();
 	const {
 		sys_file_type,
-		popular_science_type,
+		mental_training_upload_way,
 		sys_software_brand,
 		popular_science_top,
 		sys_popular_science_enable,
 		org_stage,
 		sys_popular_science_status,
 		sys_mental_training_type,
-		org_nature}=proxy.useDict("sys_popular_science_enable","sys_mental_training_type","org_stage","sys_file_type","popular_science_type","sys_software_brand","org_nature","popular_science_top","sys_popular_science_status")
+		org_nature}=proxy.useDict("sys_popular_science_enable","sys_mental_training_type","org_stage","sys_file_type","mental_training_upload_way","sys_software_brand","org_nature","popular_science_top","sys_popular_science_status")
 	const queryParams=ref({
 		pageNum: 1,
 		pageSize: 10,

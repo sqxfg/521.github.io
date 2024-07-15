@@ -167,3 +167,11 @@ export function getStructureTree(data) {
 		params: data
 	})
 }
+
+// 完善档案模板数据导入
+export function importVisitorTemplate(temId) {
+	return request({
+		url: '/system/orgVisitor/importTemplate/' + temId,
+		method: 'POST',
+	})
+}

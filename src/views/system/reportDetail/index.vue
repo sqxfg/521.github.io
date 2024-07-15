@@ -338,7 +338,11 @@
 			goRepairTest() {
 				this.showRepairTest = true
 			},
-			searchVal() {
+			searchVal(e) {
+				if(e==""){
+					this.queryParams.strName = ""
+					this.queryParams.strId = ""
+				}
 				this.getTreeList()
 			},
 			//单选操作
@@ -467,7 +471,13 @@
 		}
 	}
 </script>
+
 <style scoped>
+	:deep(.el-tree-node__label){
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
 	.spanRowView {
 		width: 100%;
 		white-space: nowrap;

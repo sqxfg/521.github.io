@@ -16,26 +16,38 @@
 						{{detailRow.followStudent}}&nbsp;
 					</el-tooltip> 
 				</el-form-item>
-				<el-form-item prop="remark" label="※本班级学生心理动向 : ">
-					<el-input v-model="detailRow.studentTrends" placeholder="请输入..." class="_textarea" maxlength="200"  readonly
-						type="textarea" />
-				</el-form-item>    
-				<el-form-item prop="remark" label="您对本班级学生心理健康的建议 : ">
-					<el-input v-model="detailRow.psychologyAdvice" placeholder="请输入..." class="_textarea" maxlength="200" readonly
-						type="textarea" />
-				</el-form-item>
-				<el-form-item prop="remark" label="您的经历及感悟 : ">
-					<el-input v-model="detailRow.perception" placeholder="请输入..." class="_textarea" maxlength="200" readonly
-						type="textarea" />
-				</el-form-item>
-				<el-form-item prop="remark" label="其他问题及建议 : "> 
-					<el-input v-model="detailRow.proposal" placeholder="请输入..." class="_textarea" maxlength="200" readonly
-						type="textarea" />
-				</el-form-item>
-				<el-form-item prop="remark" label="※您对自己的工作评价 : ">
-					<el-input v-model="detailRow.evaluation" placeholder="请输入..." class="_textarea" maxlength="200" readonly
-						type="textarea" />
-				</el-form-item>
+				<div v-if="isStu=='1'">
+					<el-form-item prop="remark" label="学生特殊情况说明 : ">
+						<el-input v-model="detailRow.studentTrends" placeholder="请输入..." class="_textarea" maxlength="200"  readonly
+							type="textarea" />
+					</el-form-item>    
+					<el-form-item prop="remark" label="本周心理工作总结 : ">
+						<el-input v-model="detailRow.evaluation" placeholder="请输入..." class="_textarea" maxlength="200"  readonly
+							type="textarea" />
+					</el-form-item>
+				</div>   
+				<div v-else>
+					<el-form-item prop="remark" label="※本班级学生心理动向 : ">
+						<el-input v-model="detailRow.studentTrends" placeholder="请输入..." class="_textarea" maxlength="200"  readonly
+							type="textarea" />
+					</el-form-item>    
+					<el-form-item prop="remark" label="您对本班级学生心理健康的建议 : ">
+						<el-input v-model="detailRow.psychologyAdvice" placeholder="请输入..." class="_textarea" maxlength="200" readonly
+							type="textarea" />
+					</el-form-item>
+					<el-form-item prop="remark" label="您的经历及感悟 : ">
+						<el-input v-model="detailRow.perception" placeholder="请输入..." class="_textarea" maxlength="200" readonly
+							type="textarea" />
+					</el-form-item>
+					<el-form-item prop="remark" label="其他问题及建议 : "> 
+						<el-input v-model="detailRow.proposal" placeholder="请输入..." class="_textarea" maxlength="200" readonly
+							type="textarea" />
+					</el-form-item>
+					<el-form-item prop="remark" label="※您对自己的工作评价 : ">
+						<el-input v-model="detailRow.evaluation" placeholder="请输入..." class="_textarea" maxlength="200" readonly
+							type="textarea" />
+					</el-form-item>
+				</div>
 			</el-form>
 			
 		</div>
@@ -57,7 +69,7 @@
 				showVisitor: false,
 			}
 		},
-		props: ["checkDetail","detailRow"],
+		props: ["checkDetail","detailRow","isStu"],
 		components: {
 			UniversalTitle,
 		},
@@ -74,6 +86,7 @@
 			checkDetail(val) {
 
 				this.isShow = val
+				console.log(this.isStu,"isStu");
 			}
 		},
 		mounted() {
