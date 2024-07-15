@@ -17,8 +17,8 @@ import {whoopReport  } from "@/api/lotData";
 import {ElMessage} from 'element-plus'
 const data = reactive({
     deviceType:'智能呐喊/击打宣泄仪',
-    type:evaluationReport,
-    titleChange:0,
+    type:testReport,
+    titleChange:1,
     dataList:{
      addform:[],
     total:0,

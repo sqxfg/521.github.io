@@ -19,8 +19,8 @@ import useUserStore from '@/store/modules/user'
 	const userStore = useUserStore()
 const data = reactive({
     deviceType:'智能身心训练调养舱系统',
-    type:evaluationReport,
-    titleChange:0,
+    type:testReport,
+    titleChange:1,
     dataList:{
      addform:[],
     total:0,

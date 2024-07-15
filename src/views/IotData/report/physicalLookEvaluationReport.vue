@@ -92,12 +92,15 @@
 							</div>
 							<div class="factorText">
 								<div class="margin_t_10 fontStyle">因子分析 :</div>
-								<div>
-									测验结果表明被测试者在最近一段时间内具有相当程度的孤立状态，与最亲近的人之间情绪表达的氛围很不好，沟通交流的渠道很不畅通。您会觉得那些值得依赖和信任的亲密他人总是在疏远自己，他们与自己相处的时间在逐渐减少，很不能满足自己的需要，或者很少能够找到亲密接近的他人，自己总是不被别人理解，时刻感觉到孤单。这种严重孤立的实际情况会使得您在生活中缺乏亲密感，很少与自己相爱的人在一起，对目前的生活状态很不满意，相对其他人而言，经常处在孤单的环境中。如果这种状况持续下去，会给您的工作和学习产生很大程度的影响，很可能时常感觉到自己形单影只，与关系密切的人产生隔阂，在需要的时候得不到亲切的关怀和帮助，情感的压力很大。
+							
+								<div v-if="p.scaleId=='8e781fccf8f74eb6a2786cf6bfa16b91'"  v-html="p.analysis "></div>
+								<div v-else  >
+									{{ p.analysis }}
 								</div>
 								<div class="margin_t_10 fontStyle">指导建议 :</div>
-								<div>
-									测验结果表明被测试者在最近一段时间内具有相当程度的孤立状态，与最亲近的人之间情绪表达的氛围很不好，沟通交流的渠道很不畅通。您会觉得那些值得依赖和信任的亲密他人总是在疏远自己，他们与自己相处的时间在逐渐减少，很不能满足自己的需要，或者很少能够找到亲密接近的他人，自己总是不被别人理解，时刻感觉到孤单。这种严重孤立的实际情况会使得您在生活中缺乏亲密感，很少与自己相爱的人在一起，对目前的生活状态很不满意，相对其他人而言，经常处在孤单的环境中。如果这种状况持续下去，会给您的工作和学习产生很大程度的影响，很可能时常感觉到自己形单影只，与关系密切的人产生隔阂，在需要的时候得不到亲切的关怀和帮助，情感的压力很大。
+								<div v-if="p.scaleId=='8e781fccf8f74eb6a2786cf6bfa16b91'"  v-html="p.analysis "></div>
+								<div v-else  >
+									{{ p.analysis }}
 								</div>
 							</div>
 						</div>
@@ -160,12 +163,13 @@
 			</div>
 		</div>
 	</div>
-			<div class="_foot" id="exportfileThree" v-if="data.recommendList.length>0||data.RecommendList.length>0">
-				<div class="intriduce border" v-if="data.recommendList.length>0">
+	<div class="_foot" id="exportfileThree" v-if="data.recommendLists.length>0||data.RecommendList.length>0">
+				<div class="intriduce border" v-if="data.recommendLists.length>0">
 					<div class="topIcon">心理训练</div>
-					<div v-for="(p,i) of data.recommendList" :key="i" class="everyArticle">
+					<div v-for="(p,i) of data.recommendLists" :key="i" class="everyArticle">
 						<div class="_left_img">
-							<img class="images" :src="p.coverSrc" alt="" srcset="">
+							<el-image  class="images" :src="p.coverSrc" />
+					
 						</div>
 						<div class="articleContent">
 							<div class="articleTitle">{{p.title}}</div>
@@ -180,7 +184,8 @@
 					<div class="topIcon">专属推荐</div>
 					<div v-for="(p,i) of data.RecommendList" :key="i" class="everyArticle">
 						<div class="_left_img">
-							<img class="images" :src="p.coverSrc" alt="" srcset="">
+							<el-image  class="images" :src="p.coverSrc" />
+					
 						</div>
 						<div class="articleContent">
 							<div class="articleTitle">{{p.title}}</div>
@@ -194,7 +199,7 @@
 			</div>
 		</div>
 		<div class="_btns">
-			<el-button class="_btn" plain type="primary" @click="newimge()">导出</el-button>
+			<!-- <el-button class="_btn" plain type="primary" @click="newimge()">导出</el-button> -->
 			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
 		</div>
 		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
@@ -243,8 +248,8 @@ onMounted(() => {
 });
   
     const data= reactive({
-		recommendList:[],
-RecommendList:[],
+		recommendLists:[],
+		RecommendList:[],
  
 		Loading:true,
 				informationArr: [],
@@ -280,19 +285,19 @@ RecommendList:[],
 
 
 			const getPopularScienceList=(scaleId)=>{
-				let data = {}
-				data.orgId = getStorage("orgId")
-				data.scaleId = scaleId
-				data.orgNature = getStorage("orgNature")
-				data.stage = getStorage("stage") ? getStorage("stage") : ""
+				let list = {}
+				list.orgId = getStorage("orgId")
+				list.scaleId = scaleId
+				list.orgNature = getStorage("orgNature")
+				list.stage = getStorage("stage") ? getStorage("stage") : ""
 				let userObj=JSON.parse(getStorage("userObj"))
-				data.usePlatformArticle = userObj.usePlatformArticle
-				data.usePlatformAudio = userObj.usePlatformAudio
-				data.usePlatformVideo = userObj.usePlatformVideo
-				queryReportPopularScienceList(data).then(res => {
-					data.recommendList = res.data.recommendList
+				list.usePlatformArticle = userObj.usePlatformArticle
+				list.usePlatformAudio = userObj.usePlatformAudio
+				list.usePlatformVideo = userObj.usePlatformVideo
+				queryReportPopularScienceList(list).then(res => {
+					data.recommendLists = res.data.recommendList
 				})
-				reportMentalTrainingOrg(data).then(res => {
+				reportMentalTrainingOrg(list).then(res => {
 					data.RecommendList = res.data.recommendList
 				})
 			}
@@ -368,7 +373,7 @@ RecommendList:[],
 		})
     }
 	const newimge=()=>{
-		console.log(data.Loading) 
+	data.Loading=true
 		pdList()
 	
     }
@@ -485,7 +490,7 @@ if (p.factorData[0]) {
         const pdList=()=>{
             if(image1){
                 if(image2){ 
-					if(data.recommendList.length>0||data.RecommendList.length>0){
+					if(data.recommendLists.length>0||data.RecommendList.length>0){
 						if(image3){
                             const img=ref([image1,image2,image3])
                             downloadPDF(img)
@@ -528,6 +533,7 @@ if (p.factorData[0]) {
     message: '导出成功',
     type: 'success',
   })
+
 					window.location.href = res.data.data
 				}else{
 					let msg=res.msg?res.msg:'导出失败'
@@ -634,8 +640,8 @@ if (p.factorData[0]) {
 	}
 
 	.images {
-		width: 100%;
-		height: 100%;
+		width: 120px;
+		height: 100px;
 	}
 
 	.margin_t_10 {

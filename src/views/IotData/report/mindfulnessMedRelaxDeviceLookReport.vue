@@ -704,7 +704,7 @@ const  drawLine=(data)=>{
         formatter: function (name) {
             var total = data.reduce((a, b) => a + b.value, 0);
             var target = data.find(item => item.name === name);
-            var percentage = ((target.value / total) * 100).toFixed(2) + '%';
+            var percentage =total==0?'0%' :((target.value / total) * 100).toFixed(2) + '%';
             return `${name} ${percentage}`;
         }
     },
@@ -976,7 +976,7 @@ myChartEight.setOption( {
         formatter: function (name) {
             var total = data.reduce((a, b) => a + b.value, 0);
             var target = data.find(item => item.name === name);
-            var percentage = ((target.value / total) * 100).toFixed(2) + '%';
+            var percentage = total==0?'0%': ((target.value / total) * 100).toFixed(2) + '%';
             return `${name} ${percentage}`;
         }
     },

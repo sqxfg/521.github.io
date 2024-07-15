@@ -56,7 +56,7 @@ const  drawLine=(list)=>{
   series: [
     
     {
-
+      minRadius: '55%',
         label: {
               formatter: '{c}'+'人' +'{d}%',// 显示百分比，
             },
@@ -69,18 +69,25 @@ const  drawLine=(list)=>{
             },
       name: 'Nightingale Chart',
       type: 'pie',
-      radius: [0, 115],
+      radius: '115',
       center: ['50%', '50%'],
       roseType: 'area',
+      minAngle: 90,
       itemStyle: {
         normal: {
-                    color: function(params) {
+          color: function(params) {
                         // 定义一个颜色数组
                         
                         // 返回每个扇区的颜色，可以按照索引或其他规则设置颜色
                         return colorList[params.dataIndex];
-                    }
+                    },
+          borderWidth: 10,
+          
+            borderColor:'#Fff'
+     
+               
                 },
+ 
         borderRadius: 5
       },
       data:list

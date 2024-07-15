@@ -18,8 +18,8 @@ import {ElMessage} from 'element-plus'
 
 const data = reactive({
     deviceType:'生物生理反馈训练系统',
-    type:evaluationReport,
-    titleChange:0,
+    type:testReport,
+    titleChange:1,
     dataList:{
      addform:[],
     total:0,

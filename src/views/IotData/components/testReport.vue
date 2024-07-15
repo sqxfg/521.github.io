@@ -11,7 +11,7 @@
                 />
             </el-form-item>
             <el-form-item>
-            <el-select placeholder="请选择类型" v-if="props.deviceType=='心脑协调放松仪'" clearable v-model="data.flag">
+            <el-select placeholder="请选择类型" v-if="props.deviceType=='心脑协调放松仪'" clearable v-model="data.name">
                     <el-option v-for="item in  data.type"  :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
             </el-form-item>
@@ -25,11 +25,14 @@
         </el-form>
         <el-table v-loading="testType.loading" :data="testType.addform" @selection-change="handleSelectionChange">
             <el-table-column type="index" width="50" align="center" label="序号"/>
-            <el-table-column label="检测设备" align="center"  prop="createTime" >
+            <el-table-column label="检测设备" align="center" prop="name" v-if="props.deviceType=='心脑协调放松仪'" >
+            </el-table-column>
+            <el-table-column label="检测设备" align="center"  prop="createTime"   v-else   >
                 <template #default  v-if="testType.addform.length">
                     <span>{{ deviceType }}</span>
                 </template>
             </el-table-column>
+
             <el-table-column label="检测时间" align="center" prop="createTime" width="180">
                 <template #default="scope">
                     <span>{{ parseTime(scope.row.createTime) }}</span>
@@ -79,26 +82,22 @@ const props = defineProps({
        },
 	});
     const data = reactive({
-        flag:'-1',
+        name:'全部',
         type:[
         {
-            value:'-1',
+            value:'全部',
             label:'全部'
         },
         {
-            value:'0',
-            label:'心理测评'
-        },
-        {
-            value:'1',
+            value:'健康监测',
             label:'健康监测'
         },
         {
-            value:'2',
+            value:'训练方案',
             label:'训练方案'
         },
         {
-            value:'3',
+            value:'松弛调节',
             label:'松弛调节'
         }
     ],
@@ -167,7 +166,7 @@ function handleQuery() {
         data.queryParams.userId=userStore.userDetail.userId
     }
   if(props.deviceType=='心脑协调放松仪'){
-    data.queryParams.flag=data.flag
+    data.queryParams.name=data.name
 }
     getLists()
 }
@@ -181,7 +180,7 @@ function resetQuery() {
         startTime:'',
         endTime:'',
     };
-    data.flag='-1'
+    data.name='全部'
     handleQuery();
 }
 /** 多选框选中数据 */
