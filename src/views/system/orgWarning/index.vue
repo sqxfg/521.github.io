@@ -2,10 +2,10 @@
 	<div class="app-container" style="position: relative;">
 		<el-tabs v-model="activeName"  >
 			<el-tab-pane label="团体测评预警" name="0" >
-				<team></team>
+				<team ></team>
 			</el-tab-pane>
 			<el-tab-pane label="个体测评预警" name="1">
-				<middle></middle>
+				<middle ></middle>
 			</el-tab-pane>
 			<el-tab-pane label="综合预警" name="2">
 				<right></right>

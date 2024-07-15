@@ -134,7 +134,7 @@
 						{{detailRow.mentalityStatus=='0'?'正常':'异常'}}-
 						{{mentalityWarn}}
 					</el-form-item>
-					<el-form-item label="隐私设置 :">
+					<el-form-item label="隐私设置 :" >
 						{{detailRow.privacyStatus=="1"?'否':'是'}}
 					</el-form-item>
 				</el-form>

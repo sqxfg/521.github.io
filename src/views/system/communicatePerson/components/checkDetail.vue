@@ -24,9 +24,7 @@
 					{{detailRow.mentalityStatus=='0'?'正常':'异常'}}-
 					{{mentalityWarn}}
 				</el-form-item>
-				<el-form-item label="隐私设置 :">
-					{{detailRow.privacyStatus=="1"?'否':'是'}}
-				</el-form-item>
+				
 			</el-form>
 		</div>
 		<div class="margin_title">
@@ -39,15 +37,7 @@
 				<editor v-model="detailRow.communicateText " :min-height="200" />
 			</div>
 		</div>
-		<div class="margin_title">
-			附件 :
-			<div v-if="detailRow.uploadName" style="display: flex;flex-direction: column;align-items: self-start; ">
-				<el-button size="small" type="primary" style="margin: 0;"
-					v-for="(item,index) of detailRow.uploadName.split('#')" :key="index" link
-					@click="downLoad(index)">{{item}}</el-button>
-			</div>
-			<span v-else>暂无</span>
-		</div>
+		
 	</el-drawer>
 </template>
 

@@ -216,7 +216,7 @@
 				let data = {
 					orgId: getStorage("orgId"),
 					tenantName: getTenantName(),
-					personnelType : "0"
+					personnelType : "1"
 				}
 				this.download("/testtask/communicate/export", {
 					...data
