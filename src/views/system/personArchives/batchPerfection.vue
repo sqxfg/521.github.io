@@ -19,7 +19,7 @@
 							</el-tooltip>
 						</div>
 					</el-form-item>
-					<el-form-item prop="VisType" label="※请选择人员类型 : ">
+					<el-form-item prop="VisType" label="请选择人员类型 : ">
 						<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable>
 							<el-option :label="item.typeName" :value="item.typeName"
 								v-for="(item,index) of typeNameList" :key="index" />
@@ -43,13 +43,13 @@
 					<el-button type="primary" link @click="downTemplate('0')">点击下载导入模板</el-button>
 				</div>
 				<div style="margin: 15px 0; font-weight: 600;font-size: 20px;">温馨提示</div>
-				<div>1、导入时模板带有※标识的字段为必填字段，否则信息将无法导入</div>
-				<div>2、导入时请先下载导入模板，模板中的数据已做预置处理建议不要修改</div>
-				<div>3、重复数据将无法导入</div>
+				<div>1、请先下载导入模板，模板中的标注[请勿修改]的数据建议不要修改。</div>
+				<div>2、模板带有※标识的字段为必填字段，否则信息将无法导入。</div>
+				<div>3、重复数据时，后面的数据将覆盖前面的数据。</div>
 			</div>
 		</div>
 		<div v-else-if="active==3" class="div_content">
-			<el-upload ref="uploadRef" :action="uploadUrl" accept=".xlsx,.excel,.doc,.docx" :before-upload="handleUploadImgBefore"
+			<el-upload ref="uploadRef" :action="uploadUrl" accept=".xlsx" :before-upload="handleUploadImgBefore"
 				class="avatar-uploader" :headers="headers" :limit="1" :on-success="handleUploadSuccess" :auto-upload="false"
 				:file-list="fileList">
 				<el-button size="default" v-if="fileList.length==0">点击上传</el-button>
@@ -62,16 +62,16 @@
 		</div>
 		<div v-else-if="active==4" class="div_content">
 			<div class="_content_ divStyle">
-				<div>您已成功导入{{successNum}}条数据，有{{failNum}}条数据导入失败，</div>
-				<div>点击下载失败数据查看具体原因。</div>
-				<div style="margin: 10px 0;">
+				<div>您已成功导入{{successNum}}条数据，有{{failNum}}条数据导入失败。</div>
+				<div v-if="failNum > 0"><br>导入失败数据具体原因：<br>{{failInfo}}</div>
+				<div style="margin: 10px 0;" v-if="failNum > 0">
 					<el-button type="primary" link @click="downTemplate('1')">下载失败数据</el-button>
 				</div>
 			</div>
 		</div>
 
 		<div class="_btns" v-if="active==4">
-			<el-button type="primary" v-if="active==4" @click="againImport('formVal')" class="">重新导入失败数据</el-button>
+			<el-button type="primary" v-if="active==4" @click="againImport('formVal')" class="">重新导入数据</el-button>
 			<el-button type="primary" v-if="active==4" @click="back('formVal')" class="">完成</el-button>
 		</div>
 		<div class="_btns" v-else>
@@ -107,21 +107,23 @@
 					strId: ""
 				},
 				valNum: "10",
-				failNum: "10",
-				successNum: "10",
+				failNum: "0",
+        failInfo:  "", // 导入失败的信息
+        failVisIds: "", // 导入失败的人员ID集合
+				successNum: "0",
 				checkboxListPersonStr: [],
 				typeNameList: "",
         templateList: "",
         templateName: "",
 				checkVisitor: false,
 				rules: {
-					VisType: [{
-						type: "array",
-						required: true,
-						validator: validateMultipleRegular,
-						trigger: 'blur',
-						regName: "人员类型"
-					}],
+					// VisType: [{
+					// 	type: "array",
+					// 	required: true,
+					// 	validator: validateMultipleRegular,
+					// 	trigger: 'blur',
+					// 	regName: "人员类型"
+					// }],
 					templateId: [{
 						required: true,
 						validator: validateSelectRegular,
@@ -146,16 +148,16 @@
 			},
 			// 第四步
 			againImport() {
-
-			},
+        this.active = 3;
+      },
 			back() {
 				this.$router.go(-1)
 			},
 			// 第三步
 			importVal() {
-				// 导入
-				this.active = parseInt(this.active) + 1;
-        this.$refs["uploadRef"].submit();
+          // 导入
+          this.active = parseInt(this.active) + 1;
+          this.$refs["uploadRef"].submit();
 			},
 
       templateSelect(e) {
@@ -168,9 +170,12 @@
       },
 
 			handleUploadSuccess(res, file) {
-				if (res.code === '200') {
-          this.successNum = '11'
-				}
+				if (res.code === 200) {
+          this.successNum = res.data.successNum;
+          this.failNum = res.data.failNum;
+          this.failInfo = res.data.info;
+          this.failVisIds = res.data.errorVisId;
+        }
 			},
 
 
@@ -187,8 +192,9 @@
         let d = new Date();
         let str = d.getTime();
 				// 0 下载模板 1下载失败数据
-				if (downType == 0) {
+				if (downType === '0') {
 					let data = {
+            // 设置选择的人员ID集合
 						visitorId: "",
             temId : this.formVal.templateId,
             orgId: getStorage("orgId"),
@@ -200,7 +206,8 @@
 					}, this.templateName +`-${str}.xlsx`)
 				} else {
 					let data = {
-						visitorId: "",
+            // 设置失败的人员id集合
+						visitorId: this.failVisIds,
             temId : this.formVal.templateId,
             orgId: getStorage("orgId"),
             userId: getStorage("userId"),
@@ -220,17 +227,19 @@
 				this.active = parseInt(this.active) - 1
 			},
 			submitForm(formName) {
-				this.active = parseInt(this.active) + 1
-				// this.$refs[formName].validate((valid) => {
-				// 	if (valid) {
-				// 		if(this.checkboxListPersonStr.length<1){
-				// 			this.$message.error('请选择组织架构!');
-				// 			return false
-				// 		}
-				// 		this.active+=this.active
-				// 		console.log(this.formVal, "@");
-				// 	}
-				// })
+        if (this.active === 1) {
+          this.$refs[formName].validate((valid) => {
+            if (valid) {
+              if (this.checkboxListPersonStr.length < 1) {
+                this.$message.error('请选择组织架构!');
+                return false
+              }
+              this.active = parseInt(this.active) + 1;
+            }
+          })
+        } else {
+          this.active = parseInt(this.active) + 1;
+        }
 			}
 		},
 		mounted() {
