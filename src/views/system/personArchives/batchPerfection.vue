@@ -62,11 +62,14 @@
 		</div>
 		<div v-else-if="active==4" class="div_content">
 			<div class="_content_ divStyle">
-				<div>您已成功导入{{successNum}}条数据，有{{failNum}}条数据导入失败。</div>
-				<div v-if="failNum > 0"><br>导入失败数据具体原因：<br>{{failInfo}}</div>
-				<div style="margin: 10px 0;" v-if="failNum > 0">
-					<el-button type="primary" link @click="downTemplate('1')">下载失败数据</el-button>
-				</div>
+				<div>您已成功导入{{successNum}}条数据。</div>
+        <div v-if="failNum > 0">
+          <div>有{{failNum}}条数据导入失败。</div>
+          <div><br>导入失败数据具体原因：<div v-html="failInfo"></div></div>
+          <div style="margin: 10px 0;">
+            <el-button type="primary" link @click="downTemplate('1')">下载失败数据</el-button>
+          </div>
+        </div>
 			</div>
 		</div>
 
@@ -143,15 +146,16 @@
 			checkVisitor
 		},
 		methods: {
-			back(){
-				this.$router.go(-1)
-			},
 			// 第四步
 			againImport() {
         this.active = 3;
       },
 			back() {
-				this.$router.go(-1)
+				this.$router.go(-1);
+        this.successNum = "0";
+        this.failNum = "0";
+        this.failInfo =  "";
+        this.failVisIds = "";
 			},
 			// 第三步
 			importVal() {
