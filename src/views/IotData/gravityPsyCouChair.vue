@@ -19,8 +19,8 @@ import useUserStore from '@/store/modules/user'
 	const userStore = useUserStore()
 const data = reactive({
     deviceType:'新零重力心理专用咨询椅系统',
-    type:evaluationReport,
-    titleChange:0,
+    type:testReport,
+    titleChange:1,
     dataList:{
      addform:[],
     total:0,
@@ -62,10 +62,7 @@ const handleChildEvent=(item)=>{
     
     })
 }
-// async function handleChildEvents(item){
-//       let b = await queryAllPage(item)
-//       console.log(b,'2')
-// }
+
 const setData=(item)=>{
     if(item==0){
         data.type=evaluationReport

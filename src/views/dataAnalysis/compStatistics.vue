@@ -32,7 +32,7 @@
 
       </div>
       <div class="everyEchars">
-        <huanEchars :ids="'peopleId'"  :list="data.personRollList" ></huanEchars>
+        <huanEcharsTwo :ids="'peopleId'"  :list="data.personRollList" ></huanEcharsTwo>
       </div>
 
         
@@ -45,7 +45,7 @@
 
       </div>
       <div class="everyEchars">
-        <huanEchars   :ids="'adminId'"  :list="data.adminList" ></huanEchars>
+        <huanEcharsTwo   :ids="'adminId'"  :list="data.adminList" ></huanEcharsTwo>
       </div>
 
         
@@ -99,6 +99,7 @@
 import huanEchars from './echars/huanEchars'
 import ZhuEchars from './echars/zhuEchars.vue';
 import doubleZhuEchars from './echars/doubleZhuEchars.vue';
+import huanEcharsTwo from "./echars/huanEcharsTwo.vue";
 import {getPersonSynthesis,getAdministratorSynthesis,selectEvaluationWarning,selectAppointment} from '@/api/dataAnalysis'
 import { onMounted, reactive } from 'vue';
 

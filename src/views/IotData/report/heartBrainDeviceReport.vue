@@ -110,6 +110,10 @@
     height: 100vh;
     overflow-y: auto;
     background: #fff;
+    img{
+        width: 57vw;
+        height: auto;
+    }
   }
   .w80p{
       width: 80px;

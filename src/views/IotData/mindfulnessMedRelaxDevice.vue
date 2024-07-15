@@ -17,8 +17,8 @@ import {whoopReportList  } from "@/api/lotData";
 import {ElMessage} from 'element-plus'
 const data = reactive({
     deviceType:'正念冥想放松仪',
-    type:evaluationReport,
-    titleChange:0,
+    type:testReport,
+    titleChange:1,
     dataList:{
      addform:[],
     total:0,
