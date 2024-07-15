@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-15 14:16:48
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-06-28 14:21:26
+ * @LastEditTime: 2024-07-15 17:06:42
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\consultSetting\index.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -103,7 +103,7 @@ const closeName = () => {
 }
 // 删除失约
 const deleteUser = (data) => {
-    proxy.$modal.confirm(`是否要将${data.nickName}从失约名单中移除?移除后将重置失约次数`).then(() => {
+    proxy.$modal.confirm(`是否要将 ${data.name} 从失约名单中移除?移除后将重置失约次数`).then(() => {
         deleteBlackByUserId(data.userId).then(res => {
             getBlacks()
         })
