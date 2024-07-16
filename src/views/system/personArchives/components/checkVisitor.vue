@@ -284,9 +284,9 @@
           "orgId": getStorage("orgId"),
           "roleId": getStorage("roleId"),
           "userId": userId,
-          "status": "0",
-					"superiorsId": strId,
-					"level": level,
+          // "status": "0",
+					// "superiorsId": strId,
+					// "level": level,
 					"strName": this.queryParams.strName
 				}
         getStructureVisitorList(data).then(res => {
@@ -295,7 +295,6 @@
 						let DATA = {
 							id: item.strId,
 							label: item.strName,
-              type: item.strVisType,
 						}
 						arr.push(DATA)
 					})
