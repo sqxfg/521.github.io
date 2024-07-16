@@ -218,6 +218,15 @@ export function getLevelList(data) {
 	})
 }
 
+//获取组织列表和该组织下的人员
+export function getStructureVisitorList(data) {
+	return request({
+		url: '/system/structure/StrVisList',
+		method: 'POST',
+		params: data
+	})
+}
+
 // 创建测评
 export function createTestTask(data) {
 	return request({

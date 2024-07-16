@@ -72,9 +72,9 @@
 	import {
 		getOrgVisitor,
 	} from "@/api/system/orgVisitor";
-	import {
-		getLevelList,
-	} from "@/api/system/orgTesttask";
+  import {
+    getLevelList, getStructureVisitorList,
+  } from "@/api/system/orgTesttask";
   import {getStorage} from "@/utils/auth";
 	export default {
 		data() {
@@ -289,12 +289,13 @@
 					"level": level,
 					"strName": this.queryParams.strName
 				}
-				getLevelList(data).then(res => {
+        getStructureVisitorList(data).then(res => {
 					let arr = []
 					res.data.forEach(item => {
 						let DATA = {
 							id: item.strId,
 							label: item.strName,
+              type: item.strVisType,
 						}
 						arr.push(DATA)
 					})
