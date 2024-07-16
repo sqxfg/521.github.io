@@ -77,16 +77,17 @@
 			</div>
 
 			<div class="dowanLoadDiv">
+				<a href="https://www.google.cn/chrome/" target="_blank">
+					<el-image style="width: 22px; height: 22px; margin: 0 15px; opacity: 1" class="googleLogo"
+						:src="google" />
+				</a>
 				<div class="dowanLoadDivTop">
-					<span>访问时推荐使用谷歌浏览器</span>
-					<a href="https://www.google.cn/chrome/" target="_blank">
-						<el-image style="width: 22px; height: 22px; margin: 0 15px; opacity: 1" class="googleLogo"
-							:src="google" />
-					</a>
+					<span>推荐使用谷歌浏览器点击上面图标下载</span>
+
 				</div>
 
 				<div class="dowanLoadDivBot">
-					<span>推荐最佳浏览分辨率 （1920*1080 ）</span>
+					<span>推荐屏幕浏览分辨率1920x1080</span>
 				</div>
 			</div>
 
@@ -448,18 +449,18 @@
 			display: flex;
 			flex-direction: column;
 			align-items: center;
-			color: #5fa9fe;
+			color: #333;
 			font-size: 14px;
 
 			.dowanLoadDivTop {
 				display: flex;
 				justify-content: center;
-
+				margin-top: 10px;
 				width: 100%;
 			}
 
 			.dowanLoadDivBot {
-				margin-top: 30px;
+				margin-top: 10px;
 			}
 		}
 

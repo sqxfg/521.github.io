@@ -44,7 +44,8 @@
 					typeName: [{
 						required: true,
 						validator: validateInputRegular,
-						trigger: 'blur'
+						trigger: 'blur',
+            regName: "类型名称"
 					}],
 				},
 			}

@@ -51,8 +51,8 @@
 		<div v-else-if="active==3" class="div_content">
 			<el-upload ref="uploadRef" :action="uploadUrl" accept=".xlsx" :before-upload="handleUploadImgBefore"
 				class="avatar-uploader" :headers="headers" :limit="1" :on-success="handleUploadSuccess" :auto-upload="false"
-				:file-list="fileList">
-				<el-button size="default" v-if="fileList.length==0">点击上传</el-button>
+				:file-list="fileList" :on-change="handleChange" :on-remove="handleRemove">
+				<el-button size="default">点击上传</el-button>
 				<template #tip>
 					<div class="el-upload__tip">
 						上传文件大小不能超过10M
@@ -62,11 +62,15 @@
 		</div>
 		<div v-else-if="active==4" class="div_content">
 			<div class="_content_ divStyle">
-				<div>您已成功导入{{successNum}}条数据，有{{failNum}}条数据导入失败。</div>
-				<div v-if="failNum > 0"><br>导入失败数据具体原因：<br>{{failInfo}}</div>
-				<div style="margin: 10px 0;" v-if="failNum > 0">
-					<el-button type="primary" link @click="downTemplate('1')">下载失败数据</el-button>
-				</div>
+        <div v-if="successNum == 0">导入中，请耐心等待。。。</div>
+				<div v-if="successNum > 0">您已成功导入{{successNum}}条数据。</div>
+        <div v-if="failNum > 0">
+          <div>有{{failNum}}条数据导入失败。</div>
+          <div><br>导入失败数据具体原因：<div v-html="failInfo"></div></div>
+          <div style="margin: 10px 0;">
+            <el-button type="primary" link @click="downTemplate('1')">下载失败数据</el-button>
+          </div>
+        </div>
 			</div>
 		</div>
 
@@ -143,21 +147,30 @@
 			checkVisitor
 		},
 		methods: {
-			back(){
-				this.$router.go(-1)
-			},
 			// 第四步
 			againImport() {
         this.active = 3;
+        this.successNum = "0";
+        this.failNum = "0";
+        this.failInfo =  "";
+        this.failVisIds = "";
       },
 			back() {
-				this.$router.go(-1)
+				this.$router.go(-1);
+        this.successNum = "0";
+        this.failNum = "0";
+        this.failInfo =  "";
+        this.failVisIds = "";
 			},
 			// 第三步
 			importVal() {
+        if (this.fileList.length === 0) {
+          this.$message.warning("请上传编辑后模板文件。")
+        } else {
           // 导入
           this.active = parseInt(this.active) + 1;
           this.$refs["uploadRef"].submit();
+        }
 			},
 
       templateSelect(e) {
@@ -170,6 +183,7 @@
       },
 
 			handleUploadSuccess(res, file) {
+        this.handleRemove(file);
 				if (res.code === 200) {
           this.successNum = res.data.successNum;
           this.failNum = res.data.failNum;
@@ -178,6 +192,21 @@
         }
 			},
 
+      handleChange(file, fileList) {
+        if (file.status === 'ready') {
+          // 文件选择
+          this.fileList.push(file);
+        } else if (file.status === 'success') {
+          // 文件上传成功
+        } else if (file.status === 'fail') {
+          // 文件上传失败
+        }
+      },
+
+      handleRemove(file, fileList) {
+        // 删除文件时，从 fileList 中移除对应的文件即可
+        this.fileList = this.fileList.filter(item => item !== file);
+      },
 
 			//文件上传前
 			handleUploadImgBefore(file) {

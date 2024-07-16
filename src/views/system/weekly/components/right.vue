@@ -42,6 +42,7 @@
 						<div v-if="scope.row.workflowStatus==1">{{scope.row.level=='0'?'已确认':'已上报'}}</div>
 					</template>
 				</el-table-column>
+				<el-table-column prop="reviewedBy" label="审核人" show-overflow-tooltip />
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">

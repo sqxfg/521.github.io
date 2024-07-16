@@ -118,7 +118,9 @@
 									this.$refs.formVal.resetFields()
 									this.$parent.showTem = false
 									this.$parent.getList()
-								}
+								} else {
+                  this.$message.error(res.msg)
+                }
 							})
 						}
 					}

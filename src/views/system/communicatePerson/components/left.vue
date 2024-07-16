@@ -69,7 +69,7 @@
 						<div v-if="scope.row.workflowStatus==1">{{scope.row.level=='0'?'已确认':'已上报'}}</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="communicateText" label="审核人" show-overflow-tooltip />
+				<el-table-column prop="reviewedBy" label="审核人" show-overflow-tooltip />
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
@@ -178,8 +178,28 @@
 				this.showDialog = false
 			},
 			operateBtn(item) {
-				this.showDialog = true
-				this.rows = item
+				if (item.updateTime) {
+					this.formVal.id = item.id
+					this.formVal.orgId = getStorage("orgId")
+					this.formVal.strId = item.strId
+					this.formVal.flowId = item.flowId
+					this.formVal.level = item.level
+					this.formVal.mentalityStatus = item.mentalityStatus
+					this.formVal.mentalityWarn = item.mentalityWarn
+					this.formVal.tenantName = getTenantName()
+					this.formVal.visId = item.visId
+
+					editCommunicate(this.formVal).then(res => {
+						this.$message({
+							message: '上报成功',
+							type: 'success'
+						});
+						this.getList()
+					})
+				} else {
+					this.showDialog = true
+					this.rows = item
+				}
 			},
 			submitForm(e) {
 				this.$refs[e].validate((val) => {
@@ -191,6 +211,7 @@
 						this.formVal.flowId = this.rows.flowId
 						this.formVal.level = this.rows.level
 						this.formVal.tenantName = getTenantName()
+						this.formVal.visId = this.rows.visId
 						editCommunicate(this.formVal).then(res => {
 							this.$message({
 								message: '上报成功',
@@ -254,7 +275,7 @@
 				let data = {
 					orgId: getStorage("orgId"),
 					tenantName: getTenantName(),
-					personnelType : "0"
+					personnelType: "0"
 				}
 				this.download("/testtask/communicate/export", {
 					...data

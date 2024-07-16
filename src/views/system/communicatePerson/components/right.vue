@@ -54,12 +54,14 @@
 						<div v-else-if="scope.row.mentalityStatus==1&&scope.row.mentalityWarn==3">异常(重度)</div>
 					</template>
 				</el-table-column>
+				
 				<el-table-column prop="workflowStatus" label="审核状态" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-if="scope.row.workflowStatus==0">{{scope.row.level=='0'?'待确认':'待上报'}}</div>
 						<div v-if="scope.row.workflowStatus==1">{{scope.row.level=='0'?'已确认':'已上报'}}</div>
 					</template>
 				</el-table-column>
+				<el-table-column prop="reviewedBy" label="审核人" show-overflow-tooltip />
 				<el-table-column prop="communicateText" label="谈话内容" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-html="scope.row.communicateText"></div>
