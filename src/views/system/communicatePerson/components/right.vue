@@ -29,11 +29,11 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5">
-				<el-button class="_btn" plain type="warning" @click="exportTalk('')">导出谈话记录</el-button>
-			</el-col>
-			<el-col :span="1.5">
 				<el-button class="_btn" plain type="primary" @click="goList('')">心理委员列表</el-button>
 			</el-col>
+      <el-col :span="1.5">
+        <el-button class="_btn" plain type="warning" @click="exportTalk('')">导出心理委员谈话记录</el-button>
+      </el-col>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
@@ -222,7 +222,7 @@
 				}
 				this.download("/testtask/communicate/export", {
 					...data
-				}, `谈心谈话${str}.xlsx`).then(res => {
+				}, `心理委员谈心谈话${str}.xlsx`).then(res => {
 					this.$refs.TABLE.clearSelection();
 				})
 			},
