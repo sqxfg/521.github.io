@@ -42,6 +42,16 @@ export function getOrgVisitor(data) {
 		params: data
 	})
 }
+
+// 过滤人员列表
+export function filterOrgVisitor(data) {
+	return request({
+		url: '/system/orgVisitor/filterOrgVisitor',
+		method: 'POST',
+		params: data
+	})
+}
+
 // 查询游客人员列表
 export function getOrgTourist(data) {
 	return request({
