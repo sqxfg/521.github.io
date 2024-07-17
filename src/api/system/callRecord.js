@@ -197,3 +197,10 @@ export function addCall(data) {
         data: data
     })
 }
+//TOB端 查询虚拟电话接听人列表（下拉选）
+export function getSysEquipmentCallList(orgId) {
+    return request({
+        url: '/system/sysEquipmentCall/virtualCallerList/' + orgId,
+        method: 'get',
+    })
+}
