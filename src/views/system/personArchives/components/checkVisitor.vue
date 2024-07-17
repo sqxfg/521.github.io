@@ -280,7 +280,7 @@
 	}
 
 	._personList {
-		height: 570px;
+		height: 520px;
 		overflow-y: auto;
 		padding: 20px;
 	}
