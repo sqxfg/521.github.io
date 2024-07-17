@@ -63,6 +63,7 @@
 		<div v-else-if="active==4" class="div_content">
 			<div class="_content_ divStyle">
         <div v-if="successNum == 0">导入中，请耐心等待。。。</div>
+        <div v-if="successNum == '-1'" style="color:red">{{errMsg}}</div>
 				<div v-if="successNum > 0">您已成功导入{{successNum}}条数据。</div>
         <div v-if="failNum > 0">
           <div>有{{failNum}}条数据导入失败。</div>
@@ -112,6 +113,7 @@
 				},
 				valNum: "10",
 				failNum: "0",
+        errMsg: "",
         failInfo:  "", // 导入失败的信息
         failVisIds: "", // 导入失败的人员ID集合
 				successNum: "0",
@@ -189,6 +191,9 @@
           this.failNum = res.data.failNum;
           this.failInfo = res.data.info;
           this.failVisIds = res.data.errorVisId;
+        } else {
+          this.successNum = "-1";
+          this.errMsg = res.msg;
         }
 			},
 
