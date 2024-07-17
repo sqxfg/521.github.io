@@ -72,9 +72,9 @@
 	import {
 		getOrgVisitor,
 	} from "@/api/system/orgVisitor";
-	import {
-		getLevelList,
-	} from "@/api/system/orgTesttask";
+  import {
+    getLevelList, getStructureVisitorList,
+  } from "@/api/system/orgTesttask";
   import {getStorage} from "@/utils/auth";
 	export default {
 		data() {
@@ -284,12 +284,12 @@
           "orgId": getStorage("orgId"),
           "roleId": getStorage("roleId"),
           "userId": userId,
-          "status": "0",
-					"superiorsId": strId,
-					"level": level,
+          // "status": "0",
+					// "superiorsId": strId,
+					// "level": level,
 					"strName": this.queryParams.strName
 				}
-				getLevelList(data).then(res => {
+        getStructureVisitorList(data).then(res => {
 					let arr = []
 					res.data.forEach(item => {
 						let DATA = {
