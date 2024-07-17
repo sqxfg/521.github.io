@@ -84,7 +84,7 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :detailRow="detailRow">
+		<checkDetail :checkDetail="checkDetail" ref="checkDetail" type="0" :detailRow="detailRow">
 		</checkDetail>
 		<!-- 上报 -->
 		<el-dialog class="custom-dialog-modal" v-model="showDialog" width="45%" @closed="beforeClose"
