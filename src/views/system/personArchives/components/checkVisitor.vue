@@ -4,26 +4,19 @@
 		<div class="orgVisitor">
 			<div class="left">
 				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	">
-					<el-tab-pane label="按组织选择" name="left" >
+					<el-tab-pane label="按组织选择" name="left">
 						<el-input v-model="queryParams.strName" placeholder="请输入组织名称" @input="searchVal('0')" clearable
 							style="width: 95%;" />
-						<el-breadcrumb separator-icon="ArrowRight">
-							<el-breadcrumb-item v-for="(p,index) of breadList" @click="clickBreadcrumb(p,index)">
-								<div style="100px">
-									{{p.label}}
-								</div>
-							</el-breadcrumb-item>
-						</el-breadcrumb>
 						<div class="_personListLeft">
 							<el-tree :data="orgList" show-checkbox node-key="id" :props="defaultProps"
-								@node-click="textClick" @check-change="checkBoxClick" ref="tree"
+								 @check-change="checkBoxClick" ref="tree"
 								:default-checked-keys="keysArr" />
 						</div>
 					</el-tab-pane>
 					<el-tab-pane label="按人员选择" name="right">
 						<el-input v-model="queryParams.visitorName" placeholder="搜索" clearable @input="searchVal('1')"
 							style="width: 95%;" />
-						<div class="_personList" >
+						<div class="_personList">
 							<el-checkbox-group v-model="checkList" class="_checkBox" @change="changeGroup">
 								<el-checkbox :label="item.visitorId+'-'+item.visitorName" v-for="item of tableData">
 									{{item.visitorName}}
@@ -35,7 +28,7 @@
 			</div>
 			<div class="right">
 				<div class="right_header">
-					已选 : 您已选择<span >{{checkboxListOrg.length}}个部门;</span>
+					已选 : 您已选择<span>{{checkboxListOrg.length}}个部门;</span>
 					{{checkboxListPerson.length}}个员工
 					<el-icon @click="closeBtn">
 						<Close />
@@ -72,17 +65,20 @@
 	import {
 		getOrgVisitor,
 	} from "@/api/system/orgVisitor";
-  import {
-    getLevelList, getStructureVisitorList,
-  } from "@/api/system/orgTesttask";
-  import {getStorage} from "@/utils/auth";
+	import {
+		getLevelList,
+		getStructureVisitorList,
+	} from "@/api/system/orgTesttask";
+	import {
+		getStorage
+	} from "@/utils/auth";
 	export default {
 		data() {
 			return {
 				orgName: "",
 				defaultProps: {
 					children: 'children',
-					label: 'label',
+					label: 'strName',
 				},
 				keysArr: [],
 				orgList: [],
@@ -111,15 +107,6 @@
 		},
 		props: ["checkVisitor", ],
 		methods: {
-			changeInputGroup(e) {
-				let personLable = []
-				let data = {
-					id: e.target._value.split('-')[0],
-					label: e.target._value.split('-')[1]
-				}
-				personLable.push(data)
-				this.checkboxListPerson = personLable
-			},
 			tab_click(e) {
 				this.checkboxListOrg = []
 				this.checkboxListPerson = []
@@ -147,15 +134,16 @@
 			checkBoxClick(e, isCheck) {
 				if (isCheck) {
 					this.checkboxListOrg.push(e)
-					this.keysArr.push(e.id)
+					this.keysArr.push(e.orgId)
 				} else {
 					this.checkboxListOrg.forEach((item, index) => {
-						if (item.id == e.id) {
+						if (item.orgId == e.orgId) {
 							this.checkboxListOrg.splice(index, 1)
 							this.keysArr.splice(index, 1)
 						}
 					})
 				}
+				console.log(this.checkboxListOrg,this.keysArr,"??");
 			},
 			searchVal(type) {
 				if (type == 0) {
@@ -195,18 +183,18 @@
 			},
 			beforeClose() {
 				this.$parent.checkVisitor = false
-				this.queryParams.resource=""
+				this.queryParams.resource = ""
 				this.checkboxListOrg = []
 				this.checkboxListPerson = []
-				if(this.taskType==0){
+				if (this.taskType == 0) {
 					this.$refs.tree.setCheckedNodes([])
 					this.checkList = []
 				}
-				
+
 			},
 			cancel() {
 				this.$parent.checkVisitor = false
-				
+
 			},
 			closeBtn() {
 				this.checkboxListPerson = []
@@ -237,79 +225,36 @@
 				this.$parent.formVal.strIds = OrgArr
 				this.$parent.checkVisitor = false
 			},
-			clickBreadcrumb(item, index) {
-				let level = ""
-				if (index == 0) {
-					level = '1'
-				}
-				if (index != this.breadList.length - 1) {
-					this.getLevelList(item.id, level)
-					this.breadList.splice(index + 1, this.breadList.length - index - 1)
-				}
 
-			},
 			getList() {
-        this.queryParams.orgId = getStorage("orgId");
-        this.queryParams.userId = getStorage("userId");
-        this.queryParams.roleId = getStorage("roleId");
+				this.queryParams.orgId = getStorage("orgId");
+				this.queryParams.userId = getStorage("userId");
+				this.queryParams.roleId = getStorage("roleId");
 				getOrgVisitor(this.queryParams).then(res => {
 					this.tableData = res.rows
 				})
 			},
-			getVisitorList(strId) {
-        this.queryParams.orgId = getStorage("orgId");
-        this.queryParams.userId = getStorage("userId");
-        this.queryParams.roleId = getStorage("roleId");
-				this.queryParams.strId = strId
-				getOrgVisitor(this.queryParams).then(res => {
 
-					let arr = []
-					res.rows.forEach(item => {
-						let DATA = {
-							id: item.visitorId,
-							label: item.visitorName,
-							isEnd: true
-						}
-						arr.push(DATA)
-					})
-					this.orgList = arr
-				})
-			},
-			getLevelList(strId, level, type) {
-        var userId = null;
-        if ("02" === getStorage("userType")) {
-          userId = getStorage("userId");
-        }
+			getOrgList(strId, level, type) {
+				var userId = null;
+				if ("02" === getStorage("userType")) {
+					userId = getStorage("userId");
+				}
 				let data = {
-          "orgId": getStorage("orgId"),
-          "roleId": getStorage("roleId"),
-          "userId": userId,
-          // "status": "0",
-					// "superiorsId": strId,
-					// "level": level,
+					"orgId": getStorage("orgId"),
+					"roleId": getStorage("roleId"),
+					"userId": userId,
 					"strName": this.queryParams.strName
 				}
-        getStructureVisitorList(data).then(res => {
-					let arr = []
-					res.data.forEach(item => {
-						let DATA = {
-							id: item.strId,
-							label: item.strName,
-						}
-						arr.push(DATA)
-					})
-					this.orgList = arr
-					if (arr.length == 0 && !type) {
-						//如果组织数组为空又不是搜索调用该方法时
-						this.getVisitorList(strId)
-					}
+				getStructureVisitorList(data).then(res => {
+					this.orgList = res.data
 				})
 			},
 			// ***************
 		},
 		mounted() {
 			this.getList()
-			this.getLevelList("", "1")
+			this.getOrgList()
 		},
 		watch: {
 			checkVisitor(val) {
