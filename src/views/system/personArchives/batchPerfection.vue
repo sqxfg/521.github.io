@@ -88,9 +88,9 @@
 </template>
 
 <script>
-	import {
-		getPersonneTypeAllList,
-	} from "@/api/system/orgVisitor";
+import {
+  getPersonneTypeAllList,filterOrgVisitor,
+} from "@/api/system/orgVisitor";
   import {
     getToken,
     getTenantName, getStorage
@@ -111,7 +111,7 @@
 					visitorId: "",
 					strId: ""
 				},
-				valNum: "10",
+				valNum: "0",
 				failNum: "0",
         errMsg: "",
         failInfo:  "", // 导入失败的信息
@@ -229,7 +229,7 @@
 				if (downType === '0') {
 					let data = {
             // 设置选择的人员ID集合
-						visitorId: "",
+						visitorId: this.visitorId,
             temId : this.formVal.templateId,
             orgId: getStorage("orgId"),
             userId: getStorage("userId"),
@@ -268,7 +268,22 @@
                 this.$message.error('请选择组织架构!');
                 return false
               }
-              this.active = parseInt(this.active) + 1;
+
+              // 选择和过滤人员
+              let data = {
+                // 设置失败的人员id集合
+                visitorIds: XXXXXXX,
+                visitorStrId : XXXXXX,
+                VisType : this.formVal.VisType,
+                orgId: getStorage("orgId"),
+                userId: getStorage("userId"),
+                roleId: getStorage("roleId")
+              }
+              filterOrgVisitor(data).then(res => {
+                this.valNum = res.data.valNum;
+                this.visitorId = res.data.visitorId;
+                this.active = parseInt(this.active) + 1;
+              })
             }
           })
         } else {
@@ -289,7 +304,8 @@
 			})
 
       let data2 = {
-        orgId: localStorage.getItem("orgId")
+        orgId: localStorage.getItem("orgId"),
+        persionType: "0"
       }
       getTemplateList(data2).then(res => {
         this.templateList = res.rows
