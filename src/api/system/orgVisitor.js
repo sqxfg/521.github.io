@@ -47,7 +47,7 @@ export function getOrgVisitor(data) {
 export function filterOrgVisitor(data) {
 	return request({
 		url: '/system/orgVisitor/filterOrgVisitor',
-		method: 'POST',
+		method: 'get',
 		params: data
 	})
 }
@@ -175,13 +175,5 @@ export function getStructureTree(data) {
 		url: '/system/orgVisitor/structureTree',
 		method: 'get',
 		params: data
-	})
-}
-
-// 完善档案模板数据导入
-export function importVisitorTemplate(temId) {
-	return request({
-		url: '/system/orgVisitor/importTemplate/' + temId,
-		method: 'POST',
 	})
 }
