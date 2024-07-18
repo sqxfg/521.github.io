@@ -134,11 +134,11 @@ const yJData=()=>{
             data.appointmentList={
                 listOne:{
                     data:arr1,
-                    name:'次数',
+                    name:'人数',
                 },
                 listTwo:{
                     data:arr2,
-                    name:'人数'
+                    name:'次数'
                 },
                 listThree:arr3,
             }

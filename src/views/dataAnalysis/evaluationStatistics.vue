@@ -371,4 +371,7 @@ const setYearList = () => {
 	overflow: hidden;         
 	text-overflow: ellipsis;      
 }
+.ovflewYauto{
+    overflow-y: auto !important;
+}
 </style>
