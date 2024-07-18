@@ -12,14 +12,14 @@
             <div> <img src="@/assets/dataAnalysis/icon/peopleNum.png" alt=""></div>
             <div class="rightNum">
                 <div  class="name">预约总人数</div>
-                <div  class="eveNums">{{data.consultFrequency}} <span class="littles">个</span></div>
+                <div  class="eveNums">{{data.consultTotal}} <span class="littles">个</span></div>
             </div>
         </div>
         <div class="eveOne">
             <div> <img src="@/assets/dataAnalysis/icon/adminNum.png" alt=""></div>
             <div class="rightNum">
                 <div class="name">预约次数</div>
-                <div  class="eveNums">{{ data.consultTotal }} <span  class="littles">个</span></div>
+                <div  class="eveNums">{{ data.consultFrequency }} <span  class="littles">个</span></div>
             </div>
         </div>
         <div class="eveOne">
@@ -202,8 +202,8 @@ const  setpeopleData=()=>{
     data.consultTotal=res.data.consultTotal
     data.manNumber=res.data.manNumber
     data.womanNumber=res.data.womanNumber
-    data.manPro=res.data.manNumber==0?0:res.data.consultFrequency/res.data.manNumber*100
-    data.womanPro=res.data.womanNumber==0?0:res.data.consultFrequency/res.data.womanNumber*100
+    data.manPro=res.data.manNumber==0?0:Number(res.data.manNumber/res.data.consultFrequency*100).toFixed(2)
+    data.womanPro=res.data.womanNumber==0?0:Number(res.data.womanNumber/res.data.consultFrequency*100).toFixed(2)
     data.sexList=[{name:'男',value:data.manNumber,itemStyle: {color: '#3794FE'}},{name:'女',value:data.womanNumber,itemStyle: {color: '#DE8CFE'}}]
     console.log(data.sexList)
   })
