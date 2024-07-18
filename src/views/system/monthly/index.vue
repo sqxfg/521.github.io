@@ -46,18 +46,11 @@
 				<el-table-column prop="followStudent" label="特别关注对象" show-overflow-tooltip />
 				<el-table-column prop="reportStatus" label="状态" show-overflow-tooltip>
 					<template #default="scope">
-						<!-- （1=待上级确认，2待确认，3已完成） -->
-						<div v-if="scope.row.reportStatus==1">
-							待上级确认
-						</div>
-						<div v-else-if="scope.row.reportStatus==2">
-							待确认
-						</div>
-						<div v-else-if="scope.row.reportStatus==3">
-							已完成
-						</div>
+						<div v-if="scope.row.workflowStatus==0">{{scope.row.level=='0'?'待确认':'待上报'}}</div>
+						<div v-if="scope.row.workflowStatus==1">{{scope.row.level=='0'?'已确认':'已上报'}}</div>
 					</template>
 				</el-table-column>
+				<el-table-column prop="reviewedBy" label="审核人" show-overflow-tooltip />
 				<el-table-column prop="evaluation" label="本月总结" show-overflow-tooltip />
 
 				<el-table-column label="操作" width="250">
@@ -65,9 +58,8 @@
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
 							查看
 						</el-button>
-						<!-- 只有待确认状态下展示 -->
-						<el-button size="small" type="primary"
-							:disabled="scope.row.reportStatus==1||scope.row.reportStatus==3" link @click="confirm()">确认
+						<el-button size="small" type="primary" v-if="scope.row.workflowStatus=='0'" link
+							@click="operateBtn(scope.row)">{{scope.row.level=='0'?'确认':'上报'}}
 						</el-button>
 					</template>
 				</el-table-column>
@@ -83,7 +75,9 @@
 <script>
 	import checkDetail from "./components/checkDetail"
 	import {
-		getSummaryReportList
+		getSummaryReportList,
+		
+			editSummaryReport
 	} from "@/api/system/psychologicalWork";
 	import {
 		getStorage,
@@ -131,9 +125,27 @@
 					name: "",
 				});
 			},
-			confirm(row) {
+			operateBtn(item) {
+				// this.$modal.confirm('是否确认删除心理量表名为"' + row.name + '"的数据项？').then(function() {
+				// 	return delScale(ids);
+				// })
+				let data = {}
+				data.id = item.id
+				data.reportType = "1"
+				data.orgId = getStorage("orgId")
+				data.strId = item.strId
+				data.flowId = item.flowId
+				data.level = item.level
+				data.strId = getStorage("strId")
+				data.tenantName = getTenantName()
+				editSummaryReport(data).then(res => {
+					this.$message({
+						message: '上报成功',
+						type: 'success'
+					});
+					this.getList()
+				})
 
-				console.log("确认");
 			},
 			goDetail(row) {
 				this.detailRow = row

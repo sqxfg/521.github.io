@@ -4,7 +4,41 @@
 			<div class="left-view-list">
 				<h3 class="title">心理生态云平台</h3>
 				<el-tabs v-model="activeName" class="demo-tabs" @tab-change="tabshandleClick">
-					<el-tab-pane label="手机号登录" name="first">
+
+
+					<el-tab-pane label="账号密码登录" name="first">
+						<el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form">
+							<el-form-item prop="username">
+								<el-input v-model="loginForm.username" type="text" size="large" auto-complete="off"
+									placeholder="请输入您的用户名或手机号">
+									<template #prefix><svg-icon icon-class="user"
+											class="el-input__icon input-icon" /></template>
+								</el-input>
+							</el-form-item>
+							<el-form-item prop="password">
+								<el-input v-model="loginForm.password" type="password" size="large" auto-complete="off"
+									placeholder="密码" @keyup.enter="handleLogin">
+									<template #prefix><svg-icon icon-class="password"
+											class="el-input__icon input-icon" /></template>
+								</el-input>
+							</el-form-item>
+							<el-form-item>
+								<slider-vfc @statu="slide" :width="sliderWidth" />
+							</el-form-item>
+
+							<el-form-item style="width: 100%">
+								<el-button :loading="loading" size="large" type="primary" style="width: 100%"
+									@click.prevent="handleLogin">
+									<span v-if="!loading">马 上 登 录</span>
+									<span v-else>登 录 中...</span>
+								</el-button>
+								<div style="float: right" v-if="register">
+									<router-link class="link-type" :to="'/register'">立即注册</router-link>
+								</div>
+							</el-form-item>
+						</el-form>
+					</el-tab-pane>
+					<el-tab-pane label="手机号登录" name="second">
 						<el-form ref="loginRefMobile" :rules="loginRulesMobile" :model="loginFormMobile"
 							class="login-form">
 							<el-form-item prop="phonenumber" class="phone-view">
@@ -39,48 +73,22 @@
 							</el-form-item>
 						</el-form>
 					</el-tab-pane>
-
-					<el-tab-pane label="账号密码登录" name="second">
-						<el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form">
-							<el-form-item prop="username">
-								<el-input v-model="loginForm.username" type="text" size="large" auto-complete="off"
-									placeholder="请输入您的用户名或手机号">
-									<template #prefix><svg-icon icon-class="user"
-											class="el-input__icon input-icon" /></template>
-								</el-input>
-							</el-form-item>
-							<el-form-item prop="password">
-								<el-input v-model="loginForm.password" type="password" size="large" auto-complete="off"
-									placeholder="密码" @keyup.enter="handleLogin">
-									<template #prefix><svg-icon icon-class="password"
-											class="el-input__icon input-icon" /></template>
-								</el-input>
-							</el-form-item>
-							<el-form-item>
-								<slider-vfc @statu="slide" :width="sliderWidth" />
-							</el-form-item>
-
-							<el-form-item style="width: 100%">
-								<el-button :loading="loading" size="large" type="primary" style="width: 100%"
-									@click.prevent="handleLogin">
-									<span v-if="!loading">马 上 登 录</span>
-									<span v-else>登 录 中...</span>
-								</el-button>
-								<div style="float: right" v-if="register">
-									<router-link class="link-type" :to="'/register'">立即注册</router-link>
-								</div>
-							</el-form-item>
-						</el-form>
-					</el-tab-pane>
 				</el-tabs>
 			</div>
 
 			<div class="dowanLoadDiv">
-				<span>访问时推荐使用谷歌浏览器</span>
 				<a href="https://www.google.cn/chrome/" target="_blank">
 					<el-image style="width: 22px; height: 22px; margin: 0 15px; opacity: 1" class="googleLogo"
 						:src="google" />
 				</a>
+				<div class="dowanLoadDivTop">
+					<span>推荐使用谷歌浏览器点击上面图标下载</span>
+
+				</div>
+
+				<div class="dowanLoadDivBot">
+					<span>推荐屏幕浏览分辨率1920x1080</span>
+				</div>
 			</div>
 
 		</div>
@@ -415,6 +423,7 @@
 		.left-view {
 			width: 45%;
 			height: 50%;
+
 			.title {
 				margin: 0px auto 30px auto;
 				text-align: left;
@@ -434,14 +443,27 @@
 				}
 			}
 		}
+
 		.dowanLoadDiv {
-			display: flex;
-			justify-content: center;
-			color: #5fa9fe;
-			font-size: 14px;
-			width: 100%;
 			margin-top: 130px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			color: #333;
+			font-size: 14px;
+
+			.dowanLoadDivTop {
+				display: flex;
+				justify-content: center;
+				margin-top: 10px;
+				width: 100%;
+			}
+
+			.dowanLoadDivBot {
+				margin-top: 10px;
+			}
 		}
+
 		.right-view {
 			width: 55%;
 			background-color: #5fa9fe;
@@ -494,7 +516,7 @@
 				}
 			}
 
-			
+
 		}
 	}
 

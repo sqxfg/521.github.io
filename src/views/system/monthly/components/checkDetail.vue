@@ -1,20 +1,15 @@
 <template>
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="周报" direction="rtl" size="100%"
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="月报" direction="rtl" size="100%"
 		@closed="beforeClose" class="_bodyContent">
 		<div class="">
 			<!-- <UniversalTitle :Title="'基本信息'"></UniversalTitle> -->
 			<el-form  ref="queryForm" :inline="true" class="_form" label-width="230px">
 				<UniversalTitle :Title="'基本信息'"></UniversalTitle>
-				<el-form-item label="周报编号 :">
+				<el-form-item label="月报编号 :">
 					{{detailRow.reportCode}}
 				</el-form-item>
-				<el-form-item label="※所属组织 :">
-					<el-select placeholder="请选择所属组织" v-model="detailRow.strId" disabled>
-						<el-option :label="item.orgName" :value="item.orgId" v-for="(item,index) of orgTree"
-							:key="index" />
-					</el-select>
-				</el-form-item>
-				<UniversalTitle :Title="'周报内容'"></UniversalTitle>
+			
+				<UniversalTitle :Title="'月报内容'"></UniversalTitle>
 				<el-form-item prop="educational" label="特别关注对象 : ">
 					<el-tooltip class="item" effect="dark" :content="detailRow.followStudent"
 						placement="top-start">

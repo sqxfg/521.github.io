@@ -31,10 +31,9 @@
 			<el-col :span="1.5">
 				<!-- v-hasPermi="['system:communicatePerson:addTalk']" -->
 				<el-button class="_btn" plain type="primary" @click="AddTalk('')">添加谈话记录</el-button>
-
 			</el-col>
 			<el-col :span="1.5">
-				<el-button class="_btn" plain type="warning" @click="exportTalk('')">导出谈话记录</el-button>
+				<el-button class="_btn" plain type="warning" @click="exportTalk('')">导出负责人谈话记录</el-button>
 			</el-col>
 
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
@@ -69,7 +68,7 @@
 						<div v-if="scope.row.workflowStatus==1">{{scope.row.level=='0'?'已确认':'已上报'}}</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="communicateText" label="审核人" show-overflow-tooltip />
+				<el-table-column prop="reviewedBy" label="审核人" show-overflow-tooltip />
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
@@ -84,7 +83,7 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :detailRow="detailRow">
+		<checkDetail :checkDetail="checkDetail" ref="checkDetail" type="0" :detailRow="detailRow">
 		</checkDetail>
 		<!-- 上报 -->
 		<el-dialog class="custom-dialog-modal" v-model="showDialog" width="45%" @closed="beforeClose"
@@ -178,8 +177,28 @@
 				this.showDialog = false
 			},
 			operateBtn(item) {
-				this.showDialog = true
-				this.rows = item
+				if (item.updateTime) {
+					this.formVal.id = item.id
+					this.formVal.orgId = getStorage("orgId")
+					this.formVal.strId = item.strId
+					this.formVal.flowId = item.flowId
+					this.formVal.level = item.level
+					this.formVal.mentalityStatus = item.mentalityStatus
+					this.formVal.mentalityWarn = item.mentalityWarn
+					this.formVal.tenantName = getTenantName()
+					this.formVal.visId = item.visId
+
+					editCommunicate(this.formVal).then(res => {
+						this.$message({
+							message: '上报成功',
+							type: 'success'
+						});
+						this.getList()
+					})
+				} else {
+					this.showDialog = true
+					this.rows = item
+				}
 			},
 			submitForm(e) {
 				this.$refs[e].validate((val) => {
@@ -191,6 +210,7 @@
 						this.formVal.flowId = this.rows.flowId
 						this.formVal.level = this.rows.level
 						this.formVal.tenantName = getTenantName()
+						this.formVal.visId = this.rows.visId
 						editCommunicate(this.formVal).then(res => {
 							this.$message({
 								message: '上报成功',
@@ -254,11 +274,11 @@
 				let data = {
 					orgId: getStorage("orgId"),
 					tenantName: getTenantName(),
-					personnelType : "0"
+					personnelType: "0"
 				}
 				this.download("/testtask/communicate/export", {
 					...data
-				}, `谈心谈话${str}.xlsx`).then(res => {
+				}, `负责人谈心谈话${str}.xlsx`).then(res => {
 					this.$refs.TABLE.clearSelection();
 				})
 			},

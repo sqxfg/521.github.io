@@ -137,8 +137,8 @@
 
 					{
 						title: "预约咨询",
-						router: "popular/content",
-						src: "../assets/images/bgImage/indexIocn5.png"
+						router: "reservation/counselor",
+						menuId: "dac7c597da9d4b809028b5625d2d7833"
 					},
 				],
 			};
@@ -175,17 +175,11 @@
 
 			},
 			toRouter(index) {
-				console.log(usePermissionStore().routes);
-				if (index == '4') {
-					this.$message({
-						message: "暂未上线，敬请期待！",
-						type: "warning",
-					});
-					return false
-				}
+
 				let url = this.list[index].router
 				let menuId = this.list[index].menuId
 				let routers = usePermissionStore().routes
+				console.log(routers,"routers");
 				let found = routers.find(item => item.menuId === menuId);
 				if (found) {
 					let data = {
@@ -196,7 +190,7 @@
 					this.$router.push({
 						path: url,
 					});
-					if ( menuId== getStorage("menuId")) {
+					if (menuId == getStorage("menuId")) {
 						return false
 					}
 					usePermissionStore().getRoutersParamFun(data)
@@ -238,7 +232,9 @@
 			display: flex;
 			justify-content: space-between;
 
-			.task_left {}
+			.task_left {
+				color: #333;
+			}
 
 			.task_right {
 				color: #3794FE;
@@ -345,7 +341,7 @@
 				.home_text {
 					margin-top: 20px;
 					font-size: 14px;
-					color: rgba(0, 0, 0, 0.6);
+					color: #333;
 					text-align: center;
 				}
 
@@ -381,6 +377,7 @@
 							margin-top: 20px;
 							font-size: 20px;
 							font-weight: 500;
+							color: #333;
 						}
 					}
 				}

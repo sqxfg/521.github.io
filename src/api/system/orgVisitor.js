@@ -42,6 +42,16 @@ export function getOrgVisitor(data) {
 		params: data
 	})
 }
+
+// 过滤人员列表
+export function filterOrgVisitor(data) {
+	return request({
+		url: '/system/orgVisitor/filterOrgVisitor',
+		method: 'get',
+		params: data
+	})
+}
+
 // 查询游客人员列表
 export function getOrgTourist(data) {
 	return request({
@@ -165,13 +175,5 @@ export function getStructureTree(data) {
 		url: '/system/orgVisitor/structureTree',
 		method: 'get',
 		params: data
-	})
-}
-
-// 完善档案模板数据导入
-export function importVisitorTemplate(temId) {
-	return request({
-		url: '/system/orgVisitor/importTemplate/' + temId,
-		method: 'POST',
 	})
 }

@@ -29,11 +29,11 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5">
-				<el-button class="_btn" plain type="warning" @click="exportTalk('')">导出谈话记录</el-button>
-			</el-col>
-			<el-col :span="1.5">
 				<el-button class="_btn" plain type="primary" @click="goList('')">心理委员列表</el-button>
 			</el-col>
+      <el-col :span="1.5">
+        <el-button class="_btn" plain type="warning" @click="exportTalk('')">导出心理委员谈话记录</el-button>
+      </el-col>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
@@ -54,12 +54,14 @@
 						<div v-else-if="scope.row.mentalityStatus==1&&scope.row.mentalityWarn==3">异常(重度)</div>
 					</template>
 				</el-table-column>
+				
 				<el-table-column prop="workflowStatus" label="审核状态" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-if="scope.row.workflowStatus==0">{{scope.row.level=='0'?'待确认':'待上报'}}</div>
 						<div v-if="scope.row.workflowStatus==1">{{scope.row.level=='0'?'已确认':'已上报'}}</div>
 					</template>
 				</el-table-column>
+				<el-table-column prop="reviewedBy" label="审核人" show-overflow-tooltip />
 				<el-table-column prop="communicateText" label="谈话内容" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-html="scope.row.communicateText"></div>
@@ -82,7 +84,7 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :detailRow="detailRow">
+		<checkDetail :checkDetail="checkDetail" ref="checkDetail"  type="1" :detailRow="detailRow">
 		</checkDetail>
 		<!-- 上报 -->
 		<el-dialog class="custom-dialog-modal" v-model="showDialog" width="45%" @closed="beforeClose"
@@ -216,11 +218,11 @@
 				let data = {
 					orgId: getStorage("orgId"),
 					tenantName: getTenantName(),
-					personnelType : "0"
+					personnelType : "1"
 				}
 				this.download("/testtask/communicate/export", {
 					...data
-				}, `谈心谈话${str}.xlsx`).then(res => {
+				}, `心理委员谈心谈话${str}.xlsx`).then(res => {
 					this.$refs.TABLE.clearSelection();
 				})
 			},

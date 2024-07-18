@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-04-09 11:45:44
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-07-13 14:51:42
+ * @LastEditTime: 2024-07-16 14:11:23
  * @FilePath: \daotu-cloud-vue3\src\views\reservation\counselor\appointmentDetails.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -14,8 +14,8 @@
               <el-button type="primary" plain style="margin: 0 auto;" @click="backPage">返回</el-button>
             </div>
             <div class="rightBtns">
-                <el-button type="" @click="qiandao" v-if="(!msg.cancelReason)  && ( (msg.status == 3 && msg.isUpdate == 0)) && otherFlag != 1">签到</el-button>
-                <el-button type="" @click="addNote" v-if="(!msg.cancelReason) && msg.status != 3 && msg.status != 5 && msg.status != 1 && otherFlag != 1 ">添加咨询记录</el-button>
+                <el-button type="" @click="qiandao" v-if="(!msg.cancelReason)  && ( (btnStatus == 3 && msg.isUpdate == 0)) && otherFlag != 1">签到</el-button>
+                <el-button type="" @click="addNote" v-if="(!msg.cancelReason) && btnStatus != 3 && btnStatus != 5 && btnStatus != 1 && otherFlag != 1 ">添加咨询记录</el-button>
             </div>
         </div>
         <!-- 本次咨询信息 -->
@@ -181,11 +181,13 @@ const addData = ref({
 })
 const msg =ref({})
 const history = ref({})
+const btnStatus = ref('')
 onMounted(() => {
   if(route.query){
     data.value.date = route.query.date
     data.value.counselorId = route.query.counselorId
     data.value.modelDetailId =route.query.modelDetailId
+    btnStatus.value = route.query.status
     otherFlag.value = route.query.otherFlag
     getDetails(data.value.date,data.value.counselorId,data.value.modelDetailId)
   }
@@ -203,7 +205,7 @@ const getDetails = (date,counselorId,modelDetailId) => {
       const today = new Date();  
       today.setHours(0, 0, 0, 0); // 清除时间部分  
 
-      msg.value.status = route.query.status
+      
       const targetDate = new Date(msg.value.date);  
       targetDate.setHours(0, 0, 0, 0);
       can.value = isSameDay(today,targetDate)
@@ -281,10 +283,6 @@ const addNote = () => {
 const radio = ref('')
 const yujing = ref('')
 const yj_options = ref([
-  {
-    lavel:'正常',
-    value:'正常'
-  },
   {
     lavel:'轻度',
     value:'轻度'

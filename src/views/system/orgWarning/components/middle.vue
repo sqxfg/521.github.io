@@ -188,7 +188,7 @@
 						type: "0",
 						interveneStatus:row.orgTaskTester[0].interveneStatus,
 						visId:row.orgTaskTester[0].visId,
-						taskId:row.orgTaskTester[0].id
+						taskId:row.orgTaskTester[0].id,
 					}
 				});
 			},
@@ -198,7 +198,7 @@
 					query: {
 						taskId: row.taskId,
 						visitorId: row.orgTaskTester[0].visId,
-						templateId:row.templateId
+						templateId:row.templateId,
 					}
 				})
 			},

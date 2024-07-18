@@ -1,53 +1,53 @@
 <template>
-	
-		<div class="app-container">
-			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="230px" :rules="rules">
-				<UniversalTitle :Title="'基本信息'"></UniversalTitle>
-				<el-form-item label="※月报编号 :" prop="code">
-					<div>
-						{{monthlyNumber}}
-					</div> 
-					<el-select placeholder="请选择月报编号" v-model="queryParams.code" filterable
-						style="width: 100px; margin-left: 10px;">
-						<el-option :label="item" :value="item" v-for="(item,index) of 12" :key="index" />
-					</el-select>
-				</el-form-item>
-				
-				<UniversalTitle :Title="'周报内容'"></UniversalTitle>
-				<el-form-item prop="followStudent" label="特别关注对象 : ">
-					<div  class="_personList">
-						<el-tooltip class="item" effect="dark" :content="warnVisList.toString()" placement="top-start">
-							{{warnVisList.toString()}}
-						</el-tooltip>
-					</div>
-				</el-form-item>
-				<el-form-item prop="studentTrends" label="※本班级学生心理动向 : "> 
-					<el-input v-model="queryParams.studentTrends" placeholder="请输入..." class="_textarea" maxlength="200"
-						type="textarea" />
-				</el-form-item>
-				<el-form-item prop="psychologyAdvice" label="您对本班级学生心理健康的建议 : ">
-					<el-input v-model="queryParams.psychologyAdvice" placeholder="请输入..." class="_textarea" maxlength="200"
-						type="textarea" />
-				</el-form-item>
-				<el-form-item prop="perception" label="您的经历及感悟 : ">
-					<el-input v-model="queryParams.perception" placeholder="请输入..." class="_textarea" maxlength="200"
-						type="textarea" />
-				</el-form-item>
-				<el-form-item prop="proposal" label="其他问题及建议 : ">
-					<el-input v-model="queryParams.proposal" placeholder="请输入..." class="_textarea" maxlength="200"
-						type="textarea" />
-				</el-form-item>
-				<el-form-item prop="evaluation" label="※您对自己的工作评价 : ">
-					<el-input v-model="queryParams.evaluation" placeholder="请输入..." class="_textarea" maxlength="200"
-						type="textarea" />
-				</el-form-item>
-			</el-form>
-			<div class="_btns">
-		
-				<el-button type="primary" @click="cancel('queryForm')" class=" cancel">取消</el-button>
-				<el-button type="primary" @click="submitForm('queryForm')">保存</el-button>
-			</div>
+
+	<div class="app-container">
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="230px" :rules="rules">
+			<UniversalTitle :Title="'基本信息'"></UniversalTitle>
+			<el-form-item label="※月报编号 :" prop="code">
+				<div>
+					{{monthlyNumber}}
+				</div>
+				<el-select placeholder="请选择月报编号" v-model="queryParams.code" filterable
+					style="width: 100px; margin-left: 10px;">
+					<el-option :label="item" :value="item" v-for="(item,index) of 12" :key="index" />
+				</el-select>
+			</el-form-item>
+
+			<UniversalTitle :Title="'周报内容'"></UniversalTitle>
+			<el-form-item prop="followStudent" label="特别关注对象 : ">
+				<div class="_personList">
+					<el-tooltip class="item" effect="dark" :content="warnVisList.toString()" placement="top-start">
+						{{warnVisList.toString()}}
+					</el-tooltip>
+				</div>
+			</el-form-item>
+			<el-form-item prop="studentTrends" label="※本班级学生心理动向 : ">
+				<el-input v-model="queryParams.studentTrends" placeholder="请输入..." class="_textarea" maxlength="200"
+					type="textarea" />
+			</el-form-item>
+			<el-form-item prop="psychologyAdvice" label="您对本班级学生心理健康的建议 : ">
+				<el-input v-model="queryParams.psychologyAdvice" placeholder="请输入..." class="_textarea" maxlength="200"
+					type="textarea" />
+			</el-form-item>
+			<el-form-item prop="perception" label="您的经历及感悟 : ">
+				<el-input v-model="queryParams.perception" placeholder="请输入..." class="_textarea" maxlength="200"
+					type="textarea" />
+			</el-form-item>
+			<el-form-item prop="proposal" label="其他问题及建议 : ">
+				<el-input v-model="queryParams.proposal" placeholder="请输入..." class="_textarea" maxlength="200"
+					type="textarea" />
+			</el-form-item>
+			<el-form-item prop="evaluation" label="※您对自己的工作评价 : ">
+				<el-input v-model="queryParams.evaluation" placeholder="请输入..." class="_textarea" maxlength="200"
+					type="textarea" />
+			</el-form-item>
+		</el-form>
+		<div class="_btns">
+
+			<el-button type="primary" @click="cancel('queryForm')" class=" cancel">取消</el-button>
+			<el-button type="primary" @click="submitForm('queryForm')">保存</el-button>
 		</div>
+	</div>
 </template>
 
 <script>
@@ -75,44 +75,42 @@
 			return {
 				orgTree: "",
 				queryParams: {
-					reportCode:"",
-					code:"",
-					reportType:"1",
-					orgId:"",
-					
-					followStudent:"",
-					studentTrends:"",
-					psychologyAdvice:"",
-					perception:"",
-					proposal:"",
-					evaluation:"",
-					
+					reportCode: "",
+					code: "",
+					reportType: "1",
+					orgId: "",
+					followStudent: "",
+					studentTrends: "",
+					psychologyAdvice: "",
+					perception: "",
+					proposal: "",
+					evaluation: "",
 				}, //列表接口数据
-				personList:[],
-				treeList:[],
+				personList: [],
+				treeList: [],
 				monthlyNumber: "",
-				warnVisList:[],
+				warnVisList: [],
 				rules: {
 					code: [{
 						required: true,
 						validator: validateSelectRegular,
 						trigger: 'blur',
-						regName:"编号"
+						regName: "编号"
 					}],
-					
-					
+
+
 					studentTrends: [{
 						required: true,
 						validator: validateInputRegular,
 						trigger: 'blur',
-						regName:"学生心理动向"
+						regName: "学生心理动向"
 					}],
 					evaluation: [{
 						required: true,
 						validator: validateInputRegular,
 						trigger: 'blur',
-						regName:"工作评价"
-						
+						regName: "工作评价"
+
 					}],
 					talkContent: [{
 						required: true,
@@ -138,25 +136,25 @@
 					pageNum: 1,
 					pageSize: 300,
 					orgId: getStorage("orgId"),
-          userId: getStorage("userId"),
-          roleId: getStorage("roleId")
+					userId: getStorage("userId"),
+					roleId: getStorage("roleId")
 				}
 				getOrgVisitor(visData).then(res => {
 					this.visitorList = res.rows
 					let arr = []
 					res.rows.forEach(item => {
 						let data = {}
-			
+
 						data.value = item.visitorId
 						data.label = item.visitorName
-			
+
 						arr.push(data)
 					})
 					this.personList = arr
-			
+
 				})
 			},
-			
+
 			beforeClose() {
 				this.cancel()
 			},
@@ -165,29 +163,31 @@
 			},
 			submitForm(queryForm) {
 				const now = new Date();
-				
+
 				const year = now.getFullYear();
-				
+
 				let month = now.getMonth() + 1;
-				if(month<10){
-					month="0"+month
-				}else{
-					month=month
+				if (month < 10) {
+					month = "0" + month
+				} else {
+					month = month
 				}
 				let day = now.getDate();
-				if(day<10){
-					day="0"+day
-				}else{
-					day=day
+				if (day < 10) {
+					day = "0" + day
+				} else {
+					day = day
 				}
+				this.queryParams.strId = getStorage("strId")
+				this.queryParams.personnelType = "0"
 				this.queryParams.tenantName = getTenantName()
-				this.queryParams.escalationTime=year+"-"+month+"-"+day
+				this.queryParams.escalationTime = year + "-" + month + "-" + day
 				this.queryParams.orgId = getStorage("orgId")
 				this.$refs[queryForm].validate((val) => {
 					if (val) {
-						
-						this.queryParams.reportCode=this.monthlyNumber+"-"+this.queryParams.code
-						this.queryParams.followStudent=this.warnVisList.join(",")
+
+						this.queryParams.reportCode = this.monthlyNumber + "-" + this.queryParams.code
+						this.queryParams.followStudent = this.warnVisList.join(",")
 						addSummaryReport(this.queryParams).then(res => {
 							if (res.code == "200") {
 								this.$message({
@@ -195,28 +195,28 @@
 									type: 'success'
 								});
 								this.cancel()
-							}else{
-								
+							} else {
+
 							}
 						})
 					}
 				})
-			
+
 			},
 		},
-	
+
 		mounted() {
-			let data={}
+			let data = {}
 			data.tenantName = getTenantName()
-			data.orgId=getStorage("orgId")
-			getWarnVisitorList(data).then(res=>{
-				let arr=[]
-				res.rows.forEach(item=>{
+			data.orgId = getStorage("orgId")
+			getWarnVisitorList(data).then(res => {
+				let arr = []
+				res.rows.forEach(item => {
 					arr.push(item.visitorName)
 				})
-				this.warnVisList=arr
+				this.warnVisList = arr
 			})
-			this.monthlyNumber= new Date().getFullYear()
+			this.monthlyNumber = new Date().getFullYear()
 
 		}
 	}

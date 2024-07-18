@@ -49,9 +49,31 @@
         :data="callerList"
         :header-cell-style="{ background: '#E3F0FF !important' }"
       >
-        <el-table-column label="通话终端号码" align="center" prop="phone" />
+        <el-table-column
+          v-if="answeringMode == 1"
+          label="用户名"
+          align="center"
+          prop="userName"
+        />
+        <!-- <el-table-column
+          v-if="answeringMode == 1"
+          label="用户名"
+          align="center"
+          prop="userName"
+        /> -->
+        <el-table-column
+          v-if="answeringMode == 0"
+          label="通话终端号码"
+          align="center"
+          prop="phone"
+        />
         <el-table-column label="姓" align="center" prop="lastName" />
-        <el-table-column label="名" align="center" prop="firstName" />
+        <el-table-column
+          v-if="answeringMode == 0"
+          label="名"
+          align="center"
+          prop="firstName"
+        />
         <el-table-column label="操作" align="center" width="200">
           <template #default="scope">
             <el-button
@@ -129,7 +151,29 @@
         ref="formCaller"
         :rules="rulescaller"
       >
-        <el-form-item prop="phone" label="通话终端号码 : ">
+        <el-form-item
+          v-if="answeringMode == 1"
+          prop="userId"
+          label="虚拟终端号码 : "
+        >
+          <el-select
+            v-model="formCaller.userId"
+            placeholder="请选择虚拟终端号码"
+            style="width: 100%"
+          >
+            <el-option
+              v-for="item in virtualCallerList"
+              :key="item.userId"
+              :label="item.userName"
+              :value="item.userId"
+            ></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item
+          v-if="answeringMode == 0"
+          prop="phone"
+          label="通话终端号码 : "
+        >
           <el-input
             v-model="formCaller.phone"
             placeholder="请输入通话终端号码"
@@ -143,7 +187,11 @@
             class="_input"
           />
         </el-form-item>
-        <el-form-item prop="firstName" label="名字 : ">
+        <el-form-item
+          v-if="answeringMode == 0"
+          prop="firstName"
+          label="名字 : "
+        >
           <el-input
             v-model="formCaller.firstName"
             placeholder="请输入名字"
@@ -384,6 +432,7 @@ import {
   sysEquipmentCall,
   addCall,
   deleteCall,
+  getSysEquipmentCallList,
   getcallerDtail,
 } from "@/api/system/callRecord";
 import useUserStore from "@/store/modules/user";
@@ -420,6 +469,9 @@ export default {
         ],
       },
       rulescaller: {
+        userId: [
+          { required: true, message: "请选择虚拟终端号码", trigger: "blur" },
+        ],
         phone: [
           { required: true, message: "请输入手机号", trigger: "blur" },
           {
@@ -445,6 +497,7 @@ export default {
       formVal: {},
       callerList: [],
       BoundList: [],
+      virtualCallerList: [],
       BalanceInfo: {},
       // 显示搜索条件
       showSearch: true,
@@ -463,7 +516,6 @@ export default {
   },
   mounted() {
     this.adminStatus = computed(() => useUserStore().adminStatus).value;
-
     this.formVal = JSON.parse(this.$route.query.detail);
     console.log(this.formVal, "this.formVal");
     this.addform.userName = this.formVal.userName || "";
@@ -473,8 +525,15 @@ export default {
     this.getcallerList();
     this.getBalanceInfo();
     this.getOrgAnsweringMode();
+    this.getSysEquipmentCallList();
   },
   methods: {
+    getSysEquipmentCallList() {
+      const orgId = this.formVal.orgId;
+      getSysEquipmentCallList(orgId).then((response) => {
+        this.virtualCallerList = response.data;
+      });
+    },
     submitForm() {
       let query = {
         orgId: this.formVal.orgId,
@@ -526,6 +585,7 @@ export default {
             });
           } else {
             let data = {
+              userId: this.formCaller.userId,
               orgId: this.formVal.orgId,
               answeringMode: this.answeringMode,
               phone: this.formCaller.phone,

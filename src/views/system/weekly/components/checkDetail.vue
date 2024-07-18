@@ -10,11 +10,14 @@
 				</el-form-item>
 				
 				<UniversalTitle :Title="'周报内容'"></UniversalTitle>
-				<el-form-item prop="educational" label="特别关注对象 : ">
+				<el-form-item prop="educational" label="特别关注对象 : " v-if="detailRow.followStudent">
 					<el-tooltip class="item" effect="dark" :content="detailRow.followStudent"
 						placement="top-start">
 						{{detailRow.followStudent}}&nbsp;
 					</el-tooltip> 
+				</el-form-item>
+				<el-form-item prop="educational" label="提交时间 : " >
+					{{detailRow.createTime}}
 				</el-form-item>
 				<div v-if="isStu=='1'">
 					<el-form-item prop="remark" label="学生特殊情况说明 : ">
