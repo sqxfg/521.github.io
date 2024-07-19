@@ -132,9 +132,9 @@
 					}
 
 				}
-				console.log(this.checkboxListOrg, "1111");
-				console.log(this.keysArr, "2222");
-				console.log(this.checkboxListPerson, "3333");
+				// console.log(this.checkboxListOrg, "1111");
+				// console.log(this.keysArr, "2222");
+				// console.log(this.checkboxListPerson, "3333");
 			},
 			searchVal(type) {
 				if (type == 0) {
@@ -280,7 +280,7 @@
 	}
 
 	._personList {
-		height: 570px;
+		height: 520px;
 		overflow-y: auto;
 		padding: 20px;
 	}

@@ -42,6 +42,13 @@ const  drawLine=(data)=>{
         
 
         }
+}else if(props.ids=='warningId'){
+  axisLabel={
+            show: true, // 确保标签显示
+            rotate: 45, // 旋转标签可以节省空间
+        
+
+        }
 }
                 let myChart = echarts.init(document.getElementById(props.ids))
                 // 直方图

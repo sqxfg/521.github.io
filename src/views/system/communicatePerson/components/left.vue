@@ -31,10 +31,9 @@
 			<el-col :span="1.5">
 				<!-- v-hasPermi="['system:communicatePerson:addTalk']" -->
 				<el-button class="_btn" plain type="primary" @click="AddTalk('')">添加谈话记录</el-button>
-
 			</el-col>
 			<el-col :span="1.5">
-				<el-button class="_btn" plain type="warning" @click="exportTalk('')">导出谈话记录</el-button>
+				<el-button class="_btn" plain type="warning" @click="exportTalk('')">导出负责人谈话记录</el-button>
 			</el-col>
 
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
@@ -84,7 +83,7 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :detailRow="detailRow">
+		<checkDetail :checkDetail="checkDetail" ref="checkDetail" type="0" :detailRow="detailRow">
 		</checkDetail>
 		<!-- 上报 -->
 		<el-dialog class="custom-dialog-modal" v-model="showDialog" width="45%" @closed="beforeClose"
@@ -279,7 +278,7 @@
 				}
 				this.download("/testtask/communicate/export", {
 					...data
-				}, `谈心谈话${str}.xlsx`).then(res => {
+				}, `负责人谈心谈话${str}.xlsx`).then(res => {
 					this.$refs.TABLE.clearSelection();
 				})
 			},

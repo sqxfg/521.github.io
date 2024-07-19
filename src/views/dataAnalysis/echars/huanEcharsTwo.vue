@@ -63,8 +63,11 @@ bottom: '5%', // 距离底部的距离
         itemStyle: {
           borderRadius: 10,
           borderColor: '#fff',
-          borderWidth: 2
+          borderWidth: 3
         },
+        labelLayout: {
+      hideOverlap: false
+   },
 
         label: {
               formatter:formatter,// 显示百分比，
@@ -72,7 +75,7 @@ bottom: '5%', // 距离底部的距离
         labelLine: {
                 normal: {
                     show: true,
-                    length: 5, // 调整此值来缩短引导线长度
+                    length: 10, // 调整此值来缩短引导线长度
                     length2: 10, // 对于双半径环形图调整此值
                 }
             },

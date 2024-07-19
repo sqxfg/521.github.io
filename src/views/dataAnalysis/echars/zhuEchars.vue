@@ -34,7 +34,7 @@ let axisLabel={
 
 
 const  drawLine=(data)=>{
-  if(props.ids=='popularMonthId'||props.ids=='popularLabelId'){
+  if(props.ids=='popularMonthId'||props.ids=='popularLabelId'||props.ids=='peopleId' ){
  axisLabel={
             show: true, // 确保标签显示
             rotate: 45, // 旋转标签可以节省空间
@@ -69,7 +69,7 @@ const  drawLine=(data)=>{
   },
   tooltip: {
           trigger: "item",
-          formatter: props.ids=='popularLabelId'? '{c}'+'个':'{c}'+'人',
+          formatter: props.ids=='popularLabelId'? '{c}'+'个':props.ids=='yearAllEval'?'{c}' :'{c}'+'人',
         },
   yAxis: {
     type: 'value',

@@ -2,21 +2,21 @@
   <div class="_content_">
     <UniversalTitle :Title="'基本信息'"></UniversalTitle>
 
-    <el-form label-width="120px" class="_form" v-if="temLabelList.length > 0">
-      <div v-for="item of temLabelList">
-        <el-form-item
-          prop="userName"
-          :label="item.label + '：'"
-          v-if="item.value"
-        >
-          <div class="item_content overFloa">
-            <el-tooltip :content="item.value">
-              {{ item.value }}
-            </el-tooltip>
-          </div>
-        </el-form-item>
-      </div>
-    </el-form>
+<!--    <el-form label-width="120px" class="_form" v-if="temLabelList.length > 0">-->
+<!--      <div v-for="item of temLabelList">-->
+<!--        <el-form-item-->
+<!--          prop="userName"-->
+<!--          :label="item.label + '：'"-->
+<!--          v-if="item.value"-->
+<!--        >-->
+<!--          <div class="item_content overFloa">-->
+<!--            <el-tooltip :content="item.value">-->
+<!--              {{ item.value }}-->
+<!--            </el-tooltip>-->
+<!--          </div>-->
+<!--        </el-form-item>-->
+<!--      </div>-->
+<!--    </el-form>-->
     <el-form label-width="120px" class="_form">
       <div v-for="item of labelList">
         <el-form-item
@@ -427,29 +427,29 @@ export default {
       }
     },
 
-    getDetail() {
-      let data = {
-        temId: this.temId,
-      };
-      getTemDetail(data).then((res) => {
-        let arr = [];
-        this.formList = res.rows;
-        console.log(this.formList, "111");
-        if (this.content) {
-          this.formList.forEach((item, index) => {
-            let data = {};
-            data.label = item.name;
-            data.value =
-              this.content.split("#")[index] == "null"
-                ? "未填写"
-                : this.content.split("#")[index];
-            arr.push(data);
-          });
-          this.temLabelList = arr;
-          console.log(this.temLabelList, "arr");
-        }
-      });
-    },
+    // getDetail() {
+    //   let data = {
+    //     temId: this.temId,
+    //   };
+    //   getTemDetail(data).then((res) => {
+    //     let arr = [];
+    //     this.formList = res.rows;
+    //     console.log(this.content, "111");
+    //     if (this.content) {
+    //       this.formList.forEach((item, index) => {
+    //         let data = {};
+    //         data.label = item.name;
+    //         data.value =
+    //           this.content.split("#")[index] == "null"
+    //             ? "未填写"
+    //             : this.content.split("#")[index];
+    //         arr.push(data);
+    //       });
+    //       this.temLabelList = arr;
+    //       console.log(this.temLabelList, "arr");
+    //     }
+    //   });
+    // },
   },
   mounted() {
     let nationList = "";
@@ -480,118 +480,81 @@ export default {
 
       getOrgVisitor(data).then((res) => {
         let informationList = res.rows;
-        this.content = informationList[0].content;
-        if (this.content) {
-          let health = "";
-          if (informationList[0].health == "0") {
-            health = "良好";
-          } else if (informationList[0].health == "1") {
-            health = "健康";
-          } else if (informationList[0].health == "2") {
-            health = "不良";
+        let health = "";
+        if (informationList[0].health == "0") {
+          health = "良好";
+        } else if (informationList[0].health == "1") {
+          health = "健康";
+        } else if (informationList[0].health == "2") {
+          health = "不良";
+        }
+        let sex = "";
+        if (informationList[0].sex == "0") {
+          sex = "男";
+        } else if (informationList[0].sex == "1") {
+          sex = "女";
+        } else if (informationList[0].sex == "2") {
+          sex = "未知";
+        }
+        let nation = "";
+        nationList.forEach((item) => {
+          if (informationList[0].nation == item.dictValue) {
+            nation = item.dictLabel;
           }
-          let arr = [
-            {
-              label: "手机号",
-              value: informationList[0].phonenumber,
-            },
-            {
-              label: "身份证号",
-              value: informationList[0].identity,
-            },
-            {
-              label: "人员类型",
-              value: informationList[0].visType,
-            },
-            {
-              label: "健康状态",
-              value: health,
-            },
-          ];
-          this.labelList = arr;
-          let personType = "";
-          this.labelList.forEach((item) => {
-            if (item.label == "人员类型") {
-              personType = item.value;
-              this.typeNameList.forEach((i) => {
-                if (i.typeValue == personType) {
-                  item.value = i.typeName;
-                }
-              });
-            }
-          });
-          this.getDetail();
-        } else {
-          let health = "";
-          if (informationList[0].health == "0") {
-            health = "良好";
-          } else if (informationList[0].health == "1") {
-            health = "健康";
-          } else if (informationList[0].health == "2") {
-            health = "不良";
+        });
+        let personType = "";
+        this.typeNameList.forEach((item) => {
+          if (informationList[0].visType == item.typeValue) {
+            item.value = item.typeName;
           }
-          let sex = "";
-          if (informationList[0].sex == "0") {
-            sex = "男";
-          } else if (informationList[0].sex == "1") {
-            sex = "女";
-          } else if (informationList[0].sex == "2") {
-            sex = "未知";
-          }
-          let nation = "";
-          nationList.forEach((item) => {
-            if (informationList[0].nation == item.dictValue) {
-              nation = item.dictLabel;
-            }
-          });
-          let arr = [
-            {
-              label: "姓名",
-              value: informationList[0].visitorName,
-            },
-            {
-              label: "手机号",
-              value: informationList[0].phonenumber,
-            },
-            {
-              label: "身份证号",
-              value: informationList[0].identity,
-            },
-            {
-              label: "性别",
-              value: sex,
-            },
-            {
-              label: "民族",
-              value: nation,
-            },
-            {
-              label: "人员类型",
-              value: informationList[0].visType,
-            },
-            {
-              label: "健康状态",
-              value: health,
-            },
-            {
-              label: "所属组织",
-              value: informationList[0].strName,
-            },
-          ];
-          this.labelList = arr;
+        });
 
-          let personType = "";
-          this.labelList.forEach((item) => {
-            if (item.label == "人员类型") {
-              personType = item.value;
-              this.typeNameList.forEach((i) => {
-                if (i.typeValue == personType) {
-                  item.value = i.typeName;
-                }
-              });
-            }
+        let arr = [
+          {
+            label: "姓名",
+            value: informationList[0].visitorName,
+          },
+          {
+            label: "手机号",
+            value: informationList[0].phonenumber,
+          },
+          {
+            label: "身份证号",
+            value: informationList[0].identity,
+          },
+          {
+            label: "性别",
+            value: sex,
+          },
+          {
+            label: "民族",
+            value: nation,
+          },
+          {
+            label: "人员类型",
+            value: personType,
+          },
+          {
+            label: "健康状态",
+            value: health,
+          },
+          {
+            label: "所属组织",
+            value: informationList[0].strName,
+          },
+        ];
+        // 档案完善的字段信息
+        this.content = informationList[0].content;
+        this.fieldNames = informationList[0].fieldNames;
+        if (this.fieldNames) {
+          this.fieldNames.split("#").forEach((item, index) => {
+            let data = {};
+            data.label = item;
+            data.value = this.content.split("#")[index];
+            arr.push(data);
           });
         }
+        this.labelList = arr;
       });
     }, 100);
   },

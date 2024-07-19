@@ -76,6 +76,7 @@
           v-model="formVal.strName"
           placeholder="请输入组织名称"
           class="_input"
+          :disabled = "type === '1' && this.formVal.upgrade "
         />
       </el-form-item>
 
