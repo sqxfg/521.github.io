@@ -5,29 +5,29 @@
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" style="width: 160px;"/>
 			</el-form-item>
-			<el-form-item prop="sex">
-				<el-select placeholder="请选择性别" v-model="queryParams.sex" style="width: 120px;">
-					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item, index) of sexList"
-						:key="index" />
-				</el-select>
-			</el-form-item>
 			<!-- strId -->
 			<el-form-item prop="commissioner">
 				<el-cascader style="width: 260px;" :options="treeList" ref="cascader" @change="changeStr" :props="{ checkStrictly: true, value: 'strId', label: 'strName' }"
 					clearable placeholder="请选择所属组织" v-model="queryParams.commissioner"  ></el-cascader>
 			</el-form-item>
+      <el-form-item prop="status">
+        <el-select placeholder="请选择状态" v-model="queryParams.status"  style="width: 120px;">
+          <el-option label="启用" value="0" />
+          <el-option label="停用" value="1" />
+          <el-option label="已毕业" value="2" />
+        </el-select>
+      </el-form-item>
+      <el-form-item prop="sex">
+        <el-select placeholder="请选择性别" v-model="queryParams.sex" style="width: 120px;">
+          <el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item, index) of sexList"
+                     :key="index" />
+        </el-select>
+      </el-form-item>
 			<el-form-item prop="dateRange">
 				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD"
 					value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期"
 					align="right">
 				</el-date-picker>
-			</el-form-item>
-			<el-form-item prop="status">
-				<el-select placeholder="请选择状态" v-model="queryParams.status"  style="width: 120px;">
-					<el-option label="启用" value="0" />
-					<el-option label="停用" value="1" />
-					<el-option label="已毕业" value="2" />
-				</el-select>
 			</el-form-item>
 			<el-form-item>
 				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
@@ -39,9 +39,9 @@
 				<el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
 					@click="addUser('', '0')">添加人员</el-button>
         <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
-          @click="importVal(1)">数据导入</el-button>
+          @click="importVal(1)">人员导入</el-button>
         <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
-          @click="importVal(0)">数据导出</el-button>
+          @click="importVal(0)">人员导出</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-dropdown size="small">
@@ -83,7 +83,6 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="createTime" label="创建时间" width="200px" show-overflow-tooltip />
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip>
 					<template #default="scope">
 						<div>
@@ -107,6 +106,7 @@
 						<div v-if="scope.row.status == 2">已毕业</div>
 					</template>
 				</el-table-column>
+        <el-table-column prop="createTime" label="创建时间" width="200px" show-overflow-tooltip />
 				<el-table-column label="操作" width="150">
 					<template #default="scope">
 						<!-- v-hasPermi="['system:orgVisitor:edit']" -->

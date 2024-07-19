@@ -209,8 +209,14 @@
 					OrgArr.push(item.strId)
 				})
 				this.checkboxListPerson.forEach(item => {
-					arr.push(item.strName)
-					PersonArr.push(item.strId)
+					if(this.activeName=='left'){
+						arr.push(item.strName)
+						PersonArr.push(item.strId)
+					}else{
+						arr.push(item.label)
+						PersonArr.push(item.id)
+					}
+					
 				})
 				
 				// 父组件显示文本
