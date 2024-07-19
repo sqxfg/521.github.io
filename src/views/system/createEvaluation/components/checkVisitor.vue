@@ -1,7 +1,7 @@
 <template>
 	<el-dialog v-model="isShow" title="人员选择" width="50%" @closed="beforeClose" @open="beforeOpen">
 		<div class="right_header">
-			已选 : 您已选择<span>{{checkboxListOrg.length}}个组织;</span>
+			已选 : 您已选择<span v-if="taskType=='1'">{{checkboxListOrg.length}}个组织;</span>
 			{{checkboxListPerson.length}}个人员;
 			<el-icon @click="closeBtn">
 				<Close />
@@ -10,7 +10,7 @@
 		<div class="orgVisitor">
 			<div class="left">
 				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	">
-					<el-tab-pane label="按组织选择" name="left">
+					<el-tab-pane label="按组织选择" name="left" v-if="taskType=='1'">
 						<el-input v-model="queryParams.strName" placeholder="请输入组织名称" @input="searchVal('0')" clearable
 							style="width: 100%;" />
 						<div class="_personListLeft">
@@ -22,7 +22,14 @@
 					<el-tab-pane label="按人员选择" name="right">
 						<el-input v-model="queryParams.visitorName" placeholder="搜索" clearable @input="searchVal('1')"
 							style="width: 100%;" />
-						<div class="_personList">
+						<div class="_personList" v-if="taskType==0">
+							<el-radio-group v-model="queryParams.resource" class="_checkBox" style="align-items: normal"
+								@input="changeInputGroup">
+								<el-radio :label="item.visitorId+'-'+item.visitorName"
+									v-for="(item,index) of tableData">{{item.visitorName}}</el-radio>
+							</el-radio-group>
+						</div>
+						<div class="_personList" v-else>
 							<el-checkbox-group v-model="checkList" class="_checkBox" @change="changeGroup">
 								<el-checkbox :label="item.visitorId+'-'+item.visitorName" v-for="item of tableData">
 									{{item.visitorName}}
@@ -79,18 +86,36 @@
 				tableData: [],
 			}
 		},
-		props: ["checkVisitor", ],
+		props: ["checkVisitor", "taskType"],
 		methods: {
+			changeInputGroup(e) {
+				let personLable = []
+				let data = {
+					id: e.target._value.split('-')[0],
+					label: e.target._value.split('-')[1]
+				}
+				personLable.push(data)
+				this.checkboxListPerson = personLable
+			},
 			tab_click(e) {
 				this.checkboxListOrg = []
 				this.checkboxListPerson = []
-				this.$refs.tree.setCheckedNodes([])
+				if (this.taskType == '1') {
+					this.$refs.tree.setCheckedNodes([])
+				}
 				this.checkList = []
 			},
 			beforeOpen() {
-				this.$refs.tree.setCheckedNodes([])
+				if (this.taskType == '1') {
+					this.$refs.tree.setCheckedNodes([])
+				} else {
+					this.activeName = "right"
+
+				}
+				this.getList()
+				this.getOrgList()
 			},
-		
+
 			checkBox(e, info) {
 				if (e.remark == '1') {
 					if (!this.checkboxListPerson.find(item => item.strId === e.strId)) {
@@ -121,7 +146,6 @@
 					} else { //组织
 						setTimeout(res => {
 							this.checkboxListOrg.forEach((item, index) => {
-								console.log(item.strId, e.strId);
 								if (item.strId == e.strId) {
 									this.checkboxListOrg.splice(index, 1)
 
@@ -205,8 +229,14 @@
 					OrgArr.push(item.strId)
 				})
 				this.checkboxListPerson.forEach(item => {
-					arr.push(item.strName)
-					PersonArr.push(item.strId)
+					if (this.activeName == 'left') {
+						arr.push(item.strName)
+						PersonArr.push(item.strId)
+					} else {
+						arr.push(item.label)
+						PersonArr.push(item.id)
+					}
+
 				})
 				// 父组件显示文本
 				this.$parent.checkboxListPersonStr = arr
@@ -243,8 +273,7 @@
 			// ***************
 		},
 		mounted() {
-			this.getList()
-			this.getOrgList()
+
 		},
 		watch: {
 			checkVisitor(val) {
