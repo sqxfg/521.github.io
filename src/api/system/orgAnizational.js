@@ -97,6 +97,16 @@ export function orgAnizational(data) {
 		data: data
 	})
 }
+
+// 更新人员账号生成规则
+export function setSpecification(data) {
+	return request({
+		url: '/system/organizational/setSpecification',
+		method: 'POST',
+		data: data
+	})
+}
+
 // 查询操作日志列表
 export function journalList(query) {
   return request({
