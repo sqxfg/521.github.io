@@ -89,6 +89,10 @@
 			</div>
 		</el-dialog>
 	</div>
+  <setSpecification
+      :rightDrawer="rightDrawer"
+      ref="setSpecification"
+  ></setSpecification>
 </template>
 
 <script>
@@ -105,11 +109,13 @@
 		setStorage,
 		getStorage
 	} from "@/utils/auth";
+  import setSpecification from "@/views/system/organizational/components/setSpecification.vue";
 	export default {
 		data() {
 			return {
 				title: "通话配置绑定指引",
 				open: false,
+        rightDrawer: false,
 				adminStatus: "",
 				taskList: [],
 				leftNum: "",
@@ -143,13 +149,15 @@
 				],
 			};
 		},
+    components: {
+      setSpecification,
+    },
 		mounted() {
 			this.getList()
 			this.adminStatus = computed(() => useUserStore().adminStatus).value;
 			if (!this.adminStatus) {
 				let orgId = getStorage("orgId");
 				bindingDirective(orgId).then((response) => {
-					console.log(response.data.Bound, "response");
 					if (response.data.Bound == 1) {
 						this.open = true;
 					} else {
@@ -157,6 +165,10 @@
 					}
 				});
 			}
+      // 判断是否设置了人员账号生成规则
+      if (getStorage("specification") == "null" || getStorage("specification") == "") {
+        this.rightDrawer = true
+      }
 		},
 		methods: {
 			getList() {

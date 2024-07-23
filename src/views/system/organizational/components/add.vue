@@ -329,12 +329,12 @@ export default {
             trigger: "change",
           },
         ],
-        specification: [{
-          required: true,
-          validator: validateSelectRegular,
-          trigger: 'blur',
-          regName: "生成规则"
-        }],
+        // specification: [{
+        //   required: true,
+        //   validator: validateSelectRegular,
+        //   trigger: 'blur',
+        //   regName: "生成规则"
+        // }],
         namePrefix: [{
           required: true,
           validator: validateNamePrefix,
