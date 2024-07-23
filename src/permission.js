@@ -53,6 +53,7 @@ router.beforeEach((to, from, next) => {
 					 let OgrId=""
 					 if (res.orgList && res.orgList.length) {
 						 OgrId = res.orgList[0].orgId;
+						 setStorage("specification", res.orgList[0].specification)
 					 } else {
 						 // 超级管理员和系统管理员的时候
 						 OgrId = res.user.orgId;
@@ -62,7 +63,6 @@ router.beforeEach((to, from, next) => {
 					setStorage("userId", res.user.userId)
 					setStorage("userType", res.user.userType)
 					setStorage("roleId", roleId)
-					setStorage("specification", res.orgList[0].specification)
 					roleData.value = {
 						orgId: getStorage("orgId"),
 						roleId: getStorage("roleId")

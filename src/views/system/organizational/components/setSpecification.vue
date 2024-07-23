@@ -9,7 +9,7 @@
     @open="openDrawer"
   >
     <template #header>
-      <span class="_title">设置人员账号生成规则</span>
+      <span class="_title">添加人员前，请设置人员账号生成规则</span>
     </template>
     <el-form
       label-width="120px"
