@@ -38,7 +38,7 @@
 		     v-model:limit="searchForm.pageSize"
 		     @pagination="getList"
 		  />
-		<el-drawer :title="title" v-model="open" size="600px" >
+		<el-drawer :title="title" v-model="open" size="600px" @open="openDrawer">
 			<el-form ref="formRef" class="addScaleForm" :rules="rules" :model="addForm" label-width="150px" >
 				<el-form-item label="因子名称" required  prop="factorid">
 					<el-select v-model="addForm.factorid"  placeholder="请输入因子名称">
@@ -139,7 +139,6 @@
 			factorList.value=res.data
 		})
 	}
-	selectFactorListFun()
 	//获取列表数据
 	/** 表单重置 */
 	function reset() {
@@ -164,6 +163,9 @@
 		searchForm.value.factorname=''
 		proxy.resetForm("searchFormRef");
 		getList();
+	}
+	function openDrawer() {
+		selectFactorListFun()
 	}
 	//添加事件
 	function addFun(){
