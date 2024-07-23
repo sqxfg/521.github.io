@@ -201,7 +201,7 @@ export function selectPopularTags() {
 
 export function selectPopularMonth() {
 	return request({
-		url: '/dataanalysis/popularization/selectPopularMonth',
+		url: '/dataanalysis/popularization/selectPopularMonth/'+currentRoleId,
 		method: 'get',
 	})
 }
@@ -276,6 +276,19 @@ export function selectEvaluationRoundList() {
 export function selectEvaluationFactorList() {
 	return request({
 		url: '/dataanalysis/evaluationActivity/selectEvaluationFactorList/'+currentRoleId,
+		method: 'get',
+	})
+}
+
+
+
+
+
+// 数据大屏  
+
+export function selectLargeScreen() {
+	return request({
+		url: '/dataanalysis/largeScreen/selectLargeScreen',
 		method: 'get',
 	})
 }

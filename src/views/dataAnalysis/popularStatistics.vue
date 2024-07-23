@@ -70,8 +70,8 @@
               <div class="line"></div>
               <div class="bigTit" >科普标签数量统计分析图</div>
             </div>
-            <div class="littTit" style="width: 60%;">数据获取本单位所有引用平台的上级单位的和本单位的上架资源
-数据进行统计分析；数据统计当前实时所有数据</div>
+            <div class="littTit" style="width: 60%;">
+</div>
           </div>
  
 

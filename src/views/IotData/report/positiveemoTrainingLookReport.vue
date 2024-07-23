@@ -1111,7 +1111,7 @@ const	newimgeOne=()=>{
 
 	._top {
 		width: 100%;
-		background-image: url("@/assets/images/bgImage/reportBG.png");
+		background-image: url("@/assets/images/bgImage/iotDataReportBG.png");
 		background-size: 100% 100%;
 		padding: 20px;
 		color: #fff;
