@@ -789,7 +789,7 @@ export default {
 
 .factorTitle {
   width: 100%;
-  background-color: #ff919266;
+  background-color: #afd4ff;
   border-radius: 30px;
   color: #fff;
   height: 30px;
