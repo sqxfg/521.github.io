@@ -6,6 +6,7 @@
     :modal="true"
     :show-close = "false"
     size="30%"
+    @close="beforeClose"
     @open="openDrawer"
   >
     <template #header>
@@ -41,7 +42,7 @@ import {
   setSpecification,
 } from "@/api/system/orgAnizational";
 import {
-  getStorage
+  getStorage,setStorage
 } from "@/utils/auth";
 import { getData } from "@/api/dictionaryTable";
 
@@ -73,7 +74,7 @@ export default {
     };
   },
   props: [
-    "rightDrawer",
+    "specificationShow",
   ],
   methods: {
     changeRule(e) {
@@ -84,24 +85,24 @@ export default {
       }
     },
 
-    // beforeClose() {
-    //   this.$refs.formVal.resetFields();
-    //   this.$parent.rightDrawer = false;
-    // },
+    beforeClose() {
+      this.$refs.formVal.resetFields();
+      this.$parent.specificationShow = false;
+    },
 
     // 添加/编辑框
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           this.formVal.orgId = getStorage("orgId");
-          console.log(this.formVal)
           setSpecification(this.formVal).then((res) => {
             if (res.code == "200") {
+              setStorage("specification", this.formVal.specification)
               this.$message({
-                message: "编辑成功",
+                message: "设置成功。",
                 type: "success",
               });
-              this.$parent.rightDrawer = false;
+              this.$parent.specificationShow = false;
             }
           });
         }
@@ -115,7 +116,7 @@ export default {
     },
   },
   watch: {
-    rightDrawer(val) {
+    specificationShow(val) {
       this.isShow = val;
     },
   },
