@@ -13,7 +13,7 @@
 				</el-select>
 			</el-form-item>
 
-			<UniversalTitle :Title="'周报内容'"></UniversalTitle>
+			<UniversalTitle :Title="'月报内容'"></UniversalTitle>
 			<el-form-item prop="followStudent" label="特别关注对象 : ">
 				<div class="_personList">
 					<el-tooltip class="item" effect="dark" :content="warnVisList.toString()" placement="top-start">
