@@ -247,7 +247,7 @@
 					this.formVal.mentalityWarn =item.mentalityWarn
 					this.formVal.tenantName = getTenantName()
 					this.formVal.visId = item.visId
-					
+					this.formVal.personnelType = item.personnelType
 					editCommunicate(this.formVal).then(res => {
 						this.$message({
 							message: '上报成功',
