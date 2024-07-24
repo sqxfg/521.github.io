@@ -43,7 +43,7 @@
 					width="80" />
 				<el-table-column prop="reportCode" label="周报名称" show-overflow-tooltip />
 				<el-table-column prop="createBy" label="提交人" show-overflow-tooltip />
-				<el-table-column prop="escalationTime" label="提交时间" show-overflow-tooltip />
+				<el-table-column prop="createTime" label="提交时间" show-overflow-tooltip />
 				<el-table-column prop="followStudent" label="特别关注对象" show-overflow-tooltip>
 					<template #default="scope">
 						<div>{{scope.row.followStudent?scope.row.followStudent:'暂无'}}</div>
