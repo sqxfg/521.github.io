@@ -34,7 +34,7 @@
 					width="80" />
 				<el-table-column prop="reportCode" label="周报名称" show-overflow-tooltip />
 				<el-table-column prop="createBy" label="提交人" show-overflow-tooltip />
-				<el-table-column prop="createTime" label="提交时间" show-overflow-tooltip />
+				<el-table-column prop="escalationTime" label="提交时间" show-overflow-tooltip />
 				<el-table-column prop="studentTrends" label="学生情况汇总" show-overflow-tooltip />
 				<el-table-column prop="reportStatus" label="状态" show-overflow-tooltip>
 					<template #default="scope">
