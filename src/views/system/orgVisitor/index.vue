@@ -145,6 +145,7 @@
 		<importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
 			:downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle">
 		</importDialog>
+    <setSpecification :specificationShow="specificationShow" ref="setSpecificationRef"></setSpecification>
 	</div>
 </template>
 
@@ -170,6 +171,7 @@
 	import {
 		getData
 	} from "@/api/dictionaryTable";
+  import setSpecification from "@/views/system/organizational/components/setSpecification.vue";
 
 	export default {
 		data() {
@@ -188,6 +190,7 @@
 				}, //列表接口数据
 				isNo: false,
 				dialogVisible: false,
+        specificationShow: false,
 				tableData: [],
 				structureTreeList: [],
 				rightDrawer: false,
@@ -233,6 +236,7 @@
 			moveUser,
 			checkVisitor,
 			importDialog,
+      setSpecification,
 		},
 		methods: {
 			changeStr(e) {
@@ -249,7 +253,12 @@
 			},
 			importVal(e) {
 				if (e == 1) {
-					this.openImportDialog = true;
+          // 未设置人员账号生成规则时
+          if (getStorage("specification") == "null" || getStorage("specification") == "") {
+            this.specificationShow = true
+          } else {
+            this.openImportDialog = true;
+          }
 				} else {
 					let d = new Date();
 					let str = "";
@@ -409,9 +418,14 @@
 				}
 			},
 			addUser(row, type) {
-				this.rightDrawer = true;
-				this.type = type;
-				this.row = row;
+        // 未设置人员账号生成规则时
+        if (getStorage("specification") == "null" || getStorage("specification") == "") {
+          this.specificationShow = true
+        } else {
+          this.rightDrawer = true;
+          this.type = type;
+          this.row = row;
+        }
 			},
 			NoUse(val, isBatch) {
 				// isBatch 是否批量
@@ -546,6 +560,10 @@
 		mounted() {
 			this.getList();
 			this.getTree();
+      // 判断是否设置了人员账号生成规则
+      if (getStorage("specification") == "null" || getStorage("specification") == "") {
+        this.specificationShow = true
+      }
 		},
 	};
 </script>
