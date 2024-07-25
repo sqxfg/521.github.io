@@ -292,6 +292,8 @@
 				} else if (this.detailType == 1) {
 					this.loading = true
 					this.queryParams.visId = this.$route.query.visId
+					this.queryParams.examine = "0"
+					
 					getDetailsList(this.queryParams).then(res => {
 						this.tableData = res.rows
 						this.total = res.total
