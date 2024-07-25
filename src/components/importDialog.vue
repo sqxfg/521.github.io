@@ -5,7 +5,14 @@
 			<div class="tipsTitle">导入说明：</div>
 			<p class="tipsText">1.先下载模板文档</p>
       <el-button type="primary" plain @click="downLoadFun" :loading="loading">下载模板</el-button>
-
+      <div style="color: #d88208" class="tipsText" v-if="BtnText === '人员导入'">
+        <p v-if="specification == '0'">说明：人员账号生成规则是[自定义前缀+序列]，人员账号、手机号、身份证号都选填。</p>
+        <p v-if="specification == '1'">说明：人员账号生成规则是[自定义前缀+年月日+序列]，人员账号、手机号、身份证号都选填。</p>
+        <p v-if="specification == '2'">说明：人员账号生成规则是[手机号]，手机号必填。</p>
+        <p v-if="specification == '3'">说明：人员账号生成规则是[身份证号]，身份证号必填。</p>
+        <p v-if="specification == '4'">说明：人员账号生成规则是[自定义人员账号]，人员账号必填。</p>
+        <p v-if="specification == '5'">说明：人员账号生成规则是[自定义前缀+自定义人员账号]，人员账号必填。</p>
+      </div>
 			<p class="tipsText">2.基于模板文档填入数据，并选择编辑后的文档</p>
 			<el-upload
 				ref="uploadRef"
@@ -40,6 +47,9 @@ const {proxy} =getCurrentInstance()
 		upload:{
 			type:Object
 		},
+    specification:{
+      type:String
+    },
 		BtnText:{
 			type:String
 		},
@@ -51,7 +61,7 @@ const {proxy} =getCurrentInstance()
 	})
 	const loading=ref(false)
 	const emits=defineEmits()
-	const { outerVisible,upload,BtnText,action,downLoadUrl} =toRefs(props);
+	const { outerVisible,upload,BtnText,action,downLoadUrl,specification} =toRefs(props);
 	const downLoadFun=()=>{
 		loading.value=true;
 		// proxy.download(downLoadUrl.value, {}, `${BtnText.value}-${new Date().getTime()}.xlsx`)
