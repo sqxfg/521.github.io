@@ -109,7 +109,7 @@
           />
         </el-select>
         <!-- <div>当前负责人未关联管理员角色，请及时关联对应账号角色</div> -->
-        <div style="color:red">负责人不存在的话，请在子管理员页面添加。</div>
+        <div style="color:#d88208">负责人不存在的话，请在子管理员页面添加。</div>
       </el-form-item>
       <el-form-item prop="headUserRoleId" label="该负责人关联的角色 : " v-if="this.roleList !== '' && this.roleList.length > 1">
         <el-select

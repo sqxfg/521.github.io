@@ -49,16 +49,6 @@
                v-hasPermi="['system:feedback:add']"
             >添加反馈</el-button>
          </el-col>
-<!--         <el-col :span="1.5">-->
-<!--            <el-button-->
-<!--               type="success"-->
-<!--               plain-->
-<!--               icon="Edit"-->
-<!--               :disabled="single"-->
-<!--               @click="handleUpdate"-->
-<!--               v-hasPermi="['system:feedback:edit']"-->
-<!--            >修改</el-button>-->
-<!--         </el-col>-->
          <el-col :span="1.5">
             <el-button
                type="danger"
@@ -108,8 +98,8 @@
          <el-table-column label="回复内容" width="300" align="center" prop="replyContent" />
          <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
             <template #default="scope">
-               <el-button v-if="scope.row.status == '0' " link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:feedback:edit']">回复</el-button>
-               <el-button v-if="scope.row.status == '1' " link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:feedback:edit']">修改</el-button>
+               <el-button v-if="scope.row.status == '0' " link type="primary" icon="Edit" @click="handleUpdate(scope.row, 1)" v-hasPermi="['system:feedback:edit']">回复</el-button>
+               <el-button v-if="scope.row.status == '1' " link type="primary" icon="Edit" @click="handleUpdate(scope.row, 2)" v-hasPermi="['system:feedback:edit']">修改</el-button>
                <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['system:feedback:remove']">删除</el-button>
             </template>
          </el-table-column>
@@ -125,24 +115,24 @@
 
       <!-- 添加或修改反馈意见对话框 -->
       <el-dialog :title="title" v-model="open" width="500px" append-to-body>
-         <el-form ref="feedbackRef" :model="form" :rules="rules" label-width="80px">
+         <el-form ref="feedbackRef" :model="addForm" :rules="rules" label-width="80px">
             <el-form-item label="反馈标题" prop="feedbackTitle">
-               <el-input v-model="form.feedbackTitle" placeholder="请输入反馈标题" />
+               <el-input v-model="addForm.feedbackTitle" placeholder="请输入反馈标题" />
             </el-form-item>
             <el-form-item label="反馈内容" prop="feedbackContent">
-               <el-input type="textarea" :rows="10" maxlength="300" show-word-limit v-model="form.feedbackContent" placeholder="请输入反馈内容"/>
+               <el-input type="textarea" :rows="10" maxlength="300" show-word-limit v-model="addForm.feedbackContent" placeholder="请输入反馈内容"/>
             </el-form-item>
             <el-form-item label="联系电话" prop="phone">
-               <el-input v-model="form.phone" placeholder="请输入联系电话" />
+               <el-input v-model="addForm.phone" placeholder="请输入联系电话" />
             </el-form-item>
             <el-form-item label="是否匿名" prop="isAnonymous">
-               <el-radio-group v-model="form.isAnonymous">
+               <el-radio-group v-model="addForm.isAnonymous">
                   <el-radio label="0">不匿名</el-radio>
                   <el-radio label="1">匿名</el-radio>
                </el-radio-group>
             </el-form-item>
             <el-form-item label="回复内容">
-               <el-input type="textarea" :rows="10" maxlength="300" show-word-limit v-model="form.replyContent" placeholder="请输入回复内容"/>
+               <el-input type="textarea" :rows="10" maxlength="300" show-word-limit v-model="addForm.replyContent" placeholder="请输入回复内容"/>
             </el-form-item>
          </el-form>
          <template #footer>
@@ -157,6 +147,7 @@
 
 <script setup name="Feedback">
 import { listFeedback, getFeedback, delFeedback, addFeedback, updateFeedback } from "@/api/system/feedback";
+import {getStorage} from "@/utils/auth";
 
 const { proxy } = getCurrentInstance();
 
@@ -182,7 +173,7 @@ const dateRange = ref([]);
 
 const data = reactive({
     // 表单参数
-  form: {},
+  addForm: {},
    // 查询参数
   queryParams: {
     pageNum: 1,
@@ -201,7 +192,7 @@ const data = reactive({
   },
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { queryParams, addForm, rules } = toRefs(data);
 
 /** 查询反馈意见列表 */
 function getList() {
@@ -219,21 +210,15 @@ function cancel() {
 }
 /** 表单重置 */
 function reset() {
-  form.value = {
+  addForm.value = {
     id: null,
     feedbackTitle: null,
     feedbackContent: null,
     status: null,
-    userName: null,
+    userId: null,
     isAnonymous: "1",
     phone: null,
-    feedbackTime: null,
     replyContent: null,
-    createBy: null,
-    createTime: null,
-    updateBy: null,
-    updateTime: null,
-    delFlag: null
   };
   proxy.resetForm("feedbackRef");
 }
@@ -260,27 +245,32 @@ function handleSelectionChange(selection) {
   multiple.value = !selection.length;
 }
 /** 修改按钮操作 */
-function handleUpdate(row) {
+function handleUpdate(row, type) {
   reset();
   const id = row.id || ids.value;
     getFeedback(id).then(response => {
-        form.value = response.data;
+      addForm.value = response.data;
         open.value = true;
-        title.value = "修改反馈意见";
+        if (type == 1) {
+          title.value = "回复反馈意见";
+        } else {
+          title.value = "修改反馈意见";
+        }
     });
 }
 /** 提交按钮 */
 function submitForm() {
   proxy.$refs["feedbackRef"].validate(valid => {
     if (valid) {
-      if (form.value.id != undefined) {
-         updateFeedback(form.value).then(response => {
+      if (addForm.value.id != undefined) {
+         updateFeedback(addForm.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
           getList();
         });
       } else {
-        addFeedback(form.value).then(response => {
+        addForm.value.userId = getStorage("userId");
+        addFeedback(addForm.value).then(response => {
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;
           getList();
