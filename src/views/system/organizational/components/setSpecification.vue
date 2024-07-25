@@ -68,7 +68,8 @@ export default {
           required: true,
           validator: validateNamePrefix,
           trigger: 'blur',
-          regName: "账号前缀"
+          regName: "账号前缀",
+          oldNamePrefix: ""
         }],
       },
     };

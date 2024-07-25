@@ -110,7 +110,7 @@
           />
         </el-form-item>
         <div class="textStyle">
-          登录手机号用于登录平台系统，请确认后续细操作
+          登录手机号用于登录平台系统，请确认后谨慎操作
         </div>
         <el-form-item prop="userName" label="登录账号 : ">
           <el-input class="_inputWidth" v-model="formVal.userName" disabled />
@@ -426,6 +426,7 @@ export default {
             validator: validateNamePrefix,
             trigger: "blur",
             regName: "账号前缀",
+            oldNamePrefix: ""
           },
         ],
         nickName: [
@@ -604,6 +605,11 @@ export default {
         this.showRuleInput = true;
       } else {
         this.showRuleInput = false;
+      }
+      if (this.formVal.namePrefix) {
+        this.rules.namePrefix[0].oldNamePrefix = this.formVal.namePrefix;
+      } else {
+        this.rules.namePrefix[0].oldNamePrefix = "";
       }
       this.formVal.user = {};
       this.formVal.tenantName = getStorage("tenantName");
