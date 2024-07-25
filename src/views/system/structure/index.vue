@@ -63,7 +63,7 @@
                   {{scope.row.headUserName}}
             </div>
             <div v-if="scope.row.level != '0' && scope.row.status==='0' && scope.row.headUser == null ">
-              <el-button size="small" type="danger" link @click="add(scope.row,'1')" v-hasPermi="['system:structure:add']">请设置负责人</el-button>
+              <el-button size="small" type="warning" link @click="add(scope.row,'1')" v-hasPermi="['system:structure:add']">请设置负责人</el-button>
             </div>
 					</template>
 				</el-table-column>

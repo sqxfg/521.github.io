@@ -143,7 +143,7 @@
 		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :visitorIdList="visitorIdList" :row="row"></moveUser>
 		<checkVisitor :dialogVisible="true"></checkVisitor>
 		<importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
-			:downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle">
+			:downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle" :specification="specification">
 		</importDialog>
     <setSpecification :specificationShow="specificationShow" ref="setSpecificationRef"></setSpecification>
 	</div>
@@ -191,6 +191,7 @@
 				isNo: false,
 				dialogVisible: false,
         specificationShow: false,
+        specification: "",
 				tableData: [],
 				structureTreeList: [],
 				rightDrawer: false,
@@ -257,6 +258,8 @@
           if (getStorage("specification") == "null" || getStorage("specification") == "") {
             this.specificationShow = true
           } else {
+            this.specification = getStorage("specification");
+            console.log(this.specification)
             this.openImportDialog = true;
           }
 				} else {
@@ -335,7 +338,7 @@
 						this.tableCheckedVal.push(item.visitorId);
 					});
 				}
-				console.log(this.tableCheckedVal, "this.tableCheckedVal");
+				// console.log(this.tableCheckedVal, "this.tableCheckedVal");
 			},
 			//序号Index 翻页递增  currentPage 当前页, pagesize 当前页显示条数
 			indexMethod(index) {
@@ -563,6 +566,8 @@
       // 判断是否设置了人员账号生成规则
       if (getStorage("specification") == "null" || getStorage("specification") == "") {
         this.specificationShow = true
+      } else {
+        this.specification = getStorage("specification")
       }
 		},
 	};
