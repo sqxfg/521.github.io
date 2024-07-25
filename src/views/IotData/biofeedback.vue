@@ -15,7 +15,8 @@ import evaluationReport from './components/evaluationReport'
 import testReport from './components/testReport'
 import {queryAllPage  } from "@/api/lotData";
 import {ElMessage} from 'element-plus'
-
+import useUserStore from '@/store/modules/user'
+	const userStore = useUserStore()
 const data = reactive({
     deviceType:'生物生理反馈训练系统',
     type:testReport,
@@ -51,6 +52,7 @@ const handleChildEvent=(item)=>{
   const handleChildEvents=(item)=>{
 
     item.source='2'
+    item.orgId=userStore.organInfo.orgId
     queryAllPage(item).then(res=>{
         if(res.code==200){
 
@@ -61,10 +63,6 @@ const handleChildEvent=(item)=>{
     
     })
 }
-// async function handleChildEvents(item){
-//       let b = await queryAllPage(item)
-//       console.log(b,'2')
-// }
 const setData=(item)=>{
     if(item==0){
         data.type=evaluationReport

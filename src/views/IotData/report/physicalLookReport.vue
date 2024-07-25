@@ -443,7 +443,7 @@ if(res.data){
 		height: 40px;
 		line-height: 40px;
 		text-align: center;
-		background: #FF919266;
+		background: rgba(175,212,255,0.4);
 		margin-top: 20px;
 	}
 
@@ -511,7 +511,7 @@ if(res.data){
 
 	.factorTitle {
 		width: 100%;
-		background-color: #FF919266;
+		background-color: rgba(175,212,255,0.4);
 		border-radius: 30px;
 		color: #fff;
 		height: 30px;
@@ -556,11 +556,11 @@ if(res.data){
 	.topIcon {
 		width: 150px;
 		height: 43px;
-		background: rgba(255, 145, 146, 0.4);
+		background: rgba(175,212,255,0.4);
 		position: absolute;
 		top: 7px;
 		border-radius: 15px;
-		color: rgba(255, 0, 27, 1);
+		color: #3794FE;
 		text-align: center;
 		line-height: 54px;
 		left: 50%;
@@ -612,7 +612,7 @@ if(res.data){
 
 	._top {
 		width: 100%;
-		background-image: url("@/assets/images/bgImage/iotDataReportBG.png");
+		background-image: url("@/assets/images/bgImage/reportBG.png");
 		background-size: 100% 100%;
 		padding: 20px;
 		color: #fff;

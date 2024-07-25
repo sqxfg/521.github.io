@@ -292,6 +292,15 @@ export function selectLargeScreen() {
 		method: 'get',
 	})
 }
+// 数据大屏   地图
+
+export function selectLargeScreenMapList() {
+	return request({
+		url: '/dataanalysis/largeScreen/selectLargeScreenMapList',
+		method: 'get',
+	})
+}
+
 
 
 

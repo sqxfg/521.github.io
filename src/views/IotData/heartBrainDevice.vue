@@ -59,6 +59,7 @@ onMounted(() => {});
 
 const handleChildEvent = (item) => {
     item.flag='0'
+    item.orgId=userStore.organInfo.orgId
     heartBqueryPage(item).then((res) => {
     if (res.code == 200) {
       data.dataList.addform = res.data.records;
@@ -70,6 +71,7 @@ const handleChildEvent = (item) => {
 };
 const handleChildEvents = (item) => {
   item.flag='1'
+  item.orgId=userStore.organInfo.orgId
     heartBqueryPage(item).then((res) => {
     if (res.code == 200) {
       data.dataLists.addform = res.data.records;

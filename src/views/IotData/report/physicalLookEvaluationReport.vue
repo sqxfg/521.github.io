@@ -262,7 +262,7 @@ onMounted(() => {
 					color: "rgba(235, 97, 0, 1)",
 					value: "中度预警"
 				}, {
-					color: "rgba(255, 0, 27, 1)",
+					color: "#3794FE",
 					value: "重度预警"
 				}, ],
 				scaleData: "",
@@ -590,7 +590,8 @@ if (p.factorData[0]) {
 		height: 40px;
 		line-height: 40px;
 		text-align: center;
-		background: #FF919266;
+		color: #5c5c5c;
+		background: rgba(175,212,255,0.4);
 		margin-top: 20px;
 	}
 
@@ -658,7 +659,7 @@ if (p.factorData[0]) {
 
 	.factorTitle {
 		width: 100%;
-		background-color: #FF919266;
+		background-color: rgba(175,212,255,0.4);
 		border-radius: 30px;
 		color: #fff;
 		height: 30px;
@@ -705,11 +706,11 @@ if (p.factorData[0]) {
 	.topIcon {
 		width: 150px;
 		height: 43px;
-		background: rgba(255, 145, 146, 0.4);
+		background: rgba(175,212,255,0.4);
 		position: absolute;
 		top: 7px;
 		border-radius: 15px;
-		color: rgba(255, 0, 27, 1);
+		color: #3794FE;
 		text-align: center;
 		line-height: 54px;
 		left: 50%;
@@ -761,7 +762,7 @@ if (p.factorData[0]) {
 
 	._top {
 		width: 100%;
-		background-image: url("@/assets/images/bgImage/iotDataReportBG.png");
+		background-image: url("@/assets/images/bgImage/reportBG.png");
 		background-size: 100% 100%;
 		padding: 20px;
 		color: #fff;

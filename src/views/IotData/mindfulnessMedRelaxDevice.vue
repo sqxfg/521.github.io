@@ -15,6 +15,8 @@ import evaluationReport from './components/evaluationReport'
 import testReport from './components/testReport'
 import {whoopReportList  } from "@/api/lotData";
 import {ElMessage} from 'element-plus'
+import useUserStore from '@/store/modules/user'
+	const userStore = useUserStore()
 const data = reactive({
     deviceType:'正念冥想放松仪',
     type:testReport,
@@ -48,6 +50,7 @@ const handleChildEvent=(item)=>{
 
 }
   const handleChildEvents=(item)=>{
+    item.orgId=userStore.organInfo.orgId
     whoopReportList(item).then(res=>{
         if(res.code==200){
 
