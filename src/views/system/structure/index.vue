@@ -201,6 +201,10 @@ import {
 				this.loading = true
         this.orgNature = getStorage("orgNature")
 				this.queryParams.orgId = getStorage("orgId")
+        if ('02' === getStorage("userType")) {
+          this.queryParams.userId = getStorage("userId");
+          this.queryParams.roleId = getStorage("roleId");
+        }
 				getStructure(this.queryParams).then(res => {
 					this.tableData = res.data
 					setTimeout(() => {
