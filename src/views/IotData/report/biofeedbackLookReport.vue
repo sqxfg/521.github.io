@@ -600,7 +600,7 @@ queryReportDetail(id).then(res=>{
 		background-image: url("@/assets/images/bgImage/reportBG.png");
 		background-size: 100% 100%;
 		padding: 20px;
-		color: #fff;
+		color: #333;
 		font-size: 20px;
 	}
 
@@ -700,7 +700,7 @@ queryReportDetail(id).then(res=>{
   }
   .titles{
 	border: 1px dashed #fff;
-	margin-top: 10px;
+	margin: 7vw  0;
 	width: 583px;
 	padding: 13px;
   }

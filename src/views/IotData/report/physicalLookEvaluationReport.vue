@@ -739,7 +739,7 @@ if (p.factorData[0]) {
 	}
 
 	:deep(.el-form-item__label) {
-		color: #fff !important;
+		color: #333 !important;
 		font-weight: 100;
 	}
 
@@ -753,7 +753,7 @@ if (p.factorData[0]) {
 		border-radius: 10px;
 		border: 1px dashed #fff;
 		padding: 0;
-		margin-top: 10px;
+		margin: 7vw  0;
 	}
 
 	.border {
@@ -765,7 +765,7 @@ if (p.factorData[0]) {
 		background-image: url("@/assets/images/bgImage/reportBG.png");
 		background-size: 100% 100%;
 		padding: 20px;
-		color: #fff;
+		color: #333;
 		font-size: 20px;
 	}
 

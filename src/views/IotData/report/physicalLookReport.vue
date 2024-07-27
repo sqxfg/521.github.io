@@ -589,7 +589,7 @@ if(res.data){
 	}
 
 	:deep(.el-form-item__label) {
-		color: #fff !important;
+		color: #333 !important;
 		font-weight: 100;
 	}
 
@@ -615,7 +615,7 @@ if(res.data){
 		background-image: url("@/assets/images/bgImage/reportBG.png");
 		background-size: 100% 100%;
 		padding: 20px;
-		color: #fff;
+		color: #333;
 		font-size: 20px;
 	}
 
@@ -705,7 +705,7 @@ if(res.data){
 	}
 	.titles{
 	border: 1px dashed #fff;
-	margin-top: 10px;
+	margin: 7vw  0;
 	width: 583px;
 	padding: 13px;
   border-radius: 5px;
