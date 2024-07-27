@@ -57,6 +57,7 @@
         border
         :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
         stripe
+        ref="TABLE"
       >
         <el-table-column
           prop="orgId"
@@ -209,14 +210,18 @@ export default {
       str += d.getDate() + " ";
       let data = {
         orgId: getStorage("orgId"),
+        tenantName: getTenantName(),
+        reportType: "0",
+        personnelType: "0",
       };
-
       this.download(
-        "system/organizational/export",
-        {},
-        `客户列表${str}.xlsx`
+        "/testtask/summaryReport/export",
+        {
+          ...data,
+        },
+        `负责人周报${str}.xlsx`
       ).then((res) => {
-        console.log("成功");
+        this.$refs.TABLE.clearSelection();
       });
     },
     getList() {
