@@ -287,7 +287,7 @@ function submitForm() {
 /** 删除按钮操作 */
 function handleDelete(row) {
   const dictIds = row.dictId || ids.value;
-  proxy.$modal.confirm('是否确认删除字典编号为"' + dictIds + '"的数据项？').then(function() {
+  proxy.$modal.confirm('是否确认删除字典编号为"' + dictIds + '"的数据项？（可能该字典值已产生数据，尽量不要删除，改为停用）').then(function() {
     return delType(dictIds);
   }).then(() => {
     getList();

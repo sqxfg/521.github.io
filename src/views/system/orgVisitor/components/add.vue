@@ -292,6 +292,7 @@ export default {
 	  this.$refs.cascader.togglePopperVisible(false) 
     },
     openDrawer() {
+      this.specification = getStorage("specification");
       this.isRead = false;
       this.showJoin = false;
       if (this.type == 0) {

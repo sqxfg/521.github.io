@@ -338,7 +338,7 @@ function submitForm() {
 /** 删除按钮操作 */
 function handleDelete(row) {
   const dictCodes = row.dictCode || ids.value;
-  proxy.$modal.confirm('是否确认删除字典编码为"' + dictCodes + '"的数据项？').then(function() {
+  proxy.$modal.confirm('是否确认删除字典编码为"' + dictCodes + '"的数据项？（可能该字典值已产生数据，尽量不要删除，改为停用）').then(function() {
     return delData(dictCodes);
   }).then(() => {
     getList();
