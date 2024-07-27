@@ -23,6 +23,7 @@
 			   :on-progress="handleFileUploadProgress"
 			   :on-success="handleFileSuccess"
 			   :auto-upload="false"
+         :limit="1"
 			  >
 			  <el-button class="btnItem" plain type="primary">选择文件</el-button>
         <div class="el-upload__tip">

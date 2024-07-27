@@ -40,8 +40,8 @@
 		<div v-else-if="active==2" class="div_content">
 			<div class="_content_ divStyle">
 				<div>系统已帮您筛选出{{valNum}}条数据。</div>
-				<div v-if="this.valNum > 0">批量导入模板已生成，请先下载导入模板</div>
-				<div style="margin: 10px 0;" v-if="this.valNum > 0">
+				<div>批量导入模板已生成，请先下载导入模板</div>
+				<div style="margin: 10px 0;">
 					<el-button type="primary" link @click="downTemplate('0')">点击下载导入模板</el-button>
 				</div>
 				<div style="margin: 15px 0; font-weight: 600;font-size: 20px;">温馨提示</div>
