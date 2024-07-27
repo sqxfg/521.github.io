@@ -753,7 +753,7 @@ if (p.factorData[0]) {
 		border-radius: 10px;
 		border: 1px dashed #fff;
 		padding: 0;
-		margin: 7vw  0;
+		margin: 5vw  0;
 	}
 
 	.border {

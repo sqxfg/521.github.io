@@ -433,7 +433,7 @@
       }
       .titles{
       border: 1px dashed #fff;
-      margin: 7vw  0;
+      margin: 5vw  0;
       width: 583px;
       padding: 13px;
     }
