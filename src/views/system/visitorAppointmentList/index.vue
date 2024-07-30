@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-06-15 09:04:41
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-07-24 08:43:09
+ * @LastEditTime: 2024-07-30 09:54:24
  * @FilePath: \daotu-cloud-vue3\src\views\system\visitorAppointmentList\index.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -49,7 +49,6 @@
                 <div class="msg">
                     <!-- 头像 -->
                     <image :src="consultMsg.imageAvatar" class="headImg"></image>
-                    <!-- <div class="headImg"></div> -->
                     <!-- 右侧信息 -->
                     <div class="msgRight">
                         <div class="msgLine1">
