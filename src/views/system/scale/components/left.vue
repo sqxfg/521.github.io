@@ -13,7 +13,7 @@
 		</el-form>
 
 		<el-row :gutter="10" class="mb8">
-			<el-col :span="1.5">
+			<el-col :span="1.5" v-hasPermi="['system:scale:add']">
 				<el-button type="primary" plain @click="handleAdd">添加量表</el-button>
 			</el-col>
 			<el-col :span="1.5">
