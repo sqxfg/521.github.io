@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-06-15 09:04:41
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-07-30 09:55:09
+ * @LastEditTime: 2024-07-30 10:02:06
  * @FilePath: \daotu-cloud-vue3\src\views\system\visitorAppointmentList\index.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -46,7 +46,6 @@
 import { onMounted, ref } from 'vue'
 import { unitList,handleUnits } from '@/api/system/consultUnit.js'
 const {proxy} =getCurrentInstance()
-// 分页总数
 const total = ref(0)
 // loading
 const loading = ref(false)

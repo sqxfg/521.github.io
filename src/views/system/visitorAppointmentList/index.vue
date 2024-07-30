@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-06-15 09:04:41
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-07-30 09:54:24
+ * @LastEditTime: 2024-07-30 10:02:18
  * @FilePath: \daotu-cloud-vue3\src\views\system\visitorAppointmentList\index.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -132,7 +132,6 @@
                         </el-form-item>
                     </el-form>
                 </div>
-                <!-- 按钮 -->
                 <div class="btnGroup">
                     <el-button type="primary" v-if="isDisabled" @click="back">返回</el-button>
                     <div v-else>
