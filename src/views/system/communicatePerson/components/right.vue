@@ -28,7 +28,7 @@
 			</el-form-item>
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
-			<el-col :span="1.5">
+			<el-col :span="1.5"  v-hasPermi="['testtask:commissioner:list']">
 				<el-button class="_btn" plain type="primary" @click="goList('')">心理委员列表</el-button>
 			</el-col>
       <el-col :span="1.5">

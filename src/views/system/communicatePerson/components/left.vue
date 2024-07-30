@@ -28,7 +28,7 @@
 			</el-form-item>
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
-			<el-col :span="1.5">
+			<el-col :span="1.5" v-hasPermi="['system:communicatePerson:addTalk']">
 				<!-- v-hasPermi="['system:communicatePerson:addTalk']" -->
 				<el-button class="_btn" plain type="primary" @click="AddTalk('')">添加谈话记录</el-button>
 			</el-col>

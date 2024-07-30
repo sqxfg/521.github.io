@@ -28,7 +28,7 @@
 			</el-form-item>
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
-			<el-col :span="1.5">
+			<el-col :span="1.5" v-hasPermi="['system:evaluationRecord:add']">
 				<el-button class="" type="primary" plain @click="addRecord('','0')">添加评价记录</el-button>
 			</el-col>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>

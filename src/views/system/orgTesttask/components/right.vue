@@ -37,7 +37,7 @@
 			</el-form-item>
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
-			<el-col :span="1.5">
+			<el-col :span="1.5" v-hasPermi="['testtask:testtask:add']">
 				<el-button class="_btn" plain type="primary" @click="addUser('')">创建测评数据</el-button>
 			</el-col>
 			<el-col :span="1.5">
