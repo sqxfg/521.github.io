@@ -2,7 +2,7 @@
  * @Author: yumengxu 2324311264@qq.com
  * @Date: 2024-06-15 09:04:41
  * @LastEditors: yumengxu 2324311264@qq.com
- * @LastEditTime: 2024-06-25 16:28:07
+ * @LastEditTime: 2024-07-30 09:55:09
  * @FilePath: \daotu-cloud-vue3\src\views\system\visitorAppointmentList\index.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -10,7 +10,6 @@
     <div class="app-container">
         <div class="topLine">
             <div class="one">
-                <!-- <el-input placeholder="请选择处理状态" class="phoneInput"></el-input> -->
                 <el-select v-model="status" placeholder="请选择处理状态" class="phoneInput">
                     <el-option label="未处理" value="0"></el-option>
                     <el-option label="已处理" value="1"></el-option>
