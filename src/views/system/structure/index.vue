@@ -11,6 +11,12 @@
 						v-for="(item,index) of architectureList" :key="index" />
 				</el-select>
 			</el-form-item>
+      <el-form-item prop="status">
+        <el-select placeholder="请选择状态" v-model="queryParams.status"  style="width: 120px;">
+          <el-option label="正常" value="0" />
+          <el-option label="已毕业" value="2" />
+        </el-select>
+      </el-form-item>
 			<el-form-item>
 				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
 				<el-button icon="refresh" @click="reset">重置</el-button>
@@ -45,8 +51,7 @@
 				</el-table-column>
         <el-table-column prop="status" label="状态" show-overflow-tooltip >
           <template #default="scope">
-            <div v-if="scope.row.status==0">启用</div>
-            <div v-if="scope.row.status==1">停用</div>
+            <div v-if="scope.row.status==0">正常</div>
             <div v-if="scope.row.status==2">已毕业</div>
           </template>
         </el-table-column>
@@ -58,7 +63,7 @@
                   {{scope.row.headUserName}}
             </div>
             <div v-if="scope.row.level != '0' && scope.row.status==='0' && scope.row.headUser == null ">
-              <el-button size="small" type="danger" link @click="add(scope.row,'1')" v-hasPermi="['system:structure:add']">请设置负责人</el-button>
+              <el-button size="small" type="warning" link @click="add(scope.row,'1')" v-hasPermi="['system:structure:add']">请设置负责人</el-button>
             </div>
 					</template>
 				</el-table-column>
@@ -196,6 +201,10 @@ import {
 				this.loading = true
         this.orgNature = getStorage("orgNature")
 				this.queryParams.orgId = getStorage("orgId")
+        if ('02' === getStorage("userType")) {
+          this.queryParams.userId = getStorage("userId");
+          this.queryParams.roleId = getStorage("roleId");
+        }
 				getStructure(this.queryParams).then(res => {
 					this.tableData = res.data
 					setTimeout(() => {

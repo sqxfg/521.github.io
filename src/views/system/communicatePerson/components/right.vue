@@ -29,11 +29,11 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5">
-				<el-button class="_btn" plain type="warning" @click="exportTalk('')">导出谈话记录</el-button>
-			</el-col>
-			<el-col :span="1.5">
 				<el-button class="_btn" plain type="primary" @click="goList('')">心理委员列表</el-button>
 			</el-col>
+      <el-col :span="1.5">
+        <el-button class="_btn" plain type="warning" @click="exportTalk('')">导出心理委员谈话记录</el-button>
+      </el-col>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
@@ -84,7 +84,7 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :detailRow="detailRow">
+		<checkDetail :checkDetail="checkDetail" ref="checkDetail"  type="1" :detailRow="detailRow">
 		</checkDetail>
 		<!-- 上报 -->
 		<el-dialog class="custom-dialog-modal" v-model="showDialog" width="45%" @closed="beforeClose"
@@ -222,7 +222,7 @@
 				}
 				this.download("/testtask/communicate/export", {
 					...data
-				}, `谈心谈话${str}.xlsx`).then(res => {
+				}, `心理委员谈心谈话${str}.xlsx`).then(res => {
 					this.$refs.TABLE.clearSelection();
 				})
 			},
@@ -247,7 +247,7 @@
 					this.formVal.mentalityWarn =item.mentalityWarn
 					this.formVal.tenantName = getTenantName()
 					this.formVal.visId = item.visId
-					
+					this.formVal.personnelType = item.personnelType
 					editCommunicate(this.formVal).then(res => {
 						this.$message({
 							message: '上报成功',

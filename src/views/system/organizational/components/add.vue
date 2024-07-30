@@ -329,17 +329,18 @@ export default {
             trigger: "change",
           },
         ],
-        specification: [{
-          required: true,
-          validator: validateSelectRegular,
-          trigger: 'blur',
-          regName: "生成规则"
-        }],
+        // specification: [{
+        //   required: true,
+        //   validator: validateSelectRegular,
+        //   trigger: 'blur',
+        //   regName: "生成规则"
+        // }],
         namePrefix: [{
           required: true,
           validator: validateNamePrefix,
           trigger: 'blur',
-          regName: "账号前缀"
+          regName: "账号前缀",
+          oldNamePrefix: ""
         }],
         educational: [
           {
@@ -591,6 +592,11 @@ export default {
           this.formVal.ParentId = val.parentId;
           this.isDisabled = true;
           this.isDisabled2 = true;
+          if (this.formVal.namePrefix) {
+            this.rules.namePrefix[0].oldNamePrefix = this.formVal.namePrefix;
+          } else {
+            this.rules.namePrefix[0].oldNamePrefix = "";
+          }
         } else if (val && this.type == "2") {
           // 添加下级时，当前单位是最低层级的上一级，添加页面不显示是否开启附属单位
           if (this.subordinateLevel > 0 && val.level > (this.subordinateLevel - 2)) {

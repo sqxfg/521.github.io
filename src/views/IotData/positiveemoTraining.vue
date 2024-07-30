@@ -42,6 +42,7 @@ console.log(userStore.organInfo.orgId)
 
 const handleChildEvent=(item)=>{
     item.sourceType='3'
+    item.orgId=userStore.organInfo.orgId
     testReportPage(item).then(res=>{
         if(res.code==200){
             data.dataList.addform=res.data.records

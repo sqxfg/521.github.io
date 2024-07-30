@@ -1,34 +1,27 @@
 <template>
 	<el-dialog v-model="isShow" title="人员选择" width="50%" @closed="beforeClose" @open="beforeOpen">
-
+		<div class="right_header">
+			已选 : 您已选择<span v-if="taskType=='1'">{{checkboxListOrg.length}}个组织;</span>
+			{{checkboxListPerson.length}}个人员;
+			<el-icon @click="closeBtn">
+				<Close />
+			</el-icon>
+		</div>
 		<div class="orgVisitor">
 			<div class="left">
 				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	">
-					<el-tab-pane label="按组织选择" name="left" v-if="taskType==1">
+					<el-tab-pane label="按组织选择" name="left" v-if="taskType=='1'">
 						<el-input v-model="queryParams.strName" placeholder="请输入组织名称" @input="searchVal('0')" clearable
-							style="width: 95%;" />
-						<el-breadcrumb separator-icon="ArrowRight">
-							<el-breadcrumb-item v-for="(p,index) of breadList" @click="clickBreadcrumb(p,index)">
-								<div style="100px">
-									{{p.label}}
-								</div>
-							</el-breadcrumb-item>
-						</el-breadcrumb>
+							style="width: 100%;" />
 						<div class="_personListLeft">
-							<el-tree :data="orgList" show-checkbox node-key="id" :props="defaultProps"
-								@node-click="textClick" @check-change="checkBoxClick" ref="tree"
-								:default-checked-keys="keysArr">
-								<template #default="{ node, data }">
-									<el-button size="default" type="primary" link>{{ node.label }}
-									</el-button>
-								</template>
-							</el-tree>
+							<el-tree :data="orgList" show-checkbox node-key="strId" :props="defaultProps"
+								:default-checked-keys="keysArr" @check-change="checkBoxClick" @check="checkBox"
+								ref="tree" />
 						</div>
 					</el-tab-pane>
 					<el-tab-pane label="按人员选择" name="right">
 						<el-input v-model="queryParams.visitorName" placeholder="搜索" clearable @input="searchVal('1')"
-							style="width: 95%;" />
-
+							style="width: 100%;" />
 						<div class="_personList" v-if="taskType==0">
 							<el-radio-group v-model="queryParams.resource" class="_checkBox" style="align-items: normal"
 								@input="changeInputGroup">
@@ -46,33 +39,7 @@
 					</el-tab-pane>
 				</el-tabs>
 			</div>
-			<div class="right">
-				<div class="right_header">
-					已选 : 您已选择<span v-if="taskType==1"><span
-							v-if="checkboxListOrg.length>0">{{checkboxListOrg.length}}个部门;</span><span
-							v-if="checkboxListPerson.length>0">{{checkboxListPerson.length}}个员工</span></span>
 
-					<el-icon @click="closeBtn">
-						<Close />
-					</el-icon>
-					<!-- <span style="margin-left: 65px;">共计{{checkboxListPerson.length}}人</span> -->
-				</div>
-				<div class="_personList">
-					<div v-for="p of checkboxListOrg" class="rightCheckedVal">
-						<el-radio v-model="radioCss" label="1">{{p.label}}</el-radio>
-						<el-icon @click="delectPerson(p.id,0)">
-							<CloseBold />
-						</el-icon>
-					</div>
-					<div v-for="p of checkboxListPerson" class="rightCheckedVal">
-						<el-radio v-model="radioCss" label="1">{{p.label}}</el-radio>
-						<el-icon @click="delectPerson(p.id,1)">
-							<CloseBold />
-						</el-icon>
-					</div>
-				</div>
-
-			</div>
 		</div>
 		<template #footer>
 			<span class="dialog-footer">
@@ -89,45 +56,37 @@
 		getOrgVisitor,
 	} from "@/api/system/orgVisitor";
 	import {
-		getStorage
-	} from "@/utils/auth"
-	import {
-		getLevelList,
+		getStructureVisitorList,
 	} from "@/api/system/orgTesttask";
+	import {
+		getStorage
+	} from "@/utils/auth";
 	export default {
 		data() {
 			return {
-				orgName: "",
 				defaultProps: {
 					children: 'children',
-					label: 'label',
+					label: 'strName',
 				},
 				keysArr: [],
 				orgList: [],
-				breadList: [{
-					id: "",
-					label: "全部"
-				}],
 				radioCss: "1",
 				checkList: [], //人员选择
 				checkboxListPerson: [], //右侧展示拦
 				checkboxListOrg: [],
-				checkboxList: [],
 				activeName: "left",
 				isShow: false,
-				num: 0,
 				queryParams: {
 					resource: "",
 					pageNum: 1,
-					pageSize: 300,
+					pageSize: 10000,
 					strName: "",
-					strId: "",
 					visitorName: ""
 				},
 				tableData: [],
 			}
 		},
-		props: ["checkVisitor", "taskType", "strIds", "visitorIds"],
+		props: ["checkVisitor", "taskType"],
 		methods: {
 			changeInputGroup(e) {
 				let personLable = []
@@ -141,86 +100,88 @@
 			tab_click(e) {
 				this.checkboxListOrg = []
 				this.checkboxListPerson = []
-				this.getLevelList("", "0")
+				if (this.taskType == '1') {
+					this.$refs.tree.setCheckedNodes([])
+				}
 				this.checkList = []
-				this.breadList= [{
-					id: "",
-					label: "全部"
-				}]
-				this.keysArr=[]
 			},
 			beforeOpen() {
-				if (this.taskType == 0) {
+				if (this.taskType == '1') {
+					this.$refs.tree.setCheckedNodes([])
+				} else {
 					this.activeName = "right"
-				} else {
-					this.activeName = "left"
+
 				}
-				this.keysArr = []
+				this.getList()
+				this.getOrgList()
 			},
-			textClick(e) {
-				if (!e.isEnd && !e.isDisabled) {
-					let level = parseInt(parseInt(e.level) + 1)
-					this.getLevelList(e.id, level)
-					let data = {
-						id: e.id,
-						label: e.label,
-						level: level
-					}
-					// this.$refs.tree.setCheckedNodes([])
-					this.breadList.push(data)
-				} else {
-					return false
-				}
-				
-			},
-			checkBoxClick(e, isCheck) {
-				if (isCheck) {
-					e.isDisabled = true
-					if (e.isEnd) {
+
+			checkBox(e, info) {
+				if (e.remark == '1') {
+					if (!this.checkboxListPerson.find(item => item.strId === e.strId)) {
 						this.checkboxListPerson.push(e)
-					} else {
+					}
+				} else { //组织
+					if (!this.checkboxListOrg.find(item => item.strId === e.strId)) {
 						this.checkboxListOrg.push(e)
 					}
-					this.keysArr.push(e.id)
-				} else {
-					e.isDisabled = false
-					this.checkboxListOrg.forEach((item, index) => {
-						if (item.id == e.id) {
-							this.checkboxListOrg.splice(index, 1)
-							this.keysArr.splice(index, 1)
-						}
-
-					})
 				}
+				if (this.keysArr.indexOf(e.strId) == -1) {
+					this.keysArr.push(e.strId)
+				}
+			},
+			checkBoxClick(e, isCheck) {
+				if (!isCheck) {
+					this.keysArr.forEach((ITEM, INDEX) => {
+						if (ITEM == e.strId) {
+							this.keysArr.splice(INDEX, 1)
+						}
+					})
+					if (e.remark == '1') {
+						this.checkboxListPerson.forEach((item, index) => {
+							if (item.strId == e.strId) {
+								this.checkboxListPerson.splice(index, 1)
+							}
+						})
+					} else { //组织
+						setTimeout(res => {
+							this.checkboxListOrg.forEach((item, index) => {
+								if (item.strId == e.strId) {
+									this.checkboxListOrg.splice(index, 1)
+
+								}
+							})
+						}, 200)
+					}
+
+				}
+
 			},
 			searchVal(type) {
 				if (type == 0) {
-					if (this.queryParams.strName) {
-						this.getLevelList("", "", type)
-					} else {
-						this.getLevelList("", "0", type)
-					}
+					this.getOrgList()
 				} else {
 					this.getList()
 				}
 			},
 			delectPerson(id, type) {
-				if (type == 0) {
-					this.checkboxListOrg.forEach((item, index) => {
-						if (item.id == id) {
-							this.checkboxListOrg.splice(index, 1)
-							this.keysArr.splice(index, 1)
-						}
-					})
-					this.$refs.tree.setCheckedKeys(this.keysArr)
-				} else {
-					this.checkboxListPerson.forEach((item, index) => {
-						if (item.id == id) {
-							this.checkboxListPerson.splice(index, 1)
-							this.checkList.splice(index, 1)
-						}
-					})
-				}
+				this.checkboxListOrg.forEach((item, index) => {
+					if (item.strId == id) {
+						this.checkboxListOrg.splice(index, 1)
+					}
+				})
+				this.checkboxListPerson.forEach((item, index) => {
+					if (item.strId == id) {
+						this.checkboxListPerson.splice(index, 1)
+					}
+				})
+				this.keysArr.forEach((item, index) => {
+					if (item == id) {
+						this.keysArr.splice(index, 1)
+					}
+				})
+				this.$refs.tree.setCheckedKeys(this.keysArr)
+
 			},
 			changeGroup(e) {
 				let personLable = []
@@ -238,9 +199,9 @@
 				this.queryParams.resource = ""
 				this.checkboxListOrg = []
 				this.checkboxListPerson = []
-				if (this.taskType == '1') {
+				if (this.activeName == 'left') {
 					this.$refs.tree.setCheckedNodes([])
-					this.checkList = []
+
 				}
 
 			},
@@ -262,93 +223,57 @@
 				let PersonArr = []
 				let OrgArr = []
 				let arr = []
-				this.checkboxListPerson.forEach(item => {
-					arr.push(item.label)
-					PersonArr.push(item.id)
-				})
+				console.log(this.checkboxListOrg, this.checkboxListPerson, this.keysArr, "this.checkboxListPerson");
 				this.checkboxListOrg.forEach(item => {
-					arr.push(item.label)
-					OrgArr.push(item.id)
+					arr.push(item.strName)
+					OrgArr.push(item.strId)
 				})
-				this.$parent.checkboxListPersonStr = arr
+				this.checkboxListPerson.forEach(item => {
+					if (this.activeName == 'left') {
+						arr.push(item.strName)
+						PersonArr.push(item.strId)
+					} else {
+						arr.push(item.label)
+						PersonArr.push(item.id)
+					}
 
+				})
+				// 父组件显示文本
+				this.$parent.checkboxListPersonStr = arr
+				// 选中人和组织的id集合
 				this.$parent.formVal.visitorIds = PersonArr
 				this.$parent.formVal.strIds = OrgArr
 				this.$parent.checkVisitor = false
 			},
-			clickBreadcrumb(item, index) {
-				let level = ""
-				if (index == 0) {
-					level = index
-				} else {
-					level = item.level
-				}
-				if (index != this.breadList.length - 1) {
-					this.getLevelList(item.id, level)
-					this.breadList.splice(index + 1, this.breadList.length - index - 1)
-				}
 
-			},
 			getList() {
-        this.queryParams.userId = getStorage("userId")
-				this.queryParams.orgId = getStorage("orgId")
-        this.queryParams.roleId = getStorage("roleId")
+				this.queryParams.orgId = getStorage("orgId");
+				this.queryParams.userId = getStorage("userId");
+				this.queryParams.roleId = getStorage("roleId");
 				getOrgVisitor(this.queryParams).then(res => {
 					this.tableData = res.rows
 				})
 			},
-			getVisitorList(strId) {
-        this.queryParams.userId = getStorage("userId")
-				this.queryParams.orgId = getStorage("orgId")
-        this.queryParams.roleId = getStorage("roleId")
-				this.queryParams.strId = strId
-				getOrgVisitor(this.queryParams).then(res => {
 
-					let arr = []
-					res.rows.forEach(item => {
-						let DATA = {
-							id: item.visitorId,
-							label: item.visitorName,
-							isEnd: true,
-						}
-						arr.push(DATA)
-					})
-					this.orgList = arr
-				})
-			},
-			getLevelList(strId, level, type) {
-
-				let data = {
-					"superiorsId": strId,
-					"level": level,
-					"strName": this.queryParams.strName,
-					orgId: getStorage("orgId")
+			getOrgList() {
+				var userId = null;
+				if ("02" === getStorage("userType")) {
+					userId = getStorage("userId");
 				}
-				getLevelList(data).then(res => {
-					let arr = []
-					res.data.forEach(item => {
-						let DATA = {
-							id: item.strId,
-							label: item.strName,
-							isDisabled: false,
-							level: item.level,
-						}
-						arr.push(DATA)
-
-					})
-					this.orgList = arr
-					console.log(this.orgList, "this.orgList");
-					// if (arr.length == 0 && !type) {
-					// 	//如果组织数组为空又不是搜索调用该方法
-					// 	this.getVisitorList(strId)
-					// }
+				let data = {
+					"orgId": getStorage("orgId"),
+					"roleId": getStorage("roleId"),
+					"userId": userId,
+					"strName": this.queryParams.strName
+				}
+				getStructureVisitorList(data).then(res => {
+					this.orgList = res.data
 				})
 			},
 			// ***************
 		},
 		mounted() {
-			this.getList()
-			this.getLevelList("", "0")
+
 		},
 		watch: {
 			checkVisitor(val) {
@@ -379,7 +304,7 @@
 	}
 
 	._personList {
-		height: 570px;
+		height: 520px;
 		overflow-y: auto;
 		padding: 20px;
 	}
@@ -392,7 +317,6 @@
 		height: 60px;
 		line-height: 60px;
 		padding: 0 10px;
-		border: 1px solid #dcdfe6;
 		display: flex;
 		align-items: center;
 	}
@@ -421,7 +345,7 @@
 	}
 
 	.left {
-		width: 55%;
+		width: 100%;
 		height: 100%;
 	}
 

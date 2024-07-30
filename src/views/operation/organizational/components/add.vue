@@ -107,7 +107,7 @@
           />
         </el-form-item>
         <div class="textStyle">
-          登录手机号用于登录平台系统，请确认后续细操作
+          登录手机号用于登录平台系统，请确认后谨慎操作
         </div>
         <el-form-item prop="userName" label="登录账号 : ">
           <el-input
@@ -118,7 +118,7 @@
           />
         </el-form-item>
         <div class="textStyle">
-          登录账号也可用于登录平台系统，请确认后续细操作
+          登录账号也可用于登录平台系统，请确认后谨慎操作
         </div>
         <el-form-item prop="nickName" label="账号归属人 : ">
           <el-input
@@ -497,6 +497,7 @@ export default {
             validator: validateNamePrefix,
             trigger: "blur",
             regName: "账号前缀",
+            oldNamePrefix: ""
           },
         ],
         userName: [

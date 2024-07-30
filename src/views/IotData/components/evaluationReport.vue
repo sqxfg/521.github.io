@@ -12,15 +12,19 @@
             </el-form-item>
             <el-form-item v-if="props.deviceType=='心脑协调放松仪'" >
                 <el-select placeholder="请选择量表" clearable v-model="queryParams.scaleId"  >
-                    <el-option v-for="item in  scaleList"  :key="item.value" :label="item.label" :value="item.value" />
+                    <el-option v-for="item in  xnscaleList"  :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
             </el-form-item>
-            <el-form-item  v-else>
+            <el-form-item  v-else-if="props.deviceType=='积极情绪训练系统'">
+            <el-select placeholder="请选择量表" clearable v-model="queryParams.scaleId"  >
+                    <el-option v-for="item in  jjscaleLists"  :key="item.value" :label="item.label" :value="item.value" />
+                </el-select>
+            </el-form-item>
+            <el-form-item v-else>
             <el-select placeholder="请选择量表" clearable v-model="queryParams.scaleId"  >
                     <el-option v-for="item in  scaleLists"  :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
             </el-form-item>
-            
             
             <el-form-item   label="检测时间/区间" >      
                 <el-date-picker v-model="data.time" clearable value-format="YYYY-MM-DD" type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
@@ -89,7 +93,24 @@ const props = defineProps({
         type: Function,
        },
 	});
-    const scaleList=[
+    const jjscaleLists=[
+    {
+        label:'心理承受能力测验',
+        value:'d88a65586f574d9f8d8a59833cee81c0',
+    }, 
+    {
+        label:'情绪紧张度测验',
+        value:'d88ca044f953477a8a2a97a76be4082a',
+    }, 
+    {
+        label:'阿森斯失眠量表',
+        value:'9d615b7587f0415a9a391db1809f201a',
+    }, 
+    {
+        label:'抑郁-焦虑-压力量表（dass-21）',
+        value:'8d55b4b993be4a1bad4a504b59e681c2',
+    } ]
+        const xnscaleList=[
     {
         label:'情绪-社交孤独问卷',
         value:'fe087576ddcd444ab0962a206f16b7e7',
@@ -128,7 +149,7 @@ const props = defineProps({
         label:'情绪稳定性测验',
         value:'0d5bd8c978cb481380114fbffb0d7e45',
     },    {
-        label:'阿森斯失眠量表（AIS）',
+        label:'阿森斯失眠量表',
         value:'9d615b7587f0415a9a391db1809f201a',
     },    {
         label:'症状自评量表（SCL-90成人版）',
@@ -140,12 +161,25 @@ const props = defineProps({
         label:'MBTI职业性格测试-90成人版）',
         value:'8e781fccf8f74eb6a2786cf6bfa16b91',
     },    {
-        label:'人际关系综合诊断量表（同学关系测试）',
+        label:'大学生人际关系综合诊断量表',
         value:'9dbeaf1bd24f435cab3d097d5cd7d1bb',
     },   {
         label:'舒尔特方格',
         value:'findScaleSubject09',
     },
+    {
+        label:'瑞文标准推理测验',
+        value:'0120fc7ee9c14f3c8c907296d1df92c2',
+    },
+    {
+        label:'心理承受能力测验',
+        value:'d88a65586f574d9f8d8a59833cee81c0',
+    },
+
+
+
+
+
     ]
 
     const data = reactive({
@@ -183,12 +217,12 @@ const total = ref(0);
 onMounted(()=>{
     if(userStore.userDetail.userType=='00'){
         data.queryParams.type='3'
-        data.queryParams.orgId=userStore.organInfo.orgId
+
     }else if(userStore.userDetail.userType=='02'){
         data.queryParams.type='2'
         data.queryParams.userId=userStore.userDetail.userId
     }
-  
+    data.queryParams.orgId=userStore.organInfo.orgId
 
     getLists()
     setTimeout(() => {

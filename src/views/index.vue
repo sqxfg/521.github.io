@@ -149,7 +149,6 @@
 			if (!this.adminStatus) {
 				let orgId = getStorage("orgId");
 				bindingDirective(orgId).then((response) => {
-					console.log(response.data.Bound, "response");
 					if (response.data.Bound == 1) {
 						this.open = true;
 					} else {
@@ -232,7 +231,9 @@
 			display: flex;
 			justify-content: space-between;
 
-			.task_left {}
+			.task_left {
+				color: #333;
+			}
 
 			.task_right {
 				color: #3794FE;
@@ -339,7 +340,7 @@
 				.home_text {
 					margin-top: 20px;
 					font-size: 14px;
-					color: rgba(0, 0, 0, 0.6);
+					color: #333;
 					text-align: center;
 				}
 
@@ -375,6 +376,7 @@
 							margin-top: 20px;
 							font-size: 20px;
 							font-weight: 500;
+							color: #333;
 						}
 					}
 				}

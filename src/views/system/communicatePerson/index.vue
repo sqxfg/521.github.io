@@ -1,10 +1,10 @@
 <template>
 	<div class="app-container" style="position: relative;">
 		<el-tabs v-model="activeName" >
-			<el-tab-pane label="谈心谈话" name="left" >
+			<el-tab-pane label="负责人谈心谈话" name="left" >
 				<left></left>
 			</el-tab-pane>
-			<el-tab-pane label="心理委员上报记录" name="right">
+			<el-tab-pane label="心理委员谈心谈话" name="right">
 				<right :activeName="activeName"></right>
 
 			</el-tab-pane>

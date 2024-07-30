@@ -99,6 +99,14 @@ export function getCommentsList(data) {
 		params: data
 	})
 }
+//评价审核
+export function checkComments(data) {
+	return request({
+		url: '/testtask/comments',
+		method: 'put',
+		data:data
+	})
+}
 //删除
 export function deleteComments(id) {
 	return request({

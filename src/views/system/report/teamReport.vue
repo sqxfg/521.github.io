@@ -766,7 +766,8 @@
 		height: 40px;
 		line-height: 40px;
 		text-align: center;
-		background: #FF919266;
+		background: rgba(55, 148, 254, 0.4);
+		color: rgba(55, 148, 254, 1);
 		margin-top: 20px;
 	}
 
@@ -880,11 +881,11 @@
 	.topIcon {
 		width: 150px;
 		height: 43px;
-		background: rgba(255, 145, 146, 0.4);
+		background: rgba(55, 148, 254, 0.4);
 		position: absolute;
 		top: 7px;
 		border-radius: 15px;
-		color: rgba(255, 0, 27, 1);
+		color: rgba(55, 148, 254, 1);
 		text-align: center;
 		line-height: 54px;
 		left: 50%;
@@ -917,7 +918,7 @@
 	}
 
 	:deep(.el-form-item__label) {
-		color: #fff !important;
+		color: #333 !important;
 		font-weight: 100;
 	}
 
@@ -930,7 +931,6 @@
 		height: 200px;
 		font-size: 14px;
 		border-radius: 10px;
-		border: 1px dashed #fff;
 		padding: 0;
 		margin-top: 10px;
 	}
@@ -945,7 +945,7 @@
 		background-image: url("@/assets/images/bgImage/reportBG.png");
 		background-size: 100% 100%;
 		padding: 20px;
-		color: #fff;
+		color: #333;
 		font-size: 20px;
 	}
 

@@ -12,27 +12,27 @@
             <div> <img src="@/assets/dataAnalysis/icon/peopleNum.png" alt=""></div>
             <div class="rightNum">
                 <div  class="name">预约总人数</div>
-                <div  class="eveNums">{{data.consultFrequency}} <span class="littles">个</span></div>
+                <div  class="eveNums">{{data.consultTotal}} <span class="littles">个</span></div>
             </div>
         </div>
         <div class="eveOne">
             <div> <img src="@/assets/dataAnalysis/icon/adminNum.png" alt=""></div>
             <div class="rightNum">
                 <div class="name">预约次数</div>
-                <div  class="eveNums">{{ data.consultTotal }} <span  class="littles">个</span></div>
+                <div  class="eveNums">{{ data.consultFrequency }} <span  class="littles">个</span></div>
             </div>
         </div>
         <div class="eveOne">
             <div> <img src="@/assets/dataAnalysis/icon/manNum.png" alt=""></div>
             <div class="rightNum">
-                <div  class="name">男性预约人数占比</div>
+                <div  class="name">男性预约次数占比</div>
                 <div  class="eveNums">{{data.manPro}} <span class="littles">%</span></div>
             </div>
         </div>
         <div class="eveOne">
             <div> <img src="@/assets/dataAnalysis/icon/womanNum.png" alt=""></div>
             <div class="rightNum">
-                <div class="name">女性预约人数占比</div>
+                <div class="name">女性预约次数占比</div>
                 <div  class="eveNums">{{ data.womanPro }} <span  class="littles">%</span></div>
             </div>
         </div>
@@ -93,7 +93,7 @@
                        <div class="bigTit">排班人员预约统计排名情况 </div>
                                 </div>
            <div class="littTit">
-           统计排班人员今年接待的预约人数情况；只统计接待数量排名前五的排班人员
+           统计排班人员今年接待的预约人次情况；只统计接待数量排名前五的排班人员
            </div>
 
       </div>
@@ -132,6 +132,8 @@ const data=reactive({
     adminList:[],//管理员列表
     sexList:[],
     manPro:0,
+    manPeopleNum:0,
+    womanPeopleNum:0,
     womanPro:0,
     yyList:{},//预约列表
     appointmentList:{},//    预约列表
@@ -202,9 +204,11 @@ const  setpeopleData=()=>{
     data.consultTotal=res.data.consultTotal
     data.manNumber=res.data.manNumber
     data.womanNumber=res.data.womanNumber
-    data.manPro=res.data.manNumber==0?0:res.data.consultFrequency/res.data.manNumber*100
-    data.womanPro=res.data.womanNumber==0?0:res.data.consultFrequency/res.data.womanNumber*100
-    data.sexList=[{name:'男',value:data.manNumber,itemStyle: {color: '#3794FE'}},{name:'女',value:data.womanNumber,itemStyle: {color: '#DE8CFE'}}]
+    data.manPeopleNum=res.data.manPeopleNum
+    data.womanPeopleNum=res.data.womanPeopleNum
+    data.manPro=res.data.manNumber==0?0:Number(res.data.manNumber/res.data.consultFrequency*100).toFixed(2)
+    data.womanPro=res.data.womanNumber==0?0:Number(res.data.womanNumber/res.data.consultFrequency*100).toFixed(2)
+    data.sexList=[{name:'男',value:data.manPeopleNum,itemStyle: {color: '#3794FE'}},{name:'女',value:data.womanPeopleNum,itemStyle: {color: '#DE8CFE'}}]
     console.log(data.sexList)
   })
   }

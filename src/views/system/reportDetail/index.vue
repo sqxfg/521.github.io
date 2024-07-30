@@ -190,13 +190,15 @@
 					<template #default="scope">
 
 						<div class="border_t spanRowView" v-for="(item,index) of scope.row.orgTaskReportList">
-							<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link @click="lookReport(scope.row,index)">
+							<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link
+								@click="lookReport(scope.row,index)">
 								报告详情
 							</el-button>
 						</div>
 						<div class="border_t spanRowView"
 							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
-							<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link disabled>
+							<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link
+								disabled>
 								报告详情
 							</el-button>
 						</div>
@@ -269,11 +271,11 @@
 					str += d.getFullYear() + "-"; //获取当前年份
 					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
 					str += d.getDate() + " ";
-				
+
 					let data = {
 						taskId: this.queryParams.taskId,
 					}
-				
+
 					this.download(
 						"testtask/testtask/exportTaskTester", {
 							...data
@@ -281,7 +283,7 @@
 					).then(res => {
 						console.log(res, "res");
 					})
-				}else 
+				} else
 				if (e == '2') {
 					let d = new Date();
 					let str = "";
@@ -339,7 +341,7 @@
 				this.showRepairTest = true
 			},
 			searchVal(e) {
-				if(e==""){
+				if (e == "") {
 					this.queryParams.strName = ""
 					this.queryParams.strId = ""
 				}
@@ -424,9 +426,11 @@
 					this.taskTesterListData = res.rows
 					this.total = res.total
 
-					console.log(this.$route.query.repairState, "this.$route.query.repairState");
-					if (this.taskTesterListData.length > 0 && this.taskTesterListData[0].orgTesttask.taskStatus ==
-						"4" && this.$route.query.repairState == '0') {
+					console.log(this.$route.query.repairState, this.taskTesterListData,
+						"this.$route.query.repairState");
+					if (this.taskTesterListData.length > 0 && (this.taskTesterListData[0].orgTesttask.taskStatus ==
+							"4" || this.taskTesterListData[0].orgTesttask.taskStatus ==
+							"2") && this.$route.query.repairState == '0') {
 						this.isDisabled = false
 					}
 					//无效人员数量
@@ -473,11 +477,12 @@
 </script>
 
 <style scoped>
-	:deep(.el-tree-node__label){
+	:deep(.el-tree-node__label) {
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
+
 	.spanRowView {
 		width: 100%;
 		white-space: nowrap;

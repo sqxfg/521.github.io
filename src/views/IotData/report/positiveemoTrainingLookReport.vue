@@ -936,7 +936,7 @@ const	newimgeOne=()=>{
 		height: 40px;
 		line-height: 40px;
 		text-align: center;
-		background: #FF919266;
+		background: rgba(175,212,255,0.4);
 		margin-top: 20px;
 	}
 
@@ -1004,7 +1004,7 @@ const	newimgeOne=()=>{
 
 	.factorTitle {
 		width: 100%;
-		background-color: #FF919266;
+		background-color: rgba(175,212,255,0.4);
 		border-radius: 30px;
 		color: #fff;
 		height: 30px;
@@ -1039,7 +1039,7 @@ const	newimgeOne=()=>{
 	}
 	.titles{
 	border: 1px dashed #fff;
-	margin-top: 10px;
+	margin: 5vw  0;
 	width: 583px;
 	padding: 13px;
   border-radius: 5px;
@@ -1055,11 +1055,11 @@ const	newimgeOne=()=>{
 	.topIcon {
 		width: 150px;
 		height: 43px;
-		background: rgba(255, 145, 146, 0.4);
+		background: rgba(175,212,255,0.4);
 		position: absolute;
 		top: 7px;
 		border-radius: 15px;
-		color: rgba(255, 0, 27, 1);
+		color: #3794FE;
 		text-align: center;
 		line-height: 54px;
 		left: 50%;
@@ -1114,7 +1114,7 @@ const	newimgeOne=()=>{
 		background-image: url("@/assets/images/bgImage/reportBG.png");
 		background-size: 100% 100%;
 		padding: 20px;
-		color: #fff;
+		color: #333;
 		font-size: 20px;
 	}
 
