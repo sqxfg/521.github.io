@@ -60,29 +60,33 @@
       >
         <el-table-column
           prop="orgId"
-          label="设备名称"
+          label="写信人姓名"
           width="300"
           show-overflow-tooltip
         />
         <el-table-column
           prop="orgName"
-          label="随机账号"
+          label="账号"
           width="200"
           show-overflow-tooltip
         />
         <el-table-column prop="userName" label="内容" show-overflow-tooltip />
-        <el-table-column prop="nickName" label="联系人" show-overflow-tooltip />
+        <el-table-column
+          prop="nickName"
+          label="写信时间"
+          show-overflow-tooltip
+        />
         <el-table-column
           prop="phonenumber"
-          label="添加时间"
+          label="是否回复"
           show-overflow-tooltip
         />
         <el-table-column
           prop="contractPeriod"
-          label="是否回复"
+          label="是否登录"
           show-overflow-tooltip
         />
-        <el-table-column prop="status" label="学生授权" show-overflow-tooltip>
+        <el-table-column prop="status" label="是否公开" show-overflow-tooltip>
           <template #default="scope">
             <div v-if="scope.row.status == 0">启用</div>
             <div v-else>停用</div>
@@ -90,7 +94,7 @@
         </el-table-column>
         <el-table-column
           prop="createTime"
-          label="是否公开"
+          label="信件来源"
           show-overflow-tooltip
         />
         <el-table-column label="操作" width="300">
