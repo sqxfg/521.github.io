@@ -253,42 +253,45 @@
 		// 切换角色，默认目标机构的第一个角色
 		roleIds.value = item.roles[0].roleId;
 		setStorage("roleId", item.roles[0].roleId);
-		let dataObj = {
-			currentRole: item.roles[0].roleId
-		}
-		changeToken(dataObj).then(res => {
-			setToken(res.data.access_token);
-			let data = {
-				orgId: item.orgId,
-				roleId: item.roles[0].roleId
-			}
-			setUpdateTime(data).then(res => {
-				back();
-				window.location.reload();
-				proxy.$modal.msgSuccess("机构切换成功。");
-			})
-		})
+
+    let data = {
+      orgId: item.orgId,
+      roleId: item.roles[0].roleId
+    }
+    // 更新登录时间
+    setUpdateTime(data).then(res => {
+      let dataObj = {
+        currentRole: item.roles[0].roleId
+      }
+      changeToken(dataObj).then(res => {
+        setToken(res.data.access_token);
+
+        back();
+        window.location.reload();
+        proxy.$modal.msgSuccess("机构切换成功。");
+      })
+    })
 	}
 
 	function changeRole(value, item) {
 		roleIds.value = value;
-		let data = {
-			currentRole: value
-		}
-		changeToken(data).then(res => {
-			setStorage("roleId", value);
-			setToken(res.data.access_token);
+    let data2 = {
+      orgId: getStorage("orgId"),
+      roleId: value
+    }
+    setUpdateTime(data2).then(res => {
+      let data = {
+        currentRole: value
+      }
+      changeToken(data).then(res => {
+        setStorage("roleId", value);
+        setToken(res.data.access_token);
 
-			let data2 = {
-				orgId: getStorage("orgId"),
-				roleId: value
-			}
-			setUpdateTime(data2).then(res => {
-				back();
-				window.location.reload();
-				proxy.$modal.msgSuccess("角色切换成功。");
-			})
-		})
+        back();
+        window.location.reload();
+        proxy.$modal.msgSuccess("角色切换成功。");
+      })
+    })
 	}
 </script>
 <style>

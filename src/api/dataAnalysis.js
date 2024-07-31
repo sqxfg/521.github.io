@@ -301,6 +301,16 @@ export function selectLargeScreenMapList() {
 	})
 }
 
+// 数据大屏   物联设备
+
+export function selectLargeScreenEquipment(code) {
+	return request({
+		url: '/dataanalysis/largeScreen/selectLargeScreenEquipment/'+code,
+		method: 'get',
+	})
+}
+
+
 
 
 
