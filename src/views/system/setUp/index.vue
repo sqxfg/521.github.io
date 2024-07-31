@@ -96,9 +96,9 @@
 					let typeNameList = res.rows
 					let arr = []
 					typeNameList.forEach(item => {
-						if(item.increaseType=='1'){
+						// if(item.increaseType=='1'){
 							arr.push(item.typeName)
-						}
+						// }
 					})
 					this.typeNameArr = arr
 				})

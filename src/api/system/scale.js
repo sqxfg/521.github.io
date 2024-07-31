@@ -118,7 +118,7 @@ export function bindScaleSubmit(data){
 //自主量表显示隐藏
 export function selfScaleUpdate(data){
 	return request({
-		url:'/system/scale//selfScaleUpdate',
+		url:'/system/scale/selfScaleUpdate',
 		method:'post',
 		data:data
 	})
