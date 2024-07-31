@@ -1,10 +1,18 @@
 <template>
-	<el-dialog class="custom-dialog-modal" v-model="isShow" :title="dialogData.dialogTitle" width="30%" @closed="beforeClose">
+	<el-dialog class="custom-dialog-modal" v-model="isShow" :title="dialogData.dialogTitle" width="30%"
+		@closed="beforeClose">
 		<span>{{dialogData.dialogContent}}</span>
 		<template #footer>
-			<span class="dialog-footer">
-				<el-button v-if="!dialogData.hiddenCancel" @click="beforeClose"    >取消</el-button>
-				<el-button type="primary" @click="submit"     >
+			<el-form  class="_addInputs" :model="formVal" ref="formVal" v-if="dialogData.isPas"
+				:rules="rules">
+				<el-form-item prop="password" label="新密码 : " required>
+					<el-input class="_input" v-model="formVal.password" placeholder="请输入密码" type="password"
+						show-password />
+				</el-form-item>
+			</el-form>
+			<span class="">
+				<el-button v-if="!dialogData.hiddenCancel" type="primary" @click="beforeClose">取消</el-button>
+				<el-button type="primary" @click="submit">
 					{{dialogData.btnContent}}
 				</el-button>
 			</span>
@@ -21,7 +29,18 @@
 	export default {
 		data() {
 			return {
-				isShow: false
+				isShow: false,
+				formVal: {
+					password: "XLjk@2024!"
+				},
+				rules: {
+					password: [{
+						required: true,
+						message: "新密码不能为空",
+						trigger: "blur"
+					}],
+				}
+		
 			}
 		},
 		props: ["dialogData", "dialogVisible"],
@@ -59,19 +78,23 @@
 						}
 					})
 				}else if(this.dialogData.isChange){
-					
-					let data = {
-						userId: this.dialogData.userId,
-						password: this.dialogData.pasWord.substring(this.dialogData.pasWord.length-6)
-					}
-					resetPwd(data).then(res => {
-						if (res.code == "200") {
-							this.$message({
-								message: `${this.dialogData.btnContent}成功`,
-								type: 'success'
-							});
-							this.$parent.dialogVisible = false
-							this.$parent.getList()
+					this.$refs['formVal'].validate((val) => {
+						if (val) {
+							//重置密码
+							let data = {
+								userId: this.dialogData.userId,
+								password: this.formVal.password
+							}
+							resetPwd(data).then(res => {
+								if (res.code == "200") {
+									this.$message({
+										message: `${this.dialogData.btnContent}成功`,
+										type: 'success'
+									});
+									this.$parent.dialogVisible = false
+									this.$parent.getList()
+								}
+							})
 						}
 					})
 				}
