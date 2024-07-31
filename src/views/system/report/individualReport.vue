@@ -50,7 +50,7 @@
 								效度判定:{{ item.validity }}
 							</div>
 
-							<div v-else>效度判定:无效度判定</div>
+							<div v-else>效度判定:无效</div>
 						</div>
 						<div class="_display_row" v-if="item.iswarning == '0'">
 							<div v-for="degreeItem of degree" class="everyOne">

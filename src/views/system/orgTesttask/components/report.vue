@@ -177,7 +177,7 @@
 				return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 			},
 			getOptions(dataVal) {
-				
+				console.log(dataVal,"dataVal");
 				let options = {
 					title: {
 						text: '正态分布值'
@@ -383,7 +383,8 @@
 		height: 40px;
 		line-height: 40px;
 		text-align: center;
-		background: #FF919266;
+		color: #4d4b4b;
+		background: #afd4ff;
 		margin-top: 20px;
 	}
 
@@ -451,7 +452,7 @@
 
 	.factorTitle {
 		width: 100%;
-		background-color: #FF919266;
+		background-color: #afd4ff;
 		border-radius: 30px;
 		color: #fff;
 		height: 30px;
@@ -498,11 +499,11 @@
 	.topIcon {
 		width: 150px;
 		height: 43px;
-		background: rgba(255, 145, 146, 0.4);
+		background: #afd4ff;
 		position: absolute;
 		top: 7px;
 		border-radius: 15px;
-		color: rgba(255, 0, 27, 1);
+		color: #3794fe;
 		text-align: center;
 		line-height: 54px;
 		left: 50%;
@@ -530,10 +531,7 @@
 		margin-bottom: 0px !important;
 	}
 
-	:deep(.el-form-item__label) {
-		color: #fff !important;
-		font-weight: 100;
-	}
+
 
 	._form {
 		flex-wrap: wrap;
@@ -543,7 +541,6 @@
 		width: 585px;
 		font-size: 14px;
 		border-radius: 10px;
-		border: 1px dashed #fff;
 		padding: 20px 10px;
 		margin-top: 10px;
 	}
@@ -558,7 +555,7 @@
 		background-image: url("@/assets/images/bgImage/reportBG.png");
 		background-size: 100% 100%;
 		padding: 20px;
-		color: #fff;
+		color: #000;
 		font-size: 20px;
 	}
 
