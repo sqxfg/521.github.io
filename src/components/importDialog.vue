@@ -115,6 +115,11 @@ const handleFileUploadProgress = (event, file, fileList) => {
   // 更新进度条
   progress.value = (event.loaded / event.total) * 100;
   upload.value.isUploading = true;
+  proxy.$alert(
+          "<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>请不要切换到别的页面，等待导入完成。</div>",
+          "导入中",
+          { dangerouslyUseHTMLString: true }
+      )
 };
 /** 文件上传成功处理 */
 const handleFileSuccess = (response, file, fileList) => {
