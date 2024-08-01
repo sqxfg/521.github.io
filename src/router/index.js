@@ -53,6 +53,12 @@ export const constantRoutes = [
     hidden: true
   },
   {
+    path: '/BigScreen',   //数据大屏
+  
+    component: () => import('@/views/BigScreen/index'),
+    hidden: true
+  },
+  {
     path: '/401',
     component: () => import('@/views/error/401'),
     hidden: true

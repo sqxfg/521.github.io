@@ -7,17 +7,20 @@
           <div class="scaleTitle">{{ dataDetail.nickName }} 的检测报告</div>
           <div class="titles">
             <div class="scaleTit">
-              <span v-if="dataDetail.sex == 0">性别：男</span>
-              <span v-else>性别：女</span>
-              <span>宣泄主题：高</span>
+              <div class="w40" v-if="dataDetail.sex == 0">性别：男</div>
+              <div  class="w40" v-else>性别：女</div>
+              <div>宣泄主题：高</div>
             </div>
             <div class="scaleTit">
-              <span >宣泄时长：{{ dataDetail.duration }}</span>
-              <span>宣泄时间：{{ dataDetail.datetime }}</span>
+      
+              <div class="w40">宣泄最大值：{{ dataDetail.valueMax }}</div>
+              <div  >宣泄时间：{{ dataDetail.datetime }}</div>
+
             </div>
             <div class="scaleTit">
-                <span>宣泄最大值：{{ dataDetail.valueMax }}</span>
-              <span>检测项目名称：{{ dataDetail.type }}</span>
+       
+              <div  class="w40">宣泄时长：{{ dataDetail.duration }}</div>
+              <div>检测项目名称：{{ dataDetail.type }}</div>
             </div>
           </div>
         </div>
@@ -400,7 +403,7 @@ import jsPDF from 'jspdf'
           background-size: 100% 100%;
           padding: 20px;
           color: #333;
-          font-size: 20px;
+          font-size: 46px;
       }
   
       ._content {
@@ -489,18 +492,15 @@ import jsPDF from 'jspdf'
       }
       .titles{
       border: 1px dashed #fff;
-      margin: 5vw  0;
-      width: 583px;
+      margin: 2vw  0;
+      width: 70%;
       padding: 13px;
     }
     .scaleTit{
         margin-top: 15px;
    width: 90%;
    display: flex;
-   font-size: 14px;
-   :first-child{
-    width: 200px;
-   }
+   font-size: 24px;
 
   }
   .huan {
@@ -517,5 +517,8 @@ import jsPDF from 'jspdf'
     .jg {
       font-size: 15px;
     }
+  }
+  .w50{
+    width: 50%;
   }
   </style>

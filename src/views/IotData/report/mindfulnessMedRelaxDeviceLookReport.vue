@@ -14,20 +14,28 @@
 
 			
                 <div class="scaleTit">
-                    <span >性别：{{ data.info.sex==0?'男':'女' }}</span>
-              <span>年龄：{{data.info.age}}岁</span>
-              <span>训练项目：{{data.info.name}}</span>
+                    <div class="w60">性别：{{ data.info.sex==0?'男':'女' }}</div>
+              <div>年龄：{{data.info.age}}岁</div>
+     
                 </div>
 				<div class="scaleTit">
-					<span>检测时长：{{data.info.useTime}}秒</span>
-				<span>记录时间：{{data.info.createTime}}</span>
+          <div  class="w60">训练项目：{{data.info.name}}</div>
+					<div>检测时长：{{data.info.useTime}}秒</div>
+
 				
                 </div>
 				<div class="scaleTit">
-					<span>检测项目名称：{{data.info.startTime}}--{{ data.info.endTime }}</span>
+          <div  >记录时间：{{data.info.createTime}}</div>
+				
+				
+                </div>
+                <div class="scaleTit">
+                  <div>检测项目名称：{{data.info.startTime}}--{{ data.info.endTime }}</div>
+				
+				
+                </div>
+               
 			
-				
-                </div>
 			</div>
 
 			</div>
@@ -287,7 +295,7 @@ const setData=(id)=>{
       let datas=res.data
 data.info={
   nickName:datas.userName,
-age :new Date().getFullYear() - datas.birthday.substring(0,4),
+age : datas.birthday? new Date().getFullYear() - datas.birthday.substring(0,4):0,
 createTime:datas.createTime,
 startTime:datas.measureStartTime,
 endTime:datas.measureEndTime,
@@ -1395,7 +1403,7 @@ myChartFour.setOption({
 		background-size: 100% 100%;
 		padding: 20px;
 		color: #333;
-		font-size: 20px;
+		font-size: 46px;
 	}
 
 	._content {
@@ -1416,18 +1424,19 @@ myChartFour.setOption({
 	}
   .titles{
 	border: 1px dashed #fff;
-	margin: 5vw  0;
-	width: 583px;
+	margin: .5vw  0;
+	width: 70%;
 	padding: 13px;
   border-radius: 5px;
   }
   .scaleTit{
-	  margin-top: 15px;
- width: 90%;
- display: flex;
- font-size: 14px;
-span{
- margin-right: 20px;
+    margin-top: 15px;
+    width: 100%;
+    display: flex;
+    font-size: 24px;
+
 }
+.w60{
+  width: 60%;
 }
 </style>

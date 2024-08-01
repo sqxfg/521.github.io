@@ -377,6 +377,37 @@ onMounted(() => {
 		pdList()
 	
     }
+const	formatSeconds=(value)=>{
+  let result = parseInt(value);
+
+  let d = Math.floor(result / 60 / 60 / 24) < 10 ? "" + Math.floor(result / 86400) : Math.floor(result / 86400);
+
+  let h = Math.floor((result / 60 / 60) % 24) < 10 ? "" + Math.floor((result / 3600) % 24) : Math.floor((result / 3600) % 24);
+
+  let m = Math.floor((result / 60) % 60) < 10 ? "" + Math.floor((result / 60) % 60) : Math.floor((result / 60) % 60);
+
+  let s = Math.floor(result % 60) < 10 ? "" + Math.floor(result % 60) : Math.floor(result % 60);
+
+  let res = "";
+
+  if (d > "0") res += `${y}天`;
+
+  if (h > "0") res += `${h}时`;
+
+  if (m > "0") res += `${m}分`;
+
+  if (s >= "0") {
+    res += `${s}秒`;
+
+    return res;
+
+  } else {
+    return null;
+
+  }
+
+}
+
         const setData=(item)=>{
             webSelfData(item).then(res=>{
                 if(res.code=='200'){
@@ -399,7 +430,7 @@ onMounted(() => {
 					},
 					{
 						label: "测评用时 :",
-						value: data.templates.testTime + "秒"
+						value: formatSeconds(data.templates.testTime) 
 					},
 					{
 						label: "报告生成时间 :",
@@ -733,27 +764,33 @@ if (p.factorData[0]) {
 	}
 
 	.form_item_content {
-		margin-left: 20px;
-		width: 250px;
+	
+	
 		margin-bottom: 0px !important;
 	}
+	.form_item_content:nth-child(odd) {
+		width: 65%;
+}
 
 	:deep(.el-form-item__label) {
 		color: #333 !important;
 		font-weight: 100;
+		font-size: 24px !important;
+	
 	}
+
 
 	._form {
 		flex-wrap: wrap;
 	}
 
 	.information {
-		width: 585px;
-		font-size: 14px;
+		width: 70%;
+		font-size: 24px !important;
 		border-radius: 10px;
-		border: 1px dashed #fff;
+
 		padding: 0;
-		margin: 5vw  0;
+		margin: 3.5vw  0;
 	}
 
 	.border {
@@ -766,7 +803,7 @@ if (p.factorData[0]) {
 		background-size: 100% 100%;
 		padding: 20px;
 		color: #333;
-		font-size: 20px;
+		font-size: 46px;
 	}
 
 	._content {
@@ -784,5 +821,8 @@ if (p.factorData[0]) {
 		justify-content: center;
 		display: flex;
 		justify-content: center;
+	}
+	:deep(.el-form-item__content){
+		font-size: 24px !important;
 	}
 </style>
