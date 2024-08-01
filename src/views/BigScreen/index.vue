@@ -33,7 +33,7 @@
     </div>
     <div class="main">
       <div class="allTit tit" :style="{ fontSize: data.rem }">
-        {{ data.screenTitle }}
+        {{ data.screenName }}
       </div>
       <div class="centerTit">
         <div class="tit">注册人数：{{ data.peopleNum }}人</div>
@@ -186,7 +186,11 @@ import mentalHealth from "./components/mentalHealth.vue";
 import organizations from "./components/organization.vue";
 import bigScreenMap from "./components/map.vue";
 import equipmentStatus from "./components/equipmentStatus.vue";
+import {
+		getStorage
+	} from "@/utils/auth";
 const data = reactive({
+  screenName:'心理健康大数据中心',//大屏标题
   trendChartList:{},
   equipment: 0,
   subordinateLimitation: null,
@@ -194,7 +198,6 @@ const data = reactive({
   sexList: {},
   rem: "2rem",
   tissueList:null,
-  screenTitle: "济南市历城区教育局济南市历城区教育局", //大屏标题
   popularList: {},
   leftNumList: [
     { label: "附属单位数量", value: "12345678" },
@@ -272,7 +275,8 @@ const setData = (index,code) => {
   setEquipment(code)
 };
 onMounted(() => {
-  let length = data.screenTitle.length;
+  data.screenName=getStorage('orgName')+'心理健康大数据中心'
+  let length = data.screenName.length;
   setTitlelength(length);
   getEvery();
 });
@@ -485,7 +489,7 @@ const setEquipment =(code)=>{
     font-family: Alibaba PuHuiTi 2;
     font-weight: normal;
     font-size: 14px;
-    color: #c8daff;
+    color: #C8DAFF;
     line-height: 15px;
     font-style: italic;
     text-align: center;

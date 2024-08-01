@@ -7,18 +7,26 @@
         <div class="scaleTitle">{{ data.username }} 的检测报告</div>
         <div class="titles">
           <div class="scaleTit">
-			<span>年龄：{{ data.age }}</span>
-            <span v-if="data.dataDetail.sex == 0">性别：男</span>
-            <span v-else>性别：女</span>
-            <span>报告有效性：高</span>
+			<div class="w60">年龄：{{ data.age }}</div>
+            <div v-if="data.dataDetail.sex == 0">性别：男</div>
+            <div v-else>性别：女</div>
+    
           </div>
           <div class="scaleTit">
-            <span >检测时长：{{ data.dataDetail.measureDuration }}</span>
-            <span>检测时间：{{ data.dataDetail.createTime }}</span>
+            <div class="w60">报告有效性：高</div>
+            <div >检测时长：{{ data.dataDetail.measureDuration }}</div>
+
           </div>
           <div class="scaleTit">
-            <span>检测项目名称：积极情绪训练系统</span>
+
+            <div>检测项目名称：积极情绪训练系统</div>
           </div>
+
+          <div class="scaleTit">
+            <div>检测时间：{{ data.dataDetail.createTime }}</div>
+</div>
+
+
         </div>
       </div>
 			<div class="_body">
@@ -1039,7 +1047,7 @@ const	newimgeOne=()=>{
 	}
 	.titles{
 	border: 1px dashed #fff;
-	margin: 5vw  0;
+	margin: 1vw  0;
 	width: 583px;
 	padding: 13px;
   border-radius: 5px;
@@ -1115,7 +1123,7 @@ const	newimgeOne=()=>{
 		background-size: 100% 100%;
 		padding: 20px;
 		color: #333;
-		font-size: 20px;
+		font-size: 46px;
 	}
 
 	._content {
@@ -1192,9 +1200,8 @@ const	newimgeOne=()=>{
 	  margin-top: 15px;
  width: 90%;
  display: flex;
- font-size: 14px;
-span{
- margin-right: 20px;
+ font-size: 24px;
+
 }
-}
+
 </style>

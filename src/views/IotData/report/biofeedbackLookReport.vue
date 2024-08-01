@@ -11,18 +11,18 @@
 
 			
                 <div class="scaleTit">
-                    <span >性别：{{ data.dataDetail.userSex }}</span>
+                    <div class="w40">性别：{{ data.dataDetail.userSex }}</div>
        
-                <span>报告有效性：{{data.dataDetail.effective}}</span>
+                <div>报告有效性：{{data.dataDetail.effective}}</div>
 
                 </div>
 				<div class="scaleTit">
-					<span>检测时长：{{data.dataDetail.trainDuration}}</span>
-				<span>检测时间：{{data.dataDetail.createTime}}</span>
+					<div class="w40">检测时长：{{data.dataDetail.trainDuration}}</div>
+				<div>检测时间：{{data.dataDetail.createTime}}</div>
 				
                 </div>
 				<div class="scaleTit">
-					<span>检测项目名称：{{data.dataDetail.detectionProName}}</span>
+					<div>检测项目名称：{{data.dataDetail.detectionProName}}</div>
 			
 				
                 </div>
@@ -366,12 +366,10 @@ queryReportDetail(id).then(res=>{
 }
 .scaleTit{
     margin-top: 15px;
-    width: 70%;
+    width: 100%;
     display: flex;
-    font-size: 14px;
-   span{
-    margin-right: 20px;
-   }
+    font-size: 24px;
+
 }
 .w90p{
     width: 90px;
@@ -583,7 +581,7 @@ queryReportDetail(id).then(res=>{
 	}
 
 	.information {
-		width: 585px;
+		width: 70%;
 		font-size: 14px;
 		border-radius: 10px;
 		border: 1px dashed #fff;
@@ -601,7 +599,7 @@ queryReportDetail(id).then(res=>{
 		background-size: 100% 100%;
 		padding: 20px;
 		color: #333;
-		font-size: 20px;
+		font-size: 46px;
 	}
 
 	._content {
@@ -700,8 +698,11 @@ queryReportDetail(id).then(res=>{
   }
   .titles{
 	border: 1px dashed #fff;
-	margin: 5vw  0;
-	width: 583px;
+	margin: 2vw  0;
+	width: 70%;
 	padding: 13px;
+  }
+  .w40{
+	width: 40%;
   }
 </style>

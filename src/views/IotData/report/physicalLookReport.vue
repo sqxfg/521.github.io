@@ -6,16 +6,16 @@
         <div class="scaleTitle">{{ dataDetail.nickName }} 的检测报告</div>
         <div class="titles">
           <div class="scaleTit">
-            <span v-if="dataDetail.sex == 0">性别：男</span>
-            <span v-else>性别：女</span>
-            <span>报告有效性：高</span>
+            <div v-if="dataDetail.sex == 0" class="w50">性别：男</div>
+            <div v-else class="w50">性别：女</div>
+            <div>报告有效性：高</div>
           </div>
           <div class="scaleTit">
             <!-- <span  v-if="type=='1'">检测时长：{{ dataDetail.trainDuration }}</span> -->
-            <span>检测时间：{{ dataDetail.createTime }}</span>
+            <div>检测时间：{{ dataDetail.createTime }}</div>
           </div>
           <div class="scaleTit">
-            <span>检测项目名称：身心健康检测仪</span>
+            <div>检测项目名称：身心健康检测仪</div>
           </div>
         </div>
       </div>
@@ -616,7 +616,7 @@ if(res.data){
 		background-size: 100% 100%;
 		padding: 20px;
 		color: #333;
-		font-size: 20px;
+		font-size: 46px;
 	}
 
 	._content {
@@ -705,7 +705,7 @@ if(res.data){
 	}
 	.titles{
 	border: 1px dashed #fff;
-	margin: 5vw  0;
+	margin: 2vw  0;
 	width: 583px;
 	padding: 13px;
   border-radius: 5px;
@@ -714,10 +714,8 @@ if(res.data){
 	  margin-top: 15px;
  width: 70%;
  display: flex;
- font-size: 14px;
-span{
- margin-right: 20px;
-}
+ font-size: 24px;
+
 }
 .huan {
   width: 200px;
@@ -733,5 +731,8 @@ span{
   .jg {
     font-size: 15px;
   }
+}
+.w50{
+  width: 50%;
 }
 </style>

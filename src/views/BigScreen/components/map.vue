@@ -36,7 +36,7 @@ import { ref, onMounted } from "vue";
 import * as echarts from "echarts";
 
 import {selectLargeScreenMapList } from '@/api/dataAnalysis'
-const loading=ref(false)
+const loading=ref(true)
 
 const mapChartRef = ref();
 const initChinaMap = ref();
@@ -47,7 +47,7 @@ const historyInfo = ref([]); // 记录历史点击的省市区，用于返回查
 import china from "./china.json";
 const goback = new URL("@/assets/bigScreen/goback.png", import.meta.url).href;
 const screenPop = new URL("@/assets/bigScreen/screenPop.png", import.meta.url).href;
-const bgimage = new URL("@/assets/bigScreen/mapImage.jpg", import.meta.url)
+const bgimage = new URL("@/assets/bigScreen/mapImage.png", import.meta.url)
   .href;
   import icon from '@/assets/bigScreen/mapIcon.png';
 
@@ -119,23 +119,32 @@ getMapData(initAdCode.value)
 
 // 获取地图数据
 const getMapData = async (code) => {
-  
-  const data = await axios
+  mapList.value = [];
+      let mapLists = {};
+      dataList.length = 0
+  if(code=='100000'){
+    mapLists =china;
+  }else{
+    const data = await axios
     .get(
       `https://geo.datav.aliyun.com/areas_v2/bound/geojson?code=${code}_full`
     )
     .then((res) => {
-      mapList.value = [];
-      let mapLists = {};
-      if (res.status === 200 && currentMapName.value == "china") {
-        mapLists = china;
-      } else {
-        mapLists = res.data;
-      }
-      dataList.length = 0
+      mapLists = res.data;
 
-      // 获取当前选中的省市区的所有名称和编码
-      mapLists.features.forEach((item) => {
+
+
+
+    })
+    .catch((err) => {
+      console.log(err)
+    });
+  }
+
+
+
+          // 获取当前选中的省市区的所有名称和编码
+          mapLists.features.forEach((item) => {
         // console.log(item.properties.centroid)
         if (currentMapName.value=='china') {
           dataList.push({
@@ -155,21 +164,17 @@ const getMapData = async (code) => {
       // renderChart(currentMapName.value, mapLists);
       integrationData(dataList,mapLists)
       console.log(dataList,'mapLists')
-    })
-    .catch((err) => {
-      console.log(err)
-    });
 };
 const   integrationData=(dataList,mapLists)=>{
   console.log(initAdCode.value)
 if(initAdCode.value=='100000'){
-  renderChart(currentMapName.value,mapLists)
+
   data.xFlist = data.screenList.map(itemA => {
   const itemB = dataList.find(item => item.code == itemA.code);
   return { ...itemA, ...itemB };
 
 });
- 
+renderChart(currentMapName.value,mapLists)
 }else{
   let everyXflist=[]
   console.log(data.screenList,'foundRegionDeep')
@@ -184,17 +189,13 @@ data.xFlist = everyXflist.map(itemA => {
   return { ...itemA, ...itemB };
 });
 
-console.log(foundRegionDeep.juniorList,data.xFlist,'11111111')
-// mapLists.features=everyFeatures
-
-
 }
 renderChart(currentMapName.value,mapLists)
 
 
 }
 // 渲染地图
-const renderChart = (mapName, mapData) => {
+const renderChart = (mapName, mapData,state) => {
   if(currentMapName.value=='西藏'){
         zoom.value=1.0
       }else{
@@ -202,14 +203,7 @@ const renderChart = (mapName, mapData) => {
       }
   // 获取地图 JSON 数据
   // 注册: registerMap('地图名称', 地图数据）, 地图名称须和option里面的map一致
-  echarts.registerMap(mapName, mapData, {
-    南沙群岛: {
-      // 设置南沙群岛的缩略样式
-      symbol: "rect", // 缩略形状
-      symbolSize: [8, 8], // 缩略大小
-      color: "rgba(0,0,0,0)", // 缩略颜色（透明）
-    },
-  });
+  echarts.registerMap(mapName, mapData);
   // let  mapJson = echarts.getOption().series[0].map;
   // console.log(echarts.getOption(),'mapJson')
   // 地图配置项
@@ -300,7 +294,6 @@ color: #A9B7CF;'>人员总数：<span style="color:#E69A03">${params.data.people
         top: "10%",
         left: "center",
         roam: false,
-
         throttle: 0,
         animationDurationUpdate: 0,
         silent: true, // 设置为true不渲染小岛
@@ -323,7 +316,7 @@ color: #A9B7CF;'>人员总数：<span style="color:#E69A03">${params.data.people
         ],
 
         itemStyle: {
-areaColor: {
+          areaColor: {
   image: bgimage,
 },
 borderWidth: 3,
@@ -380,9 +373,11 @@ show: false,
     series: [
       //原本的图层
       {
+        progressiveRendering: true,
         type: "map",
         map: mapName, // 地图名称
         aspectScale: 0.85,
+        silent: false, // 设置为 false 让地图在初始化时就可以被渲染
         zoom: zoom.value,
         top: "9%",
         left: "center",
@@ -421,7 +416,7 @@ areaColor: {
                 }
         },
         select: {},
-        zlevel: 2,
+        zlevel: 1,
         data: data.xFlist,
       },{ //标记点图片
                         type: 'scatter',
@@ -443,7 +438,7 @@ areaColor: {
                         symbol: 'image://'+ icon,
                         symbolSize: [50, 50],
                         symbolOffset: [0, -20],
-                        zlevel: 1,
+                        zlevel: 2,
                         data: data.xFlist,
                         animationDurationUpdate: 0, //数据更新动画的时长。
                     },
@@ -453,8 +448,8 @@ areaColor: {
 
 
   // 渲染
-  initChinaMap.value.setOption(option);
-  loading.value=false
+ initChinaMap.value.setOption(option);
+
   // 防止多次触发click事件，重要！！！
   initChinaMap.value.off("click");
 
@@ -481,6 +476,12 @@ areaColor: {
             
     }
   });
+  if(state=='-1'){
+    return
+  }else{
+    loading.value=false
+  }
+
 };
 const findRegionRecursively=(regions, targetCode)=>{
   console.log(regions,targetCode)
@@ -542,6 +543,7 @@ onMounted(() => {
   const container = document.querySelector('.draggable-item');
   dragTop.value = container.offsetTop;
   dragLeft.value = container.offsetLeft;
+  renderChart(currentMapName.value,china,'-1')
  
 });
 watch(()=>props.subordinateLimitation,(newValue,oldValue)=>{
