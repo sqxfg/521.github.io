@@ -371,11 +371,11 @@ export default {
       this.dialogVisible = true;
       this.dialogData = {
         dialogTitle: "重置密码",
-        dialogContent: `你确定要重置${val.orgName}的账号密码吗？重置后密码将修改为XLjk@2024!`,
+        dialogContent: `你确定要重置${val.nickName}的密码吗？`,
         btnContent: "重置密码",
         isChange: true,
         userId: val.userId,
-        pasWord: val.phonenumber,
+		isPas:true
       };
     },
     moveOrg() {

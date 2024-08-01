@@ -399,24 +399,44 @@
 						this.$message.error("请选择数据后再进行批量操作");
 						return false;
 					}
+					// this.dialogVisible = true;
+					// this.dialogData = {
+					// 	dialogTitle: "重置密码",
+					// 	dialogContent: `您一共选中${this.tableCheckedVal.length}人，请确定是否要重置这些人员的账号数据。重置后密码将修改为账号后六位`,
+					// 	btnContent: "重置密码",
+					// 	visitorId: this.tableCheckedVal,
+					// 	isChange: true,
+					// 	isBatch: isBatch,
+					// };
+					
 					this.dialogVisible = true;
 					this.dialogData = {
-						dialogTitle: "重置密码",
-						dialogContent: `您一共选中${this.tableCheckedVal.length}人，请确定是否要重置这些人员的账号数据。重置后密码将修改为账号后六位`,
-						btnContent: "重置密码",
-						visitorId: this.tableCheckedVal,
-						isChange: true,
-						isBatch: isBatch,
+					  dialogTitle: "重置密码",
+					  dialogContent: `您一共选中${this.tableCheckedVal.length}人，请确定是否要重置这些人员的账号的密码吗?`,
+					  btnContent: "重置密码",
+					  isChange: true,
+					  isBatch:true,
+					  visitorId: this.tableCheckedVal,		
+					  isPas:true			  
 					};
 				} else {
+					// this.dialogVisible = true;
+					// this.dialogData = {
+					// 	dialogTitle: "重置密码",
+					// 	dialogContent: `你确定要重置${val.visitorName}的密码吗？重置后密码将修改为XLjk@2024! `,
+					// 	btnContent: "重置密码",
+					// 	visitorId: val.visitorId,
+					// 	isChange: true,
+					// 	pasword: val.nickName.slice(-6),
+					// };
 					this.dialogVisible = true;
 					this.dialogData = {
-						dialogTitle: "重置密码",
-						dialogContent: `你确定要重置${val.visitorName}的密码吗？重置后密码将修改为XLjk@2024! `,
-						btnContent: "重置密码",
-						visitorId: val.visitorId,
-						isChange: true,
-						pasword: val.nickName.slice(-6),
+					  dialogTitle: "重置密码",
+					  dialogContent: `你确定要重置${val.visitorName}的密码吗？`,
+					  btnContent: "重置密码",
+					  isChange: true,
+					  visitorId: val.visitorId,		
+					  isPas:true			  
 					};
 				}
 			},
