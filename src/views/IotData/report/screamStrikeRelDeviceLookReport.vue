@@ -403,7 +403,7 @@ import jsPDF from 'jspdf'
           background-size: 100% 100%;
           padding: 20px;
           color: #333;
-          font-size: 46px;
+          font-size: 34px;
       }
   
       ._content {
@@ -491,8 +491,7 @@ import jsPDF from 'jspdf'
           color: #999;
       }
       .titles{
-      border: 1px dashed #fff;
-      margin: 2vw  0;
+        margin: 2.3vw  0  2vw  2vw;
       width: 70%;
       padding: 13px;
     }
@@ -500,7 +499,7 @@ import jsPDF from 'jspdf'
         margin-top: 15px;
    width: 90%;
    display: flex;
-   font-size: 24px;
+   font-size: 18px;
 
   }
   .huan {
@@ -521,4 +520,7 @@ import jsPDF from 'jspdf'
   .w50{
     width: 50%;
   }
+  .scaleTitle{
+  margin: 1.5vw 0  0  2.6vw;
+}
   </style>

@@ -368,7 +368,7 @@ queryReportDetail(id).then(res=>{
     margin-top: 15px;
     width: 100%;
     display: flex;
-    font-size: 24px;
+    font-size: 18px;
 
 }
 .w90p{
@@ -599,7 +599,7 @@ queryReportDetail(id).then(res=>{
 		background-size: 100% 100%;
 		padding: 20px;
 		color: #333;
-		font-size: 46px;
+		font-size: 34px;
 	}
 
 	._content {
@@ -692,17 +692,19 @@ queryReportDetail(id).then(res=>{
 
   .bottomtable th{
       width:194px;
-      height:46px;
+      height:34px;
       text-align: center;
       line-height: 46px;
   }
   .titles{
-	border: 1px dashed #fff;
-	margin: 2vw  0;
+	margin: 1vw  0  2vw  2vw;
 	width: 70%;
 	padding: 13px;
   }
   .w40{
 	width: 40%;
+  }
+  .scaleTitle{
+	margin: 2.4vw 0  0  2.6vw;
   }
 </style>

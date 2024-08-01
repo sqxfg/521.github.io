@@ -22,6 +22,25 @@
       <div class="_body">
         <!-- <div class="scaleName"></div> -->
         <div class="intriduce border">
+          <div class="topIcon">皮电指数</div>
+          <div class="chartsItem" ref="myChartThree" id="myChartThree" style="width:100%;height:300px;"></div>
+                        <div><span  class="blueLine">——</span> 皮导（μS）</div>
+                        <div class="chartsItem" ref="myChartFour" id="myChartFour" style="width:100%;height:300px;"></div>
+                        <div><span  class="blueLine">——</span> 皮阻（KΩ）</div>
+          <div style="margin-top: 1vw">皮阻数值增加：皮肤电阻的增加通常意味着皮肤导电能力的减弱。在心理学上，这可能反映了个体处于相对平静或放松的状态。当个体情绪稳定，自主神经系统活动减弱时，汗腺分泌减少，皮肤表面汗液减少，从而导致皮肤电阻增加。<br>
+
+皮阻数值减少：相反，皮肤电阻的减少表明皮肤导电能力增强。这往往与个体的情绪唤醒状态有关。当个体处于紧张、焦虑、恐惧等情绪状态时，自主神经系统中的交感神经活动增强，促进汗腺分泌，皮肤表面汗液增多，盐分含量增加，进而降低皮肤电阻。这种变化是机体对情绪刺激的一种生理反应。<br>
+
+皮导数值增加：皮导是皮阻的倒数，因此皮导的增加对应于皮阻的减少。皮导的增加反映了皮肤导电能力的增强，这在心理学上通常与个体的情绪唤醒状态相关。如前所述，当个体受到情绪刺激时，皮导值会上升，表明机体正处于一种高度警觉和准备应对的状态。<br>
+
+皮导数值减少：皮导的减少则对应于皮阻的增加，表明皮肤导电能力减弱。这可能与个体情绪的稳定或放松状态有关。在平静状态下，自主神经系统活动相对平稳，汗腺分泌减少，皮肤电导水平降低。<br>
+
+说明：皮电检测只能作为评估个体生理和心理状态的辅助手段之一，不能单独作为诊断依据。在解释皮电检测结果时，应结合其他临床信息和专业判断进行综合分析。</div>
+
+
+
+        </div>
+        <div class="intriduce border">
           <div class="topIcon">精神压力</div>
           <div class="textStyle mgt10p"  v-if="type=='1'">
             <div class="disflex h90p">
@@ -245,6 +264,7 @@
 
 <script setup>
 import html2canvas   from 'html2canvas'
+import * as echarts from 'echarts';
 import jsPDF from 'jspdf'
 import { ElMessage } from 'element-plus'
 import { onMounted, reactive, ref } from "vue";
@@ -341,6 +361,10 @@ const getReport = (id) => {
     if (res.data) {
 	
       let data = res.data;
+      let threedata=data.skinGuide?data.skinGuide.split(","):[]
+      let fourData=data.skinObstruction?data.skinObstruction.split(","):[]
+  threeLine(threedata)
+      fourLine(fourData)
 	  dataDetail.createTime=data.createTime
 		dataDetail.nickName=data.nickName
       dataDetail.recommend = [
@@ -366,10 +390,160 @@ const getReport = (id) => {
     }
   });
 };
+const threeLine=(data)=>{
+    let myChartThree = echarts.init(document.getElementById('myChartThree'))
+                // 直方图
+        
+let date = [0,data.length/5,data.length/4,data.length/3,data.length/2,data.length];
+myChartThree.setOption({
+  tooltip: {
+    trigger: 'axis',
+    position: function (pt) {
+      return [pt[0], '10%'];
+    }
+  },
+  title: {
+    left: 'center',
+    // text: 'Large Area Chart'
+  },
+  toolbox: {
+    show:false,
+    feature: {
+      dataZoom: {
+        yAxisIndex: 'none'
+      },
+      restore: {},
+      saveAsImage: {}
+    }
+  },
+  xAxis: {
+    type: 'category',
+    boundaryGap: false,
+    data: date
+  },
+  yAxis: {
+    type: 'value',
+    boundaryGap: [0, '100%']
+  },
+  dataZoom: [
+    {
+      type: 'inside',
+      start: 0,
+      end: 100
+    },
+    {
+      start: 0,
+      end: 100
+    }
+  ],
+  series: [
+    {
+      name: '专注度',
+      type: 'line',
+      symbol: 'none',
+      sampling: 'lttb',
+      itemStyle: {
+        color: '#35FFFF'
+      },
+      areaStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          {
+            offset: 0,
+            color: '#D9F8FF'
+          },
+          {
+            offset: 1,
+            color: '#35FFFF'
+          }
+        ])
+      },
+      data: data
+    }
+  ]
+}
+)
+
+}
+const fourLine=(data)=>{
+  let myChartFour = echarts.init(document.getElementById('myChartFour'))
+   
+      
+        
+  let date = [0,data.length/5,data.length/4,data.length/3,data.length/2,data.length];
+myChartFour.setOption({
+  tooltip: {
+    trigger: 'axis',
+    position: function (pt) {
+      return [pt[0], '10%'];
+    }
+  },
+  title: {
+    left: 'center',
+    // text: 'Large Area Chart'
+  },
+  toolbox: {
+    show:false,
+    feature: {
+      dataZoom: {
+        yAxisIndex: 'none'
+      },
+      restore: {},
+      saveAsImage: {}
+    }
+  },
+  xAxis: {
+    type: 'category',
+    boundaryGap: false,
+    data: date
+  },
+  yAxis: {
+    type: 'value',
+    boundaryGap: [0, '10%']
+  },
+  dataZoom: [
+    {
+      type: 'inside',
+      start: 0,
+      end: 100
+    },
+    {
+      start: 0,
+      end: 100
+    }
+  ],
+  series: [
+    {
+      name: '放松度',
+      type: 'line',
+      symbol: 'none',
+      sampling: 'lttb',
+      itemStyle: {
+        color: '#35FFFF'
+      },
+      areaStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          {
+            offset: 0,
+            color: '#D9F8FF'
+          },
+          {
+            offset: 1,
+            color: '#35FFFF'
+          }
+        ])
+      },
+      data: data
+    }
+  ]
+}
+)
+
+}
 const getReports=  (id) => {
   getPesShuerteReport(id).then(res=>{
 if(res.data){
   let data = res.data;
+
 	  dataDetail.createTime=data.createTime
     dataDetail.sex=data.sex
 		dataDetail.nickName=data.username
@@ -381,6 +555,7 @@ if(res.data){
 
       dataDetail.reamck=data.reamck.replace(/[\\r]/g, "<br>").replace(/[\\n]/g, "")
       dataDetail.Loading=false
+  
 }
 
   })
@@ -616,7 +791,7 @@ if(res.data){
 		background-size: 100% 100%;
 		padding: 20px;
 		color: #333;
-		font-size: 46px;
+		font-size: 34px;
 	}
 
 	._content {
@@ -704,8 +879,7 @@ if(res.data){
 		color: #999;
 	}
 	.titles{
-	border: 1px dashed #fff;
-	margin: 2vw  0;
+	margin: 1vw  0  2vw  2vw;
 	width: 583px;
 	padding: 13px;
   border-radius: 5px;
@@ -714,7 +888,7 @@ if(res.data){
 	  margin-top: 15px;
  width: 70%;
  display: flex;
- font-size: 24px;
+ font-size: 18px;
 
 }
 .huan {
@@ -734,5 +908,8 @@ if(res.data){
 }
 .w50{
   width: 50%;
+}
+.scaleTitle{
+  margin: 2.4vw 0  0  2.6vw;
 }
 </style>

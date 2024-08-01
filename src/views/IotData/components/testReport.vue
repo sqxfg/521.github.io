@@ -160,7 +160,7 @@ function handleQuery() {
     };
     if(userStore.userDetail.userType=='00'){
         data.queryParams.type='3'
-        data.queryParams.orgId=userStore.organInfo.orgId
+
     }else if(userStore.userDetail.userType=='02'){
         data.queryParams.type='2'
         data.queryParams.userId=userStore.userDetail.userId
@@ -168,6 +168,7 @@ function handleQuery() {
   if(props.deviceType=='心脑协调放松仪'){
     data.queryParams.name=data.name
 }
+data.queryParams.orgId=userStore.organInfo.orgId
     getLists()
 }
 /** 重置按钮操作 */

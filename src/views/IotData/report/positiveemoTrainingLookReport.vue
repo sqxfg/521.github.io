@@ -1046,8 +1046,7 @@ const	newimgeOne=()=>{
 		justify-content: space-between;
 	}
 	.titles{
-	border: 1px dashed #fff;
-	margin: 1vw  0;
+	margin: 1.1vw  0  1vw  2vw;
 	width: 583px;
 	padding: 13px;
   border-radius: 5px;
@@ -1108,7 +1107,6 @@ const	newimgeOne=()=>{
 		width: 585px;
 		font-size: 14px;
 		border-radius: 10px;
-		border: 1px dashed #fff;
 		padding: 0;
 		margin-top: 10px;
 	}
@@ -1123,7 +1121,7 @@ const	newimgeOne=()=>{
 		background-size: 100% 100%;
 		padding: 20px;
 		color: #333;
-		font-size: 46px;
+		font-size: 34px;
 	}
 
 	._content {
@@ -1200,8 +1198,10 @@ const	newimgeOne=()=>{
 	  margin-top: 15px;
  width: 90%;
  display: flex;
- font-size: 24px;
+ font-size:18px;
 
 }
-
+.scaleTitle{
+  margin: 1.5vw 0  0  2.6vw;
+}
 </style>
