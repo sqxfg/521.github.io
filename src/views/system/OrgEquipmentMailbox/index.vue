@@ -8,10 +8,10 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item prop="searchValue">
+      <el-form-item prop="keyWord">
         <el-input
           style="width: 260px"
-          v-model="queryParams.searchValue"
+          v-model="queryParams.keyWord"
           placeholder="请输入姓名账号"
           class="_input"
         />
@@ -35,7 +35,7 @@
         :data="tableData"
         v-loading="loading"
         style="width: 100%; margin-bottom: 20px"
-        row-key="orgId"
+        row-key="id"
         border
         :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
         stripe
@@ -43,41 +43,53 @@
       >
         <el-table-column type="index" width="70" align="center" label="序号" />
         <el-table-column
-          prop="orgId"
+          prop="visName"
           label="写信人姓名"
-          width="300"
+          width="100"
           show-overflow-tooltip
         />
         <el-table-column
-          prop="orgName"
+          prop="account"
           label="账号"
+          width="150"
+          show-overflow-tooltip
+        />
+        <el-table-column
+          prop="mailboxContent"
+          label="内容"
           width="200"
           show-overflow-tooltip
         />
-        <el-table-column prop="userName" label="内容" show-overflow-tooltip />
         <el-table-column
-          prop="nickName"
+          prop="createTime"
           label="写信时间"
+          width="200"
           show-overflow-tooltip
         />
-        <el-table-column
-          prop="phonenumber"
-          label="是否回复"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          prop="contractPeriod"
-          label="是否登录"
-          show-overflow-tooltip
-        />
-        <el-table-column prop="status" label="是否公开" show-overflow-tooltip>
+        <el-table-column prop="reply" label="是否回复" show-overflow-tooltip>
           <template #default="scope">
-            <div v-if="scope.row.status == 0">启用</div>
-            <div v-else>停用</div>
+            <div v-if="scope.row.reply == 0">未回复</div>
+            <div v-else>已回复</div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="isLogin" label="是否登录" show-overflow-tooltip>
+          <template #default="scope">
+            <div v-if="scope.row.isLogin == 0">未登录</div>
+            <div v-else>已登录</div>
           </template>
         </el-table-column>
         <el-table-column
-          prop="createTime"
+          prop="disclosure"
+          label="是否公开"
+          show-overflow-tooltip
+        >
+          <template #default="scope">
+            <div v-if="scope.row.disclosure == 0">未公开</div>
+            <div v-else>已公开</div>
+          </template>
+        </el-table-column>
+        <el-table-column
+          prop="softwareBrandName"
           label="信件来源"
           show-overflow-tooltip
         />
@@ -87,16 +99,33 @@
               size="small"
               type="primary"
               link
-              @click="goDetail(scope.row)"
+              @click="goDetail(scope.row, '0')"
               >查看
             </el-button>
             <!-- v-hasPermi="['system:organizational:edit']" -->
             <el-button
+              v-if="scope.row.reply == 0"
               size="small"
               type="primary"
               link
-              @click="editClient(scope.row, '1')"
-              >编辑
+              @click="goDetail(scope.row, '1')"
+              >回复
+            </el-button>
+            <el-button
+              v-if="scope.row.disclosure == 0"
+              size="small"
+              type="primary"
+              link
+              @click="openfun(scope.row)"
+              >公开
+            </el-button>
+            <el-button
+              v-if="scope.row.disclosure == 1"
+              size="small"
+              type="primary"
+              link
+              @click="goDetail(scope.row)"
+              >撤销公开
             </el-button>
           </template>
         </el-table-column>
@@ -112,34 +141,83 @@
         v-model="isShow"
         title="查看"
         direction="rtl"
-        size="80%"
+        size="90%"
         @closed="beforeClose"
         @open="open"
         class="_bodyContent"
       >
         <div style="padding: 20px">
-          <el-form label-width="80px" label-position="left">
+          <el-form label-width="100px" label-position="left">
             <el-row>
-              <el-col :span="8">
+              <el-col :span="4">
                 <el-form-item label="设备名称 :">
-                  {{ detailRow.orgId }}
+                  {{ detailRow.equipmentName }}
                 </el-form-item>
               </el-col>
-              <el-col :span="8">
-                <el-form-item label="随机账号 :">
+              <el-col :span="4">
+                <el-form-item label="写信人姓名 :">
+                  {{ detailRow.visName }}
+                </el-form-item>
+              </el-col>
+              <el-col :span="4">
+                <el-form-item label="账号 :">
+                  {{ detailRow.account }}
+                </el-form-item>
+              </el-col>
+              <el-col :span="4">
+                <el-form-item label="所属组织 :">
                   {{ detailRow.orgName }}
                 </el-form-item>
               </el-col>
-              <el-col :span="8">
+              <el-col :span="4">
+                <el-form-item label="信件来源 :">
+                  {{ detailRow.softwareBrandName }}
+                </el-form-item>
+              </el-col>
+              <el-col :span="4">
                 <el-form-item label="添加时间 :">
-                  {{ detailRow.phonenumber }}
+                  {{ detailRow.createTime }}
                 </el-form-item>
               </el-col>
               <el-col :span="24">
                 <el-form-item label="内容 :">
-                  {{ detailRow.userName }}
+                  {{ detailRow.mailboxContent }}
                 </el-form-item>
               </el-col>
+              <el-divider border-style="dashed" />
+              <el-col :span="24" v-if="replytype == 0">
+                <el-form-item label="回复 :">
+                  {{ detailRow.replyContent }}
+                </el-form-item>
+              </el-col>
+              <el-col :span="16" v-if="replytype == 0"> </el-col>
+              <el-col :span="4" v-if="replytype == 0">
+                <el-form-item label="">
+                  {{ detailRow.replyTime }}
+                </el-form-item>
+              </el-col>
+              <el-col :span="4" v-if="replytype == 0">
+                <el-form-item label="">
+                  {{ detailRow.visName }}
+                </el-form-item>
+              </el-col>
+              <el-col :span="24" v-if="replytype == 1">
+                <el-form-item label="回复 :">
+                  <el-input
+                    v-model="replyContent"
+                    type="textarea"
+                    :rows="4"
+                    placeholder="请输入回复内容"
+                  />
+                </el-form-item>
+              </el-col>
+              <el-col :span="10" v-if="replytype == 1"> </el-col>
+              <el-col :span="4" v-if="replytype == 1" style="margin-top: 40px">
+                <el-form-item label="">
+                  <el-button type="primary" @click="reply">回复信件</el-button>
+                </el-form-item>
+              </el-col>
+              <el-col :span="10" v-if="replytype == 1"> </el-col>
             </el-row>
           </el-form>
         </div>
@@ -151,7 +229,7 @@
 <script>
 import { getStorage, getTenantName, setStorage } from "@/utils/auth";
 import { getData, getDatabase } from "@/api/dictionaryTable";
-import { getCustomer } from "@/api/system/operation_customer";
+import { getPsychologicalList } from "@/api/system/mailbox";
 
 export default {
   data() {
@@ -162,17 +240,21 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
-        searchValue: "",
-        searchType: "",
-        searchTypes: "",
+        orgId: getStorage("orgId"),
+        userId: getStorage("userId"),
+        roleId: getStorage("roleId"),
+        keyWord: "",
       }, //列表接口数据
       tableData: [],
       loading: true,
       total: 0,
+      replyContent: "",
+      replytype: "",
     };
   },
 
   methods: {
+    openfun(row) {},
     beforeClose() {
       this.isShow = false;
     },
@@ -184,8 +266,9 @@ export default {
       this.getList();
     },
     editClient(row) {},
-    goDetail(row) {
+    goDetail(row, type) {
       this.detailRow = row;
+      this.replytype = type;
       this.isShow = true;
     },
     //点击导出
@@ -213,8 +296,7 @@ export default {
     },
     getList() {
       this.loading = true;
-      this.queryParams.level = "0";
-      getCustomer(this.queryParams).then((res) => {
+      getPsychologicalList(this.queryParams).then((res) => {
         this.tableData = res.rows;
         this.total = res.total;
         setTimeout(() => {
