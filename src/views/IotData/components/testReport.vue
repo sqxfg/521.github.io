@@ -144,6 +144,7 @@ onMounted(()=>{
 
 const { queryParams, rules } = toRefs(data);
 const getLists = () => {
+    
     proxy.parentMethods(queryParams.value)
 
 };
@@ -169,6 +170,13 @@ function handleQuery() {
   if(props.deviceType=='心脑协调放松仪'){
     data.queryParams.name=data.name
 }
+
+
+
+
+data.queryParams.orgId=getStorage("orgId")
+
+
     getLists()
 }
 /** 重置按钮操作 */

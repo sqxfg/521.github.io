@@ -252,6 +252,7 @@ function handleQuery() {
         data.queryParams.type='2'
         data.queryParams.userId=userStore.userDetail.userId
     }
+    data.queryParams.orgId=getStorage("orgId"),
     getLists()
 }
 const lookRoprt=()=>{

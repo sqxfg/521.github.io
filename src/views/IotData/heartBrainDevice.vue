@@ -59,7 +59,7 @@ onMounted(() => {});
 
 const handleChildEvent = (item) => {
     item.flag='0'
-    item.orgId=userStore.organInfo.orgId
+  
     heartBqueryPage(item).then((res) => {
     if (res.code == 200) {
       data.dataList.addform = res.data.records;

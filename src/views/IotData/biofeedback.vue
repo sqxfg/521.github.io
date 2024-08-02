@@ -52,10 +52,9 @@ const handleChildEvent=(item)=>{
   const handleChildEvents=(item)=>{
 
     item.source='2'
-    item.orgId=userStore.organInfo.orgId
+    console.log(item)
     queryAllPage(item).then(res=>{
         if(res.code==200){
-
             data.dataLists.addform=res.data.records
             data.dataLists.total = res.data.total;
             data.dataLists.loading = false;
