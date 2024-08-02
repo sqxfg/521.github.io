@@ -37,12 +37,10 @@ const data = reactive({
 import useUserStore from '@/store/modules/user'
 	const userStore = useUserStore()
 onMounted(()=>{
-console.log(userStore.organInfo.orgId)
 })
 
 const handleChildEvent=(item)=>{
     item.sourceType='3'
-    item.orgId=userStore.organInfo.orgId
     testReportPage(item).then(res=>{
         if(res.code==200){
             data.dataList.addform=res.data.records
@@ -55,7 +53,6 @@ const handleChildEvent=(item)=>{
     })
 }
 const handleChildEvents=(item)=>{
-    item.orgId=userStore.organInfo.orgId
     getReportList(item).then(res=>{
         if(res.code==200){
             data.dataLists.addform=res.data.records

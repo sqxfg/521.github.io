@@ -65,7 +65,7 @@
 <script setup >
 import { inject,defineEmits, watch, onMounted,defineComponent   } from 'vue';
 const { proxy } = getCurrentInstance();
-
+import { getStorage }  from  '@/utils/auth'
 import useUserStore from '@/store/modules/user'
 	const userStore = useUserStore()
 const props = defineProps({
@@ -112,6 +112,7 @@ const props = defineProps({
         time: [],
         startTime:'',
         endTime:'',
+        orgId:getStorage("orgId")?getStorage("orgId"):userStore.userDetail.orgId,
     },
     // 表单校验
 });
@@ -137,13 +138,13 @@ onMounted(()=>{
         data.queryParams.type='2'
         data.queryParams.userId=userStore.userDetail.userId
     }
-    data.queryParams.orgId=userStore.organInfo.orgId
     getLists()
 
 })
 
 const { queryParams, rules } = toRefs(data);
 const getLists = () => {
+    
     proxy.parentMethods(queryParams.value)
 
 };
@@ -157,6 +158,7 @@ function handleQuery() {
         time:queryParams.value.time,
         startTime:queryParams.value.time.length? queryParams.value.time[0]:'',
         endTime: queryParams.value.time.length?queryParams.value.time[1]:'',
+        orgId:getStorage("orgId")?getStorage("orgId"):userStore.userDetail.orgId,
     };
     if(userStore.userDetail.userType=='00'){
         data.queryParams.type='3'
@@ -168,7 +170,13 @@ function handleQuery() {
   if(props.deviceType=='心脑协调放松仪'){
     data.queryParams.name=data.name
 }
-data.queryParams.orgId=userStore.organInfo.orgId
+
+
+
+
+data.queryParams.orgId=getStorage("orgId")?getStorage("orgId"):userStore.userDetail.orgId,
+
+
     getLists()
 }
 /** 重置按钮操作 */
@@ -180,6 +188,7 @@ function resetQuery() {
         time: [],
         startTime:'',
         endTime:'',
+        orgId:getStorage("orgId")?getStorage("orgId"):userStore.userDetail.orgId,
     };
     data.name='全部'
     handleQuery();

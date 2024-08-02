@@ -141,7 +141,7 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow"
+		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :typeNameList="typeNameList" :detailRow="detailRow"
 			ref="EvaluationInformation">
 		</EvaluationInformation>
 		<!-- 点击导出 -->
