@@ -18,7 +18,7 @@
 			<div class="intriduce border">
 				<div class="topIcon">活动引导</div>
 				<div class="textStyle">
-					本次测评活动分别采用了{{templates.groupScaleName}}等{{scaleNum}}个量表，分别在{{templates.groupScaleLabel}}等不同维度进行了专业的心理分析！
+					本次测评活动分别采用了{{templates.groupScaleName}}等{{templates.scaleNum}}个量表，分别在{{templates.groupScaleLabel}}等不同维度进行了专业的心理分析！
 					该活动要求参加的人数为{{templates.testNum}}人，已参加完成人数为{{templates.endNum}} 人，占本次测评活动的{{parseInt(templates.testProportion )}}%；
 					本次测评报告的所有量表结果仅供团体辅导或心理机构进行心理干预参考，不能用于心理诊断者给测试人员贴标签，特此说明！
 				</div>
@@ -357,7 +357,6 @@
 				recommendList: [],
 				RecommendList: [],
 				strId: "",
-				scaleNum:0
 			}
 		},
 
@@ -718,8 +717,6 @@
 					console.log(this.scaleData, "this.scaleData");
 					this.factorDate = res.factorDate
 					this.templates = res.templates
-					this.scaleNum=this.templates.groupScaleName.split(",").length
-					console.log(this.scaleNum,"this.scaleNum");
 					this.informationArr = [{
 						label: "测评负责人 :",
 						value: this.templates.contactName
