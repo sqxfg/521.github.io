@@ -112,7 +112,7 @@ const props = defineProps({
         time: [],
         startTime:'',
         endTime:'',
-        orgId:getStorage("orgId"),
+        orgId:getStorage("orgId")?getStorage("orgId"):userStore.userDetail.orgId,
     },
     // 表单校验
 });
@@ -158,7 +158,7 @@ function handleQuery() {
         time:queryParams.value.time,
         startTime:queryParams.value.time.length? queryParams.value.time[0]:'',
         endTime: queryParams.value.time.length?queryParams.value.time[1]:'',
-        orgId:getStorage("orgId"),
+        orgId:getStorage("orgId")?getStorage("orgId"):userStore.userDetail.orgId,
     };
     if(userStore.userDetail.userType=='00'){
         data.queryParams.type='3'
@@ -174,7 +174,7 @@ function handleQuery() {
 
 
 
-data.queryParams.orgId=getStorage("orgId")
+data.queryParams.orgId=getStorage("orgId")?getStorage("orgId"):userStore.userDetail.orgId,
 
 
     getLists()
@@ -188,7 +188,7 @@ function resetQuery() {
         time: [],
         startTime:'',
         endTime:'',
-        orgId:getStorage("orgId"),
+        orgId:getStorage("orgId")?getStorage("orgId"):userStore.userDetail.orgId,
     };
     data.name='全部'
     handleQuery();

@@ -195,7 +195,7 @@ const props = defineProps({
         userName: null,
         startTime:'',
         endTime:'',
-        orgId:getStorage("orgId"),
+        orgId:getStorage("orgId")?getStorage("orgId"):userStore.userDetail.orgId,
     },
     // 表单校验
 });
@@ -243,7 +243,7 @@ function handleQuery() {
         userName: queryParams.value.userName,
         startTime:data.time.length? data.time[0]:'',
         endTime: data.time.length?data.time[1]:'',
-        orgId:getStorage("orgId"),
+        orgId:getStorage("orgId")?getStorage("orgId"):userStore.userDetail.orgId,
     };
     if(userStore.userDetail.userType=='00'){
         data.queryParams.type='3'
@@ -252,7 +252,7 @@ function handleQuery() {
         data.queryParams.type='2'
         data.queryParams.userId=userStore.userDetail.userId
     }
-    data.queryParams.orgId=getStorage("orgId"),
+    data.queryParams.orgId=getStorage("orgId")?getStorage("orgId"):userStore.userDetail.orgId,
     getLists()
 }
 const lookRoprt=()=>{
@@ -267,7 +267,7 @@ const lookRoprt=()=>{
 function resetQuery() {
 data.time=[]
     queryParams.value = {
-        orgId:getStorage("orgId"),
+        orgId:getStorage("orgId")?getStorage("orgId"):userStore.userDetail.orgId,
         current: 1,
         size: 10,
         userName: null,
