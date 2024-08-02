@@ -206,7 +206,7 @@
                   <el-input
                     v-model="replyContent"
                     type="textarea"
-                    :rows="4"
+                    :rows="6"
                     placeholder="请输入回复内容"
                   />
                 </el-form-item>
@@ -229,7 +229,7 @@
 <script>
 import { getStorage, getTenantName, setStorage } from "@/utils/auth";
 import { getData, getDatabase } from "@/api/dictionaryTable";
-import { getPsychologicalList } from "@/api/system/mailbox";
+import { getPsychologicalList, psychologicalReply } from "@/api/system/mailbox";
 
 export default {
   data() {
@@ -254,6 +254,23 @@ export default {
   },
 
   methods: {
+    reply() {
+      if (!this.replyContent) {
+        this.$message.error("回复内容不能为空");
+        return;
+      } else {
+        let data = {
+          id: this.detailRow.id,
+          replyContent: this.replyContent,
+        };
+        psychologicalReply(data).then((res) => {
+          this.$message.success("回复成功");
+          this.isShow = false;
+          this.replyContent = "";
+          this.getList();
+        });
+      }
+    },
     openfun(row) {},
     beforeClose() {
       this.isShow = false;
@@ -280,16 +297,16 @@ export default {
       str += d.getDate() + " ";
       let data = {
         orgId: getStorage("orgId"),
-        tenantName: getTenantName(),
-        reportType: "0",
-        personnelType: "0",
+        userId: getStorage("userId"),
+        roleId: getStorage("roleId"),
+        keyWord: this.queryParams.keyWord,
       };
       this.download(
-        "/testtask/summaryReport/export",
+        "/system/OrgEquipmentMailbox/export",
         {
           ...data,
         },
-        `负责人周报${str}.xlsx`
+        `心理信箱${str}.xlsx`
       ).then((res) => {
         this.$refs.TABLE.clearSelection();
       });

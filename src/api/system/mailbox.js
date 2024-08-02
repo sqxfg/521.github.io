@@ -8,3 +8,12 @@ export function getPsychologicalList(query) {
     })
 }
 // 公开信箱列表
+
+// 心理信箱回复
+export function psychologicalReply(data) {
+    return request({
+        url: '/system/OrgEquipmentMailbox/reply',
+        method: 'put',
+        data: data
+    })
+}
