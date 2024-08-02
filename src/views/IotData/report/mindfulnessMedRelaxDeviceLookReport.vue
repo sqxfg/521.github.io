@@ -680,7 +680,7 @@ const countOccurrences=(arr,min,max)=> {
 const calculateCoefficientOfVariation=(arr)=> {
     const mean = arr.reduce((a, b) => a + b) / arr.length;
     const stdDev = Math.sqrt(arr.reduce((sq, n) => sq + Math.pow(n - mean, 2), 0) / arr.length);
-    const std =(stdDev / mean).toFixed(4)
+    const std =(stdDev / mean).toFixed(2)
     return std*100+'%';
 }
  
@@ -1035,6 +1035,7 @@ itemStyle: {
         data: data,
       }
     ]
+    
   },true)
             }
 const threeLine=(data)=>{
@@ -1403,7 +1404,7 @@ myChartFour.setOption({
 		background-size: 100% 100%;
 		padding: 20px;
 		color: #333;
-		font-size: 46px;
+		font-size: 34px;
 	}
 
 	._content {
@@ -1423,8 +1424,7 @@ myChartFour.setOption({
 		justify-content: center;
 	}
   .titles{
-	border: 1px dashed #fff;
-	margin: .5vw  0;
+	margin: 1.7vw  0 .5vw  2vw;
 	width: 70%;
 	padding: 13px;
   border-radius: 5px;
@@ -1433,10 +1433,13 @@ myChartFour.setOption({
     margin-top: 15px;
     width: 100%;
     display: flex;
-    font-size: 24px;
+    font-size: 18px;
 
 }
 .w60{
   width: 60%;
+}
+.scaleTitle{
+  margin: 1.5vw 0  0  2.6vw;
 }
 </style>

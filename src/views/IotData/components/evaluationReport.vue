@@ -249,12 +249,12 @@ function handleQuery() {
     };
     if(userStore.userDetail.userType=='00'){
         data.queryParams.type='3'
-        data.queryParams.orgId=userStore.organInfo.orgId
+
     }else if(userStore.userDetail.userType=='02'){
         data.queryParams.type='2'
         data.queryParams.userId=userStore.userDetail.userId
     }
-  
+    data.queryParams.orgId=userStore.organInfo.orgId
     //       time:queryParams.value.time,
     getLists()
 }

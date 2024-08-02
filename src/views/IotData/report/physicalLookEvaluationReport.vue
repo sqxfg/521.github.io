@@ -775,7 +775,7 @@ if (p.factorData[0]) {
 	:deep(.el-form-item__label) {
 		color: #333 !important;
 		font-weight: 100;
-		font-size: 24px !important;
+		font-size: 18px !important;
 	
 	}
 
@@ -790,7 +790,7 @@ if (p.factorData[0]) {
 		border-radius: 10px;
 
 		padding: 0;
-		margin: 3.5vw  0;
+		margin: 3.5vw  0   3.5vw 3vw ;
 	}
 
 	.border {
@@ -803,7 +803,8 @@ if (p.factorData[0]) {
 		background-size: 100% 100%;
 		padding: 20px;
 		color: #333;
-		font-size: 46px;
+		font-size: 34px;
+		
 	}
 
 	._content {
@@ -823,6 +824,9 @@ if (p.factorData[0]) {
 		justify-content: center;
 	}
 	:deep(.el-form-item__content){
-		font-size: 24px !important;
+		font-size: 18px !important;
+	}
+	.scaleTitle{
+		margin: 1.5vw 0  0  2.6vw;
 	}
 </style>
