@@ -181,7 +181,8 @@
 				dataVal.forEach(item => {
 					const basePart = item.toString().split('e')[0];
 					// 提取小数点前的所有数字和小数点后的两位数字
-					const extractedPart = basePart.split('.')[0] + '.' + basePart.split('.')[1].substring(0, 2);
+					let TwoNum=basePart.split('.')[1]?basePart.split('.')[1].substring(0, 2):""
+					const extractedPart =basePart.split('.')[0]+"."+TwoNum;
 					val.push(extractedPart)
 				})
 				let options = {
