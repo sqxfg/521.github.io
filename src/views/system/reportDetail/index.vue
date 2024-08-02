@@ -177,13 +177,10 @@
 						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
 							<el-tooltip class="item" effect="dark" :content="item.factorName.toString()"
 								placement="top-start">
-								{{item.factorName.toString()}}
+								{{item.factorName.toString()?item.factorName.toString():'正常'}}
 							</el-tooltip>
 						</div>
-						<div class="border_t spanRowView"
-							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
-							暂无
-						</div>
+						
 					</template>
 				</el-table-column>
 				<el-table-column label="操作" width="120">
