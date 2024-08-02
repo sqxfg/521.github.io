@@ -193,10 +193,9 @@ const props = defineProps({
         size: 10,
         scaleId:null,
         userName: null,
-    
         startTime:'',
         endTime:'',
-        orgId:'',
+        orgId:getStorage("orgId"),
     },
     // 表单校验
 });
@@ -222,7 +221,6 @@ onMounted(()=>{
         data.queryParams.type='2'
         data.queryParams.userId=userStore.userDetail.userId
     }
-    data.queryParams.orgId=userStore.organInfo.orgId
 
     getLists()
     setTimeout(() => {
@@ -245,7 +243,7 @@ function handleQuery() {
         userName: queryParams.value.userName,
         startTime:data.time.length? data.time[0]:'',
         endTime: data.time.length?data.time[1]:'',
-      
+        orgId:getStorage("orgId"),
     };
     if(userStore.userDetail.userType=='00'){
         data.queryParams.type='3'
@@ -254,8 +252,6 @@ function handleQuery() {
         data.queryParams.type='2'
         data.queryParams.userId=userStore.userDetail.userId
     }
-    data.queryParams.orgId=userStore.organInfo.orgId
-    //       time:queryParams.value.time,
     getLists()
 }
 const lookRoprt=()=>{
