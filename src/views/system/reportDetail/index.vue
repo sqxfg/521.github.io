@@ -138,7 +138,7 @@
 				</el-table-column>
 				<el-table-column prop="testTime" label="测评用时" show-overflow-tooltip>
 					<template #default="scope">
-						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">{{item.testTime}}秒
+						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">{{parseInt(item.testTime)}}秒
 
 						</div>
 						<div class="border_t spanRowView"
