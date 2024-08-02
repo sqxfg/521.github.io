@@ -274,6 +274,7 @@
 
 					let data = {
 						taskId: this.queryParams.taskId,
+						status:this.queryParams.status
 					}
 
 					this.download(
