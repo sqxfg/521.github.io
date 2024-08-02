@@ -138,7 +138,6 @@ onMounted(()=>{
         data.queryParams.type='2'
         data.queryParams.userId=userStore.userDetail.userId
     }
-    data.queryParams.orgId=userStore.organInfo.orgId
     getLists()
 
 })
