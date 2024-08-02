@@ -49,7 +49,6 @@ const handleChildEvent=(item)=>{
 
 }
   const handleChildEvents=(item)=>{
-    item.orgId=userStore.organInfo.orgId
     whoopReport(item).then(res=>{
         if(res.code==200){
 

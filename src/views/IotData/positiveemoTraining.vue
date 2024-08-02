@@ -55,7 +55,6 @@ const handleChildEvent=(item)=>{
     })
 }
 const handleChildEvents=(item)=>{
-    item.orgId=userStore.organInfo.orgId
     getReportList(item).then(res=>{
         if(res.code==200){
             data.dataLists.addform=res.data.records

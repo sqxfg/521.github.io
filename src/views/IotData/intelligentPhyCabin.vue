@@ -51,7 +51,6 @@ const handleChildEvent=(item)=>{
 }
   const handleChildEvents=(item)=>{
     item.source='1'
-    item.orgId=userStore.organInfo.orgId
     queryAllPage(item).then(res=>{
         if(res.code==200){
 
