@@ -61,6 +61,21 @@
       >
     </template>
   </el-dialog>
+  <el-dialog
+    v-model="centerDialogVisible"
+    title="导入中...."
+    width="500"
+    align-center
+  >
+    <span>请不要切换到别的页面，等待导入完成。</span>
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button type="primary" @click="centerDialogVisible = false">
+          确定
+        </el-button>
+      </div>
+    </template>
+  </el-dialog>
 </template>
 
 <script setup>
@@ -86,6 +101,7 @@ const props = defineProps({
   action: String,
   downLoadUrl: String,
 });
+const centerDialogVisible = ref(false);
 const progress = ref(0);
 const loading = ref(false);
 const emits = defineEmits();
@@ -115,11 +131,12 @@ const handleFileUploadProgress = (event, file, fileList) => {
   // 更新进度条
   progress.value = (event.loaded / event.total) * 100;
   upload.value.isUploading = true;
-  proxy.$alert(
-          "<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>请不要切换到别的页面，等待导入完成。</div>",
-          "导入中",
-          { dangerouslyUseHTMLString: true }
-      )
+  centerDialogVisible.value = true;
+  //   proxy.$alert(
+  //     "<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>请不要切换到别的页面，等待导入完成。</div>",
+  //     "导入中",
+  //     { dangerouslyUseHTMLString: true }
+  //   );
 };
 /** 文件上传成功处理 */
 const handleFileSuccess = (response, file, fileList) => {
@@ -137,6 +154,7 @@ const handleFileSuccess = (response, file, fileList) => {
     .then(() => {
       handleClose();
     });
+  centerDialogVisible.value = false;
   //handleClose();
 };
 const handleClose = () => {
