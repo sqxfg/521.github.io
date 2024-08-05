@@ -124,7 +124,7 @@
               size="small"
               type="primary"
               link
-              @click="goDetail(scope.row)"
+              @click="openfun(scope.row)"
               >撤销公开
             </el-button>
           </template>
@@ -136,6 +136,38 @@
         v-model:limit="queryParams.pageSize"
         @pagination="getList"
       />
+      <el-dialog
+        v-model="centerDialogVisible"
+        :title="isdisclosure == 0 ? '公开' : '撤销'"
+        width="500"
+        align-center
+      >
+        <span v-if="isdisclosure == 0"
+          >公开后此信件将在公开平台进行展示，可供所有学生进行查看</span
+        >
+        <span v-if="isdisclosure == 1"
+          >撤销后此信件将不在公开平台进行展示。</span
+        >
+        <template #footer>
+          <div class="dialog-footer">
+            <el-button @click="cancel">取消</el-button>
+            <el-button
+              v-if="isdisclosure == 0"
+              type="primary"
+              @click="setDisclosure('1')"
+            >
+              公开
+            </el-button>
+            <el-button
+              v-if="isdisclosure == 1"
+              type="primary"
+              @click="setDisclosure('0')"
+            >
+              撤销
+            </el-button>
+          </div>
+        </template>
+      </el-dialog>
       <el-drawer
         modal-class="custom-drawer-modal"
         v-model="isShow"
@@ -229,11 +261,16 @@
 <script>
 import { getStorage, getTenantName, setStorage } from "@/utils/auth";
 import { getData, getDatabase } from "@/api/dictionaryTable";
-import { getPsychologicalList, psychologicalReply } from "@/api/system/mailbox";
+import {
+  getPsychologicalList,
+  psychologicalReply,
+  publicCancel,
+} from "@/api/system/mailbox";
 
 export default {
   data() {
     return {
+      centerDialogVisible: false,
       showSearch: true,
       isShow: false, //弹窗
       detailRow: {}, //详情数据
@@ -250,6 +287,8 @@ export default {
       total: 0,
       replyContent: "",
       replytype: "",
+      isdisclosure: "",
+      disclosureId: "",
     };
   },
 
@@ -271,7 +310,25 @@ export default {
         });
       }
     },
-    openfun(row) {},
+    setDisclosure(type) {
+      let data = {
+        id: this.disclosureId,
+        disclosure: type,
+      };
+      publicCancel(data).then((res) => {
+        this.$message.success("操作成功");
+        this.centerDialogVisible = false;
+        this.getList();
+      });
+    },
+    openfun(row) {
+      this.isdisclosure = row.disclosure;
+      this.disclosureId = row.id;
+      this.centerDialogVisible = true;
+    },
+    cancel() {
+      this.centerDialogVisible = false;
+    },
     beforeClose() {
       this.isShow = false;
     },

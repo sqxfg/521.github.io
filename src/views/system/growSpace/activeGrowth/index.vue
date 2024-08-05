@@ -311,7 +311,7 @@
           }}</span>
         </el-descriptions-item>
         <el-descriptions-item label="问题标题:">{{
-          dataInfo.title
+          dataInfo.subject
         }}</el-descriptions-item>
         <el-descriptions-item label="是否启用:"
           ><span v-for="item in sys_tag_enable">{{
