@@ -1,6 +1,6 @@
 <template>
 	<div class="allContent">
-		<el-button class="" type="primary" plain @click="back()">返回</el-button>
+
 		<div class="_content">
 			<div class="_top">
 				<div class="scaleTitle">
@@ -17,9 +17,10 @@
 			</div>
 			<div class="intriduce border">
 				<div class="topIcon">活动引导</div>
-				<div class="textStyle">
+				<div class="TextStyle">
 					本次测评活动分别采用了{{templates.groupScaleName}}等{{templates.scaleNum}}个量表，分别在{{templates.groupScaleLabel}}等不同维度进行了专业的心理分析！
-					该活动要求参加的人数为{{templates.testNum}}人，已参加完成人数为{{templates.endNum}} 人，占本次测评活动的{{parseInt(templates.testProportion )}}%；
+					该活动要求参加的人数为{{templates.testNum}}人，已参加完成人数为{{templates.endNum}}
+					人，占本次测评活动的{{parseInt(templates.testProportion )}}%；
 					本次测评报告的所有量表结果仅供团体辅导或心理机构进行心理干预参考，不能用于心理诊断者给测试人员贴标签，特此说明！
 				</div>
 			</div>
@@ -27,12 +28,12 @@
 				<div class="scaleName">{{item.scaleName}}</div>
 				<div class="intriduce border">
 					<div class="topIcon">量表介绍</div>
-					<div class="textStyle" v-html="item.instruction">
+					<div class="TextStyle" v-html="item.instruction">
 					</div>
 				</div>
 				<div class="intriduce border" v-if="item.readingnotes">
 					<div class="topIcon">量表说明</div>
-					<div class="textStyle" v-html="item.readingnotes">
+					<div class="TextStyle" v-html="item.readingnotes">
 
 					</div>
 				</div>
@@ -232,7 +233,7 @@
 				</div>
 				<div class="intriduce border" v-if="item.factorDateArr&&item.factorDateArr.length>0">
 					<div class="topIcon">测评情况</div>
-					<div class="textStyle">该量表主要测查测试群体在十个因子上的情况，十个因子各自的定义如下：</div>
+					<div class="TextStyle">该量表主要测查测试群体在十个因子上的情况，十个因子各自的定义如下：</div>
 					<div>
 						<el-table :data="item.factorDateArr" style="width: 100%; margin-bottom: 20px" row-key="orgId"
 							border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
@@ -248,7 +249,7 @@
 
 						</el-table>
 					</div>
-					<div class="textStyle">所有题目选项详情统计如下：</div>
+					<div class="TextStyle">所有题目选项详情统计如下：</div>
 					<div>
 						<el-table :data="item.subArr" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
 							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
@@ -328,6 +329,10 @@
 			<!-- <div class="intriduce border remarks">
 				<div class="topIcon">备注</div>
 			</div> -->
+		</div>
+		<div class="_btns">
+			<!-- <el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button> -->
+			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
 		</div>
 	</div>
 
@@ -785,6 +790,11 @@
 		align-items: center;
 		margin-top: 10px;
 	}
+._btns {
+		position: absolute;
+		right: 10%;
+		top: 4%;
+	}
 
 	.articleTitle {
 		margin-bottom: 5px;
@@ -876,7 +886,7 @@
 		border-radius: 50%;
 	}
 
-	.textStyle {
+	.TextStyle {
 		text-indent: 30px;
 	}
 

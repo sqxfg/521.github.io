@@ -33,11 +33,11 @@
 				<div class="scaleName">{{ item.scaleName }}</div>
 				<div class="intriduce border">
 					<div class="topIcon">量表介绍</div>
-					<div class="textStyle" v-html="item.instruction"></div>
+					<div class="TextStyle" v-html="item.instruction"></div>
 				</div>
 				<div class="intriduce border" v-if="item.readingnotes">
 					<div class="topIcon">量表说明</div>
-					<div class="textStyle" v-html="item.readingnotes"></div>
+					<div class="TextStyle" v-html="item.readingnotes"></div>
 				</div>
 				<div class="intriduce border">
 					<div class="topIcon">测评结果</div>
@@ -722,7 +722,7 @@
 		border-radius: 50%;
 	}
 
-	.textStyle {
+	.TextStyle {
 		text-indent: 30px;
 	}
 
