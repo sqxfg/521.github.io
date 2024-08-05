@@ -177,7 +177,14 @@
 				return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 			},
 			getOptions(dataVal) {
-				console.log(dataVal,"dataVal");
+				let val = []
+				dataVal.forEach(item => {
+					const basePart = item.toString().split('e')[0];
+					// 提取小数点前的所有数字和小数点后的两位数字
+					let TwoNum=basePart.split('.')[1]?basePart.split('.')[1].substring(0, 2):""
+					const extractedPart =basePart.split('.')[0]+"."+TwoNum;
+					val.push(extractedPart)
+				})
 				let options = {
 					title: {
 						text: '正态分布值'
@@ -210,7 +217,7 @@
 					series: [{
 						type: 'line',
 						smooth: true,
-						data: dataVal,
+						data: val,
 						itemStyle: {
 							color: 'rgba(255, 145, 146, 0.4)',
 						},
@@ -243,7 +250,7 @@
 					this.inspectGroupList = this.detail.inspectGroupList
 					let arr = ["样本数", "平均值", "标准差", "方差", "a显著性水平", "F值", "P值(F,双尾)", "t值", "p值(T,双尾)", "拒绝零假设"]
 					this.inspectGroupList.forEach((item, idx) => {
-						console.log(item.inspectSampleBasicsList,"item.inspectSampleBasicsList");
+						console.log(item.inspectSampleBasicsList, "item.inspectSampleBasicsList");
 						let dataVal = []
 						let factorVal = []
 						arr.forEach((pp, index) => {
