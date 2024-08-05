@@ -34,7 +34,7 @@
 				break;
 			case "theme-light":
 				sliderObj.sliderBg = variables.menuLightBackground
-				sliderObj.textColor = variables.menuLightColor
+				sliderObj.textColor ='#409EFF'
 				break;
 			case "theme-green":
 				sliderObj.sliderBg = variables.menuGreenBackground
@@ -123,22 +123,14 @@
 		font-size: 14px;
 		line-height: 50px;
 		margin-left: 8px;
-		color: #fff !important;
 
 		.no-redirect {
-			color: #fff !important;
+		
 			cursor: text;
 		}
 
-		.el-breadcrumb__item {
-			.el-breadcrumb__inner {
-				a {
-					color: #fff !important;
-				}
 
-			}
-		}
-
+	
 
 	}
 </style>
