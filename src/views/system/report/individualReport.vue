@@ -122,7 +122,7 @@
 					<div class="topIcon">答题情况</div>
 					<div class="titleStyle">
 						<div class="_display_row" style="width: 380px">
-							该量表主要测查测试群体在十个因子上的情况，结果如下：
+							该量表主要测查测试群体在{{item.factorAnswer.length}}个因子上的情况，结果如下：
 						</div>
 						<div class="_display_row">
 							<div v-for="item of degree" class="everyOne">

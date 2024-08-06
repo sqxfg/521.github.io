@@ -6,7 +6,7 @@
       viewBox="0 0 1024 1024"
       xmlns="http://www.w3.org/2000/svg"
       width="64"
-	  :style="{ backgroundColor:sideTheme.bgColor}" 
+      :style="{ fill: sideTheme.bgColor }"
       height="64"
     >
 	
@@ -25,30 +25,46 @@ defineProps({
 })
 import useAppStore from '@/store/modules/app'
 import useSettingsStore from '@/store/modules/settings'
+import { onMounted ,ref} from 'vue'
 const appStore = useAppStore()
 const settingsStore = useSettingsStore()
 const sidebarSo = computed(() => appStore.sidebar)
 
+ 
+const svgColor = ref('#333'); // 默认颜色为红色
 
 const emit = defineEmits()
+onMounted(()=>{
+
+})
 const toggleClick = () => {
   emit('toggleClick');
 }
 let sliderObj={
-	bgColor:''
+	bgColor:'',
+  iconBgcolor:'',
 }
 const sideTheme = computed(() => {
 	switch (settingsStore.sideTheme){
 		case "theme-dark":
+    svgColor.value='#333'
 			sliderObj.bgColor="#FFFFFF"
+      sliderObj.iconBgcolor="#FFFFFF"
+      
 			break;
 		case "theme-light":
-			sliderObj.bgColor="#666666"
+			sliderObj.bgColor="#409EFF"
+      
+      svgColor.value='#409EFF'
 			break;
 		case "theme-green":
+    svgColor.value='#333'
+    sliderObj.iconBgcolor="#FFFFFF"
 			sliderObj.bgColor="#FFFFFF"
 			break;
 		case "theme-blue":
+    svgColor.value='#333'
+    sliderObj.iconBgcolor="#FFFFFF"
 			sliderObj.bgColor="#FFFFFF"
 	}
 	return sliderObj

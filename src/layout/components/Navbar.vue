@@ -33,12 +33,18 @@
         v-if="!settingsStore.topNav"
       />
       <top-nav
+
         id="topmenu-container"
         class="topmenu-container"
         v-if="settingsStore.topNav"
       />
+
     </div>
     <div class="right-menu">
+      <!-- <div  class="dataBigScreen" :style="{backgroundColor:sliderObj.bgIconColor}"  @click="setBigScreen">
+        <div  class="icon"><el-icon :style="{color:sliderObj.iconColor}"><Expand /></el-icon></div>
+      <div  :style="{color:sliderObj.iconColor}">大屏数据</div>  
+      </div> -->
       <template v-if="appStore.device !== 'mobile'">
         <el-tooltip content="消息" effect="dark" placement="bottom">
           <!-- <router-link v-bind:to="'/chat/chatIndex'"> -->
@@ -206,6 +212,8 @@ let sliderObj = {
   sliderBg: "",
   textColor: "",
   bgColor: "",
+  iconColor:'',
+  bgIconColor:'#fff',
 };
 const unreadNum = ref("");
 const param = computed(() => userStore.userDetail.userName);
@@ -219,6 +227,7 @@ const orgName = computed(() => {
     return getStorage("orgName");
   }
 });
+
 const adminStatus = computed(() => userStore.adminStatus);
 const sideTheme = computed(() => {
   switch (settingsStore.sideTheme) {
@@ -226,21 +235,33 @@ const sideTheme = computed(() => {
       sliderObj.sliderBg = variables.menuBackground;
       sliderObj.textColor = variables.menuColor;
       sliderObj.bgColor = "#FFFFFF";
+      sliderObj.iconColor='#323549'
+      sliderObj.bgIconColor='#fff'
+      console.log(123)
       break;
     case "theme-light":
       sliderObj.sliderBg = variables.menuLightBackground;
       sliderObj.textColor = variables.menuLightColor;
-      sliderObj.bgColor = "#666666";
+      sliderObj.bgIconColor='#3794FE'
+      sliderObj.bgColor = "#409EFF";
+      sliderObj.iconColor='#fff'
+      console.log(456)
       break;
     case "theme-green":
       sliderObj.sliderBg = variables.menuGreenBackground;
       sliderObj.textColor = variables.menuGreenColor;
-      sliderObj.bgColor = "#666666";
+      sliderObj.bgColor = "#fff";
+      sliderObj.iconColor='#0DAF60'
+      sliderObj.bgIconColor='#fff'
+      console.log(789)
       break;
     case "theme-blue":
       sliderObj.sliderBg = variables.menuBlueBackground;
       sliderObj.textColor = variables.menuBlueColor;
-      sliderObj.bgColor = "#666666";
+      sliderObj.bgColor = "#fff";
+      sliderObj.iconColor='#409EFF'
+      sliderObj.bgIconColor='#fff'
+      console.log(10)
   }
   return sliderObj;
 });
@@ -343,6 +364,10 @@ const emits = defineEmits(["setLayout"]);
 
 function setLayout() {
   emits("setLayout");
+}
+const setBigScreen=()=>{
+ const url= proxy.$router.resolve({ path: "/BigScreen" });
+ window.open(url.href,"_blank");
 }
 </script>
 
@@ -450,6 +475,24 @@ function setLayout() {
         }
       }
     }
+  }
+}
+
+.dataBigScreen{
+width: 120px;
+padding: 0  15px;
+height: 35px;
+background: #fff;
+border-radius: 20px;
+text-align: center;
+margin-top: 1vh;
+line-height: 35px;
+display: flex;
+justify-content: space-around;
+  color: #333;
+  cursor: pointer;
+  .icon{
+    margin-top: 3px;
   }
 }
 </style>
