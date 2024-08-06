@@ -41,10 +41,10 @@
 
     </div>
     <div class="right-menu">
-      <div  class="dataBigScreen" :style="{backgroundColor:sliderObj.bgIconColor}"  @click="setBigScreen">
+      <!-- <div  class="dataBigScreen" :style="{backgroundColor:sliderObj.bgIconColor}"  @click="setBigScreen">
         <div  class="icon"><el-icon :style="{color:sliderObj.iconColor}"><Expand /></el-icon></div>
       <div  :style="{color:sliderObj.iconColor}">大屏数据</div>  
-      </div>
+      </div> -->
       <template v-if="appStore.device !== 'mobile'">
         <el-tooltip content="消息" effect="dark" placement="bottom">
           <!-- <router-link v-bind:to="'/chat/chatIndex'"> -->
