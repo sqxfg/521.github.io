@@ -59,9 +59,8 @@ metadata:
   name: ingress-nginx
   annotations:
     nginx.ingress.kubernetes.io/proxy-body-size: "400m"
-    kubernetes.io/ingress.class: ingress-nginx
 spec:
-  ingressClassName: nginx
+  ingressClassName: ingress-nginx
   rules:
     - host: test.psyoa.cn
       http:
