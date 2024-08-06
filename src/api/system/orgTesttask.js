@@ -165,7 +165,6 @@ export function getWebGroupData(data) {
 		url: '/testtask/taskReport/webGroupData',
 		method: 'get',
 		params: data,
-		timeout:20000
 	})
 }
 //自主测评报告
