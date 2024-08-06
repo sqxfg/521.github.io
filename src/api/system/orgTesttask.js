@@ -30,8 +30,8 @@ export function getQrCode(query) {
 	return request({
 		url: '/testtask/qrCode/getQrCode',
 		method: 'get',
-		responseType:"blob",
-		params:query
+		responseType: "blob",
+		params: query
 	})
 }
 
@@ -59,7 +59,7 @@ export function getInspectList_T(data) {
 		method: 'get',
 		params: data
 	})
-} 
+}
 //T检验组织列表(团)
 export function getTaskStrList_T(data) {
 	return request({
@@ -115,7 +115,7 @@ export function getRecommendList(data) {
 // 删除模板
 export function deleteTemplate(id) {
 	return request({
-		url: '/testtask/template/'+id,
+		url: '/testtask/template/' + id,
 		method: 'delete',
 	})
 }
@@ -164,7 +164,7 @@ export function getWebGroupData(data) {
 	return request({
 		url: '/testtask/taskReport/webGroupData',
 		method: 'get',
-		params: data
+		params: data,
 	})
 }
 //自主测评报告
@@ -238,7 +238,7 @@ export function createTestTask(data) {
 //删除
 export function delectTestTask(taskId) {
 	return request({
-		url: '/testtask/testtask/'+taskId,
+		url: '/testtask/testtask/' + taskId,
 		method: 'delete',
 	})
 }
