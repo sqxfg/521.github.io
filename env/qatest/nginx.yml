@@ -17,6 +17,8 @@ spec:
       labels:
         app: nginx
     spec:
+      nodeSelector:
+        nginx: nginx
       containers:
         - name: nginx
           image: registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/nginx:dev-<BUILD_TAG>
