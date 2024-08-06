@@ -40,13 +40,13 @@
 					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
 					@change="changeVal('independentEvaluation')" />
 			</div>
-			<div class="titleStyle">评价功能设置</div>
+			<!-- <div class="titleStyle">评价功能设置</div>
 			<div class="everyView">
 				<div class="label">公开评价 :</div>
 				<el-switch v-model="formVal.publicEvaluation"
 					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
 					@change="changeVal('publicEvaluation')" />
-			</div>
+			</div> -->
 			<div class="titleStyle">预约功能设置</div>
 			<div class="everyView">
 				<div class="label">预约咨询 :</div>

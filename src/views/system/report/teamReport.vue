@@ -233,7 +233,7 @@
 				</div>
 				<div class="intriduce border" v-if="item.factorDateArr&&item.factorDateArr.length>0">
 					<div class="topIcon">测评情况</div>
-					<div class="TextStyle">该量表主要测查测试群体在十个因子上的情况，十个因子各自的定义如下：</div>
+					<div class="TextStyle">该量表主要测查测试群体在{{item.factorDateArr.length}}个因子上的情况，{{item.factorDateArr.length}}个因子各自的定义如下：</div>
 					<div>
 						<el-table :data="item.factorDateArr" style="width: 100%; margin-bottom: 20px" row-key="orgId"
 							border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>

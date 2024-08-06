@@ -1,5 +1,8 @@
 <template>
 	<div class="app-container" style="position: relative">
+		<div class="">
+			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
+		</div>
 		<el-form label-width="120px" class="_form">
 			<div v-for="item of labelList">
 				<el-form-item prop="userName" :label="item.label + '：'" v-if="item.value">
@@ -243,6 +246,9 @@
 			};
 		},
 		methods: {
+			back() {
+				this.$router.go(-1)
+			},
 			search(index) {
 				this.getList(index);
 			},
