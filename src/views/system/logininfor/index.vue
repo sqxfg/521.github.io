@@ -102,6 +102,16 @@
                <dict-tag :options="sys_common_status" :value="scope.row.status" />
             </template>
          </el-table-column>
+        <el-table-column label="设备类型" align="center" prop="browser">
+          <template #default="scope">
+            <div v-for="(item, index) in browserList">
+              <div v-if="item.dictValue == scope.row.browser">
+                {{ item.dictLabel }}
+              </div>
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column label="IP地址" align="center" prop="ipaddr" />
          <el-table-column label="描述" align="center" prop="msg" :show-overflow-tooltip="true" />
          <el-table-column label="访问时间" align="center" prop="accessTime" sortable="custom" :sort-orders="['descending', 'ascending']" width="180">
             <template #default="scope">
@@ -122,6 +132,7 @@
 
 <script setup name="Logininfor">
 import { list, delLogininfor, cleanLogininfor, unlockLogininfor } from "@/api/system/logininfor";
+import {getData} from "@/api/dictionaryTable";
 
 const { proxy } = getCurrentInstance();
 const { sys_common_status } = proxy.useDict("sys_common_status");
@@ -136,6 +147,7 @@ const selectName = ref("");
 const total = ref(0);
 const dateRange = ref([]);
 const defaultSort = ref({ prop: "accessTime", order: "descending" });
+const browserList = ref([]);
 
 // 查询参数
 const queryParams = ref({
@@ -150,6 +162,11 @@ const queryParams = ref({
 
 /** 查询登录日志列表 */
 function getList() {
+  // 获取设备类型集合
+  getData("log_software_brand").then((res) => {
+    browserList.value = res.data;
+  });
+
   loading.value = true;
   list(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
     logininforList.value = response.rows;
