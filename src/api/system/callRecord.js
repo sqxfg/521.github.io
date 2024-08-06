@@ -204,3 +204,11 @@ export function getSysEquipmentCallList(orgId) {
         method: 'get',
     })
 }
+
+export function setGuidance(data) {
+    return request({
+        url: '/system/orgEquipment/setGuidance',
+        method: 'put',
+        data: data
+    })
+}
