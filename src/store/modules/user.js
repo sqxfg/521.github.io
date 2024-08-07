@@ -3,7 +3,6 @@ import {
     logout,
     getInfo,
     getOrgList,
-    selectLargeScreenData
 } from '@/api/login'
 import {
     getToken,
