@@ -41,10 +41,10 @@
 
     </div>
     <div class="right-menu">
-      <!-- <div  class="dataBigScreen" :style="{backgroundColor:sliderObj.bgIconColor}"  @click="setBigScreen">
+      <div  v-if="level" class="dataBigScreen" :style="{backgroundColor:sliderObj.bgIconColor}"  @click="setBigScreen">
         <div  class="icon"><el-icon :style="{color:sliderObj.iconColor}"><Expand /></el-icon></div>
       <div  :style="{color:sliderObj.iconColor}">大屏数据</div>  
-      </div> -->
+      </div>
       <template v-if="appStore.device !== 'mobile'">
         <el-tooltip content="消息" effect="dark" placement="bottom">
           <!-- <router-link v-bind:to="'/chat/chatIndex'"> -->
@@ -150,7 +150,7 @@
 </template>
 
 <script setup>
-import { ElMessageBox } from "element-plus";
+import { ElMessageBox,ElMessage  } from "element-plus";
 import Breadcrumb from "@/components/Breadcrumb";
 import TopNav from "@/components/TopNav";
 import Hamburger from "@/components/Hamburger";
@@ -227,7 +227,7 @@ const orgName = computed(() => {
     return getStorage("orgName");
   }
 });
-
+const level =  userStore.level
 const adminStatus = computed(() => userStore.adminStatus);
 const sideTheme = computed(() => {
   switch (settingsStore.sideTheme) {
@@ -267,6 +267,7 @@ const sideTheme = computed(() => {
 });
 onMounted(() => {
   window.addEventListener("message", payEvent);
+  console.log(userStore.userDetail.createTime)
 });
 function payEvent(e) {
   unreadNum.value = e.data;
@@ -366,9 +367,28 @@ function setLayout() {
   emits("setLayout");
 }
 const setBigScreen=()=>{
- const url= proxy.$router.resolve({ path: "/BigScreen" });
- window.open(url.href,"_blank");
+  if(isSameDay(userStore.userDetail.createTime)){
+    ElMessage({
+    message: '新创建账号请次日查看大屏数据分析',
+    type: 'warning',
+  })
+  }else{
+    ElMessage({
+    message: '新创建账号请次日查看大屏数据分析',
+    type: 'warning',
+  })
+//     const url= proxy.$router.resolve({ path: "/BigScreen" });
+//  window.open(url.href,"_blank");
+ console.log('不同时间')
+  }
+
 }
+const isSameDay=(currentDate)=>{
+let time=new Date(currentDate)
+time.getFullYear() === new Date().getFullYear() &&
+time.getMonth() === new Date().getMonth() &&
+time.getDate() === new Date().getDate()
+      }
 </script>
 
 <style lang="scss" scoped>

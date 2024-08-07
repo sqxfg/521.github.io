@@ -2,7 +2,8 @@ import {
     login,
     logout,
     getInfo,
-    getOrgList
+    getOrgList,
+    selectLargeScreenData
 } from '@/api/login'
 import {
     getToken,
@@ -12,7 +13,7 @@ import {
     removeTenantName,
     setStorage,
     removeStorage,
-    getStorage
+    getStorage,
 } from '@/utils/auth'
 import defAva from '@/assets/images/profile.png'
 
@@ -26,7 +27,8 @@ const useUserStore = defineStore(
         permissions: [],
         adminStatus: '',
         organInfo: {},
-        userDetail: {}
+        userDetail: {},
+        level:'',  //数据大屏权限  0 无 1 有
     }),
     actions: {
         // 登录
@@ -49,13 +51,15 @@ const useUserStore = defineStore(
                 }).catch(error => {
                     reject(error)
                 })
+   
             })
         },
         //获取机构列表
         getOrgListFun() {
             return new Promise((resolve, reject) => {
                 getOrgList().then(res => {
-                    console.log(res, '0000')
+
+                    console.log(res,'0000')
                 })
             })
         },
@@ -63,6 +67,7 @@ const useUserStore = defineStore(
         getInfo() {
             return new Promise((resolve, reject) => {
                 getInfo().then(res => {
+                    this.level=res.level
                     const user = res.user
                     const avatar = (user.avatar == "" || user.avatar == null) ? defAva : user
                         .avatar;
