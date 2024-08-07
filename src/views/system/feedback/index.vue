@@ -131,7 +131,7 @@
                   <el-radio label="1">匿名</el-radio>
                </el-radio-group>
             </el-form-item>
-            <el-form-item label="回复内容">
+            <el-form-item label="回复内容" prop="replyContent">
                <el-input type="textarea" :rows="10" maxlength="300" show-word-limit v-model="addForm.replyContent" placeholder="请输入回复内容"/>
             </el-form-item>
          </el-form>
@@ -188,7 +188,8 @@ const data = reactive({
   // 表单校验
   rules: {
     feedbackTitle: [{ required: true, message: "反馈标题不能为空", trigger: "blur" }],
-    feedbackContent: [{ required: true, message: "反馈内容不能为空", trigger: "blur" }]
+    feedbackContent: [{ required: true, message: "反馈内容不能为空", trigger: "blur" }],
+    replyContent: [{ required: true, message: "回复内容不能为空", trigger: "blur" }]
   },
 });
 
