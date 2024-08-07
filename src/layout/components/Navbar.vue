@@ -373,12 +373,9 @@ const setBigScreen=()=>{
     type: 'warning',
   })
   }else{
-    ElMessage({
-    message: '新创建账号请次日查看大屏数据分析',
-    type: 'warning',
-  })
-//     const url= proxy.$router.resolve({ path: "/BigScreen" });
-//  window.open(url.href,"_blank");
+
+    const url= proxy.$router.resolve({ path: "/BigScreen" });
+  window.open(url.href,"_blank");
  console.log('不同时间')
   }
 
