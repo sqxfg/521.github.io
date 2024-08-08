@@ -82,17 +82,17 @@
       <!--          v-hasPermi="['system:consultant:edit']"-->
       <!--        >修改</el-button>-->
       <!--      </el-col>-->
-      <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="Delete"
-          :disabled="multiple"
-          @click="handleDelete"
-          v-hasPermi="['system:consultant:remove']"
-          >批量删除</el-button
-        >
-      </el-col>
+<!--      <el-col :span="1.5">-->
+<!--        <el-button-->
+<!--          type="danger"-->
+<!--          plain-->
+<!--          icon="Delete"-->
+<!--          :disabled="multiple"-->
+<!--          @click="handleDelete"-->
+<!--          v-hasPermi="['system:consultant:remove']"-->
+<!--          >批量删除</el-button-->
+<!--        >-->
+<!--      </el-col>-->
       <el-col :span="1.5">
         <el-button
           type="warning"
@@ -114,7 +114,7 @@
       :data="consultantList"
       @selection-change="handleSelectionChange"
     >
-      <el-table-column type="selection" width="55" align="center" />
+<!--      <el-table-column type="selection" width="55" align="center" />-->
       <el-table-column type="index" width="50" align="center" label="序号" />
       <el-table-column label="账号" align="center" prop="account" />
       <el-table-column label="姓名" align="center" prop="name" />
@@ -150,12 +150,7 @@
       </el-table-column>
       <el-table-column label="联系方式" align="center" prop="phone" />
       <el-table-column label="个人简介" align="center" prop="personalProfile" />
-      <el-table-column
-        label="申请时间"
-        align="center"
-        prop="applyTime"
-        width="180"
-      >
+      <el-table-column label="申请时间" align="center" prop="applyTime" width="180">
         <template #default="scope">
           <span>{{ parseTime(scope.row.applyTime) }}</span>
         </template>
@@ -238,55 +233,24 @@
         class-name="small-padding fixed-width"
       >
         <template #default="scope">
-          <el-button
-            v-if="scope.row.status == 0"
-            link
-            type="primary"
-            @click="handleUpdate(scope.row, '1')"
-            v-hasPermi="['system:consultant:edit']"
-          >
-            审核</el-button
-          >
-          <el-button
-            v-if="scope.row.status == 2"
-            link
-            type="primary"
-            @click="handleUpdate(scope.row, '1')"
-            v-hasPermi="['system:consultant:edit']"
-          >
-            重新审核</el-button
-          >
-          <el-button
-            v-if="scope.row.status == 0 || scope.row.status == 1"
-            link
-            type="primary"
-            @click="handleUpdate(scope.row, '2')"
-            v-hasPermi="['system:consultant:edit']"
-            >编辑</el-button
-          >
-          <el-button
-            v-if="scope.row.status != 0"
-            link
-            type="primary"
-            @click="handleUpdate(scope.row, '3')"
-            v-hasPermi="['system:consultant:edit']"
-            >查看</el-button
-          >
-          <el-dropdown size="small" v-if="scope.row.status == 1">
-            <el-button size="small" type="primary" class="ellipsis" link
-              >• • •</el-button
-            >
-            <template #dropdown>
-              <el-dropdown-menu>
-                <el-dropdown-item @click="handleDelete(scope.row)">
-                  移除
-                </el-dropdown-item>
-                <el-dropdown-item @click="disabledfun(scope.row)">
-                  禁用
-                </el-dropdown-item>
-              </el-dropdown-menu>
-            </template>
-          </el-dropdown>
+          <el-button v-if="scope.row.status == 0" link type="primary" @click="handleUpdate(scope.row, '1')" v-hasPermi="['system:consultant:edit']">
+            审核
+          </el-button>
+          <el-button v-if="scope.row.status == 2" link type="primary" @click="handleUpdate(scope.row, '1')" v-hasPermi="['system:consultant:edit']">
+            重新审核
+          </el-button>
+          <el-button v-if="scope.row.status == 0 || scope.row.status == 1" link type="primary" @click="handleUpdate(scope.row, '2')" v-hasPermi="['system:consultant:edit']">
+            编辑
+          </el-button>
+          <el-button v-if="scope.row.status != 0" link type="primary" @click="handleUpdate(scope.row, '3')" v-hasPermi="['system:consultant:edit']">
+            查看
+          </el-button>
+          <el-button v-if="scope.row.status === '4'" link type="primary" @click="handleDelete(scope.row)" v-hasPermi="['system:consultant:remove']">
+            移除
+          </el-button>
+          <el-button v-if="scope.row.status === '1'" link type="primary" @click="disabledfun(scope.row)" v-hasPermi="['system:consultant:edit']">
+            禁用
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -407,6 +371,7 @@ export default {
       loading: true,
       // 选中数组
       ids: [],
+      names: [],
       // 非单个禁用
       single: true,
       // 非多个禁用
@@ -543,6 +508,7 @@ export default {
     // 多选框选中数据
     handleSelectionChange(selection) {
       this.ids = selection.map((item) => item.id);
+      this.names = selection.map((item) => item.name);
       this.single = selection.length !== 1;
       this.multiple = !selection.length;
     },
@@ -593,8 +559,9 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
+      const names = row.name || this.names
       this.$modal
-        .confirm('是否确认删除心理咨询师编号为"' + ids + '"的数据项？')
+        .confirm('是否确认删除心理咨询师编号为"' + names + '"的数据项？')
         .then(function () {
           return delConsultant(ids);
         })
