@@ -417,30 +417,39 @@ export default {
       if (e === "0") {
         this.stageVal = true;
         this.educationalList = educationalList0.value;
+        this.formVal.educational = "";
       } else if (e === "1") {
         this.stageVal = true;
         this.educationalList = educationalList1.value;
+        this.formVal.educational = "";
       } else if (e === "2") {
         this.stageVal = true;
         this.educationalList = educationalList2.value;
+        this.formVal.educational = "";
       } else if (e === "3") {
         this.stageVal = true;
         this.educationalList = educationalList3.value;
+        this.formVal.educational = "";
       } else if (e === "4") {
         this.stageVal = true;
         this.educationalList = educationalList4.value;
+        this.formVal.educational = "";
       } else if (e === "5") {
         this.stageVal = true;
         this.educationalList = educationalList5.value;
+        this.formVal.educational = "";
       } else if (e === "6") {
         this.stageVal = true;
         this.educationalList = educationalList6.value;
+        this.formVal.educational = "";
       } else if (e === "7") {
         this.stageVal = true;
         this.educationalList = educationalList7.value;
+        this.formVal.educational = "";
       } else if (e === "8") {
         this.stageVal = true;
         this.educationalList = educationalList8.value;
+        this.formVal.educational = "";
       } else {
         this.stageVal = false;
       }
