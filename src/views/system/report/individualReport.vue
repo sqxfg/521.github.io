@@ -85,13 +85,13 @@
 						</el-table>
 					</div>
 					<div>
-						提示：轻中重度参考值，仅作为测评人员在本次测评活动中心理健康状态的评估参考。
+						提示：<span v-if="item.iswarning=='0'">轻中重度参考值，</span>仅作为测评人员在本次测评活动中心理健康状态的评估参考。
 					</div>
 				</div>
 				<div class="intriduce border" v-if="item.factorAnalysis.length > 0">
 					<div class="topIcon">因子分析</div>
-					<div class="titleStyle" style="justify-content: end">
-						<div class="_display_row">
+					<div class="titleStyle" style="justify-content: end" v-if="item.iswarning == '0'">
+						<div class="_display_row" >
 							<div v-for="degreeItem of degree" class="everyOne">
 								<div class="icon" :style="{ 'background-color': degreeItem.color }"></div>
 								<div>{{ degreeItem.value }}</div>
@@ -123,12 +123,6 @@
 					<div class="titleStyle">
 						<div class="_display_row" style="width: 380px">
 							该量表主要测查测试群体在{{item.factorAnswer.length}}个因子上的情况，结果如下：
-						</div>
-						<div class="_display_row">
-							<div v-for="item of degree" class="everyOne">
-								<div class="icon" :style="{ 'background-color': item.color }"></div>
-								<div>{{ item.value }}</div>
-							</div>
 						</div>
 					</div>
 					<div>
@@ -175,8 +169,7 @@
 						</div>
 						<div class="articleContent">
 							<div class="articleTitle">{{ p.title }}</div>
-							<div class="contentStyle">
-								{{ p.intriduce }}
+							<div class="contentStyle" v-if="p.intriduce" v-html="p.intriduce ">
 							</div>
 						</div>
 					</div>
@@ -189,9 +182,7 @@
 						</div>
 						<div class="articleContent">
 							<div class="articleTitle">{{ p.title }}</div>
-							<div class="contentStyle">
-								{{ p.text }}
-							</div>
+							<div class="contentStyle" v-if="p.text" v-html="p.text "></div>
 						</div>
 					</div>
 				</div>
@@ -348,21 +339,20 @@
 							if (p.scoreYellow) scoreYellow = p.scoreYellow.match(/(\d+(\.\d+)?)/);
 							
 							if (
-								scoreYellow &&
-								p.factorScore >= Number(scoreYellow[0]) &&
-								p.factorScore <= Number(scoreYellow[1])
+								scoreYellow &&(p.factorScore >= Number(scoreYellow[0]) ||
+								p.factorScore <= Number(scoreYellow[1]))
+								
 							) {
 								p.color = "#FFC700";
 							} else if (
 								scoreOrange &&
-								p.factorScore >= Number(scoreOrange[0]) &&
-								p.factorScore <= Number(scoreOrange[1])
+								
 							) {
 								p.color = "#EB6100";
 							} else if (
-								scoreRed &&
-								(p.factorScore > Number(scoreRed[0]) ||
-									p.factorScore == Number(scoreRed[0]))
+								scoreRed &&(p.factorScore >= Number(scoreRed[0]) ||
+								p.factorScore <= Number(scoreRed[1]))
+								
 							) {
 								p.color = "#FF0000";
 							}
@@ -371,7 +361,6 @@
 								factorDataArr.push(p);
 							}
 						});
-
 						this.factorAnalysis.forEach((p1) => {
 							if (p1.scaleId == item.scaleId) {
 								factorAnalysisArr.push(p1);

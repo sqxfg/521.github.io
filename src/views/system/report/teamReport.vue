@@ -220,16 +220,7 @@
 
 					</el-table>
 
-					<div>
-						说明一：不同量表之间因预警分值的不同，预警程度(纬度)不同;
-					</div>
-					<div>
-						说明二：同一量表内总分与因子分预警分值不同，预警程度(纬度)不同;。
-					</div>
-					<div>
-						说明三：黄色预警:轻度;橙色预警:中度，红色预警:重度。
-						不同表格因上述原因展示的预警程度(纬度)也不同。
-					</div>
+					
 				</div>
 				<div class="intriduce border" v-if="item.factorDateArr&&item.factorDateArr.length>0">
 					<div class="topIcon">测评情况</div>
@@ -303,10 +294,7 @@
 						</div>
 						<div class="articleContent">
 							<div class="articleTitle">{{p.title}}</div>
-							<div class="contentStyle">
-								{{p.intriduce}}
-							</div>
-
+							<div class="contentStyle" v-if="p.intriduce" v-html="p.intriduce "></div>
 						</div>
 					</div>
 				</div>
@@ -318,9 +306,7 @@
 						</div>
 						<div class="articleContent">
 							<div class="articleTitle">{{p.title}}</div>
-							<div class="contentStyle">
-								{{p.text}}
-							</div>
+							<div class="contentStyle" v-if="p.text" v-html="p.text "></div>
 
 						</div>
 					</div>
