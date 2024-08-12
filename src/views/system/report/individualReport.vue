@@ -91,7 +91,7 @@
 				<div class="intriduce border" v-if="item.factorAnalysis.length > 0">
 					<div class="topIcon">因子分析</div>
 					<div class="titleStyle" style="justify-content: end" v-if="item.iswarning == '0'">
-						<div class="_display_row" >
+						<div class="_display_row">
 							<div v-for="degreeItem of degree" class="everyOne">
 								<div class="icon" :style="{ 'background-color': degreeItem.color }"></div>
 								<div>{{ degreeItem.value }}</div>
@@ -334,32 +334,36 @@
 							let scoreOrange,
 								scoreRed,
 								scoreYellow = "";
-							if (p.scoreOrange) scoreOrange = p.scoreOrange.match(/(\d+(\.\d+)?)/);
-							if (p.scoreRed) scoreRed = p.scoreRed.match(/(\d+(\.\d+)?)/);
-							if (p.scoreYellow) scoreYellow = p.scoreYellow.match(/(\d+(\.\d+)?)/);
-							
+							if (p.scoreOrange) scoreOrange = p.scoreOrange.split("&&");
+							if (p.scoreRed) scoreRed = p.scoreRed.split("&&");
+							if (p.scoreYellow) scoreYellow = p.scoreYellow.split("&&");
+
 							if (
-								scoreYellow &&(p.factorScore >= Number(scoreYellow[0]) ||
-								p.factorScore <= Number(scoreYellow[1]))
-								
+								scoreYellow && p.factorScore >= Number(scoreYellow[0].replace(/[^0-9]/g, '')) &&
+									
+								p.factorScore <= Number(scoreYellow[1].replace(/[^0-9]/g, ''))
+
 							) {
 								p.color = "#FFC700";
 							} else if (
 								scoreOrange &&
-								
+								p.factorScore >= Number(scoreOrange[0].replace(/[^0-9]/g, '')) &&
+								p.factorScore <= Number(scoreOrange[1].replace(/[^0-9]/g, ''))
 							) {
 								p.color = "#EB6100";
 							} else if (
-								scoreRed &&(p.factorScore >= Number(scoreRed[0]) ||
-								p.factorScore <= Number(scoreRed[1]))
+								scoreRed &&
+								p.factorScore > Number(scoreRed[0].replace(/[^0-9]/g, '')) 
 								
 							) {
 								p.color = "#FF0000";
 							}
 
+
 							if (p.scaleId == item.scaleId) {
 								factorDataArr.push(p);
 							}
+							console.log(p, "？？");
 						});
 						this.factorAnalysis.forEach((p1) => {
 							if (p1.scaleId == item.scaleId) {
@@ -409,8 +413,7 @@
 						{
 							label: "年龄  :",
 							value: this.templates.age,
-						}
-						,
+						},
 						{
 							label: "报告生成时间 :",
 							value: this.templates.taskCreateTime,
@@ -444,29 +447,31 @@
 								let scoreOrange,
 									scoreRed,
 									scoreYellow = "";
-								if (p.scoreOrange) scoreOrange = p.scoreOrange.match(/(\d+(\.\d+)?)/);
-								if (p.scoreRed) scoreRed = p.scoreRed.match(/(\d+(\.\d+)?)/);
-								if (p.scoreYellow) scoreYellow = p.scoreYellow.match(/(\d+(\.\d+)?)/);
-
+								if (p.scoreOrange) scoreOrange = p.scoreOrange.split("&&");
+								if (p.scoreRed) scoreRed = p.scoreRed.split("&&");
+								if (p.scoreYellow) scoreYellow = p.scoreYellow.split("&&");
+								
 								if (
-									scoreYellow &&
-									p.factorScore >= Number(scoreYellow[0]) &&
-									p.factorScore <= Number(scoreYellow[1])
+									scoreYellow && p.factorScore >= Number(scoreYellow[0].replace(/[^0-9]/g, '')) &&
+										
+									p.factorScore <= Number(scoreYellow[1].replace(/[^0-9]/g, ''))
+								
 								) {
 									p.color = "#FFC700";
 								} else if (
 									scoreOrange &&
-									p.factorScore >= Number(scoreOrange[0]) &&
-									p.factorScore <= Number(scoreOrange[1])
+									p.factorScore >= Number(scoreOrange[0].replace(/[^0-9]/g, '')) &&
+									p.factorScore <= Number(scoreOrange[1].replace(/[^0-9]/g, ''))
 								) {
 									p.color = "#EB6100";
 								} else if (
 									scoreRed &&
-									(p.factorScore > Number(scoreRed[0]) ||
-										p.factorScore == Number(scoreRed[0]))
+									p.factorScore > Number(scoreRed[0].replace(/[^0-9]/g, '')) 
+									
 								) {
 									p.color = "#FF0000";
 								}
+								
 								if (p.scaleWarnLevel == "0") {
 									item.scaleWarnLevelName = "正常";
 								} else if (p.scaleWarnLevel == "1") {
@@ -748,10 +753,11 @@
 		width: 450px;
 		margin-bottom: 0px !important;
 	}
-	
+
 	:deep(.el-form-item__content) {
 		font-size: 16px !important;
 	}
+
 	:deep(.el-form-item__label) {
 		color: #000 !important;
 		font-weight: 100;
