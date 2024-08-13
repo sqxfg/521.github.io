@@ -41,7 +41,7 @@
 
     </div>
     <div class="right-menu">
-      <div  v-if="level" class="dataBigScreen" :style="{backgroundColor:sliderObj.bgIconColor}"  @click="setBigScreen">
+      <div  v-if="level=='1'" class="dataBigScreen" :style="{backgroundColor:sliderObj.bgIconColor}"  @click="setBigScreen">
         <div  class="icon"><el-icon :style="{color:sliderObj.iconColor}"><Expand /></el-icon></div>
       <div  :style="{color:sliderObj.iconColor}">大屏数据</div>  
       </div>
