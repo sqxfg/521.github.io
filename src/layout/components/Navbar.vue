@@ -376,7 +376,6 @@ const setBigScreen=()=>{
 
     const url= proxy.$router.resolve({ path: "/BigScreen" });
   window.open(url.href,"_blank");
- console.log('不同时间')
   }
 
 }

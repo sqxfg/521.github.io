@@ -188,9 +188,11 @@ data.xFlist = everyXflist.map(itemA => {
   const itemB = foundRegionDeep.juniorList.find(item => item.code == itemA.code);
   return { ...itemA, ...itemB };
 });
-
-}
+console.log(data.xFlist)
 renderChart(currentMapName.value,mapLists)
+}
+
+
 
 
 }
@@ -229,6 +231,7 @@ const renderChart = (mapName, mapData,state) => {
       formatter: (params) => {
         if (params.data) {
           if(props.subordinateLimitation=='1'){
+
             let html = `
 
 <div class="scale"  style='  width: 250px;
@@ -416,7 +419,7 @@ areaColor: {
                 }
         },
         select: {},
-        zlevel: 1,
+        zlevel:2,
         data: data.xFlist,
       },{ //标记点图片
                         type: 'scatter',
@@ -438,7 +441,7 @@ areaColor: {
                         symbol: 'image://'+ icon,
                         symbolSize: [50, 50],
                         symbolOffset: [0, -20],
-                        zlevel: 2,
+                        zlevel:1 ,
                         data: data.xFlist,
                         animationDurationUpdate: 0, //数据更新动画的时长。
                     },
