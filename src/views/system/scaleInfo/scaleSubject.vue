@@ -158,7 +158,7 @@
 	function resetQuery() {
 		searchForm.value.content = ''
 		proxy.resetForm("searchFormRef");
-		
+    handleQuery();
 	}
 	//添加事件
 	function addFun() {
