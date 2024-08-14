@@ -16,9 +16,9 @@
 			<el-col :span="1.5" v-hasPermi="['system:scale:add']">
 				<el-button type="primary" plain @click="handleAdd">添加量表</el-button>
 			</el-col>
-			<el-col :span="1.5">
-				<el-button type="danger" plain @click="handleDelete" v-hasPermi="['system:scale:remove']">删除</el-button>
-			</el-col>
+<!--			<el-col :span="1.5">-->
+<!--				<el-button type="danger" plain @click="handleDelete" v-hasPermi="['system:scale:remove']">删除</el-button>-->
+<!--			</el-col>-->
 			<!-- <el-col :span="1.5">
 				<el-button type="warning" plain  @click="handleExport"
 					v-hasPermi="['system:scale:export']">导出</el-button>
@@ -35,7 +35,7 @@
 		<el-row>
 			<el-table v-loading="loading" :data="scaleList" @selection-change="handleSelectionChange"
 				:row-key="getRowKeys">
-				<el-table-column type="selection" width="55" align="center" :reserve-selection="true" />
+<!--				<el-table-column type="selection" width="55" align="center" :reserve-selection="true" />-->
 				<!-- <el-table-column label="" align="center" hidden prop="id" /> -->
 				<el-table-column label="量表名称" align="center" prop="name" />
 				<el-table-column label="量表标签" align="center" prop="labelName" />
@@ -51,6 +51,12 @@
 						</el-popover>
 					</template>
 				</el-table-column>
+        <el-table-column label="类型" align="center" prop="addtag">
+          <template #default="scope">
+            <p v-show="scope.row.addtag=='0'">平台量表</p>
+            <p v-show="scope.row.addtag=='1'">自主量表</p>
+          </template>
+        </el-table-column>
 				<el-table-column label="状态" align="center" prop="status">
 					<template #default="scope">
 						<p v-show="scope.row.status=='0'">未发布</p>
