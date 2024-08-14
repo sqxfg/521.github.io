@@ -1,5 +1,5 @@
 <template>
-  <div class="container">
+  <div class="container"  >
     <div class="sidebar left">
       <div class="topNumList">
         <div
@@ -53,9 +53,9 @@
             @click="setData(index,item.code)"
             :class="data.fwzItem == index ? 'active' : 'noActive'"
           >
-          <el-dropdown v-if="item.name=='更多'">
+          <el-dropdown v-if="item.code=='-1'">
         <span class="el-dropdown-link" >
-          更多
+          全部
         </span>
         <template #dropdown>
           <el-dropdown-menu>
@@ -266,12 +266,12 @@ const data = reactive({
 });
 
 const setData = (index,code) => {
+  data.fwzItem = index;
   if(code=='-1'){
-    data.fwzItem = index;
+
     return
   }
-  console.log(index,code)
-  data.fwzItem = index;
+
   setEquipment(code)
 };
 onMounted(() => {
@@ -294,13 +294,11 @@ const getEvery = () => {
         let largeList = JSON.parse(res.data.jsonData);
         data.subordinateLimitation = largeList.subordinateLimitation;
         data.equipment = largeList.equipment;
-        console.log(largeList);
         data.largeScreenEquipmentList=largeList.largeScreenEquipmentList
-   
         if( data.largeScreenEquipmentList.length>4){
           data.fwzList=largeList.largeScreenEquipmentList.slice(0,4)
           data.fwzList.push({
-          name:'更多',
+          name:'全部',
           code:'-1'
         })
         setData(0,data.fwzList[0].code)
@@ -360,7 +358,6 @@ const getEvery = () => {
         data.assessActList = largeList.largeScreenAppointment;
         data.factorList = largeList.largeScreenFactorList;
         data.tissueList = largeList.largeScreenTissueList;
-        console.log(data.tissueList,'data.tissueList')
       }
     })
     .catch((err) => {});

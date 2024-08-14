@@ -24,8 +24,7 @@ lists.forEach(el => {
     xAxisData.push(el.factor)
     yAxisData.push(el.countNum)
     
-});
-    console.log(lists)         
+});        
 echartInit(xAxisData,yAxisData)
 },{deep:true})
 

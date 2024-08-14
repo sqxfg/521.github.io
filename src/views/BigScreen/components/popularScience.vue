@@ -65,7 +65,6 @@ data.scienceList=newValue.popularTags
         
       ]
     drawLine(popularList)
-console.log(props.list)
 
 },{deep:true})
 onMounted(()=>{

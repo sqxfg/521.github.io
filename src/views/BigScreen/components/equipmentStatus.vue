@@ -40,7 +40,6 @@ const props = defineProps({
         num.push(el.useNum)
     });
     drawLine(date,num)
-    console.log(newValue,date,num,'1')
 },{deep:true})
 
 

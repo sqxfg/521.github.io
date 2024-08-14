@@ -48,7 +48,6 @@ onBeforeUnmount(()=>{
 
 watch(()=>props.list,(newValue,oldValue)=>{
 data.sexlist=newValue
-console.log(data.sexlist)
 let datalist= [ {value: newValue.perfectNum, name: '已完成'},
                 {value: newValue.unPerfectNum, name: '未完成'},] 
    data.ring=newValue.perfectPercent

@@ -18,9 +18,6 @@
 import { onMounted, reactive } from "vue"
 import * as echarts from 'echarts';
 const    colorList = [ '#2E84EF','#F5B754','#65CE66','#BBCEF1' ];
-const data=reactive({
-})
-
 const props = defineProps({
      list:{
       type: Object,

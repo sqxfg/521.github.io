@@ -40,7 +40,6 @@ const props = defineProps({
  	});
   
    watch(()=>props.list,(newValue,oldValue)=>{
-    console.log(newValue,'1')
 data.appointmentNum=newValue.appointmentNum
 data.schedulingDay=newValue.schedulingDay
 let lists={

@@ -173,8 +173,8 @@
 						</div>
 						<div class="articleContent">
 							<div class="articleTitle">{{p.title}}</div>
-							<div class="contentStyle">
-								{{p.text}}
+							<div class="contentStyle"  v-html="p.text">
+								
 							</div>
 							
 						</div>
@@ -189,8 +189,8 @@
 						</div>
 						<div class="articleContent">
 							<div class="articleTitle">{{p.title}}</div>
-							<div class="contentStyle">
-								{{p.text}}
+							<div class="contentStyle"  v-html="p.text">
+					
 							</div>
 							
 						</div>

@@ -47,9 +47,8 @@ const historyInfo = ref([]); // 记录历史点击的省市区，用于返回查
 import china from "./china.json";
 const goback = new URL("@/assets/bigScreen/goback.png", import.meta.url).href;
 const screenPop = new URL("@/assets/bigScreen/screenPop.png", import.meta.url).href;
-const bgimage = new URL("@/assets/bigScreen/mapImage.png", import.meta.url)
-  .href;
-  import icon from '@/assets/bigScreen/mapIcon.png';
+const bgimage = new URL("@/assets/bigScreen/mapImage.png", import.meta.url).href;
+import icon from '@/assets/bigScreen/mapIcon.png';
 
   const scale = ref(1);
 
@@ -84,7 +83,6 @@ const setMapList=(mapDw)=>{
   if(mapDw){
     initAdCode.value=mapDw.adcode
     if(initAdCode.value=='100000')
-    console.log(mapDw.adcode,data.screenList)
     currentMapName.value=initAdCode.value=='100000'?'china':mapDw.name?mapDw.name:data.screenList.filter(item=>item.code== initAdCode.value)[0].name
   getMapData(initAdCode.value)
   }else{
@@ -109,11 +107,6 @@ getMapData(initAdCode.value)
 }
 })
 }
-
-
-        
-   
-
 }
 
 
@@ -145,7 +138,6 @@ const getMapData = async (code) => {
 
           // 获取当前选中的省市区的所有名称和编码
           mapLists.features.forEach((item) => {
-        // console.log(item.properties.centroid)
         if (currentMapName.value=='china') {
           dataList.push({
             code: item.properties.adcode,
@@ -163,10 +155,8 @@ const getMapData = async (code) => {
       });
       // renderChart(currentMapName.value, mapLists);
       integrationData(dataList,mapLists)
-      console.log(dataList,'mapLists')
 };
 const   integrationData=(dataList,mapLists)=>{
-  console.log(initAdCode.value)
 if(initAdCode.value=='100000'){
 
   data.xFlist = data.screenList.map(itemA => {
@@ -177,7 +167,6 @@ if(initAdCode.value=='100000'){
 renderChart(currentMapName.value,mapLists)
 }else{
   let everyXflist=[]
-  console.log(data.screenList,'foundRegionDeep')
 const foundRegionDeep = findRegionRecursively(data.screenList,initAdCode.value)
 
 foundRegionDeep.juniorList.forEach(el => {
@@ -188,7 +177,6 @@ data.xFlist = everyXflist.map(itemA => {
   const itemB = foundRegionDeep.juniorList.find(item => item.code == itemA.code);
   return { ...itemA, ...itemB };
 });
-console.log(data.xFlist)
 renderChart(currentMapName.value,mapLists)
 }
 
@@ -207,7 +195,6 @@ const renderChart = (mapName, mapData,state) => {
   // 注册: registerMap('地图名称', 地图数据）, 地图名称须和option里面的map一致
   echarts.registerMap(mapName, mapData);
   // let  mapJson = echarts.getOption().series[0].map;
-  // console.log(echarts.getOption(),'mapJson')
   // 地图配置项
   const option = {
     dragZoom: true,
@@ -283,10 +270,7 @@ color: #A9B7CF;'>人员总数：<span style="color:#E69A03">${params.data.people
       `;
       return html;
           }
-
-
         } else {
-          
         }
       },
     },
@@ -458,11 +442,9 @@ areaColor: {
 
   // 下钻
   initChinaMap.value.on("click", (params) => {
-    console.log(params)
     const activeItem = mapList.value.find((item) => item.name == params.name);
     // 判断有子级的时候才可以下钻
     if (activeItem && activeItem.adcode && activeItem.childrenNum) {
-      console.log(activeItem,'click')
 
   if(setDragg.value=='1'){
 
@@ -487,7 +469,6 @@ areaColor: {
 
 };
 const findRegionRecursively=(regions, targetCode)=>{
-  console.log(regions,targetCode)
   for (const region of regions) {
   
     if (region.code == targetCode) {
@@ -537,7 +518,6 @@ function endDrag() {
     }else{
       setDragg.value='1'
     }
-    console.log(setDragg.value,'endDrag')
     dragging.value=false
 }
 onMounted(() => {
@@ -567,6 +547,7 @@ const goBacks = () => {
     tsShow.value=true
     setTimeout(() => {
       tsShow.value=false
+      loading.value=false
     }, 2000);
   }
 
@@ -574,7 +555,6 @@ const goBacks = () => {
 function handleWheel(event) {
     // 判断滚轮方向
     const delta = event.wheelDelta ? event.wheelDelta : -event.deltaY;
-    console.log(delta)
     if (delta < 0) {
       // 向上滚动（向着放大）
       scale.value *= 1.05; // 增加5%

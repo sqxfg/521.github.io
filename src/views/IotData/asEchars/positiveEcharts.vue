@@ -26,7 +26,7 @@
                 <div class="chartsItem" id="Scatter" style="width:350px;height:300px;"></div>
             </div>
             <div class="bottomTitle">
-                RP间期(ms)
+                RR间期(ms)
              </div>
         </div>
         <div class="histogram">
@@ -360,7 +360,7 @@ onMounted(()=>{
 }
 .histogram{
     margin-bottom:20px;
-    width:355px;
+    width:33%;
 }
 .charTitle{
     margin:0 auto;
