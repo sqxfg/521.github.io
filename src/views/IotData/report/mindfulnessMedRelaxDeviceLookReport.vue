@@ -128,7 +128,7 @@
 
 					</div>
 				</div>
-        <div class="intriduce border">
+        <!-- <div class="intriduce border">
 					<div class="topIcon">EEG曲线</div>
 					<div class="textStyle" >
                
@@ -136,12 +136,12 @@
 
 
 					</div>
-				</div>
+				</div> -->
       </div>
       <div id="exportfileFour">
 
  
-        <div class="intriduce border">
+        <!-- <div class="intriduce border">
 					<div class="topIcon">EEG能量谱</div>
 					<div class="textStyle" >
                
@@ -149,7 +149,7 @@
 
 
 					</div>
-				</div>
+				</div> -->
         <div class="intriduce border"   >
           <div class="topIcon">复合评价</div>
           <div class="textStyle">
