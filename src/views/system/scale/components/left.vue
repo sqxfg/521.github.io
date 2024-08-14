@@ -35,6 +35,7 @@
 		<el-row>
 			<el-table v-loading="loading" :data="scaleList" @selection-change="handleSelectionChange"
 				:row-key="getRowKeys">
+        <el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="100" />
 <!--				<el-table-column type="selection" width="55" align="center" :reserve-selection="true" />-->
 				<!-- <el-table-column label="" align="center" hidden prop="id" /> -->
 				<el-table-column label="量表名称" align="center" prop="name" />
@@ -51,10 +52,10 @@
 						</el-popover>
 					</template>
 				</el-table-column>
-        <el-table-column label="类型" align="center" prop="addtag">
+        <el-table-column label="来源" align="center" prop="addtag">
           <template #default="scope">
             <p v-show="scope.row.addtag=='0'">平台量表</p>
-            <p v-show="scope.row.addtag=='1'">自主量表</p>
+            <p v-show="scope.row.addtag=='1'">单位量表</p>
           </template>
         </el-table-column>
 				<el-table-column label="状态" align="center" prop="status">
@@ -497,7 +498,12 @@
 				this.download('system/scale/export', {
 					...this.queryParams
 				}, `scale_${new Date().getTime()}.xlsx`)
-			}
+			},
+      indexMethod(index) {
+        return (
+            (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1
+        );
+      },
 		}
 	};
 </script>
