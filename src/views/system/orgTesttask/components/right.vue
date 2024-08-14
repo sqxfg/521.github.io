@@ -66,8 +66,11 @@
 				<el-table-column type="selection" width="55" reserve-selection />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
-				<el-table-column prop="taskRange" label="测评人员" show-overflow-tooltip />
-
+				<el-table-column prop="taskRange" label="测评人员" show-overflow-tooltip>
+					<template #default="scope">
+						<div>{{scope.row.taskRange.slice(0, -1)}}</div>
+					</template>
+				</el-table-column>
 				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-for="p of typeNameList">
@@ -141,8 +144,8 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :typeNameList="typeNameList" :detailRow="detailRow"
-			ref="EvaluationInformation">
+		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :typeNameList="typeNameList"
+			:detailRow="detailRow" ref="EvaluationInformation">
 		</EvaluationInformation>
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
@@ -263,10 +266,10 @@
 					str += d.getFullYear() + "-"; //获取当前年份
 					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
 					str += d.getDate() + " ";
-					if(this.tableCheckedVal.length==0){
+					if (this.tableCheckedVal.length == 0) {
 						this.$message.error("请选择一条数据后操作");
 						return false
-					}else if(this.tableCheckedVal.length>1){
+					} else if (this.tableCheckedVal.length > 1) {
 						this.$message.error("该操作只可选择一条数据");
 						return false
 					}
@@ -281,16 +284,16 @@
 					).then(res => {
 						console.log(res, "res");
 					})
-				}else if (e == '3') {
+				} else if (e == '3') {
 					let d = new Date();
 					let str = "";
 					str += d.getFullYear() + "-"; //获取当前年份
 					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
 					str += d.getDate() + " ";
-					if(this.tableCheckedVal.length==0){
+					if (this.tableCheckedVal.length == 0) {
 						this.$message.error("请选择一条数据后操作");
 						return false
-					}else if(this.tableCheckedVal.length>1){
+					} else if (this.tableCheckedVal.length > 1) {
 						this.$message.error("该操作只可选择一条数据");
 						return false
 					}
