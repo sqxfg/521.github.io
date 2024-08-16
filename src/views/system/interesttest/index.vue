@@ -115,7 +115,6 @@
 	const testtype=ref("")
 	const testId=ref("")
 	const openChild=ref(false)
-	const ImageUrl=ref("")
 	const ids=ref('')
 	const tableList=ref([])
 	const total=ref(0)
@@ -161,7 +160,6 @@
 	}
 	const handleUploadSuccess=(res, file)=>{
 		if (res.code === 200) {
-			ImageUrl.value=res.data.url;
 			addform.value.testImage=res.data.url;
 		}
 		
@@ -189,7 +187,7 @@
 		
 	}
 	const handleUpdate=(row)=>{
-		addform.value=row;
+    addform.value = JSON.parse(JSON.stringify(row));
 		open.value=true;
 		
 	}
@@ -204,7 +202,6 @@
 		 proxy.resetForm("formAdd");
 	}
 	const submitForm=()=>{
-		addform.value.testImage=ImageUrl;
 		proxy.$refs["formAdd"].validate(valid => {
 			if(valid){
 				if(addform.value.id){
