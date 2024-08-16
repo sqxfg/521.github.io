@@ -7,7 +7,8 @@
 		<el-button type="primary" plain @click="handleAddFun" v-hasPermi="['system:interesttest:add']">添加分值统计</el-button>
 	</el-row>
 	<el-table :data="tableList" style="width: 100%" >
-		<el-table-column type="index" width="80" align="center" label="题目序号" />
+<!--		<el-table-column type="index" width="80" align="center" label="题目序号" />-->
+     <el-table-column prop="resultOrder" align="center" label="答案顺序" />
 		 <el-table-column  align="center" label="对应分数" v-if="testType=='0'">
 			 <template #default="scope">
 				  <div>{{ scope.row.minStore }}-{{scope.row.maxStore}}</div>
@@ -50,11 +51,11 @@
 			<template v-if="testType=='0'">
 				<el-row style="display: flex;align-items: center;">
 					<el-form-item label="分值区间:" prop="minStore" required >
-						<el-input v-model="addform.minStore" placeholder="最小分值" clearable  style="width: calc(100% - 30px);"/>
-						<span style="display: flex;width: 25px;height: 1px;border: 1px solid #999;"></span>
+						<el-input v-model="addform.minStore" placeholder="最小分值" clearable  style="width: 150px;"/>
+						<span style="display: flex;width: 25px; height: 1px; border: 1px solid #999;"></span>
 					</el-form-item>
 					<el-form-item  prop="maxStore" label-width="0" required>
-						<el-input v-model="addform.maxStore" placeholder="最大分值" clearable />
+						<el-input v-model="addform.maxStore" placeholder="最大分值" clearable style="width: 150px;"/>
 					</el-form-item>
 				</el-row>
 			</template>
@@ -165,6 +166,7 @@
 		proxy.$refs["addformRef"].validate(valid => {
 			if(valid){
 				if(!addform.value.id){
+          addform.value.testId = testId.value;
 					addTestScore(addform.value).then(res=>{
 						proxy.$modal.msgSuccess("添加成功");
 						open.value = false;
