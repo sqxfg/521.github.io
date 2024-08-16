@@ -37,6 +37,22 @@ const  drawLine=(data)=>{
 }else if(props.ids=='InterveneId'){
   formatter='{c}'+'(' +'{d}%'+')'
 }
+let legend= {
+    orient: 'vertical', //竖向展示
+     left:'80%',  
+     height:'80%',  //图例容器的高度，超过会换行展示
+     top:'35%',
+  }
+if(data.length>5){
+  legend= {
+    orient: 'vertical', //竖向展示
+     left:'75%',  
+     height:'80%',  //图例容器的高度，超过会换行展示
+     top:'15%',
+  }
+}
+
+
                 let myChart = echarts.init(document.getElementById(props.ids))
                 // 直方图
                 myChart.setOption({
@@ -48,12 +64,7 @@ bottom: '5%', // 距离底部的距离
     tooltip: {
       trigger: 'item'
     },
-    legend: {
-    orient: 'vertical', //竖向展示
-     left:'80%',  
-     height:'80%',  //图例容器的高度，超过会换行展示
-     top:'35%',
-  },
+    legend:legend,
     series: [
       {
         name: '',

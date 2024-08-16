@@ -89,7 +89,7 @@ const  drawLine=(datalist)=>{
         label: {
             color:'#B0C5DF',
               formatter:  function(params) {
-     return  params.name+"\n"+"\n"+params.value+"人"
+     return  params.name+"\n"+params.value+"人"
 }
               
            
@@ -135,7 +135,7 @@ const  drawLine=(datalist)=>{
   .littleContainer{
     display: flex;
     justify-content: space-between;
-    margin: 1vh 0;
+ 
 }
 
 .disflex{
@@ -145,6 +145,7 @@ const  drawLine=(datalist)=>{
 }
 .left{
     width: 39%;
+    margin: 1vh 0;
 }
 .right{
     width: 60%;
