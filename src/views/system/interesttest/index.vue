@@ -173,6 +173,9 @@
 	const resetQuery=()=>{
 		handleClear()
 	}
+  const cancel=()=>{
+    open.value = false
+  }
 	const handleImgRemove=()=>{
 		
 	}

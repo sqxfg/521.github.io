@@ -354,10 +354,11 @@
 		})
 	}
 	const deleteOptonFun=()=>{
-		addNum.value--
 		if(addOptionsList.value.length<=2){
 			return false
-		}
+		} else {
+      addNum.value--
+    }
 		addOptionsList.value.splice(addOptionsList.value.length-1,1)
 	}
 	const handleClose=()=>{
