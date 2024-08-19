@@ -149,7 +149,7 @@
           <el-select
             v-model="addform.growtagId"
             style="width: 100%"
-            placeholder="请选择终端名称"
+            placeholder="请选择分类名称"
           >
             <el-option
               v-for="item in tagList"
