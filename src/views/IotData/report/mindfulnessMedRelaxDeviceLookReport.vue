@@ -307,8 +307,10 @@ let list =JSON.parse(res.data.meSense)
 let meegPower=JSON.parse(res.data.meegPower)
 setSevEightList(meegPower)
 list.forEach(el => {
+if(el){
   data.attentionList.push(el.attention)
   data.meitatiamyList.push(el.meditation)
+}
 });
     data.averageList=[{
       label:'专注度',
@@ -614,6 +616,7 @@ thetaList:[],
   }
 
 data.forEach(el=>{
+if(el){
   list.deltaList.push(el.delta)
   list.highAlphaList.push(el.highAlpha)
   list.highBetaList.push(el.highBeta)
@@ -622,6 +625,7 @@ data.forEach(el=>{
   list.lowGammaList.push(el.lowGamma)
   list.middleGammaList.push(el.middleGamma)
   list.thetaList.push(el.theta)
+}
 })
 let eightList=[{
           value: average(list.deltaList),  
@@ -670,8 +674,8 @@ let eightList=[{
 
 
 
-sevenLine(list)
-eightLine(eightList)
+// sevenLine(list)
+// eightLine(eightList)
 }
 const countOccurrences=(arr,min,max)=> {
   return arr.filter(num => num>min&&num<max).length;
