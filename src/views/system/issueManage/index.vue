@@ -555,7 +555,7 @@ const getList = () => {
 };
 getList();
 const getTagList = (val) => {
-  getTagLists(val).then((res) => {
+  getTagLists(val, "2").then((res) => {
     tagList.value = res.data;
   });
 };

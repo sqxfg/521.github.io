@@ -472,6 +472,7 @@ const handleSelectionChange = (selection) => {
 };
 const softSelectChange = (val, el) => {
   if (val) {
+    console.log(val, el, "val");
     softwareVal.value = val;
     getTagList(val);
   }
@@ -665,7 +666,7 @@ const getList = () => {
 };
 getList();
 const getTagList = (val) => {
-  getTagLists(val).then((res) => {
+  getTagLists(val, "1").then((res) => {
     tagList.value = res.data;
   });
 };
