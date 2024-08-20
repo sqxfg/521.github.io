@@ -104,7 +104,7 @@
             </el-button>
             <!-- v-hasPermi="['system:organizational:edit']" -->
             <el-button
-              v-if="scope.row.reply == 0"
+              v-if="scope.row.reply == 0 && scope.row.isLogin != 0"
               size="small"
               type="primary"
               link
@@ -112,7 +112,11 @@
               >回复
             </el-button>
             <el-button
-              v-if="scope.row.disclosure == 0"
+              v-if="
+                scope.row.disclosure == 0 &&
+                scope.row.isLogin != 0 &&
+                scope.row.reply != 0
+              "
               size="small"
               type="primary"
               link
@@ -120,7 +124,11 @@
               >公开
             </el-button>
             <el-button
-              v-if="scope.row.disclosure == 1"
+              v-if="
+                scope.row.disclosure == 1 &&
+                scope.row.isLogin != 0 &&
+                scope.row.reply != 0
+              "
               size="small"
               type="primary"
               link
