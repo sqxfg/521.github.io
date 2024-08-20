@@ -553,7 +553,13 @@ export default {
 
     this.tenantName = getTenantName();
     getData("org_nature").then((res) => {
-      this.natureList = res.data;
+      // this.natureList = res.data;
+      // 新增附属单位时，不允许单位性质是'心理机构'
+      res.data.forEach((item) => {
+        if (item.dictLabel !== '心理机构') {
+          this.natureList.push(item);
+        }
+      });
     });
   },
 };
