@@ -238,6 +238,7 @@
           prop="reportsLimitation"
           label="团体报告是否进行即时生成 : "
           label-width="200px"
+          v-if="formVal.orgNature !== '5'"
         >
           <el-switch
             v-model="formVal.reportsLimitation"
@@ -247,6 +248,9 @@
             "
           />
         </el-form-item>
+        <div class="textStyle" v-if="formVal.orgNature !== '5'">
+          关闭后团体报告将在次日进行生成，开启后团体报告将实时生成
+        </div>
         <el-form-item
           prop="answeringMode"
           label="接听方式 : "
@@ -266,9 +270,6 @@
             />
           </el-select>
         </el-form-item>
-        <div class="textStyle">
-          关闭后团体报告将在次日进行生成，开启后团体报告将实时生成
-        </div>
 
         <!-- <el-form-item prop="isOpen" label="当前账号是否关联学校体系 : " label-width="200px" v-if="false">
 					<el-switch v-model="formVal.isOpen"
