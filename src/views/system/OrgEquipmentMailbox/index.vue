@@ -16,6 +16,45 @@
           class="_input"
         />
       </el-form-item>
+      <el-form-item prop="reply">
+        <el-select placeholder="请选择回复状态" v-model="queryParams.reply">
+          <el-option label="未回复" value="0" />
+          <el-option label="已回复" value="1" />
+        </el-select>
+      </el-form-item>
+      <el-form-item prop="disclosure">
+        <el-select
+          placeholder="请选择公开状态"
+          v-model="queryParams.disclosure"
+        >
+          <el-option label="未公开" value="0" />
+          <el-option label="已公开" value="1" />
+        </el-select>
+      </el-form-item>
+      <el-form-item prop="softwareBrandName">
+        <el-select
+          placeholder="请选择信件来源"
+          v-model="queryParams.softwareBrandName"
+          clearable
+        >
+          <el-option
+            v-for="item in terminalList"
+            :key="item.dictValue"
+            :label="item.dictLabel"
+            :value="item.dictValue"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item prop="pickerVal">
+        <el-date-picker
+          @change="pickerChange"
+          v-model="pickerVal"
+          type="daterange"
+          value-format="YYYY-MM-DD"
+          start-placeholder="开始时间"
+          end-placeholder="结束时间"
+        />
+      </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="search">搜索</el-button>
         <el-button icon="refresh" @click="reset">重置</el-button>
@@ -61,7 +100,7 @@
           show-overflow-tooltip
         />
         <el-table-column
-          prop="createTime"
+          prop="addTime"
           label="写信时间"
           width="200"
           show-overflow-tooltip
@@ -216,7 +255,7 @@
               </el-col>
               <el-col :span="4">
                 <el-form-item label="添加时间 :">
-                  {{ detailRow.createTime }}
+                  {{ detailRow.addTime }}
                 </el-form-item>
               </el-col>
               <el-col :span="24">
@@ -238,7 +277,7 @@
               </el-col>
               <el-col :span="4" v-if="replytype == 0">
                 <el-form-item label="">
-                  {{ detailRow.visName }}
+                  {{ detailRow.replyName }}
                 </el-form-item>
               </el-col>
               <el-col :span="24" v-if="replytype == 1">
@@ -289,8 +328,14 @@ export default {
         userId: getStorage("userId"),
         roleId: getStorage("roleId"),
         keyWord: "",
+        reply: "",
+        disclosure: "",
+        softwareBrandName: "",
+        params: { beginTime: undefined, endTime: undefined },
       }, //列表接口数据
+      pickerVal: "",
       tableData: [],
+      terminalList: [],
       loading: true,
       total: 0,
       replyContent: "",
@@ -316,6 +361,19 @@ export default {
           this.replyContent = "";
           this.getList();
         });
+      }
+    },
+    pickerChange(val) {
+      if (val) {
+        this.queryParams.params = {
+          beginTime: val[0],
+          endTime: val[1],
+        };
+      } else {
+        this.queryParams.params = {
+          beginTime: undefined,
+          endTime: undefined,
+        };
       }
     },
     setDisclosure(type) {
@@ -344,7 +402,20 @@ export default {
       this.getList();
     },
     reset() {
-      this.$refs.queryForm.resetFields();
+      //   this.$refs.queryForm.resetFields();
+      this.pickerVal = "";
+      this.queryParams = {
+        pageNum: 1,
+        pageSize: 10,
+        orgId: getStorage("orgId"),
+        userId: getStorage("userId"),
+        roleId: getStorage("roleId"),
+        keyWord: "",
+        reply: "",
+        disclosure: "",
+        softwareBrandName: "",
+        params: { beginTime: undefined, endTime: undefined },
+      };
       this.getList();
     },
     editClient(row) {},
@@ -377,6 +448,10 @@ export default {
       });
     },
     getList() {
+      // 获取终端列表
+      getData("sys_software_brand").then((res) => {
+        this.terminalList = res.data;
+      });
       this.loading = true;
       getPsychologicalList(this.queryParams).then((res) => {
         this.tableData = res.rows;
