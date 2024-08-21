@@ -3,7 +3,7 @@
 		<el-drawer @close="handleClose" v-model="showLeader" style="position: absolute;" direction="ltr"
 			:wrapperClosable="false" :modal-append-to-body="false" :append-to-body="false" :visible.sync="visible"
 			size="900">
-			<div class="manipulate">
+			<div class="manipulate" v-if="orgNature !== '5'">
 				<div class="manipulate-lf">快捷操作</div>
 				<div class="manipulate-rg">
 					<div v-for="(p,index) of moduleList" @click="toRouter(index)" class="manipulate-module">{{p.title}}
@@ -12,7 +12,7 @@
 			</div>
 			<div class="topSearch">
 				<div class="topSearch_left" @click="goIndex">首页</div>
-				<div class="topSearch_right">
+				<div class="topSearch_right" v-if="orgNature !== '5'">
 					<el-input placeholder="菜单搜索" v-model="moduleValue" @input="inputModule" style="height: 100%;" clearable>
 					</el-input>
 				</div>
@@ -115,6 +115,7 @@
 	})
 
 	const moduleList = ref([])
+  const orgNature = getStorage("orgNature");
 	
 	moduleList.value = [{
 			title: "创建测评",
