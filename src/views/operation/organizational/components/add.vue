@@ -145,6 +145,7 @@
           prop="subordinateLimitation"
           label="是否允许创建下属单位 : "
           label-width="200px"
+          v-if="formVal.orgNature !== '5'"
         >
           <el-switch
             v-model="formVal.subordinateLimitation"
@@ -160,7 +161,7 @@
           prop="subordinateLevel"
           label="允许创建下属体系 : "
           label-width="200px"
-          v-if="showInput"
+          v-if="showInput && formVal.orgNature !== '5'"
         >
           <el-select
             placeholder="请下属层级数量"
@@ -182,7 +183,7 @@
           prop="subordinateNum"
           label="允许创建下属个数 : "
           label-width="200px"
-          v-if="showInput"
+          v-if="showInput && formVal.orgNature !== '5'"
         >
           <el-select
             placeholder="请下属个数"
@@ -204,6 +205,7 @@
           prop="specification"
           label="人员账号生成规则 : "
           label-width="200px"
+          v-if="formVal.orgNature !== '5'"
         >
           <el-select
             placeholder="请选择生成规则"
@@ -223,7 +225,7 @@
         <el-form-item
           prop="namePrefix"
           label="人员账号前缀 : "
-          v-if="showRuleInput"
+          v-if="showRuleInput && formVal.orgNature !== '5'"
         >
           <el-input
             class="_inputWidth"
@@ -249,6 +251,7 @@
           prop="answeringMode"
           label="接听方式 : "
           label-width="200px"
+          v-if="formVal.orgNature !== '5'"
         >
           <el-select
             placeholder="请选择接听方式"
@@ -426,6 +429,7 @@ export default {
       showInput: false,
       showRuleInput: false,
       roleList: [],
+      allRoleList: "", // 所有的角色
       rules: {
         orgName: [
           {
@@ -560,11 +564,35 @@ export default {
     changeOrgNature(e) {
       if ("0" == e) {
         this.orgNatureVal = true;
+        this.roleList = [];
+        this.allRoleList.forEach((item) => {
+          if ('心理机构管理员' !== item.roleName) {
+            this.roleList.push(item);
+          }
+        });
+
+      } else if ("5" == e) {  // 单位性质为心理机构
+        this.orgNatureVal = false;
+        this.stageVal = false;
+        this.roleList = [];
+        this.allRoleList.forEach((item) => {
+          if ('心理机构管理员' == item.roleName) {
+            this.roleList.push(item);
+          }
+        });
+
       } else {
         this.orgNatureVal = false;
         this.stageVal = false;
+        this.roleList = [];
+        this.allRoleList.forEach((item) => {
+          if ('心理机构管理员' !== item.roleName) {
+            this.roleList.push(item);
+          }
+        });
       }
       this.formVal.stage = "";
+      this.formVal.roleIds = "";
     },
     changeStage(e) {
       if (e === "0") {
@@ -597,6 +625,7 @@ export default {
       } else {
         this.stageVal = false;
       }
+      this.formVal.educational = "";
     },
     handleChange(value) {
       let areaRegion = [];
@@ -697,6 +726,7 @@ export default {
       };
       queryRoles("2").then((res) => {
         this.roleList = res.data;
+        this.allRoleList = res.data;
       });
       getData("answering_mode").then((res) => {
         this.modeList = res.data;
