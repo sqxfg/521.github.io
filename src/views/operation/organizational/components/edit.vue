@@ -57,12 +57,12 @@
 					<el-input class="_inputWidth" v-model="formVal.nickName" placeholder="请输入账号归属人" />
 				</el-form-item>
 				<el-form-item prop="roleIds" label="※功能角色 : " label-width="200px">
-					<el-select placeholder="请选择功能角色" v-model="formVal.roleIds" class="_inputWidth">
+					<el-select placeholder="请选择功能角色" v-model="formVal.roleIds" class="_inputWidth" :disabled="formVal.orgNature == '5'">
 						<el-option :label="item.roleName" :value="item.roleId" v-for="(item, index) of roleList"
 							:key="index" />
 					</el-select>
 				</el-form-item>
-				<el-form-item prop="subordinateLimitation" label="是否允许创建下属单位 : " label-width="200px">
+				<el-form-item prop="subordinateLimitation" label="是否允许创建下属单位 : " label-width="200px" v-if="formVal.orgNature !== '5'">
 					<el-switch v-model="formVal.subordinateLimitation" @change="changeSwitch" style="
               --el-switch-on-color: #13ce66;
               --el-switch-off-color: #ff4949;
@@ -86,35 +86,35 @@
 				<div class="textStyle" v-if="showInput">
 					单位个数与系统无关，每增加一个单位其总数+1。
 				</div>
-				<el-form-item prop="specification" label="※人员账号生成规则 : " label-width="200px">
+				<el-form-item prop="specification" label="※人员账号生成规则 : " label-width="200px" v-if="formVal.orgNature !== '5'">
 					<el-select placeholder="请选择生成规则" v-model="formVal.specification" class="_inputWidth"
 						@change="changeRule">
 						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item, index) of ruleList"
 							:key="index" />
 					</el-select>
 				</el-form-item>
-				<div class="textStyle">
+				<div class="textStyle" v-if="formVal.orgNature !== '5'">
 					账号生成规则为：【SDDT+年月日+序列】例如：SDDT202305071
 				</div>
 				<el-form-item prop="namePrefix" label="※人员账号前缀 : " v-if="showRuleInput">
 					<el-input class="_inputWidth" v-model="formVal.namePrefix" placeholder="请输入人员账号前缀"
 						onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')" />
 				</el-form-item>
-				<el-form-item prop="reportsLimitation" label="团体报告是否进行即时生成 : " label-width="200px">
+				<el-form-item prop="reportsLimitation" label="团体报告是否进行即时生成 : " label-width="200px" v-if="formVal.orgNature !== '5'">
 					<el-switch v-model="formVal.reportsLimitation" style="
               --el-switch-on-color: #13ce66;
               --el-switch-off-color: #ff4949;
             " />
 				</el-form-item>
-				<el-form-item prop="answeringMode" label="接听方式 : " label-width="200px">
+        <div class="textStyle" v-if="formVal.orgNature !== '5'">
+          关闭后团体报告将在次日进行生成，开启后团体报告将实时生成
+        </div>
+				<el-form-item prop="answeringMode" label="接听方式 : " label-width="200px" v-if="formVal.orgNature !== '5'">
 					<el-select placeholder="请选择接听方式" v-model="formVal.answeringMode" class="_inputWidth">
 						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item, index) of modeList"
 							:key="index" />
 					</el-select>
 				</el-form-item>
-				<div class="textStyle">
-					关闭后团体报告将在次日进行生成，开启后团体报告将实时生成
-				</div>
 
 				<!-- <el-form-item prop="isOpen" label="当前账号是否关联学校体系 : " label-width="200px" v-if="false">
 					<el-switch v-model="formVal.isOpen"

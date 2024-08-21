@@ -59,7 +59,7 @@
             }}</span>
           </span>
         </el-descriptions-item>
-        <el-descriptions-item label="是否允许创建下属单位">{{
+        <el-descriptions-item v-if="formVal.orgNature !== '5'" label="是否允许创建下属单位">{{
           formVal.subordinateLimitation == "0" ? "是" : "否"
         }}</el-descriptions-item>
         <el-descriptions-item
@@ -72,7 +72,7 @@
           v-if="formVal.subordinateLimitation == '0'"
           >{{ formVal.subordinateNum }}</el-descriptions-item
         >
-        <el-descriptions-item label="人员账号生成规则">
+        <el-descriptions-item v-if="formVal.orgNature !== '5'" label="人员账号生成规则">
           <span v-for="item of ruleList">
             <span v-if="formVal.specification == item.dictValue">{{
               item.dictLabel
@@ -88,10 +88,10 @@
           "
           >{{ formVal.namePrefix }}</el-descriptions-item
         >
-        <el-descriptions-item label="团体报告是否进行即时生成">{{
+        <el-descriptions-item v-if="formVal.orgNature !== '5'" label="团体报告是否进行即时生成">{{
           formVal.reportsLimitation == "0" ? "是" : "否"
         }}</el-descriptions-item>
-        <el-descriptions-item label="接听方式">{{
+        <el-descriptions-item v-if="formVal.orgNature !== '5'" label="接听方式">{{
           formVal.answeringMode == "0" ? "心理专线" : "虚拟通话"
         }}</el-descriptions-item>
         <el-descriptions-item label="合同期限">{{
