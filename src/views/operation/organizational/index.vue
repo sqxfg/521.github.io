@@ -16,7 +16,16 @@
           class="_input"
         />
       </el-form-item>
-
+      <el-form-item prop="orgNature">
+        <el-select placeholder="请选择单位性质" v-model="queryParams.orgNature">
+          <el-option
+              :label="item.dictLabel"
+              :value="item.dictValue"
+              v-for="(item, index) of natureList"
+              :key="index"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="search">搜索</el-button>
         <el-button icon="refresh" @click="reset">重置</el-button>
@@ -66,6 +75,19 @@
           label="超管账号"
           show-overflow-tooltip
         />
+        <el-table-column
+            prop="orgNature"
+            label="单位性质"
+            show-overflow-tooltip
+        >
+          <template #default="scope">
+            <div v-for="(item, index) in natureList">
+              <div v-if="item.dictValue == scope.row.orgNature">
+                {{ item.dictLabel }}
+              </div>
+            </div>
+          </template>
+        </el-table-column>
         <el-table-column prop="nickName" label="联系人" show-overflow-tooltip />
         <el-table-column
           prop="phonenumber"
@@ -173,6 +195,7 @@ export default {
       tableData: [],
       loading: true,
       total: 0,
+      natureList: "",
     };
   },
 
@@ -284,6 +307,10 @@ export default {
         setTimeout(() => {
           this.loading = false;
         }, 800);
+      });
+
+      getData("org_nature").then((res) => {
+        this.natureList = res.data;
       });
     },
   },

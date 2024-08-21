@@ -176,7 +176,7 @@
             />
           </el-select>
         </el-form-item>
-        <div class="textStyle" v-if="showInput">
+        <div class="textStyle" v-if="showInput && formVal.orgNature !== '5'">
           下属单位拥有和主账号同等权利的功能，所以看数据仅限于自己单位内部数据
         </div>
         <el-form-item
@@ -198,7 +198,7 @@
             />
           </el-select>
         </el-form-item>
-        <div class="textStyle" v-if="showInput">
+        <div class="textStyle" v-if="showInput && formVal.orgNature !== '5'">
           单位个数与系统无关，每增加一个单位其总数+1。
         </div>
         <el-form-item
