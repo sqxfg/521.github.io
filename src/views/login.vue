@@ -167,8 +167,11 @@
       </div>
       <div class="tip-div" style="user-select: none">
         <div class="tip-content">
-          心理生态云平台始终坚持走在行业的最前沿，做最实用普惠的践行者;<br />始终坚持四位一体的心理工作体系，让心理工作变的更加容易!
+          心理生态云平台始终坚持走在行业的最前沿，做最实用普惠的践行者;
         </div>
+		<div class="tip-content" style="margin-top: 25px;">
+		  始终坚持四位一体的心理工作体系，让心理工作变的更加容易!
+		</div>
       </div>
       <div class="image_view_group">
         <div class="image_view">
@@ -475,230 +478,229 @@ console.log(getStorage("menuId"), "menuIdmenuIdmenuId");
 
 <style lang="scss">
 .image_view_group {
-  width: 80%;
-  display: flex;
-  justify-content: space-around;
-  /* margin: 0 50px; */
-  margin: 0 auto;
-}
+		width: 80%;
+		display: flex;
+		justify-content: space-around;
+		margin: 0 auto;
+		margin-top: 30px;
+	}
 
-.image_view {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 100px;
-  height: 100px;
-  color: #fff;
-}
+	.image_view {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		width: 100px;
+		height: 100px;
+		color: #fff;
+	}
 
-.login {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  /* background-image: url("../assets/images/login-background.jpg"); */
-  background-size: cover;
+	.login {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		height: 100%;
+		/* background-image: url("../assets/images/login-background.jpg"); */
+		background-size: cover;
 
-  .left-view {
-    width: 45%;
-    height: 50%;
+		.left-view {
+			width: 45%;
+			height: 50%;
 
-    .title {
-      margin: 0px auto 30px auto;
-      text-align: left;
-      color: #333;
-      font-size: 26px;
-      font-weight: 600;
-    }
+			.title {
+				margin: 0px auto 30px auto;
+				text-align: left;
+				color: #333;
+				font-size: 26px;
+				font-weight: 600;
+			}
 
-    .left-view-list {
-      max-width: 450px;
-      margin: 0 auto;
+			.left-view-list {
+				max-width: 450px;
+				margin: 0 auto;
 
-      .el-tabs__item {
-        font-size: 16px;
+				.el-tabs__item {
+					font-size: 16px;
 
-        .login-form {
-        }
-      }
-    }
-  }
+					.login-form {}
+				}
+			}
+		}
 
-  .dowanLoadDiv {
-    margin-top: 130px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    color: #333;
-    font-size: 14px;
+		.dowanLoadDiv {
+			margin-top: 130px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			color: #333;
+			font-size: 14px;
 
-    .dowanLoadDivTop {
-      display: flex;
-      justify-content: center;
-      margin-top: 10px;
-      width: 100%;
-    }
+			.dowanLoadDivTop {
+				display: flex;
+				justify-content: center;
+				margin-top: 10px;
+				width: 100%;
+			}
 
-    .dowanLoadDivBot {
-      margin-top: 10px;
-    }
-  }
+			.dowanLoadDivBot {
+				margin-top: 10px;
+			}
+		}
 
-  .right-view {
-    width: 55%;
-    background-color: #5fa9fe;
-    height: 100%;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: 550px;
-    overflow-y: auto;
+		.right-view {
+			width: 55%;
+			background-color: #5fa9fe;
+			height: 100%;
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			min-height: 550px;
+			overflow-y: auto;
 
-    .img-div {
-      position: initial;
-      /* 	height: 100%; */
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      padding-top: 30vh;
-      /* align-items: center; */
+			.img-div {
+				position: initial;
+				/* 	height: 100%; */
+				width: 100%;
+				display: flex;
+				justify-content: center;
+				padding-top: 20vh;
+				/* align-items: center; */
 
-      .el-image {
-        max-width: 550px;
-        margin-top: -15vh;
-        min-width: 200px;
-        width: 50%;
-      }
-    }
+				.el-image {
+					margin-top: -15vh;
+					width: 85%;
+				}
+			}
 
-    .tip-div {
-      /* 	position: absolute;
+			.tip-div {
+				/* 	position: absolute;
 				bottom: 6vh; */
-      width: 100%;
-      margin-top: 20px;
+				width: 100%;
+				margin-top: 28px;
 
-      .tip-title {
-        font-size: 24px;
-        color: #fff;
-        font-weight: 600;
-        text-align: center;
-        padding: 5vh 0;
-      }
+				.tip-title {
+					font-size: 24px;
+					color: #fff;
+					font-weight: 600;
+					text-align: center;
+					padding: 5vh 0;
+				}
 
-      .tip-content {
-        width: 80%;
-        margin: 0 auto;
-        font-size: 14px;
-        color: #fff;
-        text-align: center;
-        line-height: 30px;
-        letter-spacing: 1px;
-      }
-    }
-  }
-}
+				.tip-content {
+					width: 80%;
+					margin: 0 auto;
+					font-size: 22px;
+					color: #fff;
+					text-align: center;
+					line-height: 30px;
+					letter-spacing: 1px;
+				}
+			}
 
-.agreeDiv {
-  display: flex;
 
-  .el-checkbox {
-    margin-top: -5px;
-  }
+		}
+	}
 
-  .agreeText {
-    width: calc(100% - 20px);
-    margin: 0 10px;
-    line-height: 20px;
-    color: #74798c;
+	.agreeDiv {
+		display: flex;
 
-    .color-text {
-      color: #3e8fec;
-      cursor: pointer;
-    }
-  }
-}
+		.el-checkbox {
+			margin-top: -5px;
+		}
 
-.login-view {
-  border-radius: 6px;
-  background: #ffffff;
-  width: 400px;
-  padding: 25px 25px 5px 25px;
+		.agreeText {
+			width: calc(100% - 20px);
+			margin: 0 10px;
+			line-height: 20px;
+			color: #74798c;
 
-  .codeBtn {
-    height: 40px;
-    border: none;
-    color: #3794fe;
-  }
+			.color-text {
+				color: #3e8fec;
+				cursor: pointer;
+			}
+		}
+	}
 
-  .el-input {
-    height: 40px;
+	.login-view {
+		border-radius: 6px;
+		background: #ffffff;
+		width: 400px;
+		padding: 25px 25px 5px 25px;
 
-    input {
-      height: 40px;
-    }
-  }
+		.codeBtn {
+			height: 40px;
+			border: none;
+			color: #3794fe;
+		}
 
-  .input-icon {
-    height: 39px;
-    width: 14px;
-    margin-left: 0px;
-  }
-}
+		.el-input {
+			height: 40px;
 
-/* #pane-first */
-.login-tip {
-  font-size: 13px;
-  text-align: center;
-  color: #bfbfbf;
-}
+			input {
+				height: 40px;
+			}
+		}
 
-.login-code {
-  width: 33%;
-  height: 40px;
-  float: right;
+		.input-icon {
+			height: 39px;
+			width: 14px;
+			margin-left: 0px;
+		}
+	}
 
-  img {
-    cursor: pointer;
-    vertical-align: middle;
-  }
-}
+	/* #pane-first */
+	.login-tip {
+		font-size: 13px;
+		text-align: center;
+		color: #bfbfbf;
+	}
 
-.el-login-footer {
-  height: 40px;
-  line-height: 40px;
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  text-align: center;
-  color: #fff;
-  font-family: Arial;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
+	.login-code {
+		width: 33%;
+		height: 40px;
+		float: right;
 
-.login-code-img {
-  height: 40px;
-  padding-left: 12px;
-}
+		img {
+			cursor: pointer;
+			vertical-align: middle;
+		}
+	}
+
+	.el-login-footer {
+		height: 40px;
+		line-height: 40px;
+		position: fixed;
+		bottom: 0;
+		width: 100%;
+		text-align: center;
+		color: #fff;
+		font-family: Arial;
+		font-size: 12px;
+		letter-spacing: 1px;
+	}
+
+	.login-code-img {
+		height: 40px;
+		padding-left: 12px;
+	}
 </style>
 <style>
-.phone-view {
-  .el-select {
-    .el-input__wrapper {
-      border-top-right-radius: 0;
-      border-bottom-right-radius: 0;
-      border-right: 0;
-    }
-  }
+	.phone-view {
+		.el-select {
+			.el-input__wrapper {
+				border-top-right-radius: 0;
+				border-bottom-right-radius: 0;
+				border-right: 0;
+			}
+		}
 
-  .phone-ipt {
-    margin-left: -1px;
+		.phone-ipt {
+			margin-left: -1px;
 
-    .el-input__wrapper {
-      border-top-left-radius: 0;
-      border-bottom-left-radius: 0;
-    }
-  }
-}
+			.el-input__wrapper {
+				border-top-left-radius: 0;
+				border-bottom-left-radius: 0;
+			}
+		}
+	}
 </style>

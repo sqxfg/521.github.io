@@ -15,8 +15,7 @@
           </div>
           <!-- 文字 -->
           <div class="home_text">
-            此人数只包含人员名册中存在的人数，
-            不包含管理员人数；只包含本单位的人数不包含附属单位中的人
+			此人数只包含人员名册中存在的人数和本单位的游客人员数量
           </div>
         </div>
         <div class="home_width" style="margin-left: 20px">
@@ -326,7 +325,7 @@ export default {
         transform-origin: top left;
         position: absolute;
         top: -24%;
-        right: -19%;
+        right: -20%;
         background-color: #3794fe;
         color: #fff;
       }

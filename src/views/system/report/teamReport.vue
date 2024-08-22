@@ -153,7 +153,7 @@
 						</el-table>
 					</div>
 				</div>
-				<div class="intriduce border" v-if="item.scoreArr.length>0">
+				<div class="intriduce border" v-if="item.scoreArr.length>0&&item.iswarning=='0'">
 					<div class="topIcon">总分统计分析</div>
 
 					<div>
@@ -440,6 +440,7 @@
 				}
 				getWebGroupData(data).then(res => {
 					this.scaleData = res.scaleData
+					console.log(res.factorStatistics,"this.scaleData");
 					// 推荐
 					let scaleIdsArr = []
 					this.scaleData.forEach(item => {
@@ -602,6 +603,7 @@
 
 									/* ********************非预警量表 因子分析的数据处理 */
 									if (item.iswarning == '1') {
+										
 										let ppp = p.factorStatisticsList[0]
 										let pppp = p.factorStatisticsList[1]
 										let noWarningObj = {}
