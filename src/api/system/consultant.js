@@ -35,6 +35,24 @@ export function updateConsultant(data) {
   })
 }
 
+// 重置密码
+export function resetPwdConsultant(data) {
+  return request({
+    url: '/system/consultant/resetPwd',
+    method: 'PUT',
+    data: data
+  })
+}
+
+//禁用/启用用户
+export function changeStatusConsultant(data) {
+  return request({
+    url: '/system/consultant/changeStatus',
+    method: 'put',
+    data: data
+  })
+}
+
 // 删除心理咨询师
 export function delConsultant(id) {
   return request({

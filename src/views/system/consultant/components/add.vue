@@ -1,0 +1,239 @@
+<template>
+  <el-drawer
+    modal-class="custom-drawer-modal"
+    v-model="isShow"
+    direction="rtl"
+    :modal="true"
+    @closed="beforeClose"
+    @open="openDrawer"
+  >
+    <template #header>
+      <span class="_title">{{ !type ? "添加咨询师" : "编辑咨询师" }}</span>
+    </template>
+    <el-form label-width="180px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+      <el-form-item prop="userName" label="咨询师账号 : ">
+        <el-input
+          class="_input"
+          :disabled="type ? true : false"
+          v-model="formVal.userName"
+          placeholder="请输入账号"
+          onkeyup="value=value.replace(/[^\x00-\xff]/g, '')"
+        />
+      </el-form-item>
+      <el-form-item label=" " v-if="!type">
+      <div style="color: #aaa; font-size: 12px">
+        账号设置完成后不可更改，请谨慎设置！账号需包含字母和数字不小于6位字符
+      </div>
+      </el-form-item>
+      <el-form-item prop="nickName" label="咨询师姓名 : ">
+        <el-input
+          v-model="formVal.nickName"
+          placeholder="请输入姓名"
+          class="_input"
+        />
+      </el-form-item>
+      <el-form-item prop="phonenumber" label="手机号 : ">
+        <el-input
+            v-model="formVal.phonenumber"
+            oninput="value=value.replace(/[^\d]/g,'')"
+            placeholder="请输入手机号"
+            class="_input"
+        />
+      </el-form-item>
+      <el-form-item prop="sex" label="性别 : ">
+        <el-select placeholder="请选择性别" v-model="formVal.sex">
+          <el-option
+              :label="item.dictLabel"
+              :value="item.dictValue"
+              v-for="(item, index) of sexList"
+              :key="index"
+          />
+        </el-select>
+      </el-form-item>
+    </el-form>
+    <div class="_btns">
+      <el-button type="primary" @click="cancel('formVal')" class="cancel">取消</el-button>
+      <el-button type="primary" @click="submitForm('formVal')">保存</el-button>
+    </div>
+  </el-drawer>
+</template>
+
+<script>
+import { getStorage, getTenantName } from "@/utils/auth";
+import {
+  validateUserName,
+  validateTelNum,
+  validateNickName, validateSelectRegular,
+} from "@/utils/reg.js";
+
+import { editRoletUser } from "@/api/system/orgUser";
+import {addConsultant, updateConsultant} from "@/api/system/consultant";
+export default {
+  data() {
+    return {
+      props: {
+        multiple: true,
+      },
+      isShow: false, //添加是否弹出
+      isShowInterView: true,
+      formVal: {
+        userName: "",
+        phonenumber: "",
+        nickName: "",
+        sex: "",
+      },
+      rules: {
+        nickName: [
+          {
+            required: true,
+            validator: validateUserName,
+            trigger: "blur",
+            name: "名字",
+          },
+        ],
+        userName: [
+          {
+            required: true,
+            validator: validateNickName,
+            trigger: "blur",
+          },
+        ],
+        phonenumber: [
+          {
+            required: true,
+            validator: validateTelNum,
+            trigger: "blur",
+          },
+        ],
+        sex: [
+          {
+            required: true,
+            validator: validateSelectRegular,
+            trigger: "blur",
+            regName: "性别",
+          },
+        ],
+      },
+    };
+  },
+  props: ["rightDrawer", "type", "row", "sexList"],
+  methods: {
+    beforeClose() {
+      this.$parent.rightDrawer = false;
+      this.$refs.formVal.resetFields();
+    },
+
+    openDrawer() {
+      if (!this.type) {
+        this.$refs.formVal.resetFields();
+      }
+      this.getRow(this.row);
+    },
+
+    // 添加/编辑框
+    submitForm(formName) {
+      this.$refs[formName].validate((val) => {
+        this.formVal.tenantName = getTenantName();
+        this.formVal.orgId = getStorage("orgId");
+        if (val) {
+          if (this.type == 1) {
+            updateConsultant(this.formVal).then((res) => {
+              if (res.code == "200") {
+                this.$message({
+                  message: "编辑成功",
+                  type: "success",
+                });
+                this.$parent.rightDrawer = false;
+                this.$parent.getList();
+              }
+            });
+          } else {
+            addConsultant(this.formVal).then((res) => {
+              if (res.code == "200") {
+                this.$message.success(res.msg);
+                this.$parent.rightDrawer = false;
+                this.$refs.formVal.resetFields();
+                this.$parent.getList();
+              } else {
+                this.$message.error(res.msg);
+              }
+            });
+          }
+        }
+      });
+    },
+
+    cancel(formName) {
+      this.$nextTick(() => {
+        this.$refs[formName].resetFields();
+        this.$parent.rightDrawer = false;
+      });
+    },
+
+    getRow(val) {
+      this.$nextTick(() => {
+        if (val && this.type == "1") {
+          this.formVal = JSON.parse(JSON.stringify(val));
+        }
+      });
+    },
+  },
+  watch: {
+    rightDrawer(val) {
+      this.isShow = val;
+    },
+  },
+  mounted() {
+  },
+};
+</script>
+
+<style scoped>
+/* --------添加弹出框--------------- */
+:deep(.el-input--suffix) {
+  height: 100% !important;
+}
+
+.cancel {
+  background-color: rgba(242, 242, 242, 1) !important;
+  color: #7f7f7f !important;
+  border: none;
+}
+
+._addInputs {
+  align-items: center;
+}
+
+._input {
+  width: 250px;
+}
+
+.el-form-item {
+  display: flex;
+  align-items: center;
+}
+
+._textarea {
+  width: 250px;
+}
+
+::v-deep .el-tree__empty-text {
+  width: 100px;
+  margin-left: 50px;
+  text-align: center;
+  display: inline-block;
+}
+
+:deep(.el-form-item__label) {
+  /* width: 162px !important; */
+}
+
+._title {
+  color: #000;
+  font-weight: bolder;
+}
+
+:deep(.el-tooltip__trigger) {
+  width: 250px !important;
+}
+</style>
