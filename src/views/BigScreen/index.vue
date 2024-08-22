@@ -86,7 +86,7 @@
           </div>
         </div>
       </div>
-      <div class="bottom" v-else-if="data.subordinateLimitation!=0">
+      <div class="bottom" v-else-if="data.subordinateLimitation!=1">
         <div class="titbg">
           <div class="echarsTit">附属单位预警人数分析</div>
         </div>
@@ -141,7 +141,7 @@
           :list="data.assessActList"
         ></trendsAssessAct>
       </div>
-      <div class="everyEchars h31" v-if="data.equipment!=0&&data.subordinateLimitation!=0">
+      <div class="everyEchars h31" v-if="data.equipment!=0&&data.subordinateLimitation!=1">
         <div class="titbg">
           <div class="echarsTit">附属单位预警人数分析</div>
         </div>
@@ -309,7 +309,7 @@ const getEvery = () => {
 
         }
 
-  if(data.subordinateLimitation==0){
+  if(data.subordinateLimitation==1){
     data.leftNumList = [
           {
             label: "管理员人数",

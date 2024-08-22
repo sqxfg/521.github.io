@@ -217,7 +217,7 @@ const renderChart = (mapName, mapData,state) => {
       showDelay: 100,
       formatter: (params) => {
         if (params.data) {
-          if(props.subordinateLimitation=='1'){
+          if(props.subordinateLimitation=='0'){
 
             let html = `
 

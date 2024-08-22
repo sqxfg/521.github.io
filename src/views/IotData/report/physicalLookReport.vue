@@ -391,10 +391,14 @@ const getReport = (id) => {
   });
 };
 const threeLine=(data)=>{
+  data = data.filter(function(item) {
+    return item.trim() !== "";
+});
     let myChartThree = echarts.init(document.getElementById('myChartThree'))
+    console.log( data,(Math.max(...data)))
                 // 直方图
         
-let date = [0,data.length/5,data.length/4,data.length/3,data.length/2,data.length];
+let date =  [0,(data.length/5).toFixed(0),(data.length/4).toFixed(0),(data.length/3).toFixed(0),(data.length/2).toFixed(0),(data.length).toFixed(0)];
 myChartThree.setOption({
   tooltip: {
     trigger: 'axis',
@@ -422,6 +426,8 @@ myChartThree.setOption({
     data: date
   },
   yAxis: {
+    min: (Math.min(...data)+1).toFixed(0),
+    max:(Math.max(...data)-1).toFixed(0),
     type: 'value',
     boundaryGap: [0, '100%']
   },
@@ -438,7 +444,7 @@ myChartThree.setOption({
   ],
   series: [
     {
-      name: '专注度',
+      name: '皮导',
       type: 'line',
       symbol: 'none',
       sampling: 'lttb',
@@ -467,9 +473,11 @@ myChartThree.setOption({
 const fourLine=(data)=>{
   let myChartFour = echarts.init(document.getElementById('myChartFour'))
    
-      
-        
-  let date = [0,data.length/5,data.length/4,data.length/3,data.length/2,data.length];
+  data = data.filter(function(item) {
+    return item.trim() !== "";
+});
+ 
+  let date = [0,(data.length/5).toFixed(0),(data.length/4).toFixed(0),(data.length/3).toFixed(0),(data.length/2).toFixed(0),(data.length).toFixed(0)];
 myChartFour.setOption({
   tooltip: {
     trigger: 'axis',
@@ -497,6 +505,8 @@ myChartFour.setOption({
     data: date
   },
   yAxis: {
+    min: (Math.min(...data)).toFixed(3),
+    max:(Math.max(...data)).toFixed(3),
     type: 'value',
     boundaryGap: [0, '10%']
   },
@@ -513,7 +523,7 @@ myChartFour.setOption({
   ],
   series: [
     {
-      name: '放松度',
+      name: '皮阻',
       type: 'line',
       symbol: 'none',
       sampling: 'lttb',
