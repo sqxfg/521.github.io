@@ -92,6 +92,12 @@ textStyle: {
       }
 },
     yAxis: {
+      axisLine: {
+              show: true,
+              lineStyle: {
+                color: "#6E7079",
+              },
+            },
       splitLine: {
             show: true,
             lineStyle: {
@@ -99,7 +105,10 @@ textStyle: {
                 type: 'dashed' // 线的类型，可以是 'solid', 'dashed', 或 'dotted'
             }
         },
-      
+        // 设置分割间隔
+        interval: 1,
+        // 设置最小整数尺寸，保证轴的标签始终为整数
+        minInterval: 1,
       type: 'value'
     },
     series: [

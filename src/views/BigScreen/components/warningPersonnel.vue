@@ -88,7 +88,17 @@ const  drawLine=(data)=>{
           formatter:'{c}'+'个',
         },
   yAxis: {
+          // 设置分割间隔
+          interval: 1,
+        // 设置最小整数尺寸，保证轴的标签始终为整数
+        minInterval: 1,
     type: 'value',
+    axisLine: {
+              show: true,
+              lineStyle: {
+                color: "#6E7079",
+              },
+            },
     splitLine: {
             show: true,
             lineStyle: {

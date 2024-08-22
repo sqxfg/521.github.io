@@ -75,7 +75,16 @@ tooltip: {
      formatter:'{c}'+'人',
    },
 yAxis: {
+    axisLine: {
+              show: true,
+              lineStyle: {
+                color: "#6E7079",
+              },
+            },
 type: 'value',
+ 
+        // 设置最小整数尺寸，保证轴的标签始终为整数
+        minInterval: 1,
 splitLine: {
        show: true,
        lineStyle: {

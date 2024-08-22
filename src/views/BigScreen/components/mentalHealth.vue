@@ -90,6 +90,9 @@ echartInit(xAxisData,yAxisData)
           },
           yAxis: {
             type: "value",
+             
+        // 设置最小整数尺寸，保证轴的标签始终为整数
+        minInterval: 1,
             axisLine: {
               show: true,
               lineStyle: {

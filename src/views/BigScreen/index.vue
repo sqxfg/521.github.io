@@ -292,6 +292,7 @@ const getEvery = () => {
     .then((res) => {
       if (res.data) {
         let largeList = JSON.parse(res.data.jsonData);
+        console.log(largeList)
         data.subordinateLimitation = largeList.subordinateLimitation;
         data.equipment = largeList.equipment;
         data.largeScreenEquipmentList=largeList.largeScreenEquipmentList

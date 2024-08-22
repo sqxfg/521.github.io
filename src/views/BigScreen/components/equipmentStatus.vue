@@ -6,7 +6,7 @@
 
 <template>
     <div>
-        <div class="tit">科普类型浏览量分析统计表</div>
+        <div class="tit">近一年设备累计使用趋势图</div>
         <div class="chartsItem" ref="mycharts" id="equipmentStatus" style="width:95%;height:100%;"></div>
     </div>
 
@@ -99,7 +99,16 @@ const  drawLine=(date,num)=>{
     data:date,
   },
   yAxis: {
+    axisLine: {
+              show: true,
+              lineStyle: {
+                color: "#6E7079",
+              },
+            },
     type: 'value',
+
+        // 设置最小整数尺寸，保证轴的标签始终为整数
+        minInterval: 1,
     splitLine: {
             show: true,
             lineStyle: {
