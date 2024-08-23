@@ -591,6 +591,9 @@ export default {
           flex-direction: column;
           align-items: center;
           justify-content: space-between;
+          .m-title {
+            font-size: 20px;
+          }
           .btn {
             width: 130px;
             height: 34px;
