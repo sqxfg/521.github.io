@@ -125,9 +125,15 @@ export default {
 
     openDrawer() {
       if (!this.type) {
-        this.$refs.formVal.resetFields();
+        this.formVal= {
+              userName: "",
+              phonenumber: "",
+              nickName: "",
+              sex: "",
+        }
+      } else {
+        this.getRow(this.row);
       }
-      this.getRow(this.row);
     },
 
     // 添加/编辑框

@@ -339,20 +339,26 @@ export default {
     },
     openDrawer() {
       let that = this;
-
       if (!that.type) {
-        that.$refs.formVal.resetFields();
-        that.formVal.attendantId = "";
+        that.formVal = {
+          userName: "",
+          phonenumber: "",
+          nickName: "",
+          roleStructureJson: [
+            {
+              RoleId: "",
+              postIds: "",
+              roleName: "",
+            },
+          ],
+          attendantId: "",
+          introduce: "",
+          remark: "",
+        }
         that.isAttendantId = false;
-        that.formVal.roleStructureJson = [
-          {
-            RoleId: "",
-            postIds: "",
-            roleName: "",
-          },
-        ];
+      } else {
+        that.getRow(that.row);
       }
-      that.getRow(that.row);
     },
     // 添加/编辑框
     submitForm(formName) {
