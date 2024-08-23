@@ -62,7 +62,7 @@
 
     <pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList"/>
 
-    <addUser :rightDrawer="rightDrawer" :row="row" :sexList="sexList" :type="type" ref="addUser"></addUser>
+    <addUser :rightDrawer="rightDrawer" :row="row" :sexList="sexList" :cooperativeUnitList="cooperativeUnitList" :type="type" ref="addUser"></addUser>
   </div>
 </template>
 
@@ -88,6 +88,7 @@ export default {
       dialogData: {}, //对话框内容
       type: "",
       sexList: "",
+      cooperativeUnitList: "", // 合格单位
       queryParams: {
         pageNum: 1,
         pageSize: 10,
@@ -192,6 +193,9 @@ export default {
     getData("sys_user_sex").then((res) => {
       this.sexList = res.data;
     });
+
+    // 获取合作单位
+
 
     this.getList();
   },

@@ -50,6 +50,16 @@
           />
         </el-select>
       </el-form-item>
+      <el-form-item prop="orgIds" label="关联单位 : ">
+        <el-select placeholder="请选择关联单位" multiple v-model="formVal.orgIds">
+          <el-option
+              :label="item.orgId"
+              :value="item.orgName"
+              v-for="(item, index) of cooperativeUnitList"
+              :key="index"
+          />
+        </el-select>
+      </el-form-item>
     </el-form>
     <div class="_btns">
       <el-button type="primary" @click="cancel('formVal')" class="cancel">取消</el-button>
@@ -66,7 +76,6 @@ import {
   validateNickName, validateSelectRegular,
 } from "@/utils/reg.js";
 
-import { editRoletUser } from "@/api/system/orgUser";
 import {addConsultant, updateConsultant} from "@/api/system/consultant";
 export default {
   data() {
@@ -116,7 +125,7 @@ export default {
       },
     };
   },
-  props: ["rightDrawer", "type", "row", "sexList"],
+  props: ["rightDrawer", "type", "row", "sexList", "cooperativeUnitList"],
   methods: {
     beforeClose() {
       this.$parent.rightDrawer = false;
