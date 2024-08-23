@@ -331,39 +331,18 @@
 						let factorAnalysisArr = [];
 						let factorAnswerArr = [];
 						this.factorData.forEach((p) => {
-							let scoreOrange,
-								scoreRed,
-								scoreYellow = "";
-							if (p.scoreOrange) scoreOrange = p.scoreOrange.split("&&");
-							if (p.scoreRed) scoreRed = p.scoreRed.split("&&");
-							if (p.scoreYellow) scoreYellow = p.scoreYellow.split("&&");
-
-							if (
-								scoreYellow && p.factorScore >= Number(scoreYellow[0].replace(/[^0-9]/g, '')) &&
-									
-								p.factorScore <= Number(scoreYellow[1].replace(/[^0-9]/g, ''))
-
-							) {
+							
+							if (this.compareFun(Number(p.factorScore) , p.scoreYellow)) {
 								p.color = "#FFC700";
-							} else if (
-								scoreOrange &&
-								p.factorScore >= Number(scoreOrange[0].replace(/[^0-9]/g, '')) &&
-								p.factorScore <= Number(scoreOrange[1].replace(/[^0-9]/g, ''))
-							) {
+							} else if (this.compareFun(Number(p.factorScore) , p.scoreOrange)){
 								p.color = "#EB6100";
-							} else if (
-								scoreRed &&
-								p.factorScore > Number(scoreRed[0].replace(/[^0-9]/g, '')) 
-								
-							) {
+							} else if (this.compareFun(Number(p.factorScore) , p.scoreRed)) {
 								p.color = "#FF0000";
 							}
-
 
 							if (p.scaleId == item.scaleId) {
 								factorDataArr.push(p);
 							}
-							console.log(p, "？？");
 						});
 						this.factorAnalysis.forEach((p1) => {
 							if (p1.scaleId == item.scaleId) {
@@ -444,34 +423,14 @@
 							let factorAnalysisArr = [];
 							let factorAnswerArr = [];
 							this.factorData.forEach((p) => {
-								let scoreOrange,
-									scoreRed,
-									scoreYellow = "";
-								if (p.scoreOrange) scoreOrange = p.scoreOrange.split("&&");
-								if (p.scoreRed) scoreRed = p.scoreRed.split("&&");
-								if (p.scoreYellow) scoreYellow = p.scoreYellow.split("&&");
-								
-								if (
-									scoreYellow && p.factorScore >= Number(scoreYellow[0].replace(/[^0-9]/g, '')) &&
-										
-									p.factorScore <= Number(scoreYellow[1].replace(/[^0-9]/g, ''))
-								
-								) {
+								if (this.compareFun(Number(p.factorScore) , p.scoreYellow)) {
 									p.color = "#FFC700";
-								} else if (
-									scoreOrange &&
-									p.factorScore >= Number(scoreOrange[0].replace(/[^0-9]/g, '')) &&
-									p.factorScore <= Number(scoreOrange[1].replace(/[^0-9]/g, ''))
-								) {
+								} else if (this.compareFun(Number(p.factorScore) , p.scoreOrange)){
 									p.color = "#EB6100";
-								} else if (
-									scoreRed &&
-									p.factorScore > Number(scoreRed[0].replace(/[^0-9]/g, '')) 
-									
-								) {
+								} else if (this.compareFun(Number(p.factorScore) , p.scoreRed)) {
 									p.color = "#FF0000";
 								}
-								
+
 								if (p.scaleWarnLevel == "0") {
 									item.scaleWarnLevelName = "正常";
 								} else if (p.scaleWarnLevel == "1") {
@@ -499,7 +458,6 @@
 								}
 							});
 							this.factorAnswer.forEach((p2) => {
-								console.log(p2, "p2");
 								if (p2.scaleId == item.scaleId) {
 									// 合并三个数组为一个数组
 									let combined = p2.topicNumber.map((num, index) => {
@@ -559,6 +517,68 @@
 					}
 				});
 			},
+
+			compareFun(num, str) {
+				let strArr = str?str.split("&&"):[];
+				
+				let leftNum = ""
+				let leftIcon = ""
+				let rightNum = ""
+				let rightIcon = ""
+				if (strArr.length == 2) {
+					leftNum = strArr[0].replace(/^#/, '')
+					rightNum = strArr[1].replace(/^#/, '')
+					leftIcon = leftNum.match(/^[\s]*(>=|<=|>|<)[\s]*/)[0]
+					rightIcon = rightNum.match(/^[\s]*(>=|<=|>|<)[\s]*/)[0]
+					leftNum = leftNum.replace(/^[><]=?/, '')
+					rightNum = rightNum.replace(/^[><]=?/, '')
+					if (this.compareLeftNum(Number(num), Number(leftNum), leftIcon) && this.compareRightNum(num, rightNum,
+							rightIcon)) {
+						return true
+					} else {
+						return false
+					}
+				} else if (strArr.length > 0 && strArr.length != 2) {
+					leftNum = strArr[0].replace(/^#/, '')
+					leftIcon = leftNum.match(/^[\s]*(>=|<=|>|<)[\s]*/)[0]
+					leftNum = leftNum.replace(/^[><]=?/, '')
+					if (this.compareLeftNum(Number(num), Number(leftNum), leftIcon)) {
+						return true
+					} else {
+						return false
+					}
+				}else{
+					return false
+				}
+			},
+			compareLeftNum(num, leftNum, leftIcon) {
+				switch (leftIcon) {
+					case '>':
+						return num > leftNum;
+					case '<':
+						return num < leftNum;
+					case '>=':
+						return num >= leftNum;
+					case '<=':
+						return num <= leftNum;
+					default:
+						throw new Error('Invalid operator');
+				}
+			},
+			compareRightNum(num, rightNum, rightIcon) {
+				switch (rightIcon) {
+					case '>':
+						return num > rightNum;
+					case '<':
+						return num < rightNum;
+					case '>=':
+						return num >= rightNum;
+					case '<=':
+						return num <= rightNum;
+					default:
+						throw new Error('Invalid operator');
+				}
+			}
 		},
 		mounted() {
 			this.templateId = this.$route.query.templateId;
