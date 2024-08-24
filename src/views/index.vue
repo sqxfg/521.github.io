@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container home">
+  <div class="app-container home" v-if="orgNature != 5">
     <div class="home_view">
       <span class="home_title">心理生态云平台</span>
       <div class="hone_view_group">
@@ -15,7 +15,7 @@
           </div>
           <!-- 文字 -->
           <div class="home_text">
-			此人数只包含人员名册中存在的人数和本单位的游客人员数量
+            此人数只包含人员名册中存在的人数和本单位的游客人员数量
           </div>
         </div>
         <div class="home_width" style="margin-left: 20px">
@@ -133,11 +133,54 @@
       </div>
     </el-dialog>
   </div>
+  <!-- 机构端首页 -->
+  <div class="app-container homes" v-else>
+    <div class="top-box">
+      <div class="main-box">
+        <div class="top-title">
+          转介人数统计
+          <div class="shadow"></div>
+        </div>
+        <div class="count-box">
+          <div class="count-item" v-for="(item, index) in countlist">
+            <div class="i-left">
+              <div class="i-titile">{{ item.title }}</div>
+              <div class="i-num">
+                {{ item.num }}
+              </div>
+            </div>
+            <div class="i-right">
+              <img :src="item.image" style="width: 100%; height: 100%" alt="" />
+            </div>
+          </div>
+        </div>
+        <div class="top-title" style="color: black; margin-top: 20px">
+          转介人数统计
+        </div>
+        <div class="module-box">
+          <div class="module-item" v-for="(item, index) in modulelist">
+            <div class="m-title">{{ item.title }}</div>
+            <img :src="item.image" style="width: 120px; height: 120px" alt="" />
+            <div class="btn">立即查看</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script>
 import { getTestTask } from "@/api/system/orgTesttask";
-
+import img1 from "@/assets/images/bgImage/img1.png";
+import img2 from "@/assets/images/bgImage/img2.png";
+import img3 from "@/assets/images/bgImage/img3.png";
+import img4 from "@/assets/images/bgImage/img4.png";
+import img5 from "@/assets/images/bgImage/img5.png";
+import img6 from "@/assets/images/bgImage/img6.png";
+import img7 from "@/assets/images/bgImage/img7.png";
+import img8 from "@/assets/images/bgImage/img8.png";
+import img9 from "@/assets/images/bgImage/img9.png";
+import img10 from "@/assets/images/bgImage/img10.png";
 import { bindingDirective, setGuidance } from "@/api/system/callRecord";
 import useUserStore from "@/store/modules/user";
 import usePermissionStore from "@/store/modules/permission";
@@ -151,6 +194,56 @@ export default {
       taskList: [],
       leftNum: "",
       rightNum: "",
+      modulelist: [
+        {
+          title: "转介列表",
+          image: img7,
+        },
+        {
+          title: "创建测评",
+          image: img8,
+        },
+        {
+          title: "预警处理",
+          image: img9,
+        },
+        {
+          title: "敬请期待",
+          image: img10,
+        },
+      ],
+      countlist: [
+        {
+          title: "服务单位数量",
+          num: "434345322",
+          image: img1,
+        },
+        {
+          title: "待接收人员",
+          num: "434345322",
+          image: img2,
+        },
+        {
+          title: "转介人员总次数",
+          num: "434345322",
+          image: img3,
+        },
+        {
+          title: "未处理次数",
+          num: "434345322",
+          image: img4,
+        },
+        {
+          title: "处理中次数",
+          num: "434345322",
+          image: img5,
+        },
+        {
+          title: "解除预警次数",
+          num: "434345322",
+          image: img6,
+        },
+      ],
       list: [
         {
           title: "创建测评",
@@ -179,6 +272,7 @@ export default {
           menuId: "dac7c597da9d4b809028b5625d2d7833",
         },
       ],
+      orgNature: getStorage("orgNature"),
     };
   },
   mounted() {
@@ -416,7 +510,106 @@ export default {
     }
   }
 }
+.homes {
+  width: 100%;
+  background: #f5f6fa;
+  //   display: flex;
+  //   justify-content: center;
+  //   align-items: center;
+  overflow-y: auto;
+  padding: 0 !important;
+  .top-box {
+    width: 100%;
+    height: 40%;
+    padding: 60px 45px 0 45px;
+    position: relative;
+    background: url("../assets/images/bgImage/indexBJ.png") no-repeat center
+      center;
+    background-size: 100%;
+    .main-box {
+      width: 80%;
+      margin: 0 auto;
+      .top-title {
+        font-family: Alibaba PuHuiTi 2, Alibaba PuHuiTi 20;
+        font-size: 24px;
+        color: #fff;
+        .shadow {
+          width: 140px;
+          height: 7px;
+          margin-top: -8px;
+          background: rgba(221, 238, 255, 0.5);
+          border-radius: 20px 20px 20px 20px;
+        }
+      }
+      .count-box {
+        width: 100%;
 
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        .count-item {
+          width: 32%;
+          margin-top: 20px;
+          height: 140px;
+          background: #ffffff;
+          box-shadow: 1px 4px 5px 0px rgba(6, 54, 109, 0.1);
+          border-radius: 8px 8px 8px 8px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          .i-left {
+            width: 65%;
+            height: 100%;
+            padding: 40px 30px;
+            .i-num {
+              margin-top: 10px;
+              font-family: Alibaba PuHuiTi 2, Alibaba PuHuiTi 20;
+              font-weight: 600;
+              font-size: 28px;
+              color: #3794fe;
+            }
+          }
+          .i-right {
+            width: 35%;
+            height: 100%;
+          }
+        }
+      }
+      .module-box {
+        width: 100%;
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        .module-item {
+          width: 24%;
+          height: 300px;
+          padding: 40px 0 20px 0;
+          background: linear-gradient(180deg, #cbe3ff 0%, #ffffff 100%);
+          border-radius: 10px 10px 10px 10px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: space-between;
+          .m-title {
+            font-size: 20px;
+          }
+          .btn {
+            width: 130px;
+            height: 34px;
+            cursor: pointer;
+            line-height: 34px;
+            text-align: center;
+            color: #3794fe;
+            background: #ffffff;
+            border-radius: 17px 17px 17px 17px;
+            border: 1px solid #3794fe;
+          }
+        }
+      }
+    }
+  }
+}
 .home {
   width: 100%;
   display: flex;
