@@ -38,7 +38,7 @@
           <div v-else>停用</div>
         </template>
       </el-table-column>
-      <el-table-column prop="" label="负责单位数" />
+      <el-table-column prop="serviceOrgNum" label="负责单位数" />
       <el-table-column label="操作" width="300">
         <template #default="scope">
           <el-button size="small" type="primary" v-hasPermi="['system:consultant:edit']" link @click="addUser(scope.row, '1')">
