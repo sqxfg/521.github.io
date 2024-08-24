@@ -41,7 +41,7 @@
 
     </div>
     <div class="right-menu">
-      <div  v-if="level=='1'" class="dataBigScreen" :style="{backgroundColor:sliderObj.bgIconColor}"  @click="setBigScreen">
+      <div  v-if="level=='1'&&orgNature!=5" class="dataBigScreen" :style="{backgroundColor:sliderObj.bgIconColor}"  @click="setBigScreen">
         <div  class="icon"><el-icon :style="{color:sliderObj.iconColor}"><Expand /></el-icon></div>
       <div  :style="{color:sliderObj.iconColor}">大屏数据</div>  
       </div>
@@ -227,7 +227,8 @@ const orgName = computed(() => {
     return getStorage("orgName");
   }
 });
-const level =  userStore.level
+const level = computed(() => userStore.level);  
+const orgNature=computed(() => userStore.organInfo.orgNature);  
 const adminStatus = computed(() => userStore.adminStatus);
 const sideTheme = computed(() => {
   switch (settingsStore.sideTheme) {

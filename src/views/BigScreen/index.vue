@@ -97,16 +97,29 @@
             <div class="every">预警人数</div>
             <div class="every">预警占比</div>
           </div>
-          <div
+          <div class="bottomss">
+            <div
             v-for="(item, index) in data.detachmentList"
             :key="index"
-            class="rightBottom"
+            class="rightBottom "
           >
-            <div class="every">{{ item.deptName }}</div>
+          <el-tooltip
+        class="box-item"
+        effect="dark"
+        v-if="item.deptName.length>6"
+        :content=" item.deptName "
+        placement="top-start"
+      >
+      <div class="every two">{{ item.deptName }}</div>
+      </el-tooltip>
+      <div class="every two" v-else>{{ item.deptName }}</div>
+
             <div class="every">{{ item.peopleTotal }}</div>
             <div class="every">{{ item.peopleWarning }}</div>
             <div class="every">{{ item.peopleWarningRate }}</div>
           </div>
+          </div>
+     
         </div>
 
       </div>
@@ -147,20 +160,33 @@
         </div>
         <div>
           <div class="rightBottom">
-            <div class="every">单位名称</div>
+            <div class="every two">单位名称</div>
             <div class="every">总人数</div>
             <div class="every">预警人数</div>
             <div class="every">预警占比</div>
           </div>
-          <div
+          <div class="bottomss">
+            <div
             v-for="(item, index) in data.detachmentList"
             :key="index"
-            class="rightBottom"
+            class="rightBottom "
           >
-            <div class="every">{{ item.deptName }}</div>
+          <el-tooltip
+        class="box-item"
+        effect="dark"
+        v-if="item.deptName.length>6"
+        :content=" item.deptName "
+        placement="top-start"
+      >
+      <div class="every two">{{ item.deptName }}</div>
+      </el-tooltip>
+      <div class="every two" v-else>{{ item.deptName }}</div>
+
             <div class="every">{{ item.peopleTotal }}</div>
             <div class="every">{{ item.peopleWarning }}</div>
             <div class="every">{{ item.peopleWarningRate }}</div>
+          </div>
+  
           </div>
         </div>
       </div>
@@ -583,4 +609,16 @@ const setEquipment =(code)=>{
 
       cursor: pointer;
   }
+  .two{
+	white-space: nowrap;
+
+	-webkit-box-orient:vertical;
+	overflow: hidden;         
+	text-overflow: ellipsis;    
+}
+
+.bottomss{
+height: 20vh;
+  overflow-y: auto;
+}
 </style>

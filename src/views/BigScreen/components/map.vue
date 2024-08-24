@@ -23,7 +23,7 @@
 
 <div  class="imageTs" v-if="tsShow">
 <div class="title">提示</div>
-<div>当前暂无返回层级</div>
+<div>{{ data.tooltips }}</div>
 </div>
 </transition>
 
@@ -69,7 +69,7 @@ const startY = ref(0);
  const tsShow=ref(false)
 const zoom=ref(1.2)
 const data=reactive({
-
+tooltips:'当前暂无返回层级',
   province:0,
   city:0,
   screenList:[],
@@ -168,6 +168,8 @@ renderChart(currentMapName.value,mapLists)
 }else{
   let everyXflist=[]
 const foundRegionDeep = findRegionRecursively(data.screenList,initAdCode.value)
+if(foundRegionDeep){
+
 
 foundRegionDeep.juniorList.forEach(el => {
   everyXflist.push(dataList.find(obj => obj.code ==el.code)) 
@@ -178,12 +180,21 @@ data.xFlist = everyXflist.map(itemA => {
   return { ...itemA, ...itemB };
 });
 renderChart(currentMapName.value,mapLists)
+}else{
+  data.tooltips='当前区域暂无数据',
+  tsShow.value=true
+    setTimeout(() => {
+      tsShow.value=false
+      loading.value=false
+    }, 2000);
+  }
+}
 }
 
 
 
 
-}
+
 // 渲染地图
 const renderChart = (mapName, mapData,state) => {
   if(currentMapName.value=='西藏'){
@@ -390,8 +401,7 @@ areaColor: {
       color: "transparent", // 100% 处的颜色
       // color: '#fff' // 100% 处的颜色
     },
-  ],
-  global: true, // 缺省为 false
+  ],  global: true, // 缺省为 false
 },
         },
         emphasis: {
@@ -442,9 +452,16 @@ areaColor: {
 
   // 下钻
   initChinaMap.value.on("click", (params) => {
-    const activeItem = mapList.value.find((item) => item.name == params.name);
-    // 判断有子级的时候才可以下钻
-    if (activeItem && activeItem.adcode && activeItem.childrenNum) {
+    const hasQy = data.xFlist.find((item) => item.name == params.name); 
+    const activeItem = mapList.value.find((item) => item.name == params.name); 
+    if(hasQy&&activeItem && activeItem.adcode && activeItem.childrenNum){
+
+
+
+
+
+
+    
 
   if(setDragg.value=='1'){
 
@@ -459,7 +476,16 @@ areaColor: {
         }
 
             
-    }
+    
+  }else{
+    data.tooltips='当前区域不可下钻',
+    tsShow.value=true
+    loading.value=true
+    setTimeout(() => {
+      tsShow.value=false
+      loading.value=false
+    }, 2000);
+  }
   });
   if(state=='-1'){
     return
@@ -544,6 +570,7 @@ const goBacks = () => {
     }
     setMapList(lastItem.parent);
   }else{
+    data.tooltips='当前暂无返回层级',
     tsShow.value=true
     setTimeout(() => {
       tsShow.value=false

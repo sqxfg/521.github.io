@@ -119,8 +119,8 @@ const  drawLine=(data)=>{
                 color: "#6E7079",
               },
             },
-          // 设置分割间隔
-          interval: 1,
+     
+          
         // 设置最小整数尺寸，保证轴的标签始终为整数
         minInterval: 1,
     type: 'value',

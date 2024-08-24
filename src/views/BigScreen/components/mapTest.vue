@@ -60,44 +60,43 @@ const startY = ref(0);
 
 // 获取地图数据
 const getMapData = async (code) => {
-  const data = await axios
+  let mapLists = {};
+  mapList.value = [];
+  if(code=='100000'){
+    mapLists = china;
+  }else{
+    const data = await axios
     .get(
       `https://geo.datav.aliyun.com/areas_v2/bound/geojson?code=${code}_full`
     )
     .then((res) => {
-      mapList.value = [];
-      let mapLists = {};
-      if (res.status === 200 && currentMapName.value == "china") {
-        mapLists = china;
-      } else {
         mapLists = res.data;
-      }
-      dataList.splice(0, dataList.length)
-
-      // 获取当前选中的省市区的所有名称和编码
-      mapLists.features.forEach((item) => {
-        // console.log(item.properties.centroid)
-        if (currentMapName.value==china) {
-          dataList.push({
-          name: item.properties.name,
-          value: item.properties.centroid? [item.properties.centroid[0],item.properties.centroid[1]-1] :item.properties.center
-        })
-        }else{ 
-          dataList.push({
-          name: item.properties.name,
-          value: item.properties.centroid? [item.properties.centroid[0],item.properties.centroid[1]] :item.properties.center
-        })
-        }
-        mapList.value.push(item.properties);
-      });
-
-
-
-      // console.log(dataList,currentMapName.value, mapLists);
-      renderChart(currentMapName.value, mapLists);
     })
     .catch(() => {});
-  return data;
+  }
+
+    dataList.splice(0, dataList.length)
+
+// 获取当前选中的省市区的所有名称和编码
+mapLists.features.forEach((item) => {
+  // console.log(item.properties.centroid)
+  if (currentMapName.value==china) {
+    dataList.push({
+    name: item.properties.name,
+    value: item.properties.centroid? [item.properties.centroid[0],item.properties.centroid[1]-1] :item.properties.center
+  })
+  }else{ 
+    dataList.push({
+    name: item.properties.name,
+    value: item.properties.centroid? [item.properties.centroid[0],item.properties.centroid[1]] :item.properties.center
+  })
+  }
+  mapList.value.push(item.properties);
+});
+
+
+renderChart(currentMapName.value, mapLists);
+
 };
 
 // 渲染地图
