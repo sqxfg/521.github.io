@@ -50,8 +50,8 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item prop="orgIds" label="关联单位 : ">
-        <el-select placeholder="请选择关联单位" multiple v-model="formVal.orgIds">
+      <el-form-item prop="serviceOrgIds" label="关联单位 : ">
+        <el-select placeholder="请选择关联单位" multiple v-model="formVal.serviceOrgIds">
           <el-option
               :label="item.orgId"
               :value="item.orgName"
@@ -90,6 +90,7 @@ export default {
         phonenumber: "",
         nickName: "",
         sex: "",
+        serviceOrgIds: [],
       },
       rules: {
         nickName: [
@@ -135,10 +136,11 @@ export default {
     openDrawer() {
       if (!this.type) {
         this.formVal= {
-              userName: "",
-              phonenumber: "",
-              nickName: "",
-              sex: "",
+          userName: "",
+          phonenumber: "",
+          nickName: "",
+          sex: "",
+          serviceOrgIds: [],
         }
       } else {
         this.getRow(this.row);

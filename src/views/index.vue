@@ -291,18 +291,20 @@ export default {
   },
   methods: {
     getList() {
-      let data = {
-        pageNum: 1,
-        pageSize: 4,
-        orgId: getStorage("orgId"),
-        taskStatus: 1,
-      };
-      getTestTask(data).then((res) => {
-        this.taskList = res.rows;
-      });
+      if (this.orgNature !== '5') {
+        let data = {
+          pageNum: 1,
+          pageSize: 4,
+          orgId: getStorage("orgId"),
+          taskStatus: 1,
+        };
+        getTestTask(data).then((res) => {
+          this.taskList = res.rows;
+        });
 
-      this.rightNum = getStorage("userCount");
-      this.leftNum = getStorage("visitorCount");
+        this.rightNum = getStorage("userCount");
+        this.leftNum = getStorage("visitorCount");
+      }
     },
     toRouter(index) {
       let url = this.list[index].router;
