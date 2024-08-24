@@ -175,7 +175,7 @@
 
 <script setup>
 import { ref,onMounted } from 'vue'
-import { touristRecords , touristRecordsDetail ,getConsultList , handleConsult} from '@/api/system/touristAppointRecords.js'
+import { touristRecords , touristRecordsDetail ,handleConsult} from '@/api/system/touristAppointRecords.js'
 import { getData } from "@/api/dictionaryTable";
 const {proxy} =getCurrentInstance()
 // 分页总数
@@ -256,8 +256,6 @@ const consultMsg = ref([])
 const personMsg = ref([])
  //性别
  const sexList = ref([])
-//  咨询师列表
-const consultList = ref([])
 const getDataList = () => {
     getData("sys_user_sex").then((res) => {
 	    sexList.value = res.data;
@@ -288,7 +286,6 @@ const consultRules = ref({
 onMounted(() => {
     getRecordsList()
     getDataList()
-    getConList()
 })
 
 // 查询预约记录列表
@@ -312,12 +309,6 @@ const resetSearch = () => {
     queryData.value.pageNum = 1
     queryData.value.pageSize = 10
     getRecordsList()
-}
-// 获取咨询师列表
-const getConList = () => {
-    getConsultList().then(res => {
-        consultList.value = res.data
-    })
 }
 // 擅长领域
 const greatString = ref('') 

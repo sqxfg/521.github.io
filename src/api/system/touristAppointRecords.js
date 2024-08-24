@@ -25,15 +25,6 @@ export function touristRecordsDetail(id) {
   })
 }
 
-// 获取咨询师列表
-export function getConsultList() {
-  return request({
-    url: '/system/consultant/public/list',
-    method: 'get'
-  })
-}
-
-
 // 预约咨询处理
 export function handleConsult(data) {
   return request({
