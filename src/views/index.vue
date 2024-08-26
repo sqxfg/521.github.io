@@ -215,32 +215,32 @@ export default {
       countlist: [
         {
           title: "服务单位数量",
-          num: "434345322",
+          num: "0",
           image: img1,
         },
         {
           title: "待接收人员",
-          num: "434345322",
+          num: "0",
           image: img2,
         },
         {
           title: "转介人员总次数",
-          num: "434345322",
+          num: "0",
           image: img3,
         },
         {
           title: "未处理次数",
-          num: "434345322",
+          num: "0",
           image: img4,
         },
         {
           title: "处理中次数",
-          num: "434345322",
+          num: "0",
           image: img5,
         },
         {
           title: "解除预警次数",
-          num: "434345322",
+          num: "0",
           image: img6,
         },
       ],
