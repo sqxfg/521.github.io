@@ -129,11 +129,11 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :taskId="taskId">
-		</checkDetail>
-		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow"
-			:typeNameList="typeNameList" ref="EvaluationInformation">
-		</EvaluationInformation>
+<!--		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :taskId="taskId">-->
+<!--		</checkDetail>-->
+<!--		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow"-->
+<!--			:typeNameList="typeNameList" ref="EvaluationInformation">-->
+<!--		</EvaluationInformation>-->
 	</div>
 </template>
 
@@ -182,10 +182,10 @@
 				typeNameList: ""
 			};
 		},
-		components: {
-			checkDetail,
-			EvaluationInformation
-		},
+		// components: {
+		// 	checkDetail,
+		// 	EvaluationInformation
+		// },
 		methods: {
 			testAnalyse(row) {
 				this.$router.push({
