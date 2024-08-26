@@ -138,8 +138,8 @@
 </template>
 
 <script>
-	import checkDetail from "./checkDetail"
-	import EvaluationInformation from "./EvaluationInformation"
+	// import checkDetail from "./checkDetail"
+	// import EvaluationInformation from "./EvaluationInformation"
   import {
 		getStorage
 	} from "@/utils/auth"
