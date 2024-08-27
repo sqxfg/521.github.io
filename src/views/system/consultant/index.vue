@@ -1,8 +1,19 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch" label-width="68px">
+    <el-form
+      :model="queryParams"
+      ref="queryForm"
+      :inline="true"
+      class="_form"
+      v-show="showSearch"
+      label-width="68px"
+    >
       <el-form-item prop="searchValue">
-        <el-input v-model="queryParams.searchValue" placeholder="请输入账号/手机号/姓名" class="_input"/>
+        <el-input
+          v-model="queryParams.searchValue"
+          placeholder="请输入账号/手机号/姓名"
+          class="_input"
+        />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="search">搜索</el-button>
@@ -11,69 +22,140 @@
     </el-form>
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button class="_btn" type="primary" plain v-hasPermi="['system:consultant:add']" @click="addUser('')">
+        <el-button
+          class="_btn"
+          type="primary"
+          plain
+          v-hasPermi="['system:consultant:add']"
+          @click="addUser('')"
+        >
           添加咨询师
         </el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+      <right-toolbar
+        v-model:showSearch="showSearch"
+        @queryTable="getList"
+      ></right-toolbar>
     </el-row>
     <!-- 点击导出 -->
     <Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 
-    <el-table :data="tableData" v-loading="loading" style="margin-bottom: 20px" border stripe row-key="userId">
-      <el-table-column label="序号" type="index" prop="num" :index="indexMethod" width="80"/>
+    <el-table
+      :data="tableData"
+      v-loading="loading"
+      style="margin-bottom: 20px"
+      border
+      stripe
+      row-key="userId"
+    >
+      <el-table-column
+        label="序号"
+        type="index"
+        prop="num"
+        :index="indexMethod"
+        width="80"
+      />
       <el-table-column prop="userName" label="账号" />
       <el-table-column prop="nickName" label="姓名" />
-      <el-table-column prop="sex" label="性别" >
+      <el-table-column prop="sex" label="性别">
         <template #default="scope">
           <div v-for="item of sexList">
-            <div v-if="scope.row.sex==item.dictValue">{{item.dictLabel}}</div>
+            <div v-if="scope.row.sex == item.dictValue">
+              {{ item.dictLabel }}
+            </div>
           </div>
         </template>
       </el-table-column>
       <el-table-column prop="phonenumber" label="手机号" />
-      <el-table-column prop="status" label="状态" >
+      <el-table-column prop="status" label="状态">
         <template #default="scope">
           <div v-if="scope.row.status == 0">启用</div>
           <div v-else>停用</div>
         </template>
       </el-table-column>
-      <el-table-column prop="serviceOrgNum" label="负责单位数" />
+      <el-table-column prop="serviceOrgCount" label="负责单位数" />
       <el-table-column label="操作" width="300">
         <template #default="scope">
-          <el-button size="small" type="primary" v-hasPermi="['system:consultant:list']" link @click="XXXXX">
+          <el-button
+            size="small"
+            type="primary"
+            link
+            @click="goDetail(scope.row)"
+          >
             查看
           </el-button>
-          <el-button size="small" type="primary" v-hasPermi="['system:consultant:edit']" link @click="addUser(scope.row, '1')">
+          <el-button
+            size="small"
+            type="primary"
+            v-hasPermi="['system:consultant:edit']"
+            link
+            @click="addUser(scope.row, '1')"
+          >
             编辑
           </el-button>
-          <el-button size="small" type="primary" v-if="scope.row.status == 1" link @click="NoUse(scope.row)">
+          <el-button
+            size="small"
+            type="primary"
+            v-if="scope.row.status == 1"
+            link
+            @click="NoUse(scope.row)"
+          >
             启用
           </el-button>
-          <el-button size="small" type="primary" v-else link @click="NoUse(scope.row)">
+          <el-button
+            size="small"
+            type="primary"
+            v-else
+            link
+            @click="NoUse(scope.row)"
+          >
             禁用
           </el-button>
-          <el-button size="small" type="primary" v-hasPermi="['system:consultant:remove']" v-if="scope.row.status == 1" link @click="delect(scope.row)">
+          <el-button
+            size="small"
+            type="primary"
+            v-hasPermi="['system:consultant:remove']"
+            v-if="scope.row.status == 1"
+            link
+            @click="delect(scope.row)"
+          >
             删除
           </el-button>
-          <el-button size="small" type="primary" link @click="changePassWord(scope.row)">
+          <el-button
+            size="small"
+            type="primary"
+            link
+            @click="changePassWord(scope.row)"
+          >
             重置密码
           </el-button>
         </template>
       </el-table-column>
     </el-table>
 
-    <pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList"/>
+    <pagination
+      :total="total"
+      v-model:page="queryParams.pageNum"
+      v-model:limit="queryParams.pageSize"
+      @pagination="getList"
+    />
 
-    <addUser :rightDrawer="rightDrawer" :row="row" :sexList="sexList" :cooperativeUnitList="cooperativeUnitList" :type="type" ref="addUser"></addUser>
+    <addUser
+      :rightDrawer="rightDrawer"
+      :row="row"
+      :sexList="sexList"
+      :cooperativeUnitList="cooperativeUnitList"
+      :type="type"
+      ref="addUser"
+    ></addUser>
   </div>
 </template>
 
 <script>
 import addUser from "./components/add";
 import Dialog from "./components/Dialog";
-import {getData} from "@/api/dictionaryTable";
-import {listConsultant} from "@/api/system/consultant";
+import { getData } from "@/api/dictionaryTable";
+import { listConsultant } from "@/api/system/consultant";
 
 export default {
   data() {
@@ -120,7 +202,7 @@ export default {
     //序号Index 翻页递增  currentPage 当前页, pagesize 当前页显示条数
     indexMethod(index) {
       return (
-          (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1
+        (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1
       );
     },
 
@@ -145,7 +227,7 @@ export default {
         btnContent: "重置密码",
         isChange: true,
         userId: val.userId,
-        isPas:true
+        isPas: true,
       };
     },
 
@@ -154,7 +236,12 @@ export default {
       this.type = type;
       this.row = row;
     },
-
+    goDetail(row) {
+      this.$router.push({
+        path: "consultantDetail",
+        query: { userId: row.userId },
+      });
+    },
     NoUse(val) {
       this.dialogVisible = true;
       if (val.status == 0) {
@@ -198,7 +285,6 @@ export default {
     });
 
     // 获取合作单位
-
 
     this.getList();
   },
