@@ -478,7 +478,7 @@ areaColor: {
             
     
   }else{
-    data.tooltips='当前区域不可下钻',
+    data.tooltips='当前区域暂无数据',
     tsShow.value=true
     loading.value=true
     setTimeout(() => {
