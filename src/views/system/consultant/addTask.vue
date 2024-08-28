@@ -99,7 +99,6 @@
 				showTemplate: false,
 				tableCheckedVal: "", //量表名字展示数组
 				checkboxListPersonStr: [], //测评对象展示数组
-				orgTree: [],
 				selectVisitor: false,
 				defaultTime:[new Date(0,0,0,0,0,0), new Date(0,0,0,23,59,59)],
 				rules: {
@@ -223,42 +222,36 @@
         let data = {
           pageNum: 1,
           pageSize: 1000,
-          orgId: localStorage.getItem("orgId")
+          orgId: localStorage.getItem("orgId"),
+          userType: '02',
+          tenantName: 'master'
         }
         getContactName(data).then(res => {
           this.contactNameList = res.rows
         })
       },
 			cancel() {
+        localStorage.removeItem("formVal");
+        localStorage.removeItem("checkboxListPersonStr");
 				const obj = {
 					path: "consultantTask",
 				};
 				this.$tab.closeOpenPage(obj);
-				localStorage.removeItem("formVal");
-				localStorage.removeItem("checkboxListPersonStr");
 			},
 		},
 
 		mounted() {
-
-			let Data = {
-				ancestors: localStorage.getItem("orgId")
-			}
-			getOrganizational(Data).then(res => {
-				this.orgTree = res.data
-			})
 			if (localStorage.getItem("formVal")) {
 				this.formVal = JSON.parse(localStorage.getItem("formVal"))
 			}
 			if (localStorage.getItem("checkboxListPersonStr")) {
 				this.checkboxListPersonStr = JSON.parse(localStorage.getItem("checkboxListPersonStr"))
 			}
-      this.getContactName()
+      this.getContactName();
 			if (this.$route.query.tableCheckedVal) {
 				this.tableCheckedVal = JSON.parse(this.$route.query.tableCheckedVal)
 			}
 		},
-
 	}
 </script>
 
