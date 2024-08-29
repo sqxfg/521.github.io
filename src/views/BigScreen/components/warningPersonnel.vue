@@ -187,10 +187,11 @@ legend: {
     series: [
 
       {
+        avoidLabelOverlap: true, // 启用防止标签重叠策略
         name: '',
         type: 'pie',
         radius: ['40%', '50%'],
-        avoidLabelOverlap: false,
+
         itemStyle: {
           borderRadius: 10,
           borderColor: '#B0C5DF',
@@ -208,7 +209,7 @@ legend: {
         labelLine: {
                 normal: {
                     show: true,
-                    length:1, // 调整此值来缩短引导线长度
+                    length:2, // 调整此值来缩短引导线长度
 
                 }
             },
