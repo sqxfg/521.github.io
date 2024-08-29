@@ -57,10 +57,7 @@
 		validateDataPower
 	} from "@/utils/reg.js"
 
-	import {
-		getStructure,
-	} from "@/api/system/structure";
-	import {
+  import {
 
 		RoletUser,
 		editRoletUser
@@ -186,10 +183,6 @@
 
 		},
 		mounted() {
-			getStructure(this.data).then(res => {
-				this.tableData = res.data
-
-			})
 		}
 
 	}

@@ -45,7 +45,7 @@
         <div  class="icon"><el-icon :style="{color:sliderObj.iconColor}"><Expand /></el-icon></div>
       <div  :style="{color:sliderObj.iconColor}">大屏数据</div>  
       </div>
-      <template v-if="appStore.device !== 'mobile'">
+      <template v-if="false">
         <el-tooltip content="消息" effect="dark" placement="bottom">
           <!-- <router-link v-bind:to="'/chat/chatIndex'"> -->
           <div

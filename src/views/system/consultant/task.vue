@@ -1,377 +1,226 @@
 <template>
-	<div>
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
-			label-width="68px">
-			<el-form-item prop="taskName">
-				<el-input v-model="queryParams.taskName" placeholder="请输入活动名称" class="_input" />
-			</el-form-item>
-
-			<el-form-item prop="taskStatus">
-				<el-select placeholder="请选择活动状态" v-model="queryParams.taskStatus">
-					<el-option label="未开始" value="0" />
-					<el-option label="进行中" value="1" />
-					<el-option label="已完成" value="2" />
-					<el-option label="已停用" value="3" />
-					<el-option label="已结束" value="4" />
-				</el-select>
-			</el-form-item>
-			<el-form-item prop="visType">
-				<el-select placeholder="请选择人员类型" v-model="queryParams.visType">
-					<el-option :label="item.typeName" :value="item.typeValue" v-for="(item,index) of typeNameList"
-						:key="index" />
-				</el-select>
-			</el-form-item>
-			<el-form-item prop="createTime">
-				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
-					range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
-				</el-date-picker>
-			</el-form-item>
-			<el-form-item>
-				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
-				<el-button icon="refresh" @click="reset">重置</el-button>
-			</el-form-item>
-		</el-form>
-		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
-			<el-col :span="1.5" v-hasPermi="['testtask:testtask:add']">
-				<el-button class="_btn" plain type="primary" @click="addUser('')">创建测评数据</el-button>
-			</el-col>
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
-		</el-row>
-		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id" border
-				:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-				<el-table-column type="selection" width="55" />
-				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
-					width="80" />
-				<el-table-column prop="taskName" label="测评活动" show-overflow-tooltip />
-				<el-table-column prop="visTypeName" label="人员类型" show-overflow-tooltip>
-					<template #default="scope">
-						<div>
-							{{scope.row.visTypeName.length>0?scope.row.visTypeName.join(','):""}}
-						</div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="taskRange" label="人员范围" show-overflow-tooltip />
-				<el-table-column prop="contactName" label="负责人" show-overflow-tooltip />
-				<el-table-column prop="scaleName" label="量表" show-overflow-tooltip />
-				<el-table-column prop="createBy" label="测评活动起止时间" show-overflow-tooltip width="200">
-					<template #default="scope">
-						<div>
-							{{scope.row.dateStart}}~{{scope.row.dateEnd}}
-						</div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="taskStatus" label="活动状态" show-overflow-tooltip>
-					<template #default="scope">
-						<!-- 1进行中 2已完成 3已停用（停用必传） -->
-						<div v-if="scope.row.taskStatus==0">
-							未开始
-						</div>
-						<div v-else-if="scope.row.taskStatus==1">
-							进行中
-						</div>
-						<div v-else-if="scope.row.taskStatus==2">
-							已完成
-						</div>
-						<div v-else-if="scope.row.taskStatus==3">
-							已停用
-						</div>
-						<div v-else>已结束</div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="status" label="报告状态" show-overflow-tooltip>
-					<template #default="scope">
-						{{scope.row.endNum}}/{{scope.row.testNum}}
-					</template>
-				</el-table-column>
-				<el-table-column prop="repairState" label="补测状态" show-overflow-tooltip>
-					<template #default="scope">
-						<div v-if="scope.row.repairState==0">
-							未补测
-						</div>
-						<div v-else>
-							已补测
-						</div>
-					</template>
-				</el-table-column>
-				<el-table-column label="操作" width="250">
-					<template #default="scope">
-						<text v-hasPermi="['system:reportDetail:index']">
-							<el-button size="small" type="primary" link @click="goReportDetail(scope.row)">
-								报告明细
-							</el-button>
-						</text>
-						<el-button size="small" type="primary" link @click="goDetail(scope.row)">团体报告
-						</el-button>
-						<el-dropdown size="small">
-							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
-							<template #dropdown>
-								<el-dropdown-menu>
-									<el-dropdown-item @click="testDetail(scope.row)">测评信息
-									</el-dropdown-item>
-									<div v-hasPermi="['system:orgTesttask:components:TCheckAnalysis']">
-										<el-dropdown-item
-											v-if="scope.row.visType!='18'&&(scope.row.taskStatus==2||scope.row.taskStatus==4)"
-											@click="testAnalyse(scope.row)">测评分析
-										</el-dropdown-item>
-									</div>
-
-									<el-dropdown-item v-if="scope.row.taskStatus==1" @click="end(scope.row)"> 提前结束
-									</el-dropdown-item>
-								</el-dropdown-menu>
-							</template>
-						</el-dropdown>
-					</template>
-
-
-				</el-table-column>
-			</el-table>
-			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
-				@pagination="getList" />
-		</div>
-<!--		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :taskId="taskId">-->
-<!--		</checkDetail>-->
-<!--		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow"-->
-<!--			:typeNameList="typeNameList" ref="EvaluationInformation">-->
-<!--		</EvaluationInformation>-->
-	</div>
+  <div class="app-container">
+    <el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+             label-width="68px">
+      <el-form-item prop="taskRange">
+        <el-input v-model="queryParams.taskRange" placeholder="请输入测评人员姓名" class="_input" />
+      </el-form-item>
+      <el-form-item prop="status">
+        <el-select placeholder="请选择报告状态" v-model="queryParams.status">
+          <el-option label="未完成" value="0" />
+          <el-option label="已完成" value="1" />
+        </el-select>
+      </el-form-item>
+      <el-form-item prop="taskStatus">
+        <el-select placeholder="请选择活动状态" v-model="queryParams.taskStatus">
+          <el-option label="未开始" value="0" />
+          <el-option label="进行中" value="1" />
+          <el-option label="已完成" value="2" />
+          <el-option label="已停用" value="3" />
+          <el-option label="已结束" value="4" />
+        </el-select>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" icon="Search" @click="search">搜索</el-button>
+        <el-button icon="refresh" @click="reset">重置</el-button>
+      </el-form-item>
+    </el-form>
+    <el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+      <el-col :span="1.5">
+        <el-button class="_btn" plain type="primary" @click="addTask()">创建测评数据</el-button>
+      </el-col>
+    </el-row>
+    <div>
+      <el-table :data="tableData" v-loading="loading" style="margin-bottom: 20px" row-key="taskId" border stripe>
+        <el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="100" />
+        <el-table-column prop="taskRange" label="测评人员" show-overflow-tooltip />
+        <el-table-column prop="contactName" label="负责人" show-overflow-tooltip />
+        <el-table-column prop="scaleName" label="量表" show-overflow-tooltip />
+        <el-table-column prop="dateStart" label="测评开始时间" show-overflow-tooltip width="200" />
+        <el-table-column prop="dateEnd" label="测评结束时间" show-overflow-tooltip width="200" />
+        <el-table-column prop="taskStatus" label="活动状态" show-overflow-tooltip>
+          <template #default="scope">
+            <!-- 1进行中 2已完成 3已停用（停用必传） -->
+            <div v-if="scope.row.taskStatus==0">
+              未开始
+            </div>
+            <div v-else-if="scope.row.taskStatus==1">
+              进行中
+            </div>
+            <div v-else-if="scope.row.taskStatus==2">
+              已完成
+            </div>
+            <div v-else-if="scope.row.taskStatus==3">
+              已停用
+            </div>
+            <div v-else>已结束</div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="status" label="报告状态" show-overflow-tooltip>
+          <template #default="scope">
+            <div v-if="scope.row.orgTaskTester[0].status==0">
+              未完成
+            </div>
+            <div v-else>
+              已完成
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column label="操作" width="250">
+          <template #default="scope">
+            <el-button size="small" type="primary" :disabled="scope.row.orgTaskTester[0].status==0" link @click="lookReport(scope.row,'2')">
+              查看报告
+            </el-button>
+            <el-button size="small" type="primary" link @click="goDetail(scope.row)">
+              测评信息
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
+    </div>
+    <taskInformation :taskInformation="taskInformation" :detailRow="detailRow" ref="taskInformation">
+    </taskInformation>
+  </div>
 </template>
-
 <script>
-	// import checkDetail from "./checkDetail"
-	// import EvaluationInformation from "./EvaluationInformation"
-  import {
-		getStorage
-	} from "@/utils/auth"
-	import {
-		getPersonneTypeList,
-	} from "@/api/system/orgVisitor";
-	import {
-		getTestTask,
-		changeStatus,
-	} from "@/api/system/orgTesttask";
-	export default {
-		data() {
-			return {
-				showSearch: true,
-				queryParams: {
-					taskName: "",
-					taskType: "1",
-					pageNum: 1,
-					pageSize: 10,
-					orgNature: "",
-					contractPeriod: "",
-					areaCode: [],
-					taskStatus: "",
-					status: "",
-					visType: "",
-					orgId: getStorage("orgId")
-				}, //列表接口数据
-				createTime: "",
-				total: 0, //列表条数
-				isNo: false,
-				tableData: [],
-				dialogData: {}, //对话框内容
-				checkDetail: false,
-				loading: true,
-				natureList: [],
-				detailRow: "",
-				dateRange: [], //日期筛选
-				taskId: "",
-				EvaluationInformation: false,
-				typeNameList: ""
-			};
-		},
-		// components: {
-		// 	checkDetail,
-		// 	EvaluationInformation
-		// },
-		methods: {
-			testAnalyse(row) {
-				this.$router.push({
-					path: "THistory",
-					query: {
-						taskId: row.taskId,
-						scaleDateList: JSON.stringify(row.scaleDateList)
-					}
-				});
-			},
-			testDetail(row) {
-				this.EvaluationInformation = true
-				this.detailRow = row
-			},
-			search() {
-				if (this.createTime) {
-					this.dateRange[0] = this.createTime[0]
-					this.dateRange[1] = this.createTime[1]
-				} else {
-					this.dateRange = []
-				}
-				this.getList()
-			},
-			reset() {
-				this.$refs.queryForm.resetFields()
-				this.dateRange = []
-				this.createTime = ""
-				this.getList()
-			},
-			// 表格序号
-			indexMethod(index) {
-				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
-			},
-
-			end(row) {
-				let d = new Date()
-				let str = ""
-				str += d.getFullYear() + '-'; //获取当前年份
-				str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
-				str += d.getDate() + " ";
-				str += d.getHours() + ":"
-				str += d.getMinutes() + ":"
-				str += d.getSeconds()
-				console.log(str);
-				let data = {
-					taskStatus: "4",
-					taskId: row.taskId,
-					dateEnd: str
-				}
-				this.$modal.confirm('是否提前结束此测评？').then(function() {
-					return changeStatus(data);
-				}).then(() => {
-					this.getList();
-					this.$modal.msgSuccess("提前结束成功");
-				}).catch(() => {});
-
-			},
-			addUser(row) {
-				this.$router.push({
-					path: "createEvaluation",
-					name: "",
-					query: {
-						taskType: "1"
-					}
-				});
-			},
-			goReportDetail(row) {
-				this.$router.push({
-					path: "reportDetail",
-					query: {
-						taskId: row.taskId,
-						repairState: row.repairState
-					}
-				});
-			},
-			goDetail(row) {
-				// 18代表游客测评
-				if (row.visType == '18') {
-					this.$router.push({
-						path: "teamReport",
-						query: {
-							taskId: row.taskId,
-						}
-					});
-				} else {
-					this.taskId = row.taskId
-					this.checkDetail = true
-				}
-
-
-			},
-			getList() {
-				this.loading = true
-				let data = {
-					typeKey: "org_members",
-					pageNum: 1,
-					pageSize: 100,
-					orgId: localStorage.getItem("orgId")
-				}
-				getPersonneTypeList(data).then(res => {
-					this.typeNameList = res.rows
-					getTestTask(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
-						this.tableData = res.rows
-						this.tableData.forEach(item => {
-							item.visTypeName = []
-							if (item.visType) {
-								item.visType.split(",").forEach(p => {
-									this.typeNameList.forEach(pp => {
-										if (p == pp.typeValue) {
-											item.visTypeName.push(pp.typeName)
-										}
-									})
-								})
-							}
-						})
-						this.total = res.total
-						setTimeout(() => {
-							this.loading = false
-						}, 800)
-					})
-				})
-
-			},
-		},
-		mounted() {
-			this.getList()
-
-
-		}
-	};
+import taskInformation from "./components/taskInformation.vue"
+import {
+  getTestTask
+} from "@/api/system/orgTesttask";
+import {
+  getStorage
+} from "@/utils/auth"
+export default {
+  data() {
+    return {
+      showSearch: true,
+      queryParams: {
+        taskType: "0",
+        taskRange: "",
+        pageNum: 1,
+        pageSize: 10,
+        status: "",
+        taskStatus: "",
+        orgId: getStorage("orgId")
+      }, //列表接口数据
+      total: 0, //列表条数
+      drawer: false, //筛选是否弹出
+      tableData: [],
+      taskInformation: false,
+      loading: true,
+      taskId: "",
+      detailRow: "",
+    };
+  },
+  props: ["activeName"],
+  components: {
+    taskInformation,
+  },
+  methods: {
+    search() {
+      this.getList()
+    },
+    reset() {
+      this.$refs.queryForm.resetFields()
+      this.getList()
+    },
+    // 表格序号
+    indexMethod(index) {
+      return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
+    },
+    searchVal() {
+      this.getList()
+    },
+    lookReport(row) {
+      this.$router.push({
+        path: "individualReport",
+        query: {
+          taskId: row.taskId,
+          visitorId: row.orgTaskTester[0].visId,
+          templateId: row.templateId,
+          scaleIds: row.scaleId
+        }
+      })
+    },
+    addTask() {
+      this.$router.push({
+        path: "addConsultantTask",
+        query: {
+        }
+      })
+    },
+    goDetail(row) {
+      this.taskInformation = true
+      this.detailRow = row
+    },
+    getList() {
+      this.loading = true
+      getTestTask(this.queryParams).then(res => {
+        this.tableData = res.rows
+        this.total = res.total
+        setTimeout(() => {
+          this.loading = false
+        }, 800)
+      })
+    },
+  },
+  mounted() {
+    this.getList()
+  }
+};
 </script>
-<style>
 
-
-
-</style>
 <style scoped>
-	.ellipsis {
-		margin: 3px 0 0 12px;
+.ellipsis {
+  margin: 3px 0 0 12px;
 
-	}
+}
 
-	.closeBtn {
-		width: 15px;
-		height: 15px;
-		line-height: 15px;
-		border: 1px solid #aaa;
-		border-radius: 50%;
-		margin-left: 8px;
-		cursor: pointer;
-		text-align: center;
-		font-size: 12px;
-	}
+.closeBtn {
+  width: 15px;
+  height: 15px;
+  line-height: 15px;
+  border: 1px solid #aaa;
+  border-radius: 50%;
+  margin-left: 8px;
+  cursor: pointer;
+  text-align: center;
+  font-size: 12px;
+}
 
-	.numColor {
-		color: #eb6100;
-	}
+.numColor {
+  color: #eb6100;
+}
 
-	.conditions {
-		width: 170px;
-		color: #AAAAAA;
-		margin-left: 20px;
-		height: 40px;
-		line-height: 40px;
-		display: flex;
-		align-items: center;
-		margin-top: 10px;
-	}
+.conditions {
+  width: 170px;
+  color: #AAAAAA;
+  margin-left: 20px;
+  height: 40px;
+  line-height: 40px;
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
 
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
+:deep(.el-drawer__header) {
+  margin-bottom: 0px !important;
+}
 
-	.btn_position {
-		position: absolute;
-		right: 4%;
-		margin-top: 10px;
-	}
+.btn_position {
+  position: absolute;
+  right: 4%;
+  margin-top: 10px;
+}
 
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 10px;
-		align-items: center;
-	}
+.el-form-item {
+  margin-bottom: 0px !important;
+  margin-top: 10px;
+  align-items: center;
+}
 
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
+:deep(.el-form-item__content) {
+  margin-left: 0px !important;
+}
 </style>

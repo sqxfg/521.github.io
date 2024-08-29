@@ -56,6 +56,7 @@
         prop="softwareBrandLabel"
       />
       <el-table-column label="机器标识" align="center" prop="equipmentCode" />
+      <el-table-column label="设备昵称" align="center" prop="equipmentName" />
       <el-table-column
         label="接听方式"
         align="center"

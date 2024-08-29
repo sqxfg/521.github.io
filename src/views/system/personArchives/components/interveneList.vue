@@ -57,10 +57,8 @@
 	import {
 		getTenantName
 	} from '@/utils/auth'
-	import {
-		getContactName
-	} from "@/api/system/orgTesttask";
-	export default {
+
+  export default {
 		data() {
 			return {
 				tableData: [],
