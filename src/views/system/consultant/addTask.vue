@@ -71,8 +71,9 @@
 	import selectVisitor from "./components/selectVisitor.vue"
 	import customTemplate from "./components/customTemplate.vue"
   import {
-    createTestTask, getContactName
+    getContactName
   } from "@/api/system/orgTesttask";
+  import {createConsultantTask} from "@/api/system/consultant";
 
   export default {
 		data() {
@@ -203,7 +204,7 @@
 						this.formVal.taskRange = this.checkboxListPersonStr.toString()
 						this.formVal.orgId = localStorage.getItem("orgId")
 						this.formVal.orgNature = localStorage.getItem("orgNature")
-						createTestTask(this.formVal).then(res => {
+            createConsultantTask(this.formVal).then(res => {
 							if (res.code == "200") {
 								this.$message({
 									message: '创建成功',

@@ -60,3 +60,12 @@ export function delConsultant(id) {
     method: 'delete'
   })
 }
+
+// 创建测评
+export function createConsultantTask(data) {
+  return request({
+    url: '/testtask/consultantTask',
+    method: 'POST',
+    data: data
+  })
+}
