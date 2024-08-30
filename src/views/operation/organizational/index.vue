@@ -26,6 +26,20 @@
           />
         </el-select>
       </el-form-item>
+      <el-form-item
+          prop="rootFlag"
+          label="结果是否包含附属单位 : "
+          label-width="200px"
+      >
+        <el-switch
+            v-model="queryParams.rootFlag"
+            @change="changeSwitch"
+            style="
+              --el-switch-on-color: #13ce66;
+              --el-switch-off-color: #ff4949;
+            "
+        />
+      </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="search">搜索</el-button>
         <el-button icon="refresh" @click="reset">重置</el-button>
@@ -191,6 +205,7 @@ export default {
         pageNum: 1,
         pageSize: 10,
         searchValue: "",
+        level: "0",
       }, //列表接口数据
       tableData: [],
       loading: true,
@@ -248,6 +263,7 @@ export default {
     },
     reset() {
       this.$refs.queryForm.resetFields();
+      this.queryParams.level = '0';
       this.getList();
     },
 
@@ -300,7 +316,6 @@ export default {
 
     getList() {
       this.loading = true;
-      this.queryParams.level = "0";
       getCustomer(this.queryParams).then((res) => {
         this.tableData = res.rows;
         this.total = res.total;
@@ -312,6 +327,14 @@ export default {
       getData("org_nature").then((res) => {
         this.natureList = res.data;
       });
+    },
+
+    changeSwitch(e) {
+      if (e) {
+        this.queryParams.level = '';
+      } else {
+        this.queryParams.level = '0';
+      }
     },
   },
   mounted() {
