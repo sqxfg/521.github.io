@@ -78,7 +78,7 @@ const  drawLine=(datalist)=>{
       {
         name: '',
         type: 'pie',
-        radius: ['55%', '80%'],
+        radius: ['55%', '78%'],
         avoidLabelOverlap: false,
         itemStyle: {
           borderRadius: 10,
@@ -87,6 +87,7 @@ const  drawLine=(datalist)=>{
         },
 
         label: {
+          fontSize:8,
             color:'#B0C5DF',
               formatter:  function(params) {
      return  params.name+"\n"+params.value+"人"
@@ -97,7 +98,7 @@ const  drawLine=(datalist)=>{
         labelLine: {
                 normal: {
                     show: true,
-                    length: 2, // 调整此值来缩短引导线长度
+                    length: 5, // 调整此值来缩短引导线长度
 
                 }
             },

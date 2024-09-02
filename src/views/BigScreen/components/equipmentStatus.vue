@@ -92,7 +92,7 @@ const  drawLine=(date,num)=>{
     axisLabel:{
             show: true, // 确保标签显示
             rotate: 45, // 旋转标签可以节省空间
-        
+            fontSize:10,
 
         },
     type: 'category',
@@ -122,7 +122,7 @@ const  drawLine=(date,num)=>{
       data: num,
       type: 'line',
       symbol: 'image://'+ icon,// 自定义图案的 URL
-        symbolSize: [20, 20], // 自定义图案的大小
+        symbolSize: [18, 18], // 自定义图案的大小
         itemStyle: {
             normal: {
                 borderColor: 'rgba(255,255,255,0.7)', // 折点边框颜色
@@ -143,11 +143,9 @@ const  drawLine=(date,num)=>{
   margin-top: 0.5vh;
   }
   .tit{
-    margin-top: -0.5vh;
+    margin: -0.5vh 0 0 1.5vw;
     font-size: 14px;
-    background: linear-gradient(    #0EC5EC 36%,
-#31BEFF 36% ,
-#EFFCFE 36%);
+    background:linear-gradient(#c0f3ff 36%   , #EFFCFE 45%,);
 -webkit-background-clip: text;
 -webkit-text-fill-color: transparent;
    }

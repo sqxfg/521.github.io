@@ -174,7 +174,7 @@ legend: {
         left: 'center', // 水平居中
         bottom: '2%', // 放在底部
         textStyle:{
-            fonstsiZE: 12, // 字体大小
+            fonstsiZE: 10, // 字体大小
             color: '#9BB9DD' // 字体颜色
         }
         // itemWidth: 25, // 设置图例标记的宽度
@@ -199,6 +199,7 @@ legend: {
         },
 
         label: {
+          fontSize: 8,
             color:'#B0C5DF',
               formatter:  function(params) {
      return  params.name+"\n"+"\n"+params.value+"人"
@@ -220,7 +221,7 @@ legend: {
         emphasis: {
           label: {
             show: true,
-            fontSize: 12,
+     
  
           }
         },
