@@ -59,20 +59,17 @@
 	import {
 		validateTime,
 		validateTaskName,
-		validateSelectRegular,
-		validateMultipleRegular
+		validateSelectRegular
 	} from "@/utils/reg.js"
   import {
 		getTenantName
 	} from '@/utils/auth'
-	import {
-		getOrganizational
-	} from "@/api/system/orgAnizational";
-	import selectVisitor from "./components/selectVisitor.vue"
+  import selectVisitor from "./components/selectVisitor.vue"
 	import customTemplate from "./components/customTemplate.vue"
   import {
-    createTestTask, getContactName
+    getContactName
   } from "@/api/system/orgTesttask";
+  import {createConsultantTask} from "@/api/system/consultant";
 
   export default {
 		data() {
@@ -81,18 +78,13 @@
 					pageNum: 1,
 					pageSize: 1000,
 					taskType: "0",
-					taskName: "",
-					VisType: [],
-					visType: "",
 					contactName: "", //负责人
 					dateStart: "",
 					dateEnd: "",
-					contractPeriod: "",
-					templateIds: "", //模板id
+					contractPeriod: "",  // 测评期限
 					visitorIds: [], //测评对象 人员
 					scaleIds: "", //量表id
 					orgNature: "",
-					templateType: "", //模板类型 简单 /自定义
 					supplement: 0, //是否开启模板
 				},
 				contactNameList: [], //负责人列表
@@ -107,23 +99,11 @@
 						validator: validateTime,
 						trigger: 'change'
 					}],
-					taskName: [{
-						required: true,
-						validator: validateTaskName,
-						trigger: 'blur'
-					}],
 					contactName: [{
 						required: true,
 						validator: validateSelectRegular,
 						trigger: 'change',
 						regName: "负责人"
-					}],
-					VisType: [{
-						type: "array",
-						required: true,
-						validator: validateMultipleRegular,
-						trigger: 'change',
-						regName: "人员类型"
 					}],
 				},
 			}
@@ -153,7 +133,6 @@
 				//重置表单
 				this.$refs.formVal.resetFields();
 				this.checkboxListPersonStr = []
-				this.$refs.selectVisitor.closeBtn()
 			},
 
 			checkPerson() {
@@ -191,9 +170,6 @@
 							return false
 						}
 
-						if (this.formVal.VisType.length > 0) {
-							this.formVal.visType = this.formVal.VisType.join(",")
-						}
 						if (this.checkboxListPersonStr.length == 0) {
 							this.$message.error('请选择测评对象!');
 							return false
@@ -203,7 +179,7 @@
 						this.formVal.taskRange = this.checkboxListPersonStr.toString()
 						this.formVal.orgId = localStorage.getItem("orgId")
 						this.formVal.orgNature = localStorage.getItem("orgNature")
-						createTestTask(this.formVal).then(res => {
+            createConsultantTask(this.formVal).then(res => {
 							if (res.code == "200") {
 								this.$message({
 									message: '创建成功',

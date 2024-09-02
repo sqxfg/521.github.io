@@ -33,11 +33,22 @@
     <div>
       <el-table :data="tableData" v-loading="loading" style="margin-bottom: 20px" row-key="taskId" border stripe>
         <el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="100" />
-        <el-table-column prop="taskRange" label="测评人员" show-overflow-tooltip />
-        <el-table-column prop="contactName" label="负责人" show-overflow-tooltip />
-        <el-table-column prop="scaleName" label="量表" show-overflow-tooltip />
+        <el-table-column prop="taskRange" label="测评人" show-overflow-tooltip />
+        <el-table-column prop="contactName" label="测评账号" show-overflow-tooltip />
+        <el-table-column prop="contactName" label="所属单位" show-overflow-tooltip />
+        <el-table-column prop="scaleName" label="测评量表" show-overflow-tooltip />
         <el-table-column prop="dateStart" label="测评开始时间" show-overflow-tooltip width="200" />
         <el-table-column prop="dateEnd" label="测评结束时间" show-overflow-tooltip width="200" />
+        <el-table-column prop="status" label="报告状态" show-overflow-tooltip>
+          <template #default="scope">
+            <div v-if="scope.row.orgTaskTester[0].status==0">
+              未完成
+            </div>
+            <div v-else>
+              已完成
+            </div>
+          </template>
+        </el-table-column>
         <el-table-column prop="taskStatus" label="活动状态" show-overflow-tooltip>
           <template #default="scope">
             <!-- 1进行中 2已完成 3已停用（停用必传） -->
@@ -54,16 +65,6 @@
               已停用
             </div>
             <div v-else>已结束</div>
-          </template>
-        </el-table-column>
-        <el-table-column prop="status" label="报告状态" show-overflow-tooltip>
-          <template #default="scope">
-            <div v-if="scope.row.orgTaskTester[0].status==0">
-              未完成
-            </div>
-            <div v-else>
-              已完成
-            </div>
           </template>
         </el-table-column>
         <el-table-column label="操作" width="250">

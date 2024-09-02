@@ -189,7 +189,7 @@
 			</div>
 		</div>
 		<div class="_btns">
-			<!-- <el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button> -->
+			<el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button>
 			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
 		</div>
 		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
@@ -292,7 +292,26 @@
 				});
 			},
 			exportsReport() {
-				console.log(this.reportTemplate, "？？");
+				let d = new Date();
+				let str = "";
+				str += d.getFullYear() + "-"; //获取当前年份
+				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+				str += d.getDate() + " ";
+				
+				let data = {
+					taskId: this.taskId,
+					visitorId:this.$route.query.visitorId,
+					scaleId:this.$route.query.scaleId,
+					tenantName:getTenantName()
+				}
+				this.download(
+					"testtask/taskReport/exportSingle", {
+						...data
+					}, `${this.templates.visitorName}个体报告${str}.docx`
+				).then(res => {
+					this.dialogClosed()
+				})
+				
 			},
 			goExports() {
 				this.showDialog = true;
@@ -825,5 +844,8 @@
 		justify-content: center;
 		display: flex;
 		justify-content: center;
+	}
+	:deep(.el-dialog:not(.is-fullscreen)) {
+	    margin-top: 30vh !important;
 	}
 </style>

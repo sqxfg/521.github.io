@@ -317,7 +317,7 @@
 			</div> -->
 		</div>
 		<div class="_btns">
-			<!-- <el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button> -->
+			<el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button>
 			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
 		</div>
 	</div>
@@ -428,6 +428,26 @@
 			},
 			back() {
 				this.$router.go(-1)
+			},
+			goExports() {
+				let d = new Date();
+				let str = "";
+				str += d.getFullYear() + "-"; //获取当前年份
+				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+				str += d.getDate() + " ";
+				
+				let data = {
+					taskId: this.$route.query.taskId,
+					strId:this.$route.query.strId,
+					tenantName:getTenantName()
+				}
+				this.download(
+					"testtask/taskReport/exportGroup", {
+						...data
+					}, `${this.taskName}团体报告${str}.docx`
+				).then(res => {
+					
+				})
 			},
 			getReport() {
 				this.taskId = this.$route.query.taskId
