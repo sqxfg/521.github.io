@@ -227,6 +227,7 @@
 			if (this.$route.query.tableCheckedVal) {
 				this.tableCheckedVal = JSON.parse(this.$route.query.tableCheckedVal)
 			}
+      this.formVal.contractPeriod = "";
 		},
 	}
 </script>

@@ -149,9 +149,10 @@
               type="primary"
               link
               @click="editClient(scope.row, '1')"
+              v-if="scope.row.level == '0'"
               >编辑
             </el-button>
-            <el-dropdown size="small">
+            <el-dropdown size="small" v-if="scope.row.level == '0'">
               <el-button size="small" type="primary" class="ellipsis" link
                 >• • •</el-button
               >
