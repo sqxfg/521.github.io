@@ -45,7 +45,7 @@
         <div class="titbg">
           <div class="echarsTit">物联设备使用统计分析</div>
         </div>
-        <div class="fwz" style="margin-bottom: 1vh">
+        <div class="fwz wlsb" style="margin-bottom: 1vh">
           <div
             class="items"
             v-for="(item, index) in data.fwzList"
@@ -53,18 +53,9 @@
             @click="setData(index,item.code)"
             :class="data.fwzItem == index ? 'active' : 'noActive'"
           >
-          <el-dropdown v-if="item.code=='-1'">
-        <span class="el-dropdown-link" >
-          全部
-        </span>
-        <template #dropdown>
-          <el-dropdown-menu>
-            <el-dropdown-item   @click="setData('-1',item.code)"  v-for="(item, index) in data.largeScreenEquipmentList" :key="index">{{ item.name }}</el-dropdown-item>
-          </el-dropdown-menu>
-        </template>
-      </el-dropdown>
+
        
-            <span v-else>{{ item.name }}</span>
+            <span>{{ item.name }}</span>
           </div>
         </div>
         <div class="fwz">
@@ -322,19 +313,8 @@ const getEvery = () => {
         data.subordinateLimitation = largeList.subordinateLimitation;
         data.equipment = largeList.equipment;
         data.largeScreenEquipmentList=largeList.largeScreenEquipmentList
-        if( data.largeScreenEquipmentList.length>4){
-          data.fwzList=largeList.largeScreenEquipmentList.slice(0,4)
-          data.fwzList.push({
-          name:'全部',
-          code:'-1'
-        })
+        data.fwzList=largeList.largeScreenEquipmentList
         setData(0,data.fwzList[0].code)
-        }else if(data.largeScreenEquipmentList.length>0){
-          data.fwzList=largeList.largeScreenEquipmentList 
-          setData(0,data.fwzList[0].code)
-        }else{
-
-        }
 
   if(data.subordinateLimitation==1){
     data.leftNumList = [
@@ -549,13 +529,15 @@ const setEquipment =(code)=>{
 
 
   .fwz {
+ 
+    overflow-x: auto;
     display: flex;
     .items {
- 
+      width: 200px;
       min-height: 39px;
       line-height: 2;
       text-align: center;
-      margin: 10px 5px 0 5px;
+      margin: 10px 10px 0 10px;
     padding: 0 20px;
       cursor: pointer;
     }
@@ -597,7 +579,7 @@ const setEquipment =(code)=>{
   background-size: 100% 100%;
 }
 .noActive {
-  color: #fbfdff;
+  color: #8894a2;
   background: url("@/assets/bigScreen/noActive.png") no-repeat;
   background-size: 100% 100%;
 }
@@ -620,5 +602,34 @@ const setEquipment =(code)=>{
 .bottomss{
 height: 20vh;
   overflow-y: auto;
+}
+.wlsb{
+  width: 46vw;
+  white-space: nowrap;   /* 保证内容在一行显示，不换行 */
+  text-overflow: ellipsis; /* 当内容超出容器宽度时显示省略号 */
+  overflow: auto;
+}
+</style>
+
+<style>
+/* 为了更改滚动条的颜色，你需要先隐藏默认的滚动条 */
+::-webkit-scrollbar {
+  width: 3px; /* 设置滚动条的宽度 */
+  height: 3px; /* 设置滚动条的高度 */
+}
+ 
+/* 可选：为滚动条轨道设置颜色 */
+::-webkit-scrollbar-track {
+  background: #0E1E32; /* 设置轨道的背景颜色 */
+}
+ 
+/* 主要的滚动条设置 */
+::-webkit-scrollbar-thumb {
+  background: #0E1E32; /* 设置滚动条的颜色 */
+}
+ 
+/* 当鼠标悬停在滚动条上时 */
+::-webkit-scrollbar-thumb:hover {
+  background: #223f70; /* 更改鼠标悬停时滚动条的颜色 */
 }
 </style>
