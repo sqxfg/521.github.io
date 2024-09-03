@@ -7,8 +7,9 @@
 				<el-input v-model="queryParams.searchValue" placeholder="请输入人员账号/姓名" />
 			</el-form-item>
 			<el-form-item prop="strId">
-				<el-cascader :options="structureTreeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
-					clearable   placeholder="请选择所属组织" v-model="queryParams.strId"></el-cascader>
+				<el-cascader :options="structureTreeList"
+					:props="{ checkStrictly: true,  value:'strId',label:'strName'}" clearable placeholder="请选择所属组织"
+					v-model="queryParams.strId"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="sex">
 				<el-select placeholder="请选择性别" v-model="queryParams.sex">
@@ -49,8 +50,14 @@
 					</template>
 				</el-table-column>
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
-					
-				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip />
+
+				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-for="p of typeNameList">
+							<div v-if="scope.row.visType==p.typeValue">{{p.typeName}}</div>
+						</div>
+					</template>
+				</el-table-column>
 				<el-table-column prop="commentsNum" label="评价人数" show-overflow-tooltip />
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
@@ -63,8 +70,8 @@
 					</template>
 				</el-table-column>
 			</el-table>
-			<pagination :total="total" v-model:page="queryParams.pageNum"
-				v-model:limit="queryParams.pageSize" @pagination="getList" />
+			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+				@pagination="getList" />
 		</div>
 		<addRecord :rightDrawer="rightDrawer" :type="type" :rowId="rowId" ref="addRecord"></addRecord>
 	</div>
@@ -105,9 +112,9 @@
 				}, //列表接口数据
 				total: 0, //列表条数
 				tableData: [],
-				structureTreeList:[],
+				structureTreeList: [],
 				sexList: "",
-				
+
 				loading: true,
 				rightDrawer: false,
 				type: "",
@@ -120,8 +127,8 @@
 		},
 		methods: {
 			search() {
-				if(this.queryParams.strId){
-					this.queryParams.strId=this.queryParams.strId.slice(-1).join(",")
+				if (this.queryParams.strId) {
+					this.queryParams.strId = this.queryParams.strId.slice(-1).join(",")
 				}
 				this.getList()
 			},
@@ -152,12 +159,12 @@
 			},
 			getList() {
 				this.loading = true
-				this.queryParams.orgId=getStorage("orgId")
-				this.queryParams.examine="0"
-				
+				this.queryParams.orgId = getStorage("orgId")
+				this.queryParams.examine = "0"
+
 				getCommentsList(this.queryParams).then(res => {
 					this.tableData = res.rows
-					this.total=res.total
+					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -166,7 +173,7 @@
 			getTree() {
 				let data = {}
 				data.orgId = getStorage("orgId")
-				
+
 				getStructure(data).then(res => {
 					this.structureTreeList = res.data
 				})
@@ -178,8 +185,7 @@
 			}
 		},
 		mounted() {
-			this.getTree()
-			this.getList()
+
 			let data = {
 				typeKey: "org_members",
 				pageNum: 1,
@@ -188,11 +194,10 @@
 			}
 			getPersonneTypeList(data).then(res => {
 				this.typeNameList = res.rows
-				setTimeout(() => {
-					this.loading = false
-				}, 800)
-			})
 
+			})
+			this.getTree()
+			this.getList()
 		}
 	};
 </script>
