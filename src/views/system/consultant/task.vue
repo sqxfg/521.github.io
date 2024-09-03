@@ -92,6 +92,7 @@ import {
 import {
   getStorage
 } from "@/utils/auth"
+import {getConsultantTaskList} from "@/api/system/consultant";
 export default {
   data() {
     return {
@@ -148,6 +149,7 @@ export default {
       this.$router.push({
         path: "addConsultantTask",
         query: {
+          source: '0'
         }
       })
     },
@@ -157,7 +159,7 @@ export default {
     },
     getList() {
       this.loading = true
-      getTestTask(this.queryParams).then(res => {
+      getConsultantTaskList(this.queryParams).then(res => {
         this.tableData = res.rows
         this.total = res.total
         setTimeout(() => {
