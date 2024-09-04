@@ -314,7 +314,12 @@ const getEvery = () => {
         data.equipment = largeList.equipment;
         data.largeScreenEquipmentList=largeList.largeScreenEquipmentList
         data.fwzList=largeList.largeScreenEquipmentList
-        setData(0,data.fwzList[0].code)
+        if(data.fwzList.length){
+          setData(0,data.fwzList[0].code)
+        }else{
+
+        }
+
 
   if(data.subordinateLimitation==1){
     data.leftNumList = [
@@ -367,7 +372,9 @@ const getEvery = () => {
         data.tissueList = largeList.largeScreenTissueList;
       }
     })
-    .catch((err) => {});
+    .catch((err) => {
+    console.log(err)
+    });
 }
 const setEquipment =(code)=>{
   selectLargeScreenEquipment(code).then(res=>{
