@@ -69,3 +69,12 @@ export function createConsultantTask(data) {
     data: data
   })
 }
+
+//获取测评列表
+export function getConsultantTaskList(data) {
+  return request({
+    url: '/testtask/consultantTask/list',
+    method: 'get',
+    params: data
+  })
+}

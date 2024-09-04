@@ -227,7 +227,10 @@
 			if (this.$route.query.tableCheckedVal) {
 				this.tableCheckedVal = JSON.parse(this.$route.query.tableCheckedVal)
 			}
-      this.formVal.contractPeriod = "";
+      if (this.$route.query.source == '0') {
+        // 从"创建测评数据"按钮来的时候
+        this.formVal.contractPeriod = "";
+      }
 		},
 	}
 </script>
