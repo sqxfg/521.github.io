@@ -195,7 +195,7 @@
 		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
 			<span>请选择报告类型</span>
 			<div>
-				<el-radio-group v-model="reportTemplate">
+				<el-radio-group v-model="exportType">
 					<el-radio label="0">普通版</el-radio>
 					<el-radio label="1">简易版</el-radio>
 				</el-radio-group>
@@ -227,7 +227,7 @@
 			return {
 				informationArr: [],
 				informationArr2: [],
-				reportTemplate: "0",
+				exportType: "0",
 				degree: [{
 						color: "rgba(255, 199, 0, 1)",
 						value: "轻度预警",
@@ -297,12 +297,13 @@
 				str += d.getFullYear() + "-"; //获取当前年份
 				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
 				str += d.getDate() + " ";
-				
+				// exportType 0 全部 1简易 
 				let data = {
 					taskId: this.taskId,
 					visitorId:this.$route.query.visitorId,
 					scaleId:this.$route.query.scaleId,
-					tenantName:getTenantName()
+					tenantName:getTenantName(),
+					exportType:this.exportType
 				}
 				this.download(
 					"testtask/taskReport/exportSingle", {
@@ -318,6 +319,7 @@
 			},
 			dialogClosed() {
 				this.showDialog = false;
+				this.exportType="0"
 			},
 			back() {
 				this.$router.go(-1);
