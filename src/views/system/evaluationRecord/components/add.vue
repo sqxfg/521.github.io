@@ -22,16 +22,7 @@
 				<el-input v-model="formVal.commentsText" placeholder="请输入..." class="_textarea" maxlength="20000"
 					type="textarea" size="large" />
 			</el-form-item>
-			<el-form-item prop="disclosureStatus" label="是否公开此评价 : ">
-				<el-switch v-model="formVal.disclosureStatus"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
-			</el-form-item>
-			<div class="_text _margin_0_auto">公开后此评价将在公开面板中进行展示</div>
-			<el-form-item prop="anonymityStatus" label="是否匿名评价 : ">
-				<el-switch v-model="formVal.anonymityStatus"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
-			</el-form-item>
-			<div class="_text _margin_0_auto">评价后将不展示您的真实姓名及头像</div>
+			
 		</el-form>
 		<div class="_btns">
 			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
@@ -69,8 +60,7 @@
 					visId: [],
 					commentsText: '',
 					commentsType: "",
-					disclosureStatus: true,
-					anonymityStatus: true
+					
 				},
 				labelList: "",
 				visitorList: "",
