@@ -218,7 +218,6 @@
 		getTenantName
 	} from "@/utils/auth";
 	import {
-		getOrgVisitor,
 		getPersonneTypeList
 	} from "@/api/system/orgVisitor";
 	import {
