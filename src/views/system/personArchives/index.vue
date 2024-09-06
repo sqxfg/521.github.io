@@ -154,10 +154,10 @@
 		sendTem,
 		getTemplateList
 	} from "@/api/system/personArchives";
-	import {
-		getOrgVisitor,
-		getPersonneTypeList,
-	} from "@/api/system/orgVisitor";
+  import {
+    getOrgVisitorPlus,
+    getPersonneTypeList,
+  } from "@/api/system/orgVisitor";
 	import {
 		getStructureTree,
 		getStructure
@@ -383,7 +383,7 @@
 				this.queryParams.orgId = getStorage("orgId")
 				this.queryParams.userId = getStorage("userId")
 				this.queryParams.roleId = getStorage("roleId")
-				getOrgVisitor(this.queryParams).then(res => {
+        getOrgVisitorPlus(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
 					setTimeout(() => {

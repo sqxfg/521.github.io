@@ -43,6 +43,24 @@ export function getOrgVisitor(data) {
 	})
 }
 
+// 优化后获取人员名册列表
+export function getOrgVisitorPlus(data) {
+	return request({
+		url: '/system/orgVisitor/list/plus',
+		method: 'get',
+		params: data
+	})
+}
+
+// 获取简略信息的人员名册列表
+export function getOrgVisitorSimple(data) {
+	return request({
+		url: '/system/orgVisitor/list/simple',
+		method: 'get',
+		params: data
+	})
+}
+
 // 过滤人员列表
 export function filterOrgVisitor(data) {
 	return request({
