@@ -217,14 +217,14 @@ const data = reactive({
   tissueList:null,
   popularList: {},
   leftNumList: [
-    { label: "附属单位数量", value: "12345678" },
+    { label: "附属单位", value: "12345678" },
     { label: "咨询师数量", value: "12345678" },
     { label: "档案数量", value: "12345678" },
     { label: "咨询师配比", value: "1:1" },
   ],
   peopleNum: "123456789",
   rightNumList: [
-    { label: "测评活动数量", value: "12345678" },
+    { label: "测评活动", value: "12345678" },
     { label: "测评人数", value: "12345678" },
     { label: "报告数量", value: "12345678" },
     { label: "预警人数", value: "12345678" },
@@ -337,7 +337,7 @@ const getEvery = () => {
   }else{
     data.leftNumList = [
           {
-            label: "附属单位数量",
+            label: "附属单位",
             value: largeList.largeScreenUp.subsidiaryUnit,
           },
           { label: "咨询师数量", value: largeList.largeScreenUp.counselorNum },
@@ -352,7 +352,7 @@ const getEvery = () => {
           data.peopleNum = largeList.largeScreenUp.totalNum;
         data.rightNumList = [
           {
-            label: "测评活动数量",
+            label: "测评活动",
             value: largeList.largeScreenUp.evaluationNum,
           },
           {
