@@ -68,6 +68,7 @@
     align-center
   >
     <span>请不要切换到别的页面，等待导入完成。</span>
+    <p v-if="BtnText === '人员导入'" > （说明：1000条人员记录导入耗时约四分钟。）</p>
     <template #footer>
       <div class="dialog-footer">
         <el-button type="primary" @click="centerDialogVisible = false">

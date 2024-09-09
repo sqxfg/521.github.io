@@ -69,7 +69,7 @@
 			<template #header>
 				<span class="_title">评价审核</span>
 			</template>
-			<div>{{rows.createBy}}对{{rows.userName}}评价了：</div>
+			<div>{{rows.userName}}对{{rows.visName}}评价了：</div>
 			<div>{{rows.commentsText}}</div>
 			<div class="_btns" style="margin-top: 50px;">
 				<el-button type="primary" @click="cancel()" class=" cancel">取消</el-button>

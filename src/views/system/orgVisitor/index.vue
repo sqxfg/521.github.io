@@ -160,10 +160,10 @@
 		getTenantName,
 		getStorage
 	} from "@/utils/auth";
-	import {
-		getOrgVisitor,
-		getPersonneTypeList
-	} from "@/api/system/orgVisitor";
+  import {
+    getOrgVisitorPlus,
+    getPersonneTypeList
+  } from "@/api/system/orgVisitor";
 	import {
 		getStructure,
 		getStructureTree
@@ -520,7 +520,7 @@
 				}else{
 					this.queryParams.strId=""
 				}
-				getOrgVisitor(
+        getOrgVisitorPlus(
 					this.addDateRange(this.queryParams, this.queryParams.dateRange)
 				).then((res) => {
 					this.tableData = res.rows;
