@@ -2,14 +2,8 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
              label-width="68px">
-      <el-form-item prop="taskRange">
-        <el-input v-model="queryParams.taskRange" placeholder="请输入测评人员姓名" class="_input" />
-      </el-form-item>
-      <el-form-item prop="status">
-        <el-select placeholder="请选择报告状态" v-model="queryParams.status">
-          <el-option label="未完成" value="0" />
-          <el-option label="已完成" value="1" />
-        </el-select>
+      <el-form-item prop="searchValue">
+        <el-input v-model="queryParams.searchValue" placeholder="请输入测评人/测评账号" class="_input" />
       </el-form-item>
       <el-form-item prop="taskStatus">
         <el-select placeholder="请选择活动状态" v-model="queryParams.taskStatus">
@@ -32,16 +26,16 @@
     </el-row>
     <div>
       <el-table :data="tableData" v-loading="loading" style="margin-bottom: 20px" row-key="taskId" border stripe>
-        <el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="100" />
-        <el-table-column prop="taskRange" label="测评人" show-overflow-tooltip />
-        <el-table-column prop="contactName" label="测评账号" show-overflow-tooltip />
-        <el-table-column prop="contactName" label="所属单位" show-overflow-tooltip />
-        <el-table-column prop="scaleName" label="测评量表" show-overflow-tooltip />
+        <el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="60" />
+        <el-table-column prop="visName" label="测评人" show-overflow-tooltip />
+        <el-table-column prop="nickName" label="测评账号" show-overflow-tooltip width="200" />
+        <el-table-column prop="visOrgName" label="所属单位" show-overflow-tooltip />
+        <el-table-column prop="scaleNames" label="测评量表" show-overflow-tooltip width="200" />
         <el-table-column prop="dateStart" label="测评开始时间" show-overflow-tooltip width="200" />
         <el-table-column prop="dateEnd" label="测评结束时间" show-overflow-tooltip width="200" />
         <el-table-column prop="status" label="报告状态" show-overflow-tooltip>
           <template #default="scope">
-            <div v-if="scope.row.orgTaskTester[0].status==0">
+            <div v-if="scope.row.orgTaskTester1.status==0">
               未完成
             </div>
             <div v-else>
@@ -69,7 +63,7 @@
         </el-table-column>
         <el-table-column label="操作" width="250">
           <template #default="scope">
-            <el-button size="small" type="primary" :disabled="scope.row.orgTaskTester[0].status==0" link @click="lookReport(scope.row,'2')">
+            <el-button size="small" type="primary" :disabled="scope.row.orgTaskTester1.status==0" link @click="lookReport(scope.row,'2')">
               查看报告
             </el-button>
             <el-button size="small" type="primary" link @click="goDetail(scope.row)">
@@ -87,9 +81,6 @@
 <script>
 import taskInformation from "./components/taskInformation.vue"
 import {
-  getTestTask
-} from "@/api/system/orgTesttask";
-import {
   getStorage
 } from "@/utils/auth"
 import {getConsultantTaskList} from "@/api/system/consultant";
@@ -98,11 +89,10 @@ export default {
     return {
       showSearch: true,
       queryParams: {
-        taskType: "0",
-        taskRange: "",
+        taskType: "2",
+        searchValue: "",
         pageNum: 1,
         pageSize: 10,
-        status: "",
         taskStatus: "",
         orgId: getStorage("orgId")
       }, //列表接口数据
@@ -139,7 +129,7 @@ export default {
         path: "individualReport",
         query: {
           taskId: row.taskId,
-          visitorId: row.orgTaskTester[0].visId,
+          visitorId: row.visId,
           templateId: row.templateId,
           scaleIds: row.scaleId
         }

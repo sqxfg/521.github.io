@@ -84,6 +84,7 @@
 					contractPeriod: "",  // 测评期限
 					visitorIds: [], //测评对象 人员
 					scaleIds: "", //量表id
+          scaleNames: "", //量表名称
 					orgNature: "",
 					supplement: 0, //是否开启模板
 				},
@@ -160,10 +161,13 @@
 						}
 						if (this.tableCheckedVal.length > 0) {
 							let arr = []
+              let arrName = []
 							this.tableCheckedVal.forEach(item => {
 								arr.push(item.id)
+                arrName.push(item.name)
 							})
 							this.formVal.scaleIds = arr.join(",")
+              this.formVal.scaleName = arrName.join(",")
 						} else {
 							// 提示
 							this.$message.error('请选择量表!');
