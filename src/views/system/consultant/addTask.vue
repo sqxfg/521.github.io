@@ -2,13 +2,13 @@
 	<div class="app-container">
 		<el-form label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules"
 			style="margin-top: 50px;">
-			<el-form-item prop=" taskType" label="测评类型 : ">
+			<el-form-item prop=" taskType" label="测评群体 : ">
 				<el-radio-group v-model="formVal.taskType" @input="checkEvaluation">
 					<el-radio label="1">游客测评</el-radio>
 					<el-radio label="0">转介人员</el-radio>
 				</el-radio-group>
 			</el-form-item>
-			<el-form-item prop="contractPeriod" label="※测评时间 : ">
+			<el-form-item prop="contractPeriod" label="测评时间 : ">
 				<div style="width: 250px;">
 					<el-date-picker v-model="formVal.contractPeriod" :disabled-date="disabledDate" type="datetimerange"
 						range-separator="~" start-placeholder="开始时间" end-placeholder="结束时间"
@@ -28,13 +28,13 @@
 				<el-button type="primary" link @click="checkScale" v-if="tableCheckedVal.length!=3">请选择量表
 				</el-button>
 			</el-form-item>
-			<el-form-item prop="contactName" label="※负责人 : ">
+			<el-form-item prop="contactName" label="负责人 : ">
 				<el-select placeholder="请选择负责人" v-model="formVal.contactName">
 					<el-option :label="item.nickName" :value="item.nickName" v-for="(item,index) of contactNameList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="educational" label="测评对象 : " v-if="formVal.taskType=='0'">
+			<el-form-item prop="checkboxListPersonStr" label="测评对象 : " v-if="formVal.taskType=='0'">
 				<el-button type="primary" link @click="checkPerson">请选择测评对象</el-button>
 				<div class="_personList" v-if="checkboxListPersonStr.length>0">
 					<el-tooltip class="item" effect="dark" :content="checkboxListPersonStr.toString()"
