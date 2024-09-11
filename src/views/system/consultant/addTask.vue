@@ -2,9 +2,9 @@
 	<div class="app-container">
 		<el-form label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules"
 			style="margin-top: 50px;">
-			<el-form-item prop=" taskType" label="测评群体 : ">
-				<el-radio-group v-model="formVal.taskType" @input="checkEvaluation">
-					<el-radio label="1">游客测评</el-radio>
+			<el-form-item prop="taskGroup" label="测评群体 : ">
+				<el-radio-group v-model="formVal.taskGroup" @input="checkEvaluation">
+					<el-radio label="2">游客测评</el-radio>
 					<el-radio label="0">转介人员</el-radio>
 				</el-radio-group>
 			</el-form-item>
@@ -34,7 +34,7 @@
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="checkboxListPersonStr" label="测评对象 : " v-if="formVal.taskType=='0'">
+			<el-form-item prop="checkboxListPersonStr" label="测评对象 : " v-if="formVal.taskGroup=='0'">
 				<el-button type="primary" link @click="checkPerson">请选择测评对象</el-button>
 				<div class="_personList" v-if="checkboxListPersonStr.length>0">
 					<el-tooltip class="item" effect="dark" :content="checkboxListPersonStr.toString()"
@@ -77,7 +77,7 @@
 				formVal: {
 					pageNum: 1,
 					pageSize: 1000,
-					taskType: "0",
+          taskGroup: "0",
 					contactName: "", //负责人
 					dateStart: "",
 					dateEnd: "",
@@ -174,7 +174,7 @@
 							return false
 						}
 
-						if (this.checkboxListPersonStr.length == 0) {
+						if (this.formVal.taskGroup == '0' && this.checkboxListPersonStr.length == 0) {
 							this.$message.error('请选择测评对象!');
 							return false
 						}

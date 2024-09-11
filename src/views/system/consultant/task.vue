@@ -35,7 +35,7 @@
         <el-table-column prop="dateEnd" label="测评结束时间" show-overflow-tooltip width="200" />
         <el-table-column prop="status" label="报告状态" show-overflow-tooltip>
           <template #default="scope">
-            <div v-if="scope.row.orgTaskTester1.status==0">
+            <div v-if="scope.row.taskStatus!== '2'">
               未完成
             </div>
             <div v-else>
@@ -63,7 +63,7 @@
         </el-table-column>
         <el-table-column label="操作" width="250">
           <template #default="scope">
-            <el-button size="small" type="primary" :disabled="scope.row.orgTaskTester1.status==0" link @click="lookReport(scope.row,'2')">
+            <el-button size="small" type="primary" :disabled="scope.row.taskStatus!=='2'" link @click="lookReport(scope.row,'2')">
               查看报告
             </el-button>
             <el-button size="small" type="primary" link @click="goDetail(scope.row)">

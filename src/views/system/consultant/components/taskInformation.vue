@@ -5,7 +5,7 @@
 			<UniversalTitle :Title="'测评信息'"></UniversalTitle>
 			<el-form label-width="130px" class="_everyForm" label-position="left">
 				<el-form-item label="测评群体 :">
-					{{detailRow.taskType=='2'?'转介人员':'游客测评'}}
+					{{detailRow.taskGroup=='0'?'转介人员':'游客测评'}}
 				</el-form-item>
 				<el-form-item label="测评名称 :">
 					{{detailRow.taskName}}
@@ -24,10 +24,10 @@
 				<el-form-item label="咨询师 :">
 					{{detailRow.contactName}}
 				</el-form-item>
-				<el-form-item label="测评对象 :">
+				<el-form-item label="测评对象 :" v-if="detailRow.taskGroup=='0'">
           {{detailRow.visName}}
 				</el-form-item>
-				<el-form-item label="测评二维码 :" v-if="detailRow.taskGroup==2">
+				<el-form-item label="测评二维码 :" v-if="detailRow.taskGroup=='2'">
 					<div class="imgStyle">
 						<img :src="imgUrl" alt=""  style="width: 100%;height: 100%;"/>
 					</div>
