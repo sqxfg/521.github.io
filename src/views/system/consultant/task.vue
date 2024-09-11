@@ -126,7 +126,7 @@ export default {
     },
     lookReport(row) {
       this.$router.push({
-        path: "individualReport",
+        path: "individualReport2",
         query: {
           taskId: row.taskId,
           visitorId: row.visId,
