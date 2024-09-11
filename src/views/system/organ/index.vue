@@ -3,7 +3,7 @@
 		<div class="organInfoView">
 			<el-descriptions :column="1" label-align='right' direction="horizontal" :style="blockMargin">
 				<el-descriptions-item label="单位名称:">{{info.orgName}}</el-descriptions-item>
-				<el-descriptions-item label="上级单位:">
+				<el-descriptions-item label="上级单位:" v-if="info.orgNature !== '心理机构'">
 					{{info.parentName}}
 				</el-descriptions-item>
 				<el-descriptions-item label="单位性质:">
@@ -15,7 +15,7 @@
 				<el-descriptions-item label="教育学制:" v-if="info.orgNature==='学校'">
 					{{info.educational}}
 				</el-descriptions-item>
-        <el-descriptions-item label="人员账号生成规则:">
+        <el-descriptions-item label="人员账号生成规则:" v-if="info.orgNature !== '心理机构'">
           <span v-for="item of ruleList">
             <span v-if="info.specification === item.dictValue">{{item.dictLabel}}</span>
           </span>
