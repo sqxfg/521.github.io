@@ -308,6 +308,11 @@ export default {
 
         this.rightNum = getStorage("userCount");
         this.leftNum = getStorage("visitorCount");
+      } else {
+        // 获取心理机构的人数统计
+        this.countlist[0].num = 2;
+        this.countlist[1].num = 2;
+        this.countlist[2].num = 2;
       }
     },
     toRouter(index) {

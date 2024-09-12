@@ -127,11 +127,15 @@ export default {
       rightDrawer: false, //右侧抽屉
       row: "", //编辑回显对象
       type: "", //类型
+      loading: true,
     };
   },
 
   methods: {
-    getList() {},
+    getList() {
+
+    },
+
     search() {
       this.getList();
     },
@@ -160,6 +164,13 @@ export default {
     },
     tabshandleClick(tab, event) {
       console.log(tab, event);
+    },
+
+    // 多选框选中数据
+    handleSelectionChange(selection) {
+      this.ids = selection.map(item => item.id)
+      this.single = selection.length !== 1
+      this.multiple = !selection.length
     },
   },
   mounted() {
