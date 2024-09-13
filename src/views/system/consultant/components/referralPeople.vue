@@ -98,6 +98,7 @@
         :rightDrawer="rightDrawer"
         :row="row"
         :type="type"
+        :tableCheckedVal="tableCheckedVal"
         ref="warningProcessing"
       ></warningProcessing>
     </div>
@@ -127,7 +128,7 @@ export default {
       rightDrawer: false, //右侧抽屉
       row: "", //编辑回显对象
       type: "", //类型
-      loading: true,
+      loading: false,
     };
   },
 
@@ -161,9 +162,6 @@ export default {
       this.type = type;
       this.row = row;
       this.rightDrawer = true;
-    },
-    tabshandleClick(tab, event) {
-      console.log(tab, event);
     },
 
     // 多选框选中数据

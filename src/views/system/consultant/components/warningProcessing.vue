@@ -12,6 +12,20 @@
         type == "0" ? "批量处理" : "新增干预记录"
       }}</span>
     </template>
+    <div style="font-size: 13px;">
+      <!-- type 0 批量 1单个 -->
+      <div class="personNum" v-if="type==0">
+        <div>您已选择{{tableCheckedVal.length}}人进行心理预警处理</div>
+        <el-button size="small" type="primary" link @click="openPersonList">
+          {{showPerson?'折叠':'展开'}}
+        </el-button>
+      </div>
+      <div v-if="showPerson" class="_personList">
+        <el-tooltip class="item" effect="dark" :content="personList.toString()" placement="top-start">
+          {{personList.toString()}}
+        </el-tooltip>
+      </div>
+    </div>
     <el-form
       label-width="180px"
       class="_addInputs"
@@ -25,14 +39,9 @@
           <el-radio label="2">个体干预</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item prop="sex" label="干预人 : ">
-        <el-select placeholder="请选择" v-model="formVal.sex">
-          <el-option
-            :label="item.dictLabel"
-            :value="item.dictValue"
-            v-for="(item, index) of sexList"
-            :key="index"
-          />
+      <el-form-item prop="userId" label="干预人 : ">
+        <el-select placeholder="请选择干预人" v-model="formVal.userId" filterable>
+          <el-option :label="item.nickName" :value="item.userId" v-for="(item, index) of contactNameList" :key="index"/>
         </el-select>
       </el-form-item>
       <el-form-item prop="interventionContent" label="干预记录 : ">
@@ -75,7 +84,7 @@
         v-if="type == 1"
       >
         <el-upload
-          :action="action"
+          :action="uploadUrl"
           :file-list="fileList"
           accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx"
           :before-upload="handleUploadFileBefore"
@@ -139,10 +148,11 @@ export default {
         userName: "",
         phonenumber: "",
         nickName: "",
-        sex: "",
+        userId: "",
         serviceOrgIds: [],
       },
-      action: import.meta.env.VITE_APP_BASE_API + "/file/upload",
+      uploadUrl: import.meta.env.VITE_APP_BASE_API + "/file/upload",
+      showPerson: false,
       fileList: [],
       rules: {
         nickName: [
@@ -167,19 +177,23 @@ export default {
             trigger: "blur",
           },
         ],
-        sex: [
+        userId: [
           {
             required: true,
             validator: validateSelectRegular,
             trigger: "blur",
-            regName: "性别",
+            regName: "干预人",
           },
         ],
       },
     };
   },
-  props: ["rightDrawer", "type", "row", "sexList", "cooperativeUnitList"],
+  props: ["rightDrawer", "type", "row", "tableCheckedVal"],
   methods: {
+    openPersonList() {
+      this.showPerson = !this.showPerson
+    },
+
     //文件上传前
     handleUploadFileBefore(file) {
       const is10M = file.size / 1024 / 1024 < 10;
@@ -215,7 +229,7 @@ export default {
           userName: "",
           phonenumber: "",
           nickName: "",
-          sex: "",
+          userId: "",
           serviceOrgIds: [],
         };
       } else {
@@ -284,6 +298,19 @@ export default {
 /* --------添加弹出框--------------- */
 :deep(.el-input--suffix) {
   height: 100% !important;
+}
+
+._personList {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 20px auto;
+}
+
+.personNum {
+  display: flex;
+  justify-content: space-around;
 }
 
 .cancel {
