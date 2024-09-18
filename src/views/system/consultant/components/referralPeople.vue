@@ -73,7 +73,7 @@
               size="small"
               type="primary"
               link
-              @click="goDetail(scope.row)"
+              @click="lookReport(scope.row, index)"
             >
               查看报告
             </el-button>
@@ -129,6 +129,7 @@ export default {
       row: "", //编辑回显对象
       type: "", //类型
       loading: false,
+      tableCheckedVal: [],
     };
   },
 
@@ -153,6 +154,17 @@ export default {
         //   userId: row.userId,
         // },
       });
+    },
+    lookReport(row) {
+      this.$router.push({
+        path: "individualReport2",
+        query: {
+          taskId: row.taskId,
+          visitorId: row.visId,
+          templateId: row.templateId,
+          scaleIds: row.scaleId
+        }
+      })
     },
     reset() {
       this.$refs.queryForm.resetFields();
