@@ -27,8 +27,8 @@
           </div>
         </div>
       </el-form-item>
-      <el-form-item prop="userId" label="干预人 : ">
-        <el-select placeholder="请选择干预人" v-model="formVal.userId" filterable>
+      <el-form-item prop="consultantId" label="干预人 : ">
+        <el-select placeholder="请选择干预人" v-model="formVal.consultantId" filterable>
           <el-option :label="item.nickName" :value="item.userId" v-for="(item, index) of contactNameList" :key="index"/>
         </el-select>
       </el-form-item>
@@ -80,10 +80,8 @@ import {
   validateInputRegular,
   validateSelectRegular,
 } from "@/utils/reg.js";
-
-import { addConsultant, updateConsultant } from "@/api/system/consultant";
 import {getContactName} from "@/api/system/orgTesttask";
-import {addRecord} from "@/api/system/orgWarning";
+import {addIntervene} from "@/api/system/orgWarning";
 export default {
   data() {
     return {
@@ -95,7 +93,7 @@ export default {
       contactNameList: "", //负责人
       formVal: {
         interveneWay: "0",
-        userId: "",
+        consultantId: "",
         interveneDate: "",
         interveneType: "1",
         interveneContent: ""
@@ -104,7 +102,7 @@ export default {
       uploadUrl: import.meta.env.VITE_APP_BASE_API + "/file/upload",
       showPerson: false,
       rules: {
-        userId: [{
+        consultantId: [{
           required: true,
           validator: validateSelectRegular,
           trigger: 'blur',
@@ -201,14 +199,10 @@ export default {
           if(this.type==0){
             this.formVal.dataJson=this.dataJson
           }else{
-            this.formVal.visId = this.taskObj.visId
-            this.formVal.taskId = this.taskObj.taskId
+            this.formVal.visId = this.row.visId
+            this.formVal.taskId = this.row.taskId
           }
-          if(this.warnType){
-            this.formVal.warnType=this.warnType
-          }else{
-            this.formVal.warnType='0'
-          }
+          this.formVal.warnType='0'
 
           let enclosure = []
           let enclosureName = []
@@ -221,7 +215,7 @@ export default {
           this.formVal.enclosure = enclosure.join(",")
           this.formVal.enclosureName = enclosureName.join(",")
           this.formVal.orgId = localStorage.getItem("orgId")
-          addRecord(this.formVal).then(res => {
+          addIntervene(this.formVal).then(res => {
             if (res.code == "200") {
               this.$message({
                 message: '添加成功',

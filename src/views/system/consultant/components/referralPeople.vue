@@ -44,22 +44,16 @@
         @selection-change="handleSelectionChange"
       >
         <el-table-column type="selection" width="55" />
-        <el-table-column
-          label="序号"
-          type="index"
-          prop="num"
-          :index="indexMethod"
-          width="80"
-        />
-        <el-table-column prop="userName" label="单位名称" />
-        <el-table-column prop="userName" label="人员账号" />
+        <el-table-column label="序号" type="index" prop="num" :index="indexMethod" width="80"/>
+        <el-table-column prop="orgName" label="单位名称" />
+        <el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
         <el-table-column prop="userName" label="人员姓名" />
-        <el-table-column prop="userName" label="人员类型" />
-        <el-table-column prop="userName" label="量表" />
+        <el-table-column prop="visType" label="人员类型" width="120" />
+        <el-table-column prop="scaleName" label="量表" />
         <el-table-column prop="userName" label="提交时间" />
-        <el-table-column prop="userName" label="预警状态" />
-        <el-table-column prop="userName" label="干预状态" />
-        <el-table-column label="操作" width="300">
+        <el-table-column prop="userName" label="预警状态" width="120" />
+        <el-table-column prop="userName" label="干预状态" width="120" />
+        <el-table-column label="操作" width="260">
           <template #default="scope">
             <el-button
               size="small"
@@ -122,7 +116,13 @@ export default {
       total: 0, //列表条数
       tableData: [
         {
-          userName: "雪山小学",
+          userName: "三二陈",
+          nickName: "gaoxinxx2024061909",
+          scaleName: "疲劳量表",
+          orgName: "高新区小学",
+          visType: "学生",
+          visId: "7ce1a367268849f38cc81e36d587c0c6",
+          taskId: "a0b7dfeec5bf4ab2b23affc8462d1a0f",
         },
       ],
       rightDrawer: false, //右侧抽屉
