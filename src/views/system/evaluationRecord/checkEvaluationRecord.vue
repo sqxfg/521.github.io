@@ -133,7 +133,7 @@
 				}
 				checkComments(data).then(res => {
 					this.$message({
-						message: '审核通过',
+						message: '操作成功',
 						type: 'success'
 					});
 					this.cancel()

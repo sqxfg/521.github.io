@@ -115,6 +115,7 @@
 						} else {
 							this.formVal.anonymityStatus = 1
 						}
+						// this.formVal.isAdmin = getStorage("roleId")=='118'?'1':'0'
 						this.formVal.tenantName = getTenantName()
 						this.formVal.commentsType = this.formVal.commentsType.join(',')
 						addComments(this.formVal).then(res => {
