@@ -24,44 +24,29 @@
 				请选择转介机构 :
 			</div>
 
-			<el-radio-group v-model="formVal.radioVal" class="_radio_group">
-				<div v-for="p of 5">
-					<el-radio :label="p">
-						机构名称
-					</el-radio>
-					<div class="orgImg">
 
-					</div>
+			<el-radio-group v-model="formVal.radioVal" class="_radio_group">
+				<div v-for="(item,index) in refeList" :key="item.mindOrgId">
+				
+					<el-radio :label="item.mindOrgId" >
+					{{ item.mindOrgName }}
+					</el-radio>
 				</div>
 			</el-radio-group>
 
 		</div>
 		<div class="_btns">
 			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
+			<el-button type="primary" @click="submitForm()">保存</el-button>
 		</div>
 	</el-drawer>
 </template>
 
 <script>
-	import {
-		getStorage,
-		setStorage
-	} from '@/utils/auth'
-	import {
-		validateUserName,
-		validateTelNum,
-		validateRole,
-		validateJobNumber,
-		validateCounselorIntroduce,
-		validateDataPower
-	} from "@/utils/reg.js"
 
-  import {
+	import{getReferralOrgList,saveReferralUser} from '@/api/cooperate'
 
-		RoletUser,
-		editRoletUser
-	} from "@/api/system/orgUser";
+
 	export default {
 		data() {
 
@@ -86,12 +71,20 @@
 				tableData: [],
 				arrName: [],
 				showPerson: false,
+				refeList:[],
 				tableCheckedVal: []
 			}
 		},
-		props: ["rightDrawer",   "isBatch", "checkedVal"],
+		props: ["rightDrawer",   "isBatch", "checkedVal","id"],
 		methods: {
-			
+			setReferralList(){
+				getReferralOrgList().then(res=>{
+					if(res.data){
+						this.refeList=res.data
+						console.log(this.refeList)
+					}
+				})
+			},
 			openPersonList() {
 				this.showPerson = !this.showPerson
 
@@ -103,57 +96,53 @@
 			},
 
 			// 添加/编辑框
-			submitForm(formName) {
+			submitForm() {
+				console.log(this.$parent.personId)
 				// type0再测 1转介
-				this.$refs[formName].validate((val) => {
-					if (val) {
-						this.formVal.orgId = getStorage("orgId")
-						this.formVal.userName = this.formVal.phonenumber
-						if (this.formVal.roleIds.length == 0) {
-							this.formVal.roleIds = this.formVal.RoleIds
-						}
-						if (this.type == 1) {
-							let arr = []
-							this.formVal.postIds.forEach(item => {
-								if (typeof(item) != 'string') {
-									item.forEach(p => {
-										arr.push(p)
-									})
-								}
-							})
-							arr = Array.from(new Set(arr))
-							if (arr.length > 0) {
-								this.formVal.postIds = arr
-							}
+		if(this.formVal.radioVal){
+				let list={
+					mindOrgId:this.formVal.radioVal,
+					orgReferralUserList:[],
+			
+				}
+				
+			
+				this.$parent.personId={
+					visId:[...new Set(this.$parent.personId.visId)],
+					taskId:this.$parent.personId.taskId
+				}	
+				for(let i=0;i<this.$parent.personId.visId.length;i++){
+			
+					list.orgReferralUserList.push({
+						
+						visId:this.$parent.personId.visId[i],
+						taskId:this.$parent.personId.taskId[i]
+					})
+						
+					
+						
 
-							editRoletUser(this.formVal).then(res => {
-								if (res.code == "200") {
-									this.$message({
-										message: '编辑成功',
+				}
+
+				saveReferralUser(list).then(res=>{
+					if(res.data){
+						this.$message({
+										message: '操作成功',
 										type: 'success'
-									});
-									this.$parent.rightDrawer = false
-									this.$parent.getList()
-								}
-							})
-						} else {
-
-							RoletUser(this.formVal).then(res => {
-								if (res.code == "200") {
-									this.$message({
-										message: '添加成功',
-										type: 'success'
-									});
-									this.$refs.formVal.resetFields()
-									this.$parent.rightDrawer = false
-									this.$parent.getList()
-								}
-							})
-						}
-
+									});	
+									this.$parent.personId=[]
+									this.formVal.radioVal=''
+									this.cancel()
 					}
-				});
-			},
+					this.$parent.getList()
+				})
+			
+		}else{
+			this.$message({
+										message: '请选择机构',
+										type: 'error'
+									});
+		}	},
 			beforeOpen() {
 				if (this.checkedVal && this.checkedVal.length > 0) {
 					this.checkedVal.forEach(item => {
@@ -182,7 +171,8 @@
 			},
 
 		},
-		mounted() {
+		created() {
+			this.setReferralList()
 		}
 
 	}
@@ -208,7 +198,6 @@
 	}
 
 	._radio_group {
-		height: 700px;
 		overflow-y: auto;
 		padding: 10px 10px;
 	}

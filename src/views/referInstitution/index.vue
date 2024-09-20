@@ -1,0 +1,444 @@
+<template>
+    <div class="app-container">
+      <div class="topTit">
+            <div>
+      <el-form
+        :model="queryParams"
+        ref="queryRef"
+        v-show="showSearch"
+        :inline="true"
+        label-width="80px"
+      >
+        <el-form-item label="账号/姓名" prop="roleName">
+          <el-input
+            v-model="queryParams.roleName"
+            placeholder="请输入角色名称"
+            clearable
+            style="width: 240px"
+            @keyup.enter="handleQuery"
+          />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" icon="Search" @click="handleQuery"
+            >搜索</el-button
+          >
+          <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+        </el-form-item>
+      </el-form>
+    </div>
+<div>
+      <el-row :gutter="10" class="mb8">
+        <el-col :span="1.5">
+          <el-button
+            type="primary"
+            plain
+
+            @click="handleAdd(1)"
+            v-hasPermi="['referInstitution:refer:BatchConsultants']"
+            >批量指派咨询师</el-button
+          >
+        </el-col>
+
+        <el-col :span="1.5">
+          <el-button
+            type="primary"
+            plain
+
+            @click="handleAdd(2)"
+            v-hasPermi="['referInstitution:refer:reception']"
+            >一键接收</el-button
+          >
+        </el-col>
+        <el-col :span="1.5">
+          <el-button
+            type="primary"
+            plain
+
+            @click="handleExport"
+            v-hasPermi="['referInstitution:refer:export']"
+            >数据导出</el-button
+          >
+        </el-col>
+
+      </el-row>
+  </div>
+  </div>
+      <!-- 表格数据 -->
+      <el-table
+        v-loading="loading"
+        :data="dataList"
+        @selection-change="handleSelectionChange"
+      >
+             <el-table-column type="selection" width="55" align="center" />
+        <el-table-column type="index" width="100" align="center" label="序号" />
+        <el-table-column
+          label="单位名称"
+          prop="orgName"
+          :show-overflow-tooltip="true"
+
+        />
+        <el-table-column
+          label="姓名"
+          prop="nickName"
+
+        />
+        <el-table-column
+          label="性别"
+          prop="sex"
+
+        >
+      <template #default="scope">
+            <span>{{ scope.row.sex==0?'男':'女' }}</span>
+          </template>
+      </el-table-column>
+      <el-table-column
+          label="人员账号"
+          prop="userName"
+
+        />
+        <el-table-column
+          label="更新时间"
+          prop="updateTime"
+
+        />
+        <el-table-column
+          label="咨询师名称"
+          prop="counselorName"
+
+        />  
+        <el-table-column
+          label="处理状态"
+          prop="status"
+
+        >
+      <template #default="scope">
+            <span>{{ scope.row.status==0?'未接收':'已接收' }}</span>
+          </template>
+      </el-table-column>
+        
+        <el-table-column
+          label="操作"
+          align="center"
+          width="400"
+          class-name="small-padding fixed-width"
+        >
+          <template #default="scope">
+            <el-button
+            type="primary"
+        
+            text
+            @click="handlelook(scope.row)"
+            >查看详情</el-button
+          >
+          <el-button
+          v-if="scope.row.status==0"
+            type="primary"
+            v-hasPermi="['referInstitution:refer:BatchConsultants']"
+            text
+            @click="handleAddone(scope.row)"
+            >指派咨询师</el-button
+          >
+ 
+          <el-button
+            type="primary"
+            v-if="scope.row.status==1"
+            text
+            v-hasPermi="['referInstitution:refer:UpdateConsultants']"
+            @click="handleUpdate(scope.row)"
+            >更换咨询师</el-button
+          >
+          <el-button
+            type="primary"
+            v-hasPermi="['referInstitution:refer:reception']"
+            text
+            v-if="scope.row.status==0" 
+            @click="handleReceive(scope.row)"
+            >接收</el-button
+          >
+          </template>
+        </el-table-column>
+      </el-table>
+  
+      <pagination
+        v-show="total > 0"
+        :total="total"
+        v-model:page="queryParams.pageNum"
+        v-model:limit="queryParams.pageSize"
+        @pagination="getList"
+      />
+  
+      <el-dialog v-model="open" :title="title" width="800">
+        <div class="tipOne" v-if="data.personNum">你当前已选择{{data.personNum}}条数据，是否对该数据进行处理？  </div>
+        <div class="tipOne" v-else>你是否要接收{{ data.person.nickName }} </div>
+        <div class="tips">接收后该数据将会同步到转介人员列表，请在转介人员列表进行数据的预警干预处理。</div>
+        <div class="selects"  v-if="handMovement==1">
+            <span  class="titles">请选择咨询师：</span>
+        <el-select
+      v-model="data.consultantId"
+      placeholder="请选择咨询师"
+      size="large"
+      style="width: 240px"
+    >
+      <el-option
+        v-for="item in data.ConsultantList"
+        :key="item.userId"
+        :label="item.nickName"
+        :value="item.userId"
+      />
+    </el-select>
+        </div>
+   
+        <template #footer>
+      <div class="dialog-footer">
+        <el-button @click="cancel">取消</el-button>
+        <el-button type="primary" @click="submit"  v-if="handMovement==1">
+            确定
+        </el-button>
+        <el-button type="primary" @click="handleAll"  v-if="handMovement==2">
+            确定
+        </el-button>
+        <el-button type="primary" @click="handleJs"  v-if="handMovement==3">
+            确定
+        </el-button>
+      </div>
+    </template>
+  </el-dialog>
+    </div>
+  </template>
+  
+  <script setup >
+
+  import{getOrgReferralUserVoList,updateStatus,updateConsultantId,updateStatusById} from '@/api/cooperate/index'
+  import { listConsultant} from "@/api/system/consultant";
+import { onMounted } from "vue";
+  const { proxy } = getCurrentInstance();
+  const dataList = ref([]);
+  const open = ref(false);
+  const loading = ref(true);
+  const showSearch = ref(true);
+  const ids = ref([]);
+  const single = ref(true);
+  const multiple = ref(true);
+  const total = ref(0);
+  const title = ref("");
+  const dateRange = ref([]);
+  const handMovement = ref('1');
+  
+  /** 数据范围选项*/
+  const dataScopeOptions = ref([
+    { value: "1", label: "全部数据权限" },
+    { value: "2", label: "自定数据权限" },
+    { value: "3", label: "本部门数据权限" },
+    { value: "4", label: "本部门及以下数据权限" },
+    { value: "5", label: "仅本人数据权限" },
+  ]);
+  
+  const data = reactive({
+    person:{},
+    personNum:0,
+    consultantId:'',
+    ConsultantList:[],
+    form: {},
+    queryParams: {
+      pageNum: 1,
+      pageSize: 10,
+      roleName: undefined,
+      roleKey: undefined,
+      status: undefined,
+    },
+    rules: {
+      roleName: [
+        { required: true, message: "角色名称不能为空", trigger: "blur" },
+      ],
+      roleType: [
+        { required: true, message: "角色类型不能为空", trigger: "blur" },
+      ],
+      roleSort: [
+        { required: true, message: "角色顺序不能为空", trigger: "blur" },
+      ],
+    },
+  });
+  
+  const { queryParams, form, rules } = toRefs(data);
+const setCouList=()=>{
+  let  orgId = localStorage.getItem("orgId");
+      listConsultant({
+        pageNum: 1,
+pageSize: 10,
+orgId:orgId
+      }).then((res) => {
+        data.ConsultantList = res.rows;
+      });
+}
+  /** 查询角色列表 */
+  function getList() {
+    loading.value = true;
+  
+    getOrgReferralUserVoList(queryParams.value).then(res=>{
+      if(res.code==200){
+        total.value=res.total
+        dataList.value=res.rows
+        loading.value = false;
+      }else{
+        loading.value = false;
+                proxy.$modal.msgError("获取数据失败");
+      }
+    })
+  }
+  const handleReceive=(row)=>{
+    data.personNum=0
+    handMovement.value=3
+    open.value = true;
+    title.value = "接收";
+    data.person=row
+  }
+  const submit=()=>{
+    if(data.consultantId){
+      updateConsultantId({ids:ids.value,counselorId: data.consultantId
+      }).then(res=>{
+        if(res.data){
+          proxy.$modal.msgSuccess("操作成功");
+          getList();
+         cancel()
+        }else{
+          proxy.$modal.msgError("操作失败");
+        }
+      })
+    }else{
+      proxy.$modal.msgError("请选择咨询师");
+      return
+    }
+  }
+  const handleAll=()=>{
+     updateStatus().then(res=>{
+      if(res.data){
+        proxy.$modal.msgSuccess("操作成功");
+        getList();
+        cancel()
+      }else{
+        proxy.$modal.msgError(res.message)
+      }
+    })
+  }
+  /** 搜索按钮操作 */
+  function handleQuery() {
+    queryParams.value.pageNum = 1;
+    getList();
+  }
+  const handleAddone=(row)=>{
+    ids.value=[row.id]
+    data.personNum=1
+    console.log(ids)
+    handMovement.value=1
+    open.value = true;
+    title.value = "指派咨询师";
+  }
+  const handleUpdate=(row)=>{
+    ids.value=[row.id]
+    data.personNum=1
+    console.log(ids)
+    handMovement.value=1
+    open.value = true;
+    title.value = "更换咨询师";
+  }
+  const handleJs=()=>{
+    updateStatusById(data.person.id).then(res=>{
+      if(res.data){
+        proxy.$modal.msgSuccess("操作成功");
+        cancel()
+        getList();
+      }else{
+        proxy.$modal.msgError("操作失败");
+      }
+    })
+  }
+  /** 重置按钮操作 */
+  function resetQuery() {
+    dateRange.value = [];
+    proxy.resetForm("queryRef");
+    handleQuery();
+  }
+  /** 导出按钮操作 */
+  function handleExport() {
+    proxy.download(
+      "system/role/export",
+      {
+        ...queryParams.value,
+      },
+      `role_${new Date().getTime()}.xlsx`
+    );
+  }
+  /** 多选框选中数据 */
+  function handleSelectionChange(selection) {
+    console.log(selection)
+    ids.value = selection.map((item) => item.id);
+    single.value = selection.length != 1;
+    multiple.value = !selection.length;
+  }
+
+ const handlelook=(row)=>{
+  proxy.$router.push('/referInstitution/refPersonDetails?id='+row.id)
+ }
+
+  /** 批量指派咨询师 */
+  function handleAdd(status) {
+handMovement.value=status
+
+if(status==1){
+  if(ids.value.length){
+data.personNum=ids.value.length
+open.value = true;
+title.value = "批量指派咨询师";
+}else{
+    proxy.$modal.msgError("请先选择用户");  
+}
+}else if(status==2){
+  open.value = true;
+      data.personNum=total
+title.value = "一键接收"; 
+}
+
+
+  }
+  const cancel=()=>{
+    open.value = false;
+    data.consultantId=''
+  }
+
+onMounted(() => {
+  setCouList()
+  getList();
+  });
+
+
+  
+
+  </script>
+
+  <style scoped>
+  .tipOne{
+    font-size: 16px;
+  }
+  .tips{
+    color: #AAAAAA;
+    font-size: 12px;
+    margin: 10px 0;
+  }
+  .selects{
+    position: relative;
+  }
+   .titles::before {
+    position: absolute;
+    left: -5px;
+    color: #ee0a24;
+    font-size: 21px;
+    content: '*';
+    top: 4px;
+}
+.topTit{
+    display: flex;
+    justify-content: space-between;
+    padding-right: 2vw;
+  }
+  </style>
+  

@@ -53,8 +53,8 @@
       <el-form-item prop="serviceOrgIds" label="关联单位 : ">
         <el-select placeholder="请选择关联单位" multiple v-model="formVal.serviceOrgIds">
           <el-option
-              :label="item.orgId"
-              :value="item.orgName"
+              :label="item.clientOrgName"
+              :value="item.clientOrgId"
               v-for="(item, index) of cooperativeUnitList"
               :key="index"
           />

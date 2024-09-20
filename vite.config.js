@@ -13,7 +13,14 @@ export default defineConfig(({ mode, command }) => {
     base: VITE_APP_ENV === 'production' ? '/' : '/',
     plugins: createVitePlugins(env, command === 'build'),
     rollupOptions: {
-      external: ['pdf-lib']
+      output: {
+        assetFileNames: (assetInfo) => {
+          if (assetInfo.name.endsWith('.worker.js')) {
+            return 'workers/[name]-[hash].js';
+          }
+          return 'assets/[name]-[hash][extname]';
+        },
+      },
     },
     resolve: {
       // https://cn.vitejs.dev/config/#resolve-alias

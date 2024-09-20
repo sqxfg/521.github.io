@@ -31,9 +31,9 @@
           >批量处理</el-button
         >
       </el-col>
-      <!-- <el-col :span="1.5">
+      <el-col :span="1.5">
 				<el-button class="" type="primary" plain @click="AgainReferral('1')">转介</el-button>
-			</el-col> -->
+			</el-col>
     </el-row>
     <div>
       <el-table
@@ -106,6 +106,16 @@
           label="所属组织"
           show-overflow-tooltip
         />
+        <el-table-column
+          prop="strName"
+          label="是否转介"
+          show-overflow-tooltip
+        >
+      <template #default="scope">
+      <span  v-if="scope.row.referStatus=='0'">否</span>
+      <span  v-if="scope.row.referStatus=='1'">是</span>
+      </template>
+      </el-table-column>   
         <el-table-column
           prop="scaleName"
           label="量表名称"
@@ -249,6 +259,7 @@
     <referral
       :rightDrawer="rightDrawer"
       :type="AgainReferralType"
+      :id="personId"
       ref="addUser"
     >
     </referral>
@@ -273,6 +284,11 @@ import {
 import { getWarnVisitorList, getAgainTestNum } from "@/api/system/orgWarning";
 import warningRecord from "./components/warningRecord";
 import referral from "./components/referral";
+
+
+
+
+
 export default {
   data() {
     return {
@@ -291,6 +307,8 @@ export default {
       warningProcessing: false,
       type: "",
       AgainReferralType: "",
+      personId:{},
+      selecteds:[],
       tableCheckedVal: [],
       taskStatus: "",
       taskParent: "", //再测id
@@ -322,8 +340,8 @@ export default {
 
     //单选操作
     selectVal(rows, row) {
+      this.selecteds = rows;
       let selected = rows.length && rows.indexOf(row) !== -1;
-
       if (selected == true) {
         // 如果没有row的ID就添加
         if (
@@ -367,6 +385,7 @@ export default {
     },
     //全选
     getSelectAllVal(val) {
+      this.selecteds=val
       if (val.length == 0) {
         this.tableCheckedVal = [];
       } else {
@@ -429,8 +448,35 @@ export default {
     },
     // 转介
     AgainReferral(type) {
-      this.AgainReferralType = type;
-      this.rightDrawer = true;
+      if(this.selecteds.length){
+        this.AgainReferralType = type;
+     
+      let idList={
+        visId:[],
+          taskId:[],
+      }
+
+for (let i = 0; i <  this.selecteds.length; i++) {
+  idList.visId.push(this.selecteds[i].visId)
+        idList.taskId.push(this.selecteds[i].id)
+        if(this.selecteds[i].referStatus=='1'){
+          this.$message({
+            message: '所选人员中包含已转介人员,请重新选择',
+            type: 'error'
+          });
+return
+        }
+}
+this.rightDrawer = true;
+      this.personId=idList
+    
+   
+      }else{
+        this.$message.error("请先选择用户");
+
+      }
+
+     
     },
     getList() {
       this.loading = true;

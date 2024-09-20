@@ -292,6 +292,7 @@ const setData = (index,code) => {
   setEquipment(code)
 };
 onMounted(() => {
+  setsdata()
   data.screenName=getStorage('orgName')+'心理健康大数据中心'
   let length = data.screenName.length;
   setTitlelength(length);
@@ -304,6 +305,7 @@ const setTitlelength = (length) => {
     data.rem = "2rem";
   }
 };
+
 const getEvery = () => {
   selectLargeScreen()
     .then((res) => {
