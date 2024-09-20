@@ -15,7 +15,6 @@ const {proxy } = getCurrentInstance()
 onMounted(() => {
 	let id =proxy.$route.query.orgId
 	let orgNature=useUserStores.organInfo.orgNature?useUserStores.organInfo.orgNature:getStorage("orgNature")
-	console.log(orgNature)
 	if(id){
 		index.value = psyInstitutionsIndex
 	}else if(orgNature==5){
