@@ -100,6 +100,7 @@ export default {
       },
       total: 0, //列表条数
       tableData: [],
+      loading: true,
     };
   },
 
@@ -114,6 +115,22 @@ export default {
     },
     tabshandleClick(tab, event) {
       console.log(tab, event);
+    },
+
+    // 表格序号
+    indexMethod(index) {
+      return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
+    },
+
+    getList() {
+      // this.loading = true
+      // getXXXXX(this.queryParams).then(res => {
+      //   this.tableData = res.rows
+      //   this.total = res.total
+      //   setTimeout(() => {
+      //     this.loading = false
+      //   }, 800)
+      // })
     },
   },
   mounted() {

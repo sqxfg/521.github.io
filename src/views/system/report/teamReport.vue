@@ -236,7 +236,7 @@
 									</div>
 								</template>
 							</el-table-column>
-							<el-table-column prop="includenumber" label="因子定义" show-overflow-tooltip />
+							<el-table-column prop="factorDefinition" label="因子定义" show-overflow-tooltip />
 
 						</el-table>
 					</div>

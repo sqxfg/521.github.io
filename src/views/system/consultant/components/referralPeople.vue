@@ -44,22 +44,16 @@
         @selection-change="handleSelectionChange"
       >
         <el-table-column type="selection" width="55" />
-        <el-table-column
-          label="序号"
-          type="index"
-          prop="num"
-          :index="indexMethod"
-          width="80"
-        />
-        <el-table-column prop="userName" label="单位名称" />
-        <el-table-column prop="userName" label="人员账号" />
+        <el-table-column label="序号" type="index" prop="num" :index="indexMethod" width="80"/>
+        <el-table-column prop="orgName" label="单位名称" />
+        <el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
         <el-table-column prop="userName" label="人员姓名" />
-        <el-table-column prop="userName" label="人员类型" />
-        <el-table-column prop="userName" label="量表" />
+        <el-table-column prop="visType" label="人员类型" width="120" />
+        <el-table-column prop="scaleName" label="量表" />
         <el-table-column prop="userName" label="提交时间" />
-        <el-table-column prop="userName" label="预警状态" />
-        <el-table-column prop="userName" label="干预状态" />
-        <el-table-column label="操作" width="300">
+        <el-table-column prop="userName" label="预警状态" width="120" />
+        <el-table-column prop="userName" label="干预状态" width="120" />
+        <el-table-column label="操作" width="260">
           <template #default="scope">
             <el-button
               size="small"
@@ -73,7 +67,7 @@
               size="small"
               type="primary"
               link
-              @click="goDetail(scope.row)"
+              @click="lookReport(scope.row, index)"
             >
               查看报告
             </el-button>
@@ -98,6 +92,7 @@
         :rightDrawer="rightDrawer"
         :row="row"
         :type="type"
+        :tableCheckedVal="tableCheckedVal"
         ref="warningProcessing"
       ></warningProcessing>
     </div>
@@ -121,17 +116,28 @@ export default {
       total: 0, //列表条数
       tableData: [
         {
-          userName: "雪山小学",
+          userName: "三二陈",
+          nickName: "gaoxinxx2024061909",
+          scaleName: "疲劳量表",
+          orgName: "高新区小学",
+          visType: "学生",
+          visId: "7ce1a367268849f38cc81e36d587c0c6",
+          taskId: "a0b7dfeec5bf4ab2b23affc8462d1a0f",
         },
       ],
       rightDrawer: false, //右侧抽屉
       row: "", //编辑回显对象
       type: "", //类型
+      loading: false,
+      tableCheckedVal: [],
     };
   },
 
   methods: {
-    getList() {},
+    getList() {
+
+    },
+
     search() {
       this.getList();
     },
@@ -149,6 +155,17 @@ export default {
         // },
       });
     },
+    lookReport(row) {
+      this.$router.push({
+        path: "individualReport2",
+        query: {
+          taskId: row.taskId,
+          visitorId: row.visId,
+          templateId: row.templateId,
+          scaleIds: row.scaleId
+        }
+      })
+    },
     reset() {
       this.$refs.queryForm.resetFields();
       this.getList();
@@ -158,8 +175,12 @@ export default {
       this.row = row;
       this.rightDrawer = true;
     },
-    tabshandleClick(tab, event) {
-      console.log(tab, event);
+
+    // 多选框选中数据
+    handleSelectionChange(selection) {
+      this.ids = selection.map(item => item.id)
+      this.single = selection.length !== 1
+      this.multiple = !selection.length
     },
   },
   mounted() {

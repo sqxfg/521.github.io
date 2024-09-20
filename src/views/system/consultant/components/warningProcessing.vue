@@ -1,111 +1,74 @@
 <template>
-  <el-drawer
-    modal-class="custom-drawer-modal"
-    v-model="isShow"
-    direction="rtl"
-    :modal="true"
-    @closed="beforeClose"
-    @open="openDrawer"
-  >
+  <el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
+    @open="openDrawer">
     <template #header>
-      <span class="_title">{{
-        type == "0" ? "批量处理" : "新增干预记录"
-      }}</span>
+      <span class="_title">{{type == "0" ? "批量处理" : "新增干预记录" }}</span>
     </template>
-    <el-form
-      label-width="180px"
-      class="_addInputs"
-      :model="formVal"
-      ref="formVal"
-      :rules="rules"
-    >
-      <el-form-item prop="nickName" label="干预方式 : ">
-        <el-radio-group v-model="formVal.interventionType">
-          <el-radio label="1">团体干预</el-radio>
-          <el-radio label="2">个体干预</el-radio>
-        </el-radio-group>
+    <div style="font-size: 13px;">
+      <!-- type 0 批量 1单个 -->
+      <div class="personNum" v-if="type==0">
+        <div>您已选择{{tableCheckedVal.length}}人进行心理预警处理</div>
+        <el-button size="small" type="primary" link @click="openPersonList">
+          {{showPerson?'折叠':'展开'}}
+        </el-button>
+      </div>
+      <div v-if="showPerson" class="_personList">
+        <el-tooltip class="item" effect="dark" :content="personList.toString()" placement="top-start">
+          {{personList.toString()}}
+        </el-tooltip>
+      </div>
+    </div>
+    <el-form label-width="160px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+      <el-form-item prop="interveneWay" label="干预方式 : ">
+        <div class="_radios">
+          <div class="_margin_0_auto">
+            <el-radio v-model="formVal.interveneWay" label="0">团体干预</el-radio>
+            <el-radio v-model="formVal.interveneWay" label="1">个体干预</el-radio>
+          </div>
+        </div>
       </el-form-item>
-      <el-form-item prop="sex" label="干预人 : ">
-        <el-select placeholder="请选择" v-model="formVal.sex">
-          <el-option
-            :label="item.dictLabel"
-            :value="item.dictValue"
-            v-for="(item, index) of sexList"
-            :key="index"
-          />
+      <el-form-item prop="consultantId" label="干预人 : ">
+        <el-select placeholder="请选择干预人" v-model="formVal.consultantId" filterable>
+          <el-option :label="item.nickName" :value="item.userId" v-for="(item, index) of contactNameList" :key="index"/>
         </el-select>
       </el-form-item>
-      <el-form-item prop="interventionContent" label="干预记录 : ">
-        <el-input
-          v-model="formVal.interventionContent"
-          placeholder="请输入干预内容"
-          class="_input"
-          type="textarea"
-          :rows="5"
-          maxlength="300"
-        />
+      <el-form-item prop="interveneContent" label="干预记录 : ">
+        <el-input v-model="formVal.interveneContent" placeholder="请输入干预内容" class="_textarea" maxlength="200"
+          type="textarea" />
       </el-form-item>
-      <el-form-item prop="nickName" label="预警情况 : ">
-        <el-radio-group v-model="formVal.interventionType">
-          <el-radio label="1">干预中</el-radio>
-          <el-radio label="2">已解除</el-radio>
-        </el-radio-group>
+      <el-form-item prop="interveneType" label="预警情况 : ">
+        <div class="_radios">
+          <div class="_margin_0_auto">
+            <el-radio v-model="formVal.interveneType" label="1">干预中</el-radio>
+            <el-radio v-model="formVal.interveneType" label="2">已解除</el-radio>
+          </div>
+        </div>
       </el-form-item>
-      <el-form-item prop="nickName" label="干预日期 : ">
-        <el-date-picker
-          v-model="formVal.interventionDate"
-          type="date"
-          clearable
-          value-format="YYYY-MM-DD"
-        ></el-date-picker>
+      <el-form-item prop="interveneDate" label="干预日期 : ">
+        <el-date-picker v-model="formVal.interveneDate" :disabled-date="disabledDate" format="YYYY/MM/DD"
+          value-format="YYYY-MM-DD" type="date" placeholder="请选择干预日期" />
       </el-form-item>
-      <el-form-item prop="interventionContent" label="总结/原因 : ">
-        <el-input
-          v-model="formVal.interventionContent"
-          placeholder="请输入"
-          class="_input"
-          type="textarea"
-          :rows="5"
-          maxlength="300"
-        />
+      <el-form-item prop="rason" label="总结/原因 : ">
+        <el-input v-model="formVal.rason" placeholder="请输入..." class="_textarea" maxlength="200"
+          type="textarea" />
       </el-form-item>
-      <el-form-item
-        prop="interventionContent"
-        label="添加附件 : "
-        v-if="type == 1"
-      >
-        <el-upload
-          :action="action"
-          :file-list="fileList"
-          accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx"
-          :before-upload="handleUploadFileBefore"
-          class="avatar-uploader"
-          :headers="headers"
-          :limit="3"
-          :on-success="handleUploadSuccess"
-          :on-remove="handleRemove"
+      <el-form-item label="添加附件 : " v-if="type == 1">
+        <el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
+          :before-upload="handleUploadFileBefore" class="avatar-uploader" :headers="headers" :limit="3"
+          :on-success="handleUploadSuccess" :on-exceed="on_exceed" :on-remove="handleRemove"
           :show-file-list="true"
-        >
-          <el-button size="small" type="primary">点击上传</el-button>
+          :file-list="fileList">
+          <el-button size="default">点击上传</el-button>
           <template #tip>
             <div class="el-upload__tip">
-              支持上传jpg/jpeg/png/pdf/excel/doc上传文件大小不能超过10M
+              支持上传jpg/jpeg/png/pdf/xlsx/xls/doc上传文件大小不能超过10M
             </div>
           </template>
-          <!-- <el-image
-            v-if="addform.medal"
-            :src="addform.medal"
-            class="avatar"
-            fit="cover"
-          />
-          <el-icon v-else class="avatar-uploader-icon"><Plus /></el-icon> -->
         </el-upload>
       </el-form-item>
     </el-form>
     <div class="_btns">
-      <el-button type="primary" @click="cancel('formVal')" class="cancel"
-        >取消</el-button
-      >
+      <el-button type="primary" @click="cancel('formVal')" class="cancel">取消</el-button>
       <el-button type="primary" @click="submitForm('formVal')">新增</el-button>
     </div>
   </el-drawer>
@@ -114,80 +77,65 @@
 <script>
 import { getStorage, getTenantName, getToken } from "@/utils/auth";
 import {
-  validateUserName,
-  validateTelNum,
-  validateNickName,
+  validateInputRegular,
   validateSelectRegular,
 } from "@/utils/reg.js";
-
-import { addConsultant, updateConsultant } from "@/api/system/consultant";
+import {getContactName} from "@/api/system/orgTesttask";
+import {addIntervene} from "@/api/system/orgWarning";
 export default {
   data() {
     return {
-      addform: {
-        medal: "",
-      },
+      isShow: false, //添加是否弹出
       headers: {
         Authorization: "Bearer " + getToken(),
+        Tenantname: getTenantName()
       },
-      props: {
-        multiple: true,
-      },
-      isShow: false, //添加是否弹出
-      isShowInterView: true,
+      contactNameList: "", //负责人
       formVal: {
-        userName: "",
-        phonenumber: "",
-        nickName: "",
-        sex: "",
-        serviceOrgIds: [],
+        interveneWay: "0",
+        consultantId: "",
+        interveneDate: "",
+        interveneType: "1",
+        interveneContent: ""
       },
-      action: import.meta.env.VITE_APP_BASE_API + "/file/upload",
       fileList: [],
+      uploadUrl: import.meta.env.VITE_APP_BASE_API + "/file/upload",
+      showPerson: false,
       rules: {
-        nickName: [
-          {
-            required: true,
-            validator: validateUserName,
-            trigger: "blur",
-            name: "名字",
-          },
-        ],
-        userName: [
-          {
-            required: true,
-            validator: validateNickName,
-            trigger: "blur",
-          },
-        ],
-        phonenumber: [
-          {
-            required: true,
-            validator: validateTelNum,
-            trigger: "blur",
-          },
-        ],
-        sex: [
-          {
-            required: true,
-            validator: validateSelectRegular,
-            trigger: "blur",
-            regName: "性别",
-          },
-        ],
+        consultantId: [{
+          required: true,
+          validator: validateSelectRegular,
+          trigger: 'blur',
+          regName: "干预人",
+        }],
+        interveneDate: [{
+          required: true,
+          validator: validateSelectRegular,
+          trigger: 'blur',
+          regName:"干预日期"
+        }],
+        interveneContent: [{
+          required: true,
+          validator: validateInputRegular,
+          trigger: 'blur',
+          regName:"干预内容"
+        }],
+        rason: [{
+          required: true,
+          validator: validateInputRegular,
+          trigger: 'blur',
+          regName:"总结/原因"
+        }],
       },
-    };
+      personList:"",
+      dataJson:""
+    }
   },
-  props: ["rightDrawer", "type", "row", "sexList", "cooperativeUnitList"],
+  props: ["rightDrawer", "type", "row", "tableCheckedVal"],
   methods: {
-    //文件上传前
-    handleUploadFileBefore(file) {
-      const is10M = file.size / 1024 / 1024 < 10;
-      if (!is10M) {
-        this.$message.error("上传附件大小不能超过 10MB!");
-      }
+    openPersonList() {
+      this.showPerson = !this.showPerson
     },
-    handleUploadError(res, file) {},
     handleRemove(res, file) {
       this.fileList.forEach((item, index) => {
         if (item.uid == res.uid) {
@@ -205,22 +153,40 @@ export default {
         this.fileList.push(data);
       }
     },
+    on_exceed() {
+      this.$message.error('附件最多可上传3个!');
+    },
+
+    //文件上传前
+    handleUploadFileBefore(file) {
+      const is10M = file.size / 1024 / 1024 < 10;
+      if (!is10M) {
+        this.$message.error("上传附件大小不能超过 10MB!");
+        return false
+      }
+    },
+
+    openDrawer() {
+      this.$refs['formVal'].resetFields();
+      this.fileList = []
+      let personList=[]
+      let ids=[]
+      if(this.tableCheckedVal){
+        this.tableCheckedVal.forEach(item=>{
+          personList.push(item.split("&")[1]);
+          ids.push(item.split("&")[0])
+        })
+      }
+      this.dataJson=ids
+      this.personList=personList
+    },
+
     beforeClose() {
       this.$parent.rightDrawer = false;
       this.$refs.formVal.resetFields();
     },
-    openDrawer() {
-      if (!this.type) {
-        this.formVal = {
-          userName: "",
-          phonenumber: "",
-          nickName: "",
-          sex: "",
-          serviceOrgIds: [],
-        };
-      } else {
-        this.getRow(this.row);
-      }
+    disabledDate(time) {
+      return time.getTime() > Date.now() ;
     },
 
     // 添加/编辑框
@@ -229,54 +195,62 @@ export default {
         this.formVal.tenantName = getTenantName();
         this.formVal.orgId = getStorage("orgId");
         if (val) {
-          if (this.type == 1) {
-            updateConsultant(this.formVal).then((res) => {
-              if (res.code == "200") {
-                this.$message({
-                  message: "编辑成功",
-                  type: "success",
-                });
-                this.$parent.rightDrawer = false;
-                this.$parent.getList();
-              }
-            });
-          } else {
-            addConsultant(this.formVal).then((res) => {
-              if (res.code == "200") {
-                this.$message.success(res.msg);
-                this.$parent.rightDrawer = false;
-                this.$refs.formVal.resetFields();
-                this.$parent.getList();
-              } else {
-                this.$message.error(res.msg);
-              }
-            });
+          // 批量不传
+          if(this.type==0){
+            this.formVal.dataJson=this.dataJson
+          }else{
+            this.formVal.visId = this.row.visId
+            this.formVal.taskId = this.row.taskId
           }
+          this.formVal.warnType='0'
+
+          let enclosure = []
+          let enclosureName = []
+          if (this.fileList.length > 0) {
+            this.fileList.forEach(item => {
+              enclosure.push(item.url)
+              enclosureName.push(item.name)
+            })
+          }
+          this.formVal.enclosure = enclosure.join(",")
+          this.formVal.enclosureName = enclosureName.join(",")
+          this.formVal.orgId = localStorage.getItem("orgId")
+          addIntervene(this.formVal).then(res => {
+            if (res.code == "200") {
+              this.$message({
+                message: '添加成功',
+                type: 'success'
+              });
+
+              this.$parent.showWarning = false
+              this.$parent.getList()
+            }
+          })
         }
       });
     },
 
     cancel(formName) {
-      this.$nextTick(() => {
-        this.$refs[formName].resetFields();
-        this.$parent.rightDrawer = false;
-      });
-    },
-
-    getRow(val) {
-      this.$nextTick(() => {
-        if (val && this.type == "1") {
-          this.formVal = JSON.parse(JSON.stringify(val));
-        }
-      });
+      this.$parent.rightDrawer = false
+      this.$refs[formName].resetFields();
     },
   },
   watch: {
     rightDrawer(val) {
-      this.isShow = val;
+      this.isShow = val
     },
   },
-  mounted() {},
+
+  mounted() {
+    let data = {
+      pageNum: 1,
+      pageSize: 1000,
+      orgId: localStorage.getItem("orgId")
+    }
+    getContactName(data).then(res => {
+      this.contactNameList = res.rows
+    })
+  },
 };
 </script>
 
@@ -284,6 +258,19 @@ export default {
 /* --------添加弹出框--------------- */
 :deep(.el-input--suffix) {
   height: 100% !important;
+}
+
+._personList {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 20px auto;
+}
+
+.personNum {
+  display: flex;
+  justify-content: space-around;
 }
 
 .cancel {
@@ -298,11 +285,6 @@ export default {
 
 ._input {
   width: 250px;
-}
-
-.el-form-item {
-  display: flex;
-  align-items: center;
 }
 
 ._textarea {
@@ -323,6 +305,12 @@ export default {
 ._title {
   color: #000;
   font-weight: bolder;
+}
+
+._radios {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
 }
 
 :deep(.el-tooltip__trigger) {
@@ -346,11 +334,4 @@ export default {
   border-color: var(--el-color-primary);
 }
 
-.el-icon.avatar-uploader-icon {
-  font-size: 28px;
-  color: #8c939d;
-  width: 120px;
-  height: 120px;
-  text-align: center;
-}
 </style>

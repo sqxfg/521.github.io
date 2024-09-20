@@ -161,7 +161,7 @@
           <div class="module-item" v-for="(item, index) in modulelist">
             <div class="m-title">{{ item.title }}</div>
             <img :src="item.image" style="width: 120px; height: 120px" alt="" />
-            <div class="btn">立即查看</div>
+            <div class="btn" @click="toRouterOrg(index)">立即查看</div>
           </div>
         </div>
       </div>
@@ -198,18 +198,22 @@ export default {
         {
           title: "转介列表",
           image: img7,
+          router: "referInstitution/referInstitution",
         },
         {
           title: "创建测评",
           image: img8,
+          router: "referInstitution/addConsultantTask",
         },
         {
           title: "预警处理",
           image: img9,
+          router: "referInstitution/earlyWarning",
         },
         {
           title: "敬请期待",
           image: img10,
+          router: "",
         },
       ],
       countlist: [
@@ -304,6 +308,11 @@ export default {
 
         this.rightNum = getStorage("userCount");
         this.leftNum = getStorage("visitorCount");
+      } else {
+        // 获取心理机构的人数统计
+        this.countlist[0].num = 2;
+        this.countlist[1].num = 2;
+        this.countlist[2].num = 2;
       }
     },
     toRouter(index) {
@@ -331,6 +340,15 @@ export default {
           type: "warning",
         });
         return false;
+      }
+    },
+    // 心理机构首页的
+    toRouterOrg(index) {
+      let url = this.modulelist[index].router;
+      if (url) {
+        this.$router.push({
+          path: url,
+        });
       }
     },
     toCallrecord() {
