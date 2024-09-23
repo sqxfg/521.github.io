@@ -11,10 +11,10 @@
   :inline="true"
   label-width="80px"
 >
-  <el-form-item label="单位名称" prop="orgName">
+  <el-form-item  >
     <el-input
-      v-model="queryParams.orgName"
-      placeholder="请输入单位名称"
+      v-model="queryParams.username"
+      placeholder="请输入姓名/账号"
       clearable
       style="width: 240px"
       @keyup.enter="handleQuery"
@@ -32,19 +32,11 @@
   <el-button
       type="primary"
       plain
-
       @click="handleExport"
-   
+      v-hasPermi="['system:orgReferralPerson:export']"
       >数据导出</el-button
     >
-    <el-button
-      type="primary"
-      plain
 
-      @click="handleLookUnit"
-   
-      >查看详情</el-button
-    >
 </div>
 
 
@@ -60,11 +52,11 @@
         <el-table-column type="index" width="100" align="center" label="序号" />
         <el-table-column
           label="姓名"
-          prop="name"
+          prop="nickName"
           :show-overflow-tooltip="true"
-          width="250"
+          width="100"
         />
-        <el-table-column label="性别" prop="sex" width="100" >
+        <el-table-column label="性别" prop="sex" width="80" >
         <template #default="scope">
                 <span v-if="scope.row.sex=='0'">男</span>
                 <span v-if="scope.row.sex=='1'">女</span>
@@ -72,38 +64,28 @@
               </template>
 
         </el-table-column>
-        <el-table-column label="创建时间" align="center" prop="createTime">
+        <el-table-column label="创建时间" align="center" prop="createTime" width="200">
           <template #default="scope">
             <span>{{ parseTime(scope.row.createTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="人员账号" prop="termCooperation" />
+        <el-table-column label="人员账号" prop="userName" />
 
-        <el-table-column label="人员类型" prop="contactPerson"  />
-        <el-table-column label="所属组织" prop="contactPhone"/>
-        <el-table-column label="预警状态" prop="status" >
-               <template #default="scope">
-                <span v-if="scope.row.status=='0'">待审核</span>
-              
-                <span v-if="scope.row.status=='1'">未开始</span>
-                <span v-if="scope.row.status=='2'">服务中</span>
+        <el-table-column label="人员类型" prop="userType"  />
+        <el-table-column label="所属组织" prop="strName"/>
 
-
-                <span v-if="scope.row.status=='3'">已到期</span>
-                <span v-if="scope.row.status=='4'">已终止</span>
-                <span v-if="scope.row.status=='5'">已驳回</span>
-              </template>
-               </el-table-column>
-               <el-table-column label="更新时间" prop="contactPerson"  />
-        <el-table-column label="转介机构" prop="contactPhone" />
+               <el-table-column label="更新时间" prop="updateTime" width="200"  />
+        <el-table-column label="转介机构" prop="referralName" />
+        <el-table-column label="接收状态" prop="status"  ></el-table-column>
         <el-table-column
           label="操作"
           align="center"
+          width="250"
           class-name="small-padding fixed-width"
         >
           <template #default="scope">
             <el-button  type="primary"   text @click="handleLookUnit(scope.row)" >查看</el-button>
-            <el-button  type="primary"    text @click="handleUpdate(scope.row)" >撤销</el-button>
+            <el-button  type="primary"  v-if="scope.row.status=='未接收'"   text @click="handleUpdate(scope.row)" >撤销</el-button>
 
           </template>
         </el-table-column>
@@ -123,56 +105,36 @@
   </template>
   
   <script setup>
-  import { getBindingUnitList,updateBindingUnit } from  '@/api/cooperate'
-
+  import { cancelReferral, getReferralUserList} from  '@/api/cooperate'
+  import { ElMessage, ElMessageBox } from 'element-plus'
   const { proxy } = getCurrentInstance();
 import { onMounted,reactive } from "vue";
   const roleList = ref([]);
-  const roleTypeList = ref([]);
-  const open = ref(false);
   const loading = ref(true);
   const showSearch = ref(true);
-  const ids = ref([]);
+
   const total = ref(0);
-  const title = ref("");
-  const handMovement = ref(false);
   
   const data = reactive({
     list:{},
-    shType:0,   //确定是审核 续约 终止 等类型
-    form: {},
-    openSh:false,
-    title:'标题',
-    time:[],
     queryParams: {
       pageNum: 1,
       pageSize: 10,
-      orgName:null,
+      username:null,
 
-    },
-    rules: {
-      roleName: [
-        { required: true, message: "角色名称不能为空", trigger: "blur" },
-      ],
-      roleType: [
-        { required: true, message: "角色类型不能为空", trigger: "blur" },
-      ],
-      roleSort: [
-        { required: true, message: "角色顺序不能为空", trigger: "blur" },
-      ],
     },
   });
   
-  const { queryParams, form, rules } = toRefs(data);
+  const { queryParams} = toRefs(data);
   onMounted(()=>{
-
+    getList()
     loading.value = false;
 })
   
   /** 查询角色列表 */
   const getList=()=> {
 
-    getBindingUnitList(queryParams.value).then(res=>{
+    getReferralUserList(queryParams.value).then(res=>{
       if(res.code==200){
   
         roleList.value=res.rows
@@ -182,16 +144,6 @@ import { onMounted,reactive } from "vue";
       }
 
     })
-  }
-  const handleAll=()=>{
-    handMovement.value=false
-    if(ids.value.length){
-
-        open.value = true;
-    title.value = "批量指派咨询师";
-    }else{
-        proxy.$modal.msgError("请先选择用户");  
-    }
   }
   /** 搜索按钮操作 */
   const  handleQuery=()=>{
@@ -208,102 +160,65 @@ import { onMounted,reactive } from "vue";
     handleQuery();
   }
 const handleUpdate=(row,type)=>{
-data.shType=type
-data.list=row
-if(type=='0'){
-  data.title='审核'
-}else if(type=='1'){
-  data.title='终止合作'
-}else if(type=='2'){
-  data.title='续约'
-}else if(type=='3'){
-  data.title='恢复合作'
 
-
-}
-data.openSh=true
-}
-
-
-const submit=(type)=>{
-  let formList={
-    id:data.list.id,
-    status:type?type:data.shType,
-
-  }
- if(data.shType!='1'){
-  if(data.list.time){
-    formList.endTime=data.list.time
-  }else{
-    proxy.$modal.msgError("请选择合作期限");
-  }
-
-  }
-  updateBindingUnit(formList).then(res=>{
-if(res.data){
-  proxy.$modal.msgSuccess('操作成功')
-  getList()
-
-  data.openSh=false
-}
-})
-
-
-}
-  const handleChildEvent=(type)=>{
-open.value = type
-}
-
-
-  /** 批量指派咨询师 */
-  const handleAdd=()=>{
-    open.value = true;
-  }
-  const  handleLookUnit=(row)=>{
-    proxy.$router.push('/referInstitution/refPersonDetails')
-  }
-  const cancel=()=>{
-    data.openSh = false;
-
-  }
-  const checkEndDate=()=>{
-	const today = getToday();
-	if(form.time[1]&&form.time[1]>today){
-return 
-	}else{
-		ElMessage.error('合同结束期限不能早于当前日期')
-		form.time=[]
-	}
-}
-const disabledDate = (time) => {
-  if(data.list.termCooperation){
-    let endTime=data.list.termCooperation.split(" ")
-  const endTimeDate=new Date(endTime[endTime.length-1]).getTime()
-if(endTimeDate>Date.now()){
-  return time.getTime() < endTimeDate
-}else{
-  return time.getTime() < Date.now()
-}
-  }else{
-    return time.getTime() < Date.now()
-  }
-
-
-
-
-
-
-}
-const getToday=()=>{
-      const today = new Date();
-      let year = today.getFullYear();
-      let month = today.getMonth() + 1;
-      let day = today.getDate();
-      month = month < 10 ? '0' + month : month;
-      day = day < 10 ? '0' + day : day;
-      return `${year}-${month}-${day}`;
+  ElMessageBox.confirm(
+    '是否撤销转介',
+    '提示',
+    {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning',
     }
-  
+  )
+    .then(() => {
+cancelReferral(row.id).then(res=>{
+  if(res.data){
+    ElMessage({
+        type: 'success',
+        message: '操作成功',
+      })
+  }else{
+    ElMessage({
+        type: 'error',
+        message: res.message,
+      })
+  }
+  getList()
+})
+   
+    })
+    .catch(() => {
+      ElMessage({
+        type: 'info',
+        message: '已取消操作',
+      })
+    })
+}
+
+
+
+ 
+  const  handleLookUnit=(row)=>{
+    proxy.$router.push('orgReferralPerson/personDetail?id='+row.id)
+  }
+
+
+
+
+
+
+
+  /** 导出按钮操作 */
+  function handleExport() {
+    proxy.download(
+      "system/warningReferral/clientOrg/export",
+      {
+     
+      },
+      `转介人员信息${new Date().getTime()}.xlsx`
+    );
+  }
+
   </script>
 
   <style scoped>

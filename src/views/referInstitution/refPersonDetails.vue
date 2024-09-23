@@ -127,28 +127,28 @@
     <div >
       <div class="allTitle">
 
-        <div class="title bottomTit">干预记录</div>
+        <div class="title bottomTit"  v-if=" data.referralInfoList.referralIntervene.length">干预记录</div>
       </div>
-      <div class="everyIntervene">
+      <div class="everyIntervene" v-for="(item,index) in data.referralInfoList.referralIntervene"  :key="item.id">
         <div class="titOne  flex">
             <div class="flex">   
-                 <div class="">2024/10/21  10：21</div>
-            <div class="mgLr60">干预方式：团体干预</div>
-            <div class="">干预人：张志杰</div></div>
+                 <div class="">{{item.interveneDate}}</div>
+            <div class="mgLr60">干预方式：{{item.interveneWay==0?'个体测评':'团体测评'}}</div>
+            <div class="">干预人：{{ item.userName }}</div></div>
             <!-- <div  class="zdyBtn"> 
                 解除
             </div> -->
         
         </div>
-        <div class="interven">干预记录：xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div>
-        <div class="reason">总结/原因：xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div>
+        <div class="interven">干预记录：{{item.interveneContent}}</div>
+        <div class="reason">总结/原因：{{ item.rason }}</div>
         <div class="annex flex">附件记录：
   
-            <div class="everyAnnex "><img src="@/assets/images/frame.png" alt="">2024会议纪要</div>
+            <div class="everyAnnex " v-if="item.enclosure" @click="downEnclosure(item.enclosure)"><img src="@/assets/images/frame.png" alt="">{{item.enclosureName}}</div>
 
             </div>
       </div>
-      <div class="everyIntervene"></div>
+
       </div>
 
 
@@ -174,7 +174,7 @@ const data=reactive({
 taskName:"",
 taskType:"",
 status:"",
-referralInfoList:[],
+referralIntervene:[],
   },
     list:{
         referralIds:[],
@@ -200,7 +200,7 @@ const getNation=(i)=>{
 // &templateId=cc0c3638d2a94c6ab8951135f6e736c1
 const  handlelook=(row)=>{
     proxy.$router.push({
-      path:"/testTask/individualReport",
+      path:"/referInstitution/report",
       query:{
         taskId:row.taskId,
         visitorId:row.visitorId,
@@ -209,7 +209,10 @@ const  handlelook=(row)=>{
       }
     })
   }
-const secondToMinutesAndSeconds=(seconds)=> {
+const downEnclosure=(url)=>{
+  window.location.href=url
+}
+  const secondToMinutesAndSeconds=(seconds)=> {
   let minutes = Math.floor(seconds / 60);
   let remainingSeconds = seconds % 60;
   return minutes + "分" + remainingSeconds.toFixed(0) + "秒";

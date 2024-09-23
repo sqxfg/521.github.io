@@ -9,10 +9,10 @@
         :inline="true"
         label-width="80px"
       >
-        <el-form-item label="账号/姓名" prop="roleName">
+        <el-form-item label="账号/姓名" prop="username">
           <el-input
-            v-model="queryParams.roleName"
-            placeholder="请输入角色名称"
+            v-model="queryParams.username"
+            placeholder="请输入账号/姓名"
             clearable
             style="width: 240px"
             @keyup.enter="handleQuery"
@@ -242,29 +242,17 @@ import { onMounted } from "vue";
     queryParams: {
       pageNum: 1,
       pageSize: 10,
-      roleName: undefined,
-      roleKey: undefined,
-      status: undefined,
+      username: undefined,
     },
-    rules: {
-      roleName: [
-        { required: true, message: "角色名称不能为空", trigger: "blur" },
-      ],
-      roleType: [
-        { required: true, message: "角色类型不能为空", trigger: "blur" },
-      ],
-      roleSort: [
-        { required: true, message: "角色顺序不能为空", trigger: "blur" },
-      ],
-    },
+
   });
   
-  const { queryParams, form, rules } = toRefs(data);
+  const { queryParams, } = toRefs(data);
 const setCouList=()=>{
   let  orgId = localStorage.getItem("orgId");
       listConsultant({
         pageNum: 1,
-pageSize: 10,
+pageSize: 999,
 orgId:orgId
       }).then((res) => {
         data.ConsultantList = res.rows;
@@ -354,18 +342,22 @@ orgId:orgId
   }
   /** 重置按钮操作 */
   function resetQuery() {
-    dateRange.value = [];
-    proxy.resetForm("queryRef");
+      queryParams.value = {
+      pageNum: 1,
+      pageSize: 10,
+      username:'',
+    };
+
     handleQuery();
   }
   /** 导出按钮操作 */
   function handleExport() {
     proxy.download(
-      "system/role/export",
+      "system/warningReferral/export",
       {
-        ...queryParams.value,
+     
       },
-      `role_${new Date().getTime()}.xlsx`
+      `转介人员信息${new Date().getTime()}.xlsx`
     );
   }
   /** 多选框选中数据 */

@@ -230,6 +230,7 @@
               <el-button
                 size="small"
                 type="primary"
+                v-if="scope.row.referStatus==0"
                 v-hasPermi="['system:orgWarning:warningProcessing']"
                 link
                 @click="goWarningProcessing('0', scope.row)"

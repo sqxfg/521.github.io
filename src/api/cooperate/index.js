@@ -183,3 +183,22 @@ export function getCounselorOrg() {
 				})
 			  }
 		  
+		    //客户端的转介分页
+			export function getReferralUserList(data) {
+				return request({
+					url: '/system/warningReferral/getReferralUserList',
+					method: 'post',
+					data
+				
+				})
+			}
+
+						    //客户端的转介分页的撤销
+			export function cancelReferral(id) {
+				return request({
+					url: '/system/warningReferral/cancelReferral/'+id,
+					method: 'get',
+					
+				
+				})
+			}
