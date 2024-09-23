@@ -160,6 +160,11 @@
 								true); //这步操作是让  页面显示选中的数据
 						}
 					});
+					if (item.recommendId ) {
+						tableRef.value.toggleRowSelection(item,
+							true); //这步操作是让  页面显示选中的数据
+					}
+					
 				})
 			})
 
