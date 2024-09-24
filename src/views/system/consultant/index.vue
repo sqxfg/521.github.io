@@ -155,8 +155,8 @@
 import addUser from "./components/add";
 import Dialog from "./components/Dialog";
 import { getData } from "@/api/dictionaryTable";
-import { listConsultant } from "@/api/system/consultant";
-
+import { listConsultant} from "@/api/system/consultant";
+import {getCounselorOrg} from '@/api/cooperate/index'
 export default {
   data() {
     return {
@@ -190,6 +190,12 @@ export default {
   },
 
   methods: {
+    setCounselorOrgList(){
+      getCounselorOrg().then(res=>{
+this.cooperativeUnitList=res.data
+      })
+    },
+    
     search() {
       this.getList();
     },
@@ -283,7 +289,7 @@ export default {
     getData("sys_user_sex").then((res) => {
       this.sexList = res.data;
     });
-
+   this.setCounselorOrgList()
     // 获取合作单位
 
     this.getList();

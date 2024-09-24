@@ -66,3 +66,12 @@ export function getWarnVisitorList(data) {
 		params:data
 	})
 }
+
+//添加心理机构的预警干预记录
+export function addIntervene(data) {
+	return request({
+		url: '/testtask/consultantIntervene',
+		method: 'POST',
+		data: data
+	})
+}
