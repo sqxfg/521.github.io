@@ -97,9 +97,9 @@
             >
               查看
             </el-button>
-            <!-- <el-button size="small" type="primary" link @click="delectRecord(scope.row.id)">
+            <el-button size="small" type="primary" link @click="delectRecord(scope.row.id)">
 							删除
-						</el-button> -->
+						</el-button>
           </template>
         </el-table-column>
       </el-table>
