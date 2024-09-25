@@ -36,7 +36,7 @@
 		</el-row>
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 		<div>
-			<el-table :data="tableData" v-loading="loading" row-key="strId" default-expand-all style="width: 100%; margin-bottom: 20px"
+			<el-table :data="tableData" v-loading="loading" row-key="strId" style="width: 100%; margin-bottom: 20px"
 				border stripe>
 				<el-table-column prop="strName" label="组织名称" show-overflow-tooltip />
 				<el-table-column prop="strType" label="组织类型" show-overflow-tooltip>
