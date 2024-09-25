@@ -6,7 +6,7 @@
         <el-timeline :reverse="true" style="margin-left: 15%">
           <el-timeline-item v-for="(item, index) in interveneList" :key="index">
             <div class="leftStyle">
-              <div>{{ item.userName }}</div>
+              <div>{{ visitorName }}</div>
               <div style="margin-top: 10px">{{ item.createTime }}</div>
             </div>
             <div>
@@ -59,6 +59,7 @@ export default {
     return {
       interveneList: [],
       loading: false,
+      visitorName: ""
     };
   },
 
@@ -91,6 +92,7 @@ export default {
   },
 
   mounted() {
+    this.visitorName = this.$route.query.visitorName,
     this.getList();
   },
 };

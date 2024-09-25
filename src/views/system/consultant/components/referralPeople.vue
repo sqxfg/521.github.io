@@ -29,7 +29,7 @@
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button class="_btn" type="primary" plain @click="process('0')">
+          <el-button class="_btn" type="primary" plain @click="process('1')">
             批量处理
           </el-button>
         </el-col>
@@ -59,7 +59,7 @@
               size="small"
               type="primary"
               link
-              @click="process('1', scope.row)"
+              @click="process('0', scope.row)"
             >
               预警处理
             </el-button>
@@ -128,7 +128,7 @@ export default {
       ],
       rightDrawer: false, //右侧抽屉
       row: "", //编辑回显对象
-      type: "", //类型
+      type: "", //类型 0个体1团体
       loading: false,
       tableCheckedVal: [],
     };
@@ -155,6 +155,7 @@ export default {
           taskId: row.taskId,
           visId: row.visId,
           tenantName: row.tenantName,
+          visitorName: row.userName,
         },
       });
     },
@@ -174,6 +175,12 @@ export default {
       this.getList();
     },
     process(type, row) {
+      // type 0个体1团体
+      if (type == '1' && this.tableCheckedVal.length < 1) {
+        this.$message.error('请选择数据后再进行批量操作');
+        return false
+      }
+
       this.type = type;
       this.row = row;
       this.rightDrawer = true;
@@ -181,16 +188,13 @@ export default {
 
     // 多选框选中数据
     handleSelectionChange(selection) {
-      this.ids = selection.map(item => item.id)
+      this.tableCheckedVal = selection.map(item => item.visId + "&" + item.userName)
       this.single = selection.length !== 1
       this.multiple = !selection.length
     },
   },
   mounted() {
     // this.getList();
-    // if (JSON.parse(this.$route.query.tableCheckedVal)) {
-    //   this.tableCheckedVal = JSON.parse(this.$route.query.tableCheckedVal);
-    // }
   },
 };
 </script>
