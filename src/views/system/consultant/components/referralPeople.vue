@@ -123,6 +123,7 @@ export default {
           visType: "学生",
           visId: "7ce1a367268849f38cc81e36d587c0c6",
           taskId: "a0b7dfeec5bf4ab2b23affc8462d1a0f",
+          tenantName: "daotucloud0",
         },
       ],
       rightDrawer: false, //右侧抽屉
@@ -150,9 +151,11 @@ export default {
     goRecord(row) {
       this.$router.push({
         path: "interveneRecord",
-        // query: {
-        //   userId: row.userId,
-        // },
+        query: {
+          taskId: row.taskId,
+          visId: row.visId,
+          tenantName: row.tenantName,
+        },
       });
     },
     lookReport(row) {

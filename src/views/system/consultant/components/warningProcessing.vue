@@ -22,13 +22,13 @@
       <el-form-item prop="interveneWay" label="干预方式 : ">
         <div class="_radios">
           <div class="_margin_0_auto">
-            <el-radio v-model="formVal.interveneWay" label="0">团体干预</el-radio>
-            <el-radio v-model="formVal.interveneWay" label="1">个体干预</el-radio>
+            <el-radio v-model="formVal.interveneWay" label="1">团体干预</el-radio>
+            <el-radio v-model="formVal.interveneWay" label="0">个体干预</el-radio>
           </div>
         </div>
       </el-form-item>
-      <el-form-item prop="consultantId" label="干预人 : ">
-        <el-select placeholder="请选择干预人" v-model="formVal.consultantId" filterable>
+      <el-form-item prop="userId" label="干预人 : ">
+        <el-select placeholder="请选择干预人" v-model="formVal.userId" filterable>
           <el-option :label="item.nickName" :value="item.userId" v-for="(item, index) of contactNameList" :key="index"/>
         </el-select>
       </el-form-item>
@@ -93,7 +93,7 @@ export default {
       contactNameList: "", //负责人
       formVal: {
         interveneWay: "0",
-        consultantId: "",
+        userId: "",
         interveneDate: "",
         interveneType: "1",
         interveneContent: ""
@@ -102,7 +102,7 @@ export default {
       uploadUrl: import.meta.env.VITE_APP_BASE_API + "/file/upload",
       showPerson: false,
       rules: {
-        consultantId: [{
+        userId: [{
           required: true,
           validator: validateSelectRegular,
           trigger: 'blur',
@@ -192,7 +192,7 @@ export default {
     // 添加/编辑框
     submitForm(formName) {
       this.$refs[formName].validate((val) => {
-        this.formVal.tenantName = getTenantName();
+        this.formVal.tenantName = this.row.tenantName;
         this.formVal.orgId = getStorage("orgId");
         if (val) {
           // 批量不传
@@ -209,7 +209,7 @@ export default {
           if (this.fileList.length > 0) {
             this.fileList.forEach(item => {
               enclosure.push(item.url)
-              enclosureName.push(item.name)
+              enclosureName.push(item.fileName)
             })
           }
           this.formVal.enclosure = enclosure.join(",")
@@ -222,7 +222,7 @@ export default {
                 type: 'success'
               });
 
-              this.$parent.showWarning = false
+              this.$parent.rightDrawer = false
               this.$parent.getList()
             }
           })
