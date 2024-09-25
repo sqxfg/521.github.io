@@ -3,39 +3,34 @@
     <div>
       <UniversalTitle :Title="'干预记录'"></UniversalTitle>
       <div class="_timeline">
-        <el-timeline>
-          <el-timeline-item
-            v-for="(item, index) in interveneList"
-            :key="index"
-            :timestamp="item.createTime"
-          >
+        <el-timeline :reverse="true" style="margin-left: 15%">
+          <el-timeline-item v-for="(item, index) in interveneList" :key="index">
+            <div class="leftStyle">
+              <div>{{ item.userName }}</div>
+              <div style="margin-top: 10px">{{ item.createTime }}</div>
+            </div>
             <div>
               <el-form class="_everyForm" label-position="left">
                 <el-form-item label="干预方式 :">
-                  <div v-if="item.interveneWay == '0'">
-                    个体干预
-                  </div>
-                  <div v-if="item.interveneWay == '1'">
-                    团体干预
-                  </div>
+                  <div v-if="item.interveneWay == '0'">个体干预</div>
+                  <div v-if="item.interveneWay == '1'">团体干预</div>
                 </el-form-item>
                 <el-form-item label="干预人 :">
                   {{ item.userName }}
                 </el-form-item>
                 <el-form-item label="预警情况 :">
-                  <div v-if="item.interveneType == '0'">
-                    未处理
-                  </div>
-                  <div v-if="item.interveneType == '1'">
-                    干预中
-                  </div>
-                  <div v-if="item.interveneType == '2'">
-                    已解除
-                  </div>
+                  <div v-if="item.interveneType == '0'">未处理</div>
+                  <div v-if="item.interveneType == '1'">干预中</div>
+                  <div v-if="item.interveneType == '2'">已解除</div>
                 </el-form-item>
                 <el-form-item label="附件 :">
                   <div v-if="item.enclosureName !== ''">
-                    <el-button type="primary" link @click="downLoadFun(item.enclosure)" :loading="loading">
+                    <el-button
+                      type="primary"
+                      link
+                      @click="downLoadFun(item.enclosure)"
+                      :loading="loading"
+                    >
                       {{ item.enclosureName }}
                     </el-button>
                   </div>
@@ -58,7 +53,7 @@
 
 <script>
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
-import {getConsultantInterveneList} from "@/api/system/orgWarning";
+import { getConsultantInterveneList } from "@/api/system/orgWarning";
 export default {
   data() {
     return {
@@ -80,23 +75,23 @@ export default {
       let data = {
         taskId: this.$route.query.taskId,
         visId: this.$route.query.visId,
-        tenantName: this.$route.query.tenantName
+        tenantName: this.$route.query.tenantName,
       };
-      getConsultantInterveneList(data).then(res => {
+      getConsultantInterveneList(data).then((res) => {
         this.interveneList = res.rows;
         // this.total = res.total
-      })
+      });
     },
 
     downLoadFun(url) {
       this.loading = true;
       window.open(url, "_self");
       this.loading = false;
-    }
+    },
   },
 
   mounted() {
-    this.getList()
+    this.getList();
   },
 };
 </script>
@@ -113,6 +108,12 @@ export default {
 
 :deep(.el-drawer) {
   height: 100% !important;
+}
+.leftStyle {
+  position: absolute;
+  left: -200px;
+  top: 1px;
+  font-size: 12px;
 }
 
 ._everyForm {
