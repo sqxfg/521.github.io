@@ -49,15 +49,7 @@
           show-overflow-tooltip
         />
         <el-table-column prop="visName" label="人员姓名" />
-        <el-table-column prop="visType" label="人员类型">
-          <template #default="scope">
-            <div v-for="item of typeNameList">
-              <div v-if="scope.row.visType === item.typeValue">
-                {{ item.typeName }}
-              </div>
-            </div>
-          </template>
-        </el-table-column>
+        <el-table-column prop="visType" label="人员类型" />
         <el-table-column
           prop="dateStart"
           label="测评活动起止时间"
@@ -146,7 +138,7 @@
 import warningProcessing from "./warningProcessing";
 import { getConsultantTaskList } from "@/api/system/consultant";
 import { getStorage } from "@/utils/auth";
-import { getPersonneTypeList } from "@/api/system/orgVisitor";
+
 export default {
   components: {
     warningProcessing,
@@ -166,7 +158,6 @@ export default {
       type: "", //类型 0个体1团体
       loading: false,
       tableCheckedVal: [],
-      typeNameList: "",
     };
   },
 
@@ -235,17 +226,6 @@ export default {
     },
   },
   mounted() {
-    // 人员类型
-    let data2 = {
-      typeKey: "org_members",
-      pageNum: 1,
-      pageSize: 1000,
-      orgId: localStorage.getItem("orgId"),
-    };
-    getPersonneTypeList(data2).then((res) => {
-      this.typeNameList = res.rows;
-    });
-
     this.getList();
   },
 };
