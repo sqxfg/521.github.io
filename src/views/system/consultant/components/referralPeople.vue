@@ -44,11 +44,21 @@
         @selection-change="handleSelectionChange"
       >
         <el-table-column type="selection" width="55" />
-        <el-table-column label="序号" type="index" prop="num" :index="indexMethod" width="80"/>
+        <el-table-column
+          label="序号"
+          type="index"
+          prop="num"
+          :index="indexMethod"
+          width="80"
+        />
         <el-table-column prop="orgName" label="单位名称" />
-        <el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
+        <el-table-column
+          prop="nickName"
+          label="人员账号"
+          show-overflow-tooltip
+        />
         <el-table-column prop="visName" label="人员姓名" />
-        <el-table-column prop="visType" label="人员类型" width="120" >
+        <el-table-column prop="visType" label="人员类型" width="120">
           <template #default="scope">
             <div v-for="item of typeNameList">
               <div v-if="scope.row.visType === item.typeValue">
@@ -59,7 +69,7 @@
         </el-table-column>
         <el-table-column prop="scaleName" label="量表" />
         <el-table-column prop="createTime" label="提交时间" />
-        <el-table-column prop="warnLevel" label="预警状态" width="120" >
+        <el-table-column prop="warnLevel" label="预警状态" width="120">
           <template #default="scope">
             <div v-if="scope.row.warnLevel == '0'">无预警</div>
             <div v-if="scope.row.warnLevel == '1'">轻度</div>
@@ -67,7 +77,7 @@
             <div v-if="scope.row.warnLevel == '3'">重度</div>
           </template>
         </el-table-column>
-        <el-table-column prop="interveneType" label="干预状态" width="120" >
+        <el-table-column prop="interveneType" label="干预状态" width="120">
           <template #default="scope">
             <div v-if="scope.row.interveneType == '0'">未处理</div>
             <div v-if="scope.row.interveneType == '1'">干预中</div>
@@ -123,7 +133,7 @@
 <script>
 import { getStorage } from "@/utils/auth";
 import warningProcessing from "./warningProcessing";
-import {getPersonneTypeList} from "@/api/system/orgVisitor";
+import { getPersonneTypeList } from "@/api/system/orgVisitor";
 export default {
   components: {
     warningProcessing,
@@ -149,7 +159,7 @@ export default {
           tenantName: "daotucloud0",
           warnLevel: "1",
           interveneType: "2",
-          createTime: "2024-09-11 18:50:14"
+          createTime: "2024-09-11 18:50:14",
         },
       ],
       rightDrawer: false, //右侧抽屉
@@ -161,9 +171,7 @@ export default {
   },
 
   methods: {
-    getList() {
-
-    },
+    getList() {},
 
     search() {
       this.getList();
@@ -193,9 +201,9 @@ export default {
           taskId: row.taskId,
           visitorId: row.visId,
           templateId: row.templateId,
-          scaleIds: row.scaleId
-        }
-      })
+          scaleIds: row.scaleId,
+        },
+      });
     },
     reset() {
       this.$refs.queryForm.resetFields();
@@ -203,9 +211,9 @@ export default {
     },
     process(type, row) {
       // type 0个体1团体
-      if (type == '1' && this.tableCheckedVal.length < 1) {
-        this.$message.error('请选择数据后再进行批量操作');
-        return false
+      if (type == "1" && this.tableCheckedVal.length < 1) {
+        this.$message.error("请选择数据后再进行批量操作");
+        return false;
       }
 
       this.type = type;
@@ -215,12 +223,17 @@ export default {
 
     // 多选框选中数据
     handleSelectionChange(selection) {
-      this.tableCheckedVal = selection.map(item => item.visId + "&" + item.visName)
-      this.single = selection.length !== 1
-      this.multiple = !selection.length
+      this.tableCheckedVal = selection.map(
+        (item) => item.visId + "&" + item.visName
+      );
+      this.single = selection.length !== 1;
+      this.multiple = !selection.length;
     },
   },
   mounted() {
+    if (this.$route.query.tab) {
+      this.$emit("tab", this.$route.query.tab);
+    }
     // 人员类型
     let data2 = {
       typeKey: "org_members",

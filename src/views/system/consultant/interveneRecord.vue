@@ -59,7 +59,7 @@ export default {
     return {
       interveneList: [],
       loading: false,
-      visitorName: ""
+      visitorName: "",
     };
   },
 
@@ -69,8 +69,13 @@ export default {
 
   methods: {
     back() {
-      this.$router.go(-1);
-
+      //   this.$router.go(-1);
+      this.$router.push({
+        path: "earlyWarning",
+        query: {
+          tab: this.$route.query.tab,
+        },
+      });
     },
 
     getList() {
@@ -93,8 +98,7 @@ export default {
   },
 
   mounted() {
-    this.visitorName = this.$route.query.visitorName,
-    this.getList();
+    (this.visitorName = this.$route.query.visitorName), this.getList();
   },
 };
 </script>
@@ -116,7 +120,7 @@ export default {
   position: absolute;
   left: -200px;
   top: 1px;
-  font-size: 12px;
+  /* font-size: 12px; */
 }
 
 ._everyForm {
