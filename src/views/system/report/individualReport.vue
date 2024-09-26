@@ -440,13 +440,16 @@ export default {
       this.exportType = "0";
     },
     back() {
-      //   this.$router.go(-1);
-      this.$router.push({
-        path: "earlyWarning",
-        query: {
-          tab: this.$route.query.tab,
-        },
-      });
+      if (this.$route.query.tab) {
+        this.$router.push({
+          path: "earlyWarning",
+          query: {
+            tab: this.$route.query.tab,
+          },
+        });
+      } else {
+        this.$router.go(-1);
+      }
     },
     getReport() {
       let data = {
