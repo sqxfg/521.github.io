@@ -30,16 +30,48 @@
         row-key="userId"
       >
         <el-table-column label="序号" type="index" prop="num" :index="indexMethod" width="80"/>
-        <el-table-column prop="orgName" label="单位名称" />
+        <el-table-column prop="visOrgName" label="单位名称" show-overflow-tooltip />
         <el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
-        <el-table-column prop="userName" label="人员姓名" />
-        <el-table-column prop="visType" label="人员类型" />
-        <el-table-column prop="userName" label="测评活动起止时间" />
-        <el-table-column prop="scaleName" label="量表" />
-        <el-table-column prop="userName" label="提交时间" />
-        <el-table-column prop="userName" label="报告状态" />
-        <el-table-column prop="userName" label="预警状态" />
-        <el-table-column prop="userName" label="干预状态" />
+        <el-table-column prop="visName" label="人员姓名" />
+        <el-table-column prop="visType" label="人员类型" >
+          <template #default="scope">
+            <div v-for="item of typeNameList">
+              <div v-if="scope.row.visType === item.typeValue">
+                {{ item.typeName }}
+              </div>
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="dateStart" label="测评活动起止时间" show-overflow-tooltip width="200">
+          <template #default="scope">
+            <div>
+              {{scope.row.dateStart}}~{{scope.row.dateEnd}}
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="scaleNames" label="量表" />
+        <el-table-column prop="createTime" label="提交时间" show-overflow-tooltip />
+        <el-table-column prop="taskStatus" label="报告状态" >
+          <template #default="scope">
+            <div v-if="scope.row.taskStatus!== '2'">未完成</div>
+            <div v-else>已完成</div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="warnLevel" label="预警状态" >
+          <template #default="scope">
+            <div v-if="scope.row.warnLevel == '0'">正常</div>
+            <div v-if="scope.row.warnLevel == '1'">轻度</div>
+            <div v-if="scope.row.warnLevel == '2'">中度</div>
+            <div v-if="scope.row.warnLevel == '3'">重度</div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="interveneType" label="干预状态" >
+          <template #default="scope">
+            <div v-if="scope.row.interveneType == '0'">未处理</div>
+            <div v-if="scope.row.interveneType == '1'">干预中</div>
+            <div v-if="scope.row.interveneType == '2'">已解除</div>
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="260">
           <template #default="scope">
             <el-button
@@ -47,6 +79,7 @@
               type="primary"
               link
               @click="process('0', scope.row)"
+              v-if="scope.row.interveneType !== '2'"
             >
               预警处理
             </el-button>
@@ -62,7 +95,7 @@
               size="small"
               type="primary"
               link
-              @click="goRecord(scope.row)"
+              @click="goRecord(scope.row, 2)"
             >
               查看干预记录
             </el-button>
@@ -90,6 +123,7 @@
 import warningProcessing from "./warningProcessing";
 import {getConsultantTaskList} from "@/api/system/consultant";
 import {getStorage} from "@/utils/auth";
+import {getPersonneTypeList} from "@/api/system/orgVisitor";
 export default {
   components: {
     warningProcessing,
@@ -109,6 +143,7 @@ export default {
       type: "", //类型 0个体1团体
       loading: false,
       tableCheckedVal: [],
+      typeNameList: "",
     };
   },
 
@@ -136,14 +171,15 @@ export default {
         (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1
       );
     },
-    goRecord(row) {
+    goRecord(row, tab) {
       this.$router.push({
         path: "interveneRecord",
         query: {
           taskId: row.taskId,
           visId: row.visId,
           tenantName: row.tenantName,
-          visitorName: row.userName,
+          visitorName: row.visName,
+          tab: tab,
         },
       });
     },
@@ -176,6 +212,17 @@ export default {
 
   },
   mounted() {
+    // 人员类型
+    let data2 = {
+      typeKey: "org_members",
+      pageNum: 1,
+      pageSize: 1000,
+      orgId: localStorage.getItem("orgId"),
+    };
+    getPersonneTypeList(data2).then((res) => {
+      this.typeNameList = res.rows;
+    });
+
     this.getList();
   },
 };

@@ -18,7 +18,7 @@
                 <el-form-item label="干预人 :">
                   {{ item.userName }}
                 </el-form-item>
-                <el-form-item label="预警情况 :">
+                <el-form-item label="干预状态 :">
                   <div v-if="item.interveneType == '0'">未处理</div>
                   <div v-if="item.interveneType == '1'">干预中</div>
                   <div v-if="item.interveneType == '2'">已解除</div>
@@ -70,6 +70,7 @@ export default {
   methods: {
     back() {
       this.$router.go(-1);
+
     },
 
     getList() {
