@@ -16,7 +16,9 @@
           />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" icon="Search" @click="search">搜索</el-button>
+          <el-button type="primary" icon="Search" @click="search"
+            >搜索</el-button
+          >
           <el-button icon="refresh" @click="reset">重置</el-button>
         </el-form-item>
       </el-form>
@@ -29,11 +31,25 @@
         stripe
         row-key="userId"
       >
-        <el-table-column label="序号" type="index" prop="num" :index="indexMethod" width="80"/>
-        <el-table-column prop="visOrgName" label="单位名称" show-overflow-tooltip />
-        <el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
+        <el-table-column
+          label="序号"
+          type="index"
+          prop="num"
+          :index="indexMethod"
+          width="80"
+        />
+        <el-table-column
+          prop="visOrgName"
+          label="单位名称"
+          show-overflow-tooltip
+        />
+        <el-table-column
+          prop="nickName"
+          label="人员账号"
+          show-overflow-tooltip
+        />
         <el-table-column prop="visName" label="人员姓名" />
-        <el-table-column prop="visType" label="人员类型" >
+        <el-table-column prop="visType" label="人员类型">
           <template #default="scope">
             <div v-for="item of typeNameList">
               <div v-if="scope.row.visType === item.typeValue">
@@ -42,22 +58,29 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="dateStart" label="测评活动起止时间" show-overflow-tooltip width="200">
+        <el-table-column
+          prop="dateStart"
+          label="测评活动起止时间"
+          show-overflow-tooltip
+          width="200"
+        >
           <template #default="scope">
-            <div>
-              {{scope.row.dateStart}}~{{scope.row.dateEnd}}
-            </div>
+            <div>{{ scope.row.dateStart }}~{{ scope.row.dateEnd }}</div>
           </template>
         </el-table-column>
         <el-table-column prop="scaleNames" label="量表" />
-        <el-table-column prop="createTime" label="提交时间" show-overflow-tooltip />
-        <el-table-column prop="taskStatus" label="报告状态" >
+        <el-table-column
+          prop="createTime"
+          label="提交时间"
+          show-overflow-tooltip
+        />
+        <el-table-column prop="taskStatus" label="报告状态">
           <template #default="scope">
-            <div v-if="scope.row.taskStatus!== '2'">未完成</div>
+            <div v-if="scope.row.taskStatus !== '2'">未完成</div>
             <div v-else>已完成</div>
           </template>
         </el-table-column>
-        <el-table-column prop="warnLevel" label="预警状态" >
+        <el-table-column prop="warnLevel" label="预警状态">
           <template #default="scope">
             <div v-if="scope.row.warnLevel == '0'">正常</div>
             <div v-if="scope.row.warnLevel == '1'">轻度</div>
@@ -65,7 +88,7 @@
             <div v-if="scope.row.warnLevel == '3'">重度</div>
           </template>
         </el-table-column>
-        <el-table-column prop="interveneType" label="干预状态" >
+        <el-table-column prop="interveneType" label="干预状态">
           <template #default="scope">
             <div v-if="scope.row.interveneType == '0'">未处理</div>
             <div v-if="scope.row.interveneType == '1'">干预中</div>
@@ -87,7 +110,7 @@
               size="small"
               type="primary"
               link
-              @click="lookReport(scope.row, index)"
+              @click="lookReport(scope.row, 2)"
             >
               查看报告
             </el-button>
@@ -121,9 +144,9 @@
 
 <script>
 import warningProcessing from "./warningProcessing";
-import {getConsultantTaskList} from "@/api/system/consultant";
-import {getStorage} from "@/utils/auth";
-import {getPersonneTypeList} from "@/api/system/orgVisitor";
+import { getConsultantTaskList } from "@/api/system/consultant";
+import { getStorage } from "@/utils/auth";
+import { getPersonneTypeList } from "@/api/system/orgVisitor";
 export default {
   components: {
     warningProcessing,
@@ -134,7 +157,7 @@ export default {
         pageNum: 1,
         pageSize: 10,
         searchValue: "",
-        orgId: getStorage("orgId")
+        orgId: getStorage("orgId"),
       },
       total: 0, //列表条数
       tableData: [],
@@ -149,17 +172,17 @@ export default {
 
   methods: {
     getList() {
-      this.loading = true
-      this.queryParams.visType = '!18';
-      this.queryParams.taskStatus = '2';
-      this.queryParams.iswarning = '1';
-      getConsultantTaskList(this.queryParams).then(res => {
-        this.tableData = res.rows
-        this.total = res.total
+      this.loading = true;
+      this.queryParams.visType = "!18";
+      this.queryParams.taskStatus = "2";
+      this.queryParams.iswarning = "1";
+      getConsultantTaskList(this.queryParams).then((res) => {
+        this.tableData = res.rows;
+        this.total = res.total;
         setTimeout(() => {
-          this.loading = false
-        }, 800)
-      })
+          this.loading = false;
+        }, 800);
+      });
     },
 
     search() {
@@ -183,16 +206,17 @@ export default {
         },
       });
     },
-    lookReport(row) {
+    lookReport(row, tab) {
       this.$router.push({
         path: "individualReport2",
         query: {
           taskId: row.taskId,
           visitorId: row.visId,
           templateId: row.templateId,
-          scaleIds: row.scaleId
-        }
-      })
+          scaleIds: row.scaleId,
+          tab: tab,
+        },
+      });
     },
     reset() {
       this.$refs.queryForm.resetFields();
@@ -200,16 +224,15 @@ export default {
     },
     process(type, row) {
       // type 0个体1团体
-      if (type == '1' && this.tableCheckedVal.length < 1) {
-        this.$message.error('请选择数据后再进行批量操作');
-        return false
+      if (type == "1" && this.tableCheckedVal.length < 1) {
+        this.$message.error("请选择数据后再进行批量操作");
+        return false;
       }
 
       this.type = type;
       this.row = row;
       this.rightDrawer = true;
     },
-
   },
   mounted() {
     // 人员类型

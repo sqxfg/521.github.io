@@ -41,6 +41,7 @@ export default {
   methods: {
     tab(val) {
       if (val) {
+        console.log(val, "父");
         this.activeName = val;
       }
     },

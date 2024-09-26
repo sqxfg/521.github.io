@@ -98,7 +98,7 @@
               size="small"
               type="primary"
               link
-              @click="lookReport(scope.row, index)"
+              @click="lookReport(scope.row, 1)"
             >
               查看报告
             </el-button>
@@ -194,7 +194,7 @@ export default {
         },
       });
     },
-    lookReport(row) {
+    lookReport(row, tab) {
       this.$router.push({
         path: "individualReport2",
         query: {
@@ -202,6 +202,7 @@ export default {
           visitorId: row.visId,
           templateId: row.templateId,
           scaleIds: row.scaleId,
+          tab: tab,
         },
       });
     },
