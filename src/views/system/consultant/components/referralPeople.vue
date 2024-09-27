@@ -51,24 +51,16 @@
           :index="indexMethod"
           width="80"
         />
-        <el-table-column prop="orgName" label="单位名称" />
+        <el-table-column prop="visOrgName" label="单位名称" />
         <el-table-column
           prop="nickName"
           label="人员账号"
           show-overflow-tooltip
         />
         <el-table-column prop="visName" label="人员姓名" />
-        <el-table-column prop="visType" label="人员类型" width="120">
-          <template #default="scope">
-            <div v-for="item of typeNameList">
-              <div v-if="scope.row.visType === item.typeValue">
-                {{ item.typeName }}
-              </div>
-            </div>
-          </template>
-        </el-table-column>
-        <el-table-column prop="scaleName" label="量表" />
-        <el-table-column prop="createTime" label="提交时间" />
+        <el-table-column prop="visType" label="人员类型" />
+        <el-table-column prop="scaleNames" label="量表" show-overflow-tooltip />
+        <el-table-column prop="createTime" label="提交时间" show-overflow-tooltip />
         <el-table-column prop="warnLevel" label="预警状态" width="120">
           <template #default="scope">
             <div v-if="scope.row.warnLevel == '0'">无预警</div>
@@ -147,7 +139,6 @@ export default {
         searchValue: "",
         orgId: getStorage("orgId"),
       },
-      typeNameList: "",
       total: 0, //列表条数
       tableData: [],
       rightDrawer: false, //右侧抽屉
@@ -235,17 +226,6 @@ export default {
     if (this.$route.query.tab) {
       this.$emit("tab", this.$route.query.tab);
     }
-    // 人员类型
-    let data2 = {
-      typeKey: "org_members",
-      pageNum: 1,
-      pageSize: 1000,
-      orgId: localStorage.getItem("orgId"),
-    };
-    getPersonneTypeList(data2).then((res) => {
-      this.typeNameList = res.rows;
-    });
-
     this.getList();
   },
 };
