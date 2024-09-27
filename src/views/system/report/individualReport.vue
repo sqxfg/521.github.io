@@ -671,18 +671,17 @@ export default {
 
     compareFun(num, str) {
       let strArr = str ? str.split("&&") : [];
-
       let leftNum = "";
       let leftIcon = "";
       let rightNum = "";
       let rightIcon = "";
       if (strArr.length == 2) {
-        leftNum = strArr[0].replace(/^#/, "");
-        rightNum = strArr[1].replace(/^#/, "");
-        leftIcon = leftNum.match(/^[\s]*(>=|<=|>|<)[\s]*/)[0];
-        rightIcon = rightNum.match(/^[\s]*(>=|<=|>|<)[\s]*/)[0];
-        leftNum = leftNum.replace(/^[><]=?/, "");
-        rightNum = rightNum.replace(/^[><]=?/, "");
+        leftNum = strArr[0].replace(/#/g, '');
+        rightNum = strArr[1].replace(/#/g, '');
+        leftIcon = leftNum.match(/([<>]=?)/g)[0]
+        rightIcon = rightNum.match(/([<>]=?)/g)[0]
+        leftNum = leftNum.replace(/([<>]=?)/g, '')
+        rightNum = rightNum.replace(/([<>]=?)/g, '')
         if (
           this.compareLeftNum(Number(num), Number(leftNum), leftIcon) &&
           this.compareRightNum(num, rightNum, rightIcon)
@@ -693,8 +692,9 @@ export default {
         }
       } else if (strArr.length > 0 && strArr.length != 2) {
         leftNum = strArr[0].replace(/^#/, "");
-        leftIcon = leftNum.match(/^[\s]*(>=|<=|>|<)[\s]*/)[0];
-        leftNum = leftNum.replace(/^[><]=?/, "");
+        leftIcon = leftNum.match(/([<>]=?)/g)[0]
+        leftNum = leftNum.replace(/([<>]=?)/g, '');
+		
         if (this.compareLeftNum(Number(num), Number(leftNum), leftIcon)) {
           return true;
         } else {
