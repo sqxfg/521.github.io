@@ -38,10 +38,15 @@
           :index="indexMethod"
           width="80"
         />
-        <el-table-column prop="userName" label="姓名" />
-        <el-table-column prop="userName" label="手机号" />
-        <el-table-column prop="userName" label="性别" />
-        <el-table-column prop="userName" label="出生日期" />
+        <el-table-column prop="visName" label="姓名" />
+        <el-table-column prop="nickName" label="手机号" />
+        <el-table-column prop="sex" label="性别" >
+          <template #default="scope">
+            <div v-if="scope.row.sex == '0'">男</div>
+            <div v-if="scope.row.sex == '1'">女</div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="birthday" label="出生日期" />
         <el-table-column prop="nation" label="民族">
           <template #default="scope">
             <div v-for="item of nationList">
