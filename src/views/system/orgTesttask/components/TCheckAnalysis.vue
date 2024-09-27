@@ -137,7 +137,8 @@
 		getTenantName
 	} from "@/utils/auth"
 	import {
-		getWebInspectDatat_T
+		getWebInspectDatat_T,
+		getInitScaleDate
 	} from "@/api/system/orgTesttask";
 	export default {
 		data() {
@@ -279,7 +280,16 @@
 			next() {
 				this.active += this.active
 			},
-			
+			getSacleList(){
+				
+				let data = {
+					taskId: this.taskId,
+					testNum: 0
+				}
+				getInitScaleDate(data).then(res => {
+					this.scaleList=res.scaleDateList
+				})
+			}
 		},
 		mounted() {
 			const currentDate = new Date();
@@ -293,7 +303,7 @@
 				item.SampleTwoVal.sampleName = item.sampleName2
 			})
 			this.taskId=this.$route.query.taskId
-			this.scaleList=JSON.parse(this.$route.query.scaleDateList)
+			this.getSacleList()
 		}
 	}
 </script>

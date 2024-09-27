@@ -210,8 +210,7 @@
 				this.$router.push({
 					path: "THistory",
 					query: {
-						taskId: row.taskId,
-						scaleDateList: JSON.stringify(row.scaleDateList)
+						taskId: row.taskId
 					}
 				});
 			},

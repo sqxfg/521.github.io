@@ -90,8 +90,7 @@
 				this.$router.push({
 					path: "TAnalyse",
 					query: {
-						taskId: this.$route.query.taskId,
-						scaleDateList: this.$route.query.scaleDateList
+						taskId: this.$route.query.taskId
 					}
 				});
 			},

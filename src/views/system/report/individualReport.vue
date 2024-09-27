@@ -734,7 +734,6 @@ export default {
     },
   },
   mounted() {
-    console.log(this.$route.query);
     this.templateId = this.$route.query.templateId;
     this.taskId = this.$route.query.taskId;
 
