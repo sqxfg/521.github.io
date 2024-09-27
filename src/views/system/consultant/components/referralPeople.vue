@@ -134,6 +134,7 @@
 import { getStorage } from "@/utils/auth";
 import warningProcessing from "./warningProcessing";
 import { getPersonneTypeList } from "@/api/system/orgVisitor";
+import {getWarnReferralList} from "@/api/system/consultant";
 export default {
   components: {
     warningProcessing,
@@ -144,24 +145,11 @@ export default {
         pageNum: 1,
         pageSize: 10,
         searchValue: "",
+        orgId: getStorage("orgId"),
       },
       typeNameList: "",
       total: 0, //列表条数
-      tableData: [
-        {
-          visName: "三二陈",
-          nickName: "gaoxinxx2024061909",
-          scaleName: "疲劳量表",
-          orgName: "高新区小学",
-          visType: "0",
-          visId: "7ce1a367268849f38cc81e36d587c0c6",
-          taskId: "a0b7dfeec5bf4ab2b23affc8462d1a0f",
-          tenantName: "daotucloud0",
-          warnLevel: "1",
-          interveneType: "2",
-          createTime: "2024-09-11 18:50:14",
-        },
-      ],
+      tableData: [],
       rightDrawer: false, //右侧抽屉
       row: "", //编辑回显对象
       type: "", //类型 0个体1团体
@@ -171,7 +159,19 @@ export default {
   },
 
   methods: {
-    getList() {},
+    getList() {
+      this.loading = true;
+      if ("02" === getStorage("userType")) {
+        this.queryParams.consultantId = getStorage("userId");
+      }
+      getWarnReferralList(this.queryParams).then((res) => {
+        this.tableData = res.rows;
+        this.total = res.total;
+        setTimeout(() => {
+          this.loading = false;
+        }, 800);
+      });
+    },
 
     search() {
       this.getList();
