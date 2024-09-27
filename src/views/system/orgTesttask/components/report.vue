@@ -1,7 +1,10 @@
 <template>
 	<div class="allContent">
 		<div>
-
+			<div class="_btns">
+				<el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button>
+				<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
+			</div>
 			<div class="_content">
 				<div class="_top">
 					<div class="scaleTitle">
@@ -181,8 +184,8 @@
 				dataVal.forEach(item => {
 					const basePart = item.toString().split('e')[0];
 					// 提取小数点前的所有数字和小数点后的两位数字
-					let TwoNum=basePart.split('.')[1]?basePart.split('.')[1].substring(0, 2):""
-					const extractedPart =basePart.split('.')[0]+"."+TwoNum;
+					let TwoNum = basePart.split('.')[1] ? basePart.split('.')[1].substring(0, 2) : ""
+					const extractedPart = basePart.split('.')[0] + "." + TwoNum;
 					val.push(extractedPart)
 				})
 				let options = {
@@ -328,7 +331,24 @@
 				})
 			},
 			goExports() {
+				let d = new Date();
+				let str = "";
+				str += d.getFullYear() + "-"; //获取当前年份
+				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+				str += d.getDate() + " ";
 
+				let data = {}
+				data.orgId = getStorage('orgId')
+				data.tenantName = getTenantName()
+				data.id = this.$route.query.id
+
+				this.download(
+					"testtask/dataCheck/exportInspect", {
+						...data
+					}, `T检验报告${str}.docx`
+				).then(res => {
+					console.log(res, "res");
+				})
 			},
 			back() {
 				this.$router.go(-1)

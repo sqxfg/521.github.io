@@ -214,7 +214,8 @@
 <script>
 	import repairTest from "./components/repairTest"
 	import {
-		getStorage
+		getStorage,
+		getTenantName
 	} from "@/utils/auth"
 	import {
 		taskTesterList,
@@ -313,6 +314,26 @@
 						"testtask/testtask/exportTestResult", {
 							...data
 						}, `选项统计列表${str}.xlsx`
+					).then(res => {
+						console.log(res, "res");
+					})
+				}else{
+					let d = new Date();
+					let str = "";
+					str += d.getFullYear() + "-"; //获取当前年份
+					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+					str += d.getDate() + " ";
+					
+					let data = {
+						taskId: this.queryParams.taskId,
+						tenantName :  getTenantName(),
+						exportType:"0"
+					}
+					
+					this.download(
+						"testtask/taskReport/exportAllSingle", {
+							...data
+						}, `个体报告${str}.zip`
 					).then(res => {
 						console.log(res, "res");
 					})

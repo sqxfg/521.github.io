@@ -3,26 +3,27 @@
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 			label-width="68px">
 			<el-form-item prop="searchValue">
-				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" style="width: 160px;"/>
+				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" style="width: 160px;" />
 			</el-form-item>
 			<!-- strId -->
 			<el-form-item prop="commissioner">
-				<el-cascader style="width: 260px;" :options="treeList" ref="cascader" @change="changeStr" :props="{ checkStrictly: true, value: 'strId', label: 'strName' }"
-					clearable placeholder="请选择所属组织" v-model="queryParams.commissioner"  ></el-cascader>
+				<el-cascader style="width: 260px;" :options="treeList" ref="cascader" @change="changeStr"
+					:props="{ checkStrictly: true, value: 'strId', label: 'strName' }" clearable placeholder="请选择所属组织"
+					v-model="queryParams.commissioner"></el-cascader>
 			</el-form-item>
-      <el-form-item prop="status">
-        <el-select placeholder="请选择状态" v-model="queryParams.status"  style="width: 120px;">
-          <el-option label="启用" value="0" />
-          <el-option label="停用" value="1" />
-          <el-option label="已毕业" value="2" />
-        </el-select>
-      </el-form-item>
-      <el-form-item prop="sex">
-        <el-select placeholder="请选择性别" v-model="queryParams.sex" style="width: 120px;">
-          <el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item, index) of sexList"
-                     :key="index" />
-        </el-select>
-      </el-form-item>
+			<el-form-item prop="status">
+				<el-select placeholder="请选择状态" v-model="queryParams.status" style="width: 120px;">
+					<el-option label="启用" value="0" />
+					<el-option label="停用" value="1" />
+					<el-option label="已毕业" value="2" />
+				</el-select>
+			</el-form-item>
+			<el-form-item prop="sex">
+				<el-select placeholder="请选择性别" v-model="queryParams.sex" style="width: 120px;">
+					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item, index) of sexList"
+						:key="index" />
+				</el-select>
+			</el-form-item>
 			<el-form-item prop="dateRange">
 				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD"
 					value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期"
@@ -38,10 +39,10 @@
 			<el-col :span="1.5">
 				<el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
 					@click="addUser('', '0')">添加人员</el-button>
-        <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
-          @click="importVal(1)">人员导入</el-button>
-        <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
-          @click="importVal(0)">人员导出</el-button>
+				<el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
+					@click="importVal(1)">人员导入</el-button>
+				<el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
+					@click="importVal(0)">人员导出</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-dropdown size="small">
@@ -106,7 +107,7 @@
 						<div v-if="scope.row.status == 2">已毕业</div>
 					</template>
 				</el-table-column>
-        <el-table-column prop="createTime" label="创建时间" width="200px" show-overflow-tooltip />
+				<el-table-column prop="createTime" label="创建时间" width="200px" show-overflow-tooltip />
 				<el-table-column label="操作" width="150">
 					<template #default="scope">
 						<!-- v-hasPermi="['system:orgVisitor:edit']" -->
@@ -140,12 +141,14 @@
 		</div>
 		<addUser :rightDrawer="rightDrawer" :type="type" ref="addUser" :sexList="sexList" :treeList="treeList"
 			:row="row"></addUser>
-		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :visitorIdList="visitorIdList" :row="row"></moveUser>
+		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :visitorIdList="visitorIdList"
+			:row="row"></moveUser>
 		<checkVisitor :dialogVisible="true"></checkVisitor>
 		<importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
-			:downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle" :specification="specification">
+			:downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle"
+			:specification="specification">
 		</importDialog>
-    <setSpecification :specificationShow="specificationShow" ref="setSpecificationRef"></setSpecification>
+		<setSpecification :specificationShow="specificationShow" ref="setSpecificationRef"></setSpecification>
 	</div>
 </template>
 
@@ -160,10 +163,10 @@
 		getTenantName,
 		getStorage
 	} from "@/utils/auth";
-  import {
-    getOrgVisitorPlus,
-    getPersonneTypeList
-  } from "@/api/system/orgVisitor";
+	import {
+		getOrgVisitorPlus,
+		getPersonneTypeList
+	} from "@/api/system/orgVisitor";
 	import {
 		getStructure,
 		getStructureTree
@@ -171,7 +174,7 @@
 	import {
 		getData
 	} from "@/api/dictionaryTable";
-  import setSpecification from "@/views/system/organizational/components/setSpecification.vue";
+	import setSpecification from "@/views/system/organizational/components/setSpecification.vue";
 
 	export default {
 		data() {
@@ -185,13 +188,13 @@
 					sex: "",
 					status: "",
 					commissioner: "",
-					strId:"",
+					strId: "",
 					userId: "",
 				}, //列表接口数据
 				isNo: false,
 				dialogVisible: false,
-        specificationShow: false,
-        specification: "",
+				specificationShow: false,
+				specification: "",
 				tableData: [],
 				structureTreeList: [],
 				rightDrawer: false,
@@ -203,7 +206,7 @@
 				treeList: [],
 				strTreeList: "",
 				typeNameList: "",
-        visitorIdList: "",  // 批量转移用
+				visitorIdList: "", // 批量转移用
 				row: "",
 				loading: true,
 				sexList: "",
@@ -237,11 +240,11 @@
 			moveUser,
 			checkVisitor,
 			importDialog,
-      setSpecification,
+			setSpecification,
 		},
 		methods: {
 			changeStr(e) {
-			  this.$refs.cascader.togglePopperVisible(false) 
+				this.$refs.cascader.togglePopperVisible(false)
 			},
 			userDetail(row) {
 				this.$router.push({
@@ -254,25 +257,25 @@
 			},
 			importVal(e) {
 				if (e == 1) {
-          // 未设置人员账号生成规则时
-          if (getStorage("specification") == "null" || getStorage("specification") == "") {
-            this.specificationShow = true
-          } else {
-            this.specification = getStorage("specification");
-            console.log(this.specification)
-            this.openImportDialog = true;
-          }
+					// 未设置人员账号生成规则时
+					if (getStorage("specification") == "null" || getStorage("specification") == "") {
+						this.specificationShow = true
+					} else {
+						this.specification = getStorage("specification");
+						console.log(this.specification)
+						this.openImportDialog = true;
+					}
 				} else {
 					let d = new Date();
 					let str = "";
 					str += d.getFullYear() + "-"; //获取当前年份
 					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
 					str += d.getDate() + " ";
-          if (this.queryParams.commissioner) {
-            this.queryParams.strId = this.queryParams.commissioner.join(",");
-          }else{
-            this.queryParams.strId=""
-          }
+					if (this.queryParams.commissioner) {
+						this.queryParams.strId = this.queryParams.commissioner.join(",");
+					} else {
+						this.queryParams.strId = ""
+					}
 					let data = {
 						visitorId: this.tableCheckedVal.join(","),
 						orgId: getStorage("orgId"),
@@ -289,27 +292,27 @@
 				}
 			},
 			search() {
-				
+
 				this.getList();
 			},
 			reset() {
 				this.$refs.queryForm.resetFields();
-				
+
 				this.getList();
 			},
 			moveUser(row, isBatch) {
-        if (isBatch) {
-          if (this.tableCheckedVal.length == 0) {
-            this.$message.error("请选择数据后再进行批量操作");
-            return false;
-          }
-          this.visitorIdList = this.tableCheckedVal.join(",");
-          this.moveUserShow = true;
-        } else {
-          this.row = row;
-          this.moveUserShow = true;
-          this.visitorIdList = "";
-        }
+				if (isBatch) {
+					if (this.tableCheckedVal.length == 0) {
+						this.$message.error("请选择数据后再进行批量操作");
+						return false;
+					}
+					this.visitorIdList = this.tableCheckedVal.join(",");
+					this.moveUserShow = true;
+				} else {
+					this.row = row;
+					this.moveUserShow = true;
+					this.visitorIdList = "";
+				}
 			},
 			//单选操作
 			selectVal(rows, row) {
@@ -408,16 +411,16 @@
 					// 	isChange: true,
 					// 	isBatch: isBatch,
 					// };
-					
+
 					this.dialogVisible = true;
 					this.dialogData = {
-					  dialogTitle: "重置密码",
-					  dialogContent: `您一共选中${this.tableCheckedVal.length}人，请确定是否要重置这些人员的账号的密码吗?`,
-					  btnContent: "重置密码",
-					  isChange: true,
-					  isBatch:true,
-					  visitorId: this.tableCheckedVal,		
-					  isPas:true			  
+						dialogTitle: "重置密码",
+						dialogContent: `您一共选中${this.tableCheckedVal.length}人，请确定是否要重置这些人员的账号的密码吗?`,
+						btnContent: "重置密码",
+						isChange: true,
+						isBatch: true,
+						visitorId: this.tableCheckedVal,
+						isPas: true
 					};
 				} else {
 					// this.dialogVisible = true;
@@ -431,24 +434,24 @@
 					// };
 					this.dialogVisible = true;
 					this.dialogData = {
-					  dialogTitle: "重置密码",
-					  dialogContent: `你确定要重置${val.visitorName}的密码吗？`,
-					  btnContent: "重置密码",
-					  isChange: true,
-					  visitorId: val.visitorId,		
-					  isPas:true			  
+						dialogTitle: "重置密码",
+						dialogContent: `你确定要重置${val.visitorName}的密码吗？`,
+						btnContent: "重置密码",
+						isChange: true,
+						visitorId: val.visitorId,
+						isPas: true
 					};
 				}
 			},
 			addUser(row, type) {
-        // 未设置人员账号生成规则时
-        if (getStorage("specification") == "null" || getStorage("specification") == "") {
-          this.specificationShow = true
-        } else {
-          this.rightDrawer = true;
-          this.type = type;
-          this.row = row;
-        }
+				// 未设置人员账号生成规则时
+				if (getStorage("specification") == "null" || getStorage("specification") == "") {
+					this.specificationShow = true
+				} else {
+					this.rightDrawer = true;
+					this.type = type;
+					this.row = row;
+				}
 			},
 			NoUse(val, isBatch) {
 				// isBatch 是否批量
@@ -517,23 +520,18 @@
 				this.queryParams.roleId = getStorage("roleId");
 				if (this.queryParams.commissioner) {
 					this.queryParams.strId = this.queryParams.commissioner.join(",");
-				}else{
-					this.queryParams.strId=""
+				} else {
+					this.queryParams.strId = ""
 				}
-        getOrgVisitorPlus(
+				getOrgVisitorPlus(
 					this.addDateRange(this.queryParams, this.queryParams.dateRange)
 				).then((res) => {
 					this.tableData = res.rows;
-					// console.log(this.tableData, "this.tableData");
 					this.total = res.total;
 					setTimeout(() => {
 						this.loading = false;
 					}, 800);
 					this.$nextTick(() => {
-						console.log(
-							this.tableCheckedVal,
-							"this.tableCheckedValthis.tableCheckedVal"
-						);
 						if (this.tableCheckedVal.length == 0) {
 							this.$refs.TABLE.clearSelection();
 						}
@@ -541,7 +539,7 @@
 							this.tableCheckedVal.forEach((p, j) => {
 								if (item.visitorId == p) {
 									this.$refs.TABLE.toggleRowSelection(item,
-									true); //这步操作是让  页面显示选中的数据
+										true); //这步操作是让  页面显示选中的数据
 								}
 							});
 						});
@@ -583,12 +581,12 @@
 		mounted() {
 			this.getList();
 			this.getTree();
-      // 判断是否设置了人员账号生成规则
-      if (getStorage("specification") == "null" || getStorage("specification") == "") {
-        this.specificationShow = true
-      } else {
-        this.specification = getStorage("specification")
-      }
+			// 判断是否设置了人员账号生成规则
+			if (getStorage("specification") == "null" || getStorage("specification") == "") {
+				this.specificationShow = true
+			} else {
+				this.specification = getStorage("specification")
+			}
 		},
 	};
 </script>
