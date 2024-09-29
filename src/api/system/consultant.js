@@ -87,3 +87,13 @@ export function getWarnReferralList(data) {
     params: data
   })
 }
+
+
+// 查询转介人员列表
+export function referralUserList(data) {
+  return request({
+    url: '/testtask/consultantTask/referralList',
+    method: 'get',
+    params: data
+  })
+}

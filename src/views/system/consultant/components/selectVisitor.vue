@@ -2,12 +2,12 @@
 	<el-dialog v-model="isShow" title="人员选择" width="50%" @closed="beforeClose" @open="beforeOpen">
 		<div class="orgVisitor">
 			<div class="left">
-        <el-input v-model="queryParams.visitorName" placeholder="搜索" clearable @input="searchVal()"
+        <el-input v-model="queryParams.searchValue" placeholder="搜索" clearable @input="searchVal()"
           style="width: 100%;" />
         <div class="_personList">
           <el-radio-group v-model="queryParams.resource" class="_checkBox" style="align-items: normal" @input="changeInputGroup">
-            <el-radio :label="item.visitorId+'-'+item.visitorName"
-              v-for="(item,index) of tableData">{{item.visitorName}}</el-radio>
+            <el-radio :label="item.visId+'-'+item.visName"
+              v-for="(item,index) of tableData">{{item.visName}}</el-radio>
           </el-radio-group>
         </div>
 			</div>
@@ -30,23 +30,18 @@
   import {
 		getStorage
 	} from "@/utils/auth";
+  import {referralUserList} from "@/api/system/consultant";
 	export default {
 		data() {
 			return {
-				defaultProps: {
-					children: 'children',
-					label: 'strName',
-				},
-				keysArr: [],
-				checkList: [], //人员选择
 				checkboxListPerson: [], //右侧展示拦
 				isShow: false,
 				queryParams: {
 					resource: "",
 					pageNum: 1,
 					pageSize: 10000,
-					strName: "",
-					visitorName: ""
+					searchValue: "",
+          orgId: getStorage("orgId"),
 				},
 				tableData: [],
 			}
@@ -94,10 +89,11 @@
 			},
 
 			getList() {
-				this.queryParams.orgId = '035ae6833eaa4e959668b7e1f0f25806';
-				this.queryParams.userId = getStorage("userId");
-				this.queryParams.roleId = getStorage("roleId");
-				getOrgVisitor(this.queryParams).then(res => {
+        if ("02" === getStorage("userType")) {
+          this.queryParams.consultantId = getStorage("userId");
+        }
+        referralUserList(this.queryParams).then(res => {
+          console.log(res)
 					this.tableData = res.rows
 				})
 			},
