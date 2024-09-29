@@ -131,7 +131,7 @@ export default {
       dataJson:""
     }
   },
-  props: ["rightDrawer", "type", "row", "tableCheckedVal"],
+  props: ["rightDrawer", "type", "tab", "row", "tableCheckedVal"],
   methods: {
     openPersonList() {
       this.showPerson = !this.showPerson
@@ -173,10 +173,12 @@ export default {
       let ids=[]
       if(this.tableCheckedVal){
         this.tableCheckedVal.forEach(item=>{
-          personList.push(item.split("&")[1]);
-          ids.push(item.split("&")[0])
+          console.log(item)
+          personList.push(item.split("&")[2]);
+          ids.push(item.split("&")[0] + "&" +  item.split("&")[1])
         })
       }
+      console.log(ids)
       this.dataJson=ids
       this.personList=personList
 
@@ -196,15 +198,15 @@ export default {
     // 添加/编辑框
     submitForm(formName) {
       this.$refs[formName].validate((val) => {
-        this.formVal.tenantName = this.row.tenantName;
         this.formVal.orgId = getStorage("orgId");
         if (val) {
           // 批量不传
-          if(this.type=='1'){
+          if(this.type=='1') {
             this.formVal.dataJson=this.dataJson
-          }else{
+          } else {
             this.formVal.visId = this.row.visId
             this.formVal.taskId = this.row.taskId
+            this.formVal.tenantName = this.row.tenantName;
           }
           this.formVal.warnType='0'
 
@@ -219,6 +221,10 @@ export default {
           this.formVal.enclosure = enclosure.join(",")
           this.formVal.enclosureName = enclosureName.join(",")
           this.formVal.orgId = localStorage.getItem("orgId")
+
+          if (this.tab == 1) {
+            this.formVal.remark = "tab1"
+          }
           addIntervene(this.formVal).then(res => {
             if (res.code == "200") {
               this.$message({

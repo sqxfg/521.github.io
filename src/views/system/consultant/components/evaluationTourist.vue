@@ -108,7 +108,7 @@
               size="small"
               type="primary"
               link
-              @click="lookReport(scope.row, 3)"
+              @click="lookReport(scope.row, this.tab)"
             >
               查看报告
             </el-button>
@@ -116,7 +116,7 @@
               size="small"
               type="primary"
               link
-              @click="goRecord(scope.row, 3)"
+              @click="goRecord(scope.row, this.tab)"
             >
               查看干预记录
             </el-button>
@@ -133,6 +133,7 @@
         :rightDrawer="rightDrawer"
         :row="row"
         :type="type"
+        :tab="tab"
         :tableCheckedVal="tableCheckedVal"
         ref="warningProcessing"
       ></warningProcessing>
@@ -165,6 +166,7 @@ export default {
       loading: false,
       tableCheckedVal: [],
       nationList: "",
+      tab: 3,
     };
   },
 

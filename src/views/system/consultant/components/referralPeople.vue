@@ -30,7 +30,7 @@
         </el-col>
         <el-col :span="1.5">
           <el-button class="_btn" type="primary" plain @click="process('1')">
-            批量处理
+            批量预警处理
           </el-button>
         </el-col>
       </el-row>
@@ -83,6 +83,7 @@
               type="primary"
               link
               @click="process('0', scope.row)"
+              v-if="scope.row.interveneType !== '2'"
             >
               预警处理
             </el-button>
@@ -90,7 +91,7 @@
               size="small"
               type="primary"
               link
-              @click="lookReport(scope.row, 1)"
+              @click="lookReport(scope.row, this.tab)"
             >
               查看报告
             </el-button>
@@ -98,7 +99,7 @@
               size="small"
               type="primary"
               link
-              @click="goRecord(scope.row, 1)"
+              @click="goRecord(scope.row, this.tab)"
             >
               查看干预记录
             </el-button>
@@ -115,6 +116,7 @@
         :rightDrawer="rightDrawer"
         :row="row"
         :type="type"
+        :tab="tab"
         :tableCheckedVal="tableCheckedVal"
         ref="warningProcessing"
       ></warningProcessing>
@@ -144,6 +146,7 @@ export default {
       rightDrawer: false, //右侧抽屉
       row: "", //编辑回显对象
       type: "", //类型 0个体1团体
+      tab: 1,
       loading: false,
       tableCheckedVal: [],
     };
@@ -216,7 +219,7 @@ export default {
     // 多选框选中数据
     handleSelectionChange(selection) {
       this.tableCheckedVal = selection.map(
-        (item) => item.visId + "&" + item.visName
+        (item) => item.taskId + "&" + item.visId + "&" + item.visName
       );
       this.single = selection.length !== 1;
       this.multiple = !selection.length;
