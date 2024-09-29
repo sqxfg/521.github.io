@@ -1,5 +1,12 @@
 import request from '@/utils/request'
-
+//根据测评查询量表信息
+export function getInitScaleDate(query) { 
+  return request({
+    url: '/testtask/testtask/getInitScaleDate',
+    method: 'get',
+    params: query
+  })
+}
 //团体报告详情列表
 export function queryTaskReportTaskList(query) {
 	return request({

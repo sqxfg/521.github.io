@@ -2,11 +2,11 @@
   <el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
     @open="openDrawer">
     <template #header>
-      <span class="_title">{{type == "0" ? "批量处理" : "新增干预记录" }}</span>
+      <span class="_title">{{type == "1" ? "批量处理" : "新增干预记录" }}</span>
     </template>
     <div style="font-size: 13px;">
-      <!-- type 0 批量 1单个 -->
-      <div class="personNum" v-if="type==0">
+      <!-- type 0个体 1团体 -->
+      <div class="personNum" v-if="type=='1'">
         <div>您已选择{{tableCheckedVal.length}}人进行心理预警处理</div>
         <el-button size="small" type="primary" link @click="openPersonList">
           {{showPerson?'折叠':'展开'}}
@@ -22,13 +22,13 @@
       <el-form-item prop="interveneWay" label="干预方式 : ">
         <div class="_radios">
           <div class="_margin_0_auto">
-            <el-radio v-model="formVal.interveneWay" label="0">团体干预</el-radio>
-            <el-radio v-model="formVal.interveneWay" label="1">个体干预</el-radio>
+            <el-radio v-model="formVal.interveneWay" label="1">团体干预</el-radio>
+            <el-radio v-model="formVal.interveneWay" label="0">个体干预</el-radio>
           </div>
         </div>
       </el-form-item>
-      <el-form-item prop="consultantId" label="干预人 : ">
-        <el-select placeholder="请选择干预人" v-model="formVal.consultantId" filterable>
+      <el-form-item prop="userId" label="干预人 : ">
+        <el-select placeholder="请选择干预人" v-model="formVal.userId" filterable>
           <el-option :label="item.nickName" :value="item.userId" v-for="(item, index) of contactNameList" :key="index"/>
         </el-select>
       </el-form-item>
@@ -52,7 +52,7 @@
         <el-input v-model="formVal.rason" placeholder="请输入..." class="_textarea" maxlength="200"
           type="textarea" />
       </el-form-item>
-      <el-form-item label="添加附件 : " v-if="type == 1">
+      <el-form-item label="添加附件 : " v-if="type == '0'">
         <el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
           :before-upload="handleUploadFileBefore" class="avatar-uploader" :headers="headers" :limit="3"
           :on-success="handleUploadSuccess" :on-exceed="on_exceed" :on-remove="handleRemove"
@@ -93,7 +93,7 @@ export default {
       contactNameList: "", //负责人
       formVal: {
         interveneWay: "0",
-        consultantId: "",
+        userId: "",
         interveneDate: "",
         interveneType: "1",
         interveneContent: ""
@@ -102,7 +102,7 @@ export default {
       uploadUrl: import.meta.env.VITE_APP_BASE_API + "/file/upload",
       showPerson: false,
       rules: {
-        consultantId: [{
+        userId: [{
           required: true,
           validator: validateSelectRegular,
           trigger: 'blur',
@@ -179,6 +179,10 @@ export default {
       }
       this.dataJson=ids
       this.personList=personList
+
+      if(this.type=='1') {
+        this.formVal.interveneWay = '1'
+      }
     },
 
     beforeClose() {
@@ -192,11 +196,11 @@ export default {
     // 添加/编辑框
     submitForm(formName) {
       this.$refs[formName].validate((val) => {
-        this.formVal.tenantName = getTenantName();
+        this.formVal.tenantName = this.row.tenantName;
         this.formVal.orgId = getStorage("orgId");
         if (val) {
           // 批量不传
-          if(this.type==0){
+          if(this.type=='1'){
             this.formVal.dataJson=this.dataJson
           }else{
             this.formVal.visId = this.row.visId
@@ -209,7 +213,7 @@ export default {
           if (this.fileList.length > 0) {
             this.fileList.forEach(item => {
               enclosure.push(item.url)
-              enclosureName.push(item.name)
+              enclosureName.push(item.fileName)
             })
           }
           this.formVal.enclosure = enclosure.join(",")
@@ -222,7 +226,7 @@ export default {
                 type: 'success'
               });
 
-              this.$parent.showWarning = false
+              this.$parent.rightDrawer = false
               this.$parent.getList()
             }
           })
@@ -242,6 +246,10 @@ export default {
   },
 
   mounted() {
+    if(this.type=='1') {
+      this.formVal.interveneWay = '1'
+    }
+
     let data = {
       pageNum: 1,
       pageSize: 1000,

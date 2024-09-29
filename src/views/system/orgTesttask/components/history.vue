@@ -62,7 +62,7 @@
 					pageNum: 1,
 					pageSize: 10,
 					inspectName: "",
-					createTime:"",
+					createTime: "",
 					dateRange: []
 				},
 				loading: true,
@@ -71,7 +71,7 @@
 		},
 		methods: {
 			search() {
-				
+
 				this.getList()
 			},
 			reset() {
@@ -90,13 +90,29 @@
 				this.$router.push({
 					path: "TAnalyse",
 					query: {
-						taskId: this.$route.query.taskId,
-						scaleDateList: this.$route.query.scaleDateList
+						taskId: this.$route.query.taskId
 					}
 				});
 			},
-			downLoad() {
+			downLoad(row) {
+				let d = new Date();
+				let str = "";
+				str += d.getFullYear() + "-"; //获取当前年份
+				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+				str += d.getDate() + " ";
 
+				let data = {}
+				data.orgId = getStorage('orgId')
+				data.tenantName = getTenantName()
+				data.id = row.id
+
+				this.download(
+					"testtask/dataCheck/exportInspect", {
+						...data
+					}, `T检验报告${str}.docx`
+				).then(res => {
+					console.log(res, "res");
+				})
 			},
 			// 序号Index 翻页递增  currentPage 当前页, pagesize 当前页显示条数
 			indexMethod(index) {

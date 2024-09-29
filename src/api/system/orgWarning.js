@@ -75,3 +75,12 @@ export function addIntervene(data) {
 		data: data
 	})
 }
+
+//查询心理机构的干预记录列表
+export function getConsultantInterveneList(data) {
+	return request({
+		url: '/testtask/consultantIntervene/interveneList',
+		method: 'get',
+		params: data
+	})
+}

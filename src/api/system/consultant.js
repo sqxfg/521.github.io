@@ -79,3 +79,11 @@ export function getConsultantTaskList(data) {
   })
 }
 
+//获取预警的转介人员
+export function getWarnReferralList(data) {
+  return request({
+    url: '/testtask/consultantTask/warnReferralList',
+    method: 'get',
+    params: data
+  })
+}

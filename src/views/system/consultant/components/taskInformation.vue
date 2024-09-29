@@ -27,7 +27,7 @@
 				<el-form-item label="测评对象 :" v-if="detailRow.taskGroup=='0'">
           {{detailRow.visName}}
 				</el-form-item>
-				<el-form-item label="测评二维码 :" v-if="detailRow.taskGroup=='2'">
+				<el-form-item label="测评二维码 :" v-if="detailRow.taskGroup=='2' && detailRow.taskStatus=='1'">
 					<div class="imgStyle">
 						<img :src="imgUrl" alt=""  style="width: 100%;height: 100%;"/>
 					</div>

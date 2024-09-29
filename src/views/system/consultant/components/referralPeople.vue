@@ -29,7 +29,7 @@
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button class="_btn" type="primary" plain @click="process('0')">
+          <el-button class="_btn" type="primary" plain @click="process('1')">
             批量处理
           </el-button>
         </el-col>
@@ -44,22 +44,45 @@
         @selection-change="handleSelectionChange"
       >
         <el-table-column type="selection" width="55" />
-        <el-table-column label="序号" type="index" prop="num" :index="indexMethod" width="80"/>
-        <el-table-column prop="orgName" label="单位名称" />
-        <el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
-        <el-table-column prop="userName" label="人员姓名" />
-        <el-table-column prop="visType" label="人员类型" width="120" />
-        <el-table-column prop="scaleName" label="量表" />
-        <el-table-column prop="userName" label="提交时间" />
-        <el-table-column prop="userName" label="预警状态" width="120" />
-        <el-table-column prop="userName" label="干预状态" width="120" />
+        <el-table-column
+          label="序号"
+          type="index"
+          prop="num"
+          :index="indexMethod"
+          width="80"
+        />
+        <el-table-column prop="visOrgName" label="单位名称" />
+        <el-table-column
+          prop="nickName"
+          label="人员账号"
+          show-overflow-tooltip
+        />
+        <el-table-column prop="visName" label="人员姓名" />
+        <el-table-column prop="visType" label="人员类型" />
+        <el-table-column prop="scaleNames" label="量表" show-overflow-tooltip />
+        <el-table-column prop="createTime" label="提交时间" show-overflow-tooltip />
+        <el-table-column prop="warnLevel" label="预警状态" width="120">
+          <template #default="scope">
+            <div v-if="scope.row.warnLevel == '0'">无预警</div>
+            <div v-if="scope.row.warnLevel == '1'">轻度</div>
+            <div v-if="scope.row.warnLevel == '2'">中度</div>
+            <div v-if="scope.row.warnLevel == '3'">重度</div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="interveneType" label="干预状态" width="120">
+          <template #default="scope">
+            <div v-if="scope.row.interveneType == '0'">未处理</div>
+            <div v-if="scope.row.interveneType == '1'">干预中</div>
+            <div v-if="scope.row.interveneType == '2'">已解除</div>
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="260">
           <template #default="scope">
             <el-button
               size="small"
               type="primary"
               link
-              @click="process('1', scope.row)"
+              @click="process('0', scope.row)"
             >
               预警处理
             </el-button>
@@ -67,7 +90,7 @@
               size="small"
               type="primary"
               link
-              @click="lookReport(scope.row, index)"
+              @click="lookReport(scope.row, 1)"
             >
               查看报告
             </el-button>
@@ -75,7 +98,7 @@
               size="small"
               type="primary"
               link
-              @click="goRecord(scope.row)"
+              @click="goRecord(scope.row, 1)"
             >
               查看干预记录
             </el-button>
@@ -102,6 +125,8 @@
 <script>
 import { getStorage } from "@/utils/auth";
 import warningProcessing from "./warningProcessing";
+import { getPersonneTypeList } from "@/api/system/orgVisitor";
+import {getWarnReferralList} from "@/api/system/consultant";
 export default {
   components: {
     warningProcessing,
@@ -112,22 +137,13 @@ export default {
         pageNum: 1,
         pageSize: 10,
         searchValue: "",
+        orgId: getStorage("orgId"),
       },
       total: 0, //列表条数
-      tableData: [
-        {
-          userName: "三二陈",
-          nickName: "gaoxinxx2024061909",
-          scaleName: "疲劳量表",
-          orgName: "高新区小学",
-          visType: "学生",
-          visId: "7ce1a367268849f38cc81e36d587c0c6",
-          taskId: "a0b7dfeec5bf4ab2b23affc8462d1a0f",
-        },
-      ],
+      tableData: [],
       rightDrawer: false, //右侧抽屉
       row: "", //编辑回显对象
-      type: "", //类型
+      type: "", //类型 0个体1团体
       loading: false,
       tableCheckedVal: [],
     };
@@ -135,7 +151,17 @@ export default {
 
   methods: {
     getList() {
-
+      this.loading = true;
+      if ("02" === getStorage("userType")) {
+        this.queryParams.consultantId = getStorage("userId");
+      }
+      getWarnReferralList(this.queryParams).then((res) => {
+        this.tableData = res.rows;
+        this.total = res.total;
+        setTimeout(() => {
+          this.loading = false;
+        }, 800);
+      });
     },
 
     search() {
@@ -147,30 +173,41 @@ export default {
         (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1
       );
     },
-    goRecord(row) {
+    goRecord(row, tab) {
       this.$router.push({
         path: "interveneRecord",
-        // query: {
-        //   userId: row.userId,
-        // },
+        query: {
+          taskId: row.taskId,
+          visId: row.visId,
+          tenantName: row.tenantName,
+          visitorName: row.visName,
+          tab: tab,
+        },
       });
     },
-    lookReport(row) {
+    lookReport(row, tab) {
       this.$router.push({
         path: "individualReport2",
         query: {
           taskId: row.taskId,
           visitorId: row.visId,
           templateId: row.templateId,
-          scaleIds: row.scaleId
-        }
-      })
+          scaleIds: row.scaleId,
+          tab: tab,
+        },
+      });
     },
     reset() {
       this.$refs.queryForm.resetFields();
       this.getList();
     },
     process(type, row) {
+      // type 0个体1团体
+      if (type == "1" && this.tableCheckedVal.length < 1) {
+        this.$message.error("请选择数据后再进行批量操作");
+        return false;
+      }
+
       this.type = type;
       this.row = row;
       this.rightDrawer = true;
@@ -178,16 +215,18 @@ export default {
 
     // 多选框选中数据
     handleSelectionChange(selection) {
-      this.ids = selection.map(item => item.id)
-      this.single = selection.length !== 1
-      this.multiple = !selection.length
+      this.tableCheckedVal = selection.map(
+        (item) => item.visId + "&" + item.visName
+      );
+      this.single = selection.length !== 1;
+      this.multiple = !selection.length;
     },
   },
   mounted() {
-    // this.getList();
-    // if (JSON.parse(this.$route.query.tableCheckedVal)) {
-    //   this.tableCheckedVal = JSON.parse(this.$route.query.tableCheckedVal);
-    // }
+    if (this.$route.query.tab) {
+      this.$emit("tab", this.$route.query.tab);
+    }
+    this.getList();
   },
 };
 </script>

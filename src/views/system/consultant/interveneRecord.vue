@@ -3,35 +3,43 @@
     <div>
       <UniversalTitle :Title="'干预记录'"></UniversalTitle>
       <div class="_timeline">
-        <el-timeline>
-          <el-timeline-item
-            v-for="(item, index) in 3"
-            :key="index"
-            :timestamp="item.createTime"
-          >
+        <el-timeline :reverse="true" style="margin-left: 15%">
+          <el-timeline-item v-for="(item, index) in interveneList" :key="index">
+            <div class="leftStyle">
+              <div>{{ visitorName }}</div>
+              <div style="margin-top: 10px">{{ item.createTime }}</div>
+            </div>
             <div>
               <el-form class="_everyForm" label-position="left">
                 <el-form-item label="干预方式 :">
-                  {{ item.userName }}
+                  <div v-if="item.interveneWay == '0'">个体干预</div>
+                  <div v-if="item.interveneWay == '1'">团体干预</div>
                 </el-form-item>
                 <el-form-item label="干预人 :">
-                  {{ item.handleTypeVal }}
+                  {{ item.userName }}
                 </el-form-item>
-                <el-form-item label="预警情况 :">
-                  <div v-for="(p, index) in 3">
-                    <div v-if="p.value == item.handleSource">
-                      {{ p.label }}
-                    </div>
-                  </div>
+                <el-form-item label="干预状态 :">
+                  <div v-if="item.interveneType == '0'">未处理</div>
+                  <div v-if="item.interveneType == '1'">干预中</div>
+                  <div v-if="item.interveneType == '2'">已解除</div>
                 </el-form-item>
                 <el-form-item label="附件 :">
-                  <div v-if="item.handleStatus == 1">是</div>
+                  <div v-if="item.enclosureName !== ''">
+                    <el-button
+                      type="primary"
+                      link
+                      @click="downLoadFun(item.enclosure)"
+                      :loading="loading"
+                    >
+                      {{ item.enclosureName }}
+                    </el-button>
+                  </div>
                   <div v-else>否</div>
                 </el-form-item>
               </el-form>
             </div>
-            <div>干预记录 :{{ item.handleText }}</div>
-            <div style="margin-top: 10px">总结/原因 :{{ item.handleText }}</div>
+            <div>干预记录 :{{ item.interveneContent }}</div>
+            <div style="margin-top: 10px">总结/原因 :{{ item.rason }}</div>
           </el-timeline-item>
         </el-timeline>
       </div>
@@ -44,32 +52,56 @@
 </template>
 
 <script>
-import {
-  setStorage,
-  getStorage,
-  getMenuStatus,
-  removeStorage,
-} from "@/utils/auth";
-import { getData } from "@/api/dictionaryTable";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
+import { getConsultantInterveneList } from "@/api/system/orgWarning";
 export default {
   data() {
-    return {};
+    return {
+      interveneList: [],
+      loading: false,
+      visitorName: "",
+    };
   },
 
   components: {
     UniversalTitle,
   },
+
   methods: {
     back() {
-      //   let status = "2";
-      //   setStorage("menuStatus", status);
-      this.$router.go(-1);
+      if (this.$route.query.tab) {
+        this.$router.push({
+          path: "earlyWarning",
+          query: {
+            tab: this.$route.query.tab,
+          },
+        });
+      } else {
+        this.$router.go(-1);
+      }
+    },
+
+    getList() {
+      let data = {
+        taskId: this.$route.query.taskId,
+        visId: this.$route.query.visId,
+        tenantName: this.$route.query.tenantName,
+      };
+      getConsultantInterveneList(data).then((res) => {
+        this.interveneList = res.rows;
+        // this.total = res.total
+      });
+    },
+
+    downLoadFun(url) {
+      this.loading = true;
+      window.open(url, "_self");
+      this.loading = false;
     },
   },
 
   mounted() {
-    // this.detailType = this.$route.query.detailType;
+    (this.visitorName = this.$route.query.visitorName), this.getList();
   },
 };
 </script>
@@ -86,6 +118,12 @@ export default {
 
 :deep(.el-drawer) {
   height: 100% !important;
+}
+.leftStyle {
+  position: absolute;
+  left: -200px;
+  top: 1px;
+  /* font-size: 12px; */
 }
 
 ._everyForm {

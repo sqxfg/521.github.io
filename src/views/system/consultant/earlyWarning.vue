@@ -3,7 +3,7 @@
     <div>
       <el-tabs v-model="activeName" @tab-change="tabshandleClick">
         <el-tab-pane label="转介人员" name="1">
-          <referralPeople></referralPeople>
+          <referralPeople @tab="tab"></referralPeople>
         </el-tab-pane>
         <el-tab-pane label="测评预警" name="2">
           <evaluationWarning></evaluationWarning>
@@ -39,6 +39,12 @@ export default {
   },
 
   methods: {
+    tab(val) {
+      if (val) {
+        console.log(val, "父");
+        this.activeName = val;
+      }
+    },
     search() {
       this.getList();
     },
