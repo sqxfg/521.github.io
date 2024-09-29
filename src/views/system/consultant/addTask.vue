@@ -62,8 +62,9 @@
 		validateSelectRegular
 	} from "@/utils/reg.js"
   import {
-		getTenantName
-	} from '@/utils/auth'
+    getStorage,
+    getTenantName
+  } from '@/utils/auth'
   import selectVisitor from "./components/selectVisitor.vue"
 	import customTemplate from "./components/customTemplate.vue"
   import {
@@ -205,6 +206,9 @@
           orgId: localStorage.getItem("orgId"),
           userType: '02',
           tenantName: 'master'
+        }
+        if ("02" === getStorage("userType")) {
+          data.userId = getStorage("userId");
         }
         getContactName(data).then(res => {
           this.contactNameList = res.rows

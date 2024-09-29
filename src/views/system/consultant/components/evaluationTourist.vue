@@ -176,6 +176,9 @@ export default {
       this.queryParams.visType = "18";
       this.queryParams.taskStatus = "2";
       this.queryParams.iswarning = "1";
+      if ("02" === getStorage("userType")) {
+        this.queryParams.consultantId = getStorage("userId");
+      }
       getConsultantTaskList(this.queryParams).then((res) => {
         this.tableData = res.rows;
         this.total = res.total;

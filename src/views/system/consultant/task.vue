@@ -149,6 +149,9 @@ export default {
     },
     getList() {
       this.loading = true
+      if ("02" === getStorage("userType")) {
+        this.queryParams.consultantId = getStorage("userId");
+      }
       getConsultantTaskList(this.queryParams).then(res => {
         this.tableData = res.rows
         this.total = res.total
