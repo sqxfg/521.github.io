@@ -173,12 +173,10 @@ export default {
       let ids=[]
       if(this.tableCheckedVal){
         this.tableCheckedVal.forEach(item=>{
-          console.log(item)
           personList.push(item.split("&")[2]);
           ids.push(item.split("&")[0] + "&" +  item.split("&")[1])
         })
       }
-      console.log(ids)
       this.dataJson=ids
       this.personList=personList
 

@@ -24,7 +24,7 @@
       </el-form>
       <el-row :gutter="10" class="mb8" style="margin-bottom: 20px">
         <el-col :span="1.5">
-          <el-button class="_btn" type="primary" plain>
+          <el-button class="_btn" type="primary" plain @click="exportWarningName()">
             导出预警名单
           </el-button>
         </el-col>
@@ -223,6 +223,26 @@ export default {
       );
       this.single = selection.length !== 1;
       this.multiple = !selection.length;
+    },
+
+    exportWarningName() {
+      let d = new Date();
+      let str = "";
+      str += d.getFullYear() + "-"; //获取当前年份
+      str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+      str += d.getDate() + " ";
+      if ("02" === getStorage("userType")) {
+        this.queryParams.consultantId = getStorage("userId");
+      }
+      this.download(
+          "/testtask/consultantTask/export",
+          {
+            ...this.queryParams,
+          },
+          `预警名单${str}.xlsx`
+      ).then((res) => {
+        this.$refs.TABLE.clearSelection();
+      });
     },
   },
   mounted() {
