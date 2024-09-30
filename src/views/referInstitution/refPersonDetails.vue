@@ -331,10 +331,10 @@ margin: 30px 0 0 30px;
     }
     .everyIntervene{
         margin: 18px 25px;
-        padding:25px 22px 10px ;
+        padding:25px 22px 25px ;
         width: 97%;
         color:#666666;
-        height: 20vh;
+  
         background: #F8F9FD;
         border: 1px solid#D7D7D7;
   
