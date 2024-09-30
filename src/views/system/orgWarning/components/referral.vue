@@ -26,7 +26,7 @@
 
 
 			<el-radio-group v-model="formVal.radioVal" class="_radio_group">
-				<div v-for="(item,index) in refeList" :key="item.mindOrgId">
+				<div v-for="(item,index) in refeList"  class="everyGroup" :key="item.mindOrgId">
 				
 					<el-radio :label="item.mindOrgId" >
 					{{ item.mindOrgName }}
@@ -215,5 +215,11 @@
 	._title {
 		color: #000;
 		font-weight: bolder;
+	}
+	:deep(.el-radio-group){
+		display: block;
+	}
+	.everyGroup{
+		margin: 10px 0;
 	}
 </style>

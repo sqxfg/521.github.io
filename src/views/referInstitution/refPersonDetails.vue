@@ -309,7 +309,6 @@ border: 1px solid #E3E3E3;
     height: auto;
     border: 1px  solid #E3E3E3;
     margin:3vh 0 2vh 1vw;
-    padding-bottom:5vh;
     .cenTit{
         height: 65px;
 background: #EBF4FF;

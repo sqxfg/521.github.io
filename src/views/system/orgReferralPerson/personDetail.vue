@@ -200,7 +200,7 @@ const getNation=(i)=>{
 // &templateId=cc0c3638d2a94c6ab8951135f6e736c1
 const  handlelook=(row)=>{
     proxy.$router.push({
-      path:"/referInstitution/report",
+      path:"/testTask/individualReport",
       query:{
         taskId:row.taskId,
         visitorId:row.visitorId,
@@ -309,7 +309,6 @@ border: 1px solid #E3E3E3;
     height: auto;
     border: 1px  solid #E3E3E3;
     margin:3vh 0 2vh 1vw;
-    padding-bottom:5vh;
     .cenTit{
         height: 65px;
 background: #EBF4FF;

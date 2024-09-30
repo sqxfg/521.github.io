@@ -9,9 +9,9 @@
         :inline="true"
         label-width="80px"
       >
-        <el-form-item label="单位名称" prop="orgName">
+        <el-form-item label="单位名称" prop="clientOrgName">
           <el-input
-            v-model="queryParams.orgName"
+            v-model="queryParams.clientOrgName"
             placeholder="请输入单位名称"
             clearable
             style="width: 240px"
@@ -170,7 +170,7 @@ import { onMounted,reactive } from "vue";
     queryParams: {
       pageNum: 1,
       pageSize: 10,
-      orgName:null,
+      clientOrgName:null,
 
     },
     rules: {
@@ -217,7 +217,7 @@ import { onMounted,reactive } from "vue";
     queryParams.value={
       pageNum: 1,
       pageSize: 10,
-      orgName:null,
+      clientOrgName:null,
     }
     handleQuery();
   }
