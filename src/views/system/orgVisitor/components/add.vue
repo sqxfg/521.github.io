@@ -63,7 +63,7 @@
           v-model="formVal.nickName"
           placeholder="请输入人员账号"
           class="_input"
-          maxlength="50"
+          maxlength="20"
           :readonly="isRead"
         />
       </el-form-item>
