@@ -27,13 +27,13 @@
 			<el-form-item prop="releaseTime" label="更新时间 : ">
 				<div style="width: 250px;">
 					<el-date-picker v-model="formVal.releaseTime" type="datetime" placeholder="请选择更新时间" align="right"
-						class="_inputWidth" value-format="YYYY-MM-DD HH:mm:ss"  :default-time="defaultTime">
+						class="_inputWidth" value-format="YYYY-MM-DD HH:mm:ss" :default-time="defaultTime">
 					</el-date-picker>
 				</div>
 			</el-form-item>
 			<el-form-item prop="namePrefix" label="apk文件 : ">
 				<el-upload :action="uploadUrl" accept=".apk" :before-upload="handleUploadImgBefore"
-					class="avatar-uploader" :headers="headers" :limit="3" :on-success="handleUploadSuccess"
+					class="avatar-uploader" :headers="headers" :limit="1" :on-success="handleUploadSuccess"
 					:on-exceed="on_exceed" :on-remove="handleRemove" :file-list="fileList">
 					<el-button size="default">点击上传</el-button>
 
@@ -95,7 +95,7 @@
 					content: "",
 					note: "",
 				},
-				defaultTime : new Date(),
+				defaultTime: new Date(),
 				rules: {
 					softwareBrand: [{
 						required: true,
@@ -138,7 +138,7 @@
 			}
 		},
 		props: ["showAddApk", ],
-		components:{
+		components: {
 			Editor
 		},
 		methods: {
@@ -162,6 +162,9 @@
 				this.beforeClose()
 			},
 			handleRemove(file, fileList) {
+				this.formVal.version = ""
+				this.formVal.apkVersion = ""
+				this.formVal.apkUrl = ""
 				this.fileList = fileList
 			},
 
@@ -188,6 +191,9 @@
 
 			open() {
 				this.getList()
+				this.$refs['formVal'].resetFields();
+				this.fileList=[]
+				console.log(this.fileList,"this.fileList");
 			},
 
 

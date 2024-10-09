@@ -181,12 +181,10 @@
               </div>
               <div class="factorText">
                 <div class="margin_t_10 fontStyle">因子分析 :</div>
-                <div>
-                  {{ p.analysis }}
+                <div v-html="p.analysis">
                 </div>
                 <div class="margin_t_10 fontStyle">指导建议 :</div>
-                <div>
-                  {{ p.proposal }}
+                <div v-html="p.proposal">
                 </div>
               </div>
             </div>
