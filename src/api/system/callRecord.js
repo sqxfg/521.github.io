@@ -212,3 +212,14 @@ export function setGuidance(data) {
         data: data
     })
 }
+
+// 心里机构首页
+export function getMindStatistic() {
+    return request({
+        url: '/system/cooperativeDept/getMindStatistic',
+        method: 'get',
+
+    })
+}
+
+

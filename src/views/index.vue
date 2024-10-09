@@ -181,7 +181,7 @@ import img7 from "@/assets/images/bgImage/img7.png";
 import img8 from "@/assets/images/bgImage/img8.png";
 import img9 from "@/assets/images/bgImage/img9.png";
 import img10 from "@/assets/images/bgImage/img10.png";
-import { bindingDirective, setGuidance } from "@/api/system/callRecord";
+import { bindingDirective, setGuidance,getMindStatistic } from "@/api/system/callRecord";
 import useUserStore from "@/store/modules/user";
 import usePermissionStore from "@/store/modules/permission";
 import { setStorage, getStorage } from "@/utils/auth";
@@ -294,6 +294,18 @@ export default {
     }
   },
   methods: {
+    getData(){
+      getMindStatistic().then(res=>{
+        if(res.data){
+          this.countlist[0].num = res.data.orgNum;
+        this.countlist[1].num = res.data.waitNum;
+        this.countlist[2].num = res.data.referralNum;
+        this.countlist[3].num = res.data.unprocessedNum;
+        this.countlist[4].num = res.data.processingNum;
+        this.countlist[5].num = res.data.relieveNum;
+        }
+      })
+    },
     getList() {
       if (this.orgNature !== '5') {
         let data = {
@@ -309,10 +321,7 @@ export default {
         this.rightNum = getStorage("userCount");
         this.leftNum = getStorage("visitorCount");
       } else {
-        // 获取心理机构的人数统计
-        this.countlist[0].num = 2;
-        this.countlist[1].num = 2;
-        this.countlist[2].num = 2;
+        this.getData()
       }
     },
     toRouter(index) {
