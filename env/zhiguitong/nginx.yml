@@ -62,8 +62,8 @@ metadata:
     nginx.ingress.kubernetes.io/proxy-send-timeout: "600"
     nginx.ingress.kubernetes.io/proxy-body-size: "400m"
     nginx.ingress.kubernetes.io/server-snippet: |
-      if ($host = "www.bbt525.cn") {
-        rewrite ^/(.*)$ https://bbt525.cn/$1 permanent;
+      if ($host = "www.zhiguitong.bbt525.cn") {
+        rewrite ^/(.*)$ https://zhiguitong.bbt525.cn/$1 permanent;
       }
 spec:
   ingressClassName: nginx
@@ -73,7 +73,7 @@ spec:
         - www.bbt525.cn
       secretName: tls-https
   rules:
-    - host: bbt525.cn
+    - host: zhiguitong.bbt525.cn
       http:
         paths:
           - pathType: Prefix
@@ -83,7 +83,7 @@ spec:
                 name: nginx
                 port:
                   number: 80
-    - host: www.bbt525.cn
+    - host: www.zhiguitong.bbt525.cn
       http:
         paths:
           - pathType: Prefix
