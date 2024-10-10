@@ -155,13 +155,13 @@
           </div>
         </div>
         <div class="top-title" style="color: black; margin-top: 20px">
-          转介人数统计
+          快捷操作
         </div>
         <div class="module-box">
-          <div class="module-item" v-for="(item, index) in modulelist">
+          <div class="module-item" v-for="(item, index) in modulelist"  :key="item.title">
             <div class="m-title">{{ item.title }}</div>
             <img :src="item.image" style="width: 120px; height: 120px" alt="" />
-            <div class="btn" @click="toRouterOrg(index)">立即查看</div>
+            <div class="btn" @click="toRouterOrg(index)"   :class="[index==3?'zdy':'']">{{item.btn}}</div>
           </div>
         </div>
       </div>
@@ -199,21 +199,25 @@ export default {
           title: "转介列表",
           image: img7,
           router: "referInstitution/referInstitution",
+          btn:'立即查看'
         },
         {
           title: "创建测评",
           image: img8,
           router: "referInstitution/addConsultantTask",
+          btn:'创建测评'
         },
         {
           title: "预警处理",
           image: img9,
           router: "referInstitution/earlyWarning",
+          btn:'立即处理'
         },
         {
           title: "敬请期待",
           image: img10,
           router: "",
+          btn:'敬请期待'
         },
       ],
       countlist: [
@@ -633,6 +637,10 @@ export default {
             background: #ffffff;
             border-radius: 17px 17px 17px 17px;
             border: 1px solid #3794fe;
+          }
+          .zdy{
+            color: #999999;
+            border: 1px solid #999999;
           }
         }
       }

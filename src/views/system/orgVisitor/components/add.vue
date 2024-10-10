@@ -275,7 +275,9 @@ export default {
   components: {
     UniversalTitle,
   },
+  
   methods: {
+
     changeStr(e) {
       let data = {};
       data.strId = e.join(",");
@@ -416,7 +418,10 @@ export default {
       this.isShow = val;
     },
   },
+  
   mounted() {
+   
+ 
     this.specification = getStorage("specification");
     if (this.specification == "2") {
       this.rules.phonenumber = [

@@ -77,14 +77,21 @@ export function validateDimension(rule, value, callback) {
 
 //身份证
 export function validateIdNumber(rule, value, callback) {
-	let reg = /^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/
+	let reg = /^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/;
+	let regex = /^[HMTP]\d{8}$/;
 	if (rule.required) {
-		if (!reg.test(value)) {
+		if (reg.test(value)||regex.test(value)) {
+
+			
+		}else{
 			callback(new Error('请输入规范的身份证号'));
 		}
 	} else {
 		if (value) {
-			if (!reg.test(value)) {
+			if (reg.test(value)||regex.test(value)) {
+
+			
+			}else{
 				callback(new Error('请输入规范的身份证号'));
 			}
 		}
