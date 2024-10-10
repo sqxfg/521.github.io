@@ -20,7 +20,7 @@ spec:
       terminationGracePeriodSeconds: 15
       containers:
         - name: nginx
-          image: registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/nginx:pro-<BUILD_TAG>
+          image: registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/zhiguitong:nginx--<BUILD_TAG>
           imagePullPolicy: Always
           livenessProbe:
             httpGet:
