@@ -227,13 +227,14 @@ export default {
       this.isOne = type;
     },
     lookReport() {
+      let query=this.$route.query
       this.$router.push({
         path: "individualReport",
         query: {
-          taskId: this.taskObj.taskId,
-          visitorId: this.taskObj.visId,
-          scaleId: "",
-          templateId: this.$route.query.templateId,
+           status: query.status,
+          visitorId: query.visId,
+          scaleId: query.scaleId,
+          id: query.id,
         },
       });
     },

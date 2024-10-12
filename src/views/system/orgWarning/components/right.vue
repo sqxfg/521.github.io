@@ -251,7 +251,13 @@ export default {
       // type 0 预警处理 1查看记录
       this.$router.push({
         path: "warningProcessing",
+        // status: status,
+        //   visitorId: row.visId,
+        //   scaleId: row.scaleId,
+        //   id: row.sourceId,
         query: {
+          scaleId: row.scaleId,
+          id: row.sourceId,
           type: "0",
           status: status,
           interveneStatus: row.interveneStatus,
