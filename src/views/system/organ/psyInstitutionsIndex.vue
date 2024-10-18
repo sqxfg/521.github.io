@@ -274,15 +274,21 @@ const getDetail=()=>{
     getBindingOrgInfo(orgId).then(res=>{
       data.info = res.data
       data.info.orgNature='心理机构'
-data.info.status==0?'待审核':data.info.status==1?'未开始':data.info.status==2?'服务中':data.info.status==3?'已到期':data.info.status==4?'已终止':data.info.status==5?'已驳回':''
+
+      data.info.status=data.info.status==0?'待审核':data.info.status==1?'未开始':data.info.status==2?'服务中':data.info.status==3?'已到期':data.info.status==4?'已终止':data.info.status==5?'已驳回':''
 
     })
   }else{
     if(orgId){
     data.show=true
 		getMindOrgInfos(orgId).then(res => {
-			data.info = res.data
-      data.info.orgNature='心理机构'
+      data.info = res.data
+      let hide = proxy.$route.query.hide=='1'?'1':'0'
+      if (hide=='1') {
+        data.info.linkMobile='************'
+      }
+      data.info.status=data.info.status==0?'待审核':data.info.status==1?'未开始':data.info.status==2?'服务中':data.info.status==3?'已到期':data.info.status==4?'已终止':data.info.status==5?'已驳回':''
+  data.info.orgNature='心理机构'
       console.log(data.info)
     })
   }else{

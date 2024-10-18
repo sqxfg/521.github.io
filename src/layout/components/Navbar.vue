@@ -368,6 +368,7 @@ function setLayout() {
   emits("setLayout");
 }
 const setBigScreen=()=>{
+  console.log(isSameDay(userStore.userDetail.createTime))
   if(isSameDay(userStore.userDetail.createTime)){
     ElMessage({
     message: '新创建账号请次日查看大屏数据分析',
@@ -382,7 +383,7 @@ const setBigScreen=()=>{
 }
 const isSameDay=(currentDate)=>{
 let time=new Date(currentDate)
-time.getFullYear() === new Date().getFullYear() &&
+return time.getFullYear() === new Date().getFullYear() &&
 time.getMonth() === new Date().getMonth() &&
 time.getDate() === new Date().getDate()
       }

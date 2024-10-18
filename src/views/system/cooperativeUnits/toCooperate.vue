@@ -7,9 +7,9 @@
         :inline="true"
         label-width="80px"
       >
-        <el-form-item label="单位名称" prop="orgName">
+        <el-form-item label="单位名称" prop="mindOrgName">
           <el-input
-            v-model="queryParams.orgName"
+            v-model="queryParams.mindOrgName"
             placeholder="请输入单位名称"
             clearable
             style="width: 240px"
@@ -38,8 +38,18 @@
      
         />  
          <el-table-column label="地址" prop="areaRegion" :show-overflow-tooltip="true"  />
-         <el-table-column label="联系人" prop="mindPerson" :show-overflow-tooltip="true" />
-         <el-table-column label="联系方式" prop="mindPhone" :show-overflow-tooltip="true"/>
+         <el-table-column label="联系人" prop="mindPerson" :show-overflow-tooltip="true">
+          <template #default="scope">
+          <span >***</span>
+          <!-- <span v-else>{{ scope.row.mindPerson }}</span> -->
+          </template>
+        </el-table-column>
+         <el-table-column label="联系方式" prop="mindPhone" :show-overflow-tooltip="true">
+          <template #default="scope">
+          <span >*****</span>
+          <!-- <span v-else>{{ scope.row.mindPhone }}</span> -->
+          </template>
+        </el-table-column>
 
         <el-table-column
           label="操作"
@@ -127,7 +137,7 @@ import {
     queryParams: {
       pageNum: 1,
       pageSize: 10,
-      orgName: undefined,
+      mindOrgName: undefined,
     },
     ruleForm:{
       appeal: "",
@@ -171,13 +181,13 @@ import {
   }
   /** 重置按钮操作 */
   function resetQuery() {
-    queryParams.value.orgName=''
+    queryParams.value.mindOrgName=''
     queryParams.value.pageNum = 1;
     handleQuery();
   }
 
   const  handleLookUnit=(row)=>{
-    proxy.$router.push('/orginfo/orginfo?orgId='+row.mindOrgId)
+    proxy.$router.push('/orginfo/orginfo?orgId='+row.mindOrgId+'&hide=1')
   }
   /** 更多操作 */
   function handleCommand(command, row) {

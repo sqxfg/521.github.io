@@ -245,6 +245,8 @@ export function validateTelNum(rule, value, callback) {
 			} else if (!reg.test(value)) {
 				callback(new Error('请输入规范的手机号'));
 			}
+		}else{
+			callback(new Error('手机号不能为空'));
 		}
 	} else {
 		if (value) {

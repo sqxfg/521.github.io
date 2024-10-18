@@ -9,9 +9,9 @@
         :inline="true"
         label-width="80px"
       >
-        <el-form-item label="单位名称" prop="roleName">
+        <el-form-item label="单位名称" prop="mindOrgName">
           <el-input
-            v-model="queryParams.roleName"
+            v-model="queryParams.mindOrgName"
             placeholder="请输入单位名称"
             clearable
             style="width: 240px"
@@ -60,8 +60,18 @@
         />  
          <el-table-column label="创建时间" prop="createTime" :show-overflow-tooltip="true"  />
          <el-table-column label="合作期限" prop="termCooperation" :show-overflow-tooltip="true"  /> 
-         <el-table-column label="联系人" prop="mindPerson" :show-overflow-tooltip="true" />
-         <el-table-column label="联系方式" prop="mindPhone" :show-overflow-tooltip="true"/>
+         <el-table-column label="联系人" prop="mindPerson" :show-overflow-tooltip="true">
+          <template #default="scope">
+          <span v-if="scope.row.mindPerson=='--'">***</span>
+          <span v-else>{{ scope.row.mindPerson }}</span>
+          </template>
+        </el-table-column>
+         <el-table-column label="联系方式" prop="mindPhone" :show-overflow-tooltip="true">
+          <template #default="scope">
+          <span v-if="scope.row.mindPhone=='--'">*****</span>
+          <span v-else>{{ scope.row.mindPhone }}</span>
+          </template>
+        </el-table-column>
          <el-table-column label="合作状态" prop="status"  >
                <template #default="scope">
                 <span v-if="scope.row.status=='0'">待审核</span>
@@ -95,7 +105,7 @@
         v-show="total > 0"
         :total="total"
         v-model:page="queryParams.pageNum"
-        v-model:limit="queryParams.pageSize"
+        v-model:limit="queryParams.mindOrgName"
         @pagination="getList"
       />
   
@@ -192,7 +202,7 @@
     queryParams: {
       pageNum: 1,
       pageSize: 10,
-      roleName: undefined,
+      mindOrgName: undefined,
       roleKey: undefined,
       status: undefined,
     },
@@ -242,6 +252,10 @@
   /** 重置按钮操作 */
   function resetQuery() {
     dateRange.value = [];
+    queryParams.value.pageNum = 1;
+    queryParams.value.pageSize = 10;
+    queryParams.value.mindOrgName = '';
+    
     proxy.resetForm("queryRef");
     handleQuery();
   }
