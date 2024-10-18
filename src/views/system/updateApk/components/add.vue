@@ -92,8 +92,8 @@
 					version: "",
 					apkVersion: "",
 					updateUser: "",
-					content: "",
-					note: "",
+					content: null,
+					note:null,
 				},
 				defaultTime: new Date(),
 				rules: {
@@ -192,14 +192,19 @@
 			open() {
 				this.getList()
 				this.$refs['formVal'].resetFields();
-				this.fileList=[]
-				console.log(this.fileList,"this.fileList");
+				this.fileList = []
+
+
+
+				console.log(this.fileList, this.formVal.content, "this.fileList");
 			},
 
 
 
 			beforeClose() {
+				this.$refs['formVal'].resetFields();
 				this.$parent.showAddApk = false
+				
 			},
 
 

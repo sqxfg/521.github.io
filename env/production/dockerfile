@@ -24,3 +24,4 @@ WORKDIR /home/daotu/projects/daotu-ui/
 COPY ./nginx.conf /etc/nginx/nginx.conf
 
 
+
