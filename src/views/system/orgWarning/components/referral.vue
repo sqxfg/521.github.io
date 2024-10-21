@@ -157,7 +157,10 @@
 					if (this.type == 0) {
 						this.$refs.formVal.resetFields();
 					}
+					this.$parent.selecteds=[]
+					this.$parent.clearSelection()
 					this.$parent.rightDrawer = false
+		
 				})
 
 			},

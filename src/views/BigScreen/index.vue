@@ -273,12 +273,7 @@ const data = reactive({
   warningList: {},
   assessActList: {},
   detachmentList: [
-    {
-      deptName: "名称",
-      peopleTotal: "50",
-      peopleWarning: "10",
-      peopleWarningRate: "20%",
-    },
+
   ],
 });
 

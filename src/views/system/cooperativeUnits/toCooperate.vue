@@ -1,5 +1,8 @@
 <template>
     <div class="app-container">
+      <div  class="backBtn">
+        <el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
+      </div>
       <el-form
         :model="queryParams"
         ref="queryRef"
@@ -174,6 +177,13 @@ import {
     );
   }
 
+  const back=()=>{
+    proxy.$router.push(
+  {
+    path:'/orginfo/ativeUnits'
+  }
+    )
+  }
   /** 搜索按钮操作 */
   function handleQuery() {
     queryParams.value.pageNum = 1;
@@ -266,6 +276,9 @@ import {
 .dialog-footer{
     width: 100%;
     text-align: right
+}
+.backBtn{
+  margin: 0 0  1vh   0.75vw;
 }
   </style>
   

@@ -245,12 +245,14 @@ const submit=(type)=>{
     status:type?type:data.shType,
 
   }
+  
  if(data.shType!='1'&&data.shType!='3'){
   if(data.list.time){
     formList.endTime=data.list.time
   }else{
     if(type!=4){
       proxy.$modal.msgError("请选择合作期限")
+      return
     }
     
   }
