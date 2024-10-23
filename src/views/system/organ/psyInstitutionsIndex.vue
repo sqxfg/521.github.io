@@ -47,6 +47,25 @@ size="large"
            
         />
       </el-form-item></el-col>
+      <el-col :span="12">      <el-form-item  label="联系人："   prop="linkMan">
+        <el-input
+          v-model="data.info.linkMan"
+           placeholder="请输入联系人"
+          :disabled="data.disabled"
+          size="large"
+           
+        />
+      </el-form-item></el-col>
+
+</el-row>
+<el-row :gutter="24">
+<el-col :span="12">      <el-form-item  label="单位性质：">
+        <el-input
+        v-model="data.info.orgNature"
+  disabled
+size="large"
+        />
+      </el-form-item></el-col>
       <el-col :span="12">      <el-form-item  label="联系电话："   prop="linkMobile">
         <el-input
         onkeyup="value=value.replace(/[^\d]/g,'')"
@@ -57,13 +76,15 @@ size="large"
            
         />
       </el-form-item></el-col>
-</el-row>
-<el-row :gutter="24">
-<el-col :span="12">      <el-form-item  label="单位性质：">
+
+</el-row><el-row :gutter="24">
+<el-col :span="12">      <el-form-item  label="单位地址：" prop="areaRegion">
         <el-input
-        v-model="data.info.orgNature"
-  disabled
+          v-model="data.info.areaRegion"
+          disabled
 size="large"
+          @keyup.enter="handleQuery"
+           
         />
       </el-form-item></el-col>
       <el-col :span="12">      <el-form-item  label="邮箱：" prop="email">
@@ -76,11 +97,13 @@ size="large"
            
         />
       </el-form-item></el-col>
+
 </el-row><el-row :gutter="24">
-<el-col :span="12">      <el-form-item  label="单位地址：" prop="areaRegion">
+<el-col :span="12">      <el-form-item  label="详细地址：" prop="areaAddress">
         <el-input
-          v-model="data.info.areaRegion"
-          disabled
+          v-model="data.info.areaAddress"
+           placeholder="请输入详细地址"
+           disabled
 size="large"
           @keyup.enter="handleQuery"
            
@@ -96,14 +119,14 @@ size="large"
            
         />
       </el-form-item></el-col>
-</el-row><el-row :gutter="24">
-<el-col :span="12">      <el-form-item  label="详细地址：" prop="areaAddress">
+
+</el-row>
+<el-row :gutter="24" v-if="data.type==1">  
+  <el-col :span="12">      <el-form-item  label="合作状态：" >
         <el-input
-          v-model="data.info.areaAddress"
-           placeholder="请输入详细地址"
+          v-model="data.info.status"
            disabled
 size="large"
-          @keyup.enter="handleQuery"
            
         />
       </el-form-item></el-col>
@@ -114,16 +137,6 @@ size="large"
            disabled
 size="large"
          
-           
-        />
-      </el-form-item></el-col>
-</el-row>
-<el-row :gutter="24" v-if="data.type==1">  
-  <el-col :span="12">      <el-form-item  label="合作状态：" >
-        <el-input
-          v-model="data.info.status"
-           disabled
-size="large"
            
         />
       </el-form-item></el-col>
@@ -171,6 +184,11 @@ const {proxy} =getCurrentInstance()
     info:{},
     callingCard:new URL("@/assets/bigScreen/mapImage.png", import.meta.url).href,
     rules:{
+      linkMan: [{
+			required: true,
+			message: "联系人不能为空",
+			trigger: "blur"
+		}],
       linkMobile: [{
 			required: true,
 			message: "联系电话不能为空",
@@ -249,7 +267,8 @@ const cancel=()=>{
     introduce:data.info.introduce,
     website:data.info.website,
     email:data.info.email,
-    linkMobile:data.info.linkMobile
+    linkMobile:data.info.linkMobile,
+    linkMan:data.info.linkMan
  }
       updateMindOrg(list).then(res=>{
         if(res.data){
@@ -283,10 +302,6 @@ const getDetail=()=>{
     data.show=true
 		getMindOrgInfos(orgId).then(res => {
       data.info = res.data
-      let hide = proxy.$route.query.hide=='1'?'1':'0'
-      if (hide=='1') {
-        data.info.linkMobile='************'
-      }
       data.info.status=data.info.status==0?'待审核':data.info.status==1?'未开始':data.info.status==2?'服务中':data.info.status==3?'已到期':data.info.status==4?'已终止':data.info.status==5?'已驳回':''
   data.info.orgNature='心理机构'
       console.log(data.info)

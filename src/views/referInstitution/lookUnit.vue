@@ -6,7 +6,7 @@
         <div class="title">机构信息</div>
       </div>
       <div class="right">
-        <el-button type="primary"  @click="handleUpdate(data.list,'2')" v-if="data.list.status=='0'||data.list.status=='2'||data.list.status=='3'">续约</el-button>
+        <el-button type="primary"  @click="handleUpdate(data.list,'2')" v-if="data.list.status=='1'||data.list.status=='2'||data.list.status=='3'">续约</el-button>
         <el-button type="danger"  @click="handleUpdate(data.list,'1')" v-if="data.list.status=='2'">终止</el-button>
       </div>
 
