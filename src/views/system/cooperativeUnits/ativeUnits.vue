@@ -62,14 +62,13 @@
          <el-table-column label="合作期限" prop="termCooperation" :show-overflow-tooltip="true"  /> 
          <el-table-column label="联系人" prop="mindPerson" :show-overflow-tooltip="true">
           <template #default="scope">
-          <span v-if="scope.row.mindPerson=='--'">***</span>
-          <span v-else>{{ scope.row.mindPerson }}</span>
+          <span >{{ scope.row.mindPerson }}</span>
           </template>
         </el-table-column>
          <el-table-column label="联系方式" prop="mindPhone" :show-overflow-tooltip="true">
           <template #default="scope">
-          <span v-if="scope.row.mindPhone=='--'">*****</span>
-          <span v-else>{{ scope.row.mindPhone }}</span>
+  
+          <span >{{ scope.row.mindPhone }}</span>
           </template>
         </el-table-column>
          <el-table-column label="合作状态" prop="status"  >
