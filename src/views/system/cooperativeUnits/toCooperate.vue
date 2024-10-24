@@ -1,5 +1,8 @@
 <template>
     <div class="app-container">
+      <div  class="backBtn">
+        <el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
+      </div>
       <el-form
         :model="queryParams"
         ref="queryRef"
@@ -40,14 +43,13 @@
          <el-table-column label="地址" prop="areaRegion" :show-overflow-tooltip="true"  />
          <el-table-column label="联系人" prop="mindPerson" :show-overflow-tooltip="true">
           <template #default="scope">
-          <span >***</span>
-          <!-- <span v-else>{{ scope.row.mindPerson }}</span> -->
+          <span >{{ scope.row.mindPerson }}</span>
           </template>
         </el-table-column>
          <el-table-column label="联系方式" prop="mindPhone" :show-overflow-tooltip="true">
           <template #default="scope">
-          <span >*****</span>
-          <!-- <span v-else>{{ scope.row.mindPhone }}</span> -->
+   
+          <span >{{ scope.row.mindPhone }}</span>
           </template>
         </el-table-column>
 
@@ -174,6 +176,13 @@ import {
     );
   }
 
+  const back=()=>{
+    proxy.$router.push(
+  {
+    path:'/orginfo/ativeUnits'
+  }
+    )
+  }
   /** 搜索按钮操作 */
   function handleQuery() {
     queryParams.value.pageNum = 1;
@@ -266,6 +275,9 @@ import {
 .dialog-footer{
     width: 100%;
     text-align: right
+}
+.backBtn{
+  margin: 0 0  1vh   0.75vw;
 }
   </style>
   

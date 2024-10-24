@@ -45,6 +45,7 @@
         :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
         stripe
         @select="selectVal"
+        
         @select-all="getSelectAllVal"
         ref="TABLE"
       >
@@ -321,6 +322,9 @@ export default {
     warningRecord,
   },
   methods: {
+    clearSelection(){
+      this.$refs.TABLE.clearSelection();
+    },
     lookReport(row, index) {
       let scaleId = row.orgTaskReportList[index].scaleId;
       this.$router.push({
@@ -468,7 +472,7 @@ for (let i = 0; i <  this.selecteds.length; i++) {
 return
         }
 }
-this.rightDrawer = true;
+  this.rightDrawer = true;
       this.personId=idList
     
    

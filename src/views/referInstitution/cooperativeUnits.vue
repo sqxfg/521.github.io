@@ -92,10 +92,10 @@
           <template #default="scope">
             <el-button  type="primary"   text @click="handleLookUnit(scope.row)" >查看</el-button>
             <el-button  type="primary" v-if="scope.row.status=='0'"   text @click="handleUpdate(scope.row,'0')" >审核</el-button>
-            <el-button  type="primary"  v-if="scope.row.status=='2'"   text @click="handleUpdate(scope.row,'1')" >终止</el-button>
-            <el-button  type="primary"  v-if="scope.row.status=='3'||scope.row.status=='0'||scope.row.status=='2'"  text @click="handleUpdate(scope.row,'2')" >续约</el-button>
+            <el-button  type="primary"  v-if="scope.row.status=='2'||scope.row.status=='1'"   text @click="handleUpdate(scope.row,'1')" >终止</el-button>
+            <el-button  type="primary"  v-if="scope.row.status=='1'||scope.row.status=='2'||scope.row.status=='3'"  text @click="handleUpdate(scope.row,'2')" >续约</el-button>
 
-            <el-button  type="primary"   v-if="scope.row.status=='3'||scope.row.status=='4'" text @click="handleUpdate(scope.row,'3')" >恢复</el-button>
+            <el-button  type="primary"   v-if="scope.row.status=='4'" text @click="handleUpdate(scope.row,'3')" >恢复</el-button>
 
           </template>
         </el-table-column>
@@ -245,12 +245,14 @@ const submit=(type)=>{
     status:type?type:data.shType,
 
   }
+  
  if(data.shType!='1'&&data.shType!='3'){
   if(data.list.time){
     formList.endTime=data.list.time
   }else{
     if(type!=4){
       proxy.$modal.msgError("请选择合作期限")
+      return
     }
     
   }
