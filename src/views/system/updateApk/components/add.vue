@@ -143,6 +143,7 @@
 		},
 		methods: {
 			submitForm() {
+				console.log(this.formVal,"this.formVal");
 				this.$refs['formVal'].validate((val) => {
 					if (val) {
 						addApk(this.formVal).then(res => {

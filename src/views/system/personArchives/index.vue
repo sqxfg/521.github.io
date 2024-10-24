@@ -246,6 +246,7 @@
 			},
 			open() {
 				this.personList=[]
+				console.log(this.tableCheckedVal,"this.tableCheckedVal");
 				this.$refs['formVal'].resetFields();
 				if (this.tableCheckedVal && this.tableCheckedVal.length > 0) {
 					this.tableCheckedVal.forEach(item => {
@@ -290,21 +291,27 @@
 			},
 			// 导出
 			importArchives() {
+				let tableCheckedIds=[]
+				if(this.tableCheckedVal.length>0){
+					this.tableCheckedVal.forEach(item=>{
+						tableCheckedIds.push(item.split("&")[0])
+					})
+				}
 				let d = new Date()
 				let str = ""
 				str += d.getFullYear() + '-'; //获取当前年份
 				str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
 				str += d.getDate() + " ";
 				let data = {
-					visitorId: this.tableCheckedVal.join(","),
+					visitorIds: tableCheckedIds.join(","),
 					orgId: getStorage("orgId"),
-					userId: getStorage("userId"),
-					roleId: getStorage("roleId")
+					tenantName: getTenantName()
 				}
-				this.download("system/orgVisitor/export", {
+				this.download("testtask/template/exportPersonnelFile", {
 					...data
-				}, `人员列表${str}.xlsx`).then(res => {
+				}, `人员档案列表${str}.zip`).then(res => {
 					this.$refs.TABLE.clearSelection();
+					this.tableCheckedVal=[]
 				})
 			},
 			// 发送档案
@@ -367,6 +374,7 @@
 				if (val.length == 0) {
 					this.tableCheckedVal = []
 				} else {
+					this.tableCheckedVal = []
 					val.forEach(item => {
 						this.tableCheckedVal.push(item.visitorId + "&" + item.visitorName)
 					})
