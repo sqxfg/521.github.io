@@ -173,7 +173,9 @@ import {
         total.value = response.total;
         loading.value = false;
       }
-    );
+    ).catch(err=>{
+      loading.value = false;
+    })
   }
 
   const back=()=>{

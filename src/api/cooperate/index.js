@@ -26,11 +26,11 @@ export function saveBindingClient(data) {
 }
 
 // 心理机构绑定客户分页
-export function getBindingUnitList(data) {
+export function getBindingUnitList(params) {
 	return request({
 		url: '/system/cooperativeDept/getBindingUnitList',
-		method: 'post',
-		data
+		method: 'get',
+		params
 	})
 }
 // 根据id查详情
@@ -55,11 +55,11 @@ export function updateBindingUnit(data) {
 
 
 //客户查询所有心里机构
-export function getMindOrgList(data) {
+export function getMindOrgList(params) {
 	return request({
 		url: '/system/cooperativeDept/getMindOrgList',
-		method: 'post',
-		data
+		method: 'get',
+		params
 	})
 }
 //客户绑定心里机构
@@ -132,11 +132,11 @@ export function getCounselorOrg() {
 	})
   }
   //心里机构  分页查询转介后的人
-  export function getOrgReferralUserVoList(data) {
+  export function getOrgReferralUserVoList(params) {
 	return request({
 	  url: '/system/warningReferral/getOrgReferralUserVoList',
-	  method: 'post',
-	  data
+	  method: 'get',
+	  params
 	})
   }
 
@@ -184,11 +184,11 @@ export function getCounselorOrg() {
 			  }
 		  
 		    //客户端的转介分页
-			export function getReferralUserList(data) {
+			export function getReferralUserList(params) {
 				return request({
 					url: '/system/warningReferral/getReferralUserList',
-					method: 'post',
-					data
+					method: 'get',
+					params
 				
 				})
 			}

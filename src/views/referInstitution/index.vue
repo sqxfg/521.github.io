@@ -67,6 +67,7 @@
       <el-table
         v-loading="loading"
         :data="dataList"
+        ref="myTable"
         @selection-change="handleSelectionChange"
       >
              <el-table-column type="selection" width="55" align="center" />
@@ -234,6 +235,7 @@ import { onMounted } from "vue";
   ]);
   
   const data = reactive({
+    selection:{},
     person:{},
     personNum:0,
     consultantId:'',
@@ -271,6 +273,8 @@ orgId:orgId
         loading.value = false;
                 proxy.$modal.msgError("获取数据失败");
       }
+    }).catch(err=>{
+      loading.value = false;
     })
   }
   const handleReceive=(row)=>{
@@ -338,6 +342,8 @@ orgId:orgId
       }else{
         proxy.$modal.msgError("操作失败");
       }
+    }).catch(err=>{
+      
     })
   }
   /** 重置按钮操作 */
@@ -395,6 +401,9 @@ title.value = "一键接收";
   const cancel=()=>{
     open.value = false;
     data.consultantId=''
+    data.selection={} 
+    proxy.$refs.myTable.clearSelection()
+  ids.value=[]
   }
 
 onMounted(() => {
