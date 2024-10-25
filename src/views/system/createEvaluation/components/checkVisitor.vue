@@ -52,9 +52,9 @@
 </template>
 
 <script>
-import {
-  getOrgVisitorSimple,
-} from "@/api/system/orgVisitor";
+	import {
+		getOrgVisitorSimple,
+	} from "@/api/system/orgVisitor";
 	import {
 		getStructureVisitorList,
 	} from "@/api/system/orgTesttask";
@@ -248,9 +248,8 @@ import {
 
 			getList() {
 				this.queryParams.orgId = getStorage("orgId");
-				this.queryParams.userId = getStorage("userId");
-				this.queryParams.roleId = getStorage("roleId");
-        getOrgVisitorSimple(this.queryParams).then(res => {
+				this.queryParams.status = "0";
+				getOrgVisitorSimple(this.queryParams).then(res => {
 					this.tableData = res.rows
 				})
 			},
