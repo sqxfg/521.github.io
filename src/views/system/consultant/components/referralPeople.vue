@@ -15,6 +15,13 @@
             class="_input"
           />
         </el-form-item>
+        <el-form-item prop="interveneType">
+        <el-select placeholder="请选择干预状态" v-model="queryParams.interveneType">
+          <el-option label="未处理" value="0" />
+          <el-option label="干预中" value="1" />
+          <el-option label="已解除" value="2" />
+        </el-select>
+        </el-form-item>
         <el-form-item>
           <el-button type="primary" icon="Search" @click="search"
             >搜索</el-button
@@ -139,6 +146,7 @@ export default {
         pageNum: 1,
         pageSize: 10,
         searchValue: "",
+        interveneType:'',
         orgId: getStorage("orgId"),
       },
       total: 0, //列表条数
@@ -206,8 +214,12 @@ export default {
     },
     process(type, row) {
       // type 0个体1团体
+   
       if (type == "1" && this.tableCheckedVal.length < 1) {
         this.$message.error("请选择数据后再进行批量操作");
+        return false;
+      }else if(   this.selectionList.filter(el=>el.interveneType=='2').length>0){
+        this.$message.error("所选数据中包含已解除数据");
         return false;
       }
 
@@ -221,6 +233,7 @@ export default {
       this.tableCheckedVal = selection.map(
         (item) => item.taskId + "&" + item.visId + "&" + item.visName
       );
+      this.selectionList=selection
       this.single = selection.length !== 1;
       this.multiple = !selection.length;
     },

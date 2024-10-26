@@ -20,6 +20,13 @@
       @keyup.enter="handleQuery"
     />
   </el-form-item>
+ <el-form-item>
+  <el-select placeholder="请选择处理状态" v-model="queryParams.status">
+          <el-option label="未接收" value="0" />
+          <el-option label="已接收" value="1" />
+        </el-select>
+ </el-form-item>
+
   <el-form-item>
     <el-button type="primary" icon="Search" @click="handleQuery"
       >搜索</el-button
@@ -121,6 +128,7 @@ import { onMounted,reactive } from "vue";
       pageNum: 1,
       pageSize: 10,
       username:null,
+      status:'',
 
     },
   });
@@ -155,7 +163,8 @@ import { onMounted,reactive } from "vue";
     queryParams.value={
       pageNum: 1,
       pageSize: 10,
-      orgName:null,
+      username:null,
+      status:'',
     }
     handleQuery();
   }

@@ -464,9 +464,9 @@ export default {
 for (let i = 0; i <  this.selecteds.length; i++) {
   idList.visId.push(this.selecteds[i].visId)
         idList.taskId.push(this.selecteds[i].id)
-        if(this.selecteds[i].referStatus=='1'){
+        if(this.selecteds[i].referStatus=='1'||this.selecteds[i].interveneStatus=='2'){
           this.$message({
-            message: '所选人员中包含已转介人员,请重新选择',
+            message: '所选人员中包含已转介人员或已解除人员，请重新选择',
             type: 'error'
           });
 return
