@@ -97,10 +97,13 @@ const useUserStore = defineStore(
                         removeStorage("orgName")
                     }
                     let roleIds = []; //创建单位所传
-                    user.roles.forEach(item => {
+					let isAdmin=user.roles[0].roleType 
+                    user.roles.forEach((item,index)=> {
                         roleIds.push(item.roleId)
+						
                     })
                     setStorage("roleIds", roleIds)
+                    setStorage("isAdmin", isAdmin)
 
                     if (res.roles && res.roles.length > 0) { // 验证返回的roles是否是一个非空数组
 
