@@ -203,7 +203,7 @@ export default {
             this.formVal.dataJson=this.dataJson
           } else {
             this.formVal.visId = this.row.visId
-            this.formVal.taskId = this.row.taskId
+            this.formVal.taskId = this.row.templateId
             this.formVal.tenantName = this.row.tenantName;
           }
           this.formVal.warnType='0'

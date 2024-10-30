@@ -84,7 +84,7 @@
           <template #default="scope">
             <div
               class="border_t spanRowView"
-              v-for="item of scope.row.scaleInfoList"
+              v-for="item of scope.row.scaleInfoList"  :key="item.scaleId"
             >
               {{ item.scaleName }}
             </div>
@@ -98,7 +98,7 @@
           <template #default="scope">
             <div
               class="border_t spanRowView"
-              v-for="item of scope.row.scaleInfoList"
+              v-for="item of scope.row.scaleInfoList" :key="item.scaleId"
             >
               <div v-if="item.warnLevel == 1">
                 <el-icon color="#E6A23C" size="18">
@@ -122,7 +122,7 @@
           <template #default="scope">
             <div
               class="border_t spanRowView"
-              v-for="item of scope.row.scaleInfoList"
+              v-for="item of scope.row.scaleInfoList"  :key="item.scaleId"
             >
               <div v-if="item.warnLevel == 2">
                 <el-icon color="#eb6100" size="18">
@@ -146,7 +146,7 @@
           <template #default="scope">
             <div
               class="border_t spanRowView"
-              v-for="item of scope.row.scaleInfoList"
+              v-for="item of scope.row.scaleInfoList"  :key="item.scaleId"
             >
               <div v-if="item.warnLevel == 3">
                 <el-icon color="red" size="18">
@@ -175,7 +175,7 @@
               <!--           v-hasPermi="['system:report:individualReport']" -->
                 <div
                   class="border_t spanRowView"
-                  v-for="(item, index) of scope.row.scaleInfoList"
+                  v-for="(item, index) of scope.row.scaleInfoList"  :key="item.scaleId"
                 >
                   <el-button
                     size="small"
@@ -292,7 +292,7 @@ export default {
       this.$router.push({
         path: "interveneRecord",
         query: {
-          taskId: row.taskId,
+          taskId: row.templateId,
           visId: row.visId,
           tenantName: row.tenantName,
           visitorName: row.visName,
@@ -337,7 +337,7 @@ export default {
     // 多选框选中数据
     handleSelectionChange(selection) {
       this.tableCheckedVal = selection.map(
-        (item) => item.taskId + "&" + item.visId + "&" + item.visName
+        (item) => item.templateId + "&" + item.visId + "&" + item.visName
       );
       this.selectionList=selection
       this.single = selection.length !== 1;
