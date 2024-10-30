@@ -53,7 +53,7 @@
 	</tr>
     <tr>
       <th>接收时间</th>
-        <td>{{ data.list.receiveTime }}</td>
+        <td>{{ data.referralInfoList.receiveTime }}</td>
 		<th  class="blue ">指派人员</th>
     <td class="blue"> {{data.list.counselorName}}</td>
 	</tr>

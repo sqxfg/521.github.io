@@ -127,14 +127,16 @@ const data = reactive({
   list: {},
 });
   onMounted(() => {
-    let id=proxy.$route.query.id
-    console.log(id)
+
+getList()
+  })
+
+const getList=()=>{
+  let id=proxy.$route.query.id
     getBindingUnitInfo(id).then(res => {
 data.list=res.data
     })
-  })
-
-
+}
 
   const handleUpdate=(row,type)=>{
 data.shType=type
@@ -175,8 +177,8 @@ const submit=(type)=>{
   updateBindingUnit(formList).then(res=>{
 if(res.data){
   proxy.$modal.msgSuccess('操作成功')
-
   data.openSh=false
+  getList()
 }
 })
 

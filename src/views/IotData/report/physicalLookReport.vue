@@ -239,33 +239,12 @@
         >返回</el-button
       >
     </div>
-    <el-dialog
-      v-model="showDialog"
-      title="导出"
-      width="500"
-      @closed="dialogClosed()"
-    >
-      <span>请选择报告类型</span>
-      <div>
-        <el-radio-group v-model="reportTemplate">
-          <el-radio label="0">普通版</el-radio>
-          <el-radio label="1">简易版</el-radio>
-        </el-radio-group>
-      </div>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button @click="showDialog = false">取消</el-button>
-          <el-button type="primary" @click="exportsReport"> 确定 </el-button>
-        </div>
-      </template>
-    </el-dialog>
   </div>
 </template>
 
 <script setup>
 import html2canvas   from 'html2canvas'
 import * as echarts from 'echarts';
-import jsPDF from 'jspdf'
 import { ElMessage } from 'element-plus'
 import { onMounted, reactive, ref } from "vue";
 import { getPhysicalMentalHealthReport,getPesShuerteReport,reportPdfExport } from "@/api/lotData";
@@ -326,15 +305,12 @@ const	newimge=()=>{
                 const img=ref([histoyImage])
 				        downloadPDF(img)
               }).catch((e) => {})
-          
           },200);
 		})
     }
  
   
     const downloadPDF = async (base64Images) => {
-      		
-			
         console.log(123)
 		await	reportPdfExport({files:base64Images.value}).then(res=>{
       if(res.data.code==200&&res.code==200){

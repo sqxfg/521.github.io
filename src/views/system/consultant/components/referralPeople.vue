@@ -66,16 +66,9 @@
         />
         <el-table-column prop="visName" label="人员姓名" />
         <el-table-column prop="visType" label="人员类型" />
-        <el-table-column prop="scaleNames" label="量表" show-overflow-tooltip />
+
         <el-table-column prop="createTime" label="提交时间" show-overflow-tooltip />
-        <el-table-column prop="warnLevel" label="预警状态" width="120">
-          <template #default="scope">
-            <div v-if="scope.row.warnLevel == '0'">无预警</div>
-            <div v-if="scope.row.warnLevel == '1'">轻度</div>
-            <div v-if="scope.row.warnLevel == '2'">中度</div>
-            <div v-if="scope.row.warnLevel == '3'">重度</div>
-          </template>
-        </el-table-column>
+
         <el-table-column prop="interveneType" label="干预状态" width="120">
           <template #default="scope">
             <div v-if="scope.row.interveneType == '0'">未处理</div>
@@ -83,8 +76,118 @@
             <div v-if="scope.row.interveneType == '2'">已解除</div>
           </template>
         </el-table-column>
+        <el-table-column
+          prop="scaleName"
+          label="量表名称"
+          show-overflow-tooltip
+        >
+          <template #default="scope">
+            <div
+              class="border_t spanRowView"
+              v-for="item of scope.row.scaleInfoList"
+            >
+              {{ item.scaleName }}
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column
+          prop="warnStatus"
+          label="轻度预警"
+          show-overflow-tooltip
+        >
+          <template #default="scope">
+            <div
+              class="border_t spanRowView"
+              v-for="item of scope.row.scaleInfoList"
+            >
+              <div v-if="item.warnLevel == 1">
+                <el-icon color="#E6A23C" size="18">
+                  <WarningFilled />
+                </el-icon>
+              </div>
+              <div v-else></div>
+            </div>
+            <!-- <div
+              class="border_t spanRowView"
+              v-for="item of scope.row.scaleName.split(',').length -
+              scope.row.orgTaskReportList.length"
+            ></div> -->
+          </template>
+        </el-table-column>
+        <el-table-column
+          prop="warnStatus"
+          label="中度预警"
+          show-overflow-tooltip
+        >
+          <template #default="scope">
+            <div
+              class="border_t spanRowView"
+              v-for="item of scope.row.scaleInfoList"
+            >
+              <div v-if="item.warnLevel == 2">
+                <el-icon color="#eb6100" size="18">
+                  <WarningFilled />
+                </el-icon>
+              </div>
+              <div v-else></div>
+            </div>
+            <!-- <div
+              class="border_t spanRowView"
+              v-for="item of scope.row.scaleName.split(',').length -
+              scope.row.orgTaskReportList.length"
+            ></div> -->
+          </template>
+        </el-table-column>
+        <el-table-column
+          prop="warnStatus"
+          label="重度预警"
+          show-overflow-tooltip
+        >
+          <template #default="scope">
+            <div
+              class="border_t spanRowView"
+              v-for="item of scope.row.scaleInfoList"
+            >
+              <div v-if="item.warnLevel == 3">
+                <el-icon color="red" size="18">
+                  <WarningFilled />
+                </el-icon>
+              </div>
+              <div v-else></div>
+            </div>
+            <!-- <div
+              class="border_t spanRowView"
+              v-for="item of scope.row.scaleName.split(',').length -
+              scope.row.orgTaskReportList.length"
+            ></div> -->
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="260">
           <template #default="scope">
+            <div style="display: flex">
+            <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  margin-right: 12px;
+                "
+              >
+              <!--           v-hasPermi="['system:report:individualReport']" -->
+                <div
+                  class="border_t spanRowView"
+                  v-for="(item, index) of scope.row.scaleInfoList"
+                >
+                  <el-button
+                    size="small"
+                    type="primary"
+          
+                    link
+                    @click="lookReport(scope.row, index)"
+                  >
+                    查看报告
+                  </el-button>
+                </div>
+              </div>
             <el-button
               size="small"
               type="primary"
@@ -94,14 +197,14 @@
             >
               预警处理
             </el-button>
-            <el-button
+            <!-- <el-button
               size="small"
               type="primary"
               link
               @click="lookReport(scope.row, this.tab)"
             >
               查看报告
-            </el-button>
+            </el-button> -->
             <el-button
               size="small"
               type="primary"
@@ -110,6 +213,7 @@
             >
               查看干预记录
             </el-button>
+          </div>
           </template>
         </el-table-column>
       </el-table>
@@ -196,17 +300,18 @@ export default {
         },
       });
     },
-    lookReport(row, tab) {
+    lookReport(row, index) {
+      let scaleId = row.scaleInfoList[index].scaleId;
       this.$router.push({
-        path: "individualReport2",
+        path: "/referInstitution/report",
         query: {
           taskId: row.taskId,
           visitorId: row.visId,
+          scaleId:scaleId,
           templateId: row.templateId,
-          scaleIds: row.scaleId,
-          tab: tab,
         },
       });
+
     },
     reset() {
       this.$refs.queryForm.resetFields();
@@ -218,10 +323,11 @@ export default {
       if (type == "1" && this.tableCheckedVal.length < 1) {
         this.$message.error("请选择数据后再进行批量操作");
         return false;
-      }else if(   this.selectionList.filter(el=>el.interveneType=='2').length>0){
-        this.$message.error("所选数据中包含已解除数据");
-        return false;
       }
+      // else if(   this.selectionList.filter(el=>el.interveneType=='2').length>0){
+      //   this.$message.error("所选数据中包含已解除数据");
+      //   return false;
+      // }
 
       this.type = type;
       this.row = row;
@@ -266,4 +372,19 @@ export default {
   },
 };
 </script>
-<style scoped></style>
+<style scoped>
+
+
+.spanRowView {
+  width: 100%;
+  height: 40px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 7.5px 0;
+}
+
+.border_t {
+  border-bottom: 1px solid #ebeef5;
+}
+</style>

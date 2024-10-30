@@ -295,6 +295,7 @@ query:{
     scaleId:row.scaleId,
 visitorId:row.visId, //用户id
 id:row.testId, //报告id
+reportId:row.testId,
 }
 })
   

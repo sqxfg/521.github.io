@@ -199,13 +199,13 @@
 			</div>
 		</div>
 		<div class="_btns">
-			<!-- <el-button class="_btn" plain type="primary" @click="newimge()">导出</el-button> -->
+			<el-button class="_btn" plain type="primary" @click="getExport()">导出</el-button>
 			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
 		</div>
-		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
+		<el-dialog v-model="data.showDialog" title="导出" width="500" @closed="dialogClosed()">
 			<span>请选择报告类型</span>
 			<div>
-				<el-radio-group v-model="reportTemplate">
+				<el-radio-group v-model="data.reportTemplate">
 					<el-radio label="0">普通版</el-radio>
 					<el-radio label="1">简易版</el-radio>
 				</el-radio-group>
@@ -231,10 +231,11 @@
 	import html2canvas   from 'html2canvas'
 import { webSelfData,reportPdfExport } from '@/api/lotData';
 import { ElMessage } from 'element-plus'
-	import {
-		getStorage
-	} from '@/utils/auth'
 import { reactive,onMounted, getCurrentInstance } from 'vue';
+import {
+		getTenantName,
+		getStorage
+	} from "@/utils/auth";
 const {proxy } =getCurrentInstance()
 onMounted(() => {
              
@@ -301,6 +302,9 @@ onMounted(() => {
 					data.RecommendList = res.data.recommendList
 				})
 			}
+			const getExport=()=>{
+				data.showDialog=true
+			};
 			const	newimgeOne=()=>{
        return new Promise(resolve => {
           setTimeout(() =>{
@@ -514,74 +518,41 @@ if (p.factorData[0]) {
         
     })
 }
-		let image1=''
-		let image2=''
-		let image3=''
 
-        const pdList=()=>{
-            if(image1){
-                if(image2){ 
-					if(data.recommendLists.length>0||data.RecommendList.length>0){
-						if(image3){
-                            const img=ref([image1,image2,image3])
-                            downloadPDF(img)
-            
-                    }else{
-                            newimgeThree().then(res=>{
-                                image3=res  
-                                pdList() 
-                            })
-                        }
-					}else{
-						const img=ref([image1,image2])
-                            downloadPDF(img)
-            
-					}
-                
-                }else{
-                    newimgeTwo().then(result=>{
-			image2=result
-				console.log(result,'2')
-                pdList() 
 
-			}).catch((e) => {
-				console.log(e)
-			})
-                }
-            }else{
-                newimgeOne().then(res=>{
-			image1=res
-			console.log(res,'1')
-            pdList() 
-		}).catch((e) => {})
-            }
-        }
-		const downloadPDF = async (base64Images) => {
 
-		await	reportPdfExport({files:base64Images.value}).then(res=>{
-			if(res.data.code==200&&res.code==200){
-					ElMessage({
-    message: '导出成功',
-    type: 'success',
-  })
 
-					window.location.href = res.data.data
-				}else{
-					let msg=res.msg?res.msg:'导出失败'
-					ElMessage.error(msg)
-				}
-			
-			data.Loading=false
-		})
-    };
 			const exportsReport=()=> {
-				console.log(this.reportTemplate, "？？");
-			}
-			const goExports=()=>{
-				this.showDialog = true
-			}
+		debugger
+				let d = new Date();
+				let str = "";
+				str += d.getFullYear() + "-"; //获取当前年份
+				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+				str += d.getDate() + " ";
+				console.log(str,'222')
+				// exportType 0 全部 1简易 
+
+				let list = {
+					// taskId: this.taskId,
+					reportId:proxy.$route.query.reportId,
+					visitorId:proxy.$route.query.visitorId,
+					scaleId:proxy.$route.query.scaleId,
+					tenantName:getTenantName(),
+					exportType:data.reportTemplate
+				}
+				console.log(list,'222')
+				proxy.download(
+					"testtask/taskReport/exportSelf", {
+						...list
+					}, `${data.templates.visitorName}个体报告${str}.docx`
+				).then(res => {
+					dialogClosed()
+				})
+
+			};
+
 			const dialogClosed=()=> {
-				this.showDialog = false
+				data.showDialog = false
 			}
 		const	back=()=> {
 				proxy.$router.go(-1)
