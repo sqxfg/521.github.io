@@ -337,6 +337,7 @@
 				if (val.length == 0) {
 					this.tableCheckedVal = [];
 				} else {
+					this.tableCheckedVal = []
 					val.forEach((item) => {
 						this.tableCheckedVal.push(item.visitorId);
 					});
