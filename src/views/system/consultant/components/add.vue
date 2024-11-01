@@ -51,12 +51,13 @@
         </el-select>
       </el-form-item>
       <el-form-item prop="serviceOrgIds" label="关联单位 : ">
-        <el-select placeholder="请选择关联单位" multiple v-model="formVal.serviceOrgIds">
+        <el-select placeholder="请选择关联单位"  @change="getValue"  multiple v-model="formVal.serviceOrgIds">
           <el-option
               :label="item.clientOrgName"
               :value="item.clientOrgId"
               v-for="(item, index) of cooperativeUnitList"
               :key="index"
+             
           />
         </el-select>
       </el-form-item>
@@ -128,6 +129,20 @@ export default {
   },
   props: ["rightDrawer", "type", "row", "sexList", "cooperativeUnitList"],
   methods: {
+    getValue(val) {
+
+  let list=this.cooperativeUnitList.filter(el=>el.bindingStatus==1)
+  list.forEach(el => {
+    if(val.length&&el.clientOrgId==val[val.length-1]){
+      this.$message.error(el.clientOrgName+'已绑定咨询师，请先解绑再绑定')
+      this.formVal.serviceOrgIds.pop();
+  
+      return
+    }
+  });
+     
+      
+    },
     beforeClose() {
       this.$parent.rightDrawer = false;
       this.$refs.formVal.resetFields();
@@ -162,6 +177,7 @@ export default {
                 });
                 this.$parent.rightDrawer = false;
                 this.$parent.getList();
+                this.$parent.setCounselorOrgList()
               }
             });
           } else {

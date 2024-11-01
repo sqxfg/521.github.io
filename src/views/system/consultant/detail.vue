@@ -26,7 +26,17 @@
       <el-descriptions-item label="账号状态">
         {{ userInfo.status == 0 ? "启用" : "停用" }}
       </el-descriptions-item>
-      <el-descriptions-item label="关联单位"> </el-descriptions-item>
+      <el-descriptions-item label="关联单位"> 
+
+        <el-tag
+        style="margin: 0 10px;"
+          v-for="(item, index) in userInfo.serviceOrgList"
+          :key="index"
+          type="primary"
+          >{{ item.orgName }}</el-tag
+        >
+       
+      </el-descriptions-item>
     </el-descriptions>
     <div class="top" style="margin-top: 10px">
       <div class="span"></div>

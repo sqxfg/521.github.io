@@ -138,7 +138,7 @@
       </div>
       <div class="everyEchars">
         <div class="titbg">
-          <div class="echarsTit">近一年预约人数趋势图</div>
+          <div class="echarsTit">近一年预约人统计图</div>
         </div>
         <trendsAssessAct
           :ids="'threndId'"

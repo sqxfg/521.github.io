@@ -503,7 +503,7 @@ height: 35px;
 background: #fff;
 border-radius: 20px;
 text-align: center;
-margin-top: 1vh;
+margin-top: 7.5px;
 line-height: 35px;
 display: flex;
 justify-content: space-around;
