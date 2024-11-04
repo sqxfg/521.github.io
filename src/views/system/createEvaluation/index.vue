@@ -55,8 +55,8 @@
 			<el-form-item prop="OrgIds" label="※选择下属单位 : " v-if="formVal.taskGroup=='1'">
 
 				<el-cascader :options="orgTree"
-					:props="{ checkStrictly: true,multiple: true, emitPath:false, value:'orgId',label:'orgName'}"
-					clearable placeholder="请选择下属单位" v-model="formVal.OrgIds"></el-cascader>
+					:props="{  multiple: true, emitPath:false, value:'orgId',label:'orgName'}"
+					clearable placeholder="请选择下属单位" v-model="formVal.OrgIds" ref="cascader"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="VisType" label="※关联人员类型 : " v-if="formVal.taskGroup!='2' && formVal.taskType=='1' ">
 				<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable>
@@ -266,7 +266,13 @@
 			},
 			// 创建测评
 			submitForm(formName) {
-				console.log(this.formVal.OrgIds, "this.formVal.OrgIds");
+				
+				let OrgIds=[]
+				let arr=this.$refs['cascader'].getCheckedNodes()
+				arr.forEach(ITEM=>{
+					OrgIds.push(ITEM.value)
+				})
+				console.log(OrgIds,"OrgIds");
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
 						if (this.formVal.contractPeriod) {
@@ -292,9 +298,14 @@
 						if (this.formVal.VisType.length > 0) {
 							this.formVal.visType = this.formVal.VisType.join(",")
 						}
+						let OrgIds=[]
 						if (this.formVal.OrgIds) {
 							if (this.formVal.OrgIds.length > 0) {
-								this.formVal.orgIds = this.formVal.OrgIds.join(",")
+								let arr=this.$refs['cascader'].getCheckedNodes()
+								arr.forEach(ITEM=>{
+									OrgIds.push(ITEM.value)
+								})
+								this.formVal.orgIds = OrgIds.join(",")
 							}
 						}
 						if (this.checkboxListPersonStr.length == 0 && this.formVal.taskGroup == 0) {
