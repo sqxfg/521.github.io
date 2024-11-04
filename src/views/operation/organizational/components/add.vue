@@ -16,6 +16,12 @@
             placeholder="请输入单位名称"
           />
         </el-form-item>
+        <el-form-item prop="orgNature" label="客户归属 : ">
+          <el-select placeholder="请选择客户归属" v-model="formVal.khgs">
+            <el-option label="道图心理" value="0" />
+            <el-option label="心悦灵" value="1" />
+          </el-select>
+        </el-form-item>
         <el-form-item prop="orgNature" label="单位性质 : ">
           <el-select
             placeholder="请选择单位性质"
@@ -31,7 +37,8 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item prop="stage" label="教育阶段 : " v-if="orgNatureVal">
+        <!-- <el-form-item prop="stage" label="教育阶段 : " v-if="orgNatureVal"> -->
+        <el-form-item label="教育阶段 : " v-if="orgNatureVal">
           <el-select
             placeholder="请选择教育阶段"
             v-model="formVal.stage"
@@ -46,7 +53,8 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item prop="educational" label="教育学制 : " v-if="stageVal">
+        <!-- <el-form-item prop="educational" label="教育学制 : " v-if="stageVal"> -->
+        <el-form-item label="教育学制 : " v-if="stageVal">
           <el-select
             placeholder="请选择教育学制"
             v-model="formVal.educational"
@@ -60,7 +68,8 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item prop="AreaCode" label="单位地址 : ">
+        <!-- <el-form-item prop="AreaCode" label="单位地址 : "> -->
+        <el-form-item label="单位地址 : ">
           <el-cascader
             placeholder="请选择单位地址"
             v-model="formVal.AreaCode"
@@ -502,7 +511,7 @@ export default {
             validator: validateNamePrefix,
             trigger: "blur",
             regName: "账号前缀",
-            oldNamePrefix: ""
+            oldNamePrefix: "",
           },
         ],
         userName: [
@@ -567,27 +576,26 @@ export default {
         this.orgNatureVal = true;
         this.roleList = [];
         this.allRoleList.forEach((item) => {
-          if ('心理机构管理员' !== item.roleName) {
+          if ("心理机构管理员" !== item.roleName) {
             this.roleList.push(item);
           }
         });
-
-      } else if ("5" == e) {  // 单位性质为心理机构
+      } else if ("5" == e) {
+        // 单位性质为心理机构
         this.orgNatureVal = false;
         this.stageVal = false;
         this.roleList = [];
         this.allRoleList.forEach((item) => {
-          if ('心理机构管理员' == item.roleName) {
+          if ("心理机构管理员" == item.roleName) {
             this.roleList.push(item);
           }
         });
-
       } else {
         this.orgNatureVal = false;
         this.stageVal = false;
         this.roleList = [];
         this.allRoleList.forEach((item) => {
-          if ('心理机构管理员' !== item.roleName) {
+          if ("心理机构管理员" !== item.roleName) {
             this.roleList.push(item);
           }
         });
