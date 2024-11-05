@@ -23,7 +23,9 @@ onMounted(() => {
 		margin: 0;
 		padding: 0;
 	}
-	
+	.el-table{
+		--el-table-row-hover-bg-color: #EBF4FF !important;
+	}
 	.el-drawer.ltr, .el-drawer.rtl{height: calc(100% - 50px)!important;}
 	.custom-drawer-modal{ 
 		top: 50px!important;

@@ -61,7 +61,7 @@
 					</div>
 					<div class="clearfix modalTitle" v-if="orgList && orgList.length">
 						<span class="border-left"></span>
-						<span>所在企业</span>
+						<span>所在单位</span>
 					</div>
 					<ul class="orgList">
 						<li class="orgLi" v-for="(item, index) in orgList" :key="item.orgId"
