@@ -41,7 +41,7 @@
 
     </div>
     <div class="right-menu">
-      <div  v-if="level=='1'&&orgNature!=5" class="dataBigScreen" :style="{backgroundColor:sliderObj.bgIconColor}"  @click="setBigScreen">
+      <div  v-if="level=='1'&&userStore.userDetail.orgNature!=5" class="dataBigScreen" :style="{backgroundColor:sliderObj.bgIconColor}"  @click="setBigScreen">
         <div  class="icon"><el-icon :style="{color:sliderObj.iconColor}"><Expand /></el-icon></div>
       <div  :style="{color:sliderObj.iconColor}">大屏数据</div>  
       </div>
@@ -228,6 +228,7 @@ const orgName = computed(() => {
   }
 });
 const level = computed(() => userStore.level);  
+
 const orgNature=computed(() => userStore.organInfo.orgNature);  
 const adminStatus = computed(() => userStore.adminStatus);
 const sideTheme = computed(() => {
@@ -238,7 +239,6 @@ const sideTheme = computed(() => {
       sliderObj.bgColor = "#FFFFFF";
       sliderObj.iconColor='#323549'
       sliderObj.bgIconColor='#fff'
-      console.log(123)
       break;
     case "theme-light":
       sliderObj.sliderBg = variables.menuLightBackground;
@@ -268,7 +268,9 @@ const sideTheme = computed(() => {
 });
 onMounted(() => {
   window.addEventListener("message", payEvent);
-  console.log(userStore.userDetail.createTime)
+  console.log(userStore.userDetail.orgNature,orgNature,'orgNature')
+
+
 });
 function payEvent(e) {
   unreadNum.value = e.data;
