@@ -450,6 +450,12 @@
 				})
 			},
 			getReport() {
+				const loading = this.$loading({
+					lock: true,
+					text: 'Loading',
+					background: 'rgba(0, 0, 0, 0.7)'
+				});
+				
 				this.taskId = this.$route.query.taskId
 				this.taskName = this.$route.query.taskName
 				this.strId = this.$route.query.strId
@@ -459,8 +465,10 @@
 					strId: this.strId
 				}
 				getWebGroupData(data).then(res => {
+					setTimeout(() => {
+						loading.close();
+					}, 1000);
 					this.scaleData = res.scaleData
-					console.log(res.factorStatistics,"this.scaleData");
 					// 推荐
 					let scaleIdsArr = []
 					this.scaleData.forEach(item => {

@@ -107,7 +107,132 @@
         </div>
       </div>
     </div>
-
+    <!-- 系统基础设置 -->
+    <el-dialog
+      :title="title1"
+      v-model="open1"
+      width="1000px"
+      style="text-align: center"
+      :show-close="false"
+      :close-on-click-modal="false"
+      append-to-body
+    >
+      <div>
+        <el-form
+          label-width="150px"
+          :model="formVal"
+          class="_addInputs"
+          ref="formVal"
+          :rules="rules"
+        >
+          <el-form-item prop="orgName" label="单位名称 : ">
+            <span>123</span>
+          </el-form-item>
+          <el-form-item prop="orgNature" label="单位性质 : ">
+            <span>456</span>
+          </el-form-item>
+          <el-form-item label="教育阶段 : ">
+            <el-select
+              placeholder="请选择教育阶段"
+              v-model="formVal.stage"
+              @change="changeStage"
+              class="_inputWidth"
+            >
+              <el-option
+                :label="item.dictLabel"
+                :value="item.dictValue"
+                v-for="(item, index) of stageList"
+                :key="index"
+              />
+            </el-select>
+          </el-form-item>
+          <el-form-item label="教育学制 : ">
+            <el-select
+              placeholder="请选择教育学制"
+              v-model="formVal.educational"
+              class="_inputWidth"
+            >
+              <el-option
+                :label="item.label"
+                :value="item.value"
+                v-for="(item, index) of educationalList"
+                :key="index"
+              />
+            </el-select>
+          </el-form-item>
+          <el-form-item prop="specification" label="人员账号生成规则 : ">
+            <el-select
+              placeholder="请选择生成规则"
+              v-model="formVal.specification"
+              class="_inputWidth"
+              @change="changeRule"
+            >
+              <el-option
+                :label="item.dictLabel"
+                :value="item.dictValue"
+                v-for="(item, index) of ruleList"
+                :key="index"
+              />
+            </el-select>
+          </el-form-item>
+          <el-form-item prop="namePrefix" label="自定义前缀 : ">
+            <el-input
+              class="_inputWidth"
+              v-model="formVal.namePrefix"
+              placeholder="请输入自定义前缀"
+              onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')"
+            />
+          </el-form-item>
+          <el-form-item label="单位地址 : ">
+            <el-cascader
+              placeholder="请选择单位地址"
+              v-model="formVal.AreaCode"
+              :options="options"
+              class="_inputWidth"
+              @change="handleChange"
+            >
+            </el-cascader>
+          </el-form-item>
+          <el-form-item prop="areaAddress" label="详细地址 : ">
+            <el-input
+              class="_inputWidth"
+              v-model="formVal.areaAddress"
+              placeholder="请输入详细地址"
+              type="textarea"
+              maxlength="500"
+            />
+          </el-form-item>
+        </el-form>
+        <div class="f-text">
+          <div style="font-size: 18px">
+            人员账号生成规则设定后不可进行修改，请谨慎设定
+          </div>
+          <div style="margin: 20px 0">
+            自定义人员账号：系统人员账号可根据自己单位的情况进行手动输入/导入
+          </div>
+          <div style="margin: 20px 0">
+            自定义前缀+自定义账号：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时会在您填写的账号前自动添加该前缀字符
+          </div>
+          <div style="margin: 20px 0">
+            自定义前缀+序列：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时系统会自动为您进行序列编码，你无需填写账号
+          </div>
+          <div style="margin: 20px 0">
+            自定义前缀+序列：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时系统会自动为您编写当前日期+序列编码为您生成账号
+          </div>
+          <div>
+            手机号：此方式需在添加或导入人员时完善手机号作为人员登录账号
+          </div>
+        </div>
+      </div>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button @click="open1 = false">稍后设置</el-button>
+          <el-button type="primary" @click="exportsReport">
+            保存设置
+          </el-button>
+        </div>
+      </template>
+    </el-dialog>
     <!-- 通话配置绑定指引 -->
     <el-dialog
       :title="title"
@@ -158,10 +283,20 @@
           快捷操作
         </div>
         <div class="module-box">
-          <div class="module-item" v-for="(item, index) in modulelist"  :key="item.title">
+          <div
+            class="module-item"
+            v-for="(item, index) in modulelist"
+            :key="item.title"
+          >
             <div class="m-title">{{ item.title }}</div>
             <img :src="item.image" style="width: 120px; height: 120px" alt="" />
-            <div class="btn" @click="toRouterOrg(index)"   :class="[index==3?'zdy':'']">{{item.btn}}</div>
+            <div
+              class="btn"
+              @click="toRouterOrg(index)"
+              :class="[index == 3 ? 'zdy' : '']"
+            >
+              {{ item.btn }}
+            </div>
           </div>
         </div>
       </div>
@@ -181,43 +316,100 @@ import img7 from "@/assets/images/bgImage/img7.png";
 import img8 from "@/assets/images/bgImage/img8.png";
 import img9 from "@/assets/images/bgImage/img9.png";
 import img10 from "@/assets/images/bgImage/img10.png";
-import { bindingDirective, setGuidance,getMindStatistic } from "@/api/system/callRecord";
+import {
+  bindingDirective,
+  setGuidance,
+  getMindStatistic,
+} from "@/api/system/callRecord";
 import useUserStore from "@/store/modules/user";
 import usePermissionStore from "@/store/modules/permission";
 import { setStorage, getStorage } from "@/utils/auth";
+import { getData, getDatabase } from "@/api/dictionaryTable";
+import city from "@/assets/city/code.json";
+// 小学 教育学制
+const educationalList0 = ref([
+  { value: "六年制", label: "六年制" },
+  { value: "五年制", label: "五年制" },
+]);
+// 初中 教育学制
+const educationalList1 = ref([
+  { value: "三年制", label: "三年制" },
+  { value: "四年制", label: "四年制" },
+]);
+// 高中 教育学制
+const educationalList2 = ref([{ value: "三年制", label: "三年制" }]);
+// 大学教育学制
+const educationalList3 = ref([
+  { value: "三年制", label: "三年制" },
+  { value: "四年制", label: "四年制" },
+  { value: "五年制", label: "五年制" },
+]);
+// 中职教育学制
+const educationalList4 = ref([
+  { value: "三年制", label: "三年制" },
+  { value: "五年制", label: "五年制" },
+]);
+// 高职教育学制
+const educationalList5 = ref([
+  { value: "三年制", label: "三年制" },
+  { value: "五年制", label: "五年制" },
+]);
+// 小学 + 初中 教育学制
+const educationalList6 = ref([
+  { value: "六三制", label: "六三制" },
+  { value: "五四制", label: "五四制" },
+]);
+// 初中 + 高中 教育学制
+const educationalList7 = ref([
+  { value: "三三制", label: "三三制" },
+  { value: "四三制", label: "四三制" },
+]);
+// 小学 + 初中 + 高中教育学制
+const educationalList8 = ref([
+  { value: "六三三制", label: "六三三制" },
+  { value: "五四三制", label: "五四三制" },
+]);
 export default {
   data() {
     return {
+      options: city,
       title: "通话配置绑定指引",
+      title1: "系统基础设置",
       open: false,
+      open1: false,
       adminStatus: "",
       taskList: [],
       leftNum: "",
       rightNum: "",
+      formVal: {},
+      rules: {},
+      stageList: [],
+      educationalList: [],
+      ruleList: [],
       modulelist: [
         {
           title: "转介列表",
           image: img7,
           router: "referInstitution/referInstitution",
-          btn:'立即查看'
+          btn: "立即查看",
         },
         {
           title: "创建测评",
           image: img8,
           router: "referInstitution/addConsultantTask",
-          btn:'创建测评'
+          btn: "创建测评",
         },
         {
           title: "预警处理",
           image: img9,
           router: "referInstitution/earlyWarning",
-          btn:'立即处理'
+          btn: "立即处理",
         },
         {
           title: "敬请期待",
           image: img10,
           router: "",
-          btn:'敬请期待'
+          btn: "敬请期待",
         },
       ],
       countlist: [
@@ -298,20 +490,84 @@ export default {
     }
   },
   methods: {
-    getData(){
-      getMindStatistic().then(res=>{
-        if(res.data){
-          this.countlist[0].num = res.data.orgNum;
-        this.countlist[1].num = res.data.waitNum;
-        this.countlist[2].num = res.data.referralNum;
-        this.countlist[3].num = res.data.unprocessedNum;
-        this.countlist[4].num = res.data.processingNum;
-        this.countlist[5].num = res.data.relieveNum;
+    handleChange(value) {
+      let areaRegion = [];
+      this.options.forEach((item) => {
+        if (value[0] == item.value) {
+          areaRegion.push(item.label);
         }
-      })
+        if (value[1]) {
+          item.children.forEach((ITEM) => {
+            if (value[1] == ITEM.value) {
+              areaRegion.push(ITEM.label);
+            }
+            if (value[2]) {
+              ITEM.children.forEach((P) => {
+                if (value[2] == P.value) {
+                  areaRegion.push(P.label);
+                }
+              });
+            }
+          });
+        }
+      });
+      this.formVal.areaRegion = areaRegion.join("-");
+      this.formVal.tenantName = getStorage("tenantName");
+    },
+    changeStage(e) {
+      if (e === "0") {
+        this.stageVal = true;
+        this.educationalList = educationalList0.value;
+      } else if (e === "1") {
+        this.stageVal = true;
+        this.educationalList = educationalList1.value;
+      } else if (e === "2") {
+        this.stageVal = true;
+        this.educationalList = educationalList2.value;
+      } else if (e === "3") {
+        this.stageVal = true;
+        this.educationalList = educationalList3.value;
+      } else if (e === "4") {
+        this.stageVal = true;
+        this.educationalList = educationalList4.value;
+      } else if (e === "5") {
+        this.stageVal = true;
+        this.educationalList = educationalList5.value;
+      } else if (e === "6") {
+        this.stageVal = true;
+        this.educationalList = educationalList6.value;
+      } else if (e === "7") {
+        this.stageVal = true;
+        this.educationalList = educationalList7.value;
+      } else if (e === "8") {
+        this.stageVal = true;
+        this.educationalList = educationalList8.value;
+      } else {
+        this.stageVal = false;
+      }
+      this.formVal.educational = "";
+    },
+    getData() {
+      getMindStatistic().then((res) => {
+        if (res.data) {
+          this.countlist[0].num = res.data.orgNum;
+          this.countlist[1].num = res.data.waitNum;
+          this.countlist[2].num = res.data.referralNum;
+          this.countlist[3].num = res.data.unprocessedNum;
+          this.countlist[4].num = res.data.processingNum;
+          this.countlist[5].num = res.data.relieveNum;
+        }
+      });
     },
     getList() {
-      if (this.orgNature !== '5') {
+      getData("num_rule").then((res) => {
+        this.ruleList = res.data;
+      });
+      //教育阶段
+      getData("org_stage").then((res) => {
+        this.stageList = res.data;
+      });
+      if (this.orgNature !== "5") {
         let data = {
           pageNum: 1,
           pageSize: 4,
@@ -325,7 +581,7 @@ export default {
         this.rightNum = getStorage("userCount");
         this.leftNum = getStorage("visitorCount");
       } else {
-        this.getData()
+        this.getData();
       }
     },
     toRouter(index) {
@@ -638,7 +894,7 @@ export default {
             border-radius: 17px 17px 17px 17px;
             border: 1px solid #3794fe;
           }
-          .zdy{
+          .zdy {
             color: #999999;
             border: 1px solid #999999;
           }
@@ -703,5 +959,17 @@ export default {
     top: 77%;
     right: 8%;
   }
+}
+.f-text {
+  text-align: left;
+  background-color: #aaaaaa;
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.dialog-footer {
+  display: flex;
+  justify-content: center;
 }
 </style>
