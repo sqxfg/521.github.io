@@ -32,8 +32,8 @@
         >
       </el-col>
       <el-col :span="1.5">
-        <!-- visType  (0.个体测评1.团体测评2.心理机构测评)") -->
-				<el-button class="" type="primary"  v-if="visType!='2'" plain @click="AgainReferral('1')">转介</el-button>
+      
+				<el-button class="" type="primary"  v-if="visType!='18'" plain @click="AgainReferral('1')">转介</el-button>
 			</el-col>
     </el-row>
     <div>
