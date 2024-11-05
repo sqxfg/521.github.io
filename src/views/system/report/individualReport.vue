@@ -354,6 +354,12 @@
 				}
 			},
 			getReport() {
+				const loading = this.$loading({
+					lock: true,
+					text: 'Loading',
+					background: 'rgba(0, 0, 0, 0.7)'
+				});
+
 				let data = {
 					taskId: this.taskId,
 					tenantName: getTenantName(),
@@ -362,6 +368,9 @@
 					id: this.$route.query.id,
 				};
 				getWebSeparateData(data).then((res) => {
+					setTimeout(() => {
+						loading.close();
+					}, 1000);
 					this.scaleData = res.scaleData;
 					// 推荐
 					let scaleIdsArr = [];
