@@ -156,7 +156,7 @@
 						taskParent: row.taskParent,
 						taskType: row.taskType,
 						templateId: row.templateId,
-						visType:row.visType  //"测评群体(0单位内部人员 1附属单位 2社会游客)")
+						visType:row.visType  
 					}
 				});
 			},
