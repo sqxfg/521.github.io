@@ -219,8 +219,7 @@
 				.hasLowerCase == '0'
 			) {
 				if (valid) {
-					console.log("??成功");
-					return false
+					
 					updateUserPwd(user.oldPassword, user.newPassword).then((response) => {
 						proxy.$modal
 							.confirm("重置密码后会退出系统,是否确定？")

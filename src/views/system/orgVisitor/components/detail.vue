@@ -329,6 +329,7 @@
 				}
 			},
 			getInfo(detail) {
+				console.log(detail,"detail");
 				let sex = "";
 				let nation = "";
 				let health = "";
