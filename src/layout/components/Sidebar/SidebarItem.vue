@@ -15,7 +15,7 @@
 			popper-append-to-body>
 			<template v-if="item.meta" #title>
 				<svg-icon :icon-class="item.meta && item.meta.icon" class="iconStyle" />
-				<span class="menu-title c12" :title="hasTitle(item.meta.title)">{{ item.meta.title }}</span>
+				<span class="menu-title c12" style="margin: 0;" :title="hasTitle(item.meta.title)">{{ item.meta.title }}</span>
 			</template>
 			<template v-for="(child,i) in item.children" :key="child.path+i">
 				<sidebar-item :is-nest="true" :item="child" :base-path="resolvePath(child.path)" class="nest-menu ddd"
