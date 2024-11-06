@@ -2,11 +2,16 @@
 
 <template>
     <div class="app-container">
-        <div class="titChange">
-            <div  class="tit" :class="{enter:data.titleChange==0}"  @click="setData(0)">测评报告</div>
-            <div  class="tit"  :class="{enter:data.titleChange==1}"   @click="setData(1)">检测报告</div>
-        </div>
-<component :is="data.type"  :dataType="data.dataList" :deviceType="data.deviceType" :testType="data.dataLists" :parentMethod="handleChildEvent" :parentMethods="handleChildEvents"  ></component>
+        <el-tabs v-model="data.titleChange" @tab-click="setData(data.titleChange)">
+      <el-tab-pane label="测评报告" name="0">
+       
+      </el-tab-pane>
+      <el-tab-pane label="检测报告" name="1">
+        </el-tab-pane>
+
+    </el-tabs>
+        <component :is="data.type"  :dataType="data.dataList" :deviceType="data.deviceType" :testType="data.dataLists" :parentMethod="handleChildEvent" :parentMethods="handleChildEvents"  ></component>
+    
     </div>
 </template>
 <script setup name="Tourist">
@@ -18,7 +23,7 @@ import {ElMessage} from 'element-plus'
 const data = reactive({
     deviceType:'智能呐喊/击打宣泄仪',
     type:testReport,
-    titleChange:1,
+    titleChange:'1',
     dataList:{
      addform:[],
     total:0,
@@ -64,14 +69,14 @@ const handleChildEvent=(item)=>{
 //       console.log(b,'2')
 // }
 const setData=(item)=>{
+    console.log(item)
     if(item==0){
-        data.type=evaluationReport
-    }else{
         data.type=testReport
+    }else{
+        data.type= evaluationReport
     }
        data.titleChange=item;
 }
-
 </script>
 <style  lang="scss" scoped>
 .titChange{
