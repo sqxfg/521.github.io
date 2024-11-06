@@ -152,7 +152,7 @@
           />
         </a>
         <div class="dowanLoadDivTop">
-          <span>推荐使用谷歌浏览器点击上面图标下载</span>
+          <span>推荐使用谷歌浏览器点击上面图标下载。</span>
         </div>
 
         <div class="dowanLoadDivBot">
