@@ -266,13 +266,6 @@
 			},
 			// 创建测评
 			submitForm(formName) {
-				
-				let OrgIds=[]
-				let arr=this.$refs['cascader'].getCheckedNodes()
-				arr.forEach(ITEM=>{
-					OrgIds.push(ITEM.value)
-				})
-				console.log(OrgIds,"OrgIds");
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
 						if (this.formVal.contractPeriod) {
