@@ -149,6 +149,9 @@ watchEffect(() => {
     color: #fff;
   }
 }
+.firstMenu > .custom-el-sub-menu > .el-sub-menu__title > .el-icon {
+  display: none;
+}
 .firstMenu
   > .custom-el-sub-menu
   > .el-sub-menu__title
@@ -163,7 +166,7 @@ watchEffect(() => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 1px solid #666666;
+  border: 2px solid #666666;
   left: 10px;
 }
 .el-menu-item.is-active::before {

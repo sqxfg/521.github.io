@@ -3,6 +3,8 @@
 <template>
   <div class="app-container">
     <div class="organInfoView">
+      <div class="container-title">基本信息</div>
+      <el-divider border-style="dashed" />
       <el-descriptions
         :column="1"
         label-align="right"
@@ -47,14 +49,28 @@
         >
           {{ info.namePrefix }}
         </el-descriptions-item>
-        <el-descriptions-item label="合同期限:">{{
-          info.contractPeriod
-        }}</el-descriptions-item>
+        <el-descriptions-item label="合同期限:"
+          >{{ info.contractPeriod }}
+          <br />
+          <span style="color: #3794fe; margin-left: 80px"
+            >距离合同到期还剩{{ info.days }}</span
+          >
+        </el-descriptions-item>
       </el-descriptions>
 
       <el-divider border-style="dashed" />
-      <div style="position: relative">
-        <div class="block-title" @click="toedit">编辑信息</div>
+      <div v-show="!isedit" style="position: relative">
+        <div class="block-title" @click="toedit">
+          <el-icon
+            class="iconM_R"
+            style="margin-right: 5px"
+            size="20"
+            color="#3794FE"
+          >
+            <edit />
+          </el-icon>
+          修改
+        </div>
         <el-descriptions
           :column="1"
           label-align="right"
@@ -70,15 +86,9 @@
           <el-descriptions-item label="单位简介:">{{
             info.introduce
           }}</el-descriptions-item>
-          <!-- <el-descriptions-item label="心理咨询热线:">{{info.hotline}}</el-descriptions-item> -->
         </el-descriptions>
       </div>
-      <el-divider border-style="dashed" v-show="isedit" />
       <div style="position: relative" v-show="isedit">
-        <div class="block-title">
-          <span @click="canceledit">取消</span>
-          <span style="margin-left: 30px">保存</span>
-        </div>
         <el-descriptions
           :column="1"
           label-align="right"
@@ -111,6 +121,10 @@
               maxlength="500"
           /></el-descriptions-item>
         </el-descriptions>
+        <div class="bottom-title">
+          <el-button @click="canceledit">取消</el-button>
+          <el-button type="primary" @click="submit">保存</el-button>
+        </div>
       </div>
     </div>
   </div>
@@ -183,6 +197,16 @@ function getDetail() {
   let orgId = getStorage("orgId");
   getOrganizationalDetail(orgId).then((res) => {
     info.value = res.data;
+    let start = info.value.contractPeriod.split("~")[0].split("-");
+    let end = info.value.contractPeriod.split("~")[1].split("-");
+    let days =
+      (new Date(end[0], end[1] - 1, end[2]) -
+        new Date(start[0], start[1] - 1, start[2])) /
+      (24 * 3600 * 1000);
+    let years = Math.floor(days / 365);
+    let months = Math.floor((days - years * 365) / 30);
+    let days2 = Math.floor(days - years * 365 - months * 30);
+    info.value.days = `${years}年${days2}天`;
     // getOrgTree(localStorage.getItem("orgId")).then(res => {
     // 	orgTree.value = res.data
     // })
@@ -227,12 +251,31 @@ getDetail();
 <style lang="scss">
 .organInfoView {
   margin-left: 120px;
+  .container-title {
+    margin-top: 15px;
+  }
+  .container-title::before {
+    content: " ";
+    display: inline-block;
+    width: 5px;
+    height: 25px;
+    border-radius: 5px;
+    background: #3794fe;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
   .block-title {
     position: absolute;
-    color: #00bfbf;
+    color: #3794fe;
     right: 50px;
     top: 0px;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+  .bottom-title {
+    margin-top: 50px;
+    text-align: center;
   }
   .el-descriptions__table tr {
     display: flex;
