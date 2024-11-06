@@ -5,8 +5,8 @@
         <el-col :span="12">
           <div class="top-item">
             <div class="text">
-              <div>{{ monthDuration }}</div>
               <div>本月通话分钟数</div>
+              <div class="text-num">{{ monthDuration }}</div>
             </div>
             <div class="date-box">
               <el-date-picker
@@ -24,8 +24,8 @@
         <el-col :span="12">
           <div class="top-item">
             <div class="text">
-              <div>{{ rechargeAmount }}</div>
               <div>累计收入金额</div>
+              <div class="text-num">{{ rechargeAmount }}</div>
             </div>
           </div>
         </el-col>
@@ -34,24 +34,24 @@
         <el-col :span="8">
           <div class="top-item">
             <div class="text">
-              <div>{{ totalTime }}</div>
               <div>总通话分钟数</div>
+              <div class="text-num">{{ totalTime }}</div>
             </div>
           </div>
         </el-col>
         <el-col :span="8">
           <div class="top-item">
             <div class="text">
-              <div>{{ usedTime }}</div>
               <div>已用通话分钟数</div>
+              <div class="text-num">{{ usedTime }}</div>
             </div>
           </div>
         </el-col>
         <el-col :span="8">
           <div class="top-item">
             <div class="text">
-              <div>{{ timeBalance }}</div>
               <div>未用通话分钟数</div>
+              <div class="text-num">{{ timeBalance }}</div>
             </div>
           </div>
         </el-col>
@@ -302,12 +302,19 @@ export default {
   padding: 40px;
 }
 .top-item {
-  border: 1px solid #ccc;
+  background: linear-gradient(to bottom, #e3f0ff, #fdfeff);
+  border: 1px solid #3794fe;
+  border-radius: 10px;
   min-height: 200px;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
+  .text-num {
+    font-weight: bold;
+    font-size: 24px;
+    color: #3794fe;
+  }
 }
 .text {
   display: flex;
