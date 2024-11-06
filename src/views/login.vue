@@ -154,7 +154,7 @@
         <div class="dowanLoadDivTop">
           <span>推荐使用谷歌浏览器点击上面图标下载</span>
         </div>
-
+<!-- 测试 -->
         <div class="dowanLoadDivBot">
           <span>推荐屏幕浏览分辨率1920x1080</span>
         </div>
