@@ -76,7 +76,7 @@ const data=reactive({
 	org:{},
 
 })
-const form=reactive({
+let form=reactive({
 	
 		loginName:'',
 		name:'',

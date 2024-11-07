@@ -1,32 +1,34 @@
 <template>
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
-		@open="openDrawer">
+		@open="openDrawer" size="25%"
+class="el-drawer-pr">
 		<template #header>
 			<span class="_title">人员转移</span>
 		</template>
-		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+		<div class="el-drawer-line"></div>
+		<el-form label-width="120px" class="el-form-height" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="oldStrId" label="所属组织 : " v-if=" visitorIdList === '' ">
 				<el-cascader :options="treeList" :props="{ value:'strId',label:'strName',checkStrictly:'true'}"
-					clearable disabled placeholder="请选择所属组织" v-model="formVal.oldStrId" style="width: 300px"></el-cascader>
+					clearable disabled placeholder="请选择所属组织" class="el-drawer-input-width" v-model="formVal.oldStrId" ></el-cascader>
 			</el-form-item>
-			<el-form-item prop="StrId" label="※转移后组织 : ">
+			<el-form-item prop="StrId" label="转移后组织 : ">
 				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
-					clearable placeholder="请选择所属组织" v-model="formVal.StrId" @change="changeStr" style="width: 300px"></el-cascader>
+					clearable placeholder="请选择所属组织" class="el-drawer-input-width" v-model="formVal.StrId" @change="changeStr" ></el-cascader>
 			</el-form-item>
 			<!-- 存在测评时展示 -->
 			<el-form-item prop="joinTask" v-if="showJoin">
 				<div class="_radios">
 					<div class="_text _margin_0_auto">当前组织内有测评任务，新添加人员是否加入此次测评任务？</div>
-					<div class="_margin_0_auto">
-						<el-radio v-model="formVal.joinTask" label="0">加入</el-radio>
-						<el-radio v-model="formVal.joinTask" label="1">不加入</el-radio>
-					</div>
+					<el-radio-group v-model="formVal.joinTask" class="_margin_0_auto">
+						<el-radio-button label="0">加入</el-radio-button>
+						<el-radio-button  label="1">不加入</el-radio-button>
+					</el-radio-group>
 				</div>
 			</el-form-item>
 		</el-form>
-		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
+		<div slot="footer" class="el-drawer-btns" v-if="type != 2">
+			<el-button @click="cancel('formVal')">取 消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')">确 定</el-button>
 		</div>
 	</el-drawer>
 </template>
