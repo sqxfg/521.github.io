@@ -16,9 +16,9 @@
 			<el-col :span="1.5" v-hasPermi="['system:scale:add']">
 				<el-button type="primary" plain @click="handleAdd">添加量表</el-button>
 			</el-col>
-<!--			<el-col :span="1.5">-->
-<!--				<el-button type="danger" plain @click="handleDelete" v-hasPermi="['system:scale:remove']">删除</el-button>-->
-<!--			</el-col>-->
+			<!--			<el-col :span="1.5">-->
+			<!--				<el-button type="danger" plain @click="handleDelete" v-hasPermi="['system:scale:remove']">删除</el-button>-->
+			<!--			</el-col>-->
 			<!-- <el-col :span="1.5">
 				<el-button type="warning" plain  @click="handleExport"
 					v-hasPermi="['system:scale:export']">导出</el-button>
@@ -35,8 +35,9 @@
 		<el-row>
 			<el-table v-loading="loading" :data="scaleList" @selection-change="handleSelectionChange"
 				:row-key="getRowKeys">
-        <el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="100" />
-<!--				<el-table-column type="selection" width="55" align="center" :reserve-selection="true" />-->
+				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+					width="100" />
+				<!--				<el-table-column type="selection" width="55" align="center" :reserve-selection="true" />-->
 				<!-- <el-table-column label="" align="center" hidden prop="id" /> -->
 				<el-table-column label="量表名称" align="center" prop="name" />
 				<el-table-column label="量表标签" align="center" prop="labelName" />
@@ -52,12 +53,12 @@
 						</el-popover>
 					</template>
 				</el-table-column>
-        <el-table-column label="来源" align="center" prop="addtag">
-          <template #default="scope">
-            <p v-show="scope.row.addtag=='0'">平台量表</p>
-            <p v-show="scope.row.addtag=='1'">单位量表</p>
-          </template>
-        </el-table-column>
+				<el-table-column label="来源" align="center" prop="addtag">
+					<template #default="scope">
+						<p v-show="scope.row.addtag=='0'">平台量表</p>
+						<p v-show="scope.row.addtag=='1'">单位量表</p>
+					</template>
+				</el-table-column>
 				<el-table-column label="状态" align="center" prop="status">
 					<template #default="scope">
 						<p v-show="scope.row.status=='0'">未发布</p>
@@ -70,12 +71,12 @@
 				<el-table-column label="量表总分" align="center" prop="scorenum" />
 				<el-table-column label="操作" width="250" align="center" class-name="small-padding fixed-width">
 					<template #default="scope">
-						<el-button  type='primary' link @click="handleLook(scope.row)"
-						>查看</el-button>
+						<el-button type='primary' link @click="handleLook(scope.row)">查看</el-button>
 						<!-- <router-link :to="'/system/scale/index/' + scope.row.id" class="link-type">
 							<el-button type='primary' link>查看</el-button>
 						</router-link> -->
-						<el-button type='primary' v-if="scope.row.addtag=='1'" link @click="handleUpdate(scope.row)">修改</el-button>
+						<el-button type='primary' v-if="scope.row.addtag=='1'" link
+							@click="handleUpdate(scope.row)">修改</el-button>
 
 						<el-button type='primary' class="custom-btn-more" link v-if="scope.row.addtag=='1'">
 							<el-popover effect="light" trigger="click" placement="left" width="90px"
@@ -112,8 +113,9 @@
 		<!-- 添加或修改心理量表管理对话框 -->
 		<el-drawer :title="title" v-model="open" size="25%" modal-class="custom-drawer-modal" class="el-drawer-pr">
 			<el-form ref="form" class="el-form-height" :model="form" :rules="addformRules" label-width="150px">
+				<div class="el-drawer-line"></div>
 				<el-form-item label="量表名称" required prop="name">
-					<el-input v-model="form.name" placeholder="请输入量表名称"  class="el-drawer-input-width"/>
+					<el-input v-model="form.name" placeholder="请输入量表名称" class="el-drawer-input-width" />
 				</el-form-item>
 				<el-form-item label="量表标签" prop="labelId" required>
 					<el-select multiple v-model="form.labelId" class="m-2 el-drawer-input-width" placeholder="请选择量表标签">
@@ -121,30 +123,36 @@
 					</el-select>
 				</el-form-item>
 				<el-form-item label="量表介绍" prop="instruction" required style="font-weight: 100;">
-					<el-input v-model="form.instruction" type="textarea" placeholder="请输入内容" class="el-drawer-input-width"/>
+					<el-input v-model="form.instruction" type="textarea" placeholder="请输入内容"
+						class="el-drawer-input-width" />
 				</el-form-item>
 				<el-form-item label="量表指导语" prop="introduce" required>
-					<el-input v-model="form.introduce" type="textarea" placeholder="请输入内容" class="el-drawer-input-width"/>
+					<el-input v-model="form.introduce" type="textarea" placeholder="请输入内容"
+						class="el-drawer-input-width" />
 				</el-form-item>
 				<el-form-item label="阅读须知" prop="readingnotes" required>
-					<el-input v-model="form.readingnotes" type="textarea" placeholder="请输入内容" class="el-drawer-input-width"/>
+					<el-input v-model="form.readingnotes" type="textarea" placeholder="请输入内容"
+						class="el-drawer-input-width" />
 				</el-form-item>
 				<el-form-item label="量表说明" prop="scaleexplain" required>
-					<el-input v-model="form.scaleexplain" type="textarea" placeholder="请输入量表说明" class="el-drawer-input-width"/>
+					<el-input v-model="form.scaleexplain" type="textarea" placeholder="请输入量表说明"
+						class="el-drawer-input-width" />
 				</el-form-item>
 				<el-form-item label="量表适合最小年龄" prop="minage" required>
-					<el-input v-model="form.minage" type="number" placeholder="请输入量表适合最小年龄" class="el-drawer-input-width"/>
+					<el-input v-model="form.minage" type="number" placeholder="请输入量表适合最小年龄"
+						class="el-drawer-input-width" />
 				</el-form-item>
 				<el-form-item label="量表适合最大年龄" prop="maxage" required>
-					<el-input v-model="form.maxage" type="number" placeholder="请输入量表适合最大年龄" class="el-drawer-input-width"/>
+					<el-input v-model="form.maxage" type="number" placeholder="请输入量表适合最大年龄"
+						class="el-drawer-input-width" />
 				</el-form-item>
 				<el-form-item label="量表字典" prop="typevalue">
-					<el-input v-model="form.typevalue" placeholder="请输入量表字典" class="el-drawer-input-width"/>
+					<el-input v-model="form.typevalue" placeholder="请输入量表字典" class="el-drawer-input-width" />
 				</el-form-item>
 				<el-form-item label="量表总分设置" prop="scorenum" required>
-					<el-input v-model="form.scorenum" placeholder="请输入量表字典" class="el-drawer-input-width"/>
+					<el-input v-model="form.scorenum" placeholder="请输入量表字典" class="el-drawer-input-width" />
 				</el-form-item>
-				<el-form-item label="量表类型" prop="scaletype" >
+				<el-form-item label="量表类型" prop="scaletype">
 					<el-select v-model="form.scaletype" class="m-2 el-drawer-input-width" placeholder="请选择量表类型">
 						<el-option label="总分量表" value="0" />
 						<el-option label="平均分量表" value="1" />
@@ -171,8 +179,8 @@
 				</el-form-item>
 			</el-form>
 			<div slot="footer" class="el-drawer-btns">
-				<el-button @click="cancel">取 消</el-button>
-				<el-button type="primary" @click="submitForm">确 定</el-button>
+				<el-button @click="cancel" >取 消</el-button>
+				<el-button type="primary" @click="submitForm" >确 定</el-button>
 			</div>
 		</el-drawer>
 		<importDialog v-if="openImportDialog" v-model:outerVisible="openImportDialog" ref="ImportDialogRef"
@@ -299,7 +307,7 @@
 						message: "总分设置不能为空",
 						trigger: "blur"
 					}],
-					
+
 					iswarning: [{
 						required: true,
 						message: "请选择",
@@ -420,7 +428,7 @@
 				this.ids = selection.map(item => item.id)
 				this.single = selection.length !== 1
 				this.multiple = !selection.length
-				console.log(this.ids,"this.ids");
+				console.log(this.ids, "this.ids");
 			},
 			/* 查看详情按钮 */
 			handleLook(row) {
@@ -429,7 +437,7 @@
 					path: "scaleInfo",
 					query: {
 						id: tableId,
-						addtag:row.addtag
+						addtag: row.addtag
 					}
 				});
 			},
@@ -499,16 +507,16 @@
 					...this.queryParams
 				}, `scale_${new Date().getTime()}.xlsx`)
 			},
-      indexMethod(index) {
-        return (
-            (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1
-        );
-      },
+			indexMethod(index) {
+				return (
+					(this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1
+				);
+			},
 		}
 	};
 </script>
 <style lang="scss">
-	
+
 
 	.instructionDiv {
 		width: 200px;
