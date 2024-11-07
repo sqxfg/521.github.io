@@ -23,9 +23,37 @@ onMounted(() => {
 		margin: 0;
 		padding: 0;
 	}
+	/* 11月优化 */
+	.el-drawer-input-width{
+		width: 284px !important;
+	}
+	.el-form .el-form-item__label{
+		font-weight: 100 !important;
+	}
+	.el-form-height{
+		height: 750px;
+		overflow-y: auto;
+	}
+	.el-drawer-pr .el-drawer__body{
+		padding-right: 0 !important;
+	}
+	.el-drawer-pr .el-drawer__title{
+		font-weight: bold;
+		color: #333;
+	}
+	
+	.el-drawer-btns{
+		    display: flex;
+		    /* justify-content: start; */
+		    justify-content: end;
+		    margin: 10px 10px 0 0;
+	}
+	/* 11月优化 */
+	
 	.el-table{
 		--el-table-row-hover-bg-color: #EBF4FF !important;
 	}
+	
 	.el-drawer.ltr, .el-drawer.rtl{height: calc(100% - 50px)!important;}
 	.custom-drawer-modal{ 
 		top: 50px!important;

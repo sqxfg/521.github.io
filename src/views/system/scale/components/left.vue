@@ -110,42 +110,42 @@
 		<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 			v-model:limit="queryParams.pageSize" @pagination="getList" />
 		<!-- 添加或修改心理量表管理对话框 -->
-		<el-drawer :title="title" v-model="open" size="600px" modal-class="custom-drawer-modal">
-			<el-form ref="form" class="addScaleForm" :model="form" :rules="addformRules" label-width="140px">
+		<el-drawer :title="title" v-model="open" size="25%" modal-class="custom-drawer-modal" class="el-drawer-pr">
+			<el-form ref="form" class="el-form-height" :model="form" :rules="addformRules" label-width="150px">
 				<el-form-item label="量表名称" required prop="name">
-					<el-input v-model="form.name" placeholder="请输入量表名称" />
+					<el-input v-model="form.name" placeholder="请输入量表名称"  class="el-drawer-input-width"/>
 				</el-form-item>
 				<el-form-item label="量表标签" prop="labelId" required>
-					<el-select multiple v-model="form.labelId" class="m-2" placeholder="请选择量表标签">
+					<el-select multiple v-model="form.labelId" class="m-2 el-drawer-input-width" placeholder="请选择量表标签">
 						<el-option v-for="item in labelList" :key="item.id" :label="item.name" :value="item.id" />
 					</el-select>
 				</el-form-item>
-				<el-form-item label="量表介绍" prop="instruction" required>
-					<el-input v-model="form.instruction" type="textarea" placeholder="请输入内容" />
+				<el-form-item label="量表介绍" prop="instruction" required style="font-weight: 100;">
+					<el-input v-model="form.instruction" type="textarea" placeholder="请输入内容" class="el-drawer-input-width"/>
 				</el-form-item>
 				<el-form-item label="量表指导语" prop="introduce" required>
-					<el-input v-model="form.introduce" type="textarea" placeholder="请输入内容" />
+					<el-input v-model="form.introduce" type="textarea" placeholder="请输入内容" class="el-drawer-input-width"/>
 				</el-form-item>
 				<el-form-item label="阅读须知" prop="readingnotes" required>
-					<el-input v-model="form.readingnotes" type="textarea" placeholder="请输入内容" />
+					<el-input v-model="form.readingnotes" type="textarea" placeholder="请输入内容" class="el-drawer-input-width"/>
 				</el-form-item>
 				<el-form-item label="量表说明" prop="scaleexplain" required>
-					<el-input v-model="form.scaleexplain" type="textarea" placeholder="请输入是否删除" />
+					<el-input v-model="form.scaleexplain" type="textarea" placeholder="请输入量表说明" class="el-drawer-input-width"/>
 				</el-form-item>
 				<el-form-item label="量表适合最小年龄" prop="minage" required>
-					<el-input v-model="form.minage" type="number" placeholder="请输入量表适合最小年龄" />
+					<el-input v-model="form.minage" type="number" placeholder="请输入量表适合最小年龄" class="el-drawer-input-width"/>
 				</el-form-item>
 				<el-form-item label="量表适合最大年龄" prop="maxage" required>
-					<el-input v-model="form.maxage" type="number" placeholder="请输入量表适合最大年龄" />
+					<el-input v-model="form.maxage" type="number" placeholder="请输入量表适合最大年龄" class="el-drawer-input-width"/>
 				</el-form-item>
 				<el-form-item label="量表字典" prop="typevalue">
-					<el-input v-model="form.typevalue" placeholder="请输入量表字典" />
+					<el-input v-model="form.typevalue" placeholder="请输入量表字典" class="el-drawer-input-width"/>
 				</el-form-item>
 				<el-form-item label="量表总分设置" prop="scorenum" required>
-					<el-input v-model="form.scorenum" placeholder="请输入量表字典" />
+					<el-input v-model="form.scorenum" placeholder="请输入量表字典" class="el-drawer-input-width"/>
 				</el-form-item>
 				<el-form-item label="量表类型" prop="scaletype" >
-					<el-select v-model="form.scaletype" class="m-2" placeholder="请选择量表类型">
+					<el-select v-model="form.scaletype" class="m-2 el-drawer-input-width" placeholder="请选择量表类型">
 						<el-option label="总分量表" value="0" />
 						<el-option label="平均分量表" value="1" />
 					</el-select>
@@ -170,9 +170,9 @@
 					</el-radio-group>
 				</el-form-item>
 			</el-form>
-			<div slot="footer" class="dialog-footer custom-drawer-footer">
-				<el-button type="primary" @click="submitForm">确 定</el-button>
+			<div slot="footer" class="el-drawer-btns">
 				<el-button @click="cancel">取 消</el-button>
+				<el-button type="primary" @click="submitForm">确 定</el-button>
 			</div>
 		</el-drawer>
 		<importDialog v-if="openImportDialog" v-model:outerVisible="openImportDialog" ref="ImportDialogRef"
@@ -508,13 +508,7 @@
 	};
 </script>
 <style lang="scss">
-	.addScaleForm {
-
-		.el-input,
-		.el-textarea {
-			width: 350px;
-		}
-	}
+	
 
 	.instructionDiv {
 		width: 200px;
