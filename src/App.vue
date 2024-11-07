@@ -67,47 +67,7 @@
 		padding: 0;
 	}
 
-	/* 11月优化 */
-	.el-drawer-input-width {
-		width: 284px !important;
-	}
-
-	.el-form .el-form-item__label {
-		font-weight: 100 !important;
-	}
-
-	.el-form-height {
-		height: 750px;
-		overflow-y: auto;
-	}
-
-	.el-drawer-pr .el-drawer__body {
-		padding-right: 0 !important;
-	}
-	.el-drawer-pr .el-drawer__header {
-		margin-bottom: 20px;
-	}
-	.el-drawer-line {
-		width: 96%;
-		height: 1px;
-		background-color: rgba(151, 151, 151, 0.3) ;
-		display: flex;
-		justify-content: center;
-		margin: 0 0px 20px 0;
-	}
-	.el-drawer-pr .el-drawer__title {
-		font-weight: bold;
-		color: #333;
-	}
-
-	.el-drawer-btns {
-		display: flex;
-		/* justify-content: start; */
-		justify-content: end;
-		margin: 10px 28px 0 0;
-	}
-
-	/* 11月优化 */
+	
 
 	.el-table {
 		--el-table-row-hover-bg-color: #EBF4FF !important;

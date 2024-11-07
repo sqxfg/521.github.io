@@ -112,75 +112,74 @@
 			v-model:limit="queryParams.pageSize" @pagination="getList" />
 		<!-- 添加或修改心理量表管理对话框 -->
 		<el-drawer :title="title" v-model="open" size="25%" modal-class="custom-drawer-modal" class="el-drawer-pr">
-			<el-form ref="form" class="el-form-height" :model="form" :rules="addformRules" label-width="150px">
-				<div class="el-drawer-line"></div>
-				<el-form-item label="量表名称" required prop="name">
+			<div class="el-drawer-line"></div>
+			<el-form ref="form" class="el-form-height" :model="form" :rules="addformRules" label-width="155px">
+				<el-form-item label="量表名称 :" required prop="name">
 					<el-input v-model="form.name" placeholder="请输入量表名称" class="el-drawer-input-width" />
 				</el-form-item>
-				<el-form-item label="量表标签" prop="labelId" required>
+				<el-form-item label="量表标签 :" prop="labelId" required>
 					<el-select multiple v-model="form.labelId" class="m-2 el-drawer-input-width" placeholder="请选择量表标签">
 						<el-option v-for="item in labelList" :key="item.id" :label="item.name" :value="item.id" />
 					</el-select>
 				</el-form-item>
-				<el-form-item label="量表介绍" prop="instruction" required style="font-weight: 100;">
+				<el-form-item label="量表介绍 :" prop="instruction" required style="font-weight: 100;">
 					<el-input v-model="form.instruction" type="textarea" placeholder="请输入内容"
 						class="el-drawer-input-width" />
 				</el-form-item>
-				<el-form-item label="量表指导语" prop="introduce" required>
+				<el-form-item label="量表指导语 :" prop="introduce" required>
 					<el-input v-model="form.introduce" type="textarea" placeholder="请输入内容"
 						class="el-drawer-input-width" />
 				</el-form-item>
-				<el-form-item label="阅读须知" prop="readingnotes" required>
+				<el-form-item label="阅读须知 :" prop="readingnotes" required>
 					<el-input v-model="form.readingnotes" type="textarea" placeholder="请输入内容"
 						class="el-drawer-input-width" />
 				</el-form-item>
-				<el-form-item label="量表说明" prop="scaleexplain" required>
+				<el-form-item label="量表说明 :" prop="scaleexplain" required>
 					<el-input v-model="form.scaleexplain" type="textarea" placeholder="请输入量表说明"
 						class="el-drawer-input-width" />
 				</el-form-item>
-				<el-form-item label="量表适合最小年龄" prop="minage" required>
+				<el-form-item label="量表适合最小年龄 :" prop="minage" required>
 					<el-input v-model="form.minage" type="number" placeholder="请输入量表适合最小年龄"
 						class="el-drawer-input-width" />
 				</el-form-item>
-				<el-form-item label="量表适合最大年龄" prop="maxage" required>
+				<el-form-item label="量表适合最大年龄 :" prop="maxage" required>
 					<el-input v-model="form.maxage" type="number" placeholder="请输入量表适合最大年龄"
 						class="el-drawer-input-width" />
 				</el-form-item>
-				<el-form-item label="量表字典" prop="typevalue">
+				<el-form-item label="量表字典 :" prop="typevalue">
 					<el-input v-model="form.typevalue" placeholder="请输入量表字典" class="el-drawer-input-width" />
 				</el-form-item>
-				<el-form-item label="量表总分设置" prop="scorenum" required>
+				<el-form-item label="量表总分设置 :" prop="scorenum" required>
 					<el-input v-model="form.scorenum" placeholder="请输入量表字典" class="el-drawer-input-width" />
 				</el-form-item>
-				<el-form-item label="量表类型" prop="scaletype">
+				<el-form-item label="量表类型 :" prop="scaletype">
 					<el-select v-model="form.scaletype" class="m-2 el-drawer-input-width" placeholder="请选择量表类型">
 						<el-option label="总分量表" value="0" />
 						<el-option label="平均分量表" value="1" />
 					</el-select>
 				</el-form-item>
-				<el-form-item label="是否为预警量表" prop="iswarning" required>
+				<el-form-item label="是否为预警量表 :" prop="iswarning" required>
 					<el-radio-group v-model="form.iswarning" class="ml-4">
-						<el-radio label="0" size="large">是</el-radio>
-						<el-radio label="1" size="large">否</el-radio>
+						<el-radio-button label="0">是</el-radio-button>
+						<el-radio-button label="1">否</el-radio-button>
 					</el-radio-group>
 				</el-form-item>
-				<el-form-item label="是否为总分类型量表" prop="istotalscore" required>
+				<el-form-item label="是否为总分类型量表 :" prop="istotalscore" required>
 					<el-radio-group v-model="form.istotalscore" class="ml-4">
-						<el-radio label="0" size="large">是</el-radio>
-						<el-radio label="1" size="large">否</el-radio>
+						<el-radio-button label="0">是</el-radio-button>
+						<el-radio-button label="1">否</el-radio-button>
 					</el-radio-group>
 				</el-form-item>
-				<el-form-item label="是否为效度量表" prop="isvalid" required>
-					<!-- <el-input v-model="form.isvalid" placeholder="请输入0:有效度1：没有效度" /> -->
+				<el-form-item label="是否为效度量表 :" prop="isvalid" required>
 					<el-radio-group v-model="form.isvalid" class="ml-4">
-						<el-radio label="0" size="large">是</el-radio>
-						<el-radio label="1" size="large">否</el-radio>
+						<el-radio-button label="0">是</el-radio-button>
+						<el-radio-button label="1">否</el-radio-button>
 					</el-radio-group>
 				</el-form-item>
 			</el-form>
 			<div slot="footer" class="el-drawer-btns">
-				<el-button @click="cancel" >取 消</el-button>
-				<el-button type="primary" @click="submitForm" >确 定</el-button>
+				<el-button @click="cancel">取 消</el-button>
+				<el-button type="primary" @click="submitForm">确 定</el-button>
 			</div>
 		</el-drawer>
 		<importDialog v-if="openImportDialog" v-model:outerVisible="openImportDialog" ref="ImportDialogRef"
@@ -516,8 +515,6 @@
 	};
 </script>
 <style lang="scss">
-
-
 	.instructionDiv {
 		width: 200px;
 		overflow: hidden;
