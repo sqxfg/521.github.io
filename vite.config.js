@@ -38,14 +38,22 @@ export default defineConfig(({ mode, command }) => {
       port: 80,
       host: true,
       open: true,
-      proxy: {
-        // https://cn.vitejs.dev/config/#server-proxy
-        '/dev-api': {
-          target: 'http://localhost:8080',
-          changeOrigin: true,
-          rewrite: (p) => p.replace(/^\/dev-api/, '')
-        }
-      }
+     proxy: {
+     	// https://cn.vitejs.dev/config/#server-proxy
+     	'/dev-api': {
+     		// target: 'http://192.168.10.157:8080',
+     		// 宗原
+     		// target: 'http://192.168.10.37:8080',
+     		// target:'http://test.psyoa.cn/prod-api/',
+     		target:'https://bbt525.cn/prod-api',
+     		// target: 'http://192.168.10.157:8080',
+     		// 赵爽
+     		// target: 'http://192.168.10.106:8080',
+     		// target: 'http://192.168.10.148:8080',
+     		changeOrigin: true,
+     		rewrite: (p) => p.replace(/^\/dev-api/, '')
+     	}
+     }
     },
     //fix:error:stdin>:7356:1: warning: "@charset" must be the first rule in the file
     css: {
