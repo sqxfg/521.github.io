@@ -190,18 +190,12 @@
 			UniversalTitle,
 		},
 		methods: {
+			
 			getTaskTesterData(dateType) {
 				let data = {};
 				data.orgId = getStorage("orgId");
 				data.visId = this.visId;
-				let Type = "";
-				if (typeof dateType == "string") {
-					Type = dateType;
-					data.dateType = Type;
-				} else {
-					Type = dateType;
-				}
-				getTrackingList(this.addDateRange(data, Type)).then((res) => {
+				getTrackingList(this.addDateRange(data, dateType)).then((res) => {
 					this.taskTesterList = res.taskTesterList;
 					this.taskTesterData = this.getOptions(
 						this.taskTesterList,
@@ -214,15 +208,9 @@
 				let data = {};
 				data.orgId = getStorage("orgId");
 				data.visId = this.visId;
-				let Type = "";
-				if (typeof dateType == "string") {
-					Type = dateType;
-					data.dateType = Type;
-				} else {
-					Type = dateType;
-				}
+			
 
-				getConsultationList(this.addDateRange(data, Type)).then((res) => {
+				getConsultationList(this.addDateRange(data, dateType)).then((res) => {
 					this.consultationList = res.consultationList;
 					this.consultationData = this.getOptions(
 						this.consultationList,
@@ -236,17 +224,11 @@
 				let data = {};
 				data.orgId = getStorage("orgId");
 				data.visId = this.visId;
-				let Type = "";
-				if (typeof dateType == "string") {
-					Type = dateType;
-					data.dateType = Type;
-				} else {
-					Type = dateType;
-				}
-				getWorkList(this.addDateRange(data, Type)).then((res) => {
-					this.taskTesterList = res.taskTesterList;
+				
+				getWorkList(this.addDateRange(data, dateType)).then((res) => {
+					this.workList = res.workList;
 					this.workData = this.getOptions(
-						this.taskTesterList,
+						this.workList,
 						"心理工作",
 						"#517bc8"
 					);
@@ -256,18 +238,12 @@
 				let data = {};
 				data.orgId = getStorage("orgId");
 				data.visId = this.visId;
-				let Type = "";
-				if (typeof dateType == "string") {
-					Type = dateType;
-					data.dateType = Type;
-				} else {
-					Type = dateType;
-				}
-				getRecordList(this.addDateRange(data, Type)).then((res) => {
-					this.taskTesterList = res.taskTesterList;
+			
+				getRecordList(this.addDateRange(data, dateType)).then((res) => {
+					this.recordList = res.recordList;
 
 					this.recordData = this.getOptions(
-						this.taskTesterList,
+						this.recordList,
 						"心理记录",
 						"#517bc8"
 					);
@@ -323,7 +299,7 @@
 						},
 					},
 					series: [{
-						name: "title",
+						name: title,
 						type: "line",
 						data: YData,
 						itemStyle: {
