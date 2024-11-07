@@ -189,11 +189,7 @@
 	};
 </script>
 <style lang="scss">
-	.addScaleForm{
-		.el-input,.el-textarea{
-			width: 350px;
-		}
-	}
+	
 	.instructionDiv{
 		width: 200px;overflow: hidden;white-space: nowrap;text-overflow:ellipsis;
 	}
