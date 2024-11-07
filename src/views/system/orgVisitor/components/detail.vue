@@ -115,9 +115,9 @@
 
 					<el-table-column label="操作" width="150">
 						<template #default="scope">
-							<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+							<div class="border_t spanRowView" v-for="(item,index) of scope.row.orgTaskReportList">
 								<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']"
-									link @click="userReport(scope.row, '0')">
+									link @click="userReport(scope.row, '0',index)">
 									报告详情
 								</el-button>
 							</div>
@@ -256,14 +256,15 @@
 				console.log(this.queryParams, "？");
 				this.getList(index);
 			},
-			userReport(row, type) {
+			userReport(row, type,index) {
 				if (type == '0') {
+					let scaleId=row.orgTaskReportList[index].scaleId
 					this.$router.push({
 						path: "/testTask/individualReport",
 						query: {
 							taskId: row.taskId,
 							visitorId: row.visId,
-							scaleId: row.scaleId,
+							scaleId: scaleId,
 							templateId: row.orgTesttask.templateId,
 							id: row.id
 						},
