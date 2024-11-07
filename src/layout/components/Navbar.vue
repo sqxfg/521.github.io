@@ -1,7 +1,7 @@
 <template>
   <div class="navbar" :style="{ backgroundColor: sideTheme.sliderBg }">
     <div class="left-menu">
-      <div class="orgModel" v-if="!adminStatus">
+      <div class="orgModel" v-if="!adminStatus" :id="'orgModel'">
         <el-dropdown @command="handleCommandOrg" trigger="click">
           <span :style="{ color: sideTheme.bgColor }" style="font-size: 16px">
             {{ orgName }}
@@ -33,17 +33,34 @@
         v-if="!settingsStore.topNav"
       />
       <top-nav
-
         id="topmenu-container"
         class="topmenu-container"
         v-if="settingsStore.topNav"
       />
-
     </div>
     <div class="right-menu">
-      <div  v-if="level=='1'&&userStore.userDetail.orgNature!=5" class="dataBigScreen" :style="{backgroundColor:sliderObj.bgIconColor}"  @click="setBigScreen">
-        <div  class="icon"><el-icon :style="{color:sliderObj.iconColor}"><Expand /></el-icon></div>
-      <div  :style="{color:sliderObj.iconColor}">大屏数据</div>  
+      <div
+        class="dataBigScreen"
+        style="margin-right: 10px"
+        :style="{ backgroundColor: sliderObj.bgIconColor }"
+        @click="setDirver"
+      >
+        <div class="icon">
+          <el-icon style="color: #333"><Opportunity /></el-icon>
+        </div>
+        <div :style="{ color: sliderObj.iconColor }">系统指引</div>
+      </div>
+      <div
+        v-if="level == '1' && userStore.userDetail.orgNature != 5"
+        class="dataBigScreen"
+        :style="{ backgroundColor: sliderObj.bgIconColor }"
+        @click="setBigScreen"
+        :id="'bigScreen'"
+      >
+        <div class="icon">
+          <el-icon :style="{ color: sliderObj.iconColor }"><Expand /></el-icon>
+        </div>
+        <div :style="{ color: sliderObj.iconColor }">大屏数据</div>
       </div>
       <template v-if="false">
         <el-tooltip content="消息" effect="dark" placement="bottom">
@@ -83,7 +100,7 @@
           <size-select id="size-select" class="right-menu-item hover-effect" />
         </el-tooltip> -->
       </template>
-      <div class="avatar-container">
+      <div class="avatar-container" :id="'avatar'">
         <el-dropdown
           @command="handleCommand"
           class="right-menu-item hover-effect"
@@ -150,7 +167,7 @@
 </template>
 
 <script setup>
-import { ElMessageBox,ElMessage  } from "element-plus";
+import { ElMessageBox, ElMessage } from "element-plus";
 import Breadcrumb from "@/components/Breadcrumb";
 import TopNav from "@/components/TopNav";
 import Hamburger from "@/components/Hamburger";
@@ -212,8 +229,8 @@ let sliderObj = {
   sliderBg: "",
   textColor: "",
   bgColor: "",
-  iconColor:'',
-  bgIconColor:'#fff',
+  iconColor: "",
+  bgIconColor: "#fff",
 };
 const unreadNum = ref("");
 const param = computed(() => userStore.userDetail.userName);
@@ -227,9 +244,9 @@ const orgName = computed(() => {
     return getStorage("orgName");
   }
 });
-const level = computed(() => userStore.level);  
+const level = computed(() => userStore.level);
 
-const orgNature=computed(() => userStore.organInfo.orgNature);  
+const orgNature = computed(() => userStore.organInfo.orgNature);
 const adminStatus = computed(() => userStore.adminStatus);
 const sideTheme = computed(() => {
   switch (settingsStore.sideTheme) {
@@ -237,40 +254,38 @@ const sideTheme = computed(() => {
       sliderObj.sliderBg = variables.menuBackground;
       sliderObj.textColor = variables.menuColor;
       sliderObj.bgColor = "#FFFFFF";
-      sliderObj.iconColor='#323549'
-      sliderObj.bgIconColor='#fff'
+      sliderObj.iconColor = "#323549";
+      sliderObj.bgIconColor = "#fff";
       break;
     case "theme-light":
       sliderObj.sliderBg = variables.menuLightBackground;
       sliderObj.textColor = variables.menuLightColor;
-      sliderObj.bgIconColor='#3794FE'
+      sliderObj.bgIconColor = "#3794FE";
       sliderObj.bgColor = "#409EFF";
-      sliderObj.iconColor='#fff'
-      console.log(456)
+      sliderObj.iconColor = "#fff";
+      console.log(456);
       break;
     case "theme-green":
       sliderObj.sliderBg = variables.menuGreenBackground;
       sliderObj.textColor = variables.menuGreenColor;
       sliderObj.bgColor = "#fff";
-      sliderObj.iconColor='#0DAF60'
-      sliderObj.bgIconColor='#fff'
-      console.log(789)
+      sliderObj.iconColor = "#0DAF60";
+      sliderObj.bgIconColor = "#fff";
+      console.log(789);
       break;
     case "theme-blue":
       sliderObj.sliderBg = variables.menuBlueBackground;
       sliderObj.textColor = variables.menuBlueColor;
       sliderObj.bgColor = "#fff";
-      sliderObj.iconColor='#409EFF'
-      sliderObj.bgIconColor='#fff'
-      console.log(10)
+      sliderObj.iconColor = "#409EFF";
+      sliderObj.bgIconColor = "#fff";
+      console.log(10);
   }
   return sliderObj;
 });
 onMounted(() => {
   window.addEventListener("message", payEvent);
-  console.log(userStore.userDetail.orgNature,orgNature,'orgNature')
-
-
+  console.log(userStore.userDetail.orgNature, orgNature, "orgNature");
 });
 function payEvent(e) {
   unreadNum.value = e.data;
@@ -369,26 +384,42 @@ const emits = defineEmits(["setLayout"]);
 function setLayout() {
   emits("setLayout");
 }
-const setBigScreen=()=>{
-  console.log(isSameDay(userStore.userDetail.createTime))
-  if(isSameDay(userStore.userDetail.createTime)){
+const setDirver = () => {
+  ElMessageBox.confirm(
+    "是否要进行新手指引，确认后系统将加载指引流程",
+    "系统提示",
+    {
+      confirmButtonText: "开始引导",
+      cancelButtonText: "取消",
+      type: "warning",
+    }
+  )
+    .then(() => {
+      // 引导开启
+      emits("setDirver");
+    })
+    .catch(() => {});
+};
+const setBigScreen = () => {
+  console.log(isSameDay(userStore.userDetail.createTime));
+  if (isSameDay(userStore.userDetail.createTime)) {
     ElMessage({
-    message: '新创建账号请次日查看大屏数据分析',
-    type: 'warning',
-  })
-  }else{
-
-    const url= proxy.$router.resolve({ path: "/BigScreen" });
-  window.open(url.href,"_blank");
+      message: "新创建账号请次日查看大屏数据分析",
+      type: "warning",
+    });
+  } else {
+    const url = proxy.$router.resolve({ path: "/BigScreen" });
+    window.open(url.href, "_blank");
   }
-
-}
-const isSameDay=(currentDate)=>{
-let time=new Date(currentDate)
-return time.getFullYear() === new Date().getFullYear() &&
-time.getMonth() === new Date().getMonth() &&
-time.getDate() === new Date().getDate()
-      }
+};
+const isSameDay = (currentDate) => {
+  let time = new Date(currentDate);
+  return (
+    time.getFullYear() === new Date().getFullYear() &&
+    time.getMonth() === new Date().getMonth() &&
+    time.getDate() === new Date().getDate()
+  );
+};
 </script>
 
 <style lang="scss" scoped>
@@ -498,20 +529,20 @@ time.getDate() === new Date().getDate()
   }
 }
 
-.dataBigScreen{
-width: 120px;
-padding: 0  15px;
-height: 35px;
-background: #fff;
-border-radius: 20px;
-text-align: center;
-margin-top: 7.5px;
-line-height: 35px;
-display: flex;
-justify-content: space-around;
+.dataBigScreen {
+  width: 120px;
+  padding: 0 15px;
+  height: 35px;
+  background: #fff;
+  border-radius: 20px;
+  text-align: center;
+  margin-top: 7.5px;
+  line-height: 35px;
+  display: flex;
+  justify-content: space-around;
   color: #333;
   cursor: pointer;
-  .icon{
+  .icon {
     margin-top: 3px;
   }
 }

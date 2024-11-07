@@ -18,6 +18,7 @@
             v-for="(p, index) of moduleList"
             @click="toRouter(index)"
             class="manipulate-module"
+            :id="p.title"
           >
             {{ p.title }}
           </div>
@@ -59,7 +60,9 @@
                           : route.path + route.redirect
                       "
                     >
-                      <div v-if="route.meta">{{ route.meta.title }}</div>
+                      <div v-if="route.meta" :id="[route.meta.title]">
+                        {{ route.meta.title }}
+                      </div>
                     </app-link>
                   </div>
 
