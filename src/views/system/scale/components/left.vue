@@ -202,8 +202,10 @@
 	import importDialog from "@/components/importDialog"
 	import {
 		getToken,
-		getStorage
+		getStorage,
+		getTenantName
 	} from "@/utils/auth"
+	
 	export default {
 		name: "Scale",
 		components: {
@@ -228,7 +230,8 @@
 					updateSupport: 0,
 					// 设置上传的请求头部
 					headers: {
-						Authorization: "Bearer " + getToken()
+						Authorization: "Bearer " + getToken(),
+						Tenantname:getTenantName()
 					},
 					// 上传的地址
 					url: import.meta.env.VITE_APP_BASE_API + "/system/scale/importData"
