@@ -119,7 +119,10 @@ function showTips() {
         position: "left",
         onNextClick: async () => {
           await useAppStore().toggleSideBar();
-          driverObj.moveNext(); // 下一步的回调函数，可以自定义，若不写，则默认为下一步
+          let timer = setTimeout(() => {
+            driverObj.moveNext();
+          }, 200);
+          // 下一步的回调函数，可以自定义，若不写，则默认为下一步
         },
       },
     },
@@ -261,6 +264,7 @@ function showTips() {
   });
 
   driverObj.drive();
+  clearTimeout(timer);
 }
 onUnmounted(() => {
   // 卸载driver.js
