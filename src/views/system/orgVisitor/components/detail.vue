@@ -1,19 +1,13 @@
 <template>
 	<div class="app-container" style="position: relative">
-		<div class="">
-			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
-		</div>
-		<el-form label-width="120px" class="_form">
+		<backTop backTitle="查看人员"></backTop>
+		<el-descriptions class="el-descriptions-style" border column="2">
 			<div v-for="item of labelList">
-				<el-form-item prop="userName" :label="item.label + '：'" v-if="item.value">
-					<div class="item_content overFloa">
-						<el-tooltip :content="item.value">
-							{{ item.value }}
-						</el-tooltip>
-					</div>
-				</el-form-item>
+				<el-descriptions-item :label="item.label + '：'" v-if="item.value">
+						{{item.value}}
+				</el-descriptions-item>
 			</div>
-		</el-form>
+		</el-descriptions>
 		<el-tabs v-model="activeName" @tab-click="changeTabs">
 			<el-tab-pane label="测评任务报告" name="left">
 				<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
@@ -195,7 +189,8 @@
 
 					<el-table-column label="操作" width="150">
 						<template #default="scope">
-							<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link @click="userReport(scope.row, '1')">
+							<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link
+								@click="userReport(scope.row, '1')">
 								报告详情
 							</el-button>
 						</template>
@@ -329,7 +324,7 @@
 				}
 			},
 			getInfo(detail) {
-				console.log(detail,"detail");
+				console.log(detail, "detail");
 				let sex = "";
 				let nation = "";
 				let health = "";
@@ -437,6 +432,7 @@
 </script>
 
 <style scoped>
+	
 	.spanRowView {
 		width: 100%;
 		white-space: nowrap;
