@@ -5,53 +5,53 @@
 			<div class="everyView">
 				<div class="label">量表介绍 :</div>
 				<el-switch v-model="formVal.scaleIntroduce"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4"
 					@change="changeVal('scaleIntroduce')" />
 			</div>
 			<div class="titleStyle">平台科普设置 <span class="spanText">此区域只屏蔽科普资源；不屏蔽此功能内容。</span></div>
 			<div class="everyView">
 				<div class="label">是否使用平台科普文章 :</div>
 				<el-switch v-model="formVal.usePlatformArticle"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4"
 					@change="changeVal('usePlatformArticle')" />
 			</div>
 			<div class="everyView">
 				<div class="label">是否使用平台科普视频 :</div>
 				<el-switch v-model="formVal.usePlatformVideo"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4"
 					@change="changeVal('usePlatformVideo')" />
 			</div>
 			<div class="everyView">
 				<div class="label">是否使用平台科普音频 :</div>
 				<el-switch v-model="formVal.usePlatformAudio"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4"
 					@change="changeVal('usePlatformAudio')" />
 			</div>
 			<div class="everyView">
 				<div class="label">心理精选功能 :</div>
 				<el-switch v-model="formVal.mentalTrainingHandpick"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4"
 					@change="changeVal('mentalTrainingHandpick')" />
 			</div>
 			<div class="titleStyle">自主测评设置 <span class="spanText">此区域只屏蔽科普资源；不屏蔽此功能内容。</span></div>
 			<div class="everyView">
 				<div class="label">是否开放自主测评 :</div>
 				<el-switch v-model="formVal.independentEvaluation"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4"
 					@change="changeVal('independentEvaluation')" />
 			</div>
 			<!-- <div class="titleStyle">评价功能设置</div>
 			<div class="everyView">
 				<div class="label">公开评价 :</div>
 				<el-switch v-model="formVal.publicEvaluation"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4"
 					@change="changeVal('publicEvaluation')" />
 			</div> -->
 			<div class="titleStyle">预约功能设置</div>
 			<div class="everyView">
 				<div class="label">预约咨询 :</div>
 				<el-switch v-model="formVal.appointment"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4"
 					@change="changeVal('appointment')" />
 			</div>
 		</div>

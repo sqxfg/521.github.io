@@ -44,7 +44,7 @@
 
 			<el-form-item label="是否开启量表介绍 : ">
 				<el-switch v-model="formVal.isOpen"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
+					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4" />
 			</el-form-item>
 			<el-form-item prop="contactName" label="※负责人 : ">
 				<el-select placeholder="请选择负责人" v-model="formVal.contactName">
