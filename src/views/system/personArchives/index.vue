@@ -34,8 +34,8 @@
 			<el-col :span="1.5">
 				<el-button class="_btn" type="primary" plain @click="importArchives">批量导出档案</el-button>
 				<el-button class="_btn" type="warning" plain @click="sendArchives('','1')">批量发送档案完善</el-button>
-        <el-button class="_btn" type="warning" plain v-hasPermi="['system:personArchives:batchPerfection']"
-                   @click="improveArchives">批量完善档案信息</el-button>
+				<el-button class="_btn" type="warning" plain v-hasPermi="['system:personArchives:batchPerfection']"
+					@click="improveArchives">批量完善档案信息</el-button>
 			</el-col>
 
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
@@ -45,7 +45,8 @@
 			<el-table v-loading="loading" :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="visitorId"
 				border stripe ref="TABLE" @select="selectVal" @select-all="getSelectAllVal">
 				<el-table-column type="selection" width="55" reserve-selection />
-				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip	width="100" />
+				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+					width="100" />
 				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
 				<el-table-column prop="visitorName" label="姓名" show-overflow-tooltip />
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip>
@@ -110,34 +111,30 @@
 		<importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
 			:downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle">
 		</importDialog>
-		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @open="open" @close="closed"> 
-			<template #header>
-				<span class="_title">发送档案完善</span>
-			</template>
-			<div style="font-size: 13px;">
-				<div class="personNum" v-if="btnType==1">
-					<div>您已选择{{tableCheckedVal.length}}人进行批量发送</div>
-					<el-button size="small" type="primary" link @click="openPersonList">
-						{{showPerson?'折叠':'展开'}}
-					</el-button>
-				</div>
-				<div v-if="showPerson" class="_personList">
-					<el-tooltip class="item" effect="dark" :content="personList.toString()" placement="top-start">
+		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @open="open"
+			@close="closed" title="发送档案完善" size="25%" class="el-drawer-pr">
+			<div class="el-drawer-line"></div>
+			<el-form label-width="155px" :model="formVal" ref="formVal" :rules="rules" class="el-form-height">
+				<div style="margin-bottom: 10px;" v-if="btnType==1">
+					<div class="personNum">
+						<div>您已选择{{tableCheckedVal.length}}人进行批量发送</div>
+						<el-button size="small" type="primary" link @click="openPersonList">
+							{{showPerson?'折叠':'展开'}}
+						</el-button>
+					</div>
+					<div v-if="showPerson" class="_personList">
 						{{personList.toString()}}
-					</el-tooltip>
+					</div>
 				</div>
-			</div>
-			<el-form label-width="200px" :model="formVal" ref="formVal" :rules="rules">
-				<el-form-item prop="temId" label="※请选择完善模板 : ">
+				<el-form-item prop="temId" label="请选择完善模板 : ">
 					<el-select placeholder="请选择完善模板" v-model="formVal.temId">
 						<el-option :label="item.temName" :value="item.temId" v-for="item of TemList" />
 					</el-select>
 				</el-form-item>
-
 			</el-form>
-			<div class="_btns">
-				<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
-				<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
+			<div slot="footer" class="el-drawer-btns">
+				<el-button @click="cancel('formVal')">取 消</el-button>
+				<el-button type="primary" @click="submitForm('formVal')">确 定</el-button>
 			</div>
 		</el-drawer>
 	</div>
@@ -154,10 +151,10 @@
 		sendTem,
 		getTemplateList
 	} from "@/api/system/personArchives";
-  import {
-    getOrgVisitorPlus,
-    getPersonneTypeList,
-  } from "@/api/system/orgVisitor";
+	import {
+		getOrgVisitorPlus,
+		getPersonneTypeList,
+	} from "@/api/system/orgVisitor";
 	import {
 		getStructureTree,
 		getStructure
@@ -245,8 +242,8 @@
 				// this.tableCheckedVal = []
 			},
 			open() {
-				this.personList=[]
-				console.log(this.tableCheckedVal,"this.tableCheckedVal");
+				this.personList = []
+				console.log(this.tableCheckedVal, "this.tableCheckedVal");
 				this.$refs['formVal'].resetFields();
 				if (this.tableCheckedVal && this.tableCheckedVal.length > 0) {
 					this.tableCheckedVal.forEach(item => {
@@ -259,7 +256,7 @@
 					pageNum: 1,
 					pageSize: 100,
 					orgId: localStorage.getItem("orgId"),
-					persionType:"0"
+					persionType: "0"
 				}
 				getTemplateList(data).then(res => {
 					this.TemList = res.rows
@@ -291,9 +288,9 @@
 			},
 			// 导出
 			importArchives() {
-				let tableCheckedIds=[]
-				if(this.tableCheckedVal.length>0){
-					this.tableCheckedVal.forEach(item=>{
+				let tableCheckedIds = []
+				if (this.tableCheckedVal.length > 0) {
+					this.tableCheckedVal.forEach(item => {
 						tableCheckedIds.push(item.split("&")[0])
 					})
 				}
@@ -311,7 +308,7 @@
 					...data
 				}, `人员档案列表${str}.zip`).then(res => {
 					this.$refs.TABLE.clearSelection();
-					this.tableCheckedVal=[]
+					this.tableCheckedVal = []
 				})
 			},
 			// 发送档案
@@ -391,7 +388,7 @@
 				this.queryParams.orgId = getStorage("orgId")
 				this.queryParams.userId = getStorage("userId")
 				this.queryParams.roleId = getStorage("roleId")
-        getOrgVisitorPlus(this.queryParams).then(res => {
+				getOrgVisitorPlus(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
 					setTimeout(() => {
@@ -433,9 +430,9 @@
 					this.typeNameList = res.rows;
 				});
 			},
-      cancel() {
-        this.isShow = false;
-      }
+			cancel() {
+				this.isShow = false;
+			}
 		},
 		mounted() {
 			this.getList()
@@ -449,14 +446,18 @@
 <style scoped>
 	.personNum {
 		display: flex;
-		justify-content: space-around;
+		justify-content: space-between;
+		margin-left: 34px;
+		font-size: 14px;
+		color: #333;
+		width: 325px;
 	}
 
 	._personList {
-		width: 100%;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		margin: 20px auto;
+		width: 325px;
+		margin: 20px 0 0 34px;
+		font-size: 13px;
+		color: #606266;
+		letter-spacing: 1px;
 	}
 </style>

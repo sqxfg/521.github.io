@@ -6,7 +6,7 @@
 			<span class="_title">人员类型</span>
 		</template>
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-			<el-form-item prop="typeName" label="※类型名称 : ">
+			<el-form-item prop="typeName" label="类型名称 : ">
 				<el-input class="_inputWidth" v-model="formVal.typeName" placeholder="请输入类型名称"    
 					 />
 			</el-form-item>

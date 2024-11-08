@@ -1,31 +1,13 @@
 <template>
 	<div class="_content_">
 		<UniversalTitle :Title="'基本信息'"></UniversalTitle>
-
-		<!--    <el-form label-width="120px" class="_form" v-if="temLabelList.length > 0">-->
-		<!--      <div v-for="item of temLabelList">-->
-		<!--        <el-form-item-->
-		<!--          prop="userName"-->
-		<!--          :label="item.label + '：'"-->
-		<!--          v-if="item.value"-->
-		<!--        >-->
-		<!--          <div class="item_content overFloa">-->
-		<!--            <el-tooltip :content="item.value">-->
-		<!--              {{ item.value }}-->
-		<!--            </el-tooltip>-->
-		<!--          </div>-->
-		<!--        </el-form-item>-->
-		<!--      </div>-->
-		<!--    </el-form>-->
-		<el-form label-width="120px" class="_form">
+		<el-descriptions class="el-descriptions-style" border column="2">
 			<div v-for="item of labelList">
-				<el-form-item prop="userName" :label="item.label + '：'" v-if="item.value">
-					<div class="item_content">
-						{{ item.value }}
-					</div>
-				</el-form-item>
+				<el-descriptions-item :label="item.label + '：'" v-if="item.value">
+						{{item.value}}
+				</el-descriptions-item>
 			</div>
-		</el-form>
+		</el-descriptions>
 		<UniversalTitle :Title="'心理状态跟踪记录'"></UniversalTitle>
 		<div class="_text">
 			折线图表默认展示近一个月内的所有心理记录数据，您可以根据时间进行筛选展示。
@@ -106,7 +88,6 @@
 </template>
 
 <script>
-	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 	import {
 		getOrgVisitor,
 		getPersonneTypeList
@@ -186,11 +167,9 @@
 			};
 		},
 		props: ["visId", "temId"],
-		components: {
-			UniversalTitle,
-		},
+	
 		methods: {
-			
+
 			getTaskTesterData(dateType) {
 				let data = {};
 				data.orgId = getStorage("orgId");
@@ -208,7 +187,7 @@
 				let data = {};
 				data.orgId = getStorage("orgId");
 				data.visId = this.visId;
-			
+
 
 				getConsultationList(this.addDateRange(data, dateType)).then((res) => {
 					this.consultationList = res.consultationList;
@@ -224,7 +203,7 @@
 				let data = {};
 				data.orgId = getStorage("orgId");
 				data.visId = this.visId;
-				
+
 				getWorkList(this.addDateRange(data, dateType)).then((res) => {
 					this.workList = res.workList;
 					this.workData = this.getOptions(
@@ -238,7 +217,7 @@
 				let data = {};
 				data.orgId = getStorage("orgId");
 				data.visId = this.visId;
-			
+
 				getRecordList(this.addDateRange(data, dateType)).then((res) => {
 					this.recordList = res.recordList;
 
@@ -394,40 +373,9 @@
 							item.value = item.typeName;
 						}
 					});
-
-					let arr = [{
-							label: "姓名",
-							value: informationList[0].visitorName,
-						},
-						{
-							label: "手机号",
-							value: informationList[0].phonenumber,
-						},
-						{
-							label: "身份证号",
-							value: informationList[0].identity,
-						},
-						{
-							label: "性别",
-							value: sex,
-						},
-						{
-							label: "民族",
-							value: nation,
-						},
-						{
-							label: "人员类型",
-							value: personType,
-						},
-						{
-							label: "健康状态",
-							value: health,
-						},
-						{
-							label: "所属组织",
-							value: informationList[0].strName,
-						},
-					];
+					let
+						arr = []
+					
 					// 档案完善的字段信息
 					this.content = informationList[0].content;
 					this.fieldNames = informationList[0].fieldNames;
@@ -438,6 +386,40 @@
 							data.value = this.content.split("#")[index];
 							arr.push(data);
 						});
+					}else{
+						arr = [{
+								label: "姓名",
+								value: informationList[0].visitorName,
+							},
+							{
+								label: "手机号",
+								value: informationList[0].phonenumber,
+							},
+							{
+								label: "身份证号",
+								value: informationList[0].identity,
+							},
+							{
+								label: "性别",
+								value: sex,
+							},
+							{
+								label: "民族",
+								value: nation,
+							},
+							{
+								label: "人员类型",
+								value: personType,
+							},
+							{
+								label: "健康状态",
+								value: health,
+							},
+							{
+								label: "所属组织",
+								value: informationList[0].strName,
+							},
+						];
 					}
 					this.labelList = arr;
 				});

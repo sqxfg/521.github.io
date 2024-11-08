@@ -1,7 +1,7 @@
 <template>
 	<div class="app-container">
-		<el-button class="btn" type="primary" plain @click="back()">返回</el-button>
-		<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	">
+		<backTop backTitle="查看电子档案"></backTop>
+		<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	" style="margin-top: 25px;">
 			<el-tab-pane :label="item" :name="index" v-for="(item,index) of labelList" >
 				<information v-if="index==0" :visId="visId" :temId='temId' ref="information"></information>
 				<evaluationList v-else-if="index==1" :visId="visId" ref="evaluationList"></evaluationList>

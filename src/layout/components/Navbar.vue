@@ -27,11 +27,11 @@
         class="hamburger-container"
         @toggleClick="toggleSideBar"
       />
-      <breadcrumb
+     <!-- <breadcrumb
         id="breadcrumb-container"
         class="breadcrumb-container"
         v-if="!settingsStore.topNav"
-      />
+      /> -->
       <top-nav
         id="topmenu-container"
         class="topmenu-container"

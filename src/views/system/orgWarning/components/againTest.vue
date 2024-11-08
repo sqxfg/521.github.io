@@ -31,7 +31,7 @@
 			</el-form-item>
 			<el-form-item prop="isOpen" label="是否更换量表 : ">
 				<el-switch v-model="formVal.isOpen"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changesWitch" />
+					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4" @change="changesWitch" />
 			</el-form-item>
 			<el-form-item v-if="formVal.showChangeBtn">
 				<el-tag v-for="tag in tableCheckedVal" :key="tag.name" closable @close="delectScale(tag)">

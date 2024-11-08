@@ -6,10 +6,10 @@
 				<span class="_title">模板</span>
 			</template>
 			<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-				<el-form-item prop="temName" label="※模板名称 : ">
+				<el-form-item prop="temName" label="模板名称 : ">
 					<el-input class="_inputWidth" v-model="formVal.temName" placeholder="请输入模板名称" />
 				</el-form-item>
-				<el-form-item prop="nickName" label="※请选择字段 : ">
+				<el-form-item prop="nickName" label="请选择字段 : ">
 					以下所有字段引用字段库中的所有字段及分类。请在以下字段中选择此模板包含的字段信息
 				</el-form-item>
 				<el-checkbox-group v-model="formVal.FieldIds" class="_checkBox" >
