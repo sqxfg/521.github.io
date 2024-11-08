@@ -1,4 +1,6 @@
-import { createApp } from 'vue'
+import {
+	createApp
+} from 'vue'
 
 import Cookies from 'js-cookie'
 
@@ -15,12 +17,16 @@ import router from './router'
 import directive from './directive' // directive
 // 引入echarts
 import VChart from "vue-echarts";
-import {use} from  "echarts/core";
-import   "echarts";
+import {
+	use
+} from "echarts/core";
+import "echarts";
 
 // 注册指令
 import plugins from './plugins' // plugins
-import { download } from '@/utils/request'
+import {
+	download
+} from '@/utils/request'
 
 // svg图标
 import 'virtual:svg-icons-register'
@@ -28,8 +34,17 @@ import SvgIcon from '@/components/SvgIcon'
 import elementIcons from '@/components/SvgIcon/svgicon'
 import './permission' // permission control
 
-import { useDict } from '@/utils/dict'
-import { parseTime, resetForm, addDateRange, handleTree, selectDictLabel, selectDictLabels } from '@/utils/ruoyi'
+import {
+	useDict
+} from '@/utils/dict'
+import {
+	parseTime,
+	resetForm,
+	addDateRange,
+	handleTree,
+	selectDictLabel,
+	selectDictLabels
+} from '@/utils/ruoyi'
 
 
 // 分页组件
@@ -49,7 +64,7 @@ import TreeSelect from '@/components/TreeSelect'
 // 字典标签组件
 import DictTag from '@/components/DictTag'
 import backTop from "@/components/backTop/index.vue";
-
+import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 
 //滑块认证
 //import dragVerify from '@/vue-drag-verify2'
@@ -67,6 +82,8 @@ app.config.globalProperties.selectDictLabels = selectDictLabels
 
 // 全局组件挂载
 app.component('DictTag', DictTag)
+app.component('UniversalTitle', UniversalTitle)
+
 app.component('backTop', backTop)
 
 app.component('Pagination', Pagination)
@@ -90,9 +107,8 @@ app.component('svg-icon', SvgIcon)
 directive(app)
 // 使用element-plus 并且设置全局的大小
 app.use(ElementPlus, {
-  locale: locale,
-  // 支持 large、default、small
-  size: Cookies.get('size') || 'default'
+	locale: locale,
+	// 支持 large、default、small
+	size: Cookies.get('size') || 'default'
 })
 app.mount('#app')
-

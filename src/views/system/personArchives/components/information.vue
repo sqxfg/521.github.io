@@ -88,7 +88,6 @@
 </template>
 
 <script>
-	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 	import {
 		getOrgVisitor,
 		getPersonneTypeList
@@ -168,9 +167,7 @@
 			};
 		},
 		props: ["visId", "temId"],
-		components: {
-			UniversalTitle,
-		},
+	
 		methods: {
 
 			getTaskTesterData(dateType) {
