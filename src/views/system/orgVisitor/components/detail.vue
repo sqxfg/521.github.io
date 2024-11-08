@@ -416,7 +416,7 @@
 				typeKey: "org_members",
 				pageNum: 1,
 				pageSize: 1000,
-				orgId: localStorage.getItem("orgId"),
+				orgId: getStorage("orgId"),
 			};
 			getPersonneTypeList(data2).then((res) => {
 				this.typeNameList = res.rows;
