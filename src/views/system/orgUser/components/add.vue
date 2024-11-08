@@ -70,7 +70,6 @@
       <div v-if="isShowInterView">
         <el-row
           :gutter="24"
-          style="align-items: center"
           v-for="(item, index) of formVal.roleStructureJson"
           :key="index"
         >
@@ -98,6 +97,7 @@
           <!-- 等同院系年级班级 -->
           <el-col :span="6">
             <el-form-item
+              style="align-items: start"
               :label="'分配数据权限 ：'"
               :prop="'roleStructureJson.' + index + '.postIds'"
               :rules="rules.roleStructureJson.postIds"
@@ -149,7 +149,7 @@
             <el-button
               size="small"
               type="danger"
-              style=""
+              style="margin-top: 10px"
               @click.prevent="removeDomain(item, index)"
               v-if="formVal.roleStructureJson.length > 1"
               >删除</el-button
@@ -354,7 +354,7 @@ export default {
           attendantId: "",
           introduce: "",
           remark: "",
-        }
+        };
         that.isAttendantId = false;
       } else {
         that.getRow(that.row);

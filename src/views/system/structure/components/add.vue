@@ -1,6 +1,8 @@
 <template>
   <el-drawer
+    size="25%"
     modal-class="custom-drawer-modal"
+    class="el-drawer-pr"
     v-model="isShow"
     direction="rtl"
     :modal="true"
@@ -14,8 +16,8 @@
     </template>
     <el-form
       v-if="type == '3'"
-      label-width="120px"
-      class="_addInputs"
+      label-width="155px"
+      class="el-form-height"
       :model="formVal"
       ref="formVal"
     >
@@ -32,7 +34,7 @@
             v-model="item.typeName"
             :readonly="item.increaseType == 0"
             placeholder="请输入字段选项"
-            class="_input m-l-input"
+            class="el-drawer-input-width"
             @blur="editType(item)"
           />
         </el-form-item>
@@ -49,8 +51,8 @@
     </el-form>
     <el-form
       v-else
-      label-width="170px"
-      class="_addInputs"
+      label-width="155px"
+      class="el-form-height"
       :model="formVal"
       ref="formVal"
       :rules="rules"
@@ -66,22 +68,27 @@
           clearable
           :disabled="isDisabled"
           @change="changeStr"
+          class="m-2 el-drawer-input-width"
           placeholder="请选择上级组织"
           v-model="formVal.SuperiorsId"
-		  ref="cascader"
+          ref="cascader"
         ></el-cascader>
       </el-form-item>
       <el-form-item prop="strName" label="组织名称 : ">
         <el-input
           v-model="formVal.strName"
           placeholder="请输入组织名称"
-          class="_input"
-          :disabled = "type === '1' && this.formVal.upgrade "
+          class="el-drawer-input-width"
+          :disabled="type === '1' && this.formVal.upgrade"
         />
       </el-form-item>
 
       <el-form-item prop="strType" label="组织类型 : ">
-        <el-select placeholder="请选择组织类型" v-model="formVal.strType">
+        <el-select
+          placeholder="请选择组织类型"
+          v-model="formVal.strType"
+          class="m-2 el-drawer-input-width"
+        >
           <el-option
             :label="item.typeName"
             :value="item.typeValue"
@@ -91,15 +98,24 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item prop="grade" label="年级信息 : " v-if="this.orgNature === '0' && type === '1'">
-        <el-input v-model="formVal.grade" placeholder="请输入年级信息" class="_input"/>
+      <el-form-item
+        prop="grade"
+        label="年级信息 : "
+        v-if="this.orgNature === '0' && type === '1'"
+      >
+        <el-input
+          v-model="formVal.grade"
+          placeholder="请输入年级信息"
+          class="el-drawer-input-width"
+        />
       </el-form-item>
 
       <el-form-item prop="headUser" label="组织负责人 : ">
         <el-select
-            placeholder="请选择组织负责人"
-            v-model="formVal.headUser"
-            @change="changeHeadUser($event)"
+          placeholder="请选择组织负责人"
+          v-model="formVal.headUser"
+          @change="changeHeadUser($event)"
+          class="m-2 el-drawer-input-width"
         >
           <el-option
             :label="item.nickName"
@@ -109,12 +125,19 @@
           />
         </el-select>
         <!-- <div>当前负责人未关联管理员角色，请及时关联对应账号角色</div> -->
-        <div style="color:#d88208">负责人不存在的话，请在子管理员页面添加。</div>
+        <div style="color: #d88208">
+          负责人不存在的话，请在子管理员页面添加。
+        </div>
       </el-form-item>
-      <el-form-item prop="headUserRoleId" label="该负责人关联的角色 : " v-if="this.roleList !== '' && this.roleList.length > 1">
+      <el-form-item
+        prop="headUserRoleId"
+        label="该负责人关联的角色 : "
+        v-if="this.roleList !== '' && this.roleList.length > 1"
+      >
         <el-select
           placeholder="请选择该负责人关联的角色"
           v-model="formVal.headUserRoleId"
+          class="m-2 el-drawer-input-width"
         >
           <el-option
             :label="item.roleName"
@@ -132,13 +155,19 @@
 
     <el-form-item>
       <el-button type="primary" v-if="isAdd" @click="addElement" class=" "
-        >添加</el-button>
+        >添加</el-button
+      >
     </el-form-item>
-    <div class="_btns">
+    <div slot="footer" class="el-drawer-btns">
       <el-button type="primary" @click="cancel('formVal')" class="cancel"
         >取消</el-button
       >
-      <el-button  v-if="type != '3'" @click="submitForm('formVal', '0')" type="primary" class="">
+      <el-button
+        v-if="type != '3'"
+        @click="submitForm('formVal', '0')"
+        type="primary"
+        class=""
+      >
         保存</el-button
       >
     </div>
@@ -154,7 +183,8 @@ import {
   structureType,
   addStructureType,
   editStructureType,
-  delectStructureType, getStructure,
+  delectStructureType,
+  getStructure,
 } from "@/api/system/structure";
 
 import {
@@ -163,7 +193,7 @@ import {
   validateOrgPeople,
   validateOrganization,
 } from "@/utils/reg.js";
-import {getListUser} from "@/api/system/orgUser";
+import { getListUser } from "@/api/system/orgUser";
 export default {
   data() {
     return {
@@ -224,7 +254,7 @@ export default {
     changeStr(e) {
       // 获取选中的对象数据
       this.formVal.level = this.findSelectedData(this.treeList, e).level;
-	  this.$refs.cascader.togglePopperVisible(false)
+      this.$refs.cascader.togglePopperVisible(false);
     },
     findSelectedData(options, value) {
       // 递归查找选中的数据
@@ -275,26 +305,25 @@ export default {
     openDrawer() {
       let data = {
         status: "0",
-        orgId: getStorage("orgId")
-      }
-      getStructure(data).then(res => {
-        this.treeList = res.data
-        setTimeout(() => {
-        }, 800)
-      })
+        orgId: getStorage("orgId"),
+      };
+      getStructure(data).then((res) => {
+        this.treeList = res.data;
+        setTimeout(() => {}, 800);
+      });
 
-      let data2 = {}
-      data2.orgId = getStorage("orgId")
+      let data2 = {};
+      data2.orgId = getStorage("orgId");
       // 过滤掉禁用的子管理员
-      data2.status = '0'
-      data2.pageNum=1
-      data2.pageSize=1000
-      getListUser(data2).then(res => {
+      data2.status = "0";
+      data2.pageNum = 1;
+      data2.pageSize = 1000;
+      getListUser(data2).then((res) => {
         this.userList = res.rows;
 
         this.getArchitecture();
         this.getRow(this.row);
-      })
+      });
     },
     beforeClose() {
       if (this.type == "3") {
@@ -392,17 +421,17 @@ export default {
 
             this.formVal.SuperiorsId = val.superiorsId;
 
-            if (val.headUser !== '' ) {
+            if (val.headUser !== "") {
               this.userList.forEach((item) => {
                 if (val.headUser === item.userId) {
                   this.roleList = item.roleStructureJson;
                   if (this.roleList.length === 1) {
-                    this.formVal.headUserRoleId = item.roleStructureJson[0].RoleId;
+                    this.formVal.headUserRoleId =
+                      item.roleStructureJson[0].RoleId;
                   }
                 }
               });
             }
-
           } else if (val && this.type == "2") {
             //添加下级
             this.formVal.SuperiorsId = val.strId;
@@ -441,7 +470,7 @@ export default {
           }
         }
       });
-    }
+    },
   },
 
   watch: {
@@ -475,9 +504,9 @@ export default {
   margin-left: 55px;
 }
 
-._input {
+/* ._input {
   width: 250px;
-}
+} */
 
 :deep(.asterisk-left) {
   margin-top: 10px !important;
@@ -503,11 +532,11 @@ export default {
   justify-content: center;
 }
 
-:deep(.el-tooltip__trigger) {
+/* :deep(.el-tooltip__trigger) {
   width: 250px !important;
 }
 
 :deep(.el-input__wrapper) {
   width: 250px;
-}
+} */
 </style>
