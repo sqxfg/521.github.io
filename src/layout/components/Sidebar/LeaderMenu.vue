@@ -9,21 +9,8 @@
       :modal-append-to-body="false"
       :append-to-body="false"
       :visible.sync="visible"
-      size="900"
+      size="1050"
     >
-      <div class="manipulate" v-if="orgNature !== '5'">
-        <div class="manipulate-lf">快捷操作</div>
-        <div class="manipulate-rg">
-          <div
-            v-for="(p, index) of moduleList"
-            @click="toRouter(index)"
-            class="manipulate-module"
-            :id="p.title"
-          >
-            {{ p.title }}
-          </div>
-        </div>
-      </div>
       <div class="topSearch">
         <div class="topSearch_left" @click="goIndex">首页</div>
         <div class="topSearch_right" v-if="orgNature !== '5'">
@@ -37,6 +24,20 @@
           </el-input>
         </div>
       </div>
+      <div class="manipulate" v-if="orgNature !== '5'">
+        <div class="manipulate-lf"></div>
+        <div class="manipulate-rg">
+          <div
+            v-for="(p, index) of moduleList"
+            @click="toRouter(index)"
+            class="manipulate-module"
+            :id="p.title"
+          >
+            {{ p.title }}
+          </div>
+        </div>
+      </div>
+      <div class="area-title">基础功能区</div>
       <div
         :class="{ 'has-logo': showLogo }"
         style="background-color: #fff"
@@ -92,6 +93,7 @@
           </div>
         </el-scrollbar>
       </div>
+      <div class="area-title">可拓展功能区</div>
     </el-drawer>
   </div>
 </template>
@@ -398,7 +400,6 @@ function handleClose() {
 
 .topSearch {
   display: flex;
-  margin-top: 30px;
   align-items: center;
 
   .topSearch_left {
@@ -406,13 +407,15 @@ function handleClose() {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #d8eaff;
+    background-color: #3794fe;
     padding: 10px 0;
+    color: #fff;
+    border-radius: 5px;
     cursor: pointer;
   }
 
   .topSearch_right {
-    width: 725px;
+    width: calc(100% - 130px);
     height: 42px;
     margin-left: 10px;
   }
@@ -420,7 +423,7 @@ function handleClose() {
 
 .manipulate {
   display: flex;
-
+  margin-top: 10px;
   .manipulate-lf {
     width: 120px;
     text-align: center;
@@ -429,14 +432,15 @@ function handleClose() {
   }
 
   .manipulate-rg {
-    width: 700px;
+    width: calc(100% - 130px);
+    padding: 0 20px;
     display: flex;
     margin-left: 10px;
     justify-content: space-between;
 
     .manipulate-module {
-      background: rgba(55, 148, 254, 0.6);
-      color: #fff;
+      //   background: rgba(55, 148, 254, 0.6);
+      color: #3794fe;
       padding: 8px 14px;
       width: 100px;
       text-align: center;
@@ -444,6 +448,16 @@ function handleClose() {
       cursor: pointer;
     }
   }
+}
+.area-title {
+  width: 100%;
+  height: 45px;
+  margin-top: 15px;
+  line-height: 45px;
+  padding: 0 20px;
+  color: #333;
+  font-weight: 500;
+  background-color: #f3f3f3;
 }
 
 .leader-menu-box {
@@ -474,7 +488,7 @@ function handleClose() {
       flex-wrap: wrap;
       justify-content: flex-start;
       align-items: center;
-      padding: 8px 0;
+      padding-left: 8px;
       background-color: #ecf4ff;
       margin-left: 10px;
 
@@ -487,7 +501,25 @@ function handleClose() {
       }
 
       .leader-item-div:hover {
-        color: #666;
+        border: 1px solid #6fa9ec;
+        color: #3794fe;
+        border-radius: 3px;
+      }
+      .leader-item-div:hover::after {
+        content: "";
+        cursor: pointer;
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: transparent; /* 模块背景为透明 */
+        border-color: #3794fe;
+        border-style: solid;
+        border-width: 1px 1px 0 0;
+        right: 0;
+        bottom: 0;
+        z-index: 999;
+        position: relative;
+        transform: rotate(45deg);
       }
     }
   }
