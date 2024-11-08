@@ -1,4 +1,5 @@
 /* 11月优化 */
+// 抽屉
 	.el-drawer-input-width {
 		width: 284px !important;
 	}
@@ -43,3 +44,17 @@
 	}
 
 	/* 11月优化 */
+	/* 描述列表 */
+	.el-descriptions-style {
+		margin: 20px 0;
+	}
+	
+	:deep(.el-descriptions__label) {
+		min-width: 350px;
+	}
+	
+	:deep(.el-descriptions__content) {
+		min-width: 450px;
+	}
+	
+	/* 描述列表 */
