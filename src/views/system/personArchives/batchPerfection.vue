@@ -26,7 +26,7 @@
 						</el-select>
             <div> （若不按人员类型完善可不必选择）</div>
 					</el-form-item>
-					<el-form-item prop="templateId" label="※请选择模板 : ">
+					<el-form-item prop="templateId" label="请选择模板 : ">
 						<el-select placeholder="请选择模板" v-model="formVal.templateId" @change="templateSelect">
 							<el-option :label="item.temName" :value="item.temId" v-for="(item, index) of templateList"
 								:key="index" />
@@ -46,7 +46,7 @@
 				</div>
 				<div style="margin: 15px 0; font-weight: 600;font-size: 20px;">温馨提示</div>
 				<div>1、请先下载导入模板，模板中的标注[请勿修改]的数据建议不要修改。</div>
-				<div>2、模板带有※标识的字段为必填字段，否则信息将无法导入。</div>
+				<div>2、模板带有*标识的字段为必填字段，否则信息将无法导入。</div>
 				<div>3、重复数据时，后面的数据将覆盖前面的数据。</div>
 			</div>
 		</div>
