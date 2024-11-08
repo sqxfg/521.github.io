@@ -206,7 +206,7 @@ function getDetail() {
     let years = Math.floor(days / 365);
     let months = Math.floor((days - years * 365) / 30);
     let days2 = Math.floor(days - years * 365 - months * 30);
-    info.value.days = `${years}年${days2}天`;
+    info.value.days = `${years}年${months}月${days2}天`;
     // getOrgTree(localStorage.getItem("orgId")).then(res => {
     // 	orgTree.value = res.data
     // })
