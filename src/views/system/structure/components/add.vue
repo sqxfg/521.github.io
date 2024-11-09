@@ -147,6 +147,7 @@
           />
         </el-select>
       </el-form-item>
+	  <!-- 1不升级 0升级-->
       <!--			<el-form-item prop="upgrade" label="是否跟随平台进行升级 : " v-if="orgNature=='0'">-->
       <!--				<el-switch v-model="formVal.upgrade"-->
       <!--					style="&#45;&#45;el-switch-on-color: #13ce66; &#45;&#45;el-switch-off-color: #ff4949" />-->
@@ -344,10 +345,10 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          if (this.formVal.upgrade == false) {
-            this.formVal.upgrade = "1";
-          } else {
+          if (this.formVal.upgrade ) {
             this.formVal.upgrade = "0";
+          } else {
+            this.formVal.upgrade = "1";
           }
           if (Array.isArray(this.formVal.SuperiorsId)) {
             this.formVal.superiorsId =

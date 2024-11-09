@@ -257,12 +257,12 @@
 				
 				this.$refs['formVal'].validate((valid) => {
 					if (valid) {
-						this.everyForms.forEach(item => {
-							if (!item.SampleOneVal.sampleStrId || !item.SampleTwoVal.sampleStrId) {
-								this.$message.error('前完善检验分析数据!');
+						for(let i=0;i<=this.everyForms.length;i++){
+							if (!this.everyForms[i].SampleOneVal.sampleStrId || !this.everyForms[i].SampleTwoVal.sampleStrId) {
+								this.$message.error('请完善检验分析数据!');
 								return false
 							}
-						})
+						}
 						this.active = 3
 						getWebInspectDatat_T(data).then(res => {
 							this.reportId = res.id
