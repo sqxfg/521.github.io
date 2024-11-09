@@ -1,8 +1,8 @@
 <template>
 	<div class="app-container" style="position: relative;">
-		<backTop backTitle="人员类型设置"></backTop>
+		<backTop :backTitle="backTitle"></backTop>
 		<!-- 人员类型 -->
-		<div>
+		<div v-if="setType=='0'">
 			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
 				label-width="68px">
 				<el-form-item prop="typeName">
@@ -44,12 +44,53 @@
 			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
+		<div v-else>
+			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+				label-width="68px">
+				<el-form-item prop="temName">
+					<el-input v-model="queryParams.temName" placeholder="请输入模板名称" class="_input" />
+				</el-form-item>
+				<el-form-item>
+					<el-button type="primary" icon="Search" @click="search">搜索</el-button>
+					<el-button icon="refresh" @click="reset">重置</el-button>
+				</el-form-item>
+			</el-form>
+			<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+				<el-col :span="1.5">
+					<el-button class="_btn" plain type="primary" @click="operateTem('0')">添加模板</el-button>
+				</el-col>
+				<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+			</el-row>
+			<div>
+				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px"
+					row-key="temId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+						width="80" />
+					<el-table-column prop="temName" label="模板名称" show-overflow-tooltip />
+					<el-table-column prop="fieldIdNum" label="字段数量" show-overflow-tooltip />
+		
+					<el-table-column label="操作" width="250">
+						<template #default="scope">
+							<el-button size="small" type="primary" link @click="operateTem('1',scope.row)">
+								编辑
+							</el-button>
+							<el-button size="small" type="primary" link @click="delectTem(scope.row.temId)">删除
+							</el-button>
+						</template>
+					</el-table-column>
+				</el-table>
+				<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+					v-model:limit="queryParams.pageSize" @pagination="getList" />
+			</div>
+		</div>
 		<addType :rightDrawer="rightDrawer" :type="type" :row="row"></addType>
+		<addTem :showTem="showTem" :type="temType" :row="row"></addTem>
 	</div>
 </template>
 
 <script>
 	import addType from "./addType"
+	import addTem from "./addTem"
 	import {
 		getData
 	} from "@/api/dictionaryTable";
@@ -86,11 +127,12 @@
 				rightDrawer:false,
 				type:"",
 				row:"",
+				backTitle:""
 			};
 		},
 		components: {
 			addType,
-			// addTem
+			addTem
 		},
 
 		methods: {
@@ -183,6 +225,11 @@
 		},
 		mounted() {
 			this.setType = this.$route.query.setType
+			if(this.setType =='0'){
+				this.backTitle="人员类型设置"
+			}else{
+				this.backTitle="基本信息模板设置"
+			}
 			this.getList()
 		},
 
@@ -217,9 +264,7 @@
 		margin-top: 10px;
 	}
 
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
+	
 
 	.btn_position {
 		position: absolute;
@@ -227,13 +272,7 @@
 		margin-top: 10px;
 	}
 
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 10px;
-		align-items: center;
-	}
+	
 
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
+	
 </style>
