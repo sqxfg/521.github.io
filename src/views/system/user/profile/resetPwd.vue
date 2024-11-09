@@ -1,9 +1,9 @@
 <template>
 	<el-dialog :model-value="pwDialog" title="修改密码" width="600" center class="custom-dialog-modal">
 		<el-form ref="pwdRef" :model="user" :rules="rules" label-width="80px">
-			<!-- <el-form-item label="旧密码" prop="oldPassword" v-if="password">
+			<el-form-item label="旧密码" prop="oldPassword" v-if="password">
 				<el-input v-model="user.oldPassword" placeholder="请输入旧密码" type="password" show-password />
-			</el-form-item> -->
+			</el-form-item>
 			<el-form-item label="新密码" prop="newPassword">
 				<el-input v-model="user.newPassword" placeholder="请输入新密码" type="password" show-password
 					@input="checkPWD" />

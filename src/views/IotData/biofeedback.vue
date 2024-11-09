@@ -2,11 +2,20 @@
 
 <template>
     <div class="app-container">
-        <div class="titChange">
+        <el-tabs v-model="data.titleChange" @tab-click="setData(data.titleChange)">
+      <el-tab-pane label="测评报告" name="0">
+       
+      </el-tab-pane>
+      <el-tab-pane label="检测报告" name="1">
+        </el-tab-pane>
+
+    </el-tabs>
+        <!-- <div class="titChange">
             <div  class="tit" :class="{enter:data.titleChange==0}"  @click="setData(0)">测评报告</div>
             <div  class="tit"  :class="{enter:data.titleChange==1}"   @click="setData(1)">检测报告</div>
-        </div>
-<component :is="data.type"  :dataType="data.dataList" :deviceType="data.deviceType" :testType="data.dataLists" :parentMethod="handleChildEvent" :parentMethods="handleChildEvents"  ></component>
+        </div> -->
+        <component :is="data.type"  :dataType="data.dataList" :deviceType="data.deviceType" :testType="data.dataLists" :parentMethod="handleChildEvent" :parentMethods="handleChildEvents"  ></component>
+    
     </div>
 </template>
 <script setup name="Tourist">
@@ -18,9 +27,10 @@ import {ElMessage} from 'element-plus'
 import useUserStore from '@/store/modules/user'
 	const userStore = useUserStore()
 const data = reactive({
+
     deviceType:'生物生理反馈训练系统',
     type:testReport,
-    titleChange:1,
+    titleChange:'1',
     dataList:{
      addform:[],
     total:0,
@@ -58,15 +68,18 @@ const handleChildEvent=(item)=>{
             data.dataLists.addform=res.data.records
             data.dataLists.total = res.data.total;
             data.dataLists.loading = false;
+        }else{
+            data.dataLists.loading = false;
         }
     
     })
 }
 const setData=(item)=>{
+    console.log(item)
     if(item==0){
-        data.type=evaluationReport
-    }else{
         data.type=testReport
+    }else{
+        data.type= evaluationReport
     }
        data.titleChange=item;
 }

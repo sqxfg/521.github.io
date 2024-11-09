@@ -2,11 +2,16 @@
 
 <template>
     <div class="app-container">
-        <div class="titChange">
-            <div  class="tit" :class="{enter:data.titleChange==0}"  @click="setData(0)">测评报告</div>
-            <div  class="tit"  :class="{enter:data.titleChange==1}"   @click="setData(1)">检测报告</div>
-        </div>
-<component :is="data.type"  :dataType="data.dataList" :deviceType="data.deviceType" :testType="data.dataLists" :parentMethod="handleChildEvent" :parentMethods="handleChildEvents"  ></component>
+        <el-tabs v-model="data.titleChange" @tab-click="setData(data.titleChange)">
+      <el-tab-pane label="测评报告" name="0">
+       
+      </el-tab-pane>
+      <el-tab-pane label="检测报告" name="1">
+        </el-tab-pane>
+
+    </el-tabs>
+        <component :is="data.type"  :dataType="data.dataList" :deviceType="data.deviceType" :testType="data.dataLists" :parentMethod="handleChildEvent" :parentMethods="handleChildEvents"  ></component>
+    
     </div>
 </template>
 <script setup name="Tourist">
@@ -19,7 +24,7 @@ import useUserStore from '@/store/modules/user'
 const data = reactive({
     deviceType:'身心健康检测仪',
     type:evaluationReport,
-    titleChange:0,
+    titleChange:'0',
     dataList:{
      addform:[],
     total:0,
@@ -61,9 +66,9 @@ const handleChildEvents=(item)=>{
 }
 const setData=(item)=>{
     if(item==0){
-        data.type=evaluationReport
+        data.type=testReport 
     }else{
-        data.type=testReport
+        data.type= evaluationReport
     }
        data.titleChange=item;
 }
