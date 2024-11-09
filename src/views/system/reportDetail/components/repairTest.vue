@@ -1,18 +1,19 @@
 <template>
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
+		@open="open">
 		<template #header>
 			<span class="_title">人员补测</span>
 		</template>
 		<el-form label-width="140px" :model="formVal" ref="formVal" :rules="rules">
 			<div class="fontStyle">单次测评只能补测一次</div>
-			<el-form-item prop="checkList" label="※补测类型 : ">
+			<el-form-item prop="checkList" label="补测类型 : ">
 				<el-checkbox-group v-model="formVal.checkList">
 					<el-checkbox label="1" :disabled="validNum==0">测评无效人员</el-checkbox>
 					<el-checkbox label="0" :disabled="unfinishedNum==0">测评未完成人员</el-checkbox>
 				</el-checkbox-group>
 			</el-form-item>
 			<div class="fontStyle">当前测评无效人员有{{validNum}}人； 未完成测评人员有{{unfinishedNum}}人</div>
-			<el-form-item prop="repairDate" label="※补测结束时间 : ">
+			<el-form-item prop="repairDate" label="补测结束时间 : ">
 				<el-date-picker v-model="formVal.repairDate" value-format="YYYY-MM-DD HH:mm:ss"
 					:disabled-date="disabledDate" type="datetime" align="right" placeholder="请选择补测结束时间">
 				</el-date-picker>
@@ -29,10 +30,12 @@
 	import {
 		validateSelectRegular,
 	} from "@/utils/reg.js"
-
+	import {
+		getStorage,
+	} from "@/utils/auth"
 	import {
 		repairTask,
-
+		supplementTaskList
 	} from "@/api/system/orgTesttask";
 	export default {
 		data() {
@@ -43,6 +46,8 @@
 					checkList: [],
 					repairState: ""
 				},
+				validNum: "",
+				unfinishedNum: "",
 				rules: {
 					repairDate: [{
 						required: true,
@@ -54,7 +59,7 @@
 
 			}
 		},
-		props: ["showRepairTest", "validNum", "unfinishedNum", "taskId"],
+		props: ["showRepairTest", "taskId"],
 
 		methods: {
 			disabledDate(time) {
@@ -92,7 +97,43 @@
 				this.$parent.showRepairTest = false
 				this.$refs[formName].resetFields();
 			},
+			open() {
+				let data = {}
+				data.orgId = getStorage('orgId')
+				data.taskId = this.taskId
+			
+				supplementTaskList(data).then(res => {
+					let taskTesterListData = []
+					taskTesterListData=res.list
+					
+					//无效人员数量
+					let validNum = 0;
+					let unfinishedNum = 0;
+					
+					taskTesterListData.forEach(item => {
+						if (item.status == '0') {
+							unfinishedNum++
+						}
+						if (item.orgTaskReportList.length > 0) {
+							for (let i = 0; i <= item.orgTaskReportList.length; i++) {
+								if (item.orgTaskReportList[i]) {
+									item.orgTaskReportList[i].factorName = item.orgTaskReportList[i]
+										.factorName.split(",").filter((p) => p != "")
+								}
+								// 0 有效 1无效
+								if (item.orgTaskReportList[i] && item.orgTaskReportList[i].valid == "0") {
+									validNum++
+									break
+								}
+							}
+						}
+					})
 
+					this.validNum = validNum
+					this.unfinishedNum = unfinishedNum
+				})
+
+			}
 
 		},
 		watch: {

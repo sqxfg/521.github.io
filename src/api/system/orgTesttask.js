@@ -198,7 +198,14 @@ export function getTestTask(data) {
 		params: data
 	})
 }
-
+//补测人员列表
+export function supplementTaskList(data) {
+	return request({
+		url: '/testtask/testtask/supplementTaskList',
+		method: 'get',
+		params: data
+	})
+}
 //报告明细
 export function taskTesterList(data) {
 	return request({

@@ -104,13 +104,13 @@
 				</el-table-column>
 				<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip>
 					<template #default="scope">
-						<div class="border_t spanRowView" v-for="item of scope.row.scaleName">{{item}}
+						<div class=" spanRowView" v-for="item of scope.row.scaleName">{{item}}
 						</div>
 					</template>
 				</el-table-column>
 				<el-table-column prop="valid" label="测评效度" show-overflow-tooltip>
 					<template #default="scope">
-						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
 							<div v-if="item.valid=='0'">
 								无效
 							</div>
@@ -118,7 +118,7 @@
 								有效
 							</div>
 						</div>
-						<div class="border_t spanRowView"
+						<div class=" spanRowView"
 							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
 							暂无
 						</div>
@@ -126,11 +126,11 @@
 				</el-table-column>
 				<el-table-column prop="updateTime" label="测评完成时间" show-overflow-tooltip>
 					<template #default="scope">
-						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
 							{{item.createTime}}
 
 						</div>
-						<div class="border_t spanRowView"
+						<div class=" spanRowView"
 							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
 							暂无
 						</div>
@@ -138,10 +138,10 @@
 				</el-table-column>
 				<el-table-column prop="testTime" label="测评用时" show-overflow-tooltip>
 					<template #default="scope">
-						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">{{parseInt(item.testTime)}}秒
+						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">{{parseInt(item.testTime)}}秒
 
 						</div>
-						<div class="border_t spanRowView"
+						<div class=" spanRowView"
 							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
 							暂无
 						</div>
@@ -150,7 +150,7 @@
 				<el-table-column prop="warnStatus" label="预警状态" show-overflow-tooltip>
 					<!-- 报告状态(0.正常,.轻中重) -->
 					<template #default="scope">
-						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
 							<div v-if="item.warnLevel==0">
 								正常
 							</div>
@@ -165,7 +165,7 @@
 							</div>
 
 						</div>
-						<div class="border_t spanRowView"
+						<div class=" spanRowView"
 							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
 							暂无
 						</div>
@@ -174,7 +174,7 @@
 				</el-table-column>
 				<el-table-column prop="warnFactor" label="预警因子">
 					<template #default="scope">
-						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
 							<el-tooltip class="item" effect="dark" :content="item.factorName.toString()"
 								placement="top-start">
 								{{item.factorName.toString()?item.factorName.toString():'正常'}}
@@ -186,13 +186,13 @@
 				<el-table-column label="操作" width="120">
 					<template #default="scope">
 
-						<div class="border_t spanRowView" v-for="(item,index) of scope.row.orgTaskReportList">
+						<div class=" spanRowView" v-for="(item,index) of scope.row.orgTaskReportList">
 							<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link
 								@click="lookReport(scope.row,index)">
 								报告详情
 							</el-button>
 						</div>
-						<div class="border_t spanRowView"
+						<div class=" spanRowView"
 							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
 							<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link
 								disabled>
@@ -205,7 +205,7 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<repairTest :showRepairTest="showRepairTest" :validNum="validNum" :unfinishedNum="unfinishedNum"
+		<repairTest :showRepairTest="showRepairTest" 
 			:taskId="queryParams.taskId"></repairTest>
 
 	</div>
@@ -254,8 +254,7 @@
 				taskTesterListData: [],
 				sexList: [],
 				isDisabled: true,
-				validNum: "", //无效人员
-				unfinishedNum: "", //未完成人员
+				
 			}
 		},
 		components: {
@@ -452,31 +451,12 @@
 							"2") && this.$route.query.repairState == '0') {
 						this.isDisabled = false
 					}
-					//无效人员数量
-					let validNum = 0;
-					let unfinishedNum = 0;
+					
 					this.taskTesterListData.forEach(item => {
 						item.scaleName = item.scaleName.split(",")
-						if (item.status == '0') {
-							unfinishedNum++
-						}
-						if (item.orgTaskReportList.length > 0) {
-							for (let i = 0; i <= item.orgTaskReportList.length; i++) {
-								if (item.orgTaskReportList[i]) {
-									item.orgTaskReportList[i].factorName = item.orgTaskReportList[i]
-										.factorName.split(",").filter((p) => p != "")
-								}
-								// 0 有效 1无效
-								if (item.orgTaskReportList[i] && item.orgTaskReportList[i].valid == "0") {
-									validNum++
-									break
-								}
-							}
-						}
+					
 					})
 
-					this.validNum = validNum
-					this.unfinishedNum = unfinishedNum
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
