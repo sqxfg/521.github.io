@@ -391,8 +391,8 @@
 			getSelectAllVal(val) {
 				val.forEach(item => {
 					let p = {
-						id: row.id,
-						name: row.visName
+						id: item.id,
+						name: item.visName
 					}
 					this.tableCheckedVal.push(p)
 				})
