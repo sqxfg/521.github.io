@@ -53,7 +53,9 @@ import {
 import usePermissionStore from "@/store/modules/permission";
 import { getRoutersParam } from "@/api/menu";
 import { computed } from "vue";
-
+import { guideParams } from "@/api/menu.js";
+import useUserStore from "@/store/modules/user";
+const userStore = useUserStore();
 //let statusSlide= ref(false)
 //let routeData=sidebarSo.value.MenuRoute;
 const settingsStore = useSettingsStore();
@@ -106,9 +108,18 @@ function setDirver() {
   // 引导开启
   showTips();
 }
-onMounted(async () => {
-  //   showTips();
-});
+// onMounted(async () => {
+//   useUserStore()
+//     .getInfo()
+//     .then((res) => {
+//       let guideFlag = res.user.guideFlag;
+//       if (guideFlag == 1) {
+//         // showTips();
+//       } else {
+//         showTips();
+//       }
+//     });
+// });
 function showTips() {
   const steps = [
     {
@@ -261,6 +272,18 @@ function showTips() {
     showProgress: false, // 是否显示步骤进度
     steps: steps, // 步骤列表
     allowClose: true, // 是否点击蒙层进行关闭
+    // onDestroyStarted: () => {
+    //   console.log("onDestroyStarted");
+    //   let data = {
+    //     userId: getStorage("userId"),
+    //     guideFlag: 1,
+    //   };
+    //   guideParams(data).then((res) => {
+    //     if (res.code === 200) {
+    //       driverObj.destroy();
+    //     }
+    //   });
+    // },
   });
 
   driverObj.drive();

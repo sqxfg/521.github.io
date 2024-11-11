@@ -3,7 +3,7 @@
 <template>
   <div class="app-container">
     <div class="organInfoView">
-      <div class="container-title">基本信息</div>
+      <UniversalTitle :Title="'基本信息'"></UniversalTitle>
       <el-divider border-style="dashed" />
       <el-descriptions
         :column="1"
@@ -250,7 +250,7 @@ getDetail();
 
 <style lang="scss">
 .organInfoView {
-  margin-left: 120px;
+  //   margin-left: 120px;
   .container-title {
     margin-top: 15px;
   }

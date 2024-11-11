@@ -42,6 +42,7 @@
         :class="{ 'has-logo': showLogo }"
         style="background-color: #fff"
         class="leader-menu"
+        v-if="sidebarRouters.length > 0"
       >
         <el-scrollbar :class="sideTheme.class" wrap-class="scrollbar-wrapper">
           <div class="leader-menu-box">
@@ -93,7 +94,71 @@
           </div>
         </el-scrollbar>
       </div>
+      <div v-else class="logo-zanwu">
+        <img class="logoimg" src="@/assets/logo/11.png" alt="" />
+        <div>暂无数据~</div>
+      </div>
       <div class="area-title">可拓展功能区</div>
+      <div
+        :class="{ 'has-logo': showLogo }"
+        style="background-color: #fff"
+        class="leader-menu"
+        v-if="extendRouters.length > 0"
+      >
+        <el-scrollbar :class="sideTheme.class" wrap-class="scrollbar-wrapper">
+          <div class="leader-menu-box">
+            <template
+              v-for="(route, index) in extendRouters"
+              :key="route.path + index"
+            >
+              <template v-if="!route.hidden">
+                <div class="leader-list">
+                  <div class="leader-list-lf">
+                    <!-- 登陆单位没有附属单位菜单权限的判断 -->
+                    <app-link
+                      @click="firstFun(route)"
+                      :to="
+                        route.name == 'OrgAuthority' && route.children[0].hidden
+                          ? route.children[1].pathTo
+                          : route.path + route.redirect
+                      "
+                    >
+                      <div v-if="route.meta" :id="[route.meta.title]">
+                        {{ route.meta.title }}
+                      </div>
+                    </app-link>
+                  </div>
+
+                  <div class="leader-list-rt">
+                    <template v-for="(child, i) in route.children" :key="i">
+                      <div class="leader-item-div" v-if="!child.hidden">
+                        <template v-if="route.alwaysShow">
+                          <app-link
+                            v-if="child.meta && child.pathTo"
+                            @click="firstFun(route)"
+                            :to="child.pathTo"
+                          >
+                            <!-- <a :href="child.pathTo" v-if="child.meta && child.pathTo" @click="firstFun(route)" target="_top"> -->
+                            <div class="class111">
+                              <!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> -->
+                              <p>{{ child.meta.title }}</p>
+                            </div>
+                            <!-- </a> -->
+                          </app-link>
+                        </template>
+                      </div>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </template>
+          </div>
+        </el-scrollbar>
+      </div>
+      <div v-else class="logo-zanwu">
+        <img class="logoimg" src="@/assets/logo/11.png" alt="" />
+        <div>暂无数据~</div>
+      </div>
     </el-drawer>
   </div>
 </template>
@@ -129,12 +194,22 @@ const route = useRoute();
 const appStore = useAppStore();
 const settingsStore = useSettingsStore();
 const permissionStore = usePermissionStore();
+//基础功能区
+const basicsRouters = ref([]);
+// 可拓展功能区
+const extendRouters = ref([]);
 // const sidebarRouters = computed(() => permissionStore.sidebarRouters);
 // 可在前端筛选
 const oldSidebarRouters = computed(() => permissionStore.sidebarRouters);
 const sidebarRouters = ref("");
 sidebarRouters.value = oldSidebarRouters.value;
-
+sidebarRouters.value.forEach((item) => {
+  if (item.type == 1) {
+    basicsRouters.value.push(item);
+  } else if (item.type == 2) {
+    extendRouters.value.push(item);
+  }
+});
 const showLogo = computed(() => settingsStore.sidebarLogo);
 const sidebarSo = computed(() => appStore.sidebar);
 const emit = defineEmits();
@@ -488,11 +563,12 @@ function handleClose() {
       flex-wrap: wrap;
       justify-content: flex-start;
       align-items: center;
-      padding-left: 8px;
+      padding: 0 8px;
       background-color: #ecf4ff;
       margin-left: 10px;
 
       .leader-item-div {
+        box-sizing: border-box;
         padding: 5px;
         display: flex;
         align-items: center;
@@ -501,27 +577,36 @@ function handleClose() {
       }
 
       .leader-item-div:hover {
-        border: 1px solid #6fa9ec;
         color: #3794fe;
-        border-radius: 3px;
       }
-      .leader-item-div:hover::after {
-        content: "";
-        cursor: pointer;
-        position: absolute;
-        width: 10px;
-        height: 10px;
-        background-color: transparent; /* 模块背景为透明 */
-        border-color: #3794fe;
-        border-style: solid;
-        border-width: 1px 1px 0 0;
-        right: 0;
-        bottom: 0;
-        z-index: 999;
-        position: relative;
-        transform: rotate(45deg);
-      }
+      //   .leader-item-div:hover::after {
+      //     content: "";
+      //     cursor: pointer;
+      //     position: absolute;
+      //     width: 6px;
+      //     height: 6px;
+      //     border-color: #3794fe;
+      //     border-style: solid;
+      //     border-width: 1px 1px 0 0;
+      //     right: 0;
+      //     bottom: 0;
+      //     z-index: 999;
+      //     position: relative;
+      //     transform: rotate(45deg);
+      //   }
     }
+  }
+}
+.logo-zanwu {
+  width: 100%;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  .logoimg {
+    width: 200px;
+    height: 180px;
   }
 }
 </style>

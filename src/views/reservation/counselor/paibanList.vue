@@ -160,26 +160,25 @@
     >
       <div class="el-drawer-line"></div>
       <div class="el-drawer-content">
-        <el-calendar ref="calendar" @change="handleDateChange" :range="range">
-          <template slot="header" slot-scope="{ date }">
-            <el-button-group>
-              <el-button size="small" @click="selectRange(date, 'day')"
-                >单选</el-button
-              >
-              <el-button size="small" @click="selectRange(date, 'week')"
-                >周选</el-button
-              >
-              <el-button size="small" @click="selectRange(date, 'month')"
-                >月选</el-button
-              >
-              <el-button size="small" @click="selectAll">全选</el-button>
-            </el-button-group>
+        <el-calendar v-model="dateValue" ref="calendar">
+          <template #date-cell="{ date, data }">
+            <div
+              style="width: 100%; height: 100%"
+              @click="handleDateClick(date, data)"
+            >
+              <div class="day">
+                <span>{{ data.day.split("-")[2] }}</span>
+                <!-- {{ data.day.slice(-2) }}
+                {{ data.isSelected ? "✔️" : "" }}
+                <span v-if="isSelected(date)" class="selected">✓</span> -->
+              </div>
+            </div>
           </template>
         </el-calendar>
       </div>
       <div slot="footer" class="el-drawer-btns">
-        <el-button @click="cancel">取 消</el-button>
-        <el-button type="primary" @click="submitForm">确 定</el-button>
+        <!-- <el-button @click="cancel">取 消</el-button> -->
+        <!-- <el-button type="primary" @click="submitForm">确 定</el-button> -->
       </div>
     </el-drawer>
     <!-- 取消原因弹窗 -->
@@ -211,7 +210,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, nextTick } from "vue";
 import { useRouter } from "vue-router";
 import { getStorage } from "@/utils/auth.js";
 import {
@@ -227,6 +226,7 @@ const titlecancel = ref("取消排班");
 const tableData = ref([]);
 const loading = ref(false);
 const open = ref(false);
+const dateValue = ref(new Date());
 // table的week
 const weeksList = ref([]);
 // 取消弹窗
@@ -247,6 +247,29 @@ const data = ref({
 onMounted(() => {
   init(0);
 });
+const selectedDates = ref([]);
+const isSelected = (date) => {
+  return selectedDates.value.some(
+    (selectedDate) =>
+      selectedDate.value.toDateString() === date.value.toDateString()
+  );
+  console.log(selectedDates.value, 123);
+};
+
+const handleDateClick = (date, data) => {
+  console.log(data, 123);
+  //   let day = date.getDay();
+  let span = document.getElementById(data.day);
+  console.log(span, 123);
+  //   const dateStr = date.value.toDateString();
+  //   if (isSelected(date)) {
+  //     selectedDates.value = selectedDates.value.filter(
+  //       (selectedDate) => selectedDate.value.toDateString() !== dateStr
+  //     );
+  //   } else {
+  //     selectedDates.value.push(new Date(date));
+  //   }
+};
 
 const Index = ref("");
 // 切换上一周下一周
@@ -271,7 +294,9 @@ const changeWeek = (type, e, index) => {
     init(1);
   }
 };
-
+function handleCellClick(date, data) {
+  console.log(date, data, date.getDate(), 156);
+}
 // 获取人员list
 const init = (a) => {
   if (a !== 1) {
@@ -600,5 +625,16 @@ const reset = () => {
 }
 ::v-deep .bgColor {
   background-color: pink !important;
+}
+.is-selected {
+  background-color: #409eff !important;
+}
+.selected-cell {
+  background-color: #409eff;
+  color: white;
+}
+.selected {
+  margin-left: 5px;
+  color: white;
 }
 </style>
