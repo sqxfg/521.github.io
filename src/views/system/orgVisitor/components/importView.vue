@@ -24,6 +24,9 @@
 				<div class="textView " v-if="showProgress">
 					<div>{{fileName}}</div>
 					<el-progress :percentage="progress"></el-progress>
+					<div>
+						正在为您导入请您稍等片刻~
+					</div>
 				</div>
 			</div>
 			<div v-if="active == 3" class="stepView " style="padding-top: 50px;">
@@ -54,9 +57,25 @@
 					<el-table-column prop="strName" label="组织名称" show-overflow-tooltip />
 					<el-table-column prop="birthday" label="出生日期" show-overflow-tooltip />
 					<el-table-column prop="visTypeLabel" label="人员类型" show-overflow-tooltip />
-					<el-table-column prop="nation" label="民族" show-overflow-tooltip />
-					<el-table-column prop="health" label="健康状况" show-overflow-tooltip />
-					
+					<el-table-column prop="nation" label="民族" show-overflow-tooltip>
+						<template #default="scope">
+							<div v-for="item of nationList">
+								<div v-if="scope.row.nation == item.dictValue">
+									{{ item.dictLabel }}
+								</div>
+							</div>
+						</template>
+					</el-table-column>
+					<el-table-column prop="health" label="健康状况" show-overflow-tooltip>
+						<template #default="scope">
+							<div v-for="item of healthList">
+								<div v-if="scope.row.health == item.dictValue">
+									{{ item.dictLabel }}
+								</div>
+							</div>
+						</template>
+					</el-table-column>
+
 					<el-table-column prop="note" label="错误原因" show-overflow-tooltip />
 				</el-table>
 				<!-- 到了第三步存取错误数据 存取步骤 active的值 如果点了第三步的按钮 那么删除 -->
@@ -68,9 +87,11 @@
 				<el-button type="primary" @click="next" class="margin_f_100">下一步</el-button>
 			</div>
 			<div class="btnBox" v-if="active==2">
-				<el-upload ref="uploadRef" :show-file-list="false" class="upload-demo" :headers="uploadData.headers"
-					:action="uploadData.url" :disabled="uploadData.isUploading" :on-progress="handleFileUploadProgress"
-					:on-success="handleFileSuccess" :limit="1">
+				<!-- <el-button v-if="showProgress" type="primary" @click="backTop('1')">后台导入</el-button> -->
+				<!--  -->
+				<el-upload v-if=" !showProgress" ref="uploadRef" :show-file-list="false" class="upload-demo"
+					:headers="uploadData.headers" :action="uploadData.url" :disabled="uploadData.isUploading"
+					:on-progress="handleFileUploadProgress" :on-success="handleFileSuccess" :limit="1">
 					<el-button type="primary">上传导入数据</el-button>
 				</el-upload>
 			</div>
@@ -121,22 +142,33 @@
 				tableData: [],
 				msg: "",
 				sexList: [],
-				specification:""
+				specification: "",
+				nationList: "",
+				healthList: "",
 			};
 		},
 		mounted() {
-			this.specification=getStorage("specification")
+			this.specification = getStorage("specification")
 			//性别
 			getData("sys_user_sex").then((res) => {
 				this.sexList = res.data;
 			});
+			//民族
+			getData("org_nation").then((res) => {
+				this.nationList = res.data;
+			});
+			//健康状态
+			getData("sys_health").then((res) => {
+				this.healthList = res.data;
+			});
+
 			if (getStorage("visImportData")) {
 				this.tableData = JSON.parse(getStorage("visImportData"))
 			}
-			console.log(getStorage("visImportData"), "111");
 			if (getStorage("visActive")) {
 				this.active = getStorage("visActive")
 			}
+
 			if (getStorage("visMsg")) {
 				this.msg = getStorage("visMsg")
 			}
@@ -151,14 +183,19 @@
 			handleFileUploadProgress(event, file, fileList) {
 				this.fileName = file.name
 				this.showProgress = true
-				setTimeout(res => {
-					this.progress = (event.loaded / event.total) * 100;
-					this.uploadData.isUploading = true;
-					this.$message({
-						message: `导入完成`,
-						type: 'success'
-					});
+				setTimeout(() => {
+					this.progress = 50;
+					setTimeout(res => {
+						this.progress = (event.loaded / event.total) * 100;
+						this.uploadData.isUploading = true;
+						this.$message({
+							message: `人员数据导入完成`,
+							type: 'success'
+						});
+					}, 3000)
 				}, 1000)
+
+
 			},
 			/** 文件上传成功处理 */
 			handleFileSuccess(response, file, fileList) {
@@ -175,7 +212,8 @@
 					setStorage("visMsg", this.msg)
 					setStorage("visActive", 3)
 					// 保存接口返回的错误数据+active
-				}, 2000)
+				}, 5000)
+
 			},
 			next() {
 				this.active = 2
@@ -187,10 +225,12 @@
 					"_self"
 				);
 			},
-			backTop() {
-				removeStorage("visImportData")
-				removeStorage("visMsg")
-				removeStorage("visActive")
+			backTop(index) {
+				if (index != '1') {
+					removeStorage("visImportData")
+					removeStorage("visMsg")
+					removeStorage("visActive")
+				}
 				// 删除存储数据和active
 				this.$router.go(-1)
 			}
