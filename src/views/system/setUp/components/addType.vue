@@ -1,24 +1,21 @@
 <template>
 
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
-		size="30%" @open="openDrawer">
-		<template #header>
-			<span class="_title">人员类型</span>
-		</template>
-		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" class="el-drawer-pr" direction="rtl" :modal="true"
+		@closed="beforeClose" title="人员类型" size="25%" @open="openDrawer">
+
+		<div class="el-drawer-line"></div>
+		<el-form label-width="120px" class="el-form-height" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="typeName" label="类型名称 : ">
-				<el-input class="_inputWidth" v-model="formVal.typeName" placeholder="请输入类型名称"    
-					 />
+				<el-input class="el-drawer-input-width" v-model="formVal.typeName" placeholder="请输入类型名称" />
 			</el-form-item>
-			
+
 			<el-form-item prop="remark" label="备注 : ">
-				<el-input class="_inputWidth" v-model="formVal.remark" placeholder="请输入备注"    
-					maxlength="50" />
+				<el-input class="el-drawer-input-width" v-model="formVal.remark" placeholder="请输入备注" maxlength="50" />
 			</el-form-item>
 		</el-form>
-		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel"    >取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')" class=""    >保存</el-button>
+		<div slot="footer" class="el-drawer-btns">
+			<el-button @click="cancel('formVal')">取 消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')">确 定</el-button>
 		</div>
 	</el-drawer>
 </template>
@@ -29,7 +26,7 @@
 	} from "@/utils/reg.js"
 	import {
 		editPersonneType,
-		 personneType
+		personneType
 	} from "@/api/system/orgVisitor";
 
 	export default {
@@ -45,27 +42,26 @@
 						required: true,
 						validator: validateInputRegular,
 						trigger: 'blur',
-            regName: "类型名称"
+						regName: "类型名称"
 					}],
 				},
 			}
 		},
-		props: ["rightDrawer", "type","row"],
-		components: {
-		},
+		props: ["rightDrawer", "type", "row"],
+		components: {},
 		methods: {
 			getRow(val) {
 				this.$nextTick(() => {
 					if (this.type == "1") {
 						this.formVal = JSON.parse(JSON.stringify(val))
-					} 
+					}
 				})
 			},
 			openDrawer() {
 				this.getRow(this.row)
 			},
 			beforeClose() {
-				
+
 				this.$refs.formVal.resetFields();
 				this.$parent.rightDrawer = false
 			},
@@ -73,7 +69,7 @@
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
-						this.formVal.orgId=localStorage.getItem("orgId")
+						this.formVal.orgId = localStorage.getItem("orgId")
 						if (this.type == 1) {
 							editPersonneType(this.formVal).then(res => {
 								if (res.code == "200") {
@@ -107,7 +103,7 @@
 				this.$parent.rightDrawer = false
 				this.isDisabled = false
 			},
-			
+
 
 		},
 		watch: {
@@ -124,5 +120,5 @@
 </script>
 
 <style scoped>
-	
+
 </style>

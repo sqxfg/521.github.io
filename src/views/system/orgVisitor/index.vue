@@ -143,11 +143,6 @@
 			:row="row"></addUser>
 		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :visitorIdList="visitorIdList"
 			:row="row"></moveUser>
-		<checkVisitor :dialogVisible="true"></checkVisitor>
-		<importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
-			:downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle"
-			:specification="specification">
-		</importDialog>
 		<setSpecification :specificationShow="specificationShow" ref="setSpecificationRef"></setSpecification>
 	</div>
 </template>
@@ -157,7 +152,6 @@
 	import addUser from "./components/add";
 	import moveUser from "./components/moveUser";
 	import Dialog from "./components/Dialog";
-	import checkVisitor from "./components/checkVisitor";
 	import {
 		getToken,
 		getTenantName,
@@ -210,35 +204,13 @@
 				row: "",
 				loading: true,
 				sexList: "",
-				// 导入
-				openImportDialog: false,
-				importTitle: "人员导入",
-				uploadData: {
-					// 是否显示弹出层（用户导入）
-					open: false,
-					// 弹出层标题（用户导入）
-					title: "",
-					// 是否禁用上传
-					isUploading: false,
-					// 是否更新已经存在的用户数据
-					updateSupport: 0,
-					// 设置上传的请求头部
-					headers: {
-						Authorization: "Bearer " + getToken(),
-						Tenantname: getTenantName(),
-					},
-					// 上传的地址
-					url: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData/" + getStorage("orgId"),
-				},
-				actionUrl: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData/" + getStorage("orgId"),
-				downLoadUrl: "system/orgVisitor/importTemplate", //模板下载地址
+				
 			};
 		},
 		components: {
 			addUser,
 			Dialog,
 			moveUser,
-			checkVisitor,
 			importDialog,
 			setSpecification,
 		},
@@ -256,14 +228,17 @@
 				});
 			},
 			importVal(e) {
+				
+				
 				if (e == 1) {
 					// 未设置人员账号生成规则时
 					if (getStorage("specification") == "null" || getStorage("specification") == "") {
 						this.specificationShow = true
 					} else {
 						this.specification = getStorage("specification");
-						console.log(this.specification)
-						this.openImportDialog = true;
+						this.$router.push({
+							path: "importView",
+						});
 					}
 				} else {
 					let d = new Date();

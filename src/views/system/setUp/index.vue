@@ -34,12 +34,10 @@
 			</div>
 			<div class="text_style">游客模块开启后将会面向社会中所有的人员进行心理测评，同时收集所有人员数据进行统计</div>
 		</div>
-		<setUpList :showSetUp="showSetUp" :setType="setType"></setUpList>
 	</div>
 </template>
 
 <script>
-	import setUpList from "./components/setUpList"
 	import {
 		getPersonneTypeList,
 		changeTouristTask
@@ -51,22 +49,16 @@
 		getStorage,
 		setStorage
 	} from "@/utils/auth";
-	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	export default {
 		data() {
 			return {
 				activeName: "left",
 				isOpen: true,
-				showSetUp: false,
-				setType: "",
 				typeNameArr: "",
 				temNameArr:""
 			}
 		},
-		components: {
-			UniversalTitle,
-			setUpList
-		},
+		
 		methods: {
 			changeStatus(){
 				let touristTask=this.isOpen?'0':'1'
@@ -82,8 +74,12 @@
 				})
 			},
 			setUp(type) {
-				this.setType = type
-				this.showSetUp = true
+				this.$router.push({
+					path: "setUpView",
+					query: {
+						setType: type,
+					},
+				});
 			},
 			getList(){
 				let data = {

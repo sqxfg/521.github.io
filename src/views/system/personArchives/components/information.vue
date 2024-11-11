@@ -188,7 +188,6 @@
 				data.orgId = getStorage("orgId");
 				data.visId = this.visId;
 
-
 				getConsultationList(this.addDateRange(data, dateType)).then((res) => {
 					this.consultationList = res.consultationList;
 					this.consultationData = this.getOptions(
@@ -203,7 +202,6 @@
 				let data = {};
 				data.orgId = getStorage("orgId");
 				data.visId = this.visId;
-
 				getWorkList(this.addDateRange(data, dateType)).then((res) => {
 					this.workList = res.workList;
 					this.workData = this.getOptions(
@@ -217,7 +215,6 @@
 				let data = {};
 				data.orgId = getStorage("orgId");
 				data.visId = this.visId;
-
 				getRecordList(this.addDateRange(data, dateType)).then((res) => {
 					this.recordList = res.recordList;
 
