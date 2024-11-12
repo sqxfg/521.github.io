@@ -10,7 +10,7 @@
 				<talkList v-else-if="index==4" :visId="visId" ref="talkList"></talkList>
 				<evaluateList v-else-if="index==5" :visId="visId" ref="evaluateList"></evaluateList>
 				<eventList v-else-if="index==6" :visId="visId" ref="eventList"></eventList>
-				<!-- <fileList v-else ref="fileList" :visId="visId"></fileList> -->
+				<fileList v-else ref="fileList" :visId="visId"></fileList>
 			</el-tab-pane>
 
 		</el-tabs>
@@ -31,7 +31,7 @@
 		data() {
 			return {
 				activeName: 0,
-				labelList: ["基本信息", "测评记录", "干预记录", "咨询记录", "谈心谈话", "评价记录", "危机事件处理记录"  ], 
+				labelList: ["基本信息", "测评记录", "干预记录", "咨询记录", "谈心谈话", "评价记录", "危机事件处理记录","附件记录"  ], 
 				// ,"附件记录"
 				visId:"",
 				temId:""

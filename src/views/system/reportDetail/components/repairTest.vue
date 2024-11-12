@@ -1,10 +1,8 @@
 <template>
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
-		@open="open">
-		<template #header>
-			<span class="_title">人员补测</span>
-		</template>
-		<el-form label-width="140px" :model="formVal" ref="formVal" :rules="rules">
+	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" size="25%" :modal="true" @closed="beforeClose"
+		@open="open" title="人员补测" class="el-drawer-pr">
+		<div class="el-drawer-line"></div>
+		<el-form label-width="140px" :model="formVal" ref="formVal" :rules="rules" class="el-form-height">
 			<div class="fontStyle">单次测评只能补测一次</div>
 			<el-form-item prop="checkList" label="补测类型 : ">
 				<el-checkbox-group v-model="formVal.checkList">
@@ -19,10 +17,11 @@
 				</el-date-picker>
 			</el-form-item>
 		</el-form>
-		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
+		<div slot="footer" class="el-drawer-btns">
+			<el-button @click="cancel('formVal')">取 消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')">确 定</el-button>
 		</div>
+		
 	</el-drawer>
 </template>
 

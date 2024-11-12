@@ -135,11 +135,8 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :taskId="taskId">
-		</checkDetail>
-		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow"
-			:typeNameList="typeNameList" ref="EvaluationInformation">
-		</EvaluationInformation>
+		
+		
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 
@@ -148,8 +145,8 @@
 </template>
 
 <script>
-	import checkDetail from "./checkDetail"
-	import EvaluationInformation from "./EvaluationInformation"
+	
+
 	import Dialog from "./Dialog"
 	import Extension from "./Extension"
 	import {
@@ -188,22 +185,22 @@
 				dialogVisible: false,
 				tableData: [],
 				dialogData: {}, //对话框内容
-				checkDetail: false,
+				
 				loading: true,
-				natureList: [],
-				detailRow: "",
+				
+			
 				dateRange: [], //日期筛选
 				Extension: false,
 				taskId: "",
-				EvaluationInformation: false,
+				
 				typeNameList: ""
 			};
 		},
 		components: {
-			checkDetail,
+			
 			Dialog,
 			Extension,
-			EvaluationInformation
+			
 		},
 		methods: {
 			testAnalyse(row) {
@@ -215,8 +212,12 @@
 				});
 			},
 			testDetail(row) {
-				this.EvaluationInformation = true
-				this.detailRow = row
+				this.$router.push({
+					path: "EvaluationInformation",
+					query: {
+						detailRow: JSON.stringify(row),
+					},
+				});
 			},
 			search() {
 				if (this.createTime) {
@@ -306,8 +307,12 @@
 						}
 					});
 				} else {
-					this.taskId = row.taskId
-					this.checkDetail = true
+					this.$router.push({
+						path: "testtaskCheckDetail",
+						query: {
+							taskId: row.taskId,
+						}
+					});
 				}
 
 

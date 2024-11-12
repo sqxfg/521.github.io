@@ -1,327 +1,331 @@
 <template>
-	<div class="allContent">
-
-		<div class="_content">
-			<div class="_top">
-				<div class="scaleTitle">
-					{{taskName}} 测评报告
+	<div>
+		<backTop backTitle="团体报告"></backTop>
+		<div class="allContent">
+			<div class="_content">
+				<div class="_top">
+					<div class="scaleTitle">
+						{{taskName}} 测评报告
+					</div>
+					<el-form class="_form information " label-position="left">
+						<el-form-item prop="userName" :label="item.label  " v-for="item of informationArr"
+							class="form_item_content">
+							<div class="item_content">
+								{{item.value}}
+							</div>
+						</el-form-item>
+					</el-form>
 				</div>
-				<el-form class="_form information " label-position="left">
-					<el-form-item prop="userName" :label="item.label  " v-for="item of informationArr"
-						class="form_item_content">
-						<div class="item_content">
-							{{item.value}}
-						</div>
-					</el-form-item>
-				</el-form>
-			</div>
-			<div class="intriduce border">
-				<div class="topIcon">活动引导</div>
-				<div class="TextStyle">
-					本次测评活动分别采用了{{templates.groupScaleName}}等{{templates.scaleNum}}个量表，分别在{{templates.groupScaleLabel}}等不同维度进行了专业的心理分析！
-					该活动要求参加的人数为{{templates.testNum}}人，已参加完成人数为{{templates.endNum}}
-					人，占本次测评活动的{{parseInt(templates.testProportion )}}%；
-					本次测评报告的所有量表结果仅供团体辅导或心理机构进行心理干预参考，不能用于心理诊断者给测试人员贴标签，特此说明！
-				</div>
-			</div>
-			<div class="_body" v-for="(item,index) of scaleData" :key="index">
-				<div class="scaleName">{{item.scaleName}}</div>
 				<div class="intriduce border">
-					<div class="topIcon">量表介绍</div>
-					<div class="TextStyle" v-html="item.instruction">
+					<div class="topIcon">活动引导</div>
+					<div class="TextStyle">
+						本次测评活动分别采用了{{templates.groupScaleName}}等{{templates.scaleNum}}个量表，分别在{{templates.groupScaleLabel}}等不同维度进行了专业的心理分析！
+						该活动要求参加的人数为{{templates.testNum}}人，已参加完成人数为{{templates.endNum}}
+						人，占本次测评活动的{{parseInt(templates.testProportion )}}%；
+						本次测评报告的所有量表结果仅供团体辅导或心理机构进行心理干预参考，不能用于心理诊断者给测试人员贴标签，特此说明！
 					</div>
 				</div>
-				<div class="intriduce border" v-if="item.readingnotes">
-					<div class="topIcon">量表说明</div>
-					<div class="TextStyle" v-html="item.readingnotes">
+				<div class="_body" v-for="(item,index) of scaleData" :key="index">
+					<div class="scaleName">{{item.scaleName}}</div>
+					<div class="intriduce border">
+						<div class="topIcon">量表介绍</div>
+						<div class="TextStyle" v-html="item.instruction">
+						</div>
+					</div>
+					<div class="intriduce border" v-if="item.readingnotes">
+						<div class="topIcon">量表说明</div>
+						<div class="TextStyle" v-html="item.readingnotes">
 
+						</div>
 					</div>
-				</div>
-				<div class="intriduce border" v-if="item.iswarning=='0'">
-					<div class="topIcon">测评信息</div>
-					<div class="titleStyle">
-						以下结果统计均以有效测评人数为准
+					<div class="intriduce border" v-if="item.iswarning=='0'">
+						<div class="topIcon">测评信息</div>
+						<div class="titleStyle">
+							以下结果统计均以有效测评人数为准
+						</div>
+						<div>
+							<el-table :data="item.allArr" style="width: 100%; margin-bottom: 20px" border
+								:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+								<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip />
+								<el-table-column prop="testNum" label="应测人数" show-overflow-tooltip />
+								<el-table-column prop="endNum" label="实测人数" show-overflow-tooltip />
+								<el-table-column prop="effectiveNum" label="有效测评" show-overflow-tooltip />
+								<el-table-column prop="invalidNum" label="无效测评" show-overflow-tooltip />
+								<el-table-column prop="normalNum" label="正常人数" show-overflow-tooltip />
+								<el-table-column prop="normalProportion" label="正常率" show-overflow-tooltip>
+									<template #default="scope">
+										<div>
+											{{scope.row.normalProportion}}%
+										</div>
+									</template>
+								</el-table-column>
+								<el-table-column prop="warnNum" label="预警人数" show-overflow-tooltip />
+								<el-table-column prop="warnProportion" label="预警率" show-overflow-tooltip>
+									<template #default="scope">
+										<div>
+											{{scope.row.warnProportion}}%
+										</div>
+									</template>
+								</el-table-column>
+							</el-table>
+						</div>
+						<div class="titleStyle">
+							男女生统计信息
+						</div>
+						<div>
+							<el-table :data="item.sexArr" style="width: 100%; margin-bottom: 20px" border
+								:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+								<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip />
+								<el-table-column prop="manNum" label="男生人数" show-overflow-tooltip />
+								<el-table-column prop="manProportion" label="男生占比" show-overflow-tooltip>
+									<template #default="scope">
+										<div>
+											{{scope.row.manProportion?scope.row.manProportion:'0'}}%
+										</div>
+									</template>
+								</el-table-column>
+								<el-table-column prop="manNormal" label="男生正常人数" show-overflow-tooltip />
+								<el-table-column prop="manWarn" label="男生预警人数" show-overflow-tooltip />
+								<el-table-column prop="womanNum" label="女生人数" show-overflow-tooltip />
+								<el-table-column prop="womanProportion" label="女生占比" show-overflow-tooltip>
+									<template #default="scope">
+										<div>
+											{{scope.row.womanProportion?scope.row.womanProportion:'0'}}%
+										</div>
+									</template>
+								</el-table-column>
+								<el-table-column prop="womanNormal" label="女生正常人数" show-overflow-tooltip />
+								<el-table-column prop="womanWarn" label="女生预警人数" show-overflow-tooltip />
+							</el-table>
+						</div>
+						<div class="titleStyle">
+							无效测评处理建议：
+						</div>
+						<div class="titleStyle">
+							暂无
+						</div>
 					</div>
-					<div>
-						<el-table :data="item.allArr" style="width: 100%; margin-bottom: 20px" border
-							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-							<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip />
-							<el-table-column prop="testNum" label="应测人数" show-overflow-tooltip />
-							<el-table-column prop="endNum" label="实测人数" show-overflow-tooltip />
-							<el-table-column prop="effectiveNum" label="有效测评" show-overflow-tooltip />
-							<el-table-column prop="invalidNum" label="无效测评" show-overflow-tooltip />
-							<el-table-column prop="normalNum" label="正常人数" show-overflow-tooltip />
-							<el-table-column prop="normalProportion" label="正常率" show-overflow-tooltip>
-								<template #default="scope">
-									<div>
-										{{scope.row.normalProportion}}%
-									</div>
-								</template>
-							</el-table-column>
-							<el-table-column prop="warnNum" label="预警人数" show-overflow-tooltip />
-							<el-table-column prop="warnProportion" label="预警率" show-overflow-tooltip>
-								<template #default="scope">
-									<div>
-										{{scope.row.warnProportion}}%
-									</div>
-								</template>
-							</el-table-column>
-						</el-table>
+					<div class="intriduce border" v-if="item.iswarning=='1'">
+						<div class="topIcon">测评信息</div>
+						<div class="titleStyle">
+							以下结果统计均以有效测评人数为准
+						</div>
+						<div>
+							<el-table :data="item.allArr" style="width: 100%; margin-bottom: 20px" border
+								:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+								<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip />
+								<el-table-column prop="testNum" label="应测人数" show-overflow-tooltip />
+								<el-table-column prop="endNum" label="实测人数" show-overflow-tooltip />
+								<el-table-column prop="effectiveNum" label="有效测评" show-overflow-tooltip />
+								<el-table-column prop="invalidNum" label="无效测评" show-overflow-tooltip />
+								<el-table-column prop="normalNum" label="实际测评占比" show-overflow-tooltip />
+							</el-table>
+						</div>
+						<div class="titleStyle">
+							无效测评处理建议：
+						</div>
+						<div class="titleStyle">
+							暂无
+						</div>
 					</div>
-					<div class="titleStyle">
-						男女生统计信息
-					</div>
-					<div>
-						<el-table :data="item.sexArr" style="width: 100%; margin-bottom: 20px" border
-							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-							<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip />
-							<el-table-column prop="manNum" label="男生人数" show-overflow-tooltip />
-							<el-table-column prop="manProportion" label="男生占比" show-overflow-tooltip>
-								<template #default="scope">
-									<div>
-										{{scope.row.manProportion?scope.row.manProportion:'0'}}%
-									</div>
-								</template>
-							</el-table-column>
-							<el-table-column prop="manNormal" label="男生正常人数" show-overflow-tooltip />
-							<el-table-column prop="manWarn" label="男生预警人数" show-overflow-tooltip />
-							<el-table-column prop="womanNum" label="女生人数" show-overflow-tooltip />
-							<el-table-column prop="womanProportion" label="女生占比" show-overflow-tooltip>
-								<template #default="scope">
-									<div>
-										{{scope.row.womanProportion?scope.row.womanProportion:'0'}}%
-									</div>
-								</template>
-							</el-table-column>
-							<el-table-column prop="womanNormal" label="女生正常人数" show-overflow-tooltip />
-							<el-table-column prop="womanWarn" label="女生预警人数" show-overflow-tooltip />
-						</el-table>
-					</div>
-					<div class="titleStyle">
-						无效测评处理建议：
-					</div>
-					<div class="titleStyle">
-						暂无
-					</div>
-				</div>
-				<div class="intriduce border" v-if="item.iswarning=='1'">
-					<div class="topIcon">测评信息</div>
-					<div class="titleStyle">
-						以下结果统计均以有效测评人数为准
-					</div>
-					<div>
-						<el-table :data="item.allArr" style="width: 100%; margin-bottom: 20px" border
-							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-							<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip />
-							<el-table-column prop="testNum" label="应测人数" show-overflow-tooltip />
-							<el-table-column prop="endNum" label="实测人数" show-overflow-tooltip />
-							<el-table-column prop="effectiveNum" label="有效测评" show-overflow-tooltip />
-							<el-table-column prop="invalidNum" label="无效测评" show-overflow-tooltip />
-							<el-table-column prop="normalNum" label="实际测评占比" show-overflow-tooltip />
-						</el-table>
-					</div>
-					<div class="titleStyle">
-						无效测评处理建议：
-					</div>
-					<div class="titleStyle">
-						暂无
-					</div>
-				</div>
-				<div class="intriduce border" v-if="item.positiveFactorArr.length>0&&item.iswarning=='0'">
-					<div class="topIcon">阳性检测状况统计表</div>
+					<div class="intriduce border" v-if="item.positiveFactorArr.length>0&&item.iswarning=='0'">
+						<div class="topIcon">阳性检测状况统计表</div>
 
-					<div>
-						<el-table :data="item.positiveFactorArr" style="width: 100%; margin-bottom: 20px"
+						<div>
+							<el-table :data="item.positiveFactorArr" style="width: 100%; margin-bottom: 20px"
+								row-key="orgId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
+								stripe>
+								<el-table-column prop="factorName" label="因子名称" show-overflow-tooltip />
+								<el-table-column prop="value" label="轻度预警" show-overflow-tooltip>
+									<el-table-column prop="factorYellow" label="人数" show-overflow-tooltip />
+									<el-table-column prop="factorYellowProportion" label="比例" show-overflow-tooltip />
+									<el-table-column prop="fascopeyellow" label="参考值" show-overflow-tooltip />
+								</el-table-column>
+								<el-table-column prop="value" label="中度预警" show-overflow-tooltip>
+									<el-table-column prop="factorOrange" label="人数" show-overflow-tooltip />
+									<el-table-column prop="factorOrangeProportion" label="比例" show-overflow-tooltip />
+									<el-table-column prop="fascopeorange" label="参考值" show-overflow-tooltip />
+								</el-table-column>
+								<el-table-column prop="value" label="重度预警" show-overflow-tooltip>
+									<el-table-column prop="factorRed" label="人数" show-overflow-tooltip />
+									<el-table-column prop="factorRedProportion" label="比例" show-overflow-tooltip />
+									<el-table-column prop="fascopered" label="参考值" show-overflow-tooltip />
+								</el-table-column>
+							</el-table>
+						</div>
+					</div>
+					<div class="intriduce border" v-if="item.scoreArr.length>0&&item.iswarning=='0'">
+						<div class="topIcon">总分统计分析</div>
+
+						<div>
+							<el-table :data="item.scoreArr" style="width: 100%; margin-bottom: 20px" row-key="" border
+								:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
+								:span-method="objectSpanMethodScore">
+								<el-table-column prop="factorName" label="" show-overflow-tooltip />
+								<el-table-column prop="header" label="" show-overflow-tooltip />
+								<el-table-column prop="factorRegular" label="正常" show-overflow-tooltip />
+								<el-table-column prop="factorYellow" label="轻度预警" show-overflow-tooltip />
+								<el-table-column prop="factorOrange" label="中度预警" show-overflow-tooltip />
+								<el-table-column prop="factorRed" label="重度预警" show-overflow-tooltip />
+								<el-table-column prop="factorNum" label="总计" show-overflow-tooltip />
+							</el-table>
+						</div>
+
+						<div>
+							说明一：本测评结果从总分和因子分两方面来评估测试者的心理健康状况。咨询师可以从总分维度了解测试者基本心理健康情况，结合测试者在各因子分上的表现，提供针对性的帮助和辅导。
+						</div>
+						<div>
+							说明二：量表总分不等于各因子分简单加和。
+						</div>
+					</div>
+
+					<div class="intriduce border" v-if="item.factorArr.length>0&&item.iswarning=='0'">
+						<div class="topIcon">因子统计分析</div>
+
+						<div v-for="(pp,Ind) of item.factorArr">
+							<el-table :data="pp" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
+								:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
+								:span-method="objectSpanMethod()">
+								<!--  -->
+								<!-- <el-table-column prop="factorName" label="因子名称" show-overflow-tooltip /> -->
+
+								<el-table-column prop="strName" :label="getLabel(pp)" show-overflow-tooltip />
+								<el-table-column prop="header" label="" show-overflow-tooltip />
+								<el-table-column prop="factorRegular" label="正常" show-overflow-tooltip />
+								<el-table-column prop="factorYellow" label="轻度预警" show-overflow-tooltip />
+								<el-table-column prop="factorOrange" label="中度预警" show-overflow-tooltip />
+								<el-table-column prop="factorRed" label="重度预警" show-overflow-tooltip />
+								<el-table-column prop="factorNum" label="总计" show-overflow-tooltip />
+							</el-table>
+						</div>
+						<div>
+							说明一：不同量表之间因预警分值的不同，预警程度(纬度)不同;
+						</div>
+						<div>
+							说明二：同一量表内总分与因子分预警分值不同，预警程度(纬度)不同;。
+						</div>
+						<div>
+							说明三：黄色预警:轻度;橙色预警:中度，红色预警:重度。
+							不同表格因上述原因展示的预警程度(纬度)也不同。
+						</div>
+					</div>
+					<!-- 非预警 -->
+					<div class="intriduce border" v-if="item.FactorStatisticalAnalysis.length>0&&item.iswarning=='1'">
+						<div class="topIcon">因子统计分析</div>
+
+						<el-table :data="item.FactorStatisticalAnalysis" style="width: 100%; margin-bottom: 20px"
 							row-key="orgId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
 							stripe>
-							<el-table-column prop="factorName" label="因子名称" show-overflow-tooltip />
-							<el-table-column prop="value" label="轻度预警" show-overflow-tooltip>
-								<el-table-column prop="factorYellow" label="人数" show-overflow-tooltip />
-								<el-table-column prop="factorYellowProportion" label="比例" show-overflow-tooltip />
-								<el-table-column prop="fascopeyellow" label="参考值" show-overflow-tooltip />
-							</el-table-column>
-							<el-table-column prop="value" label="中度预警" show-overflow-tooltip>
-								<el-table-column prop="factorOrange" label="人数" show-overflow-tooltip />
-								<el-table-column prop="factorOrangeProportion" label="比例" show-overflow-tooltip />
-								<el-table-column prop="fascopeorange" label="参考值" show-overflow-tooltip />
-							</el-table-column>
-							<el-table-column prop="value" label="重度预警" show-overflow-tooltip>
-								<el-table-column prop="factorRed" label="人数" show-overflow-tooltip />
-								<el-table-column prop="factorRedProportion" label="比例" show-overflow-tooltip />
-								<el-table-column prop="fascopered" label="参考值" show-overflow-tooltip />
-							</el-table-column>
-						</el-table>
-					</div>
-				</div>
-				<div class="intriduce border" v-if="item.scoreArr.length>0&&item.iswarning=='0'">
-					<div class="topIcon">总分统计分析</div>
-
-					<div>
-						<el-table :data="item.scoreArr" style="width: 100%; margin-bottom: 20px" row-key="" border
-							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
-							:span-method="objectSpanMethodScore">
-							<el-table-column prop="factorName" label="" show-overflow-tooltip />
-							<el-table-column prop="header" label="" show-overflow-tooltip />
-							<el-table-column prop="factorRegular" label="正常" show-overflow-tooltip />
-							<el-table-column prop="factorYellow" label="轻度预警" show-overflow-tooltip />
-							<el-table-column prop="factorOrange" label="中度预警" show-overflow-tooltip />
-							<el-table-column prop="factorRed" label="重度预警" show-overflow-tooltip />
-							<el-table-column prop="factorNum" label="总计" show-overflow-tooltip />
-						</el-table>
-					</div>
-
-					<div>
-						说明一：本测评结果从总分和因子分两方面来评估测试者的心理健康状况。咨询师可以从总分维度了解测试者基本心理健康情况，结合测试者在各因子分上的表现，提供针对性的帮助和辅导。
-					</div>
-					<div>
-						说明二：量表总分不等于各因子分简单加和。
-					</div>
-				</div>
-
-				<div class="intriduce border" v-if="item.factorArr.length>0&&item.iswarning=='0'">
-					<div class="topIcon">因子统计分析</div>
-
-					<div v-for="(pp,Ind) of item.factorArr">
-						<el-table :data="pp" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
-							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
-							:span-method="objectSpanMethod()">
-							<!--  -->
-							<!-- <el-table-column prop="factorName" label="因子名称" show-overflow-tooltip /> -->
-
-							<el-table-column prop="strName" :label="getLabel(pp)" show-overflow-tooltip />
-							<el-table-column prop="header" label="" show-overflow-tooltip />
-							<el-table-column prop="factorRegular" label="正常" show-overflow-tooltip />
-							<el-table-column prop="factorYellow" label="轻度预警" show-overflow-tooltip />
-							<el-table-column prop="factorOrange" label="中度预警" show-overflow-tooltip />
-							<el-table-column prop="factorRed" label="重度预警" show-overflow-tooltip />
-							<el-table-column prop="factorNum" label="总计" show-overflow-tooltip />
-						</el-table>
-					</div>
-					<div>
-						说明一：不同量表之间因预警分值的不同，预警程度(纬度)不同;
-					</div>
-					<div>
-						说明二：同一量表内总分与因子分预警分值不同，预警程度(纬度)不同;。
-					</div>
-					<div>
-						说明三：黄色预警:轻度;橙色预警:中度，红色预警:重度。
-						不同表格因上述原因展示的预警程度(纬度)也不同。
-					</div>
-				</div>
-				<!-- 非预警 -->
-				<div class="intriduce border" v-if="item.FactorStatisticalAnalysis.length>0&&item.iswarning=='1'">
-					<div class="topIcon">因子统计分析</div>
-
-					<el-table :data="item.FactorStatisticalAnalysis" style="width: 100%; margin-bottom: 20px"
-						row-key="orgId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-						<el-table-column prop="superior" label="组织名称/因子名称" show-overflow-tooltip />
-						<el-table-column :prop="'val'+index" :label="p.factor" v-for="(p,index) of item.factorDateArr"
-							show-overflow-tooltip />
-
-					</el-table>
-
-					
-				</div>
-				<div class="intriduce border" v-if="item.factorDateArr&&item.factorDateArr.length>0">
-					<div class="topIcon">测评情况</div>
-					<div class="TextStyle">该量表主要测查测试群体在{{item.factorDateArr.length}}个因子上的情况，{{item.factorDateArr.length}}个因子各自的定义如下：</div>
-					<div>
-						<el-table :data="item.factorDateArr" style="width: 100%; margin-bottom: 20px" row-key="orgId"
-							border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-							<el-table-column prop="factor" label="因子名称" show-overflow-tooltip />
-							<el-table-column prop="includenumber" label="涉及题目" show-overflow-tooltip>
-								<template #default="scope">
-									<div>
-										{{scope.row.includenumber.replace(/#/g, ',')}}
-									</div>
-								</template>
-							</el-table-column>
-							<el-table-column prop="factorDefinition" label="因子定义" show-overflow-tooltip />
+							<el-table-column prop="superior" label="组织名称/因子名称" show-overflow-tooltip />
+							<el-table-column :prop="'val'+index" :label="p.factor"
+								v-for="(p,index) of item.factorDateArr" show-overflow-tooltip />
 
 						</el-table>
+
+
 					</div>
-					<div class="TextStyle">所有题目选项详情统计如下：</div>
-					<div>
-						<el-table :data="item.subArr" style="width: 100%; margin-bottom: 20px" row-key="orgId" border
-							:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-							<el-table-column prop="questionNumber" label="题号" show-overflow-tooltip width="80" />
-							<el-table-column prop="subjectContent" label="题目" show-overflow-tooltip />
-							<el-table-column prop="optionName" label="选项">
-								<template #default="scope">
-									<div v-for=" p of scope.row.optionName" class="border_t spanRowView">
-										<el-tooltip class="item" effect="dark" :content="p.toString()"
-											placement="top-start">
-											{{p.toString()}}
-										</el-tooltip>
-									</div>
-								</template>
-							</el-table-column>
-
-							<el-table-column prop="optionScore" label="选项分数" width="80">
-								<template #default="scope">
-									<div v-for=" p of scope.row.optionScore" class="border_t spanRowView">
-										{{p}}
-									</div>
-								</template>
-							</el-table-column>
-							<el-table-column prop="optionNumber" label="选项人数" width="80">
-								<template #default="scope">
-									<div v-for=" p of scope.row.optionNumber" class="border_t spanRowView">
-										{{p}}
-
-									</div>
-								</template>
-							</el-table-column>
-
-							<el-table-column prop="optionProportion" label="百分比" width="80">
-								<template #default="scope">
-									<div v-for=" p of scope.row.optionProportion" class="border_t spanRowView">
-										{{p}}%
-									</div>
-								</template>
-							</el-table-column>
-
-						</el-table>
-					</div>
-				</div>
-			</div>
-			<div class="_foot">
-				<div class="intriduce border" v-if="recommendList.length>0">
-					<div class="topIcon">心理训练</div>
-					<div v-for="p of recommendList" class="everyArticle">
-						<div class="_left_img">
-							<img class="images" :src="p.coverSrc" alt="" srcset="">
+					<div class="intriduce border" v-if="item.factorDateArr&&item.factorDateArr.length>0">
+						<div class="topIcon">测评情况</div>
+						<div class="TextStyle">
+							该量表主要测查测试群体在{{item.factorDateArr.length}}个因子上的情况，{{item.factorDateArr.length}}个因子各自的定义如下：
 						</div>
-						<div class="articleContent">
-							<div class="articleTitle">{{p.title}}</div>
-							<div class="contentStyle" v-if="p.intriduce" v-html="p.intriduce "></div>
+						<div>
+							<el-table :data="item.factorDateArr" style="width: 100%; margin-bottom: 20px"
+								row-key="orgId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
+								stripe>
+								<el-table-column prop="factor" label="因子名称" show-overflow-tooltip />
+								<el-table-column prop="includenumber" label="涉及题目" show-overflow-tooltip>
+									<template #default="scope">
+										<div>
+											{{scope.row.includenumber.replace(/#/g, ',')}}
+										</div>
+									</template>
+								</el-table-column>
+								<el-table-column prop="factorDefinition" label="因子定义" show-overflow-tooltip />
+
+							</el-table>
+						</div>
+						<div class="TextStyle">所有题目选项详情统计如下：</div>
+						<div>
+							<el-table :data="item.subArr" style="width: 100%; margin-bottom: 20px" row-key="orgId"
+								border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+								<el-table-column prop="questionNumber" label="题号" show-overflow-tooltip width="80" />
+								<el-table-column prop="subjectContent" label="题目" show-overflow-tooltip />
+								<el-table-column prop="optionName" label="选项">
+									<template #default="scope">
+										<div v-for=" p of scope.row.optionName" class="border_t spanRowView">
+											<el-tooltip class="item" effect="dark" :content="p.toString()"
+												placement="top-start">
+												{{p.toString()}}
+											</el-tooltip>
+										</div>
+									</template>
+								</el-table-column>
+
+								<el-table-column prop="optionScore" label="选项分数" width="80">
+									<template #default="scope">
+										<div v-for=" p of scope.row.optionScore" class="border_t spanRowView">
+											{{p}}
+										</div>
+									</template>
+								</el-table-column>
+								<el-table-column prop="optionNumber" label="选项人数" width="80">
+									<template #default="scope">
+										<div v-for=" p of scope.row.optionNumber" class="border_t spanRowView">
+											{{p}}
+
+										</div>
+									</template>
+								</el-table-column>
+
+								<el-table-column prop="optionProportion" label="百分比" width="80">
+									<template #default="scope">
+										<div v-for=" p of scope.row.optionProportion" class="border_t spanRowView">
+											{{p}}%
+										</div>
+									</template>
+								</el-table-column>
+
+							</el-table>
 						</div>
 					</div>
 				</div>
-				<div class="intriduce border" v-if="RecommendList.length>0">
-					<div class="topIcon">专属推荐</div>
-					<div v-for="p of RecommendList" class="everyArticle">
-						<div class="_left_img">
-							<img class="images" :src="p.coverSrc" alt="" srcset="">
+				<div class="_foot">
+					<div class="intriduce border" v-if="recommendList.length>0">
+						<div class="topIcon">心理训练</div>
+						<div v-for="p of recommendList" class="everyArticle">
+							<div class="_left_img">
+								<img class="images" :src="p.coverSrc" alt="" srcset="">
+							</div>
+							<div class="articleContent">
+								<div class="articleTitle">{{p.title}}</div>
+								<div class="contentStyle" v-if="p.intriduce" v-html="p.intriduce "></div>
+							</div>
 						</div>
-						<div class="articleContent">
-							<div class="articleTitle">{{p.title}}</div>
-							<div class="contentStyle" v-if="p.text" v-html="p.text "></div>
+					</div>
+					<div class="intriduce border" v-if="RecommendList.length>0">
+						<div class="topIcon">专属推荐</div>
+						<div v-for="p of RecommendList" class="everyArticle">
+							<div class="_left_img">
+								<img class="images" :src="p.coverSrc" alt="" srcset="">
+							</div>
+							<div class="articleContent">
+								<div class="articleTitle">{{p.title}}</div>
+								<div class="contentStyle" v-if="p.text" v-html="p.text "></div>
 
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-			<!-- <div class="intriduce border remarks">
+				<!-- <div class="intriduce border remarks">
 				<div class="topIcon">备注</div>
 			</div> -->
-		</div>
-		<div class="_btns">
-			<el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button>
-			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
+			</div>
+			<div class="_btns">
+				<el-button class="_btn"  type="primary" @click="goExports()">导出报告</el-button>
+			</div>
 		</div>
 	</div>
-
 </template>
 
 <script>
@@ -435,18 +439,18 @@
 				str += d.getFullYear() + "-"; //获取当前年份
 				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
 				str += d.getDate() + " ";
-				
+
 				let data = {
 					taskId: this.$route.query.taskId,
-					strId:this.$route.query.strId,
-					tenantName:getTenantName()
+					strId: this.$route.query.strId,
+					tenantName: getTenantName()
 				}
 				this.download(
 					"testtask/taskReport/exportGroup", {
 						...data
 					}, `${this.taskName}团体报告${str}.docx`
 				).then(res => {
-					
+
 				})
 			},
 			getReport() {
@@ -455,7 +459,7 @@
 					text: 'Loading',
 					background: 'rgba(0, 0, 0, 0.7)'
 				});
-				
+
 				this.taskId = this.$route.query.taskId
 				this.taskName = this.$route.query.taskName
 				this.strId = this.$route.query.strId
@@ -631,7 +635,7 @@
 
 									/* ********************非预警量表 因子分析的数据处理 */
 									if (item.iswarning == '1') {
-										
+
 										let ppp = p.factorStatisticsList[0]
 										let pppp = p.factorStatisticsList[1]
 										let noWarningObj = {}
@@ -806,10 +810,11 @@
 		align-items: center;
 		margin-top: 10px;
 	}
-._btns {
+
+	._btns {
 		position: absolute;
-		right: 10%;
-		top: 4%;
+		right: 5%;
+		top: 1%;
 	}
 
 	.articleTitle {
@@ -981,19 +986,17 @@
 		color: #000;
 		font-size: 26px;
 	}
-
 	._content {
-		width: 50vw;
+		width: 55vw;
 		padding: 10px;
 		background-color: #fff;
-		margin: 0 auto;
-		height: 94vh;
+		height: 84vh;
 		overflow-y: auto;
+		margin-top: 25px;
 	}
 
 	.allContent {
-		width: 100%;
-		background-color: #aaa;
+		width: 100vw;
 		display: flex;
 		justify-content: center;
 	}

@@ -26,13 +26,13 @@
 							<el-radio-group v-model="queryParams.resource" class="_checkBox" style="align-items: normal"
 								@input="changeInputGroup">
 								<el-radio :label="item.visitorId+'-'+item.visitorName"
-									v-for="(item,index) of tableData">{{item.visitorName}}</el-radio>
+									v-for="(item,index) of tableData">{{item.visitorName}} （{{item.nickName}}）</el-radio>
 							</el-radio-group>
 						</div>
 						<div class="_personList" v-else>
 							<el-checkbox-group v-model="checkList" class="_checkBox" @change="changeGroup">
 								<el-checkbox :label="item.visitorId+'-'+item.visitorName" v-for="item of tableData">
-									{{item.visitorName}}
+									{{item.visitorName}} （{{item.nickName}}）
 								</el-checkbox>
 							</el-checkbox-group>
 						</div>

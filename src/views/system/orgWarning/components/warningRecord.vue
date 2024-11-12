@@ -1,13 +1,9 @@
 <template>
 
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
-		@open="openDrawer">
-		<template #header>
-			<span class="_title">新增干预记录</span>
-		</template>
-
-		<div style="font-size: 13px;">
-			<!-- type 0 批量 1单个 -->
+		@open="openDrawer" title="新增干预记录" class="el-drawer-pr" size="25%">
+		<div class="el-drawer-line"></div>
+		<!-- <div style="font-size: 13px;">
 			<div class="personNum" v-if="type==0">
 				<div>您已选择{{tableCheckedVal.length}}人进行心理预警处理</div>
 				<el-button size="small" type="primary" link @click="openPersonList">
@@ -19,8 +15,19 @@
 					{{personList.toString()}}
 				</el-tooltip>
 			</div>
-		</div>
-		<el-form label-width="160px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+		</div> -->
+		<el-form label-width="160px" class="el-form-height" :model="formVal" ref="formVal" :rules="rules">
+			<div style="margin-bottom: 10px;" v-if="type==0">
+				<div class="personNum">
+					<div>您已选择{{tableCheckedVal.length}}人进行心理预警处理</div>
+					<el-button size="small" type="primary" link @click="openPersonList">
+						{{showPerson?'折叠':'展开'}}
+					</el-button>
+				</div>
+				<div v-if="showPerson" class="_personList">
+					{{personList.toString()}}
+				</div>
+			</div>
 			<el-form-item prop="interveneWay" label="干预方式 : ">
 				<div class="_radios">
 					<div class="_margin_0_auto">
@@ -29,14 +36,14 @@
 					</div>
 				</div>
 			</el-form-item>
-			<el-form-item prop="userId" label="※干预人 : ">
-				<el-select placeholder="请选择干预人" v-model="formVal.userId" filterable>
+			<el-form-item prop="userId" label="干预人 : ">
+				<el-select placeholder="请选择干预人" v-model="formVal.userId" filterable class="el-drawer-input-width">
 					<el-option :label="item.nickName" :value="item.userId" v-for="(item,index) of contactNameList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="interveneContent" label="※干预记录 : ">
-				<el-input v-model="formVal.interveneContent" placeholder="请输入..." class="_textarea" maxlength="200"
+			<el-form-item prop="interveneContent" label="干预记录 : ">
+				<el-input v-model="formVal.interveneContent" placeholder="请输入..." class="el-drawer-input-width" maxlength="200"
 					type="textarea" />
 			</el-form-item>
 			<el-form-item prop="interveneType" label="预警情况 : ">
@@ -47,12 +54,12 @@
 					</div>
 				</div>
 			</el-form-item>
-			<el-form-item prop="interveneDate" label="※干预日期 : ">
+			<el-form-item prop="interveneDate" label="干预日期 : ">
 				<el-date-picker v-model="formVal.interveneDate" :disabled-date="disabledDate" format="YYYY/MM/DD"
-					value-format="YYYY-MM-DD" type="date" placeholder="请选择干预日期" />
+					value-format="YYYY-MM-DD" type="date" placeholder="请选择干预日期" class="el-drawer-input-width"/>
 			</el-form-item>
-			<el-form-item prop="remark" label="※总结/原因 : ">
-				<el-input v-model="formVal.remark" placeholder="请输入..." class="_textarea" maxlength="200"
+			<el-form-item prop="remark" label="总结/原因 : ">
+				<el-input v-model="formVal.remark" placeholder="请输入..." class="el-drawer-input-width" maxlength="200"
 					type="textarea" />
 			</el-form-item>
 			<el-form-item label="添加附件 : ">
@@ -70,9 +77,9 @@
 
 			</el-form-item>
 		</el-form>
-		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
+		<div slot="footer" class="el-drawer-btns">
+			<el-button @click="cancel('formVal')">取 消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')">确 定</el-button>
 		</div>
 	</el-drawer>
 </template>
@@ -278,22 +285,26 @@
 </script>
 
 <style scoped>
-	/* --------添加弹出框--------------- */
-	._textarea {
-		width: 250px;
+	:deep(.el-form-item){
+		align-items: flex-start;
 	}
-
-	._personList {
-		width: 100%;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		margin: 20px auto;
-	}
+	
 
 	.personNum {
 		display: flex;
-		justify-content: space-around;
+		justify-content: space-between;
+		margin-left: 85px;
+		font-size: 14px;
+		color: #333;
+		width: 325px;
+	}
+	
+	._personList {
+		width: 325px;
+		margin: 20px 0 0 85px;
+		font-size: 13px;
+		color: #606266;
+		letter-spacing: 1px;
 	}
 
 	._radios {
@@ -302,25 +313,4 @@
 		flex-direction: column;
 	}
 
-
-
-	._input {
-		width: 250px;
-
-	}
-
-
-	._title {
-		color: #000;
-		font-weight: bolder;
-	}
-
-	:deep(.el-tooltip__trigger) {
-		width: 250px !important;
-	}
-
-	:deep(.el-input__wrapper) {
-		width: 250px;
-
-	}
 </style>
