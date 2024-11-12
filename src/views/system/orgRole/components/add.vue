@@ -21,7 +21,7 @@
       ref="formVal"
       :rules="rules"
     >
-      <el-form-item prop="roleName" label="※角色名称 : ">
+      <el-form-item prop="roleName" label="角色名称 : ">
         <el-input
           v-model="formVal.roleName"
           placeholder="请输入角色名称"

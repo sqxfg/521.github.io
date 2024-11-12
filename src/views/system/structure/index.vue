@@ -1,333 +1,421 @@
 <template>
-	<div class="app-container">
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
-			label-width="68px">
-			<el-form-item prop="strName">
-				<el-input v-model="queryParams.strName" placeholder="请输入组织名称" />
-			</el-form-item>
-			<el-form-item prop="typeName">
-				<el-select placeholder="请选择组织类型" v-model="queryParams.typeName">
-					<el-option :label="item.typeName" v-show="item.typeName" :value="item.typeName"
-						v-for="(item,index) of architectureList" :key="index" />
-				</el-select>
-			</el-form-item>
+  <div class="app-container">
+    <el-form
+      :model="queryParams"
+      ref="queryForm"
+      :inline="true"
+      class="_form"
+      v-show="showSearch"
+      label-width="68px"
+    >
+      <el-form-item prop="strName">
+        <el-input v-model="queryParams.strName" placeholder="请输入组织名称" />
+      </el-form-item>
+      <el-form-item prop="typeName">
+        <el-select placeholder="请选择组织类型" v-model="queryParams.typeName">
+          <el-option
+            :label="item.typeName"
+            v-show="item.typeName"
+            :value="item.typeName"
+            v-for="(item, index) of architectureList"
+            :key="index"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item prop="status">
-        <el-select placeholder="请选择状态" v-model="queryParams.status"  style="width: 120px;">
+        <el-select
+          placeholder="请选择状态"
+          v-model="queryParams.status"
+          style="width: 120px"
+        >
           <el-option label="正常" value="0" />
           <el-option label="已毕业" value="2" />
         </el-select>
       </el-form-item>
-			<el-form-item>
-				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
-				<el-button icon="refresh" @click="reset">重置</el-button>
-			</el-form-item>
-		</el-form>
-		<el-row :gutter="10" class="mb8">
-			<el-col :span="1.5">
-				<el-button class="" type="primary" plain @click="add('','0')" v-hasPermi="['system:structure:add']" >添加组织</el-button>
-			</el-col>
+      <el-form-item>
+        <el-button type="primary" icon="Search" @click="search">搜索</el-button>
+        <el-button icon="refresh" @click="reset">重置</el-button>
+      </el-form-item>
+    </el-form>
+    <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button class=" " type="primary" plain @click="importVal">导入组织</el-button>
+        <el-button
+          class=""
+          type="primary"
+          plain
+          @click="add('', '0')"
+          v-hasPermi="['system:structure:add']"
+          >添加组织</el-button
+        >
       </el-col>
-			<el-col :span="1.5">
-				<el-button class=" " type="warning" plain @click="add('','3')">编辑组织类型</el-button>
-			</el-col>
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
-		</el-row>
-		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
-		<div>
-			<el-table :data="tableData" v-loading="loading" row-key="strId" style="width: 100%; margin-bottom: 20px"
-				border stripe>
-				<el-table-column prop="strName" label="组织名称" show-overflow-tooltip />
-				<el-table-column prop="strType" label="组织类型" show-overflow-tooltip>
-					<template #default="scope">
-						<div v-if="scope.row.superiorsId ==='0'">{{scope.row.strType}}</div>
-						<div v-if="scope.row.superiorsId !=='0'" v-for="(item ,index) in architectureList">
-							<div v-if="item.typeValue==scope.row.strType">
-								{{item.typeName}}
-							</div>
-						</div>
-					</template>
-				</el-table-column>
-        <el-table-column prop="status" label="状态" show-overflow-tooltip >
+      <el-col :span="1.5">
+        <el-button class=" " type="primary" plain @click="importVal"
+          >导入组织</el-button
+        >
+      </el-col>
+      <el-col :span="1.5">
+        <el-button class=" " type="warning" plain @click="add('', '3')"
+          >编辑组织类型</el-button
+        >
+      </el-col>
+      <el-col :span="1.5">
+        <el-button class=" " type="warning" plain @click="add('', '4')"
+          >批量添加组织</el-button
+        >
+      </el-col>
+      <right-toolbar
+        v-model:showSearch="showSearch"
+        @queryTable="getList"
+      ></right-toolbar>
+    </el-row>
+    <Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
+    <div>
+      <el-table
+        :data="tableData"
+        v-loading="loading"
+        row-key="strId"
+        style="width: 100%; margin-bottom: 20px"
+        border
+        stripe
+      >
+        <el-table-column
+          prop="strName"
+          label="组织名称"
+          show-overflow-tooltip
+        />
+        <el-table-column prop="strType" label="组织类型" show-overflow-tooltip>
           <template #default="scope">
-            <div v-if="scope.row.status==0">正常</div>
-            <div v-if="scope.row.status==2">已毕业</div>
+            <div v-if="scope.row.superiorsId === '0'">
+              {{ scope.row.strType }}
+            </div>
+            <div
+              v-if="scope.row.superiorsId !== '0'"
+              v-for="(item, index) in architectureList"
+            >
+              <div v-if="item.typeValue == scope.row.strType">
+                {{ item.typeName }}
+              </div>
+            </div>
           </template>
         </el-table-column>
-        <el-table-column prop="grade" label="年级信息" v-if="this.orgNature === '0'" show-overflow-tooltip />
-				<el-table-column prop="visitorNum" label="人员数量" show-overflow-tooltip />
-				<el-table-column prop="headUser" label="负责人" show-overflow-tooltip>
-					<template #default="scope">
+        <el-table-column prop="status" label="状态" show-overflow-tooltip>
+          <template #default="scope">
+            <div v-if="scope.row.status == 0">正常</div>
+            <div v-if="scope.row.status == 2">已毕业</div>
+          </template>
+        </el-table-column>
+        <el-table-column
+          prop="grade"
+          label="年级信息"
+          v-if="this.orgNature === '0'"
+          show-overflow-tooltip
+        />
+        <el-table-column
+          prop="visitorNum"
+          label="人员数量"
+          show-overflow-tooltip
+        />
+        <el-table-column prop="headUser" label="负责人" show-overflow-tooltip>
+          <template #default="scope">
             <div v-if="scope.row.headUser != null">
-                  {{scope.row.headUserName}}
+              {{ scope.row.headUserName }}
             </div>
-            <div v-if="scope.row.level != '0' && scope.row.status==='0' && scope.row.headUser == null ">
-              <el-button size="small" type="warning" link @click="add(scope.row,'1')" v-hasPermi="['system:structure:add']">请设置负责人</el-button>
+            <div
+              v-if="
+                scope.row.level != '0' &&
+                scope.row.status === '0' &&
+                scope.row.headUser == null
+              "
+            >
+              <el-button
+                size="small"
+                type="warning"
+                link
+                @click="add(scope.row, '1')"
+                v-hasPermi="['system:structure:add']"
+                >请设置负责人</el-button
+              >
             </div>
-					</template>
-				</el-table-column>
-				<el-table-column label="操作" width="300">
-					<template #default="scope">
-						<div v-if="scope.row.superiorsId !== '0' && scope.row.status==='0'">
-							<!-- v-hasPermi="['system:structure:add']" -->
-							<el-button size="small" type="primary" link @click="add(scope.row,'2')" v-hasPermi="['system:structure:add']" >添加下级
-							</el-button>
-							<!-- v-hasPermi="['system:structure:edit']" -->
-							<el-button size="small" type="primary" link @click="add(scope.row,'1')" v-hasPermi="['system:structure:edit']" >编辑
-							</el-button>
-							<!-- v-hasPermi="['system:structure:remove']" -->
-							<el-button size="small" type="primary" link @click="delect(scope.row)" v-if="scope.row.upgrade === '1'" v-hasPermi="['system:structure:remove']" >删除
-							</el-button>
-						</div>
-
-					</template>
-				</el-table-column>
-			</el-table>
-		</div>
-		<addOrg :rightDrawer="rightDrawer" ref="addOrg" :type="type" :row="row">
-		</addOrg>
-    <importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
-                  :downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle">
+          </template>
+        </el-table-column>
+        <el-table-column label="操作" width="300">
+          <template #default="scope">
+            <div
+              v-if="scope.row.superiorsId !== '0' && scope.row.status === '0'"
+            >
+              <!-- v-hasPermi="['system:structure:add']" -->
+              <el-button
+                size="small"
+                type="primary"
+                link
+                @click="add(scope.row, '2')"
+                v-hasPermi="['system:structure:add']"
+                >添加下级
+              </el-button>
+              <!-- v-hasPermi="['system:structure:edit']" -->
+              <el-button
+                size="small"
+                type="primary"
+                link
+                @click="add(scope.row, '1')"
+                v-hasPermi="['system:structure:edit']"
+                >编辑
+              </el-button>
+              <!-- v-hasPermi="['system:structure:remove']" -->
+              <el-button
+                size="small"
+                type="primary"
+                link
+                @click="delect(scope.row)"
+                v-if="scope.row.upgrade === '1'"
+                v-hasPermi="['system:structure:remove']"
+                >删除
+              </el-button>
+            </div>
+          </template>
+        </el-table-column>
+      </el-table>
+    </div>
+    <addOrg :rightDrawer="rightDrawer" ref="addOrg" :type="type" :row="row">
+    </addOrg>
+    <importDialog
+      v-model:outerVisible="openImportDialog"
+      ref="ImportDialogRef"
+      :action="actionUrl"
+      :downLoadUrl="downLoadUrl"
+      @childEvent="getList"
+      :upload="uploadData"
+      :BtnText="importTitle"
+    >
     </importDialog>
-	</div>
+  </div>
 </template>
 
 <script>
-import {
-  getStorage, getTenantName, getToken
-} from "@/utils/auth"
-	import {
-		getStructure,
-		structureType
-	} from "@/api/system/structure";
-	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
-	import addOrg from "./components/add"
-	import Dialog from "./components/Dialog"
-  import importDialog from "@/components/importDialog.vue";
-	export default {
-		data() {
-			return {
-				showSearch: true,
-				dialogVisible: false,
-				tableData: [],
-				rightDrawer: false,
-				dialogData: {}, //对话框内容
-				type: "",
-				row: "",
-				loading: true,
-        // 单位性质
-        orgNature: "",
+import { getStorage, getTenantName, getToken } from "@/utils/auth";
+import { getStructure, structureType } from "@/api/system/structure";
+import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
+import addOrg from "./components/add";
+import Dialog from "./components/Dialog";
+import importDialog from "@/components/importDialog.vue";
+export default {
+  data() {
+    return {
+      showSearch: true,
+      dialogVisible: false,
+      tableData: [],
+      rightDrawer: false,
+      dialogData: {}, //对话框内容
+      type: "",
+      row: "",
+      loading: true,
+      // 单位性质
+      orgNature: "",
 
-        // 导入
-        openImportDialog: false,
-        importTitle: "导入组织",
-        uploadData: {
-          // 是否显示弹出层（用户导入）
-          open: false,
-          // 弹出层标题（用户导入）
-          title: "",
-          // 是否禁用上传
-          isUploading: false,
-          // 是否更新已经存在的用户数据
-          updateSupport: 0,
-          // 设置上传的请求头部
-          headers: {
-            Authorization: "Bearer " + getToken(),
-            Tenantname: getTenantName()
-          },
-          // 上传的地址
-          url: import.meta.env.VITE_APP_BASE_API + "/system/structure/importData/" + getStorage("orgId")
-        },
-        actionUrl: import.meta.env.VITE_APP_BASE_API + "/system/structure/importData/" + getStorage("orgId"),
-        downLoadUrl: "system/structure/importTemplate", //模板下载地址
-				architectureList: [],
-				queryParams: {
-					pageNum: 1,
-					pageSize: 10,
-					typeName: "",
-					strName: ""
-				}, //列表接口数据
-			};
-		},
-		components: {
-      importDialog,
-			UniversalTitle,
-			addOrg,
-			Dialog
-		},
-		methods: {
-			search() {
-
-				this.getList()
-			},
-			reset() {
-				this.$refs.queryForm.resetFields()
-
-				this.getList()
-			},
       // 导入
-      importVal() {
-        this.openImportDialog = true;
+      openImportDialog: false,
+      importTitle: "导入组织",
+      uploadData: {
+        // 是否显示弹出层（用户导入）
+        open: false,
+        // 弹出层标题（用户导入）
+        title: "",
+        // 是否禁用上传
+        isUploading: false,
+        // 是否更新已经存在的用户数据
+        updateSupport: 0,
+        // 设置上传的请求头部
+        headers: {
+          Authorization: "Bearer " + getToken(),
+          Tenantname: getTenantName(),
+        },
+        // 上传的地址
+        url:
+          import.meta.env.VITE_APP_BASE_API +
+          "/system/structure/importData/" +
+          getStorage("orgId"),
       },
-			//列表操作栏
-			delect(val) {
-				this.dialogVisible = true
-				if (true) {
-					this.dialogData = {
-						dialogTitle: "数据删除",
-						dialogContent: `你是否要删除${val.strName}，删除后该单位数据将清空，不可恢复。您是否要进行删除？ `,
-						btnContent: "删除",
-						strId: val.strId
-					}
-					return false
-				}
-				this.dialogData = {
-					dialogTitle: "数据删除",
-					dialogContent: "该组织下存在人员信息无法删除，请先清除该组织下的人员信息",
-					btnContent: "知道了",
-					hiddenCancel: true,
-				}
-			},
-			add(row, type) {
+      actionUrl:
+        import.meta.env.VITE_APP_BASE_API +
+        "/system/structure/importData/" +
+        getStorage("orgId"),
+      downLoadUrl: "system/structure/importTemplate", //模板下载地址
+      architectureList: [],
+      queryParams: {
+        pageNum: 1,
+        pageSize: 10,
+        typeName: "",
+        strName: "",
+      }, //列表接口数据
+    };
+  },
+  components: {
+    importDialog,
+    UniversalTitle,
+    addOrg,
+    Dialog,
+  },
+  methods: {
+    search() {
+      this.getList();
+    },
+    reset() {
+      this.$refs.queryForm.resetFields();
 
-				this.rightDrawer = true
-				this.type = type
-				this.row = row
-			},
+      this.getList();
+    },
+    // 导入
+    importVal() {
+      //   this.openImportDialog = true;
+      this.$router.push({
+        path: "ImportOrg",
+      });
+    },
+    //列表操作栏
+    delect(val) {
+      this.dialogVisible = true;
+      if (true) {
+        this.dialogData = {
+          dialogTitle: "数据删除",
+          dialogContent: `你是否要删除${val.strName}，删除后该单位数据将清空，不可恢复。您是否要进行删除？ `,
+          btnContent: "删除",
+          strId: val.strId,
+        };
+        return false;
+      }
+      this.dialogData = {
+        dialogTitle: "数据删除",
+        dialogContent:
+          "该组织下存在人员信息无法删除，请先清除该组织下的人员信息",
+        btnContent: "知道了",
+        hiddenCancel: true,
+      };
+    },
+    add(row, type) {
+      this.rightDrawer = true;
+      this.type = type;
+      this.row = row;
+    },
 
-
-			getList() {
-				this.loading = true
-        this.orgNature = getStorage("orgNature")
-				this.queryParams.orgId = getStorage("orgId")
-        if ('02' === getStorage("userType")) {
-          this.queryParams.userId = getStorage("userId");
-          this.queryParams.roleId = getStorage("roleId");
-        }
-				getStructure(this.queryParams).then(res => {
-					this.tableData = res.data
-					setTimeout(() => {
-						this.loading = false
-					}, 800)
-				})
-			},
-			getArchitecture() {
-				//组织类型
-				let data = {
-					orgId: getStorage("orgId")
-				}
-				structureType(data).then(res => {
-					this.$nextTick(()=>{
-						this.architectureList = res.data
-					})
-				})
-			}
-		},
-		mounted() {
-			this.getArchitecture()
-			this.getList()
-		}
-	};
+    getList() {
+      this.loading = true;
+      this.orgNature = getStorage("orgNature");
+      this.queryParams.orgId = getStorage("orgId");
+      if ("02" === getStorage("userType")) {
+        this.queryParams.userId = getStorage("userId");
+        this.queryParams.roleId = getStorage("roleId");
+      }
+      getStructure(this.queryParams).then((res) => {
+        this.tableData = res.data;
+        setTimeout(() => {
+          this.loading = false;
+        }, 800);
+      });
+    },
+    getArchitecture() {
+      //组织类型
+      let data = {
+        orgId: getStorage("orgId"),
+      };
+      structureType(data).then((res) => {
+        this.$nextTick(() => {
+          this.architectureList = res.data;
+        });
+      });
+    },
+  },
+  mounted() {
+    this.getArchitecture();
+    this.getList();
+  },
+};
 </script>
 
 <style scoped>
-	/* ------------------------- */
-	/* :deep(.is-text) {
+/* ------------------------- */
+/* :deep(.is-text) {
 		width: 40px !important;
 	} */
 
+.closeBtn {
+  width: 15px;
+  height: 15px;
+  line-height: 15px;
+  border: 1px solid #aaa;
+  border-radius: 50%;
+  margin-left: 8px;
+  cursor: pointer;
+  text-align: center;
+  font-size: 12px;
+}
 
+.numColor {
+  color: #eb6100;
+}
 
-	.closeBtn {
-		width: 15px;
-		height: 15px;
-		line-height: 15px;
-		border: 1px solid #aaa;
-		border-radius: 50%;
-		margin-left: 8px;
-		cursor: pointer;
-		text-align: center;
-		font-size: 12px;
-	}
+.conditions {
+  width: 170px;
+  color: #aaaaaa;
+  margin-left: 20px;
+  height: 40px;
+  line-height: 40px;
+  display: flex;
+  align-items: center;
+}
 
-	.numColor {
-		color: #eb6100;
-	}
+:deep(.asterisk-left) {
+  margin-top: 10px !important;
+}
 
-	.conditions {
-		width: 170px;
-		color: #AAAAAA;
-		margin-left: 20px;
-		height: 40px;
-		line-height: 40px;
-		display: flex;
-		align-items: center;
-	}
+:deep(.el-drawer__body) {
+  padding: 10px 20px;
+}
 
+:deep(.el-drawer__header) {
+  margin-bottom: 0px !important;
+}
 
+._icon {
+  width: 60px;
+  height: 40px;
+  margin-left: 20px;
+  z-index: 2031;
+  text-align: center;
+  line-height: 40px;
+  border: 1px solid #000;
+  cursor: pointer;
+  margin-top: 10px;
+}
 
-	:deep(.asterisk-left) {
-		margin-top: 10px !important;
-	}
+.btn_position {
+  position: absolute;
+  right: 4%;
+  margin-top: 10px;
+}
 
-	:deep(.el-drawer__body) {
-		padding: 10px 20px;
-	}
+.el-form-item {
+  margin-bottom: 0px !important;
+  margin-top: 20px;
+  align-items: center;
+}
 
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
+:deep(.el-form-item__content) {
+  margin-left: 0px !important;
+}
 
-	._icon {
-		width: 60px;
-		height: 40px;
-		margin-left: 20px;
-		z-index: 2031;
-		text-align: center;
-		line-height: 40px;
-		border: 1px solid #000;
-		cursor: pointer;
-		margin-top: 10px;
-	}
+:deep(.el-popper.is-light) {
+  background-color: rgba(242, 242, 242, 1) !important;
+}
 
+:deep(.el-popover.el-popper) {
+  min-width: 80px !important;
+}
 
+._more {
+  color: #00bfbf;
+}
 
-
-
-	.btn_position {
-		position: absolute;
-		right: 4%;
-		margin-top: 10px;
-	}
-
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 20px;
-		align-items: center;
-	}
-
-
-
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
-
-
-
-	:deep(.el-popper.is-light) {
-		background-color: rgba(242, 242, 242, 1) !important;
-	}
-
-	:deep(.el-popover.el-popper) {
-		min-width: 80px !important;
-	}
-
-	._more {
-		color: #00BFBF;
-	}
-
-	._pointer {
-		cursor: pointer;
-	}
+._pointer {
+  cursor: pointer;
+}
 </style>

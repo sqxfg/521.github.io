@@ -10,20 +10,19 @@
     @open="openDrawer"
   >
     <template #header>
-      <span class="_title">{{
-        type == 0 || type == "2" ? "添加组织" : "编辑"
-      }}</span>
+      <span class="_title">{{ headerTitle }}</span>
     </template>
     <el-form
+      label-position="left"
       v-if="type == '3'"
-      label-width="155px"
+      label-width="100px"
       class="el-form-height"
       :model="formVal"
       ref="formVal"
     >
-      <el-form-item label="字段名称">组织类型</el-form-item>
-      <el-form-item label="字段类型">选项</el-form-item>
-      <el-form-item label="字段选项"> </el-form-item>
+      <el-form-item label="字段名称：">组织类型</el-form-item>
+      <el-form-item label="字段类型：">选项</el-form-item>
+      <el-form-item label="字段选项："> </el-form-item>
       <div
         v-for="(item, index) in formVal.EidtVal"
         :key="index"
@@ -42,6 +41,7 @@
           <el-button
             type="primary"
             v-if="item.increaseType != 0"
+            icon="Delete"
             @click="delecElement(item.typeId)"
             class="cancel"
             >删除
@@ -74,7 +74,10 @@
           ref="cascader"
         ></el-cascader>
       </el-form-item>
-      <el-form-item prop="strName" label="组织名称 : ">
+      <div class="text-right">
+        目前仅支持单个组织批量添加；若在多组织下批量添加可尝试多次添加或者导入添加
+      </div>
+      <el-form-item v-if="type != 4" prop="strName" label="组织名称 : ">
         <el-input
           v-model="formVal.strName"
           placeholder="请输入组织名称"
@@ -110,7 +113,7 @@
         />
       </el-form-item>
 
-      <el-form-item prop="headUser" label="组织负责人 : ">
+      <el-form-item v-if="type != 4" prop="headUser" label="组织负责人 : ">
         <el-select
           placeholder="请选择组织负责人"
           v-model="formVal.headUser"
@@ -129,6 +132,19 @@
           负责人不存在的话，请在子管理员页面添加。
         </div>
       </el-form-item>
+      <div class="lable-title">输入您要添加的组织 :</div>
+      <el-form-item v-if="type == 4" prop="batchstrName">
+        <el-input
+          type="textarea"
+          :rows="6"
+          v-model="formVal.batchstrName"
+          placeholder="输入您要添加的组织,用【Enter】键换行隔开"
+          clearable
+        />
+      </el-form-item>
+      <div class="text-right">
+        批量添加组织时请用【Enter】键换行隔开，否则无法正确添加！
+      </div>
       <el-form-item
         prop="headUserRoleId"
         label="该负责人关联的角色 : "
@@ -147,22 +163,21 @@
           />
         </el-select>
       </el-form-item>
-	  <!-- 1不升级 0升级-->
+      <!-- 1不升级 0升级-->
       <!--			<el-form-item prop="upgrade" label="是否跟随平台进行升级 : " v-if="orgNature=='0'">-->
       <!--				<el-switch v-model="formVal.upgrade"-->
       <!--					style="&#45;&#45;el-switch-on-color: #13ce66; &#45;&#45;el-switch-off-color: #ff4949" />-->
       <!--			</el-form-item>-->
     </el-form>
 
-    <el-form-item>
-      <el-button type="primary" v-if="isAdd" @click="addElement" class=" "
+    <div slot="footer" class="el-drawer-btns">
+      <el-button icon="Plus" v-if="isAdd" @click="addElement" class=" "
         >添加</el-button
       >
-    </el-form-item>
-    <div slot="footer" class="el-drawer-btns">
-      <el-button type="primary" @click="cancel('formVal')" class="cancel"
+
+      <!-- <el-button type="primary" @click="cancel('formVal')" class="cancel"
         >取消</el-button
-      >
+      > -->
       <el-button
         v-if="type != '3'"
         @click="submitForm('formVal', '0')"
@@ -206,6 +221,7 @@ export default {
       isDisabled: false,
       userList: "",
       roleList: "",
+      headerTitle: "",
       formVal: {
         superiorsId: "",
         SuperiorsId: "",
@@ -244,6 +260,13 @@ export default {
           {
             required: true,
             validator: validateOrgType,
+            trigger: "blur",
+          },
+        ],
+        batchstrName: [
+          {
+            required: true,
+            message: "请输入您要添加的组织",
             trigger: "blur",
           },
         ],
@@ -304,6 +327,13 @@ export default {
       });
     },
     openDrawer() {
+      if (this.type == "4") {
+        this.headerTitle = "批量添加组织";
+      } else if (this.type == 0 || this.type == "2") {
+        this.headerTitle = "添加组织";
+      } else {
+        this.headerTitle = "编辑组织";
+      }
       let data = {
         status: "0",
         orgId: getStorage("orgId"),
@@ -345,7 +375,7 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          if (this.formVal.upgrade ) {
+          if (this.formVal.upgrade) {
             this.formVal.upgrade = "0";
           } else {
             this.formVal.upgrade = "1";
@@ -508,7 +538,24 @@ export default {
 /* ._input {
   width: 250px;
 } */
-
+.text-right {
+  font-size: 12px;
+  color: #7a7b80;
+  margin-bottom: 20px;
+}
+.lable-title {
+  color: #606266;
+  font-size: 14px;
+}
+.lable-title::before {
+  content: "*";
+  color: #f56d6d;
+  display: inline-block;
+  width: 4px;
+  height: 10px;
+  line-height: 14px;
+  margin-right: 5px;
+}
 :deep(.asterisk-left) {
   margin-top: 10px !important;
   margin-right: 35px !important;
