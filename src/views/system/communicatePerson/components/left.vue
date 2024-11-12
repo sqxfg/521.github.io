@@ -83,8 +83,7 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail" type="0" :detailRow="detailRow">
-		</checkDetail>
+
 		<!-- 上报 -->
 		<el-dialog class="custom-dialog-modal" v-model="showDialog" width="45%" @closed="beforeClose"
 			@open="beforeOpen">
@@ -115,8 +114,6 @@
 </template>
 
 <script>
-	import checkDetail from "./checkDetail"
-
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
@@ -143,9 +140,9 @@
 				}, //列表接口数据
 				total: 0, //列表条数
 				tableData: [],
-				checkDetail: false,
+
 				loading: true,
-				detailRow: "",
+
 				commissioner: "", //提交人Id
 				showDialog: false,
 				formVal: {
@@ -163,9 +160,7 @@
 				rows: ""
 			};
 		},
-		components: {
-			checkDetail,
-		},
+
 		methods: {
 			beforeClose() {
 				this.$refs['formVal'].resetFields()
@@ -204,7 +199,6 @@
 			submitForm(e) {
 				this.$refs[e].validate((val) => {
 					if (val) {
-						console.log(this.rows, "this.rows");
 						this.formVal.id = this.rows.id
 						this.formVal.orgId = getStorage("orgId")
 						this.formVal.strId = this.rows.strId
@@ -248,8 +242,13 @@
 			},
 
 			goDetail(row) {
-				this.checkDetail = true
-				this.detailRow = row
+				this.$router.push({
+					path: "talkDetail",
+					query: {
+						detailRow: JSON.stringify(row),
+					}
+				});
+
 			},
 			AddTalk() {
 				this.$router.push({

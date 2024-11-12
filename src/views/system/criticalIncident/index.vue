@@ -46,14 +46,10 @@
 			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<addEvent :showAddEvent="showAddEvent"></addEvent>
-		<lookDetail :lookDetail="lookDetail" :detailRow="detailRow"></lookDetail>
 	</div>
 </template>
 
 <script>
-	import addEvent from "./components/addEvent"
-	import lookDetail from "./components/lookDetail"
 	
 	import {
 		getCrisisevents
@@ -77,15 +73,10 @@
 				}, //列表接口数据
 				total: 0, //列表条数
 				tableData: [],
-				showAddEvent: false,
-				lookDetail:false,
 				loading: true,
-				detailRow: "",
 			};
 		},
 		components: {
-			addEvent,
-			lookDetail
 		},
 		methods: {
 			// testtask/crisisevents/export //导出
@@ -100,16 +91,21 @@
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
-
-
-
-
 			add() {
-				this.showAddEvent=true
+				this.$router.push({
+					path: "addEvent",
+					query:{
+					}
+				});
 			},
 			detail(rows){
-				this.lookDetail=true
-				this.detailRow=rows
+				this.$router.push({
+					path: "eventDetail",
+					query:{
+						detailRow:JSON.stringify(rows)
+					}
+				});
+				
 			},
 			getList() {
 				this.loading = true

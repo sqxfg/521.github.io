@@ -1,9 +1,10 @@
 <template>
 
 	<view class="app-container">
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="230px" :rules="rules">
+		<backTop backTitle="添加周报"></backTop>
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form el-form-height" label-width="230px" :rules="rules">
 			<UniversalTitle :Title="'基本信息'"></UniversalTitle>
-			<el-form-item label="※周报编号 :" prop="code">
+			<el-form-item label="周报编号 :" prop="code">
 				<view>
 					{{weekNumber}}
 				</view>
@@ -21,7 +22,7 @@
 					</el-tooltip>
 				</view>
 			</el-form-item>
-			<el-form-item prop="studentTrends" label="※本班级学生心理动向 : ">
+			<el-form-item prop="studentTrends" label="本班级学生心理动向 : ">
 				<el-input v-model="queryParams.studentTrends" placeholder="请输入..." class="_textarea" maxlength="200"
 					type="textarea" />
 			</el-form-item>
@@ -37,16 +38,15 @@
 				<el-input v-model="queryParams.proposal" placeholder="请输入..." class="_textarea" maxlength="200"
 					type="textarea" />
 			</el-form-item>
-			<el-form-item prop="evaluation" label="※您对自己的工作评价 : ">
+			<el-form-item prop="evaluation" label="您对自己的工作评价 : ">
 				<el-input v-model="queryParams.evaluation" placeholder="请输入..." class="_textarea" maxlength="200"
 					type="textarea" />
 			</el-form-item>
 		</el-form>
-		<view class="_btns">
-
-			<el-button type="primary" @click="cancel('queryForm')" class=" cancel">取消</el-button>
-			<el-button type="primary" @click="submitForm('queryForm')">保存</el-button>
-		</view>
+		<div class="btnBox" >
+			<el-button  @click="cancel('queryForm')">取消</el-button>
+			<el-button type="primary" @click="submitForm('queryForm')" class="margin_f_100">保存</el-button>
+		</div>
 	</view>
 </template>
 

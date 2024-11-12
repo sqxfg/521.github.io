@@ -73,15 +73,13 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail" :detailRow="detailRow">
-		</checkDetail>
+		
 
 
 	</div>
 </template>
 
 <script>
-	import checkDetail from "./checkDetail"
 	import {
 		getSummaryReportList,
 		editSummaryReport
@@ -106,14 +104,9 @@
 				}, //列表接口数据
 				total: 0, //列表条数
 				tableData: [],
-				checkDetail: false,
-				detailRow: ""
 			};
 		},
-		components: {
-			checkDetail,
-
-		},
+		
 		methods: {
 			search() {
 
@@ -154,8 +147,13 @@
 				})
 			},
 			goDetail(row) {
-				this.detailRow = row
-				this.checkDetail = true
+				this.$router.push({
+					path: "weekMonthDetail",
+					query:{
+						detailRow:JSON.stringify(row),
+						isWeek:"1"
+					}
+				});
 			},
 			//点击导出
 			exportList() {

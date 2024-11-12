@@ -76,9 +76,9 @@
 			</el-form-item>
 
 		</el-form>
-		<div class="_btns">
-			<el-button type="primary" @click="cancel()" class=" cancel">取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')" class="">保存</el-button>
+		<div class="btnBox" >
+			<el-button  @click="cancel('queryForm')">取消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')" class="margin_f_100">保存</el-button>
 		</div>
 		<checkVisitor :checkVisitor="checkVisitor" ref="checkVisitor" :taskType="formVal.taskType"
 			:strIds="formVal.strIds" :visitorIds="formVal.visitorIds"></checkVisitor>

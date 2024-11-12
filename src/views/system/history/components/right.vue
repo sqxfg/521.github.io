@@ -118,14 +118,12 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow"
-			ref="EvaluationInformation">
-		</EvaluationInformation>
+		
 
 	</div>
 </template>
 <script>
-	import EvaluationInformation from "./EvaluationInformation"
+
 	import {
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
@@ -146,8 +144,6 @@
 					taskRange: "",
 					pageNum: 1,
 					pageSize: 10,
-					orgNature: "",
-					contractPeriod: "",
 					status: "",
 					visType: "",
 					taskStatus: "",
@@ -156,25 +152,14 @@
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
-				isNo: false,
-				drawer: false, //筛选是否弹出
 				tableData: [],
-				isShowCondition: "",
-				conditionNum: "",
-				EvaluationInformation: false,
-				searchValue: "",
 				loading: true,
-				natureList: [],
-				taskId: "",
-				detailRow: "",
 				dateRange: [], //日期筛选
 				typeNameList: ""
 			};
 		},
 		props: ["activeName"],
-		components: {
-			EvaluationInformation,
-		},
+		
 		methods: {
 			end(row) {
 				let d = new Date()
@@ -232,19 +217,17 @@
 					}
 				})
 			},
-			addUser(row) {
-				this.$router.push({
-					path: "createEvaluation",
-					query: {
-						taskType: "0"
-					}
-				})
-
-			},
+			
 
 			goDetail(row) {
-				this.EvaluationInformation = true
-				this.detailRow = row
+				
+				
+				this.$router.push({
+					path: "EvaluationInformation",
+					query: {
+						detailRow: JSON.stringify(row),
+					},
+				});
 			},
 			
 

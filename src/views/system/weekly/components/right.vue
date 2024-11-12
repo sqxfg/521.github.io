@@ -67,7 +67,6 @@
 </template>
 
 <script>
-	import checkDetail from "./checkDetail"
 	import {
 		getStorage,
 		getTenantName
@@ -94,21 +93,14 @@
 				createTime: "",
 				total: 0, //列表条数
 				tableData: [],
-				checkDetail: false,
 				loading: true,
 				dateRange: [], //日期筛选
-				detailRow:""
 			};
 		},
-		components: {
-			checkDetail,
-
-		},
+		
 		methods: {
 			operateBtn(item) {
-				// this.$modal.confirm('是否确认删除心理量表名为"' + row.name + '"的数据项？').then(function() {
-				// 	return delScale(ids);
-				// })
+				
 				let data = {}
 				data.id = item.id
 				data.reportType = "0"
@@ -144,8 +136,14 @@
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
 			goDetail(row) {
-				this.detailRow = row
-				this.checkDetail = true
+				this.$router.push({
+					path: "weekMonthDetail",
+					query:{
+						detailRow:JSON.stringify(row),
+						isStu:"1",
+						isWeek:"1"
+					}
+				});
 			},
 
 			//点击导出

@@ -185,14 +185,10 @@
 				dialogVisible: false,
 				tableData: [],
 				dialogData: {}, //对话框内容
-				
 				loading: true,
-				
-			
 				dateRange: [], //日期筛选
 				Extension: false,
 				taskId: "",
-				
 				typeNameList: ""
 			};
 		},
