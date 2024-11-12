@@ -1,32 +1,30 @@
 <template>
 
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
-		size="25%">
-		<template #header>
-			<span class="_title">添加评价</span>
-		</template>
-		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-			<el-form-item prop="visId" label="※选择人员 : " v-if="type==0">
-				<el-select placeholder="请选择人员" v-model="formVal.visId" filterable>
+		size="25%" class="el-drawer-pr" title="添加评价">
+		<div class="el-drawer-line"></div>
+		<el-form label-width="120px" class="el-form-height" :model="formVal" ref="formVal" :rules="rules">
+			<el-form-item prop="visId" label="选择人员 : " v-if="type==0">
+				<el-select placeholder="请选择人员" v-model="formVal.visId" filterable class="el-drawer-input-width">
 					<el-option :label="item.visitorName" :value="item.visitorId" v-for="(item,index) of visitorList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="commentsType" label="※评价维度 : ">
-				<el-select placeholder="请选择评价维度" v-model="formVal.commentsType" multiple>
+			<el-form-item prop="commentsType" label="评价维度 : ">
+				<el-select placeholder="请选择评价维度" v-model="formVal.commentsType" multiple class="el-drawer-input-width">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of labelList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="commentsText" label="※评价描述 : ">
-				<el-input v-model="formVal.commentsText" placeholder="请输入..." class="_textarea" maxlength="20000"
-					type="textarea" size="large" />
+			<el-form-item prop="commentsText" label="评价描述 : ">
+				<el-input v-model="formVal.commentsText" placeholder="请输入..." class="el-drawer-input-width"
+					maxlength="20000" type="textarea" size="large" />
 			</el-form-item>
 
 		</el-form>
-		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')" class="">保存</el-button>
+		<div slot="footer" class="el-drawer-btns">
+			<el-button @click="cancel('formVal')">取 消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')">确 定</el-button>
 		</div>
 	</el-drawer>
 </template>
@@ -115,7 +113,7 @@
 						} else {
 							this.formVal.anonymityStatus = 1
 						}
-						this.formVal.isAdmin = getStorage("isAdmin")=='2'?'0':'1'
+						this.formVal.isAdmin = getStorage("isAdmin") == '2' ? '0' : '1'
 						this.formVal.tenantName = getTenantName()
 						this.formVal.commentsType = this.formVal.commentsType.join(',')
 						addComments(this.formVal).then(res => {
@@ -168,27 +166,5 @@
 </script>
 
 <style scoped>
-	/* --------添加弹出框--------------- */
 
-	._textarea {
-		width: 250px;
-	}
-
-
-	:deep(.el-form-item__label) {
-		width: 162px !important;
-	}
-
-
-
-	._title {
-		color: #000;
-		font-weight: bolder;
-	}
-
-
-
-	:deep(.el-tooltip__trigger) {
-		width: 250px !important;
-	}
 </style>
