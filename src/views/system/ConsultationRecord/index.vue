@@ -204,50 +204,5 @@
 
 </style>
 <style scoped>
-	.closeBtn {
-		width: 15px;
-		height: 15px;
-		line-height: 15px;
-		border: 1px solid #aaa;
-		border-radius: 50%;
-		margin-left: 8px;
-		cursor: pointer;
-		text-align: center;
-		font-size: 12px;
-	}
-
-	.numColor {
-		color: #eb6100;
-	}
-
-	.conditions {
-		width: 170px;
-		color: #AAAAAA;
-		margin-left: 20px;
-		height: 40px;
-		line-height: 40px;
-		display: flex;
-		align-items: center;
-		margin-top: 10px;
-	}
-
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
-
-	.btn_position {
-		position: absolute;
-		right: 4%;
-		margin-top: 10px;
-	}
-
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 10px;
-		align-items: center;
-	}
-
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
+	
 </style>

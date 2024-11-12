@@ -1,14 +1,13 @@
 <template>
 	<div class="app-container">
-		<el-form label-width="130px" style="position: relative;" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+		<backTop backTitle="再次测评"></backTop>
+		<el-form label-width="130px" style="position: relative;" class="el-form-height" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="checkList" label="请选择预警范围 : ">
 				<el-checkbox-group v-model="formVal.checkList" >
 					<el-checkbox label="1" :disabled="yellowNum==0">轻度</el-checkbox>
 					<el-checkbox label="2" :disabled="orangeNum==0">中度</el-checkbox>
 					<el-checkbox label="3" :disabled="redNum==0">重度</el-checkbox>
 				</el-checkbox-group>
-
-
 			</el-form-item>
 			<div class="checkTitle">
 				<div class="checkTitle_div" v-if="formVal.checkList.includes('1')>0">
@@ -20,9 +19,8 @@
 				<div class="checkTitle_div" v-if="formVal.checkList.includes('3')>0">
 					<span class='fontColor'>重度</span>人员共计<span class='fontColor'>{{redNum}}</span>人
 				</div>
-
 			</div>
-			<el-form-item prop="contractPeriod" label="※测评有效期 : ">
+			<el-form-item prop="contractPeriod" label="测评有效期 : ">
 				<div style="width: 250px;">
 					<el-date-picker v-model="formVal.contractPeriod" :disabled-date="disabledDate" type="datetimerange"
 						range-separator="~" start-placeholder="开始时间" end-placeholder="结束时间"
@@ -41,9 +39,9 @@
 					@click="checkScale">请选择量表</el-button>
 			</el-form-item>
 		</el-form>
-		<div class="_btns">
-			<el-button type="primary" @click="cancel('0')" class=" cancel">取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
+		<div class="btnBox" >
+			<el-button  @click="cancel('0')">取消</el-button>
+			<el-button type="primary" @click="submitForm('formVal')" class="margin_f_100">保存</el-button>
 		</div>
 	</div>
 </template>

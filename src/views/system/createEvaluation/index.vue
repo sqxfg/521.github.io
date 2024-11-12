@@ -13,11 +13,11 @@
 					<el-radio :label="item.dictValue" v-for="item of groupList">{{item.dictLabel}}</el-radio>
 				</el-radio-group>
 			</el-form-item>
-			<el-form-item prop="taskName" label="※测评名称 : "
+			<el-form-item prop="taskName" label="测评名称 : "
 				v-if="formVal. taskType==1||(formVal.taskType==0&&formVal.taskGroup!=0)">
 				<el-input class="_inputWidth" v-model="formVal.taskName" placeholder="请输入测评名称" maxlength="50" />
 			</el-form-item>
-			<el-form-item prop="contractPeriod" label="※测评时间 : ">
+			<el-form-item prop="contractPeriod" label="测评时间 : ">
 				<div style="width: 250px;">
 					<el-date-picker v-model="formVal.contractPeriod" :disabled-date="disabledDate" type="datetimerange"
 						range-separator="~" start-placeholder="开始时间" end-placeholder="结束时间"
@@ -46,19 +46,19 @@
 				<el-switch v-model="formVal.isOpen"
 					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4" />
 			</el-form-item>
-			<el-form-item prop="contactName" label="※负责人 : ">
+			<el-form-item prop="contactName" label="负责人 : ">
 				<el-select placeholder="请选择负责人" v-model="formVal.contactName">
 					<el-option :label="item.nickName" :value="item.nickName" v-for="(item,index) of contactNameList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="OrgIds" label="※选择下属单位 : " v-if="formVal.taskGroup=='1'">
+			<el-form-item prop="OrgIds" label="选择下属单位 : " v-if="formVal.taskGroup=='1'">
 
 				<el-cascader :options="orgTree"
 					:props="{  multiple: true, emitPath:false, value:'orgId',label:'orgName'}"
 					clearable placeholder="请选择下属单位" v-model="formVal.OrgIds" ref="cascader"></el-cascader>
 			</el-form-item>
-			<el-form-item prop="VisType" label="※关联人员类型 : " v-if="formVal.taskGroup!='2' && formVal.taskType=='1' ">
+			<el-form-item prop="VisType" label="关联人员类型 : " v-if="formVal.taskGroup!='2' && formVal.taskType=='1' ">
 				<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable>
 					<el-option :label="item.typeName" :value="item.typeValue" v-for="(item,index) of typeNameList"
 						:key="index" />

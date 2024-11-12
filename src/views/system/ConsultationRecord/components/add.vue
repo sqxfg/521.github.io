@@ -1,5 +1,4 @@
 <template>
-
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
 		size="25%" @open="open()" class="el-drawer-pr" title="添加人员记录">
 		 <div class="el-drawer-line"></div>

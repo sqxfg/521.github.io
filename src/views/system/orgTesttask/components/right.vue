@@ -144,9 +144,7 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :typeNameList="typeNameList"
-			:detailRow="detailRow" ref="EvaluationInformation">
-		</EvaluationInformation>
+		
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 
@@ -154,7 +152,6 @@
 	</div>
 </template>
 <script>
-	import EvaluationInformation from "./EvaluationInformation"
 	import Dialog from "./Dialog"
 	import Extension from "./Extension"
 	import {
@@ -176,8 +173,6 @@
 					taskRange: "",
 					pageNum: 1,
 					pageSize: 10,
-					orgNature: "",
-					contractPeriod: "",
 					status: "",
 					visType: "",
 					taskStatus: "",
@@ -188,17 +183,10 @@
 				total: 0, //列表条数
 				isNo: false,
 				dialogVisible: false,
-				drawer: false, //筛选是否弹出
 				tableData: [],
-				isShowCondition: "",
-				conditionNum: "",
 				dialogData: {}, //对话框内容
-				EvaluationInformation: false,
-				searchValue: "",
 				loading: true,
-				natureList: [],
 				taskId: "",
-				detailRow: "",
 				dateRange: [], //日期筛选
 				Extension: false,
 				typeNameList: "",
@@ -207,7 +195,6 @@
 		},
 		props: ["activeName"],
 		components: {
-			EvaluationInformation,
 			Dialog,
 			Extension
 		},
@@ -258,7 +245,6 @@
 							...data
 						}, `个体测评列表${str}.xlsx`
 					).then(res => {
-						console.log(res, "res");
 					})
 				} else if (e == '2') {
 					let d = new Date();
@@ -282,7 +268,6 @@
 							...data
 						}, `原始数据列表${str}.xlsx`
 					).then(res => {
-						console.log(res, "res");
 					})
 				} else if (e == '3') {
 					let d = new Date();
@@ -318,7 +303,6 @@
 				str += d.getHours() + ":"
 				str += d.getMinutes() + ":"
 				str += d.getSeconds()
-				console.log(str);
 				let data = {
 					taskStatus: "4",
 					taskId: row.taskId,
@@ -391,8 +375,12 @@
 			},
 
 			goDetail(row) {
-				this.EvaluationInformation = true
-				this.detailRow = row
+				this.$router.push({
+					path: "EvaluationInformation",
+					query: {
+						detailRow: JSON.stringify(row),
+					},
+				});
 			},
 			NoUse(val) {
 				this.dialogVisible = true

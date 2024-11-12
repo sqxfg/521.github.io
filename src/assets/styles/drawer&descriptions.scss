@@ -7,7 +7,27 @@
 	.el-form .el-form-item__label {
 		font-weight: 100 !important;
 	}
+.btnBox {
+		height: 60px;
+		line-height: 60px;
+		/* padding: 0 10px; */
+		box-shadow: -1.33px -5.33px 13.33px 0px rgba(0, 0, 0, 0.05);
 
+		display: flex;
+		align-items: center;
+		color: #666;
+		font-size: 15px;
+		justify-content: center;
+		position: absolute;
+		width: 100%;
+		left: 0%;
+		bottom: 0;
+
+		
+	}
+	.margin_f_100 {
+		margin-left: 100px;
+	}
 	.el-form-height {
 		height: 90%;
 		overflow-y: auto;

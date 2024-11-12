@@ -1,13 +1,12 @@
 <template>
 	<div class="app-container">
-		
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5">
 				<el-button plain type="primary" @click="addfile">添加附件</el-button>
 			</el-col>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
-		<el-table :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="visitorId" border stripe
+		<el-table :data="tableData"  row-key="visitorId" border stripe
 			ref="TABLE">
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
@@ -18,9 +17,9 @@
 			<el-table-column prop="nickName" label="附件" show-overflow-tooltip />
 			<el-table-column label="操作" width="250">
 				<template #default="scope">
-					<!-- <el-button size="small" type="primary" link @click="goDetail(scope.row)">
-						查看
-					</el-button> -->
+					<el-button size="small" type="primary" link @click="goDetail(scope.row)">
+						删除
+					</el-button>
 					<el-button size="small" type="primary" link @click="download(scope.row,index)">下载
 					</el-button>
 
@@ -32,15 +31,14 @@
 		<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 			v-model:limit="queryParams.pageSize" @pagination="getList" />
 
-		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true">
-			<template #header>
-				<span class="_title">添加附件</span>
-			</template>
-			<el-form label-width="100px" :model="formVal" ref="formVal" :rules="rules">
-				<el-form-item prop="fileName" label="※附件名称 : ">
-					<el-input v-model="formVal.fileName" placeholder="请输入附件名称" class="_inputWidth" />
+		<el-drawer modal-class="custom-drawer-modal" v-model="isShow"  size="25%"
+			 class="el-drawer-pr" direction="rtl" :modal="true" title="添加附件">
+			<div class="el-drawer-line"></div>
+			<el-form label-width="100px" :model="formVal" ref="formVal" :rules="rules" class="el-form-height">
+				<el-form-item prop="fileName" label="附件名称 : ">
+					<el-input v-model="formVal.fileName" placeholder="请输入附件名称" class="el-drawer-input-width" />
 				</el-form-item>
-				<el-form-item label="※添加附件 : " prop="fileList">
+				<el-form-item label="添加附件 : " prop="fileList">
 					<el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx"
 						:before-upload="handleUploadImgBefore" class="avatar-uploader" :headers="headers" :limit="1"
 						:on-success="handleUploadSuccess" :on-exceed="on_exceed" :on-remove="handleRemove"
@@ -55,9 +53,9 @@
 
 				</el-form-item>
 			</el-form>
-			<div class="_btns">
-				<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
-				<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
+			<div slot="footer" class="el-drawer-btns">
+				<el-button @click="cancel('formVal')">取 消</el-button>
+				<el-button type="primary" @click="submitForm('formVal')">确 定</el-button>
 			</div>
 		</el-drawer>
 	</div>
@@ -200,15 +198,12 @@
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
 
-			exportTalk() {
-				// 查看报告
-			},
+			
 			getList() {
 				//任务列表
 				getTaskTesterList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
-					console.log(this.tableData, "？？tableData");
 				})
 			}
 		},
@@ -216,9 +211,7 @@
 </script>
 
 <style scoped>
-	.exportTalk {
-		display: flex;
-		justify-content: right;
-		margin-bottom: 20px;
+	:deep(.el-form-item){
+		align-items: flex-start;
 	}
 </style>

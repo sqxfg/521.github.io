@@ -5,7 +5,7 @@
 			<el-form-item prop="taskName">
 				<el-input v-model="queryParams.taskName" placeholder="请输入活动名称" class="_input" />
 			</el-form-item>
-			<el-form-item prop="createTime" style="margin-left: 30px;">
+			<el-form-item prop="createTime" >
 				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
 					range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
 				</el-date-picker>
@@ -56,15 +56,13 @@
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 
-<checkDetail :checkDetail="checkDetail"  ref="checkDetail" :taskId="taskId">
-		</checkDetail>
+
 		<Extension :Extension="Extension"></Extension>
 	</div>
 </template>
 
 <script>
 	import Dialog from "./Dialog"
-	import checkDetail from "../../orgTesttask/components/checkDetail"
 	import Extension from "./Extension"
 	import {
 		getWarnList,
@@ -80,9 +78,6 @@
 					taskName: "",
 					pageNum: 1,
 					pageSize: 10,
-					orgNature: "",
-					contractPeriod: "",
-					areaCode: [],
 					status: "",
 					searchValue: "",
 					orgId: getStorage("orgId")
@@ -93,19 +88,14 @@
 				dialogVisible: false,
 				tableData: [],
 				dialogData: {}, //对话框内容
-				searchValue: "",
 				loading: true,
-				detailRow: "",
 				dateRange: [], //日期筛选
 				Extension: false,
-				taskId:"",
-				checkDetail:false
 			};
 		},
 		components: {
 			Dialog,
 			Extension,
-			checkDetail
 		},
 		methods: {
 			goDetail(row) {
@@ -118,8 +108,12 @@
 						}
 					});
 				}else{
-					this.taskId = row.taskId
-					this.checkDetail = true
+					this.$router.push({
+						path: "testtaskCheckDetail",
+						query: {
+							taskId: row.taskId,
+						}
+					});
 				}
 				
 			},
