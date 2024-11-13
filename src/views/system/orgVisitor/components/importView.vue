@@ -37,7 +37,7 @@
 					<!-- <el-button size="small" type="primary" link @click="userDetail(scope.row)">下载失败数据
 					</el-button> -->
 				</div>
-				<el-table :data="tableData" border stripe ref="TABLE">
+				<el-table :data="tableData" border stripe ref="TABLE" v-if="tableData.length>0">
 					<el-table-column type="selection" width="55" reserve-selection />
 					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 						width="100" />
@@ -200,19 +200,27 @@
 			/** 文件上传成功处理 */
 			handleFileSuccess(response, file, fileList) {
 				let data = response.data.data
-				data.forEach(item => {
-					if (item.createBy) {
-						this.tableData.push(item)
-					}
-				})
 				this.msg = response.data.msg
-				setTimeout(res => {
-					this.active = 3
-					setStorage("visImportData", JSON.stringify(this.tableData))
-					setStorage("visMsg", this.msg)
-					setStorage("visActive", 3)
-					// 保存接口返回的错误数据+active
-				}, 5000)
+				if(data){
+					data.forEach(item => {
+						if (item.createBy) {
+							this.tableData.push(item)
+						}
+					})
+					
+					setTimeout(res => {
+						this.active = 3
+						setStorage("visImportData", JSON.stringify(this.tableData))
+						setStorage("visMsg", this.msg)
+						setStorage("visActive", 3)
+						// 保存接口返回的错误数据+active
+					}, 5000)
+				}else{
+					setTimeout(res => {
+						this.active = 3
+					}, 5000)
+				}
+			
 
 			},
 			next() {

@@ -119,7 +119,9 @@
 			},
 			beforeClose() {
 				this.$parent.dialogVisible = false
-				this.$refs.formVal.resetFields();
+				if(this.dialogData.isPas){
+					this.$refs.formVal.resetFields();
+				}
 			},
 			checkPWD(value) {
 				let val=this.formVal.password==''?value:this.formVal.password

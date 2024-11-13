@@ -86,8 +86,8 @@
             v-model="queryParams.mentalityStatus"
             @change="changeStatus"
           >
-            <el-radio label="0">正常</el-radio>
-            <el-radio label="1">异常</el-radio>
+            <el-radio-button label="0">正常</el-radio-button>
+            <el-radio-button label="1">异常</el-radio-button>
           </el-radio-group>
         </el-form-item>
         <div
@@ -105,8 +105,8 @@
             v-model="queryParams.privacyStatus"
             :disabled="isDisabled"
           >
-            <el-radio label="1">否</el-radio>
-            <el-radio label="0">是</el-radio>
+            <el-radio-button label="1">否</el-radio-button>
+            <el-radio-button label="0">是</el-radio-button>
           </el-radio-group>
         </el-form-item>
         <el-form-item prop="communicateText" label="谈话内容 : ">

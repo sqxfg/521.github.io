@@ -1,9 +1,7 @@
 <template>
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
-		@open="openDrawer" class="el-drawer-pr" size="25%">
-		<template #header>
-			<span class="_title">{{ title }}</span>
-		</template>
+		@open="openDrawer" class="el-drawer-pr" size="25%" :title="title">
+	
 		<div class="el-drawer-line"></div>
 		<el-form label-width="120px" class="el-form-height" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="visitorName" label="姓名 : ">

@@ -94,8 +94,8 @@
 			<el-form label-width="220px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 				<el-form-item prop="mentalityStatus" label="请标记该人员的心理状态 : ">
 					<el-radio-group v-model="formVal.mentalityStatus" @change="changeStatus">
-						<el-radio label="0">正常</el-radio>
-						<el-radio label="1">异常</el-radio>
+						<el-radio-button label="0">正常</el-radio-button>
+						<el-radio-button label="1">异常</el-radio-button>
 					</el-radio-group>
 				</el-form-item>
 				<el-form-item prop="mentalityWarn" label="请选择预警程度 : " v-if="showInput">

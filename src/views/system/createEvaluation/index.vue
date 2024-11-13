@@ -4,13 +4,14 @@
 			style="margin-top: 50px;">
 			<el-form-item prop=" taskType" label="测评类型 : ">
 				<el-radio-group v-model="formVal.taskType" @input="checkEvaluation">
-					<el-radio label="1">团体测评</el-radio>
-					<el-radio label="0" :disabled="taskGroup2">个体测评</el-radio>
+					<el-radio-button label="1">团体测评</el-radio-button>
+					<el-radio-button label="0" :disabled="taskGroup2">个体测评</el-radio-button>
+				
 				</el-radio-group>
 			</el-form-item>
 			<el-form-item prop="taskGroup" label="测评群体 : ">
 				<el-radio-group v-model="formVal.taskGroup" @change="changeTaskGroup">
-					<el-radio :label="item.dictValue" v-for="item of groupList">{{item.dictLabel}}</el-radio>
+					<el-radio-button :label="item.dictValue" v-for="item of groupList">{{item.dictLabel}}</el-radio-button>
 				</el-radio-group>
 			</el-form-item>
 			<el-form-item prop="taskName" label="测评名称 : "
@@ -26,9 +27,9 @@
 			</el-form-item>
 			<el-form-item prop="supplement " label="补充信息 : ">
 
-				<el-radio-group v-model="formVal.templateType" @input="checkTemplate">
-					<el-radio label="0" style="margin-left: 10px;">简易信息模板</el-radio>
-					<el-radio label="1">自定义信息模板</el-radio>
+				<el-radio-group v-model="formVal.templateType" >
+					<el-radio-button label="0" style="margin-left: 10px;" @click="checkTemplate('0')">简易信息模板</el-radio-button>
+					<el-radio-button label="1" @click="checkTemplate('1')">自定义信息模板</el-radio-button>
 				</el-radio-group>
 			</el-form-item>
 
@@ -226,7 +227,7 @@
 			},
 
 			checkTemplate(e) {
-				let index = e.target._value
+				let index = e
 				this.showTemplate = true
 				this.formVal.templateType = index
 			},
