@@ -1,8 +1,9 @@
 <template>
   <div class="app-container">
+    <backTop backTitle="咨询师详情"></backTop>
     <div class="top">
-      <div class="span"></div>
-      <div class="title">机构信息</div>
+      <!-- <div class="span"></div>
+      <div class="title">机构信息</div> -->
     </div>
     <el-descriptions
       class="margin-top"
@@ -39,8 +40,9 @@
       </el-descriptions-item>
     </el-descriptions>
     <div class="top" style="margin-top: 10px">
-      <div class="span"></div>
-      <div class="title">数据信息</div>
+      <UniversalTitle :Title="'数据信息'"></UniversalTitle>
+      <!-- <div class="span"></div>
+      <div class="title">数据信息</div> -->
     </div>
     <div class="num-box">
       <div class="num-item">

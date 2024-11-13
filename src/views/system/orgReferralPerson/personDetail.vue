@@ -1,10 +1,12 @@
 <template>
     <div  class="app-containers">
-      <!-- <div>返回</div> -->
-        <div class="top">
+      <backTop backTitle="转介人员详情"></backTop>
+<div  class="content">
+  <div class="top">
       <div class="allTitle">
-        <div class="line"></div>
-        <div class="title">基本信息</div>
+        <UniversalTitle :Title="'基本信息'"></UniversalTitle>
+        <!-- <div class="line"></div>
+        <div class="title">基本信息</div> -->
       </div>
 
       </div>
@@ -62,8 +64,9 @@
 </div>
 <div class="top">
       <div class="allTitle">
-        <div class="line"></div>
-        <div class="title">转介信息</div>
+        <UniversalTitle :Title="'转介信息'"></UniversalTitle>
+        <!-- <div class="line"></div>
+        <div class="title">转介信息</div> -->
       </div>
 
       </div>
@@ -155,6 +158,7 @@
       </div>
 
       
+</div>
     </div>
 </template>
 <script  setup name="personDetail">
@@ -249,15 +253,14 @@ const  handleSelect=(item,index)=>{
 
 <style lang="scss" scoped>
 .app-containers {
-  width: 88vw;
+  width: 100vw;
   height: 91vh;
   overflow-y: auto;
-  margin: 20px;
-  padding: 20px;
   background-color: #fff;
   .top {
     display: flex;
     justify-content: space-between;
+    margin-top: 20px;
     
   }
   .allTitle {
@@ -284,7 +287,7 @@ const  handleSelect=(item,index)=>{
     border: 1px solid #E3E3E3;
 }
 th{
-    width: 180px;
+    width: 10vw;
 height: 40px;
 background: #F8F8F8;
 border-radius: 0px 0px 0px 0px;
@@ -296,7 +299,7 @@ border-collapse: collapse;
 margin:3vh 0 2vh 1vw  ;
 }
 td{
-    width: 610px;
+    width: 32.5vw;
 height: 40px;
 background: #FFFFFF;
 border-radius: 0px 0px 0px 0px;
@@ -379,4 +382,7 @@ cursor: pointer;
   color:#3794FE ;
 }
 
+.content{
+  padding: 20px;
+}
 </style>

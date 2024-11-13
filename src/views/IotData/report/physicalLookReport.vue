@@ -1,5 +1,7 @@
 <template>
-  <div class="allContent"  v-loading="dataDetail.Loading">
+  	<div class="container"  v-loading="dataDetail.Loading">
+<backTop :routeName="'检测报告'" :export="newimge"></backTop>
+		<div class="allContent">
     <div class="_content">
       <div  id="exportfileOne">
         <div class="_top">
@@ -231,18 +233,13 @@
       </div>
 
     </div>
-    <div class="_btns">
-      <el-button class="_btn" plain type="primary" @click="newimge()"
-        >导出</el-button
-      >
-      <el-button class="_btn" plain type="primary" @click="back()"
-        >返回</el-button
-      >
-    </div>
+
+  </div>
   </div>
 </template>
 
 <script setup>
+import backTop from '../components/backTop.vue';
 import html2canvas   from 'html2canvas'
 import * as echarts from 'echarts';
 import { ElMessage } from 'element-plus'
@@ -782,19 +779,24 @@ if(res.data){
 
 	._content {
 		width: 55vw;
-		padding: 10px;
+		padding: 10px 10px 6vh;
 		background-color: #fff;
 		height: 94vh;
 		overflow-y: auto;
 	}
+  .container{
+	width: 100%;
+		background-color: #F7F8F9;
 
+}
 	.allContent {
 		width: 100%;
-		background-color: #aaa;
-		display: flex;
-		justify-content: center;
-		display: flex;
-		justify-content: center;
+          background-color: #F7F8F9;
+          display: flex;
+          justify-content: center;
+          display: flex;
+          justify-content: center;
+		padding-bottom: 1vw;
 	}
     .scale-line{
         display: inline-block;

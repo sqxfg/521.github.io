@@ -1,9 +1,11 @@
 <template>
   <div class="app-containers">
+    <backTop backTitle="单位详情"></backTop>
     <div class="top">
       <div class="allTitle">
-        <div class="line"></div>
-        <div class="title">机构信息</div>
+        <UniversalTitle :Title="'机构信息'"></UniversalTitle>
+        <!-- <div class="line"></div>
+        <div class="title">机构信息</div> -->
       </div>
       <div class="right">
         <el-button type="primary"  @click="handleUpdate(data.list,'2')" v-if="data.list.status=='1'||data.list.status=='2'||data.list.status=='3'">续约</el-button>
@@ -65,8 +67,9 @@
       </div>
       <div class="top">
         <div class="allTitle">
-        <div class="line"></div>
-        <div class="title">操作记录</div>
+          <UniversalTitle :Title="'操作记录'"></UniversalTitle>
+        <!-- <div class="line"></div>
+        <div class="title">操作记录</div> -->
       </div>
       </div>
       <div class="bottom">
@@ -81,7 +84,7 @@
 
 </table>
       </div>
-      <el-dialog v-model="data.openSh" :title="data.title" width="800">
+      <el-dialog v-model="data.openSh" :title="data.title" width="700">
         <div  v-if="data.list.status=='0'">诉求：</div>
         <div v-if="data.shType!='1'">
           <span>合作期限：</span>
@@ -232,14 +235,15 @@ const getToday=()=>{
 
 <style lang="scss" scoped>
 .app-containers {
-  width: 88vw;
+  width: 100vw;
   min-height: 91vh;
-  margin: 20px;
-  padding: 20px;
+
+  padding:0 0 20px;
   background-color: #fff;
   .top {
     display: flex;
     justify-content: space-between;
+    padding: 20px;
   }
   .allTitle {
     display: flex;
@@ -309,4 +313,7 @@ border: 1px solid #E3E3E3;
 padding-left: 1vw;
 }
 }
+:deep(.el-overlay-dialog){
+    top: 25%;
+  }
 </style>

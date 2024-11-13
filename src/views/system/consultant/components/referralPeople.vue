@@ -387,4 +387,7 @@ export default {
 .border_t {
   border-bottom: 1px solid #ebeef5;
 }
+:deep(.el-tooltip) :last-child{
+  border: none;
+}
 </style>

@@ -338,13 +338,8 @@ this.cooperativeUnitList=res.data
   margin-top: 10px;
 }
 
-:deep(.el-drawer__body) {
-  padding: 10px 20px;
-}
 
-:deep(.el-drawer__header) {
-  margin-bottom: 0px !important;
-}
+
 
 .btn_position {
   position: absolute;
