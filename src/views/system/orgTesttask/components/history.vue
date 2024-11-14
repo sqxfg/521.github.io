@@ -1,5 +1,6 @@
 <template>
 	<div class="app-container">
+		<backTop backTitle="测评分析"></backTop>
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 			<el-form-item prop="inspectName">
 				<el-input v-model="queryParams.inspectName" placeholder="请输入活动名称" />
@@ -109,7 +110,7 @@
 				this.download(
 					"testtask/dataCheck/exportInspect", {
 						...data
-					}, `T检验报告${str}.docx`
+					}, `${row.inspectName} ${str}.docx`
 				).then(res => {
 					console.log(res, "res");
 				})
