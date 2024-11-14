@@ -4,7 +4,7 @@
 		<el-descriptions class="el-descriptions-style" border column="2">
 			<div v-for="item of labelList">
 				<el-descriptions-item :label="item.label + '：'" v-if="item.value">
-						{{item.value}}
+						{{item.value!='null'?item.value:"未填写"}}
 				</el-descriptions-item>
 			</div>
 		</el-descriptions>
@@ -419,6 +419,7 @@
 						];
 					}
 					this.labelList = arr;
+					console.log(this.labelList,"this.labelList");
 				});
 			}, 100);
 		},
