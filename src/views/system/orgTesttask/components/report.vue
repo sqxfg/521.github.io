@@ -349,7 +349,7 @@
 				this.download(
 					"testtask/dataCheck/exportInspect", {
 						...data
-					}, `T检验报告${str}.docx`
+					}, `${this.inspectName}${str}.docx`
 				).then(res => {
 					console.log(res, "res");
 				})
