@@ -1,6 +1,9 @@
+<!--  -->
 <template>
-	<div class="allContent"  v-loading="data.Loading">
-		<!-- <canvas id="canvas"></canvas> -->
+
+	<div class="container"  v-loading="data.Loading">
+<backTop :routeName="'检测报告'" :export="exportFile"></backTop>
+		<div class="allContent">
 		<div class="_content" >
 			<div id="exportfileOne">
 				<div class="_top" >
@@ -185,10 +188,7 @@
 			</div>
 
 		</div>
-	<div class="_btns">
-			<el-button class="_btn" plain type="primary" @click="newimge()">导出</el-button>
-			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
-		 </div> 
+
 		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
 			<span>请选择报告类型</span>
 			<div>
@@ -206,46 +206,19 @@
 				</div>
 			</template>
 		</el-dialog>
-	
+	</div>
 	</div>
 
 </template>
 
 <script setup>
-
-import { PDFDocument, rgb } from 'pdf-lib'
-
+import backTop from '../components/backTop.vue';
 import html2canvas   from 'html2canvas'
-import jsPDF from 'jspdf'
 import { ElMessage } from 'element-plus'
-    import { getCurrentInstance, reactive,nextTick } from 'vue';
+    import { getCurrentInstance, reactive,} from 'vue';
 import echarts from '../asEchars/echarts'
     import {queryReportDetail,reportPdfExport } from '@/api/lotData'
-import { resultProps } from 'element-plus';
-import { dataTool } from 'echarts';
     const encycontent='心率是指每分钟心搏次数，正常人在安静、清醒的情况下心率范围为60-100次/分。心动过缓可见于健康青年人、运动员及睡眠状态。其他原因心动过缓包括颅内疾患、严重缺氧、低温、甲状腺功能减退以及某些减低心率的药物等。心动过速也可分为生理性、病理性两种。生理性的心动过速可见于健康人吸烟、饮茶、饮酒，体力劳动及情绪激动时。病理性心动过速可见发热、甲状腺功能亢进、贫血、疼痛、心衰、休克、某些药物应用等。无症状的心动过速或心动过缓一般无需治疗，但若有心慌、胸闷、气短等不适症状者，建议及时就诊。'
-const tableData = [
-  {
-    date: '脉搏频率（次/分）',
-    name: '71',
-    address: '60-120（次/分）',
-  },
-  {
-    date: '脉搏频率（次/分）',
-    name: '71',
-    address: '60-120（次/分）',
-  },
-  {
-    date: '脉搏频率（次/分）',
-    name: '71',
-    address: '60-120（次/分）',
-  },
-  {
-    date: '脉搏频率（次/分）',
-    name: '71',
-    address: '60-120（次/分）',
-  },
-]
  const data=reactive({
 	Loading:true,
     dataDetail:{},
@@ -266,9 +239,6 @@ queryReportDetail(id).then(res=>{
 	}
 })
 }
- const	back=()=> {
-				proxy.$router.go(-1)
-			}
 
 
 			const	newimgeOne=()=>{
@@ -318,7 +288,7 @@ queryReportDetail(id).then(res=>{
           },200);
 		})
     }
-	const	newimge=()=>{
+	const	exportFile=()=>{
 		data.Loading=true
 		let image1='1'
 		let image2='2'
@@ -604,19 +574,25 @@ queryReportDetail(id).then(res=>{
 
 	._content {
 		width: 55vw;
-		padding: 10px;
+		padding: 10px 10px 6vh;
 		background-color: #fff;
 		height: 94vh;
 		overflow-y: auto;
+		padding-bottom: 6vh;
 	}
+.container{
+	width: 100%;
+		background-color: #F7F8F9;
 
+}
 	.allContent {
 		width: 100%;
-		background-color: #aaa;
-		display: flex;
-		justify-content: center;
-		display: flex;
-		justify-content: center;
+          background-color: #F7F8F9;
+          display: flex;
+          justify-content: center;
+          display: flex;
+          justify-content: center;
+		padding-bottom: 1vw;
 	}
     .scale-line{
         display: inline-block;

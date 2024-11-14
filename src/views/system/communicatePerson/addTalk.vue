@@ -9,7 +9,7 @@
         ref="formVal"
         :rules="rules"
       >
-        <el-form-item prop="StrId" label="※所属组织 : ">
+        <el-form-item prop="StrId" label="所属组织 : ">
           <el-cascader
             :options="treeList"
             :props="{
@@ -24,7 +24,7 @@
             @change="changeStr"
           ></el-cascader>
         </el-form-item>
-        <el-form-item prop="visId" label="※姓名 :">
+        <el-form-item prop="visId" label="姓名 :">
           <el-select
             class="_inputWidth"
             placeholder="请选择姓名"
@@ -56,21 +56,21 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item prop="place" label="※谈话地点 :">
+        <el-form-item prop="place" label="谈话地点 :">
           <el-input
             v-model="queryParams.place"
             placeholder="请输入谈话地点"
             class="_inputWidth"
           />
         </el-form-item>
-        <el-form-item prop="reason" label="※谈话原因 :">
+        <el-form-item prop="reason" label="谈话原因 :">
           <el-input
             v-model="queryParams.reason"
             placeholder="请输入谈话原因"
             class="_inputWidth"
           />
         </el-form-item>
-        <el-form-item prop="communicateDate" label="※谈话时间 :">
+        <el-form-item prop="communicateDate" label="谈话时间 :">
           <el-date-picker
             v-model="queryParams.communicateDate"
             type="datetime"
@@ -86,8 +86,8 @@
             v-model="queryParams.mentalityStatus"
             @change="changeStatus"
           >
-            <el-radio label="0">正常</el-radio>
-            <el-radio label="1">异常</el-radio>
+            <el-radio-button label="0">正常</el-radio-button>
+            <el-radio-button label="1">异常</el-radio-button>
           </el-radio-group>
         </el-form-item>
         <div
@@ -105,8 +105,8 @@
             v-model="queryParams.privacyStatus"
             :disabled="isDisabled"
           >
-            <el-radio label="1">否</el-radio>
-            <el-radio label="0">是</el-radio>
+            <el-radio-button label="1">否</el-radio-button>
+            <el-radio-button label="0">是</el-radio-button>
           </el-radio-group>
         </el-form-item>
         <el-form-item prop="communicateText" label="谈话内容 : ">
@@ -137,14 +137,11 @@
         </el-upload>
       </div>
     </div>
-    <div class="_btns">
-      <el-button type="primary" @click="cancel('formVal')" class="cancel"
-        >取消</el-button
-      >
-      <el-button type="primary" @click="submitForm('formVal')" class=""
-        >保存</el-button
-      >
-    </div>
+   
+	<div class="btnBox" >
+		<el-button  @click="cancel('formVal')">取消</el-button>
+		<el-button type="primary" @click="submitForm('formVal')" class="margin_f_100">保存</el-button>
+	</div>
   </div>
 </template>
 

@@ -355,5 +355,8 @@ const getToday=()=>{
     justify-content: space-between;
     padding-right: 2vw;
   }
+  :deep(.el-overlay-dialog){
+    top: 25%;
+  }
   </style>
   

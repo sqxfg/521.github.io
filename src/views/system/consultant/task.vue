@@ -35,7 +35,7 @@
         <el-table-column prop="dateEnd" label="测评结束时间" show-overflow-tooltip width="200" />
         <el-table-column prop="status" label="报告状态" show-overflow-tooltip>
           <template #default="scope">
-            <div v-if="scope.row.taskStatus!== '2'">
+            <div v-if="scope.row.status!== '2'">
               未完成
             </div>
             <div v-else>
@@ -200,9 +200,6 @@ export default {
   margin-top: 10px;
 }
 
-:deep(.el-drawer__header) {
-  margin-bottom: 0px !important;
-}
 
 .btn_position {
   position: absolute;

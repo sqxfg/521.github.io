@@ -44,13 +44,13 @@
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<el-table :data="tableList" style="width: 100%" @selection-change="handleSelectionChange" :row-key="getRowKeys">
-			<el-table-column type="selection" width="50" align="center" /><!-- :reserve-selection="true" -->
+			<el-table-column type="selection" width="50" align="center" />
 			<el-table-column type="index" width="50" align="center" label="序号" />
 			<el-table-column prop="testOrder" align="center" label="内容类别">
 				<template #default='scope'>
-					<template v-for="item in popular_science_type">
+					<div v-for="item in popular_science_type">
 						<p v-if="item.value==scope.row.type">{{item.label}}</p>
-					</template>
+					</div>
 				</template>
 			</el-table-column>
 			<el-table-column prop="coverSrc" align="center" label="封面图片">
@@ -84,51 +84,57 @@
 					<p v-for="(item,index) in popular_science_top">{{item.value==scope.row.top?item.label:''}}</p>
 				</template>
 			</el-table-column>
-			<el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
+			<el-table-column label="操作" width="180">
 				<template #default="scope">
-					<el-button link type="primary" @click="handleLook(scope.row)">查看</el-button>
-
-					<el-button link type="primary" v-hasPermi="['popular:content:edit']"
+					<el-button link type="primary" size="small" @click="handleLook(scope.row)">查看</el-button>
+					<el-button link type="primary" size="small" v-hasPermi="['popular:content:edit']"
 						@click="handleUpdate(scope.row)">编辑</el-button>
-					<el-button type='primary' class="custom-btn-more" link>
-						<el-popover effect="light" trigger="click" placement="left" width="90px"
-							popper-style="text-align:center;min-width:90px;">
-							<template #default>
-								<div class="custom-btn-more-div">
-									<el-button type='primary' link v-hasPermi="['popular:content:cancelTop']"
-										v-if="scope.row.top=='1'" @click="handleCancelTop(scope.row)">取消置顶</el-button>
-									<el-button type='primary' link v-hasPermi="['popular:content:setTop']" v-else
-										@click="handleSetTop(scope.row)">置顶</el-button>
-								</div>
-								<div class="custom-btn-more-div">
-									<el-button type='primary' link v-hasPermi="['popular:content:setShelf']"
-										v-if="scope.row.status=='1'" @click="handleOffShelf(scope.row)">下架</el-button>
-									<el-button type='primary' link v-hasPermi="['popular:content:cancelShelf']" v-else
-										@click="handleStatus(scope.row)">上架</el-button>
-								</div>
-								<div class="custom-btn-more-div">
-									<el-button link type="primary" v-hasPermi="['popular:content:remove']"
-										v-if="scope.row.status!='1'" @click="handleDelete(scope.row)">删除</el-button>
-								</div>
-							</template>
-							<template #reference>
-								<div>
-									<span>•</span>
-									<span>•</span>
-									<span>•</span>
-								</div>
-							</template>
-						</el-popover>
+					<el-dropdown size="small">
+						<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
+						<template #dropdown>
+							<el-dropdown-menu>
+								<el-dropdown-item v-if="scope.row.top=='1'" @click="handleCancelTop(scope.row)">
+									<div v-hasPermi="['popular:content:cancelTop']">
+										取消置顶
+									</div>
+								</el-dropdown-item>
+								<el-dropdown-item v-else @click="handleSetTop(scope.row)">
+									<div v-hasPermi="['popular:content:setTop']">
+										置顶
+									</div>
+								</el-dropdown-item>
+								<el-dropdown-item v-if="scope.row.status=='1'" @click="handleOffShelf(scope.row)">
+									<div v-hasPermi="['popular:content:setShelf']">
+										下架
+									</div>
+								</el-dropdown-item>
+								<el-dropdown-item v-else @click="handleStatus(scope.row)">
+									<div v-hasPermi="['popular:content:cancelShelf']">
+										上架
+									</div>
+								</el-dropdown-item>
 
-					</el-button>
+								<el-dropdown-item type="primary" v-if="scope.row.status!='1'"
+									@click="handleDelete(scope.row)">
+									<div v-hasPermi="['popular:content:remove']">
+										删除
+									</div>
+								</el-dropdown-item>
+
+
+							</el-dropdown-menu>
+						</template>
+					</el-dropdown>
 				</template>
 			</el-table-column>
 		</el-table>
 		<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 			v-model:limit="queryParams.pageSize" @pagination="getList" />
 		<!-- 添加子题目-->
-		<el-drawer :title="title" v-model="open" @close="handleClose" size="700px" modal-class="custom-drawer-modal">
-			<el-form ref="addformRef" :model="addform" :rules="addrules" class="el-form" label-width="100px">
+		<el-drawer :title="title" v-model="open" @close="handleClose" size="25%" modal-class="custom-drawer-modal"
+			class="el-drawer-pr">
+			<div class="el-drawer-line"></div>
+			<el-form ref="addformRef" :model="addform" :rules="addrules" class="el-form-height" label-width="100px">
 				<el-form-item label="内容类别:" prop="type" required>
 					<el-radio-group v-model="addform.type" @change="radioChange">
 						<el-radio v-for="(item,index) in popular_science_type" size="large"
@@ -136,19 +142,19 @@
 					</el-radio-group>
 				</el-form-item>
 				<el-form-item label="标题:" prop="title" required>
-					<el-input v-model="addform.title" placeholder="请输入标题" clearable />
+					<el-input v-model="addform.title" placeholder="请输入标题" clearable class="el-drawer-input-width" />
 				</el-form-item>
 				<el-form-item label="标签:" prop="labelIds_" required>
 					<el-select v-model="addform.labelIds_" multiple placeholder="请选择标签" :multiple-limit='5'
-						style="width: 100%;">
+						class="el-drawer-input-width">
 						<el-option v-for="item in labelList" :key="item.id" :label="item.name" :value="item.id" />
 					</el-select>
 				</el-form-item>
 				<el-form-item label="来源:" prop="source" required>
-					<el-input v-model="addform.source" placeholder="请输入来源" clearable />
+					<el-input v-model="addform.source" placeholder="请输入来源" clearable class="el-drawer-input-width" />
 				</el-form-item>
 				<el-form-item label="作者:" prop="author" required>
-					<el-input v-model="addform.author" placeholder="请输入作者" clearable />
+					<el-input v-model="addform.author" placeholder="请输入作者" clearable class="el-drawer-input-width" />
 				</el-form-item>
 				<!-- <el-form-item label="设备类型:" prop="softwareBrand" style="display: none;">
 					<el-checkbox-group v-model="addform.softwareBrand" >
@@ -165,35 +171,31 @@
 						</el-icon>
 					</el-upload>
 				</el-form-item>
-				<div v-if="addform.type=='1'">
-					<el-form-item label="音频文件:" prop="fileName" required>
-						<uploadALY ref="uploadALYRef" v-model:ImageUrl="addform.coverSrc" v-model:btntitle='btnTitle'
-							v-model:FileName="addform.fileName" @sendVideoId="getVideoId" v-model:videoIds="videoId"
-							v-model:typeVal="addform.type" v-model:filename="addform.fileName"
-							v-model:Title="addform.title">
-						</uploadALY>
-					</el-form-item>
-					<el-form-item label="音频介绍:" prop="introduce" required>
-						<el-input v-model="addform.introduce" type="textarea" placeholder="请输入音频介绍" clearable />
-					</el-form-item>
-				</div>
-				<div v-if="addform.type=='2'">
-					<el-form-item label="视频文件:" prop="fileName" required>
-						<uploadALY ref="uploadALYRef" v-model:ImageUrl="addform.coverSrc" v-model:btntitle='btnTitle'
-							v-model:FileName="addform.fileName" @sendVideoId="getVideoId" v-model:videoIds="videoId"
-							v-model:typeVal="addform.type" v-model:filename="addform.fileName"
-							v-model:Title="addform.title">
-						</uploadALY>
-					</el-form-item>
-					<el-form-item label="视频介绍:" prop="introduce" required>
-						<el-input v-model="addform.introduce" type="textarea" placeholder="请输入视频介绍" clearable />
-					</el-form-item>
-				</div>
-				<template v-if="addform.type=='0'">
-					<el-form-item label="正文:" prop="text" required>
-						<Editor v-model="addform.text" :min-height="192"></Editor>
-					</el-form-item>
-				</template>
+				<el-form-item label="音频文件:" prop="fileName" required v-if="addform.type=='1'">
+					<uploadALY ref="uploadALYRef" v-model:ImageUrl="addform.coverSrc" v-model:btntitle='btnTitle'
+						v-model:FileName="addform.fileName" @sendVideoId="getVideoId" v-model:videoIds="videoId"
+						v-model:typeVal="addform.type" v-model:filename="addform.fileName"
+						v-model:Title="addform.title">
+					</uploadALY>
+				</el-form-item>
+				<el-form-item label="音频介绍:" prop="introduce" required>
+					<el-input v-model="addform.introduce" type="textarea" class="el-drawer-input-width"
+						placeholder="请输入音频介绍" clearable />
+				</el-form-item>
+				<el-form-item label="视频文件:" prop="fileName" required v-if="addform.type=='2'">
+					<uploadALY ref="uploadALYRef" v-model:ImageUrl="addform.coverSrc" v-model:btntitle='btnTitle'
+						v-model:FileName="addform.fileName" @sendVideoId="getVideoId" v-model:videoIds="videoId"
+						v-model:typeVal="addform.type" v-model:filename="addform.fileName"
+						v-model:Title="addform.title">
+					</uploadALY>
+				</el-form-item>
+				<el-form-item label="视频介绍:" prop="introduce" required>
+					<el-input v-model="addform.introduce" type="textarea" placeholder="请输入视频介绍" clearable
+						class="el-drawer-input-width" />
+				</el-form-item>
+				<el-form-item label="正文:" prop="text" required v-if="addform.type=='0'">
+					<Editor v-model="addform.text" :min-height="192" class="el-drawer-input-width"></Editor>
+				</el-form-item>
 				<el-form-item label="发布终端:" prop="softwareBrands" required v-if="adminStatus">
 					<el-checkbox-group v-model="addform.softwareBrands" style="margin-top: -4px;">
 						<el-checkbox v-for="(item,index) in sys_software_brand" size="large"
@@ -219,19 +221,16 @@
 				</el-form-item>
 				<p style="color: #999;font-size: 12px;margin-top: -5px;">加入精选后可在小程序首页“心理精选”栏目中看到。</p>
 			</el-form>
-			<div slot="footer" class="dialog-footer" style="margin-top: 100px;">
+			<div slot="footer" class="el-drawer-btns" v-if="type != 2">
+				<el-button @click="cancel">取 消</el-button>
 				<el-button :loading="loading" type="primary" @click="submitForm">
 					<span v-if="!loading">提交</span>
 					<span v-else>提交中...</span>
 				</el-button>
-				<el-button @click="cancel">取 消</el-button>
+
 			</div>
 		</el-drawer>
-		<!-- 科普详情 -->
-		<el-drawer destroy-on-close title="科普详情" v-model="openInfo" @close="handleCloseInfo" :size="drawerOverWidth"
-			modal-class="custom-drawer-modal custom-drawer-modal1">
-			<popularInfo :info="dataInfo" v-model:opened="openInfoStatus" v-model:source="InfoSource"></popularInfo>
-		</el-drawer>
+	
 	</div>
 </template>
 
@@ -258,7 +257,6 @@
 	import {
 		getOrgNatureList
 	} from "@/api/system/dict/type"
-	import popularInfo from "./popularInfo.vue"
 	import Editor from "@/components/Editor"
 	import uploadALY from "@/components/uploadALY"
 	import useUserStore from '@/store/modules/user'
@@ -298,12 +296,9 @@
 		}, //{beginTime:发布开始时间，endTime：发布结束时间}
 	})
 	const orgNatureArr = ref([])
-	const dataInfo = ref({})
 	const org_nature_list = ref([])
 	const InfoSource = ref("content")
 	const pickerVal = ref('')
-	const openInfo = ref(false)
-	const openInfoStatus = ref(true)
 	const uploadALYRef = ref()
 	const btnTitle = ref('')
 	const radioVal = ref('')
@@ -520,15 +515,18 @@
 					}
 				}
 			}
-			dataInfo.value = res.data;
-			openInfo.value = true;
-			openInfoStatus.value = true;
+			proxy.$router.push({
+				path: '/popular/popularInfo',
+				query: {
+					info: JSON.stringify(res.data),
+					source:InfoSource.value
+				},
+			})
+			
+		
 		})
 	}
-	const handleCloseInfo = () => {
-		openInfoStatus.value = false;
-		openInfo.value = false
-	}
+	
 	//删除
 	const handleDelete = (e) => {
 		let rowId = e.id
@@ -703,9 +701,9 @@
 
 	}
 	const getList = () => {
-		
-		queryParams.value.orgNature= getStorage("orgNature")
-		queryParams.value.stage=getStorage("stage")
+
+		queryParams.value.orgNature = getStorage("orgNature")
+		queryParams.value.stage = getStorage("stage")
 		getPopularList(queryParams.value).then(res => {
 			tableList.value = res.rows
 			total.value = res.total
@@ -734,7 +732,7 @@
 			pageSize: 100
 		}
 		getLabelList(data).then(res => {
-			console.log(res,"resss123124134");
+			console.log(res, "resss123124134");
 			labelList.value = res.rows;
 
 		})
@@ -745,6 +743,10 @@
 </script>
 
 <style lang="scss">
+	.ellipsis {
+		margin: 3px 0 0 12px;
+	}
+
 	.organpopular {
 		padding: 0 0 20px;
 

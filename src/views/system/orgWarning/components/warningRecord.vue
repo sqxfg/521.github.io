@@ -31,8 +31,8 @@
 			<el-form-item prop="interveneWay" label="干预方式 : ">
 				<div class="_radios">
 					<div class="_margin_0_auto">
-						<el-radio v-model="formVal.interveneWay" label="0">团体干预</el-radio>
-						<el-radio v-model="formVal.interveneWay" label="1">个体干预</el-radio>
+						<el-radio-button v-model="formVal.interveneWay" label="0">团体干预</el-radio-button>
+						<el-radio-button v-model="formVal.interveneWay" label="1">个体干预</el-radio-button>
 					</div>
 				</div>
 			</el-form-item>
@@ -49,8 +49,8 @@
 			<el-form-item prop="interveneType" label="预警情况 : ">
 				<div class="_radios">
 					<div class="_margin_0_auto">
-						<el-radio v-model="formVal.interveneType" label="1">干预中</el-radio>
-						<el-radio v-model="formVal.interveneType" label="2">已解除</el-radio>
+						<el-radio-button v-model="formVal.interveneType" label="1">干预中</el-radio-button>
+						<el-radio-button v-model="formVal.interveneType" label="2">已解除</el-radio-button>
 					</div>
 				</div>
 			</el-form-item>

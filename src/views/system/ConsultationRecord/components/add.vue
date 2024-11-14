@@ -17,8 +17,8 @@
 			</el-form-item>
 			<el-form-item label="心理状况处理 : ">
 				<el-radio-group v-model="formVal.handleStatus" @input="checkSituation">
-					<el-radio label="0">正常</el-radio>
-					<el-radio label="1">干预</el-radio>
+					<el-radio-button label="0">正常</el-radio-button>
+					<el-radio-button label="1">干预</el-radio-button>
 				</el-radio-group>
 			</el-form-item>
 			<el-form-item prop="warnStatus" label="预警程度 : " v-if="showWarning">

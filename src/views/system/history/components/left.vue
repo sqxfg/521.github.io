@@ -116,19 +116,11 @@
 			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail">
-		</checkDetail>
-		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow"
-			ref="EvaluationInformation">
-		</EvaluationInformation>
-		<!-- 点击导出 -->
-
 	</div>
 </template>
 
 <script>
-	import checkDetail from "./checkDetail"
-	import EvaluationInformation from "./EvaluationInformation"
+	
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
@@ -148,12 +140,8 @@
 				showSearch: true,
 				queryParams: {
 					taskName: "",
-					taskType: "1",
 					pageNum: 1,
 					pageSize: 10,
-					orgNature: "",
-					contractPeriod: "",
-					areaCode: [],
 					taskStatus: "",
 					status: "",
 					visType: "",
@@ -161,27 +149,23 @@
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
-				isNo: false,
 				tableData: [],
-				checkDetail: false,
 				loading: true,
-				natureList: [],
 				detailRow: "",
 				dateRange: [], //日期筛选
-				taskId: "",
-				EvaluationInformation: false,
 				typeNameList: ""
 			};
 		},
-		components: {
-			checkDetail,
-			EvaluationInformation
-		},
+		
 		methods: {
 
 			testDetail(row) {
-				this.EvaluationInformation = true
-				this.detailRow = row
+				this.$router.push({
+					path: "EvaluationInformation",
+					query: {
+						detailRow: JSON.stringify(row),
+					},
+				});
 			},
 			search() {
 				if (this.createTime) {
@@ -217,13 +201,22 @@
 				});
 			},
 			goDetail(row) {
-				this.$router.push({
-					path: "teamReport",
-					query: {
-						taskId: row.taskId,
-						taskName:row.taskName
-					}
-				})
+				// 18代表游客测评
+				if (row.visType == '18') {
+					this.$router.push({
+						path: "teamReport",
+						query: {
+							taskId: row.taskId,
+						}
+					});
+				} else {
+					this.$router.push({
+						path: "testtaskCheckDetail",
+						query: {
+							taskId: row.taskId,
+						}
+					});
+				}
 			},
 			
 			getList() {

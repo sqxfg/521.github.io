@@ -1,10 +1,11 @@
 <template>
-	<div class="app-container">
-		<el-row>
+	<div class="userContent">
+		<backTop backTitle="个人中心"></backTop>
+		<!-- <el-row>
 			<el-col :span="1.5">
 				<el-button type="warning" plain @click="back()">关闭页面</el-button>
 			</el-col>
-		</el-row>
+		</el-row> -->
 		<el-row :gutter="20">
 			<el-col :span="18" :xs="24" :offset="3">
 				<el-card class="box-card">
@@ -254,44 +255,44 @@
 		roleIds.value = item.roles[0].roleId;
 		setStorage("roleId", item.roles[0].roleId);
 
-    let data = {
-      orgId: item.orgId,
-      roleId: item.roles[0].roleId
-    }
-    // 更新登录时间
-    setUpdateTime(data).then(res => {
-      let dataObj = {
-        currentRole: item.roles[0].roleId
-      }
-      changeToken(dataObj).then(res => {
-        setToken(res.data.access_token);
+		let data = {
+			orgId: item.orgId,
+			roleId: item.roles[0].roleId
+		}
+		// 更新登录时间
+		setUpdateTime(data).then(res => {
+			let dataObj = {
+				currentRole: item.roles[0].roleId
+			}
+			changeToken(dataObj).then(res => {
+				setToken(res.data.access_token);
 
-        back();
-        window.location.reload();
-        proxy.$modal.msgSuccess("机构切换成功。");
-      })
-    })
+				back();
+				window.location.reload();
+				proxy.$modal.msgSuccess("机构切换成功。");
+			})
+		})
 	}
 
 	function changeRole(value, item) {
 		roleIds.value = value;
-    let data2 = {
-      orgId: getStorage("orgId"),
-      roleId: value
-    }
-    setUpdateTime(data2).then(res => {
-      let data = {
-        currentRole: value
-      }
-      changeToken(data).then(res => {
-        setStorage("roleId", value);
-        setToken(res.data.access_token);
+		let data2 = {
+			orgId: getStorage("orgId"),
+			roleId: value
+		}
+		setUpdateTime(data2).then(res => {
+			let data = {
+				currentRole: value
+			}
+			changeToken(data).then(res => {
+				setStorage("roleId", value);
+				setToken(res.data.access_token);
 
-        back();
-        window.location.reload();
-        proxy.$modal.msgSuccess("角色切换成功。");
-      })
-    })
+				back();
+				window.location.reload();
+				proxy.$modal.msgSuccess("角色切换成功。");
+			})
+		})
 	}
 </script>
 <style>
@@ -335,7 +336,18 @@
 		cursor: pointer;
 	}
 </style>
-<style lang="scss">
+<style lang="scss" scoped>
+	.userContent {
+		width: 100vw;
+	}
+
+	:deep(.el-col-18) {
+		width: 35% !important;
+		flex: none;
+		margin: auto;
+		margin-top: 45px;
+	}
+
 	.orgList {
 		display: flex;
 		justify-content: flex-start;

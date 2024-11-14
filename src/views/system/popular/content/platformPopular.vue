@@ -90,51 +90,54 @@
 					<p v-for="(item,index) in popular_science_top">{{item.value==scope.row.top?item.label:''}}</p>
 				</template>
 			</el-table-column>
-			<el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
+			<el-table-column label="操作" width="150">
 				<template #default="scope">
-					<el-button link type="primary" @click="handleLook(scope.row)">查看</el-button>
+					<el-button link size="small" type="primary" @click="handleLook(scope.row)">查看</el-button>
 
-					<el-button link type="primary" v-hasPermi="['popular:content:edit']" v-if="adminStatus"
+					<el-button link size="small" type="primary" v-hasPermi="['popular:content:edit']" v-if="adminStatus"
 						@click="handleUpdate(scope.row)">编辑</el-button>
-					<el-button type='primary' class="custom-btn-more" link>
-						<el-popover effect="light" trigger="click" placement="left" width="90px"
-							popper-style="text-align:center;min-width:90px;">
-							<template #default>
-								<div class="custom-btn-more-div">
-									<el-button type='primary' link v-hasPermi="['popular:content:cancelTop']"
-										v-if="scope.row.top=='1'" @click="handleCancelTop(scope.row)">取消置顶</el-button>
-									<el-button type='primary' link v-hasPermi="['popular:content:setTop']" v-else
-										@click="handleSetTop(scope.row)">置顶</el-button>
-								</div>
-								<div class="custom-btn-more-div" v-if="adminStatus">
-									<el-button type='primary' link v-hasPermi="['popular:content:setShelf']"
-										v-if="scope.row.status=='1'" @click="handleOffShelf(scope.row)">下架</el-button>
-									<el-button type='primary' link v-hasPermi="['popular:content:cancelShelf']" v-else
-										@click="handleStatus(scope.row)">上架</el-button>
-								</div>
-								<div class="custom-btn-more-div" v-else>
-									<el-button type='primary' link v-hasPermi="['popular:content:setShelf']"
-										v-if="scope.row.enable=='0'" @click="handleDisabled(scope.row)">禁用</el-button>
-									<el-button type='primary' link v-hasPermi="['popular:content:cancelShelf']" v-else
-										@click="handleEnable(scope.row)">启用</el-button>
-								</div>
-								<div class="custom-btn-more-div">
-									<el-button link type="primary" v-hasPermi="['popular:content:remove']"
-										v-if="scope.row.status!='1'" @click="handleDelete(scope.row)">删除</el-button>
-								</div>
-							</template>
-							<template #reference>
-								<div>
-									<span>•</span>
-									<span>•</span>
-									<span>•</span>
-								</div>
-							</template>
-						</el-popover>
 
-					</el-button>
+
+					<el-dropdown size="small">
+						<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
+						<template #dropdown>
+							<el-dropdown-menu>
+								<el-dropdown-item type='primary' link v-if="scope.row.top=='1'"
+									@click="handleCancelTop(scope.row)">
+									<div v-hasPermi="['popular:content:cancelTop']">取消置顶</div>
+								</el-dropdown-item>
+								<el-dropdown-item type='primary'  v-else
+									@click="handleSetTop(scope.row)">
+									<div v-hasPermi="['popular:content:setTop']">置顶</div>
+								</el-dropdown-item>
+								<el-dropdown-item type='primary' link 
+									v-if="scope.row.status=='1'" @click="handleOffShelf(scope.row)">
+									<div v-hasPermi="['popular:content:setShelf']">下架</div>
+								</el-dropdown-item>
+								<el-dropdown-item type='primary' link 
+									v-else @click="handleStatus(scope.row)">
+									<div v-hasPermi="['popular:content:cancelShelf']">上架</div>
+								</el-dropdown-item>
+								<el-dropdown-item type='primary' link 
+									v-if="scope.row.enable=='0'" @click="handleDisabled(scope.row)">
+									<div v-hasPermi="['popular:content:setShelf']">禁用</div>
+								</el-dropdown-item>
+								<el-dropdown-item type='primary' link 
+									v-else @click="handleEnable(scope.row)">
+									<div v-hasPermi="['popular:content:cancelShelf']">取消置顶</div>启用
+								</el-dropdown-item>
+								<el-dropdown-item link type="primary" 
+									v-if="scope.row.status!='1'" @click="handleDelete(scope.row)">
+									<div v-hasPermi="['popular:content:remove']">取消置顶</div>删除
+								</el-dropdown-item>
+
+							</el-dropdown-menu>
+						</template>
+					</el-dropdown>
 				</template>
 			</el-table-column>
+
+
 		</el-table>
 		<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 			v-model:limit="queryParams.pageSize" @pagination="getList" />
@@ -240,12 +243,7 @@
 				<el-button @click="cancel">取 消</el-button>
 			</div>
 		</el-drawer>
-		<!-- 科普详情 -->
-		<el-drawer destroy-on-close title="科普详情" v-model="openInfo" @close="handleCloseInfo" :size="drawerOverWidth"
-			modal-class="custom-drawer-modal custom-drawer-modal1">
-			<popularInfo v-model:info="dataInfo" v-model:opened="openInfoStatus" v-model:source="InfoSource">
-			</popularInfo>
-		</el-drawer>
+
 	</div>
 </template>
 
@@ -273,7 +271,6 @@
 	import {
 		getOrgNatureList
 	} from "@/api/system/dict/type"
-	import popularInfo from "./popularInfo.vue"
 	import {
 		getToken
 	} from "@/utils/auth";
@@ -316,14 +313,11 @@
 		}, //{beginTime:发布开始时间，endTime：发布结束时间}
 	})
 	const orgNatureArr = ref([])
-	const dataInfo = ref({})
 	const org_nature_list = ref([])
 	const editorRef = ref(null)
 	const InfoSource = ref("content")
 	const pickerVal = ref('')
 	const tableRowId = ref()
-	const openInfo = ref(false)
-	const openInfoStatus = ref(true)
 	const uploadALYRef = ref()
 	const btnTitle = ref('')
 	const radioVal = ref('')
@@ -548,16 +542,17 @@
 					}
 				}
 			}
-			dataInfo.value = res.data;
-			openInfo.value = true;
-			openInfoStatus.value = true;
+			proxy.$router.push({
+				path: '/popular/popularInfo',
+				query: {
+					info: JSON.stringify(res.data),
+					source: InfoSource.value
+				},
+			})
 		})
 
 	}
-	const handleCloseInfo = () => {
-		openInfo.value = false
-		openInfoStatus.value = false;
-	}
+
 	//删除
 	const handleDelete = (e) => {
 		let rowId = e.id
@@ -716,8 +711,8 @@
 
 	}
 	const getList = () => {
-		queryParams.value.orgNature= getStorage("orgNature")
-		queryParams.value.stage=getStorage("stage")
+		queryParams.value.orgNature = getStorage("orgNature")
+		queryParams.value.stage = getStorage("stage")
 		getPopularList(queryParams.value).then(res => {
 			tableList.value = res.rows
 			total.value = res.total
@@ -747,7 +742,7 @@
 		popularSelectLabelList(orgId).then(res => {
 			labelList.value = res.data;
 		})
-		
+
 	}
 	getList()
 	getLabelLists()

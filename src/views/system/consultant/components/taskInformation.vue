@@ -1,8 +1,13 @@
 <template>
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="" direction="rtl" size="35%" @open="open"
-		@closed="beforeClose" class="_bodyContent">
+		@closed="beforeClose" class="el-drawer-pr">
+		<template #header>
+      <div class="_title">测评信息</div>
+
+    </template>
+	<div class="el-drawer-line"></div>
 		<div>
-			<UniversalTitle :Title="'测评信息'"></UniversalTitle>
+
 			<el-form label-width="130px" class="_everyForm" label-position="left">
 				<el-form-item label="测评群体 :">
 					{{detailRow.taskGroup=='0'?'转介人员':'游客测评'}}
@@ -27,7 +32,7 @@
 				<el-form-item label="测评对象 :" v-if="detailRow.taskGroup=='0'">
           {{detailRow.visName}}
 				</el-form-item>
-				<el-form-item label="测评二维码 :" v-if="detailRow.taskGroup=='2' && detailRow.taskStatus=='1'">
+				<el-form-item label="测评二维码 :">
 					<div class="imgStyle">
 						<img :src="imgUrl" alt=""  style="width: 100%;height: 100%;"/>
 					</div>
@@ -48,6 +53,7 @@
 	import {
 		getTenantName
 	} from "@/utils/auth"
+	import useUserStore from "@/store/modules/user";
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle.vue"
 	export default {
 		data() {
@@ -56,9 +62,11 @@
 				imgUrl: "",
 			}
 		},
+		
 		components: {
 			UniversalTitle,
 		},
+
 		props: ["taskInformation", "detailRow","typeNameList"],
 		methods: {
 			open() {
@@ -69,7 +77,8 @@
 			getQrCode() {
 				let data={
 					taskId:this.detailRow.taskId,
-					tenantName:getTenantName()
+					tenantName:getTenantName(),
+					orgNature:useUserStore().userDetail.orgNature
 				}
 				getQrCode(data).then(res => {
 					let objectUrl = URL.createObjectURL(res) //生成一个url
@@ -118,11 +127,30 @@
 	}
 
 	._everyForm {
-		margin-left: 50px;
+		margin: 20px 0 0 50px;
 	}
 
 	._bodyContent {
 		padding: 30px;
 
 	}
+	._title {
+		color: #333;
+		font-weight: 400;
+		font-size: 18px;
+	}
+:deep(.el-form-item__label){
+	color: #333;
+
+	
+}
+:deep(.el-tooltip__trigger) {
+  width: 85% !important;
+}
+.line{
+    width: 98%;
+    height:15px;
+    margin: 0 auto;
+    border-top: 1px solid #E1E3E6;
+  }
 </style>

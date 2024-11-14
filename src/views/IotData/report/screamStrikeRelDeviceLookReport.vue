@@ -1,6 +1,9 @@
 <!-- 物联数据--智能呐喊/击打宣泄仪 -->
 <template>
-    <div class="allContent"  v-loading="dataDetail.Loading">
+  	<div class="container"  v-loading="dataDetail.Loading">
+<backTop :routeName="'检测报告'" :export="newimge"></backTop>
+		<div class="allContent">
+
       <div  id="exportfileOne">
         <div class="_content">
         <div class="_top">
@@ -43,38 +46,13 @@
       </div>
       </div>
  
-      <div class="_btns">
-        <el-button class="_btn" plain type="primary" @click="newimge()"
-          >导出</el-button
-        >
-        <el-button class="_btn" plain type="primary" @click="back()"
-          >返回</el-button
-        >
-      </div>
-      <el-dialog
-        v-model="showDialog"
-        title="导出"
-        width="500"
-        @closed="dialogClosed()"
-      >
-        <span>请选择报告类型</span>
-        <div>
-          <el-radio-group v-model="reportTemplate">
-            <el-radio label="0">普通版</el-radio>
-            <el-radio label="1">简易版</el-radio>
-          </el-radio-group>
-        </div>
-        <template #footer>
-          <div class="dialog-footer">
-            <el-button @click="showDialog = false">取消</el-button>
-            <el-button type="primary" @click="exportsReport"> 确定 </el-button>
-          </div>
-        </template>
-      </el-dialog>
+
     </div>
+  </div>
   </template>
   
   <script setup>
+  import backTop from '../components/backTop.vue';
   import { onMounted, reactive, ref } from "vue";
   import html2canvas   from 'html2canvas'
   import { ElMessage } from 'element-plus'
@@ -111,6 +89,7 @@ import jsPDF from 'jspdf'
       proxy.$router.back()
   }
   const	newimge=()=>{
+    dataDetail.Loading=true
        return new Promise(resolve => {
           setTimeout(() =>{
               html2canvas(document.querySelector('#exportfileOne'),{
@@ -144,6 +123,7 @@ import jsPDF from 'jspdf'
     message: '导出成功',
     type: 'success',
   })
+  dataDetail.Loading=false
 					window.location.href = res.data.data
 				}else{
 					let msg=res.msg?res.msg:'导出失败'
@@ -408,20 +388,26 @@ import jsPDF from 'jspdf'
   
       ._content {
           width: 55vw;
-          padding: 10px;
+          padding: 10px 10px 6vh;
           background-color: #fff;
           height: 94vh;
           overflow-y: auto;
       }
   
-      .allContent {
-          width: 100%;
-          background-color: #aaa;
+      .container{
+	width: 100%;
+		background-color: #F7F8F9;
+
+}
+	.allContent {
+		width: 100%;
+          background-color: #F7F8F9;
           display: flex;
           justify-content: center;
           display: flex;
           justify-content: center;
-      }
+		padding-bottom: 1vw;
+	}
       .scale-line{
           display: inline-block;
       height: 16px;

@@ -79,20 +79,15 @@
 			<el-table-column prop="topLabel" align="center" label="是否置顶" />
 			<el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
 				<template #default="scope">
-					<el-button link type="primary" @click="handleLook(scope.row)">查看</el-button>
-					<div class="custom-btn-more-div">
-						<el-button type='primary' link v-hasPermi="['popular:content:cancelTop']"
-							v-if="scope.row.top=='1'" @click="handleCancelTop(scope.row)">取消置顶</el-button>
-						<el-button type='primary' link v-hasPermi="['popular:content:setTop']" v-else
-							@click="handleSetTop(scope.row)">置顶</el-button>
-
-					</div>
-					<div class="custom-btn-more-div">
-						<el-button type='primary' link v-hasPermi="['popular:content:setShelf']"
-							v-if="scope.row.enable=='0'" @click="handleDisabled(scope.row)">禁用</el-button>
-						<el-button type='primary' link v-hasPermi="['popular:content:cancelShelf']" v-else
-							@click="handleEnable(scope.row)">启用</el-button>
-					</div>
+					<el-button link size="small" type="primary" @click="handleLook(scope.row)">查看</el-button>
+					<el-button type='primary' size="small" link v-hasPermi="['popular:content:cancelTop']"
+						v-if="scope.row.top=='1'" @click="handleCancelTop(scope.row)">取消置顶</el-button>
+					<el-button type='primary' size="small" link v-hasPermi="['popular:content:setTop']" v-else
+						@click="handleSetTop(scope.row)">置顶</el-button>
+					<el-button type='primary' size="small" link v-hasPermi="['popular:content:setShelf']"
+						v-if="scope.row.enable=='0'" @click="handleDisabled(scope.row)">禁用</el-button>
+					<el-button type='primary' size="small" link v-hasPermi="['popular:content:cancelShelf']" v-else
+						@click="handleEnable(scope.row)">启用</el-button>
 				</template>
 			</el-table-column>
 		</el-table>

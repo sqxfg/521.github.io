@@ -53,7 +53,7 @@ echartInit(xAxisData,yAxisData)
                 "</br>" +
                 parms[0].marker +
                 
-                parms[0].value + '次'
+                parms[0].value + '分'
               return str;
             },
    

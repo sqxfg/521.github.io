@@ -106,6 +106,7 @@
         <el-table-column
           label="更新时间"
           prop="updateTime"
+          width="180"
 
         />
         <el-table-column
@@ -174,7 +175,7 @@
         @pagination="getList"
       />
   
-      <el-dialog v-model="open" :title="title" width="800">
+      <el-dialog v-model="open" :title="title" width="700">
         <div class="tipOne" v-if="data.personNum">你当前已选择{{data.personNum}}条数据，是否对该数据进行处理？  </div>
         <div class="tipOne" v-else>你是否要接收{{ data.person.nickName }} </div>
         <div class="tips">接收后该数据将会同步到转介人员列表，请在转介人员列表进行数据的预警干预处理。</div>
@@ -448,6 +449,9 @@ onMounted(() => {
     display: flex;
     justify-content: space-between;
     padding-right: 2vw;
+  }
+  :deep(.el-overlay-dialog){
+    top: 25%;
   }
   </style>
   

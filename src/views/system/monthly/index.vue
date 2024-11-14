@@ -67,13 +67,11 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" :detailRow="detailRow"></checkDetail>
 
 	</div>
 </template>
 
 <script>
-	import checkDetail from "./components/checkDetail"
 	import {
 		getSummaryReportList,
 		
@@ -98,15 +96,11 @@
 				}, //列表接口数据
 				total: 0, //列表条数
 				tableData: [],
-				checkDetail: false,
 				showAdd: false,
 				loading: true,
-				detailRow: ""
 			};
 		},
-		components: {
-			checkDetail,
-		},
+		
 		methods: {
 			search() {
 				this.getList()
@@ -126,9 +120,6 @@
 				});
 			},
 			operateBtn(item) {
-				// this.$modal.confirm('是否确认删除心理量表名为"' + row.name + '"的数据项？').then(function() {
-				// 	return delScale(ids);
-				// })
 				let data = {}
 				data.id = item.id
 				data.reportType = "1"
@@ -148,8 +139,13 @@
 
 			},
 			goDetail(row) {
-				this.detailRow = row
-				this.checkDetail = true
+				
+				this.$router.push({
+					path: "weekMonthDetail",
+					query:{
+						detailRow:JSON.stringify(row)
+					}
+				});
 			},
 			//点击导出
 			exportList() {

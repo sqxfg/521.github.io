@@ -9,8 +9,8 @@
 		</div>
 		<div class="orgVisitor">
 			<div class="left">
-				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	">
-					<el-tab-pane label="按组织选择" name="left" v-if="taskType=='1'">
+				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	" >
+					<el-tab-pane label="按组织选择" name="left" v-if="taskType=='1'"  v-loading="loadding">
 						<el-input v-model="queryParams.strName" placeholder="请输入组织名称" @input="searchVal('0')" clearable
 							style="width: 100%;" />
 						<div class="_personListLeft">
@@ -19,7 +19,7 @@
 								ref="tree" />
 						</div>
 					</el-tab-pane>
-					<el-tab-pane label="按人员选择" name="right">
+					<el-tab-pane label="按人员选择" name="right" v-loading="loadding">
 						<el-input v-model="queryParams.visitorName" placeholder="搜索" clearable @input="searchVal('1')"
 							style="width: 100%;" />
 						<div class="_personList" v-if="taskType==0">
@@ -84,6 +84,7 @@
 					visitorName: ""
 				},
 				tableData: [],
+				loadding:true
 			}
 		},
 		props: ["checkVisitor", "taskType"],
@@ -98,12 +99,19 @@
 				this.checkboxListPerson = personLable
 			},
 			tab_click(e) {
+				
 				this.checkboxListOrg = []
 				this.checkboxListPerson = []
 				if (this.taskType == '1') {
 					this.$refs.tree.setCheckedNodes([])
 				}
 				this.checkList = []
+				if(e=='0'){
+					this.getOrgList()
+				}else
+				{
+					this.getList()
+				}
 			},
 			beforeOpen() {
 				if (this.taskType == '1') {
@@ -112,7 +120,7 @@
 					this.activeName = "right"
 
 				}
-				this.getList()
+				
 				this.getOrgList()
 			},
 
@@ -223,7 +231,6 @@
 				let PersonArr = []
 				let OrgArr = []
 				let arr = []
-				console.log(this.checkboxListOrg, this.checkboxListPerson, this.keysArr, "this.checkboxListPerson");
 				this.checkboxListOrg.forEach(item => {
 					arr.push(item.strName)
 					OrgArr.push(item.strId)
@@ -247,10 +254,14 @@
 			},
 
 			getList() {
+				this.loadding=true
 				this.queryParams.orgId = getStorage("orgId");
 				this.queryParams.status = "0";
 				getOrgVisitorSimple(this.queryParams).then(res => {
 					this.tableData = res.rows
+					setTimeout(res=>{
+						this.loadding=false
+					},500)
 				})
 			},
 
@@ -265,8 +276,12 @@
 					"userId": userId,
 					"strName": this.queryParams.strName
 				}
+				this.loadding=true
 				getStructureVisitorList(data).then(res => {
 					this.orgList = res.data
+					setTimeout(res=>{
+						this.loadding=false
+					},500)
 				})
 			},
 			// ***************

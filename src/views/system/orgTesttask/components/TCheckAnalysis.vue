@@ -1,6 +1,7 @@
 <template>
 	<div class="app-container">
-		<div>
+		<backTop backTitle="测评分析"></backTop>
+		<div style="padding-top: 55px">
 			<el-steps :space="800" :active="active" finish-status="success" align-center>
 				<el-step title="检验分析项"></el-step>
 				<el-step title="生成分析报告"></el-step>
@@ -11,10 +12,10 @@
 					<el-form-item label="检验类型 : ">
 						T检验分析
 					</el-form-item>
-					<el-form-item prop="inspectName" label="※检验名称 : ">
+					<el-form-item prop="inspectName" label="检验名称 : ">
 						<el-input v-model="formVal.inspectName" placeholder="请输入检验名称" class="_inputWidth" />
 					</el-form-item>
-					<el-form-item prop="scaleId" label="※量表选择 : ">
+					<el-form-item prop="scaleId" label="量表选择 : ">
 						<el-select placeholder="请选择量表" v-model="formVal.scaleId"  clearable
 							class="_inputWidth">
 							<el-option :label="item.scaleName" :value="item.scaleId" v-for="(item,index) of scaleList"
@@ -37,7 +38,7 @@
 							</el-button>
 						</el-form-item>
 
-						<div>
+						<div class="mb10">
 							<div v-if="everyForms[index].SampleOneVal.sampleStrName" class="strVal">
 								组织 ：
 								<el-tooltip  effect="dark" :content="everyForms[index].SampleOneVal.sampleStrName"
@@ -47,7 +48,7 @@
 									</div>
 								</el-tooltip>
 							</div>
-							<div v-if="everyForms[index].SampleOneVal.sexName">
+							<div v-if="everyForms[index].SampleOneVal.sexName" class="sampleTextStyle">
 								性别 ： {{everyForms[index].SampleOneVal.sexName}}
 							</div>
 						</div>
@@ -59,7 +60,7 @@
 								选择样本数据
 							</el-button>
 						</el-form-item>
-						<div>
+						<div class="mb10">
 							<div v-if="everyForms[index].SampleTwoVal.sampleStrName" class="strVal">
 								组织 ：
 								<el-tooltip  effect="dark" :content="everyForms[index].SampleTwoVal.sampleStrName"
@@ -69,7 +70,7 @@
 									</div>
 								</el-tooltip>
 							</div>
-							<div v-if="everyForms[index].SampleTwoVal.sexName">
+							<div v-if="everyForms[index].SampleTwoVal.sexName" class="sampleTextStyle">
 								性别 ： {{everyForms[index].SampleTwoVal.sexName}}
 							</div>
 
@@ -104,7 +105,7 @@
 							T检验报告--{{nowDate}}
 						</el-button>
 						<div>
-							<el-button size="default" type="primary" link @click="download">
+							<el-button size="default" type="primary" link @click="downloadReport">
 								下载
 							</el-button>
 							<el-button size="default" type="primary" link @click="preview">
@@ -114,9 +115,8 @@
 					</div>
 				</div>
 			</div>
-			
-			<div class="reportBtn">
-				<el-button type="primary" v-if="active==1" style="margin-top: 50px;" @click="produceReport">生成分析报告
+			<div class="btnBox">
+				<el-button type="primary" v-if="active==1"  @click="produceReport">生成分析报告
 				</el-button>
 			</div>
 		</div>
@@ -190,8 +190,26 @@
 			sampleVal
 		},
 		methods: {
-			download() {
-				console.log("下载");
+			downloadReport() {
+				debugger
+				let d = new Date();
+				let str = "";
+				str += d.getFullYear() + "-"; //获取当前年份
+				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+				str += d.getDate() + " ";
+
+				let data = {}
+				data.orgId = getStorage('orgId')
+				data.tenantName = getTenantName()
+				data.id = this.reportId
+
+				this.download(
+					"testtask/dataCheck/exportInspect", {
+						...data
+					}, `${this.formVal.inspectName} ${str}.docx`
+				).then(res => {
+					console.log(res, "res");
+				})
 			},
 			preview() {
 				this.$router.push({
@@ -254,10 +272,9 @@
 					arr.inspectSampleList = dataArr
 					data.inspectGroupList.push(arr)
 				})
-				
 				this.$refs['formVal'].validate((valid) => {
 					if (valid) {
-						for(let i=0;i<=this.everyForms.length;i++){
+						for(let i=0;i<this.everyForms.length;i++){
 							if (!this.everyForms[i].SampleOneVal.sampleStrId || !this.everyForms[i].SampleTwoVal.sampleStrId) {
 								this.$message.error('请完善检验分析数据!');
 								return false
@@ -274,7 +291,6 @@
 					}
 				})
 
-				console.log(data, this.everyForms, "？？");
 
 			},
 			next() {
@@ -309,9 +325,14 @@
 </script>
 
 <style scoped>
+	.sampleTextStyle{
+		color: #333;
+		font-size: 14px;
+	}
 	.strVal{
 		display: flex;
-		color: #666666;
+		color: #333;
+		font-size: 14px;
 	}
 	.strName {
 		width: 200px;

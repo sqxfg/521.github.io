@@ -83,36 +83,14 @@
         @pagination="getList"
       />
     </div>
-    <el-dialog v-model="openVs" :title="title" width="700">
-      <el-form
-        ref="ruleFormRef"
-        style="max-width: 600px"
-        :model="data.ruleForm"
-        :rules="data.rules"
-        label-width="auto"
-        class="demo-ruleForm"
-        :size="formSize"
-        status-icon
-      >
-        <el-form-item label="诉求：" prop="appeal">
-          <el-input v-model="data.ruleForm.appeal" type="textarea" />
-        </el-form-item>
-        <el-form-item label="联系人：" prop="contactPerson">
-          <el-input v-model="data.ruleForm.contactPerson" />
-        </el-form-item>
-        <el-form-item label="联系方式：" prop="contactPhone">
-          <el-input v-model="data.ruleForm.contactPhone" />
-        </el-form-item>
-        <el-form-item>
-          <div class="dialog-footer">
-            <el-button type="primary" @click="submitForm('ruleFormRef')">
-              确定
-            </el-button>
-            <el-button @click="canscels('ruleFormRef')">取消</el-button>
-          </div>
-        </el-form-item>
-      </el-form>
-    </el-dialog>
+<cooperateForm
+@setOpen="(msg) =>openVs= msg"
+:title="title"
+:mindOrgId="data.mindOrgId"
+:openVs="openVs"
+:getList="getList"
+
+></cooperateForm>
   </div>
 </template>
 
@@ -120,7 +98,7 @@
 import { getMindOrgList, saveBindingMind } from "@/api/cooperate";
 import backTop from "@/components/backTop/index.vue";
 import { ref } from "vue";
-
+import cooperateForm from './components/cooperateForm';
 const router = useRouter();
 const { proxy } = getCurrentInstance();
 const roleList = ref([]);
@@ -137,27 +115,15 @@ import { validateTelNum } from "@/utils/reg.js";
 /** 数据范围选项*/
 
 const data = reactive({
+  mindOrgId:'',
   form: {},
   queryParams: {
     pageNum: 1,
     pageSize: 10,
     mindOrgName: undefined,
   },
-  ruleForm: {
-    appeal: "",
-    contactPerson: "",
-    contactPhone: "",
-  },
-  rules: {
-    appeal: [{ required: true, message: "诉求不能为空", trigger: "blur" }],
-    contactPerson: [
-      { required: true, message: "联系人不能为空", trigger: "blur" },
-    ],
-    contactPhone: [
-      { required: true, message: "联系方式不能为空", trigger: "blur" },
-      { pattern: /^1[3456789]\d{9}$/, message: "请输入正确的手机号" },
-    ],
-  },
+
+
 });
 
 const { queryParams, form, rules } = toRefs(data);
@@ -214,40 +180,36 @@ function handleCommand(command, row) {
 function handleAuthUser(row) {
   router.push("/system/role-auth/user/" + row.roleId);
 }
-const canscels = (formEl) => {
-  openVs.value = false;
-  getList();
-  if (!formEl) return;
-  formEl.resetFields();
-};
-/** 修改角色 */
+
+
 function handleUpdate(row) {
-  data.ruleForm.mindOrgId = row.mindOrgId;
+  data.mindOrgId = row.mindOrgId;
   openVs.value = true;
   title.value = "提交合作需求";
 }
 
-/** 提交按钮 */
-function submitForm(roleRef) {
-  proxy.$refs[roleRef].validate((valid) => {
-    if (valid) {
-      saveBindingMind(data.ruleForm).then((res) => {
-        if (res.data) {
-          canscels();
 
-          proxy.$modal.msgSuccess("操作成功");
-        } else {
-          proxy.$modal.msgError(res.message);
-        }
-      });
-    }
-  });
-}
 
 getList();
 </script>
 
 <style scoped>
+
+	._btns {
+		position: absolute;
+		right: 5%;
+		bottom: 2%;
+		text-align: right;
+		.cancel{
+			background: #fff !important;
+			border: 1px solid #C0C5CB !important;
+		}
+button{
+	width: 80px;
+	height: 38px;
+
+}
+	}
 .tipOne {
   font-size: 16px;
 }
