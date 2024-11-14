@@ -16,9 +16,9 @@
 			<el-col :span="1.5">
 				<el-button type="primary" plain @click="handleAdd">添加量表</el-button>
 			</el-col>
-			<el-col :span="1.5">
+			<!-- <el-col :span="1.5">
 				<el-button type="danger" plain @click="handleDelete" v-hasPermi="['system:scale:remove']">删除</el-button>
-			</el-col>
+			</el-col> -->
 			<!-- <el-col :span="1.5">
 				<el-button type="warning" plain  @click="handleExport"
 					v-hasPermi="['system:scale:export']">导出</el-button>
@@ -27,10 +27,10 @@
 				<el-button type="warning" plain @click="handleImport"
 					v-hasPermi="['system:scale:export']">导入量表</el-button>
 			</el-col>
-			<el-col :span="1.5">
+			<!-- <el-col :span="1.5">
 				<el-button type="danger" plain @click="handleRefresh"
 					v-hasPermi="['system:scale:refresh']">刷新缓存</el-button>
-			</el-col>
+			</el-col> -->
 		</el-row>
 		<el-row>
 			<el-table v-loading="loading" :data="scaleList" @selection-change="handleSelectionChange"
@@ -63,38 +63,23 @@
 				<el-table-column label="量表总分" align="center" prop="scorenum" />
 				<el-table-column label="操作" width="250" align="center" class-name="small-padding fixed-width">
 					<template #default="scope">
-						<el-button type='primary' link @click="handleLook(scope.row)">查看</el-button>
-						<!-- <router-link :to="'/system/scale/index/' + scope.row.id" class="link-type">
-						   <el-button  type='primary' link
-						   	>查看</el-button>
-						</router-link> -->
-						<el-button type='primary' link @click="handleUpdate(scope.row)">修改</el-button>
-
-						<el-button type='primary' class="custom-btn-more" link>
-							<el-popover effect="light" trigger="click" placement="left" width="90px"
-								popper-style="text-align:center;min-width:90px;">
-								<template #default>
-									<div class="custom-btn-more-div">
-										<el-button type='primary' link v-if="scope.row.status=='1'"
-											@click="handleStatus(scope.row)">撤回</el-button>
-										<el-button type='primary' link v-else
-											@click="handleStatus(scope.row)">发布</el-button>
-									</div>
-
-									<div class="custom-btn-more-div">
-										<el-button type='primary' link @click="handleDelete(scope.row)">删除</el-button>
-									</div>
-								</template>
-								<template #reference>
-									<div>
-										<span>•</span>
-										<span>•</span>
-										<span>•</span>
-									</div>
-								</template>
-							</el-popover>
-
-						</el-button>
+						<el-button type='primary' size="small" link @click="handleLook(scope.row)">查看</el-button>
+						
+						<el-button type='primary' size="small" link @click="handleUpdate(scope.row)">修改</el-button>
+						<el-dropdown size="small">
+							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
+							<template #dropdown>
+								<el-dropdown-menu>
+									<el-dropdown-item v-if="scope.row.status=='1'" @click="handleStatus(scope.row)">撤回</el-dropdown-item>
+									<el-dropdown-item v-else @click="handleStatus(scope.row)">发布
+									</el-dropdown-item>
+									<el-dropdown-item 
+										 @click="handleDelete(scope.row)">删除
+									</el-dropdown-item>
+								</el-dropdown-menu>
+							</template>
+						</el-dropdown>
+						
 					</template>
 				</el-table-column>
 			</el-table>
@@ -103,67 +88,68 @@
 		<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 			v-model:limit="queryParams.pageSize" @pagination="getList" />
 		<!-- 添加或修改心理量表管理对话框 -->
-		<el-drawer :title="title" v-model="open" size="600px" modal-class="custom-drawer-modal">
-			<el-form ref="form" class="addScaleForm" :model="form" :rules="addformRules" label-width="140px">
-				<el-form-item label="量表名称" required prop="name">
-					<el-input v-model="form.name" placeholder="请输入量表名称" />
+		<el-drawer :title="title" v-model="open" class="el-drawer-pr" size="25%" modal-class="custom-drawer-modal">
+			<div class="el-drawer-line"></div>
+			<el-form ref="form" class="el-form-height" :model="form" :rules="addformRules" label-width="155px">
+				<el-form-item label="量表名称 :" required prop="name">
+					<el-input v-model="form.name" placeholder="请输入量表名称"  class="el-drawer-input-width" />
 				</el-form-item>
-				<el-form-item label="量表标签" prop="labelId" required>
-					<el-select multiple v-model="form.labelId" class="m-2" placeholder="请选择量表标签">
+				<el-form-item label="量表标签 :" prop="labelId" required>
+					<el-select multiple v-model="form.labelId"  placeholder="请选择量表标签"  class=" m-2 el-drawer-input-width">
 						<el-option v-for="item in labelList" :key="item.id" :label="item.name" :value="item.id" />
 					</el-select>
 				</el-form-item>
-				<el-form-item label="量表介绍" prop="instruction" required>
-					<el-input v-model="form.instruction" type="textarea" placeholder="请输入内容" />
+				<el-form-item label="量表介绍 :" prop="instruction" required>
+					<el-input v-model="form.instruction" type="textarea" placeholder="请输入内容"   class="el-drawer-input-width"/>
 				</el-form-item>
-				<el-form-item label="量表指导语" prop="introduce" required>
-					<el-input v-model="form.introduce" type="textarea" placeholder="请输入内容" />
+				<el-form-item label="量表指导语 :" prop="introduce" required>
+					<el-input v-model="form.introduce" type="textarea" placeholder="请输入内容"   class="el-drawer-input-width"/>
 				</el-form-item>
-				<el-form-item label="阅读须知" prop="readingnotes" required>
-					<el-input v-model="form.readingnotes" type="textarea" placeholder="请输入内容" />
+				<el-form-item label="阅读须知 :" prop="readingnotes" required>
+					<el-input v-model="form.readingnotes" type="textarea" placeholder="请输入内容"   class="el-drawer-input-width"/>
 				</el-form-item>
-				<el-form-item label="量表说明" prop="scaleexplain" required>
-					<el-input v-model="form.scaleexplain" type="textarea" placeholder="请输入是否删除" />
+				<el-form-item label="量表说明 :" prop="scaleexplain" required>
+					<el-input v-model="form.scaleexplain" type="textarea" placeholder="请输入是否删除"  class="el-drawer-input-width"/>
 				</el-form-item>
-				<el-form-item label="量表适合最小年龄" prop="minage" required>
-					<el-input v-model="form.minage" type="number" placeholder="请输入量表适合最小年龄" />
+				<el-form-item label="量表适合最小年龄 :" prop="minage" required>
+					<el-input v-model="form.minage" type="number" placeholder="请输入量表适合最小年龄"  class="el-drawer-input-width"/>
 				</el-form-item>
-				<el-form-item label="量表适合最大年龄" prop="maxage" required>
-					<el-input v-model="form.maxage" type="number" placeholder="请输入量表适合最大年龄" />
+				<el-form-item label="量表适合最大年龄 :" prop="maxage" required>
+					<el-input v-model="form.maxage" type="number" placeholder="请输入量表适合最大年龄" class="el-drawer-input-width" />
 				</el-form-item>
-				<el-form-item label="量表字典" prop="typevalue">
-					<el-input v-model="form.typevalue" placeholder="请输入量表字典" />
+				<el-form-item label="量表字典 :" prop="typevalue">
+					<el-input v-model="form.typevalue" placeholder="请输入量表字典"  class="el-drawer-input-width"/>
 				</el-form-item>
-				<el-form-item label="量表总分设置" prop="scorenum" required>
-					<el-input v-model="form.scorenum" placeholder="请输入量表字典" />
+				<el-form-item label="量表总分设置 :" prop="scorenum" required>
+					<el-input v-model="form.scorenum" placeholder="请输入量表字典"  class="el-drawer-input-width"/>
 				</el-form-item>
-				<el-form-item label="量表类型" prop="scaletype" >
-					<el-select v-model="form.scaletype" class="m-2" placeholder="请选择量表类型">
+				<el-form-item label="量表类型 :" prop="scaletype" >
+					<el-select v-model="form.scaletype" placeholder="请选择量表类型" class=" m-2 el-drawer-input-width">
 						<el-option label="总分量表" value="0" />
 						<el-option label="平均分量表" value="1" />
 					</el-select>
 				</el-form-item>
-				<el-form-item label="是否为预警量表" prop="iswarning" required>
+				<el-form-item label="是否为预警量表 :" prop="iswarning" required>
 					<el-radio-group v-model="form.iswarning" class="ml-4">
-						<el-radio label="0" size="large">是</el-radio>
-						<el-radio label="1" size="large">否</el-radio>
+						<el-radio-button label="0" size="large">是</el-radio-button>
+						<el-radio-button label="1" size="large">否</el-radio-button>
 					</el-radio-group>
 				</el-form-item>
-				<el-form-item label="是否为总分类型量表" prop="istotalscore" required>
+				<el-form-item label="是否为总分类型量表 :" prop="istotalscore" required>
 					<el-radio-group v-model="form.istotalscore" class="ml-4">
-						<el-radio label="0" size="large">是</el-radio>
-						<el-radio label="1" size="large">否</el-radio>
+						<el-radio-button label="0" size="large">是</el-radio-button>
+						<el-radio-button label="1" size="large">否</el-radio-button>
 					</el-radio-group>
 				</el-form-item>
-				<el-form-item label="是否为效度量表" prop="isvalid" required>
+				<el-form-item label="是否为效度量表 :" prop="isvalid" required>
 					<!-- <el-input v-model="form.isvalid" placeholder="请输入0:有效度1：没有效度" /> -->
 					<el-radio-group v-model="form.isvalid" class="ml-4">
-						<el-radio label="0" size="large">是</el-radio>
-						<el-radio label="1" size="large">否</el-radio>
+						<el-radio-button label="0" size="large">是</el-radio-button>
+						<el-radio-button label="1" size="large">否</el-radio-button>
 					</el-radio-group>
 				</el-form-item>
 			</el-form>
-			<div slot="footer" class="dialog-footer custom-drawer-footer">
+			<div slot="footer" class="el-drawer-btns">
 				<el-button type="primary" @click="submitForm">确 定</el-button>
 				<el-button @click="cancel">取 消</el-button>
 			</div>
@@ -492,13 +478,10 @@
 	};
 </script>
 <style lang="scss">
-	.addScaleForm {
-
-		.el-input,
-		.el-textarea {
-			width: 350px;
-		}
+	.ellipsis {
+		margin: 3px 0 0 12px;
 	}
+
 
 	.instructionDiv {
 		width: 200px;
