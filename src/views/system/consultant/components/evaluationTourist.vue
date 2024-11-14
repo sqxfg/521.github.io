@@ -74,7 +74,7 @@
         />
         <el-table-column prop="taskStatus" label="报告状态">
           <template #default="scope">
-            <div v-if="scope.row.taskStatus !== '2'">未完成</div>
+            <div v-if="scope.row.status !== '1'">未完成</div>
             <div v-else>已完成</div>
           </template>
         </el-table-column>
