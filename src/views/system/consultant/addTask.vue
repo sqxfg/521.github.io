@@ -1,5 +1,6 @@
 <template>
-	<div class="app-container">
+	<div class="app-containers">
+		<backTop backTitle='创建测评'></backTop>
 		<el-form label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules"
 			style="margin-top: 50px;">
 			<el-form-item prop="taskGroup" label="测评群体 : ">
@@ -47,9 +48,13 @@
 
 		</el-form>
 		<div class="_btns">
-			<el-button type="primary" @click="cancel()" class=" cancel">取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')" class="">保存</el-button>
-		</div>
+        <el-button type="primary"  @click="cancel() "  class="cancel" >取消</el-button
+        >
+        <el-button type="primary" @click="submitForm('formVal')"
+          >保存</el-button
+        >
+      </div>
+
 		<selectVisitor :selectVisitor="selectVisitor" ref="selectVisitor" :visitorIds="formVal.visitorIds"></selectVisitor>
 		<customTemplate :showTemplate="showTemplate"></customTemplate>
 	</div>
@@ -244,10 +249,13 @@
 </script>
 
 <style scoped>
-	.app-container {
-		background: #fff;
-	}
+.app-containers {
+  width: 100vw;
+  height: 91vh;
+  overflow-y: auto;
 
+  background-color: #fff;
+  }
 	._personList {
 		width: 300px;
 		overflow: hidden;
@@ -256,12 +264,18 @@
 	}
 
 	._btns {
-		display: flex;
-		position: absolute;
-		bottom: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
-	}
+  position: relative;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  box-shadow: 0px -5px 5px 0px rgba(0, 0, 0, 0.1);
+
+}
 
 	._input {
 		width: 250px;
