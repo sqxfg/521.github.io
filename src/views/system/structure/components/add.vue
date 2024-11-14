@@ -132,17 +132,17 @@
           负责人不存在的话，请在子管理员页面添加。
         </div>
       </el-form-item>
-      <div class="lable-title">输入您要添加的组织 :</div>
-      <el-form-item v-if="type == 4" prop="batchstrName">
+      <div class="lable-title" v-if="type == 4">输入您要添加的组织 :</div>
+      <el-form-item v-if="type == 4" prop="strName">
         <el-input
           type="textarea"
           :rows="6"
-          v-model="formVal.batchstrName"
+          v-model="formVal.strName"
           placeholder="输入您要添加的组织,用【Enter】键换行隔开"
           clearable
         />
       </el-form-item>
-      <div class="text-right">
+      <div class="text-right" v-if="type == 4">
         批量添加组织时请用【Enter】键换行隔开，否则无法正确添加！
       </div>
       <el-form-item
@@ -201,6 +201,7 @@ import {
   editStructureType,
   delectStructureType,
   getStructure,
+  addStructureBatch,
 } from "@/api/system/structure";
 
 import {
@@ -210,6 +211,7 @@ import {
   validateOrganization,
 } from "@/utils/reg.js";
 import { getListUser } from "@/api/system/orgUser";
+// import { el } from "element-plus/lib/locale/index.js";
 export default {
   data() {
     return {
@@ -263,13 +265,13 @@ export default {
             trigger: "blur",
           },
         ],
-        batchstrName: [
-          {
-            required: true,
-            message: "请输入您要添加的组织",
-            trigger: "blur",
-          },
-        ],
+        // strNames: [
+        //   {
+        //     required: true,
+        //     message: "请输入您要添加的组织",
+        //     trigger: "blur",
+        //   },
+        // ],
       },
     };
   },
@@ -386,12 +388,26 @@ export default {
           } else {
             this.formVal.superiorsId = this.formVal.SuperiorsId;
           }
+          console.log(this.formVal, this.type, "type");
           if (this.type == 0 || this.type == 2) {
             this.formVal.level = parseInt(parseInt(this.formVal.level) + 1);
             structure(this.formVal).then((res) => {
               if (res.code == "200") {
                 this.$message({
                   message: "添加成功",
+                  type: "success",
+                });
+                this.$parent.rightDrawer = false;
+                this.$parent.getList();
+              }
+            });
+          } else if (this.type == "4") {
+            // let strNames = this.formVal.strName.split("\n");
+            this.formVal.level = parseInt(parseInt(this.formVal.level) + 1);
+            addStructureBatch(this.formVal).then((res) => {
+              if (res.code == "200") {
+                this.$message({
+                  message: "批量添加成功",
                   type: "success",
                 });
                 this.$parent.rightDrawer = false;

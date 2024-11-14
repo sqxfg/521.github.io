@@ -134,7 +134,7 @@ export default {
         // 上传的地址
         url:
           import.meta.env.VITE_APP_BASE_API +
-          "/system/orgVisitor/importData/" +
+          "/system/structure/importData/" +
           getStorage("orgId"),
       },
       downLoadUrl: "system/orgVisitor/importTemplate", //模板下载地址
@@ -186,7 +186,7 @@ export default {
           this.progress = (event.loaded / event.total) * 100;
           this.uploadData.isUploading = true;
           this.$message({
-            message: `人员数据导入完成`,
+            message: `组织数据导入完成`,
             type: "success",
           });
         }, 3000);
@@ -214,7 +214,7 @@ export default {
     },
     downLoadFun() {
       window.open(
-        "https://dtxl.oss-cn-qingdao.aliyuncs.com/templates/%E4%BA%BA%E5%91%98%E5%AF%BC%E5%85%A5%E7%94%A8%E6%96%87%E4%BB%B6%E6%A8%A1%E7%89%88.xlsx",
+        "https://dtxl.oss-cn-qingdao.aliyuncs.com/templates/%E5%AF%BC%E5%85%A5%E7%BB%84%E7%BB%87%E7%94%A8%E6%96%87%E4%BB%B6%E6%A8%A1%E7%89%88.xlsx",
         "_self"
       );
     },

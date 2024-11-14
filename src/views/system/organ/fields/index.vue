@@ -261,16 +261,16 @@
           </el-form-item>
         </div>
         <el-form-item label="是否必填:" label-width="90" prop="add_required">
-          <el-radio-group v-model="required" class="ml-4">
+          <!-- <el-radio-group v-model="required" class="ml-4">
             <el-radio-button label="0">是</el-radio-button>
             <el-radio-button label="1">否</el-radio-button>
-          </el-radio-group>
-          <!-- <el-switch
+          </el-radio-group> -->
+          <el-switch
             v-model="required"
             @change="switchChange"
             active-text="是"
             inactive-text="否"
-          /> -->
+          />
         </el-form-item>
       </el-form>
       <div slot="footer" class="el-drawer-btns">

@@ -1,115 +1,118 @@
 <template>
   <div class="app-container">
-    <div class="top">
-      <div class="span"></div>
-      <div class="title">信息详情</div>
-    </div>
-    <div class="flex-box">
-      <div class="flex-item">
-        <span>单位名称：</span>
-        <span>{{ formVal.orgName }}</span>
+    <backTop backTitle="查看"></backTop>
+    <div style="padding: 15px">
+      <div class="top">
+        <div class="span"></div>
+        <div class="title">信息详情</div>
       </div>
-      <div class="flex-item">
-        <span>单位账号：</span>
-        <span>{{ formVal.userName }}</span>
+      <div class="flex-box">
+        <div class="flex-item">
+          <span>单位名称：</span>
+          <span>{{ formVal.orgName }}</span>
+        </div>
+        <div class="flex-item">
+          <span>单位账号：</span>
+          <span>{{ formVal.userName }}</span>
+        </div>
+        <div class="flex-item">
+          <span>联系人姓名：</span>
+          <span>{{ formVal.nickName }}</span>
+        </div>
+        <div class="flex-item">
+          <span>设备名称：</span>
+          <span>{{ formVal.softwareBrandLabel }}</span>
+        </div>
+        <div class="flex-item">
+          <span>设备数量：</span>
+          <span>{{ formVal.equNum }}</span>
+        </div>
+        <div class="flex-item">
+          <span>单位关系：</span>
+          <span>{{ formVal.orgType }}</span>
+        </div>
+        <div class="flex-item">
+          <span>总时长：</span>
+          <span>{{ formVal.totalTime }}</span>
+        </div>
+        <div class="flex-item">
+          <span>使用分钟数：</span>
+          <span>{{ formVal.usedTime }}</span>
+        </div>
+        <div class="flex-item">
+          <span>剩余分钟数：</span>
+          <span>{{ formVal.balanceTime }}</span>
+        </div>
       </div>
-      <div class="flex-item">
-        <span>联系人姓名：</span>
-        <span>{{ formVal.nickName }}</span>
-      </div>
-      <div class="flex-item">
-        <span>设备名称：</span>
-        <span>{{ formVal.softwareBrandLabel }}</span>
-      </div>
-      <div class="flex-item">
-        <span>设备数量：</span>
-        <span>{{ formVal.equNum }}</span>
-      </div>
-      <div class="flex-item">
-        <span>单位关系：</span>
-        <span>{{ formVal.orgType }}</span>
-      </div>
-      <div class="flex-item">
-        <span>总时长：</span>
-        <span>{{ formVal.totalTime }}</span>
-      </div>
-      <div class="flex-item">
-        <span>使用分钟数：</span>
-        <span>{{ formVal.usedTime }}</span>
-      </div>
-      <div class="flex-item">
-        <span>剩余分钟数：</span>
-        <span>{{ formVal.balanceTime }}</span>
-      </div>
-    </div>
-    <el-form
-      style="margin-top: 40px"
-      :model="queryParams"
-      ref="queryForm"
-      :inline="true"
-      v-show="showSearch"
-      label-width="68px"
-    >
-      <el-form-item label="" prop="nickCode">
-        <el-input
-          v-model="queryParams.nickCode"
-          placeholder="请输入设备昵称/机器标识"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item prop="pickerVal">
-        <el-date-picker
-          @change="pickerChange"
-          v-model="pickerVal"
-          type="daterange"
-          value-format="YYYY-MM-DD"
-          start-placeholder="开始时间"
-          end-placeholder="结束时间"
-        />
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery"
-          >查询</el-button
-        >
-        <el-button icon="Refresh" @click="resetQuery">重置</el-button>
-      </el-form-item>
-      <el-form-item style="float: right">
-        <el-button
-          type="warning"
-          plain
-          icon="Download"
-          @click="handleExport"
-          v-hasPermi="['monitor:job:export']"
-          >数据导出</el-button
-        >
-      </el-form-item>
-    </el-form>
+      <el-form
+        style="margin-top: 40px"
+        :model="queryParams"
+        ref="queryForm"
+        :inline="true"
+        v-show="showSearch"
+        label-width="68px"
+      >
+        <el-form-item label="" prop="nickCode">
+          <el-input
+            v-model="queryParams.nickCode"
+            placeholder="请输入设备昵称/机器标识"
+            clearable
+            @keyup.enter.native="handleQuery"
+          />
+        </el-form-item>
+        <el-form-item prop="pickerVal">
+          <el-date-picker
+            @change="pickerChange"
+            v-model="pickerVal"
+            type="daterange"
+            value-format="YYYY-MM-DD"
+            start-placeholder="开始时间"
+            end-placeholder="结束时间"
+          />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" icon="Search" @click="handleQuery"
+            >查询</el-button
+          >
+          <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+        </el-form-item>
+        <el-form-item style="float: right">
+          <el-button
+            type="warning"
+            plain
+            icon="Download"
+            @click="handleExport"
+            v-hasPermi="['monitor:job:export']"
+            >数据导出</el-button
+          >
+        </el-form-item>
+      </el-form>
 
-    <el-table
-      v-loading="loading"
-      :data="callRecordList"
-      @selection-change="handleSelectionChange"
-    >
-      <el-table-column type="selection" width="55" align="center" />
-      <el-table-column type="index" width="50" align="center" label="序号" />
-      <el-table-column label="设备昵称" align="center" prop="equipmentName" />
-      <el-table-column label="机器标识" align="center" prop="equipmentCode" />
-      <el-table-column label="通话开始时间" align="center" prop="startTime" />
-      <el-table-column label="通话结束时间" align="center" prop="endTime" />
-      <el-table-column label="通话时长" align="center" prop="callDuration" />
-      <el-table-column label="接听人" align="center" prop="answerPerson" />
-      <el-table-column label="拨打人" align="center" prop="callPerson" />
-      <!-- <el-table-column label="通话文件" align="center" prop="fileUrl " /> -->
-    </el-table>
+      <el-table
+        v-loading="loading"
+        :data="callRecordList"
+        @selection-change="handleSelectionChange"
+      >
+        <el-table-column type="selection" width="55" align="center" />
+        <el-table-column type="index" width="50" align="center" label="序号" />
+        <el-table-column label="设备昵称" align="center" prop="equipmentName" />
+        <el-table-column label="机器标识" align="center" prop="equipmentCode" />
+        <el-table-column label="通话开始时间" align="center" prop="startTime" />
+        <el-table-column label="通话结束时间" align="center" prop="endTime" />
+        <el-table-column label="通话时长" align="center" prop="callDuration" />
+        <el-table-column label="接听人" align="center" prop="answerPerson" />
+        <el-table-column label="拨打人" align="center" prop="callPerson" />
+        <!-- <el-table-column label="通话文件" align="center" prop="fileUrl " /> -->
+      </el-table>
 
-    <pagination
-      v-show="total > 0"
-      :total="total"
-      v-model:page.sync="queryParams.pageNum"
-      v-model:limit.sync="queryParams.pageSize"
-      @pagination="getList"
-    />
+      <pagination
+        v-show="total > 0"
+        :total="total"
+        v-model:page.sync="queryParams.pageNum"
+        v-model:limit.sync="queryParams.pageSize"
+        @pagination="getList"
+      />
+    </div>
   </div>
 </template>
 
@@ -222,6 +225,9 @@ export default {
 };
 </script>
 <style scoped>
+.app-container {
+  padding: 0;
+}
 .top {
   display: flex;
   align-items: center;

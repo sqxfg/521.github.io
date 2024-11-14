@@ -59,7 +59,12 @@
         >
       </el-col>
       <el-col :span="1.5">
-        <el-button class=" " type="warning" plain @click="add('', '4')"
+        <el-button
+          class=" "
+          v-hasPermi="['system:structure:batchAdd']"
+          type="warning"
+          plain
+          @click="add('', '4')"
           >批量添加组织</el-button
         >
       </el-col>

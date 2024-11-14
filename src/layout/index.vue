@@ -108,24 +108,25 @@ function setDirver() {
   // 引导开启
   showTips();
 }
-// onMounted(async () => {
-//   useUserStore()
-//     .getInfo()
-//     .then((res) => {
-//       let guideFlag = res.user.guideFlag;
-//       if (guideFlag == 1) {
-//         // showTips();
-//       } else {
-//         showTips();
-//       }
-//     });
-// });
+onMounted(async () => {
+  useUserStore()
+    .getInfo()
+    .then((res) => {
+      let guideFlag = res.user.guideFlag;
+      let roleId = res.user.roleId;
+      if (guideFlag == 0 && roleId == "118") {
+        showTips();
+      } else {
+        // showTips();
+      }
+    });
+});
 function showTips() {
   const steps = [
     {
       element: ".hamburger-container", // 提示框出现的位置
       popover: {
-        title: "第一步",
+        title: "第一步 (1/11)",
         description: "点击导航可快速查找系统中所有的菜单。快来操作一下吧~",
         position: "left",
         onNextClick: async () => {
@@ -140,7 +141,7 @@ function showTips() {
     {
       element: "#组织权限",
       popover: {
-        title: "第二步",
+        title: "第二步 (2/11)",
         side: "left",
         description:
           "在组织权限模块可维护您单位的组织结构以及单位管理员等信息~",
@@ -155,7 +156,7 @@ function showTips() {
     {
       element: "#人员名册",
       popover: {
-        title: "第三步",
+        title: "第三步 (3/11)",
         side: "right",
         description:
           "维护好组织权限后可在此模块维护你单位的人员数据、也可查看对应的人员档案及人员设置~",
@@ -169,7 +170,7 @@ function showTips() {
     {
       element: "#创建测评",
       popover: {
-        title: "第四步",
+        title: "第四步 (4/11)",
         description:
           "在这里可对您单位所有的人员发起测评及查看测评任务/报告；预警数据的处理和心理工作的记录均在此模块中进行~",
         side: "right",
@@ -181,7 +182,7 @@ function showTips() {
     {
       element: "#资源管理",
       popover: {
-        title: "第五步",
+        title: "第五步 (5/11)",
         description:
           "资源管理模块包含了学生/员工所有的心理科普以及心理训练等内容的配置~",
         side: "right",
@@ -193,7 +194,7 @@ function showTips() {
     {
       element: "#预约管理",
       popover: {
-        title: "第六步",
+        title: "第六步 (6/11)",
         description:
           "心理咨询师和功能室预约都需要在这里提前配置呦，预约详情、排班、设置等操作均在此模块完成~",
         side: "right",
@@ -205,7 +206,7 @@ function showTips() {
     {
       element: "#数据统计",
       popover: {
-        title: "第七步",
+        title: "第七步 (7/11)",
         description:
           "此模块包含大量的数据统计，包含人员、测评、预警、科普、预约等多个模块的数据统计及分析~",
         side: "right",
@@ -217,7 +218,7 @@ function showTips() {
     {
       element: "#物联数据",
       popover: {
-        title: "第八步",
+        title: "第八步 (8/11)",
         description:
           "拓展区域内以物联设备为主，若您未采购设备可联系销售人员进行心理设备的采购，若已采购可进行配置设备的具体信息~",
         side: "right",
@@ -230,7 +231,7 @@ function showTips() {
     {
       element: "#bigScreen",
       popover: {
-        title: "第九步",
+        title: "第九步 (9/11)",
         description:
           "点击可展示本单位/下属单位的大屏数据，稍后可进行点击尝试一下~",
         side: "right",
@@ -242,7 +243,7 @@ function showTips() {
     {
       element: "#orgModel",
       popover: {
-        title: "第十步",
+        title: "第十步 (10/11)",
         description: "点击单位名称可对单位信息以及全局的配置信息进行设置~",
         side: "right",
         onNextClick: async () => {
@@ -253,7 +254,7 @@ function showTips() {
     {
       element: "#avatar",
       popover: {
-        title: "第十一步",
+        title: "第十一步 (11/11)",
         description: "点击个人头像可进行个人账号信息进行设置~",
         side: "right",
         onNextClick: async () => {
@@ -272,18 +273,18 @@ function showTips() {
     showProgress: false, // 是否显示步骤进度
     steps: steps, // 步骤列表
     allowClose: true, // 是否点击蒙层进行关闭
-    // onDestroyStarted: () => {
-    //   console.log("onDestroyStarted");
-    //   let data = {
-    //     userId: getStorage("userId"),
-    //     guideFlag: 1,
-    //   };
-    //   guideParams(data).then((res) => {
-    //     if (res.code === 200) {
-    //       driverObj.destroy();
-    //     }
-    //   });
-    // },
+    onDestroyStarted: () => {
+      console.log("onDestroyStarted");
+      let data = {
+        orgId: getStorage("orgId"),
+        guideFlag: 1,
+      };
+      guideParams(data).then((res) => {
+        if (res.code === 200) {
+          driverObj.destroy();
+        }
+      });
+    },
   });
 
   driverObj.drive();
@@ -298,7 +299,6 @@ onUnmounted(() => {
 <style lang="scss" scoped>
 @import "@/assets/styles/mixin.scss";
 @import "@/assets/styles/variables.module.scss";
-
 .app-wrapper {
   @include clearfix;
   position: relative;

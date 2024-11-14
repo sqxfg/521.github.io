@@ -16,8 +16,11 @@
             placeholder="请输入单位名称"
           />
         </el-form-item>
-        <el-form-item prop="orgNature" label="客户归属 : ">
-          <el-select placeholder="请选择客户归属" v-model="formVal.khgs">
+        <el-form-item prop="customer_attribution" label="客户归属 : ">
+          <el-select
+            placeholder="请选择客户归属"
+            v-model="formVal.customer_attribution"
+          >
             <el-option label="道图心理" value="0" />
             <el-option label="心悦灵" value="1" />
           </el-select>
@@ -550,6 +553,14 @@ export default {
             validator: validateContracrDate,
             trigger: "change",
             regName: "合同期限",
+          },
+        ],
+        customer_attribution: [
+          {
+            required: true,
+            message: "请选择客户归属",
+            trigger: "blur",
+            regName: "客户归属",
           },
         ],
       },
