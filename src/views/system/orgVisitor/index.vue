@@ -158,7 +158,7 @@
 		getStorage
 	} from "@/utils/auth";
 	import {
-		getOrgVisitorPlus,
+		getOrgVisitor,
 		getPersonneTypeList
 	} from "@/api/system/orgVisitor";
 	import {
@@ -499,7 +499,7 @@
 				} else {
 					this.queryParams.strId = ""
 				}
-				getOrgVisitorPlus(
+				getOrgVisitor(
 					this.addDateRange(this.queryParams, this.queryParams.dateRange)
 				).then((res) => {
 					this.tableData = res.rows;

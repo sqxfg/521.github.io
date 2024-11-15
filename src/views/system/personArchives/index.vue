@@ -152,7 +152,7 @@
 		getTemplateList
 	} from "@/api/system/personArchives";
 	import {
-		getOrgVisitorPlus,
+		getOrgVisitor,
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
 	import {
@@ -388,7 +388,7 @@
 				this.queryParams.orgId = getStorage("orgId")
 				this.queryParams.userId = getStorage("userId")
 				this.queryParams.roleId = getStorage("roleId")
-				getOrgVisitorPlus(this.queryParams).then(res => {
+				getOrgVisitor(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
 					setTimeout(() => {

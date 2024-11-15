@@ -1,10 +1,10 @@
 <template>
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
-		size="25%" @open="open()" class="el-drawer-pr" title="添加人员记录">
+		size="25%" @open="open" class="el-drawer-pr" title="添加人员记录">
 		 <div class="el-drawer-line"></div>
 		<el-form label-width="120px" class="el-form-height" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="visId" label="选择人员 : " v-if="type==0">
-				<el-select placeholder="请选择人员" v-model="formVal.visId" filterable class="el-drawer-input-width">
+				<el-select placeholder="请选择人员" v-model="formVal.visId" filterable @input="serchVal" @clear="open" clearable class="el-drawer-input-width">
 					<el-option :label="item.visitorName" :value="item.visitorId" v-for="(item,index) of visitorList"
 						:key="index" />
 				</el-select>
@@ -78,8 +78,12 @@
 	} from "@/api/dictionaryTable";
 	import {
 		getTenantName,
-		getToken
+		getToken,
+		getStorage
 	} from '@/utils/auth'
+	import {
+		getOrgVisitor,
+	} from "@/api/system/orgVisitor";
 	export default {
 		data() {
 			return {
@@ -134,9 +138,10 @@
 
 
 				},
+				visitorList:""
 			}
 		},
-		props: ["rightDrawer", "type", "rowId", "consultingSource", "visitorList"],
+		props: ["rightDrawer", "type", "rowId", "consultingSource", ],
 		methods: {
 			handleRemove(file, fileList) {
 				this.fileList = fileList
@@ -164,11 +169,25 @@
 					return false
 				}
 			},
-			open() {
-				this.visitorList.forEach(item => {
-					item.label = item.visitorName
-					item.value = item.visitorId
+			getList(searchVal){
+				let Data = {
+					pageNum: 1,
+					pageSize: 30,
+					userId: getStorage("userId"),
+					orgId: getStorage("orgId"),
+					roleId: getStorage("roleId"),
+					searchValue:searchVal
+					
+				}
+				getOrgVisitor(Data).then(res => {
+					this.visitorList = res.rows
 				})
+			},
+			open(){
+				this.getList()
+			},
+			serchVal(e) {
+				this.getList(e.target.value)
 			},
 			checkSituation(e) {
 				let index = e.target._value

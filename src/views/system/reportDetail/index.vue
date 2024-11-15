@@ -147,12 +147,10 @@
 						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
 							<div v-if="item.valid=='0'">
 								无效
->>>>>>> main
 							</div>
 							<div v-else>
 								已完成
 							</div>
-<<<<<<< HEAD
 						</template>
 					</el-table-column>
 					<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip>

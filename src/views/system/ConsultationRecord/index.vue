@@ -86,9 +86,7 @@
 	import {
 		getStructureTree,
 	} from "@/api/system/structure";
-	import {
-		getOrgVisitor,
-	} from "@/api/system/orgVisitor";
+	
 
 	export default {
 		data() {
@@ -178,17 +176,7 @@
 				getData("sys_user_sex").then(res => {
 					this.sexList = res.data
 				})
-				let Data = {
-					pageNum: 1,
-					pageSize: 100000,
-					userId: getStorage("userId"),
-					orgId: getStorage("orgId"),
-					roleId: getStorage("roleId")
-				}
-				getOrgVisitor(Data).then(res => {
-					this.visitorList = res.rows
-
-				})
+				
 
 			}
 		},
@@ -228,9 +216,7 @@
 		margin-top: 10px;
 	}
 
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
+	
 
 	.btn_position {
 		position: absolute;
