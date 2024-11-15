@@ -96,3 +96,12 @@ export function getStructureByStrId(strId) {
         method: 'get',
     })
 }
+
+// 获取导入组织错误数据
+export function getImportErrorData(data) {
+    return request({
+        url: '/system/structure/selectTissueErrorDataList',
+        method: 'get',
+        params: data
+    })
+}

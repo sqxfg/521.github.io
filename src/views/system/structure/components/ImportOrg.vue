@@ -36,7 +36,13 @@
           <!-- <el-button size="small" type="primary" link @click="userDetail(scope.row)">下载失败数据
 					</el-button> -->
         </div>
-        <el-table :data="tableData" border stripe ref="TABLE">
+        <el-table
+          :data="tableData"
+          border
+          stripe
+          ref="TABLE"
+          v-if="tableData.length > 0"
+        >
           <el-table-column type="selection" width="55" reserve-selection />
           <el-table-column
             label="序号"
@@ -46,7 +52,11 @@
             show-overflow-tooltip
             width="100"
           />
-          <el-table-column prop="note" label="错误原因" show-overflow-tooltip />
+          <el-table-column
+            prop="errorCause"
+            label="错误原因"
+            show-overflow-tooltip
+          />
           <el-table-column
             prop="strName"
             label="组织名称"
@@ -58,7 +68,7 @@
             show-overflow-tooltip
           />
           <el-table-column
-            prop="SuperiorsId"
+            prop="superiorOrg"
             label="上级组织"
             show-overflow-tooltip
           />
@@ -109,6 +119,7 @@ import {
   setStorage,
   removeStorage,
 } from "@/utils/auth";
+import { getImportErrorData } from "@/api/system/structure";
 import { getData } from "@/api/dictionaryTable";
 export default {
   data() {
@@ -162,7 +173,7 @@ export default {
     });
 
     if (getStorage("visImportData")) {
-      this.tableData = JSON.parse(getStorage("visImportData"));
+      //   this.tableData = JSON.parse(getStorage("visImportData"));
     }
     if (getStorage("visActive")) {
       this.active = getStorage("visActive");
@@ -194,20 +205,43 @@ export default {
     },
     /** 文件上传成功处理 */
     handleFileSuccess(response, file, fileList) {
-      let data = response.data.data;
-      data.forEach((item) => {
-        if (item.createBy) {
-          this.tableData.push(item);
-        }
+      let data = response.data;
+      this.msg = response.msg;
+      if (data) {
+        data.forEach((item) => {
+          if (item.createBy) {
+            this.tableData.push(item);
+          }
+        });
+
+        setTimeout((res) => {
+          this.active = 3;
+          setStorage("visImportData", JSON.stringify(this.tableData));
+          setStorage("visMsg", this.msg);
+          setStorage("visActive", 3);
+          // 保存接口返回的错误数据+active
+        }, 5000);
+      } else {
+        setTimeout((res) => {
+          this.active = 3;
+          this.getErrorData();
+        }, 5000);
+      }
+    },
+    getErrorData() {
+      getImportErrorData().then((res) => {
+        res.data.forEach((item) => {
+          let arry = [];
+
+          if (item.errorCauseList.length > 0) {
+            item.errorCauseList.forEach((item) => {
+              arry.push(item.errorCause);
+            });
+          }
+          item.errorCause = arry.join(",");
+        });
+        this.tableData = res.data;
       });
-      this.msg = response.data.msg;
-      setTimeout((res) => {
-        this.active = 3;
-        setStorage("visImportData", JSON.stringify(this.tableData));
-        setStorage("visMsg", this.msg);
-        setStorage("visActive", 3);
-        // 保存接口返回的错误数据+active
-      }, 5000);
     },
     next() {
       this.active = 2;
