@@ -1,8 +1,10 @@
 <template>
+<<<<<<< HEAD
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" size="25%" :modal="true" @closed="beforeClose"
 		@open="open" title="人员补测" class="el-drawer-pr">
 		<div class="el-drawer-line"></div>
 		<el-form label-width="140px" :model="formVal" ref="formVal" :rules="rules" class="el-form-height">
+
 			<div class="fontStyle">单次测评只能补测一次</div>
 			<el-form-item prop="checkList" label="补测类型 : ">
 				<el-checkbox-group v-model="formVal.checkList">
