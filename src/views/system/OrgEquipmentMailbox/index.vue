@@ -222,14 +222,13 @@
         direction="rtl"
         size="90%"
         @closed="beforeClose"
-        @open="open"
         class="_bodyContent"
       >
         <div style="padding: 20px">
           <el-form label-width="100px" label-position="left">
             <el-row>
-              <el-col :span="4">
-                <el-form-item label="设备名称 :">
+              <el-col :span="4" v-if="detailRow.equipmentName">
+                <el-form-item label="设备名称 :" >
                   {{ detailRow.equipmentName }}
                 </el-form-item>
               </el-col>

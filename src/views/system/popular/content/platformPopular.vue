@@ -146,8 +146,8 @@
 			<el-form ref="addformRef" :model="addform" :rules="addrules" class="el-form" label-width="100px">
 				<el-form-item label="内容类别:" prop="type" required>
 					<el-radio-group v-model="addform.type" @change="radioChange">
-						<el-radio v-for="(item,index) in popular_science_type" size="large"
-							:label="item.value">{{item.label}}</el-radio>
+						<el-radio-button v-for="(item,index) in popular_science_type" size="large"
+							:label="item.value">{{item.label}}</el-radio-button>
 					</el-radio-group>
 				</el-form-item>
 				<el-form-item label="标题:" prop="title" required>
@@ -762,27 +762,5 @@
 		width: 120px;
 		height: 120px;
 		display: block;
-	}
-</style>
-<style>
-	.avatar-uploader .el-upload {
-		border: 1px dashed var(--el-border-color);
-		border-radius: 6px;
-		cursor: pointer;
-		position: relative;
-		overflow: hidden;
-		transition: var(--el-transition-duration-fast);
-	}
-
-	.avatar-uploader .el-upload:hover {
-		border-color: var(--el-color-primary);
-	}
-
-	.el-icon.avatar-uploader-icon {
-		font-size: 28px;
-		color: #8c939d;
-		width: 120px;
-		height: 120px;
-		text-align: center;
 	}
 </style>

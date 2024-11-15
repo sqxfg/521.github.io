@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container">
+  <div class="app-containers">
     <backTop backTitle="咨询师详情"></backTop>
     <div class="top">
       <!-- <div class="span"></div>
@@ -111,7 +111,7 @@ export default {
   },
 };
 </script>
-<style scoped>
+<style lang="scss" scoped>
 .top {
   display: flex;
   align-items: center;
