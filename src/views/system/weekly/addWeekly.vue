@@ -136,7 +136,7 @@
 				let visData = {
 					strId: strId,
 					pageNum: 1,
-					pageSize: 300,
+					pageSize: 100000,
 					orgId: getStorage("orgId"),
           userId: getStorage("userId"),
           roleId: getStorage("roleId")

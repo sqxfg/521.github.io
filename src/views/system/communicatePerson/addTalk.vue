@@ -369,7 +369,7 @@ export default {
       let visData = {
         strId: strId,
         pageNum: 1,
-        pageSize: 300,
+        pageSize: 100000,
         userId: getStorage("userId"),
         orgId: getStorage("orgId"),
         roleId: getStorage("roleId"),

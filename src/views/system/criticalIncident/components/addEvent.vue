@@ -208,7 +208,7 @@
 				data.roleId = getStorage("roleId")
 				data.strId = e.join(",")
 				data.pageNu = 1
-				data.pageSize = 300
+				data.pageSize = 100000
 				getOrgVisitor(data).then(res => {
 					this.visList = res.rows
 				})

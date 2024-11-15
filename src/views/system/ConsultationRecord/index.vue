@@ -18,7 +18,7 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5" v-hasPermi="['system:ConsultationRecord:add']">
-				<el-button class="" type="primary" plain  @click="addRecord('','0')">添加咨询记录</el-button>
+				<el-button class="" type="primary" plain @click="addRecord('','0')">添加咨询记录</el-button>
 			</el-col>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
@@ -29,7 +29,7 @@
 					width="100" />
 				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
 				<el-table-column prop="visName" label="姓名" show-overflow-tooltip />
-					
+
 				<el-table-column prop="sex" label="性别" show-overflow-tooltip width="100px">
 					<template #default="scope">
 						<div v-for="item of sexList">
@@ -39,7 +39,7 @@
 					</template>
 				</el-table-column>
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip width="300px" />
-					
+
 				<el-table-column prop="userName" label="咨询师" show-overflow-tooltip />
 				<el-table-column prop="createTime" label="咨询时间" show-overflow-tooltip />
 				<el-table-column prop="handleSource" label="数据来源" show-overflow-tooltip>
@@ -62,8 +62,8 @@
 					</template>
 				</el-table-column>
 			</el-table>
-			<pagination  :total="total" v-model:page="queryParams.pageNum"
-				v-model:limit="queryParams.pageSize" @pagination="getList" />
+			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+				@pagination="getList" />
 		</div>
 		<addRecord :rightDrawer="rightDrawer" :type="type" :consultingSource="consultingSource"
 			:visitorList="visitorList" :rowId="rowId" ref="addRecord"></addRecord>
@@ -73,7 +73,7 @@
 
 <script>
 	import addRecord from "./components/add.vue"
-	
+
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
@@ -145,7 +145,7 @@
 					path: "/testTask/consult_talk_detail",
 					query: {
 						detailType: "0",
-						visId:id
+						visId: id
 					}
 				});
 			},
@@ -158,11 +158,11 @@
 
 			getList() {
 				this.loading = true
-				this.queryParams.orgId=getStorage("orgId")
-        this.queryParams.roleId=getStorage("roleId")
+				this.queryParams.orgId = getStorage("orgId")
+				this.queryParams.roleId = getStorage("roleId")
 				getConsultRecordList(this.queryParams).then(res => {
 					this.tableData = res.rows
-					this.total=res.total
+					this.total = res.total
 					setTimeout(() => {
 						this.loading = false
 					}, 800)
@@ -180,10 +180,10 @@
 				})
 				let Data = {
 					pageNum: 1,
-					pageSize: 300,
-          userId: getStorage("userId"),
+					pageSize: 100000,
+					userId: getStorage("userId"),
 					orgId: getStorage("orgId"),
-          roleId: getStorage("roleId")
+					roleId: getStorage("roleId")
 				}
 				getOrgVisitor(Data).then(res => {
 					this.visitorList = res.rows
