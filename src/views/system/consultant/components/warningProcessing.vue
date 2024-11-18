@@ -1,5 +1,5 @@
 <template>
-  <el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
+  <el-drawer class="custom-drawer-modal el-drawer-pr" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
     @open="openDrawer">
     <template #header>
       <span class="_title">{{type == "1" ? "批量处理" : "新增干预记录" }}</span>

@@ -2,7 +2,7 @@
 
 <div>
 
-  <el-drawer     modal-class="custom-drawer-modal"  v-model="props.openVs"  :direction="direction"
+  <el-drawer     modal-class="custom-drawer-modal"  class="el-drawer-pr"  v-model="props.openVs"  :direction="direction"
 :before-close="canscels">
 <template #header>
   <div  class="title">{{ props.title }}</div>

@@ -193,7 +193,7 @@ function handleUpdate(row) {
 getList();
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 
 	._btns {
 		position: absolute;

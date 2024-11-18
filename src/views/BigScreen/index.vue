@@ -307,16 +307,12 @@ const getEvery = () => {
         let largeList = JSON.parse(res.data.jsonData);
         console.log(largeList)
         data.subordinateLimitation = largeList.subordinateLimitation;
-        data.equipment = largeList.equipment;
+        data.equipment = largeList.equipment;    
         data.largeScreenEquipmentList=largeList.largeScreenEquipmentList
         data.fwzList=largeList.largeScreenEquipmentList
         if(data.fwzList.length){
           setData(0,data.fwzList[0].code)
-        }else{
-
         }
-
-
   if(data.subordinateLimitation==1){
     data.leftNumList = [
           {
@@ -344,7 +340,6 @@ const getEvery = () => {
           },
         ]
   }
- 
           data.peopleNum = largeList.largeScreenUp.totalNum;
         data.rightNumList = [
           {

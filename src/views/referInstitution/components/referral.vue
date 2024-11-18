@@ -1,6 +1,6 @@
 <template>
 
-	<el-drawer class="custom-drawer-modal" v-model="data.rightDrawer"   direction="rtl" :modal="true"
+	<el-drawer    class="custom-drawer-modal el-drawer-pr" v-model="data.rightDrawer"   direction="rtl" :modal="true"
 		@closed="beforeClose" size="25%" @open="beforeOpen">
 		<template #header>
 			<span class="_title">{{'绑定合作单位'}}</span>
