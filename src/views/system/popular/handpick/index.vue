@@ -81,6 +81,7 @@
     </el-row>
     <el-table
       :data="tableList"
+      v-loading="loading"
       style="width: 100%"
       @selection-change="handleSelectionChange"
     >
@@ -226,6 +227,7 @@ const queryParams = ref({
 });
 
 const InfoSource = ref("handpick");
+const loading = ref(false);
 const tableRowId = ref("");
 const pickerVal = ref("");
 const labelList = ref([]);
@@ -340,6 +342,7 @@ const handleCancelTop = (el) => {
 };
 
 const getList = () => {
+  loading.value = true;
   getHandpickList(queryParams.value).then((res) => {
     total.value = res.total;
     tableList.value = res.rows;
@@ -349,13 +352,15 @@ const getList = () => {
         item.labelNameArr = labelNameStr.split(",");
       }
     });
+    setTimeout(() => {
+      loading.value = false;
+    }, 800);
   });
 };
 /* 获取量表标签 */
 const getLabelLists = () => {
   let data = {
     orgId: getStorage("orgId"),
-    labelType: "1",
   };
   getLabelList(data).then((res) => {
     labelList.value = res.rows;

@@ -34,15 +34,6 @@
           >添加组合</el-button
         >
       </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          @click="handleDelete"
-          v-hasPermi="['system:recommend:remove']"
-          >删除</el-button
-        >
-      </el-col>
     </el-row>
     <el-row>
       <el-table
@@ -57,7 +48,6 @@
           align="center"
           :reserve-selection="true"
         />
-        <!-- <el-table-column label="" align="center" hidden prop="id" /> -->
         <el-table-column label="组合名称" align="center" prop="name" />
         <el-table-column
           label="同步的客户类型"
@@ -68,23 +58,13 @@
             <p v-for="(item, index) in scope.row.orgnatureLabels">{{ item }}</p>
           </template>
         </el-table-column>
-        <el-table-column label="场景描述" align="center" prop="detail">
-          <template #default="scope">
-            <el-popover
-              effect="light"
-              trigger="hover"
-              placement="top"
-              width="300"
-            >
-              <template #default>
-                <div>{{ scope.row.detail }}</div>
-              </template>
-              <template #reference>
-                <div class="instructionDiv">{{ scope.row.detail }}</div>
-              </template>
-            </el-popover>
-          </template>
-        </el-table-column>
+        <el-table-column
+          label="场景描述"
+          align="center"
+          prop="detail"
+          show-overflow-tooltip
+        />
+
         <el-table-column
           label="操作"
           width="250"
@@ -92,13 +72,28 @@
           class-name="small-padding fixed-width"
         >
           <template #default="scope">
-            <el-button type="primary" link @click="handleBind(scope.row)"
+            <el-button
+              type="primary"
+              size="small"
+              link
+              @click="handleBind(scope.row)"
               >绑定量表</el-button
             >
-            <el-button type="primary" link @click="handleUpdate(scope.row)"
+
+            <el-button
+              type="primary"
+              size="small"
+              v-if="scope.row.addType == '1'"
+              link
+              @click="handleUpdate(scope.row)"
               >修改</el-button
             >
-            <el-button type="primary" link @click="handleDelete(scope.row)"
+            <el-button
+              type="primary"
+              size="small"
+              v-if="scope.row.addType == '1'"
+              link
+              @click="handleDelete(scope.row)"
               >删除</el-button
             >
           </template>
@@ -116,25 +111,31 @@
     <el-drawer
       :title="title"
       v-model="open"
-      size="600px"
+      size="25%"
       modal-class="custom-drawer-modal"
+      class="el-drawer-pr"
     >
+      <div class="el-drawer-line"></div>
       <el-form
         ref="form"
-        class="addRecommendScaleForm"
+        class="el-form-height"
         :model="form"
         :rules="rules"
         label-width="140px"
       >
-        <el-form-item label="组合名称" required prop="name">
-          <el-input v-model="form.name" placeholder="请输入组合名称" />
+        <el-form-item label="组合名称 ：" required prop="name">
+          <el-input
+            v-model="form.name"
+            placeholder="请输入组合名称"
+            class="el-drawer-input-width"
+          />
         </el-form-item>
-        <el-form-item label="同步的客户类型" prop="orgnature" required>
+        <el-form-item label="同步的客户类型 ：" prop="orgnature" required>
           <el-select
             multiple
             v-model="form.orgnature"
-            class="m-2"
             placeholder="请选择量表标签"
+            class="m-2 el-drawer-input-width"
           >
             <el-option
               v-for="item in orgNatureList"
@@ -144,25 +145,20 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="场景描述" prop="detail" required>
+        <el-form-item label="场景描述 : " prop="detail" required>
           <el-input
             v-model="form.detail"
             type="textarea"
             placeholder="请输入内容"
+            class="el-drawer-input-width"
           />
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer custom-drawer-footer">
-        <el-button type="primary" @click="submitForm">确 定</el-button>
+      <div slot="footer" class="el-drawer-btns">
         <el-button @click="cancel">取 消</el-button>
+        <el-button type="primary" @click="submitForm">确 定</el-button>
       </div>
     </el-drawer>
-    <bindScale
-      v-if="opening"
-      v-model:opening="opening"
-      v-model:labelId="scaleId"
-    >
-    </bindScale>
   </div>
 </template>
 
@@ -175,27 +171,19 @@ import {
   RecommendScaleRemove,
   getLabelList,
 } from "@/api/system/scale";
-import bindScale from "./bindScale.vue";
 import { getDicts } from "@/api/system/dict/data";
+import { proxyRefs } from "vue";
 export default {
   name: "Scale",
-  components: {
-    bindScale,
-  },
+
   data() {
     return {
       labelList: [], //量表标签列表
       labelVal: "", //label选择框
       // 遮罩层
       loading: true,
-      opening: false,
-      scaleId: "",
       // 选中数组
       ids: [],
-      // 非单个禁用
-      single: true,
-      // 非多个禁用
-      multiple: true,
       // 显示搜索条件
       showSearch: true,
       // 总条数
@@ -218,10 +206,18 @@ export default {
       // 表单校验
       rules: {
         name: [
-          { required: true, message: "组合名称不能为空", trigger: "blur" },
+          {
+            required: true,
+            message: "组合名称不能为空",
+            trigger: "blur",
+          },
         ],
         detail: [
-          { required: true, message: "场景描述不能为空", trigger: "blur" },
+          {
+            required: true,
+            message: "场景描述不能为空",
+            trigger: "blur",
+          },
         ],
         orgnature: [
           {
@@ -250,7 +246,9 @@ export default {
           }
         });
         this.total = response.total;
-        this.loading = false;
+        setTimeout(() => {
+          this.loading = false;
+        }, 800);
       });
     },
     getRowKeys(row) {
@@ -263,10 +261,7 @@ export default {
     },
     /* 获取量表标签 */
     getLabelList() {
-      let data = {
-        labelType: "0",
-      };
-      getLabelList(data).then((res) => {
+      getLabelList().then((res) => {
         this.labelList = res.rows;
       });
     },
@@ -303,8 +298,14 @@ export default {
     },
     /* 绑定量表 */
     handleBind(row) {
-      this.scaleId = row.id;
-      this.opening = true;
+      this.$router.push({
+        path: "/scale/recommendBindScale",
+        query: {
+          labelId: row.id,
+          // 0超管1用户
+          isAdmin: row.addType,
+        },
+      });
     },
     /** 新增按钮操作 */
     handleAdd() {
@@ -329,7 +330,6 @@ export default {
         if (valid) {
           this.form.orgnature = this.form.orgnature.toString();
           if (this.form.id != null) {
-            console.log(this.form);
             RecommendScaleUpdate(this.form).then((response) => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
@@ -383,6 +383,7 @@ export default {
     width: 350px;
   }
 }
+
 .instructionDiv {
   width: 200px;
   overflow: hidden;
