@@ -102,8 +102,14 @@
         </el-upload>
       </div>
       <div class="btnBox" v-if="active == 3">
-        <el-button type="primary" @click="backTop">导入完成</el-button>
-        <el-button type="primary" @click="backTop" class="margin_f_100"
+        <!-- <el-button type="primary" @click="backTop">导入完成</el-button> -->
+        <el-button type="primary" @click="delTissueError('1')"
+          >导入完成</el-button
+        >
+        <el-button
+          type="primary"
+          @click="delTissueError('2')"
+          class="margin_f_100"
           >重新导入</el-button
         >
       </div>
@@ -119,7 +125,10 @@ import {
   setStorage,
   removeStorage,
 } from "@/utils/auth";
-import { getImportErrorData } from "@/api/system/structure";
+import {
+  getImportErrorData,
+  deleteImportErrorData,
+} from "@/api/system/structure";
 import { getData } from "@/api/dictionaryTable";
 export default {
   data() {
@@ -238,7 +247,7 @@ export default {
               arry.push(item.errorCause);
             });
           }
-          item.errorCause = arry.join(",");
+          item.errorCause = arry.join("");
         });
         this.tableData = res.data;
       });
@@ -251,6 +260,17 @@ export default {
         "https://dtxl.oss-cn-qingdao.aliyuncs.com/templates/%E5%AF%BC%E5%85%A5%E7%BB%84%E7%BB%87%E7%94%A8%E6%96%87%E4%BB%B6%E6%A8%A1%E7%89%88.xlsx",
         "_self"
       );
+    },
+
+    delTissueError(type) {
+      deleteImportErrorData().then((res) => {
+        if (type == "1") {
+          this.$router.go(-1);
+        } else {
+          this.active = 1;
+          window.location.reload();
+        }
+      });
     },
     backTop(index) {
       if (index != "1") {

@@ -105,3 +105,11 @@ export function getImportErrorData(data) {
         params: data
     })
 }
+
+// 重新导入调用删除接口 无参
+export function deleteImportErrorData() {
+    return request({
+        url: '/system/structure/delTissueError',
+        method: 'delete',
+    })
+}
