@@ -41,6 +41,8 @@
 		<el-row class="mb8">
 			<el-button type="primary" plain @click="handleAddFun" v-if="adminStatus"
 				v-hasPermi="['popular:content:add']">添加科普内容</el-button>
+			<el-button type="warning" plain @click="handleBachStatus('0')" v-hasRole="['admin']">批量上架</el-button>
+			<el-button type="warning" plain @click="handleBachStatus('1')" v-hasRole="['admin']">批量下架</el-button>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<el-table :data="tableList" style="width: 100%" @selection-change="handleSelectionChange">
@@ -90,45 +92,45 @@
 					<p v-for="(item,index) in popular_science_top">{{item.value==scope.row.top?item.label:''}}</p>
 				</template>
 			</el-table-column>
-			<el-table-column label="操作" width="150">
+			<el-table-column label="操作" width="200">
 				<template #default="scope">
 					<el-button link size="small" type="primary" @click="handleLook(scope.row)">查看</el-button>
 
 					<el-button link size="small" type="primary" v-hasPermi="['popular:content:edit']" v-if="adminStatus"
 						@click="handleUpdate(scope.row)">编辑</el-button>
-
-
 					<el-dropdown size="small">
 						<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
 						<template #dropdown>
 							<el-dropdown-menu>
-								<el-dropdown-item type='primary' link v-if="scope.row.top=='1'"
-									@click="handleCancelTop(scope.row)">
-									<div v-hasPermi="['popular:content:cancelTop']">取消置顶</div>
+								<el-dropdown-item type='primary' link
+									v-if="$auth.hasPermi('popular:content:platformPopular')&&scope.row.status=='1' "
+									@click="handleOffShelf(scope.row)">
+									下架
 								</el-dropdown-item>
-								<el-dropdown-item type='primary'  v-else
-									@click="handleSetTop(scope.row)">
+								<el-dropdown-item type='primary' link
+									v-if="$auth.hasPermi('popular:content:platformPopular')&&scope.row.status=='0' "
+									@click="handleStatus(scope.row)">
+									上架
+								</el-dropdown-item>
+								<el-dropdown-item type='primary' link
+									v-if="$auth.hasPermi('popular:content:cancelTop')&&scope.row.top=='1' "
+									@click="handleCancelTop(scope.row)">
+									取消置顶
+								</el-dropdown-item>
+								<el-dropdown-item type='primary' v-else @click="handleSetTop(scope.row)">
 									<div v-hasPermi="['popular:content:setTop']">置顶</div>
 								</el-dropdown-item>
-								<el-dropdown-item type='primary' link 
-									v-if="scope.row.status=='1'" @click="handleOffShelf(scope.row)">
-									<div v-hasPermi="['popular:content:setShelf']">下架</div>
-								</el-dropdown-item>
-								<el-dropdown-item type='primary' link 
-									v-else @click="handleStatus(scope.row)">
-									<div v-hasPermi="['popular:content:cancelShelf']">上架</div>
-								</el-dropdown-item>
-								<el-dropdown-item type='primary' link 
-									v-if="scope.row.enable=='0'" @click="handleDisabled(scope.row)">
+
+								<el-dropdown-item type='primary' link v-if="scope.row.enable=='0'"
+									@click="handleDisabled(scope.row)">
 									<div v-hasPermi="['popular:content:setShelf']">禁用</div>
 								</el-dropdown-item>
-								<el-dropdown-item type='primary' link 
-									v-else @click="handleEnable(scope.row)">
-									<div v-hasPermi="['popular:content:cancelShelf']">取消置顶</div>启用
+								<el-dropdown-item type='primary' link v-else @click="handleEnable(scope.row)">
+									<div v-hasPermi="['popular:content:cancelShelf']">启用</div>
 								</el-dropdown-item>
-								<el-dropdown-item link type="primary" 
-									v-if="scope.row.status!='1'" @click="handleDelete(scope.row)">
-									<div v-hasPermi="['popular:content:remove']">取消置顶</div>删除
+								<el-dropdown-item link type="primary" v-if="scope.row.status!='1'"
+									@click="handleDelete(scope.row)">
+									<div v-hasPermi="['popular:content:remove']">删除</div>
 								</el-dropdown-item>
 
 							</el-dropdown-menu>
@@ -236,9 +238,8 @@
 				<p style="color: #999;font-size: 12px;margin-top: -5px;">加入精选后可在小程序首页“心理精选”栏目中看到。</p>
 			</el-form>
 			<div slot="footer" class="dialog-footer" style="margin-top: 100px;">
-				<el-button :loading="loading" type="primary" @click="submitForm">
-					<span v-if="!loading">提交</span>
-					<span v-else>提交中...</span>
+				<el-button type="primary" @click="submitForm">
+					<span>提交</span>
 				</el-button>
 				<el-button @click="cancel">取 消</el-button>
 			</div>
@@ -266,7 +267,9 @@
 		popularSelectLabelList,
 		popularOffShelf,
 		popularCancelTop,
-		popularSetTop
+		popularSetTop,
+		bachSetShelf,
+		bachCancelShelf
 	} from "@/api/system/popularScience"
 	import {
 		getOrgNatureList
@@ -406,6 +409,7 @@
 			trigger: "blur"
 		}],
 	}
+	const checkedList = ref([])
 	const loading = ref(false)
 	const labelList = ref([])
 	const upload = reactive({
@@ -563,6 +567,38 @@
 			proxy.$modal.msgSuccess("操作成功");
 		}).catch(() => {});
 	}
+	//批量操作
+	const handleBachStatus = (e) => {
+		let arr = []
+		for (let i = 0; i < checkedList.value.length; i++) {
+			arr.push(checkedList.value[i].id)
+			if (checkedList.value[i].top == '1' && checkedList.value[i].status == '1') {
+				proxy.$modal.confirm('所选数据不能同时包含"已上架""已置顶"状态')
+				return false
+			}
+		}
+		if (arr.length > 0) {
+			if (e == '0') {
+				proxy.$modal.confirm('确认上架所选中科普').then(function() {
+					return bachSetShelf(arr.join(","))
+				}).then(() => {
+					getList();
+					proxy.$modal.msgSuccess("操作成功");
+				}).catch(() => {});
+			} else {
+
+				proxy.$modal.confirm('确认下架所选中科普').then(function() {
+					return bachCancelShelf(arr.join(","))
+				}).then(() => {
+					getList();
+					proxy.$modal.msgSuccess("操作成功");
+				}).catch(() => {});
+			}
+		} else {
+			proxy.$modal.msgError("请先选中数据！");
+		}
+
+	}
 	//取消-置顶
 	const handleCancelTop = (e) => {
 		let rowId = e.id
@@ -647,10 +683,10 @@
 		if (res.code === 200) {
 			addform.value.coverSrc = res.data.url;
 		}
-
 	}
-	const handleSelectionChange = () => {
-
+	const handleSelectionChange = (arr) => {
+		checkedList.value = arr
+		console.log(checkedList.value)
 	}
 	const handleClose = () => {
 		reset()
@@ -693,6 +729,7 @@
 			}
 		})
 	}
+	
 	const addContent = () => {
 		addform.value.orgId = getStorage("orgId")
 		if (!addform.value.id) {
@@ -711,6 +748,7 @@
 
 	}
 	const getList = () => {
+		loading.value = true
 		queryParams.value.orgNature = getStorage("orgNature")
 		queryParams.value.stage = getStorage("stage")
 		getPopularList(queryParams.value).then(res => {
@@ -723,7 +761,9 @@
 				}
 
 			})
-
+			setTimeout(() => {
+				loading.value = false;
+			}, 800);
 		})
 	}
 	const getOrgNature = () => {

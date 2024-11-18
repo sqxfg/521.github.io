@@ -41,9 +41,16 @@
 		<el-row class="mb8">
 			<el-button type="primary" plain @click="handleAddFun"
 				v-hasPermi="['popular:content:add']">添加科普内容</el-button>
+
+
+			<el-button type="warning" plain @click="handleBachStatus('0')"
+				v-hasPermi="['popular:content:add']">批量上架</el-button>
+			<el-button type="warning" plain @click="handleBachStatus('1')"
+				v-hasPermi="['popular:content:add']">批量下架</el-button>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
-		<el-table :data="tableList" style="width: 100%" @selection-change="handleSelectionChange" :row-key="getRowKeys">
+		<el-table :data="tableList" v-loading="loading" style="width: 100%" @selection-change="handleSelectionChange"
+			:row-key="getRowKeys">
 			<el-table-column type="selection" width="50" align="center" />
 			<el-table-column type="index" width="50" align="center" label="序号" />
 			<el-table-column prop="testOrder" align="center" label="内容类别">
@@ -223,14 +230,13 @@
 			</el-form>
 			<div slot="footer" class="el-drawer-btns" v-if="type != 2">
 				<el-button @click="cancel">取 消</el-button>
-				<el-button :loading="loading" type="primary" @click="submitForm">
-					<span v-if="!loading">提交</span>
-					<span v-else>提交中...</span>
+				<el-button type="primary" @click="submitForm">
+					<span>提交</span>
 				</el-button>
 
 			</div>
 		</el-drawer>
-	
+
 	</div>
 </template>
 
@@ -252,7 +258,9 @@
 		popularSelectLabelList,
 		popularOffShelf,
 		popularCancelTop,
-		popularSetTop
+		popularSetTop,
+		bachSetShelf,
+		bachCancelShelf
 	} from "@/api/system/popularScience"
 	import {
 		getOrgNatureList
@@ -303,6 +311,7 @@
 	const btnTitle = ref('')
 	const radioVal = ref('')
 	const showSearch = ref(true);
+
 	const tableList = ref([])
 	const total = ref(0)
 	const title = ref("添加科普内容")
@@ -519,16 +528,17 @@
 				path: '/popular/popularInfo',
 				query: {
 					info: JSON.stringify(res.data),
-					source:InfoSource.value
+					source: InfoSource.value
 				},
 			})
-			
-		
+
+
 		})
 	}
-	
+
 	//删除
 	const handleDelete = (e) => {
+
 		let rowId = e.id
 		proxy.$modal.confirm('确认删除此科普？').then(function() {
 			return popularDelete(rowId)
@@ -566,6 +576,38 @@
 		/* popularTop(e.id).then(res=>{
 			proxy.$modal.msgSuccess("操作成功");
 		}) */
+	}
+	//批量操作
+	const handleBachStatus = (e) => {
+		let arr = []
+		for(let i =0;i<checkedList.value.length;i++){
+			arr.push(checkedList.value[i].id)
+			if(checkedList.value[i].top=='1'&&checkedList.value[i].status=='1'){
+				proxy.$modal.confirm('所选数据不能同时包含"已上架""已置顶"状态')
+				return false
+			}
+		}
+		if(arr.length>0){
+			if (e == '0') {
+				proxy.$modal.confirm('确认上架所选中科普').then(function() {
+					return bachSetShelf(arr.join(","))
+				}).then(() => {
+					getList();
+					proxy.$modal.msgSuccess("操作成功");
+				}).catch(() => {});
+			} else {
+				
+				proxy.$modal.confirm('确认下架所选中科普').then(function() {
+					return bachCancelShelf(arr.join(","))
+				}).then(() => {
+					getList();
+					proxy.$modal.msgSuccess("操作成功");
+				}).catch(() => {});
+			}
+		}else{
+			proxy.$modal.msgError("请先选中数据！");
+		}
+		
 	}
 	//下架
 	const handleOffShelf = (e) => {
@@ -701,7 +743,7 @@
 
 	}
 	const getList = () => {
-
+		loading.value = true
 		queryParams.value.orgNature = getStorage("orgNature")
 		queryParams.value.stage = getStorage("stage")
 		getPopularList(queryParams.value).then(res => {
@@ -714,7 +756,9 @@
 				}
 
 			})
-
+			setTimeout(() => {
+				loading.value = false;
+			}, 800);
 		})
 	}
 	const getOrgNature = () => {
