@@ -1,6 +1,7 @@
 <template>
-  <div class="app-container">
-    <div>
+  <div class="app-containers">
+    <backTop backTitle="干预记录"></backTop>
+    <div class="content">
       <UniversalTitle :Title="'干预记录'"></UniversalTitle>
       <div class="_timeline">
         <el-timeline :reverse="true" style="margin-left: 15%">
@@ -135,5 +136,30 @@ export default {
 
 ._bodyContent {
   padding: 30px;
+}
+.app-containers {
+  width: 100vw;
+  min-height: 91vh;
+
+  padding:0 0 20px;
+  background-color: #fff;
+}
+.content{
+  padding: 20px;
+}
+._btns{
+  height: 60px;
+    line-height: 60px;
+    /* padding: 0 10px; */
+    box-shadow: -1.33px -5.33px 13.33px 0px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    color: #666;
+    font-size: 15px;
+    justify-content: center;
+    position: absolute;
+    width: 100%;
+    left: 0%;
+    bottom: 0;
 }
 </style>

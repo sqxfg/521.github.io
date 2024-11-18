@@ -126,42 +126,40 @@
         
         <el-table-column
           label="操作"
-          align="center"
-          width="400"
+          align="left"
+          width="250"
           class-name="small-padding fixed-width"
         >
           <template #default="scope">
-            <el-button
-            type="primary"
-        
-            text
+            <span
+            class="zdyBtn"
             @click="handlelook(scope.row)"
-            >查看详情</el-button
+            >查看详情</span
           >
-          <el-button
+          <span
           v-if="scope.row.status==0"
-            type="primary"
+          class="zdyBtn"
             v-hasPermi="['referInstitution:refer:BatchConsultants']"
             text
             @click="handleAddone(scope.row)"
-            >指派咨询师</el-button
+            >指派咨询师</span
           >
  
-          <el-button
-            type="primary"
+          <span
+          class="zdyBtn"
             v-if="scope.row.status==1"
             text
             v-hasPermi="['referInstitution:refer:UpdateConsultants']"
             @click="handleUpdate(scope.row)"
-            >更换咨询师</el-button
+            >更换咨询师</span
           >
-          <el-button
-            type="primary"
+          <span
+          class="zdyBtn"
             v-hasPermi="['referInstitution:refer:reception']"
             text
             v-if="scope.row.status==0" 
             @click="handleReceive(scope.row)"
-            >接收</el-button
+            >接收</span
           >
           </template>
         </el-table-column>
@@ -211,17 +209,25 @@
       </div>
     </template>
   </el-dialog>
+  <consultantForm
+
+  :rightDrawer="rightDrawer"
+:list=data.list
+@setOpen="(msg) =>rightDrawer= msg"
+:getList="getList"
+  ></consultantForm>
     </div>
   </template>
   
   <script setup >
-
+import consultantForm from './components/consultantForm.vue'
   import{getOrgReferralUserVoList,updateStatus,updateConsultantId,updateStatusById} from '@/api/cooperate/index'
   import { listConsultant} from "@/api/system/consultant";
 import { onMounted } from "vue";
   const { proxy } = getCurrentInstance();
   const dataList = ref([]);
   const open = ref(false);
+  const rightDrawer = ref(false);
   const loading = ref(true);
   const showSearch = ref(true);
   const ids = ref([]);
@@ -242,6 +248,7 @@ import { onMounted } from "vue";
   ]);
   
   const data = reactive({
+    list:{},
     selection:{},
     person:{},
     personNum:0,
@@ -330,16 +337,31 @@ orgId:orgId
     data.personNum=1
     console.log(ids)
     handMovement.value=1
-    open.value = true;
     title.value = "指派咨询师";
+    rightDrawer.value = true;
+    data.list={
+  ids:ids.value,
+  consultantList:data.ConsultantList,
+      personNum:data.personNum,
+      title: "指派咨询师"
+    }
+
+
   }
   const handleUpdate=(row)=>{
     ids.value=[row.id]
     data.personNum=1
     console.log(ids)
     handMovement.value=1
-    open.value = true;
+  rightDrawer.value = true;
     title.value = "更换咨询师";
+    data.list={
+  ids:ids.value,
+  consultantList:data.ConsultantList,
+      personNum:data.personNum,
+      title:  title.value,
+      // consultantId:row.consultantId
+    }
   }
   const handleJs=()=>{
     updateStatusById(data.person.id).then(res=>{
@@ -393,9 +415,16 @@ handMovement.value=status
 
 if(status==1){
   if(ids.value.length){
+
 data.personNum=ids.value.length
-open.value = true;
+rightDrawer.value = true;
 title.value = "批量指派咨询师";
+data.list={
+  ids:ids.value,
+  consultantList:data.ConsultantList,
+      personNum:data.personNum,
+      title: "批量指派咨询师"
+    }
 }else{
     proxy.$modal.msgError("请先选择用户");  
 }
@@ -452,6 +481,11 @@ onMounted(() => {
   }
   :deep(.el-overlay-dialog){
     top: 25%;
+  }
+  .zdyBtn{
+    margin-right: 20px;
+    color: #409EFF;
+    cursor: pointer;
   }
   </style>
   

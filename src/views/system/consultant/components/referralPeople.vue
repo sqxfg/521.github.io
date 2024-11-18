@@ -318,15 +318,19 @@ export default {
       this.getList();
     },
     process(type, row) {
+      console.log(row)
       // type 0个体1团体
    
       if (type == "1" && this.tableCheckedVal.length < 1) {
         this.$message.error("请选择数据后再进行批量操作");
         return false;
-      }
-      else if(   this.selectionList.filter(el=>el.interveneType=='2').length>0){
+      }else if(!row){
+        console.log(this.selectionList)
+        if(this.selectionList.filter(el=>el.interveneType=='2').length>0){
         this.$message.error("所选数据中包含已解除数据");
         return false;
+      }
+
       }
 
       this.type = type;

@@ -1,10 +1,9 @@
 <template>
   <div class="app-containers">
     <backTop backTitle="咨询师详情"></backTop>
-    <div class="top">
-      <!-- <div class="span"></div>
-      <div class="title">机构信息</div> -->
-    </div>
+    <div class="content">
+      
+ 
     <el-descriptions
       class="margin-top"
       title=""
@@ -81,6 +80,7 @@
       </div>
     </div>
   </div>
+  </div>
 </template>
 
 <script>
@@ -154,4 +154,14 @@ export default {
     }
   }
 }
+.app-containers {
+  width: 100vw;
+  min-height: 91vh;
+
+  padding:0 0 20px;
+  background-color: #fff;
+  }
+  .content {
+    padding: 20px;
+  }
 </style>

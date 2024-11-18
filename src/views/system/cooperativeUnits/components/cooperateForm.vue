@@ -1,6 +1,8 @@
 <template>
 
-<el-drawer     modal-class="custom-drawer-modal"  v-model="props.openVs"  :direction="direction"
+<div>
+
+  <el-drawer     modal-class="custom-drawer-modal"  v-model="props.openVs"  :direction="direction"
 :before-close="canscels">
 <template #header>
   <div  class="title">{{ props.title }}</div>
@@ -38,6 +40,7 @@
  </el-button>
 </div>
 </el-drawer>
+</div>
 </template>
 
 <script  setup>

@@ -4,7 +4,8 @@
     <template #header>
       <span class="_title">{{type == "1" ? "批量处理" : "新增干预记录" }}</span>
     </template>
-    <div style="font-size: 13px;">
+    <div class="el-drawer-line"></div>
+    <div style="font-size: 13px;margin-top: 10px;">
       <!-- type 0个体 1团体 -->
       <div class="personNum" v-if="type=='1'">
         <div>您已选择{{tableCheckedVal.length}}人进行心理预警处理</div>
@@ -69,7 +70,7 @@
     </el-form>
     <div class="_btns">
       <el-button type="primary" @click="cancel('formVal')" class="cancel">取消</el-button>
-      <el-button type="primary" @click="submitForm('formVal')">新增</el-button>
+      <el-button type="primary" @click="submitForm('formVal')">确定</el-button>
     </div>
   </el-drawer>
 </template>
@@ -266,7 +267,7 @@ export default {
 };
 </script>
 
-<style scoped>
+<style  lang="scss" scoped>
 /* --------添加弹出框--------------- */
 :deep(.el-input--suffix) {
   height: 100% !important;
@@ -296,11 +297,11 @@ export default {
 }
 
 ._input {
-  width: 250px;
+  width: 100%;
 }
 
 ._textarea {
-  width: 250px;
+  width: 100%;
 }
 
 ::v-deep .el-tree__empty-text {
@@ -310,13 +311,12 @@ export default {
   display: inline-block;
 }
 
-:deep(.el-form-item__label) {
-  /* width: 162px !important; */
-}
+
 
 ._title {
-  color: #000;
-  font-weight: bolder;
+  color: #333;
+		font-weight: 400;
+		font-size: 18px;
 }
 
 ._radios {
@@ -324,9 +324,11 @@ export default {
   justify-content: center;
   flex-direction: column;
 }
-
+:deep(.el-select) {
+  width: 100% !important;
+}
 :deep(.el-tooltip__trigger) {
-  width: 250px !important;
+  width: 100% !important;
 }
 .avatar-uploader .avatar {
   width: 120px;
@@ -345,5 +347,19 @@ export default {
 .avatar-uploader .el-upload:hover {
   border-color: var(--el-color-primary);
 }
+._btns {
+		position: absolute;
+		right: 5%;
+		bottom: 2%;
+		text-align: right;
+		.cancel{
+			background: #fff !important;
+			border: 1px solid #C0C5CB !important;
+		}
+button{
+	width: 80px;
+	height: 38px;
 
+}
+	}
 </style>

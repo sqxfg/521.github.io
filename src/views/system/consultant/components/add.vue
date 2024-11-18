@@ -132,21 +132,21 @@ export default {
     };
   },
   props: ["rightDrawer", "type", "row", "sexList", "cooperativeUnitList"],
-  methods: {
-    getValue(val) {
-
-  let list=this.cooperativeUnitList.filter(el=>el.bindingStatus==1)
+  methods: {   
+     getValue(val) {
+    
+if(this.oldServiceOrgIds.length>this.formVal.serviceOrgIds.length){return}
+        let list=this.cooperativeUnitList.filter(el=>el.bindingStatus==1)
   list.forEach(el => {
     if(val.length&&el.clientOrgId==val[val.length-1]){
+      console.log(el)
       this.$message.error(el.clientOrgName+'已绑定咨询师，请先解绑再绑定')
       this.formVal.serviceOrgIds.pop();
   
-      return
+    
     }
   });
-     
-      
-    },
+},    
     beforeClose() {
       this.$parent.rightDrawer = false;
       this.$refs.formVal.resetFields();
