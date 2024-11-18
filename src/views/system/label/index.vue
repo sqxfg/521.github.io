@@ -219,6 +219,7 @@ const rowDdataId = ref("");
 //获取列表数据
 function getList() {
   queryParams.value.orgId = getStorage("orgId");
+  queryParams.value.labelType = "0";
   //let name=queryParams.value
   getLabelList(queryParams.value).then((res) => {
     console.log(res);
