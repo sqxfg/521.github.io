@@ -11,9 +11,9 @@
 			</el-form-item>
 		</el-form>
 
-		<el-table v-loading="loading" ref="tableRef" :data="scaleList" @selection-change="handleSelectionChange">
+		<el-table v-loading="loading" ref="tableRef" :data="scaleList" @select="selectVal"
+			@select-all="getSelectAllVal" row-key="id">
 			<el-table-column type="selection" width="55" align="center" selected />
-			<!-- <el-table-column label="" align="center" hidden prop="id" /> -->
 			<el-table-column label="量表名称" align="center" prop="name" />
 			<el-table-column label="量表介绍" align="center" prop="instruction" show-overflow-tooltip>
 				<template #default="scope">
@@ -21,16 +21,14 @@
 				</template>
 			</el-table-column>
 			<el-table-column label="量表标签" align="center" prop="labelName" />
-
 		</el-table>
-
 		<pagination v-show="total>0" :total="total" v-model:page.sync="queryParams.pageNum"
 			v-model:limit.sync="queryParams.pageSize" @pagination="getList" />
 		<div slot="footer" class="btnBox">
-			<el-button type="primary" @click="submitForm">
-				<span>提交</span>
-			</el-button>
 			<el-button @click="close">取 消</el-button>
+			<el-button type="primary" @click="submitForm">
+				提交
+			</el-button>
 		</div>
 	</div>
 </template>
@@ -38,8 +36,9 @@
 <script setup>
 	import {
 		listScale,
-		bindScaleSubmit
+		bindScaleSubmit,
 	} from "@/api/system/scale";
+	
 	const scaleList = ref([])
 
 	const {
@@ -47,9 +46,9 @@
 	} = getCurrentInstance();
 	const total = ref(0)
 	const labelId = ref("")
-	labelId.value=proxy.$route.query.labelId
+	labelId.value = proxy.$route.query.labelId
 	const loading = ref(false)
-	const selectIds = ref('')
+	const selectIds = ref([])
 	const queryParams = ref({
 		pageNum: 1,
 		pageSize: 10,
@@ -57,12 +56,32 @@
 	})
 	const tableRef = ref(null);
 
-	function handleSelectionChange(val) {
-		let arrIds = [];
-		val.forEach((item, i) => {
-			arrIds.push(item.id)
-		})
-		selectIds.value = arrIds.toString();
+	//单选操作
+	function selectVal(rows, row) {
+		let selected = rows.length && rows.indexOf(row) !== -1;
+	
+		if (selected == true) {
+			// 如果没有row的ID就添加
+			if (selectIds.value.indexOf(row.id) < 0) {
+				selectIds.value.push(row.id);
+			}
+		} else {
+			selectIds.value.forEach((item, index) => {
+				if (item == row.id) {
+					selectIds.value.splice(index, 1);
+				}
+			});
+		}
+	}
+	//全选
+	function getSelectAllVal(val) {
+		if (val.length == 0) {
+			selectIds.value = [];
+		} else {
+			val.forEach((item) => {
+				selectIds.value.push(item.id);
+			});
+		}
 	}
 
 	function resetQuery() {
@@ -88,6 +107,7 @@
 			proxy.$modal.msgError("请选择绑定量表");
 			return false
 		}
+		
 		bindScaleSubmit(data).then(res => {
 			proxy.$modal.msgSuccess("修改成功");
 			close()
@@ -99,6 +119,7 @@
 	};
 
 	function getList() {
+		loading.value = true
 		listScale(queryParams.value).then(res => {
 			scaleList.value = res.rows;
 			nextTick(() => {
@@ -109,7 +130,9 @@
 
 				})
 				total.value = res.total;
-				loading.value = false;
+				setTimeout(() => {
+					loading.value = false;
+				}, 800)
 			})
 		})
 	}

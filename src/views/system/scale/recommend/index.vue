@@ -16,10 +16,7 @@
 				<el-button type="primary" plain @click="handleAdd"
 					v-hasPermi="['system:recommend:add']">添加组合</el-button>
 			</el-col>
-			<el-col :span="1.5">
-				<el-button type="danger" plain @click="handleDelete"
-					v-hasPermi="['system:recommend:remove']">删除</el-button>
-			</el-col>
+			
 		</el-row>
 		<el-row>
 			<el-table v-loading="loading" :data="scaleList" @selection-change="handleSelectionChange"
@@ -36,6 +33,7 @@
 				<el-table-column label="操作" width="250" align="center" class-name="small-padding fixed-width">
 					<template #default="scope">
 						<el-button type='primary' size="small" link @click="handleBind(scope.row)">绑定量表</el-button>
+						
 						<el-button type='primary' size="small" v-if="scope.row.addType=='1'" link
 							@click="handleUpdate(scope.row)">修改</el-button>
 						<el-button type='primary' size="small" v-if="scope.row.addType=='1'" link
@@ -48,28 +46,27 @@
 		<Pagination v-if="total>0" :total="total" v-model:page.sync="queryParams.pageNum"
 			v-model:limit.sync="queryParams.pageSize" @pagination="getList" />
 		<!-- 添加或修改心理量表管理对话框 -->
-		<el-drawer :title="title" v-model="open" size="600px" modal-class="custom-drawer-modal">
-			<el-form ref="form" class="addRecommendScaleForm" :model="form" :rules="rules" label-width="140px">
-				<el-form-item label="组合名称" required prop="name">
-					<el-input v-model="form.name" placeholder="请输入组合名称" />
+		<el-drawer :title="title" v-model="open" size="25%" modal-class="custom-drawer-modal" class="el-drawer-pr">
+			<div class="el-drawer-line"></div>
+			<el-form ref="form" class="el-form-height" :model="form" :rules="rules" label-width="140px">
+				<el-form-item label="组合名称 ：" required prop="name">
+					<el-input v-model="form.name" placeholder="请输入组合名称"  class="el-drawer-input-width"/>
 				</el-form-item>
-				<el-form-item label="同步的客户类型" prop="orgnature" required>
-					<el-select multiple v-model="form.orgnature" class="m-2" placeholder="请选择量表标签">
+				<el-form-item label="同步的客户类型 ：" prop="orgnature" required>
+					<el-select multiple v-model="form.orgnature"  placeholder="请选择量表标签" class=" m-2 el-drawer-input-width">
 						<el-option v-for="item in orgNatureList" :key="item.dictValue" :label="item.dictLabel"
 							:value="item.dictValue" />
 					</el-select>
 				</el-form-item>
-				<el-form-item label="场景描述" prop="detail" required>
-					<el-input v-model="form.detail" type="textarea" placeholder="请输入内容" />
+				<el-form-item label="场景描述 : " prop="detail" required>
+					<el-input v-model="form.detail" type="textarea" placeholder="请输入内容" class="el-drawer-input-width"/>
 				</el-form-item>
 			</el-form>
-			<div slot="footer" class="dialog-footer custom-drawer-footer">
-				<el-button type="primary" @click="submitForm">确 定</el-button>
+			<div slot="footer" class="el-drawer-btns">
 				<el-button @click="cancel">取 消</el-button>
+				<el-button type="primary" @click="submitForm">确 定</el-button>
 			</div>
 		</el-drawer>
-		<bindScale v-if="opening" v-model:opening="opening" v-model:labelId="scaleId">
-		</bindScale>
 	</div>
 </template>
 
@@ -82,29 +79,21 @@
 		RecommendScaleRemove,
 		getLabelList
 	} from "@/api/system/scale";
-	import bindScale from "./bindScale.vue"
 	import {
 		getDicts
 	} from "@/api/system/dict/data"
+import { proxyRefs } from "vue";
 	export default {
 		name: "Scale",
-		components: {
-			bindScale
-		},
+		
 		data() {
 			return {
 				labelList: [], //量表标签列表
 				labelVal: '', //label选择框
 				// 遮罩层
 				loading: true,
-				opening: false,
-				scaleId: '',
 				// 选中数组
 				ids: [],
-				// 非单个禁用
-				single: true,
-				// 非多个禁用
-				multiple: true,
 				// 显示搜索条件
 				showSearch: true,
 				// 总条数
@@ -162,7 +151,10 @@
 
 					})
 					this.total = response.total;
-					this.loading = false;
+					setTimeout(()=>{
+						this.loading = false;
+					},800)
+					
 				});
 			},
 			getRowKeys(row) {
@@ -212,8 +204,14 @@
 			},
 			/* 绑定量表 */
 			handleBind(row) {
-				this.scaleId = row.id;
-				this.opening = true;
+				this.$router.push({
+					path: "/scale/recommendBindScale",
+					query: {
+						labelId: row.id,
+						// 0超管1用户
+						isAdmin:row.addType
+					},
+				});
 			},
 			/** 新增按钮操作 */
 			handleAdd() {
@@ -238,7 +236,6 @@
 					if (valid) {
 						this.form.orgnature = this.form.orgnature.toString()
 						if (this.form.id != null) {
-							console.log(this.form)
 							RecommendScaleUpdate(this.form).then(response => {
 								this.$modal.msgSuccess("修改成功");
 								this.open = false;
