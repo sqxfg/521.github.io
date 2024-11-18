@@ -33,8 +33,9 @@
           <div>
             {{ msg }}
           </div>
-          <!-- <el-button size="small" type="primary" link @click="userDetail(scope.row)">下载失败数据
-					</el-button> -->
+          <el-button type="primary" link @click="userDetail()"
+            >下载错误数据
+          </el-button>
         </div>
         <el-table
           :data="tableData"
@@ -182,10 +183,12 @@ export default {
     });
 
     if (getStorage("visImportData")) {
-      //   this.tableData = JSON.parse(getStorage("visImportData"));
+      this.tableData = JSON.parse(getStorage("visImportData"));
+      console.log(this.tableData, "tableData");
     }
     if (getStorage("visActive")) {
       this.active = getStorage("visActive");
+      console.log(this.active, "active");
     }
 
     if (getStorage("visMsg")) {
@@ -212,10 +215,34 @@ export default {
         }, 3000);
       }, 1000);
     },
+    // 导出错误数据
+    userDetail() {
+      let d = new Date();
+      let str = "";
+      str += d.getFullYear() + "-"; //获取当前年份
+      str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+      str += d.getDate() + " ";
+
+      let data = {};
+      //   data.orgId = getStorage("orgId");
+      //   data.tenantName = getTenantName();
+      // data.id = row.id
+
+      this.download(
+        "/system/structure/importTissueError",
+        {
+          ...data,
+        },
+        `${"错误数据"} ${str}.xlsx`
+      ).then((res) => {
+        console.log(res, "res");
+      });
+    },
     /** 文件上传成功处理 */
     handleFileSuccess(response, file, fileList) {
       let data = response.data;
       this.msg = response.msg;
+      setStorage("visMsg", this.msg);
       if (data) {
         data.forEach((item) => {
           if (item.createBy) {
@@ -225,14 +252,14 @@ export default {
 
         setTimeout((res) => {
           this.active = 3;
-          setStorage("visImportData", JSON.stringify(this.tableData));
-          setStorage("visMsg", this.msg);
-          setStorage("visActive", 3);
+          //   setStorage("visImportData", JSON.stringify(this.tableData));
+
           // 保存接口返回的错误数据+active
         }, 5000);
       } else {
         setTimeout((res) => {
           this.active = 3;
+          setStorage("visActive", 3);
           this.getErrorData();
         }, 5000);
       }
@@ -250,6 +277,7 @@ export default {
           item.errorCause = arry.join("");
         });
         this.tableData = res.data;
+        setStorage("visImportData", JSON.stringify(this.tableData));
       });
     },
     next() {
@@ -263,6 +291,9 @@ export default {
     },
 
     delTissueError(type) {
+      removeStorage("visImportData");
+      removeStorage("visMsg");
+      removeStorage("visActive");
       deleteImportErrorData().then((res) => {
         if (type == "1") {
           this.$router.go(-1);

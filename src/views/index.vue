@@ -477,6 +477,17 @@ export default {
   },
   mounted() {
     this.getList();
+    useUserStore()
+      .getInfo()
+      .then((res) => {
+        let roleId = res.user.roleId;
+        let falg = res.user.org.perfectInfoFlag;
+        if (roleId == "118" && falg == "0") {
+          this.open1 = true;
+        } else {
+          this.open1 = false;
+        }
+      });
     this.adminStatus = computed(() => useUserStore().adminStatus).value;
     if (!this.adminStatus) {
       let orgId = getStorage("orgId");

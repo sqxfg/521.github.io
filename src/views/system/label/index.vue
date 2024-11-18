@@ -53,6 +53,7 @@
       :data="labelList"
       style="width: 100%"
       @selection-change="handleSelectionChange"
+      v-loading="loading"
     >
       <el-table-column type="selection" width="50" align="center" />
       <el-table-column label="序号" type="index" width="50" align="center" />
@@ -218,12 +219,15 @@ const rowDdataId = ref("");
 
 //获取列表数据
 function getList() {
+  loading.value = true;
   queryParams.value.orgId = getStorage("orgId");
   //let name=queryParams.value
   getLabelList(queryParams.value).then((res) => {
-    console.log(res);
     labelList.value = res.rows;
     total.value = res.total;
+    setTimeout(() => {
+      loading.value = false;
+    }, 800);
   });
 }
 
@@ -246,18 +250,13 @@ function addFun() {
 function submitForm() {
   proxy.$refs["form"].validate((valid) => {
     if (valid) {
-      loading.value = true;
       addform.value.orgId = getStorage("orgId");
       if (drawerNum.value == 1) {
-        addScaleLabel(addform.value)
-          .then((res) => {
-            proxy.$modal.msgSuccess("添加成功");
-            open.value = false;
-            getList();
-          })
-          .catch(() => {
-            loading.value = false;
-          });
+        addScaleLabel(addform.value).then((res) => {
+          proxy.$modal.msgSuccess("添加成功");
+          open.value = false;
+          getList();
+        });
       }
       if (drawerNum.value == 2) {
         labelTableUpdate(addform.value, rowDdataId.value).then((res) => {
@@ -266,7 +265,6 @@ function submitForm() {
           getList();
         });
       }
-      loading.value = false;
     }
   });
 }
@@ -293,14 +291,10 @@ function handleDelete(e) {
     .confirm("是否确认删除 " + e.name + " 标签 ？")
     .then(function () {
       // 点击确定
-      labelTableDelete(e.id)
-        .then((res) => {
-          proxy.$modal.msgSuccess("删除成功");
-          getList();
-        })
-        .catch(() => {
-          loading.value = false;
-        });
+      labelTableDelete(e.id).then((res) => {
+        proxy.$modal.msgSuccess("删除成功");
+        getList();
+      });
     })
     .catch(() => {
       // 点击取消
