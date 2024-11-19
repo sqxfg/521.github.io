@@ -156,7 +156,7 @@ export default {
         url:
           import.meta.env.VITE_APP_BASE_API +
           "/system/structure/importData/" +
-          getStorage("orgId"),
+          getStorage("orgId")+"/"+Date.now(),
       },
       downLoadUrl: "system/orgVisitor/importTemplate", //模板下载地址
       tableData: [],
