@@ -143,6 +143,8 @@ export function labelTableDelete(e) {
 export function labelTableUpdate(data1, data2) {
     const data = {
         name: data1.name,
+        labelType: data1.labelType,
+        remark: data1.remark,
         id: data2
     }
     return request({

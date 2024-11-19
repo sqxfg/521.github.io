@@ -89,38 +89,42 @@
         </el-descriptions>
       </div>
       <div style="position: relative" v-show="isedit">
-        <el-descriptions
-          :column="1"
-          label-align="right"
-          direction="horizontal"
-          :style="blockMargin"
+        <el-form
+          label-width="150px"
+          :model="info"
+          class="_addInputs"
+          ref="formVal"
+          :rules="rules"
         >
-          <el-descriptions-item label="单位地址:">
+          <el-form-item prop="areaRegion" label="单位地址 : ">
             <el-cascader
               placeholder="请选择单位地址"
-              v-model="formVal.AreaCode"
+              v-model="info.areaCode"
               :options="options"
               class="_inputWidth"
               @change="handleChange"
             >
             </el-cascader>
-          </el-descriptions-item>
-          <el-descriptions-item label="详细地址:">
+          </el-form-item>
+          <el-form-item prop="areaAddress" label="详细地址 : ">
             <el-input
               class="_inputWidth"
-              v-model="formVal.orgName"
+              v-model="info.areaAddress"
               placeholder="请输入详细地址"
-          /></el-descriptions-item>
-          <el-descriptions-item label="单位简介:">
+              type="textarea"
+              maxlength="500"
+            />
+          </el-form-item>
+          <el-form-item prop="introduce" label="单位简介 : ">
             <el-input
               class="_inputWidth"
-              v-model="formVal.areaAddress"
+              v-model="info.introduce"
               placeholder="请输入单位简介"
               type="textarea"
-              :rows="5"
               maxlength="500"
-          /></el-descriptions-item>
-        </el-descriptions>
+            />
+          </el-form-item>
+        </el-form>
         <div class="bottom-title">
           <el-button @click="canceledit">取消</el-button>
           <el-button type="primary" @click="submit">保存</el-button>
@@ -134,6 +138,7 @@
 import {
   getOrganizationalDetail,
   getOrgTree,
+  saveOrganizational,
 } from "@/api/system/orgAnizational";
 import { getStorage } from "@/utils/auth";
 import { getData } from "@/api/dictionaryTable";
@@ -148,11 +153,12 @@ const natureList = ref([]);
 const ruleList = ref("");
 const isedit = ref(false);
 const options = ref(city);
-const formVal = reactive({
-  AreaCode: "",
-  orgName: "",
-  areaAddress: "",
-});
+const { proxy } = getCurrentInstance();
+const rules = {
+  areaRegion: [{ required: true, message: "请选择单位地址", trigger: "blur" }],
+  areaAddress: [{ required: true, message: "请输入详细地址", trigger: "blur" }],
+  introduce: [{ required: true, message: "请输入单位简介", trigger: "blur" }],
+};
 const blockMargin = computed(() => {
   const marginMap = {
     large: "32px",
@@ -163,6 +169,21 @@ const blockMargin = computed(() => {
     marginTop: marginMap[size.value] || marginMap.default,
   };
 });
+function submit() {
+  proxy.$refs.formVal.validate((valid, fields) => {
+    if (valid) {
+      info.value.areaCode = info.value.areaCode.join("-");
+      saveOrganizational(info.value).then((res) => {
+        if (res.code == 200) {
+          proxy.$modal.msgSuccess("修改成功");
+          isedit.value = false;
+        } else {
+          proxy.$modal.msgError(res.msg);
+        }
+      });
+    }
+  });
+}
 function handleChange(value) {
   let areaRegion = [];
   options.value.forEach((item) => {
@@ -184,11 +205,12 @@ function handleChange(value) {
       });
     }
   });
-  formVal.areaRegion = value.join("-");
-  console.log(formVal.areaRegion, "areaRegion");
+  areaRegion = areaRegion.join("-");
+  info.value.areaRegion = areaRegion;
 }
 function toedit() {
   isedit.value = true;
+  info.value.areaCode = info.value.areaCode.split("-");
 }
 function canceledit() {
   isedit.value = false;
