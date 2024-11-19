@@ -27,7 +27,7 @@
         class="hamburger-container"
         @toggleClick="toggleSideBar"
       />
-     <!-- <breadcrumb
+      <!-- <breadcrumb
         id="breadcrumb-container"
         class="breadcrumb-container"
         v-if="!settingsStore.topNav"
@@ -46,7 +46,9 @@
         @click="setDirver"
       >
         <div class="icon">
-          <el-icon style="color: #333"><Opportunity /></el-icon>
+          <el-icon :style="{ color: sliderObj.iconColor }"
+            ><Opportunity
+          /></el-icon>
         </div>
         <div :style="{ color: sliderObj.iconColor }">系统指引</div>
       </div>

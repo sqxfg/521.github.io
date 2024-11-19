@@ -37,11 +37,11 @@
 <script>
 	import {
 		getRecordDetailsList,
-	
+
 	} from "@/api/system/psychologicalWork";
 	import {
-		getData,
-	} from "@/api/dictionaryTable";
+		getLabelList
+	} from "@/api/system/scale";
 	import {
 		getTenantName,
 		getStorage
@@ -54,7 +54,7 @@
 					pageNum: 1,
 					pageSize: 10,
 					visId: "",
-					orgId:getStorage("orgId"),
+					orgId: getStorage("orgId"),
 					tenantName: getTenantName()
 				}, //列表接口数据
 				total: 0,
@@ -77,36 +77,37 @@
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
-			lookReport() {
-				// 查看报告
-			},
 			getList() {
-				this.queryParams.visId = this.visId
-				//任务列表
-				getRecordDetailsList(this.queryParams).then(res => {
-					this.tableData = res.rows
-					this.tableData.forEach(item => {
-						let arr = []
-						item.handleType = item.handleType.split(",")
-						item.handleType.forEach(Item => {
-							this.labelList.forEach(p => {
-								if (Item == p.dictValue) {
-									arr.push(p.dictLabel)
-								}
+				let data = {
+					pageNum: 1,
+					pageSize: 1000,
+					orgId: getStorage("orgId")
+				}
+				getLabelList(data).then((res) => {
+					this.labelList = res.rows;
+					this.queryParams.visId = this.visId
+					//任务列表
+					getRecordDetailsList(this.queryParams).then(res => {
+						this.tableData = res.rows
+						this.tableData.forEach(item => {
+							let arr = []
+							item.handleType = item.handleType.split(",")
+							item.handleType.forEach(Item => {
+								this.labelList.forEach(p => {
+									if (Item == p.id) {
+										arr.push(p.name)
+									}
 
+								})
 							})
+							item.handleTypeVal = arr.join(',')
 						})
-						item.handleTypeVal = arr.join(',')
+						this.total = res.total
 					})
-					this.total = res.total
 				})
 			}
 		},
-		mounted() {
-			getData("sys_dimension").then(res => {
-				this.labelList = res.data
-			})
-		}
+
 	}
 </script>
 

@@ -126,12 +126,29 @@
           :rules="rules"
         >
           <el-form-item prop="orgName" label="单位名称 : ">
-            <span>123</span>
+            <!-- <el-input
+              placeholder="请输入单位名称"
+              v-model="formVal.orgName"
+              class="_inputWidth"
+              disabled
+            /> -->
+            {{ formVal.orgName }}
           </el-form-item>
           <el-form-item prop="orgNature" label="单位性质 : ">
-            <span>456</span>
+            <!-- <el-input
+              placeholder="请输入单位性质"
+              v-model="formVal.orgNature"
+              class="_inputWidth"
+              disabled
+            /> -->
+            <span v-if="formVal.orgNature == 0">学校</span>
+            <span v-if="formVal.orgNature == 1">事业单位</span>
+            <span v-if="formVal.orgNature == 2">企业单位</span>
+            <span v-if="formVal.orgNature == 3">国家行政机关</span>
+            <span v-if="formVal.orgNature == 4">政府单位</span>
+            <span v-if="formVal.orgNature == 5">心理机构</span>
           </el-form-item>
-          <el-form-item label="教育阶段 : ">
+          <el-form-item prop="stage" label="教育阶段 : ">
             <el-select
               placeholder="请选择教育阶段"
               v-model="formVal.stage"
@@ -146,7 +163,7 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="教育学制 : ">
+          <el-form-item prop="educational" label="教育学制 : ">
             <el-select
               placeholder="请选择教育学制"
               v-model="formVal.educational"
@@ -183,8 +200,9 @@
               onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')"
             />
           </el-form-item>
-          <el-form-item label="单位地址 : ">
+          <el-form-item prop="areaRegion" label="单位地址 : ">
             <el-cascader
+              v-if="!formVal.areaRegion"
               placeholder="请选择单位地址"
               v-model="formVal.AreaCode"
               :options="options"
@@ -192,6 +210,9 @@
               @change="handleChange"
             >
             </el-cascader>
+            <div v-else>
+              {{ formVal.areaRegion }}
+            </div>
           </el-form-item>
           <el-form-item prop="areaAddress" label="详细地址 : ">
             <el-input
@@ -305,6 +326,10 @@
 </template>
 
 <script>
+import {
+  getOrganizationalDetail,
+  saveOrganizational,
+} from "@/api/system/orgAnizational";
 import { getTestTask } from "@/api/system/orgTesttask";
 import img1 from "@/assets/images/bgImage/img1.png";
 import img2 from "@/assets/images/bgImage/img2.png";
@@ -382,7 +407,28 @@ export default {
       leftNum: "",
       rightNum: "",
       formVal: {},
-      rules: {},
+      rules: {
+        stage: [{ required: true, message: "请选择教育学制", trigger: "blur" }],
+        educational: [
+          { required: true, message: "请选择教育学制", trigger: "blur" },
+        ],
+        specification: [
+          {
+            required: true,
+            message: "请选择人员账号生成规则",
+            trigger: "blur",
+          },
+        ],
+        namePrefix: [
+          { required: true, message: "请输入自定义前缀", trigger: "blur" },
+        ],
+        areaRegion: [
+          { required: true, message: "请选择单位地址", trigger: "blur" },
+        ],
+        areaAddress: [
+          { required: true, message: "请输入详细地址", trigger: "blur" },
+        ],
+      },
       stageList: [],
       educationalList: [],
       ruleList: [],
@@ -477,6 +523,7 @@ export default {
   },
   mounted() {
     this.getList();
+    this.getDetail();
     useUserStore()
       .getInfo()
       .then((res) => {
@@ -501,6 +548,29 @@ export default {
     }
   },
   methods: {
+    exportsReport() {
+      this.$refs["formVal"].validate((valid) => {
+        if (valid) {
+          saveOrganizational(this.formVal).then((res) => {
+            if (res.code == 200) {
+              this.$message({
+                message: "保存成功",
+                type: "success",
+              });
+              this.open1 = false;
+            } else {
+              this.$message.error(res.msg);
+            }
+          });
+        }
+      });
+    },
+    getDetail() {
+      let orgId = getStorage("orgId");
+      getOrganizationalDetail(orgId).then((res) => {
+        this.formVal = res.data;
+      });
+    },
     handleChange(value) {
       let areaRegion = [];
       this.options.forEach((item) => {
@@ -523,6 +593,7 @@ export default {
         }
       });
       this.formVal.areaRegion = areaRegion.join("-");
+      console.log("areaRegion", this.formVal.areaRegion);
       this.formVal.tenantName = getStorage("tenantName");
     },
     changeStage(e) {

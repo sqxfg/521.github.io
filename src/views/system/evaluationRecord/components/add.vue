@@ -1,7 +1,7 @@
 <template>
 
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
-		size="25%" class="el-drawer-pr" title="添加评价">
+		size="25%" class="el-drawer-pr" title="添加评价" @open="open">
 		<div class="el-drawer-line"></div>
 		<el-form label-width="120px" class="el-form-height" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="visId" label="选择人员 : " v-if="type==0">
@@ -12,7 +12,7 @@
 			</el-form-item>
 			<el-form-item prop="commentsType" label="评价维度 : ">
 				<el-select placeholder="请选择评价维度" v-model="formVal.commentsType" multiple class="el-drawer-input-width">
-					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of labelList"
+					<el-option :label="item.name" :value="item.id" v-for="(item,index) of labelList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
@@ -48,8 +48,8 @@
 	} from "@/api/system/psychologicalWork";
 
 	import {
-		getData,
-	} from "@/api/dictionaryTable";
+		getLabelList
+	} from "@/api/system/scale";
 	export default {
 		data() {
 			return {
@@ -90,7 +90,9 @@
 		},
 		props: ["rightDrawer", "type", "rowId"],
 		methods: {
-
+			open() {
+				this.getList()
+			},
 			beforeClose() {
 				this.$refs.formVal.resetFields();
 				this.$parent.rightDrawer = false
@@ -135,6 +137,31 @@
 				this.$refs[formName].resetFields();
 				this.$parent.rightDrawer = false
 			},
+			getList() {
+				let data = {
+					pageNum: 1,
+					pageSize: 100000,
+					orgId: getStorage("orgId"),
+					userId: getStorage("userId"),
+					roleId: getStorage("roleId")
+				}
+				getOrgVisitor(data).then(res => {
+					this.visitorList = res.rows
+					this.visitorList.forEach(item => {
+						item.label = item.visitorName
+						item.value = item.visitorId
+					})
+				})
+				let data2={
+					pageNum: 1,
+					pageSize: 1000,
+					orgId : getStorage("orgId")
+				}
+				getLabelList(data2).then((res) => {
+					this.labelList = res.rows;
+				});
+
+			}
 		},
 		watch: {
 			rightDrawer(val) {
@@ -142,26 +169,7 @@
 			},
 
 		},
-		mounted() {
-			let data = {
-				pageNum: 1,
-				pageSize: 100000,
-				orgId: getStorage("orgId"),
-				userId: getStorage("userId"),
-				roleId: getStorage("roleId")
-			}
-			getOrgVisitor(data).then(res => {
-				this.visitorList = res.rows
-				this.visitorList.forEach(item => {
-					item.label = item.visitorName
-					item.value = item.visitorId
-				})
-			})
-			getData("sys_dimension").then(res => {
-				this.labelList = res.data
-			})
 
-		}
 	}
 </script>
 
