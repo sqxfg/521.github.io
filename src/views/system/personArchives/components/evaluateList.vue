@@ -16,12 +16,13 @@
 </template>
 
 <script>
-	import {
-		getData,
-	} from "@/api/dictionaryTable";
+	
 	import {
 		getDetailsList
 	} from "@/api/system/psychologicalWork";
+	import {
+		getLabelList
+	} from "@/api/system/scale";
 	import {
 		getTenantName,
 		getStorage
@@ -50,31 +51,38 @@
 			},
 
 			getList() {
-				this.queryParams.visId=this.visId
-				//任务列表
-				getDetailsList(this.queryParams).then(res => {
-					this.tableData = res.rows
-					this.tableData.forEach(item => {
-						let arr = []
-						item.commentsType = item.commentsType.split(",")
-						item.commentsType.forEach(Item => {
-							this.labelList.forEach(p => {
-								if (Item == p.dictValue) {
-									arr.push(p.dictLabel)
-								}
-					
+				let data = {
+					pageNum: 1,
+					pageSize: 1000,
+					orgId: getStorage("orgId")
+				}
+				getLabelList(data).then((res) => {
+					this.labelList = res.rows;
+					this.queryParams.visId=this.visId
+					//任务列表
+					getDetailsList(this.queryParams).then(res => {
+						this.tableData = res.rows
+						this.tableData.forEach(item => {
+							let arr = []
+							item.commentsType = item.commentsType.split(",")
+							item.commentsType.forEach(Item => {
+								this.labelList.forEach(p => {
+									if (Item == p.id) {
+										arr.push(p.name)
+									}
+						
+								})
 							})
+							item.commentsTypeVal = arr.join(',')
 						})
-						item.commentsTypeVal = arr.join(',')
+						this.total = res.total
 					})
-					this.total = res.total
-				})
+				});
+			
 			}
 		},
 		mounted() {
-			getData("sys_dimension").then(res => {
-				this.labelList = res.data
-			})
+			
 		}
 	}
 </script>

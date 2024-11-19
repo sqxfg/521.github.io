@@ -178,7 +178,9 @@
 	import {
 		getData
 	} from "@/api/dictionaryTable";
-	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
+	import {
+		getLabelList
+	} from "@/api/system/scale";
 	export default {
 		data() {
 			return {
@@ -221,12 +223,11 @@
 		},
 
 		components: {
-			UniversalTitle,
 			addRecord,
 		},
 		methods: {
-			downLoadRecord(item,index) {
-				console.log(item,"？");
+			downLoadRecord(item, index) {
+				console.log(item, "？");
 				window.open(item.enclosure[index], "_self");
 			},
 			downLoad(index) {
@@ -277,6 +278,7 @@
 			},
 			// 咨询
 			getList() {
+
 				if (this.detailType == 0) {
 					this.queryParams.visId = this.$route.query.visId;
 					getRecordDetailsList(this.queryParams).then((res) => {
@@ -287,8 +289,8 @@
 							item.handleType = item.handleType.split(",");
 							item.handleType.forEach((Item) => {
 								this.labelList.forEach((p) => {
-									if (Item == p.dictValue) {
-										arr.push(p.dictLabel);
+									if (Item == p.id) {
+										arr.push(p.name);
 									}
 								});
 							});
@@ -312,8 +314,8 @@
 							item.commentsType = item.commentsType.split(",");
 							item.commentsType.forEach((Item) => {
 								this.labelList.forEach((p) => {
-									if (Item == p.dictValue) {
-										arr.push(p.dictLabel);
+									if (Item == p.id) {
+										arr.push(p.name);
 									}
 								});
 							});
@@ -356,10 +358,16 @@
 				this.treeList = res.data;
 			});
 
-			getData("sys_dimension").then((res) => {
-				this.labelList = res.data;
+			let data = {
+				pageNum: 1,
+				pageSize: 1000,
+				orgId: getStorage("orgId")
+			}
+			getLabelList(data).then((res) => {
+				this.labelList = res.rows;
+				this.getList();
 			});
-			this.getList();
+
 			getData("sys_user_sex").then((res) => {
 				this.sexList = res.data;
 			});
@@ -367,14 +375,16 @@
 	};
 </script>
 <style scoped>
-	.mT25{
+	.mT25 {
 		margin-top: 25px;
 	}
-	.fileStyle{
-		  display: flex;
-		  flex-direction: column;
-		  align-items: self-start;
+
+	.fileStyle {
+		display: flex;
+		flex-direction: column;
+		align-items: self-start;
 	}
+
 	.margin_title {
 		margin-left: 48px;
 		margin-top: 50px;
@@ -386,7 +396,7 @@
 		padding: 10px;
 	}
 
-	
+
 
 	._everyForm {
 		display: flex;
@@ -394,6 +404,4 @@
 		width: 60%;
 		flex-wrap: wrap;
 	}
-
-	
 </style>

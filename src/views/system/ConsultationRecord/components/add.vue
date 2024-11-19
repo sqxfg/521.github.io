@@ -1,17 +1,18 @@
 <template>
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
 		size="25%" @open="open" class="el-drawer-pr" title="添加人员记录">
-		 <div class="el-drawer-line"></div>
+		<div class="el-drawer-line"></div>
 		<el-form label-width="120px" class="el-form-height" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="visId" label="选择人员 : " v-if="type==0">
-				<el-select placeholder="请选择人员" v-model="formVal.visId" filterable @input="serchVal" @clear="open" clearable class="el-drawer-input-width">
+				<el-select placeholder="请选择人员" v-model="formVal.visId" filterable @input="serchVal" @clear="open"
+					clearable class="el-drawer-input-width">
 					<el-option :label="item.visitorName" :value="item.visitorId" v-for="(item,index) of visitorList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="HandleType" label="咨询维度 : ">
-				<el-select placeholder="请选择咨询维度" v-model="formVal.HandleType" multiple class="el-drawer-input-width"> 
-					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of labelList"
+				<el-select placeholder="请选择咨询维度" v-model="formVal.HandleType" multiple class="el-drawer-input-width">
+					<el-option :label="item.name" :value="item.id" v-for="(item,index) of labelList"
 						:key="index" />
 				</el-select>
 			</el-form-item>
@@ -36,8 +37,8 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="handleText" label="咨询记录 : ">
-				<el-input v-model="formVal.handleText" placeholder="请输入..." class="el-drawer-input-width" maxlength="20000"
-					type="textarea" />
+				<el-input v-model="formVal.handleText" placeholder="请输入..." class="el-drawer-input-width"
+					maxlength="20000" type="textarea" />
 			</el-form-item>
 			<el-form-item label="添加附件 : ">
 				<el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
@@ -74,8 +75,8 @@
 	} from "@/api/system/psychologicalWork";
 
 	import {
-		getData,
-	} from "@/api/dictionaryTable";
+		getLabelList
+	} from "@/api/system/scale";
 	import {
 		getTenantName,
 		getToken,
@@ -138,7 +139,7 @@
 
 
 				},
-				visitorList:""
+				visitorList: ""
 			}
 		},
 		props: ["rightDrawer", "type", "rowId", "consultingSource", ],
@@ -169,22 +170,30 @@
 					return false
 				}
 			},
-			getList(searchVal){
+			getList(searchVal) {
 				let Data = {
 					pageNum: 1,
 					pageSize: 30,
 					userId: getStorage("userId"),
 					orgId: getStorage("orgId"),
 					roleId: getStorage("roleId"),
-					searchValue:searchVal
-					
+					searchValue: searchVal
+
 				}
 				getOrgVisitor(Data).then(res => {
 					this.visitorList = res.rows
 				})
 			},
-			open(){
-				this.getList()
+			open() {
+				let data={
+					pageNum: 1,
+					pageSize: 1000,
+					orgId : getStorage("orgId")
+				}
+				getLabelList(data).then((res) => {
+					this.labelList = res.rows;
+					this.getList()
+				});
 			},
 			serchVal(e) {
 				this.getList(e.target.value)
@@ -252,17 +261,11 @@
 			},
 
 		},
-		mounted() {
-
-			getData("sys_dimension").then(res => {
-				this.labelList = res.data
-			})
-		}
+		
 	}
 </script>
 <style scoped>
-	:deep(.el-form-item){
+	:deep(.el-form-item) {
 		align-items: flex-start;
 	}
 </style>
-
