@@ -39,7 +39,9 @@
     >
       <div class="bodyItem">
         <div class="right-btns">
-          <el-button type="primary" @click="cancelfun">取消排班</el-button>
+          <el-button type="primary" @click="cancelfun(table)"
+            >取消排班</el-button
+          >
           <el-button type="" @click="changeWeek(-1, table, index)"
             >上一周</el-button
           >
@@ -158,28 +160,26 @@
       modal-class="custom-drawer-modal"
       class="el-drawer-pr"
     >
-      <div class="el-drawer-line"></div>
-      <div class="el-drawer-content">
-        <el-calendar v-model="dateValue" ref="calendar">
-          <template #date-cell="{ date, data }">
-            <div
-              style="width: 100%; height: 100%"
-              @click="handleDateClick(date, data)"
-            >
-              <div class="day">
-                <span>{{ data.day.split("-")[2] }}</span>
-                <!-- {{ data.day.slice(-2) }}
-                {{ data.isSelected ? "✔️" : "" }}
-                <span v-if="isSelected(date)" class="selected">✓</span> -->
-              </div>
-            </div>
-          </template>
-        </el-calendar>
-      </div>
-      <div slot="footer" class="el-drawer-btns">
-        <!-- <el-button @click="cancel">取 消</el-button> -->
-        <!-- <el-button type="primary" @click="submitForm">确 定</el-button> -->
-      </div>
+      <el-table
+        :data="dataList"
+        ref="myTable"
+        @selection-change="handleSelectionChange"
+      >
+        <el-table-column prop="counselorName" label="咨询师姓名">
+        </el-table-column>
+        <el-table-column prop="date" label="预约日期"> </el-table-column>
+        <el-table-column
+          type="selection"
+          width="55"
+          align="center"
+        ></el-table-column>
+      </el-table>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">取 消</el-button>
+        </div>
+      </template>
     </el-drawer>
     <!-- 取消原因弹窗 -->
     <el-dialog
@@ -218,9 +218,11 @@ import {
   cancelSchedule,
   scheduledListByModelId,
   checkAppointment,
+  getCounselorScheduleList,
+  batchCancelSchedule,
 } from "@/api/reservation/counselor.js";
 const { proxy } = getCurrentInstance();
-
+const dataList = ref([]);
 const router = useRouter();
 const titlecancel = ref("取消排班");
 const tableData = ref([]);
@@ -239,6 +241,16 @@ const cancleData = ref({
   dateTime: "", //日期
   reason: "", //原因
 });
+//多选数组
+const multipleSelection = ref([]);
+const handleSelectionChange = (val) => {
+  console.log(val, 123);
+  let arr = [];
+  val.forEach((item) => {
+    arr.push(item.date.substring(0, 10));
+  });
+  multipleSelection.value = arr;
+};
 const data = ref({
   counselorName: "",
   offset: 0,
@@ -247,30 +259,6 @@ const data = ref({
 onMounted(() => {
   init(0);
 });
-const selectedDates = ref([]);
-const isSelected = (date) => {
-  return selectedDates.value.some(
-    (selectedDate) =>
-      selectedDate.value.toDateString() === date.value.toDateString()
-  );
-  console.log(selectedDates.value, 123);
-};
-
-const handleDateClick = (date, data) => {
-  console.log(data, 123);
-  //   let day = date.getDay();
-  let span = document.getElementById(data.day);
-  console.log(span, 123);
-  //   const dateStr = date.value.toDateString();
-  //   if (isSelected(date)) {
-  //     selectedDates.value = selectedDates.value.filter(
-  //       (selectedDate) => selectedDate.value.toDateString() !== dateStr
-  //     );
-  //   } else {
-  //     selectedDates.value.push(new Date(date));
-  //   }
-};
-
 const Index = ref("");
 // 切换上一周下一周
 const changeWeek = (type, e, index) => {
@@ -294,9 +282,6 @@ const changeWeek = (type, e, index) => {
     init(1);
   }
 };
-function handleCellClick(date, data) {
-  console.log(date, data, date.getDate(), 156);
-}
 // 获取人员list
 const init = (a) => {
   if (a !== 1) {
@@ -365,7 +350,9 @@ const goPaiBan2 = (e) => {
     },
   });
 };
-
+const submitForm = () => {
+  let data = [];
+};
 // 点击取消
 const cancelPb = (row, e) => {
   cancleData.value.counselorId = row.counselorId;
@@ -392,8 +379,38 @@ const cancelPb = (row, e) => {
   });
   //
 };
-const cancelfun = () => {
+/** 取消按钮 */
+function cancel() {
+  open.value = false;
+  multipleSelection.value = [];
+}
+const cancelfun = (e) => {
+  let counselorName = e.counselorName;
   open.value = true;
+  getCounselorScheduleList(e.counselorId).then((res) => {
+    let list = [];
+    res.data.optTime.forEach((item) => {
+      let week = getWeek(item);
+      list.push({
+        counselorName: counselorName,
+        date: item + " " + "(" + week + ")",
+      });
+    });
+    dataList.value = list;
+  });
+};
+const getWeek = (date) => {
+  const week = new Date(date).getDay();
+  const weeks = [
+    "星期天",
+    "星期一",
+    "星期二",
+    "星期三",
+    "星期四",
+    "星期五",
+    "星期六",
+  ];
+  return weeks[week];
 };
 // 取消
 const cancle = () => {
@@ -549,7 +566,8 @@ const reset = () => {
   height: 100%;
   text-align: center;
   border-right: 1px solid #ebeef5;
-  width: 11.5%;
+  //   width: 11.5%;
+  width: 192px;
   display: flex;
   justify-content: center;
   align-items: center;

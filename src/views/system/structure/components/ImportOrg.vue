@@ -129,6 +129,7 @@ import {
 import {
   getImportErrorData,
   deleteImportErrorData,
+  getImportProcess,
 } from "@/api/system/structure";
 import { getData } from "@/api/dictionaryTable";
 export default {
@@ -156,7 +157,9 @@ export default {
         url:
           import.meta.env.VITE_APP_BASE_API +
           "/system/structure/importData/" +
-          getStorage("orgId")+"/"+Date.now(),
+          getStorage("orgId") +
+          "/" +
+          Date.now(),
       },
       downLoadUrl: "system/orgVisitor/importTemplate", //模板下载地址
       tableData: [],
@@ -168,6 +171,7 @@ export default {
     };
   },
   mounted() {
+    this.getErrorData();
     this.specification = getStorage("specification");
     //性别
     getData("sys_user_sex").then((res) => {
@@ -182,14 +186,14 @@ export default {
       this.healthList = res.data;
     });
 
-    if (getStorage("visImportData")) {
-      this.tableData = JSON.parse(getStorage("visImportData"));
-      console.log(this.tableData, "tableData");
-    }
-    if (getStorage("visActive")) {
-      this.active = getStorage("visActive");
-      console.log(this.active, "active");
-    }
+    // if (getStorage("visImportData")) {
+    //   this.tableData = JSON.parse(getStorage("visImportData"));
+    //   console.log(this.tableData, "tableData");
+    // }
+    // if (getStorage("visActive")) {
+    //   this.active = getStorage("visActive");
+    //   console.log(this.active, "active");
+    // }
 
     if (getStorage("visMsg")) {
       this.msg = getStorage("visMsg");
@@ -199,21 +203,39 @@ export default {
     indexMethod(index) {
       return (1 - 1) * 1 + index + 1;
     },
+    getImportProcess() {
+      getImportProcess().then((res) => {
+        this.progress = res.data.percent.slice(0, -1);
+      });
+    },
     /**文件上传中处理 */
     handleFileUploadProgress(event, file, fileList) {
       this.fileName = file.name;
       this.showProgress = true;
-      setTimeout(() => {
-        this.progress = 50;
-        setTimeout((res) => {
-          this.progress = (event.loaded / event.total) * 100;
-          this.uploadData.isUploading = true;
-          this.$message({
-            message: `组织数据导入完成`,
-            type: "success",
-          });
-        }, 3000);
+      let timer = setInterval(() => {
+        this.getImportProcess();
       }, 1000);
+      if (this.progress == "100%") {
+        clearInterval(timer);
+        this.showProgress = false;
+        this.uploadData.isUploading = true;
+        this.$message({
+          message: `组织数据导入完成`,
+          type: "success",
+        });
+      }
+
+      //   setTimeout(() => {
+      //     this.progress = 50;
+      //     setTimeout((res) => {
+      //       this.progress = (event.loaded / event.total) * 100;
+      //       this.uploadData.isUploading = true;
+      //       this.$message({
+      //         message: `组织数据导入完成`,
+      //         type: "success",
+      //       });
+      //     }, 3000);
+      //   }, 1000);
     },
     // 导出错误数据
     userDetail() {
@@ -259,7 +281,7 @@ export default {
       } else {
         setTimeout((res) => {
           this.active = 3;
-          setStorage("visActive", 3);
+          //   setStorage("visActive", 3);
           this.getErrorData();
         }, 5000);
       }
@@ -277,7 +299,10 @@ export default {
           item.errorCause = arry.join("");
         });
         this.tableData = res.data;
-        setStorage("visImportData", JSON.stringify(this.tableData));
+        if (this.tableData.length > 0) {
+          this.active = 3;
+        }
+        // setStorage("visImportData", JSON.stringify(this.tableData));
       });
     },
     next() {

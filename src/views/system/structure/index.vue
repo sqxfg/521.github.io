@@ -49,7 +49,11 @@
         >
       </el-col>
       <el-col :span="1.5">
-        <el-button class=" " type="primary" plain @click="importVal"
+        <el-button
+          :class="visActive == '3' ? 'tagbtn' : ''"
+          type="primary"
+          plain
+          @click="importVal"
           >导入组织</el-button
         >
       </el-col>
@@ -251,6 +255,7 @@ export default {
         pageSize: 10,
         typeName: "",
         strName: "",
+        visActive: "",
       }, //列表接口数据
     };
   },
@@ -330,6 +335,7 @@ export default {
     },
   },
   mounted() {
+    this.visActive = getStorage("visActive") || "";
     this.getArchitecture();
     this.getList();
   },
@@ -422,5 +428,16 @@ export default {
 
 ._pointer {
   cursor: pointer;
+}
+.tagbtn::after {
+  /* 红色小圆点 */
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #ff0000;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-left: 10px;
 }
 </style>
