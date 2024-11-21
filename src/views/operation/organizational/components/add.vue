@@ -71,8 +71,8 @@
             />
           </el-select>
         </el-form-item>
-        <!-- <el-form-item prop="AreaCode" label="单位地址 : "> -->
-        <el-form-item label="单位地址 : ">
+        <el-form-item prop="AreaCode" label="单位地址 : ">
+          <!-- <el-form-item label="单位地址 : "> -->
           <el-cascader
             placeholder="请选择单位地址"
             v-model="formVal.AreaCode"
@@ -463,7 +463,7 @@ export default {
         AreaCode: [
           {
             required: true,
-            validator: validateSelectRegular,
+            message: "请输入单位地址",
             trigger: "blur",
             regName: "单位地址",
           },
@@ -678,6 +678,7 @@ export default {
         if (valid) {
           this.$refs["formVal1"].validate((valid) => {
             if (valid) {
+              console.log("123", this.formVal);
               if (this.formVal.reportsLimitation) {
                 this.formVal.reportsLimitation = "0";
               } else {
@@ -688,9 +689,9 @@ export default {
               } else {
                 this.formVal.subordinateLimitation = "1";
               }
-
-              this.formVal.areaCode = this.formVal.AreaCode.join("-");
-
+              if (this.formVal.AreaCode.length > 0) {
+                this.formVal.areaCode = this.formVal.AreaCode.join("-");
+              }
               this.formVal.user.nickName = this.formVal.nickName;
               this.formVal.user.userName = this.formVal.userName;
               this.formVal.user.phonenumber = this.formVal.phonenumber;
@@ -704,7 +705,7 @@ export default {
                   "~" +
                   this.formVal.ContracrDate[1];
               }
-
+              console.log(this.formVal, "formVal");
               addCustomer(this.formVal)
                 .then((res) => {
                   if (res.code == "200") {

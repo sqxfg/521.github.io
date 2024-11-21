@@ -132,6 +132,7 @@ import {
   getImportProcess,
 } from "@/api/system/structure";
 import { getData } from "@/api/dictionaryTable";
+import { get } from "@vueuse/core";
 export default {
   data() {
     return {
@@ -148,19 +149,14 @@ export default {
         isUploading: false,
         // 是否更新已经存在的用户数据
         updateSupport: 0,
-        // 设置上传的请求头部
         headers: {
           Authorization: "Bearer " + getToken(),
           Tenantname: getTenantName(),
         },
         // 上传的地址
-        url:
-          import.meta.env.VITE_APP_BASE_API +
-          "/system/structure/importData/" +
-          getStorage("orgId") +
-          "/" +
-          Date.now(),
+        url: "",
       },
+      processNum: "",
       downLoadUrl: "system/orgVisitor/importTemplate", //模板下载地址
       tableData: [],
       msg: "",
@@ -171,6 +167,13 @@ export default {
     };
   },
   mounted() {
+    this.processNum = new Date().getTime();
+    this.uploadData.url =
+      import.meta.env.VITE_APP_BASE_API +
+      "/system/structure/importData/" +
+      getStorage("orgId") +
+      "/" +
+      this.processNum;
     this.getErrorData();
     this.specification = getStorage("specification");
     //性别
@@ -203,27 +206,26 @@ export default {
     indexMethod(index) {
       return (1 - 1) * 1 + index + 1;
     },
-    getImportProcess() {
-      getImportProcess().then((res) => {
-        this.progress = res.data.percent.slice(0, -1);
-      });
-    },
     /**文件上传中处理 */
     handleFileUploadProgress(event, file, fileList) {
       this.fileName = file.name;
       this.showProgress = true;
       let timer = setInterval(() => {
-        this.getImportProcess();
-      }, 1000);
-      if (this.progress == "100%") {
-        clearInterval(timer);
-        this.showProgress = false;
-        this.uploadData.isUploading = true;
-        this.$message({
-          message: `组织数据导入完成`,
-          type: "success",
+        getImportProcess(this.processNum).then((res) => {
+          this.progress = res.data.percent.slice(0, -1);
+          console.log(this.progress, "progress");
+          if (this.progress == "100") {
+            console.log("结束");
+            clearInterval(timer);
+            this.showProgress = false;
+            this.uploadData.isUploading = true;
+            this.$message({
+              message: `组织数据导入完成`,
+              type: "success",
+            });
+          }
         });
-      }
+      }, 1000);
 
       //   setTimeout(() => {
       //     this.progress = 50;
