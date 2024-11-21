@@ -9,19 +9,23 @@
 					:readonly="isRead" />
 			</el-form-item>
 			<el-form-item prop="phonenumber" label="手机号 : " v-if="specification === '2'">
-				<el-input :disabled="this.type == 1" v-model="formVal.phonenumber" placeholder="请输入手机号"
+				<el-input :disabled="type == 1" v-model="formVal.phonenumber" placeholder="请输入手机号"
 					class="el-drawer-input-width" type="number" :readonly="isRead" />
 			</el-form-item>
 			<el-form-item prop="identity" label="身份证号 : " v-if="specification === '3'">
-				<el-input :disabled="this.type == 1" v-model="formVal.identity" placeholder="请输入身份证号"
+				<el-input :disabled="type == 1" v-model="formVal.identity" placeholder="请输入身份证号"
 					class="el-drawer-input-width" maxlength="50" :readonly="isRead" />
 			</el-form-item>
 			<el-form-item prop="nickName" label="人员账号 : " v-if="specification === '4' || specification === '5'">
-				<el-input  v-model="specificationVal" placeholder="请输入人员账号"
-					style="width: 95px; " class="nickNameLeft"  disabled />
-			
-				<el-input :disabled="this.type == 1" v-model="formVal.nickName" placeholder="请输入人员账号"
-					style="width: 189px; " class="nickName" maxlength="20" :readonly="isRead" />
+				<div v-if="type==0">
+					<el-input  v-model="specificationVal"  placeholder="请输入人员账号"
+						style="width: 95px; " class="nickNameLeft"  disabled />
+								
+					<el-input :disabled="type == 1" v-model="formVal.nickName" placeholder="请输入人员账号"
+						style="width: 189px; " class="nickName" maxlength="20" :readonly="isRead" />
+				</div>
+				<el-input v-else :disabled="type == 1" v-model="formVal.nickName" placeholder="请输入人员账号"
+					class="el-drawer-input-width"  maxlength="20" :readonly="isRead" />
 			</el-form-item>
 			<el-form-item prop="sex" label="性别 : ">
 				<el-select placeholder="请选择性别" v-model="formVal.sex" :disabled="isRead" class="el-drawer-input-width">
@@ -61,7 +65,7 @@
             label: 'strName',
             checkStrictly: 'true',
             disabled: 'isDisabled',
-          }" clearable :disabled="isRead || this.type == 1" placeholder="请选择所属组织" v-model="formVal.StrId"
+          }" clearable :disabled="isRead || type == 1" placeholder="请选择所属组织" v-model="formVal.StrId"
 					@change="changeStr" class="el-drawer-input-width"></el-cascader>
 			</el-form-item>
 			<el-form-item prop="joinTask" v-if="showJoin">
@@ -133,7 +137,7 @@
 					StrId: "",
 					joinTask: "",
 				},
-				specificationVal: "",
+				specificationVal: "asdadasdsadsadsad",
 				healthList: "",
 				structureTypeList: "",
 				typeNameList: "",
@@ -203,9 +207,9 @@
 			},
 			openDrawer() {
 				let userObj = JSON.parse(getStorage("userObj"))
-				if(userObj.namePrefix){
-					this.specificationVal=userObj.namePrefix
-				}
+				// if(userObj.namePrefix){
+				// 	this.specificationVal=userObj.namePrefix
+				// }
 				this.specification = getStorage("specification");
 				this.isRead = false;
 				this.showJoin = false;

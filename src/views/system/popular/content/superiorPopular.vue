@@ -1,48 +1,45 @@
 <template>
 	<div class="organpopular">
-		<el-form :model="queryParams" ref="queryFormRef" :inline="true" v-show="showSearch" label-width="68px"
+
+		<el-form :model="queryParams" ref="queryFormRef" :inline="true"  label-width="68px"  class="_form"
 			@submit.native.prevent>
-			<el-form :model="queryParams" ref="queryFormRef" :inline="true" v-show="showSearch" label-width="68px"
-				@submit.native.prevent>
-				<el-form-item prop="title">
-					<el-input v-model="queryParams.title" placeholder="请输入科普标题" clearable @keyup.enter="handleQuery"
-						style="width: 200px" />
-				</el-form-item>
-				<el-form-item prop="type">
-					<el-select v-model="queryParams.type" placeholder="请选择科普类别">
-						<el-option v-for="item in popular_science_type" :key="item.value" :label="item.label"
-							:value="item.value" />
-					</el-select>
-				</el-form-item>
-				<el-form-item prop="labelId">
-					<el-select v-model="queryParams.labelId" placeholder="请选择标签">
-						<el-option v-for="item in labelList" :key="item.id" :label="item.name" :value="item.id" />
-					</el-select>
-				</el-form-item>
-				<el-form-item prop="pickerVal">
-					<el-date-picker @change="pickerChange" v-model="pickerVal" type="daterange"
-						value-format="YYYY-MM-DD" start-placeholder="发布开始时间" end-placeholder="发布结束时间" />
-				</el-form-item>
-				<!-- <el-form-item prop="status" >
+			<el-form-item prop="title">
+				<el-input v-model="queryParams.title" placeholder="请输入科普标题" clearable @keyup.enter="handleQuery"
+					style="width: 200px" />
+			</el-form-item>
+			<el-form-item prop="type">
+				<el-select v-model="queryParams.type" placeholder="请选择科普类别">
+					<el-option v-for="item in popular_science_type" :key="item.value" :label="item.label"
+						:value="item.value" />
+				</el-select>
+			</el-form-item>
+			<el-form-item prop="labelId">
+				<el-select v-model="queryParams.labelId" placeholder="请选择标签">
+					<el-option v-for="item in labelList" :key="item.id" :label="item.name" :value="item.id" />
+				</el-select>
+			</el-form-item>
+			<el-form-item prop="pickerVal">
+				<el-date-picker @change="pickerChange" v-model="pickerVal" type="daterange" value-format="YYYY-MM-DD"
+					start-placeholder="发布开始时间" end-placeholder="发布结束时间" />
+			</el-form-item>
+			<!-- <el-form-item prop="status" >
 					<el-select v-model="queryParams.status"  placeholder="请选择上架状态">
 						<el-option v-for="item in sys_popular_science_status" :key="item.value" :label="item.label"
 							:value="item.value" />
 					</el-select>
 				</el-form-item> -->
-				<el-form-item prop="top">
-					<el-select v-model="queryParams.top" placeholder="请选择置顶状态">
-						<el-option v-for="item in popular_science_top" :key="item.value" :label="item.label"
-							:value="item.value" />
-					</el-select>
-				</el-form-item>
-				<el-form-item>
-					<el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-					<el-button icon="refresh" @click="resetQuery">重置</el-button>
-				</el-form-item>
-			</el-form>
+			<el-form-item prop="top">
+				<el-select v-model="queryParams.top" placeholder="请选择置顶状态">
+					<el-option v-for="item in popular_science_top" :key="item.value" :label="item.label"
+						:value="item.value" />
+				</el-select>
+			</el-form-item>
+			<el-form-item>
+				<el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+				<el-button icon="refresh" @click="resetQuery">重置</el-button>
+			</el-form-item>
 		</el-form>
 		<el-row class="mb8">
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<el-table :data="tableList" style="width: 100%" @selection-change="handleSelectionChange">
 			<el-table-column type="selection" width="50" align="center" />
@@ -170,7 +167,6 @@
 	const uploadALYRef = ref()
 	const btnTitle = ref('')
 	const radioVal = ref('')
-	const showSearch = ref(true);
 	const tableList = ref([])
 	const total = ref(0)
 	const title = ref("添加科普内容")
@@ -342,6 +338,7 @@
 		height: 120px;
 		display: block;
 	}
+
 	.el-icon.avatar-uploader-icon {
 		font-size: 28px;
 		color: #8c939d;

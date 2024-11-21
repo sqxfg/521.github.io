@@ -4,7 +4,7 @@
       :model="queryParams"
       ref="queryForm"
       :inline="true"
-      v-show="showSearch"
+      class="_form"
       label-width="68px"
       @submit.native.prevent
     >
@@ -112,7 +112,6 @@ export default {
       // 遮罩层
       loading: true,
       // 显示搜索条件
-      showSearch: true,
       // 总条数
       total: 0,
       // 心理量表管理表格数据

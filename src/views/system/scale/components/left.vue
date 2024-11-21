@@ -4,9 +4,9 @@
       :model="queryParams"
       ref="queryForm"
       :inline="true"
-      v-show="showSearch"
       label-width="68px"
       @submit.native.prevent
+	  class="_form"
     >
       <el-form-item prop="name">
         <el-input
@@ -388,7 +388,6 @@ export default {
       // 非多个禁用
       multiple: true,
       // 显示搜索条件
-      showSearch: true,
       // 总条数
       total: 0,
       // 心理量表管理表格数据

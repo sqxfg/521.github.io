@@ -4,8 +4,8 @@
       :model="queryParams"
       ref="queryForm"
       :inline="true"
-      v-show="showSearch"
       label-width="68px"
+	  class="_form"
     >
       <el-form-item prop="name">
         <el-input
@@ -185,7 +185,6 @@ export default {
       // 选中数组
       ids: [],
       // 显示搜索条件
-      showSearch: true,
       // 总条数
       total: 0,
       // 心理量表管理表格数据

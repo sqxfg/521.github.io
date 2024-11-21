@@ -6,6 +6,7 @@
       :inline="true"
       label-width="68px"
       @submit.native.prevent
+	  class="_form"
     >
       <el-form-item prop="name">
         <el-input
@@ -39,16 +40,17 @@
           <el-button icon="refresh" @click="resetQuery">重置</el-button>
         </div>
       </el-form-item>
-      <el-row class="mb8">
-        <el-button
-          type="primary"
-          plain
-          @click="addFun"
-          v-hasPermi="['system:label:add']"
-          >添加标签</el-button
-        >
-      </el-row>
+      
     </el-form>
+	<el-row class="mb8">
+	  <el-button
+	    type="primary"
+	    plain
+	    @click="addFun"
+	    v-hasPermi="['system:label:add']"
+	    >添加标签</el-button
+	  >
+	</el-row>
     <el-table
       :data="labelList"
       style="width: 100%"
