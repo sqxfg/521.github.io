@@ -529,7 +529,13 @@ export default {
       .then((res) => {
         let roleId = res.user.roleId;
         let falg = res.user.org.perfectInfoFlag;
-        if (roleId == "118" && falg == "0") {
+        if (
+          (roleId == "118" ||
+            roleId == "102" ||
+            roleId == "5e3b8094ce7b46239891828f34049a72" ||
+            roleId == "b4576ce601564116bf91d67a0c6fe775") &&
+          falg == "0"
+        ) {
           this.open1 = true;
         } else {
           this.open1 = false;

@@ -113,9 +113,9 @@ export function deleteImportErrorData() {
         method: 'delete',
     })
 }
-export function getImportProcess() {
+export function getImportProcess(processNum) {
     return request({
-        url: '/system/structure/importProcess?processNum=1732002253499',
+        url: '/system/structure/importProcess?processNum=' + processNum,
         method: 'get',
         // params: data
     })

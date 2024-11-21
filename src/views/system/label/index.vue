@@ -106,14 +106,14 @@
             @click="handleDelete(scope.row)"
             >删除</el-button
           >
-          <el-button
+          <!-- <el-button
             link
             type="primary"
             size="small"
             v-hasPermi="['system:label:bindScale']"
             @click="handleBindScale(scope.row)"
             >绑定量表</el-button
-          >
+          > -->
         </template>
       </el-table-column>
     </el-table>
