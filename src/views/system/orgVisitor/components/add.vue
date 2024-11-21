@@ -1,7 +1,7 @@
 <template>
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" :modal="true" @closed="beforeClose"
 		@open="openDrawer" class="el-drawer-pr" size="25%" :title="title">
-	
+
 		<div class="el-drawer-line"></div>
 		<el-form label-width="120px" class="el-form-height" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="visitorName" label="姓名 : ">
@@ -17,8 +17,11 @@
 					class="el-drawer-input-width" maxlength="50" :readonly="isRead" />
 			</el-form-item>
 			<el-form-item prop="nickName" label="人员账号 : " v-if="specification === '4' || specification === '5'">
+				<el-input  v-model="specificationVal" placeholder="请输入人员账号"
+					style="width: 95px; " class="nickNameLeft"  readonly />
+			
 				<el-input :disabled="this.type == 1" v-model="formVal.nickName" placeholder="请输入人员账号"
-					class="el-drawer-input-width" maxlength="20" :readonly="isRead" />
+					style="width: 189px; " class="nickName" maxlength="20" :readonly="isRead" />
 			</el-form-item>
 			<el-form-item prop="sex" label="性别 : ">
 				<el-select placeholder="请选择性别" v-model="formVal.sex" :disabled="isRead" class="el-drawer-input-width">
@@ -61,14 +64,14 @@
           }" clearable :disabled="isRead || this.type == 1" placeholder="请选择所属组织" v-model="formVal.StrId"
 					@change="changeStr" class="el-drawer-input-width"></el-cascader>
 			</el-form-item>
-			<el-form-item prop="joinTask"  v-if="showJoin">
+			<el-form-item prop="joinTask" v-if="showJoin">
 				<div class="_radios">
 					<div class="_text _margin_0_auto">
 						当前组织内有测评任务，新添加人员是否加入此次测评任务？
 					</div>
 					<el-radio-group v-model="formVal.joinTask" class="_margin_0_auto">
 						<el-radio-button label="0">加入</el-radio-button>
-						<el-radio-button  label="1">不加入</el-radio-button>
+						<el-radio-button label="1">不加入</el-radio-button>
 					</el-radio-group>
 
 				</div>
@@ -130,6 +133,7 @@
 					StrId: "",
 					joinTask: "",
 				},
+				specificationVal: "ABCDEFGH",
 				healthList: "",
 				structureTypeList: "",
 				typeNameList: "",
@@ -198,6 +202,10 @@
 				this.$refs.cascader.togglePopperVisible(false)
 			},
 			openDrawer() {
+				let userObj = JSON.parse(getStorage("userObj"))
+				// if(userObj.namePrefix){
+				// 	this.specificationVal=userObj.namePrefix
+				// }
 				this.specification = getStorage("specification");
 				this.isRead = false;
 				this.showJoin = false;
@@ -349,34 +357,21 @@
 	};
 </script>
 
-<style scoped>
+<style  lang="scss">
 	/* --------添加弹出框--------------- */
 
-	._radios {
-		width: 100%;
-		display: flex;
-		justify-content: center;
-		flex-direction: column;
+	.nickNameLeft{
+		.el-input__wrapper {
+			border-top-right-radius: 0;
+			border-bottom-right-radius: 0;
+		}
 	}
-
-	.cancel {
-		background-color: rgba(242, 242, 242, 1) !important;
-		color: #7f7f7f !important;
-		border: none;
-	}
-
-	._addInputs {
-		align-items: center;
-	}
-
-	._input {
-		width: 250px;
-	}
-
-
-
-	._title {
-		color: #000;
-		font-weight: bolder;
+	.nickName {
+		margin-left: -1px;
+	
+		.el-input__wrapper {
+			border-top-left-radius: 0;
+			border-bottom-left-radius: 0;
+		}
 	}
 </style>
