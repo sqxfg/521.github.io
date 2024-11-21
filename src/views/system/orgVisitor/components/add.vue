@@ -18,7 +18,7 @@
 			</el-form-item>
 			<el-form-item prop="nickName" label="人员账号 : " v-if="specification === '4' || specification === '5'">
 				<el-input  v-model="specificationVal" placeholder="请输入人员账号"
-					style="width: 95px; " class="nickNameLeft"  readonly />
+					style="width: 95px; " class="nickNameLeft"  disabled />
 			
 				<el-input :disabled="this.type == 1" v-model="formVal.nickName" placeholder="请输入人员账号"
 					style="width: 189px; " class="nickName" maxlength="20" :readonly="isRead" />
