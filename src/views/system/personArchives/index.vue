@@ -1,6 +1,6 @@
 <template>
 	<div class="app-container">
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
 			label-width="68px">
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" />
@@ -38,7 +38,6 @@
 					@click="improveArchives">批量完善档案信息</el-button>
 			</el-col>
 
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 
 		<div>
@@ -184,7 +183,6 @@
 						regName: "模板"
 					}],
 				},
-				showSearch: true,
 				queryParams: {
 					searchValue: "",
 					pageNum: 1,
@@ -440,9 +438,7 @@
 		}
 	};
 </script>
-<style>
 
-</style>
 <style scoped>
 	.personNum {
 		display: flex;

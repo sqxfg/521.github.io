@@ -1,6 +1,6 @@
 <template>
 	<div class="app-container">
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
 			label-width="68px">
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" style="width: 160px;" />
@@ -62,7 +62,6 @@
 				</el-dropdown>
 			</el-col>
 
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
@@ -173,7 +172,6 @@
 	export default {
 		data() {
 			return {
-				showSearch: true,
 				queryParams: {
 					dateRange: [],
 					searchValue: "",
@@ -378,16 +376,7 @@
 						this.$message.error("请选择数据后再进行批量操作");
 						return false;
 					}
-					// this.dialogVisible = true;
-					// this.dialogData = {
-					// 	dialogTitle: "重置密码",
-					// 	dialogContent: `您一共选中${this.tableCheckedVal.length}人，请确定是否要重置这些人员的账号数据。重置后密码将修改为账号后六位`,
-					// 	btnContent: "重置密码",
-					// 	visitorId: this.tableCheckedVal,
-					// 	isChange: true,
-					// 	isBatch: isBatch,
-					// };
-
+					
 					this.dialogVisible = true;
 					this.dialogData = {
 						dialogTitle: "重置密码",
@@ -399,15 +388,7 @@
 						isPas: true
 					};
 				} else {
-					// this.dialogVisible = true;
-					// this.dialogData = {
-					// 	dialogTitle: "重置密码",
-					// 	dialogContent: `你确定要重置${val.visitorName}的密码吗？重置后密码将修改为XLjk@2024! `,
-					// 	btnContent: "重置密码",
-					// 	visitorId: val.visitorId,
-					// 	isChange: true,
-					// 	pasword: val.nickName.slice(-6),
-					// };
+					
 					this.dialogVisible = true;
 					this.dialogData = {
 						dialogTitle: "重置密码",
@@ -568,71 +549,7 @@
 </script>
 <style></style>
 <style scoped>
-	.ellipsis {
-		margin: 3px 0 0 12px;
-	}
 
-	/* ------------------------- */
-	:deep(.is-text) {
-		width: 40px !important;
-	}
 
-	:deep(.asterisk-left) {
-		margin-top: 10px !important;
-	}
-
-	/* 	:deep(.el-dialog:not(.is-fullscreen)) {
-		margin-top: 30vh !important;
-	}
- */
-	.closeBtn {
-		width: 15px;
-		height: 15px;
-		line-height: 11px;
-		border: 1px solid #aaa;
-		border-radius: 50%;
-		margin-left: 8px;
-		cursor: pointer;
-		text-align: center;
-		font-size: 12px;
-	}
-
-	.numColor {
-		color: #eb6100;
-	}
-
-	.conditions {
-		width: 170px;
-		color: #aaaaaa;
-		margin-left: 20px;
-		height: 40px;
-		line-height: 40px;
-		display: flex;
-		align-items: center;
-		margin-top: 10px;
-	}
-
-	.btn_position {
-		position: absolute;
-		right: 4%;
-		margin-top: 10px;
-	}
-
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 20px;
-		align-items: center;
-	}
-
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
-
-	._more {
-		color: #00bfbf;
-	}
-
-	._pointer {
-		cursor: pointer;
-	}
+	
 </style>
