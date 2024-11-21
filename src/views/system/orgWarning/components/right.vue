@@ -5,7 +5,6 @@
       ref="queryForm"
       :inline="true"
       class="_form"
-      v-show="showSearch"
       label-width="68px"
     >
       <el-form-item prop="searchValue">
@@ -55,11 +54,8 @@
         <el-button icon="refresh" @click="reset">重置</el-button>
       </el-form-item>
     </el-form>
-    <el-row :gutter="10" class="mb8" style="margin-top: 10px">
-      <right-toolbar
-        v-model:showSearch="showSearch"
-        @queryTable="getList"
-      ></right-toolbar>
+    <el-row :gutter="10" class="mb8" >
+      
     </el-row>
     <div>
       <el-table
@@ -215,7 +211,6 @@ import { getPersonneTypeList } from "@/api/system/orgVisitor";
 export default {
   data() {
     return {
-      showSearch: true,
       queryParams: {
         pageNum: 1,
         interveneStatus: "",
@@ -251,10 +246,7 @@ export default {
       // type 0 预警处理 1查看记录
       this.$router.push({
         path: "warningProcessing",
-        // status: status,
-        //   visitorId: row.visId,
-        //   scaleId: row.scaleId,
-        //   id: row.sourceId,
+       
         query: {
           scaleId: row.scaleId,
           id: row.sourceId,
@@ -336,51 +328,3 @@ export default {
 };
 </script>
 <style></style>
-<style scoped>
-.closeBtn {
-  width: 15px;
-  height: 15px;
-  line-height: 15px;
-  border: 1px solid #aaa;
-  border-radius: 50%;
-  margin-left: 8px;
-  cursor: pointer;
-  text-align: center;
-  font-size: 12px;
-}
-
-.numColor {
-  color: #eb6100;
-}
-
-.conditions {
-  width: 170px;
-  color: #aaaaaa;
-  margin-left: 20px;
-  height: 40px;
-  line-height: 40px;
-  display: flex;
-  align-items: center;
-  margin-top: 10px;
-}
-
-:deep(.el-drawer__header) {
-  margin-bottom: 0px !important;
-}
-
-.btn_position {
-  position: absolute;
-  right: 4%;
-  margin-top: 10px;
-}
-
-.el-form-item {
-  margin-bottom: 0px !important;
-  margin-top: 10px;
-  align-items: center;
-}
-
-:deep(.el-form-item__content) {
-  margin-left: 0px !important;
-}
-</style>

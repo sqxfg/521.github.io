@@ -8,7 +8,7 @@
 				<el-tree :data="treeData" class="el_tree" @node-click="clickTree"></el-tree>
 			</div>
 			<div class="_table">
-				<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+				<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
 					label-width="68px">
 					<el-form-item prop="searchValue">
 						<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" />
@@ -38,7 +38,7 @@
 						<el-button icon="refresh" @click="reset">重置</el-button>
 					</el-form-item>
 				</el-form>
-				<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+				<el-row :gutter="10" class="mb8" >
 
 					<el-col :span="1.5">
 						<el-button type="primary" :disabled="isDisabled" plain @click="goRepairTest('')">补测</el-button>
@@ -63,7 +63,6 @@
 							</template>
 						</el-dropdown>
 					</el-col>
-					<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 				</el-row>
 				<el-table :data="taskTesterListData" v-loading="loading" style="width: 100%; margin-bottom: 20px"
 					row-key="id" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
@@ -226,7 +225,6 @@
 	export default {
 		data() {
 			return {
-				showSearch: true,
 				total: 0, //列表条数
 				queryParams: {
 					pageNum: 1,
@@ -483,40 +481,25 @@
 		padding: 10px 0;
 	}
 
-	.border_t {
-		border-bottom: 1px solid #ebeef5;
-	}
+	
 
 	.el_tree {
 		width: 90%;
 		margin-top: 20px;
 	}
 
-	._pagination {
-		margin-left: 800px !important;
-	}
 
-	._form {
-		padding: 20px 0;
-	}
 
-	._btn_flex {
-		display: flex;
-		justify-content: end;
-		margin: 20px 0;
-	}
+	
+
 
 	._input {
 		width: 90%;
 	}
 
-	._Input {
-		width: 200px;
-	}
-
 	._tree {
 		width: 12%;
-		padding-top: 20px;
+		padding-top: 18px;
 	}
 
 	._table {
@@ -524,8 +507,4 @@
 		height: 85vh;
 	}
 
-	._bodyContent {
-		padding: 30px;
-
-	}
 </style>
