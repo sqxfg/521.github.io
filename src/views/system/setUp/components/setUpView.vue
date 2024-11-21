@@ -3,7 +3,7 @@
 		<backTop :backTitle="backTitle"></backTop>
 		<!-- 人员类型 -->
 		<div v-if="setType=='0'">
-			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
 				label-width="68px">
 				<el-form-item prop="typeName">
 					<el-input v-model="queryParams.typeName" placeholder="请输入人员类型" class="_input" />
@@ -13,11 +13,10 @@
 					<el-button icon="refresh" @click="reset">重置</el-button>
 				</el-form-item>
 			</el-form>
-			<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+			<el-row :gutter="10" class="mb8" >
 				<el-col :span="1.5">
 					<el-button class="_btn" plain type="primary" @click="addType('0')">添加类型</el-button>
 				</el-col>
-				<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 			</el-row>
 			<div>
 				<el-table :data="typeNameList" v-loading="loading" style="width: 100%; margin-bottom: 20px"
@@ -45,7 +44,7 @@
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
 		<div v-else>
-			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
 				label-width="68px">
 				<el-form-item prop="temName">
 					<el-input v-model="queryParams.temName" placeholder="请输入模板名称" class="_input" />
@@ -55,11 +54,10 @@
 					<el-button icon="refresh" @click="reset">重置</el-button>
 				</el-form-item>
 			</el-form>
-			<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+			<el-row :gutter="10" class="mb8" >
 				<el-col :span="1.5">
 					<el-button class="_btn" plain type="primary" @click="operateTem('0')">添加模板</el-button>
 				</el-col>
-				<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 			</el-row>
 			<div>
 				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px"
@@ -109,7 +107,6 @@
 	export default {
 		data() {
 			return {
-				showSearch: true,
 				queryParams: {
 					pageNum: 1,
 					pageSize: 10,

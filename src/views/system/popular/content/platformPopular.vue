@@ -1,6 +1,6 @@
 <template>
 	<div class="organpopular">
-		<el-form :model="queryParams" ref="queryFormRef" :inline="true" v-show="showSearch" label-width="68px"
+		<el-form :model="queryParams" ref="queryFormRef" :inline="true"  label-width="68px"  class="_form"
 			@submit.native.prevent>
 			<el-form-item prop="title">
 				<el-input v-model="queryParams.title" placeholder="请输入科普标题" clearable @keyup.enter="handleQuery"
@@ -43,7 +43,6 @@
 				v-hasPermi="['popular:content:add']">添加科普内容</el-button>
 			<el-button type="warning" plain @click="handleBachStatus('0')" v-hasRole="['admin']">批量上架</el-button>
 			<el-button type="warning" plain @click="handleBachStatus('1')" v-hasRole="['admin']">批量下架</el-button>
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<el-table :data="tableList" v-loading="loading" style="width: 100%" @selection-change="handleSelectionChange">
 			<el-table-column type="selection" width="50" align="center" />
@@ -324,7 +323,7 @@
 	const uploadALYRef = ref()
 	const btnTitle = ref('')
 	const radioVal = ref('')
-	const showSearch = ref(true);
+
 	const tableList = ref([])
 	const total = ref(0)
 	const title = ref("添加科普内容")

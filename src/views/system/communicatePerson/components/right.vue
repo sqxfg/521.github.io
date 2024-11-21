@@ -1,7 +1,6 @@
 <template>
 	<div>
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
-			label-width="68px">
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="请输入上报人/谈话对象" class="_input" />
 			</el-form-item>
@@ -27,14 +26,13 @@
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
 		</el-form>
-		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
-			<el-col :span="1.5"  v-hasPermi="['testtask:commissioner:list']">
+		<el-row :gutter="10" class="mb8">
+			<el-col :span="1.5" v-hasPermi="['testtask:commissioner:list']">
 				<el-button class="_btn" plain type="primary" @click="goList('')">心理委员列表</el-button>
 			</el-col>
-      <el-col :span="1.5">
-        <el-button class="_btn" plain type="warning" @click="exportTalk('')">导出心理委员谈话记录</el-button>
-      </el-col>
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+			<el-col :span="1.5">
+				<el-button class="_btn" plain type="warning" @click="exportTalk('')">导出心理委员谈话记录</el-button>
+			</el-col>
 		</el-row>
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
@@ -54,7 +52,7 @@
 						<div v-else-if="scope.row.mentalityStatus==1&&scope.row.mentalityWarn==3">异常(重度)</div>
 					</template>
 				</el-table-column>
-				
+
 				<el-table-column prop="workflowStatus" label="审核状态" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-if="scope.row.workflowStatus==0">{{scope.row.level=='0'?'待确认':'待上报'}}</div>
@@ -84,7 +82,7 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		
+
 		<!-- 上报 -->
 		<el-dialog class="custom-dialog-modal" v-model="showDialog" width="45%" @closed="beforeClose"
 			@open="beforeOpen">
@@ -115,7 +113,6 @@
 </template>
 
 <script>
-
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
@@ -131,7 +128,6 @@
 		data() {
 
 			return {
-				showSearch: true,
 				queryParams: {
 					searchValue: "",
 					pageNum: 1,
@@ -145,7 +141,7 @@
 				tableData: [],
 				dialogData: {},
 				dialogVisible: false,
-				
+
 				loading: true,
 				dateRange: [], //日期筛选
 				showDialog: false,
@@ -164,7 +160,7 @@
 				rows: ""
 			};
 		},
-		
+
 		methods: {
 			beforeClose() {
 				this.$refs['formVal'].resetFields()
@@ -186,7 +182,7 @@
 						this.formVal.level = this.rows.level
 						this.formVal.tenantName = getTenantName()
 						this.formVal.visId = this.rows.visId
-						
+
 						editCommunicate(this.formVal).then(res => {
 							this.$message({
 								message: '上报成功',
@@ -213,7 +209,7 @@
 				let data = {
 					orgId: getStorage("orgId"),
 					tenantName: getTenantName(),
-					personnelType : "1"
+					personnelType: "1"
 				}
 				this.download("/testtask/communicate/export", {
 					...data
@@ -232,14 +228,14 @@
 			},
 
 			operateBtn(item) {
-				if(item.updateTime){
+				if (item.updateTime) {
 					this.formVal.id = item.id
 					this.formVal.orgId = getStorage("orgId")
 					this.formVal.strId = item.strId
 					this.formVal.flowId = item.flowId
 					this.formVal.level = item.level
 					this.formVal.mentalityStatus = item.mentalityStatus
-					this.formVal.mentalityWarn =item.mentalityWarn
+					this.formVal.mentalityWarn = item.mentalityWarn
 					this.formVal.tenantName = getTenantName()
 					this.formVal.visId = item.visId
 					this.formVal.personnelType = item.personnelType
@@ -250,11 +246,11 @@
 						});
 						this.getList()
 					})
-				}else{
+				} else {
 					this.showDialog = true
 					this.rows = item
 				}
-				
+
 			},
 			search() {
 				if (this.createTime) {
@@ -275,7 +271,7 @@
 			},
 
 			goDetail(row) {
-				
+
 				this.$router.push({
 					path: "talkDetail",
 					query: {
@@ -326,56 +322,3 @@
 		}
 	};
 </script>
-<style>
-
-
-
-</style>
-<style scoped>
-	.closeBtn {
-		width: 15px;
-		height: 15px;
-		line-height: 15px;
-		border: 1px solid #aaa;
-		border-radius: 50%;
-		margin-left: 8px;
-		cursor: pointer;
-		text-align: center;
-		font-size: 12px;
-	}
-
-	.numColor {
-		color: #eb6100;
-	}
-
-	.conditions {
-		width: 170px;
-		color: #AAAAAA;
-		margin-left: 20px;
-		height: 40px;
-		line-height: 40px;
-		display: flex;
-		align-items: center;
-		margin-top: 10px;
-	}
-
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
-
-	.btn_position {
-		position: absolute;
-		right: 4%;
-		margin-top: 10px;
-	}
-
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 10px;
-		align-items: center;
-	}
-
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
-</style>

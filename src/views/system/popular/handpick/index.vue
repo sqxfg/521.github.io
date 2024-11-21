@@ -4,9 +4,9 @@
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
-      v-show="showSearch"
       label-width="68px"
       @submit.native.prevent
+	   class="_form"
     >
       <el-form-item prop="title">
         <el-input
@@ -74,10 +74,7 @@
         v-hasPermi="['popular:handpick:add']"
         >添加精选</el-button
       >
-      <right-toolbar
-        v-model:showSearch="showSearch"
-        @queryTable="getList"
-      ></right-toolbar>
+     
     </el-row>
     <el-table
       :data="tableList"
@@ -232,7 +229,6 @@ const tableRowId = ref("");
 const pickerVal = ref("");
 const labelList = ref([]);
 const total = ref(0);
-const showSearch = ref(true);
 const tableList = ref([]);
 //方法区域========================================================
 //时间选择监听

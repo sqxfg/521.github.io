@@ -5,7 +5,6 @@
       ref="queryForm"
       :inline="true"
       class="_form"
-      v-show="showSearch"
       label-width="68px"
     >
       <el-form-item prop="visitorName">
@@ -51,10 +50,7 @@
           >导出人员数据</el-button
         >
       </el-col>
-      <right-toolbar
-        v-model:showSearch="showSearch"
-        @queryTable="getList"
-      ></right-toolbar>
+     
     </el-row>
     <div>
       <el-table
@@ -132,7 +128,6 @@ import { getData } from "@/api/dictionaryTable";
 export default {
   data() {
     return {
-      showSearch: true,
       queryParams: {
         pageNum: 1,
         pageSize: 10,
@@ -292,71 +287,8 @@ export default {
   font-size: 25px;
 }
 
-.ellipsis {
-  margin: 3px 0 0 12px;
-}
 
-/* ------------------------- */
-:deep(.is-text) {
-  width: 40px !important;
-}
 
-:deep(.asterisk-left) {
-  margin-top: 10px !important;
-}
 
-/* 	:deep(.el-dialog:not(.is-fullscreen)) {
-		margin-top: 30vh !important;
-	}
- */
-.closeBtn {
-  width: 15px;
-  height: 15px;
-  line-height: 11px;
-  border: 1px solid #aaa;
-  border-radius: 50%;
-  margin-left: 8px;
-  cursor: pointer;
-  text-align: center;
-  font-size: 12px;
-}
 
-.numColor {
-  color: #eb6100;
-}
-
-.conditions {
-  width: 170px;
-  color: #aaaaaa;
-  margin-left: 20px;
-  height: 40px;
-  line-height: 40px;
-  display: flex;
-  align-items: center;
-  margin-top: 10px;
-}
-
-.btn_position {
-  position: absolute;
-  right: 4%;
-  margin-top: 10px;
-}
-
-.el-form-item {
-  margin-bottom: 0px !important;
-  margin-top: 20px;
-  align-items: center;
-}
-
-:deep(.el-form-item__content) {
-  margin-left: 0px !important;
-}
-
-._more {
-  color: #00bfbf;
-}
-
-._pointer {
-  cursor: pointer;
-}
 </style>

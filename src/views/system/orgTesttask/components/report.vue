@@ -1,6 +1,9 @@
 <template>
 	<div>
 		<backTop backTitle="T检验报告"></backTop>
+		<div class="_btns">
+			<el-button class="_btn"  type="primary" @click="goExports()">导出报告</el-button>
+		</div> 
 		<div class="allContent">
 			<div>
 				<div class="_content">
@@ -401,8 +404,8 @@
 
 	._btns {
 		position: absolute;
-		right: 10%;
-		top: 4%;
+		right: 5%;
+		top: 1%;
 	}
 
 	.scaleName {

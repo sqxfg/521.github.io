@@ -4,9 +4,9 @@
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
-      v-show="showSearch"
       label-width="68px"
       @submit.native.prevent
+	  class="_form"
     >
       <el-form-item prop="title">
         <el-input
@@ -97,10 +97,7 @@
         v-hasPermi="['popular:content:add']"
         >批量下架</el-button
       >
-      <right-toolbar
-        v-model:showSearch="showSearch"
-        @queryTable="getList"
-      ></right-toolbar>
+     
     </el-row>
     <el-table
       :data="tableList"
@@ -522,7 +519,6 @@ const pickerVal = ref("");
 const uploadALYRef = ref();
 const btnTitle = ref("");
 const radioVal = ref("");
-const showSearch = ref(true);
 
 const tableList = ref([]);
 const total = ref(0);
