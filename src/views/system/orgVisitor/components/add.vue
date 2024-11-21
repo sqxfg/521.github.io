@@ -137,7 +137,7 @@
 					StrId: "",
 					joinTask: "",
 				},
-				specificationVal: "asdadasdsadsadsad",
+				specificationVal: "",
 				healthList: "",
 				structureTypeList: "",
 				typeNameList: "",
