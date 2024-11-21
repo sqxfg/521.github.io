@@ -7,8 +7,8 @@
 				<el-step title="生成分析报告"></el-step>
 				<el-step title="完成"></el-step>
 			</el-steps>
-			<div v-if="active==1">
-				<el-form label-width="130px" :model="formVal" ref="formVal" :rules="rules" class="formVal">
+			<div v-if="active==1" class="steps1">
+				<el-form label-width="130px" :model="formVal" ref="formVal" :rules="rules">
 					<el-form-item label="检验类型 : ">
 						T检验分析
 					</el-form-item>
@@ -16,8 +16,7 @@
 						<el-input v-model="formVal.inspectName" placeholder="请输入检验名称" class="_inputWidth" />
 					</el-form-item>
 					<el-form-item prop="scaleId" label="量表选择 : ">
-						<el-select placeholder="请选择量表" v-model="formVal.scaleId"  clearable
-							class="_inputWidth">
+						<el-select placeholder="请选择量表" v-model="formVal.scaleId" clearable class="_inputWidth">
 							<el-option :label="item.scaleName" :value="item.scaleId" v-for="(item,index) of scaleList"
 								:key="index" />
 						</el-select>
@@ -41,7 +40,7 @@
 						<div class="mb10">
 							<div v-if="everyForms[index].SampleOneVal.sampleStrName" class="strVal">
 								组织 ：
-								<el-tooltip  effect="dark" :content="everyForms[index].SampleOneVal.sampleStrName"
+								<el-tooltip effect="dark" :content="everyForms[index].SampleOneVal.sampleStrName"
 									placement="top-start">
 									<div class="strName">
 										{{everyForms[index].SampleOneVal.sampleStrName}}
@@ -63,7 +62,7 @@
 						<div class="mb10">
 							<div v-if="everyForms[index].SampleTwoVal.sampleStrName" class="strVal">
 								组织 ：
-								<el-tooltip  effect="dark" :content="everyForms[index].SampleTwoVal.sampleStrName"
+								<el-tooltip effect="dark" :content="everyForms[index].SampleTwoVal.sampleStrName"
 									placement="top-start">
 									<div class="strName">
 										{{everyForms[index].SampleTwoVal.sampleStrName}}
@@ -116,7 +115,7 @@
 				</div>
 			</div>
 			<div class="btnBox">
-				<el-button type="primary" v-if="active==1"  @click="produceReport">生成分析报告
+				<el-button type="primary" v-if="active==1" @click="produceReport">生成分析报告
 				</el-button>
 			</div>
 		</div>
@@ -145,9 +144,9 @@
 			return {
 				active: 1,
 				tableCheckedVal: [],
-				scaleList:"",
+				scaleList: "",
 				formVal: {
-					scaleId:"",
+					scaleId: "",
 					inspectName: ""
 				},
 				rules: {
@@ -163,7 +162,7 @@
 						trigger: 'blur',
 						regName: "检验名称"
 					}],
-					
+
 				},
 				everyForms: [{
 					groupName: "组1",
@@ -220,7 +219,7 @@
 				});
 			},
 			checkSampleVal(num, index) {
-				
+
 				if (num == '2' && !this.everyForms[0].SampleOneVal.sampleStrId) {
 					this.$message.error('前先选择样本1数据!');
 					return false
@@ -274,8 +273,9 @@
 				})
 				this.$refs['formVal'].validate((valid) => {
 					if (valid) {
-						for(let i=0;i<this.everyForms.length;i++){
-							if (!this.everyForms[i].SampleOneVal.sampleStrId || !this.everyForms[i].SampleTwoVal.sampleStrId) {
+						for (let i = 0; i < this.everyForms.length; i++) {
+							if (!this.everyForms[i].SampleOneVal.sampleStrId || !this.everyForms[i].SampleTwoVal
+								.sampleStrId) {
 								this.$message.error('请完善检验分析数据!');
 								return false
 							}
@@ -296,14 +296,14 @@
 			next() {
 				this.active += this.active
 			},
-			getSacleList(){
-				
+			getSacleList() {
+
 				let data = {
 					taskId: this.taskId,
 					testNum: 0
 				}
 				getInitScaleDate(data).then(res => {
-					this.scaleList=res.scaleDateList
+					this.scaleList = res.scaleDateList
 				})
 			}
 		},
@@ -318,22 +318,24 @@
 				item.SampleOneVal.sampleName = item.sampleName1
 				item.SampleTwoVal.sampleName = item.sampleName2
 			})
-			this.taskId=this.$route.query.taskId
+			this.taskId = this.$route.query.taskId
 			this.getSacleList()
 		}
 	}
 </script>
 
 <style scoped>
-	.sampleTextStyle{
+	.sampleTextStyle {
 		color: #333;
 		font-size: 14px;
 	}
-	.strVal{
+
+	.strVal {
 		display: flex;
 		color: #333;
 		font-size: 14px;
 	}
+
 	.strName {
 		width: 200px;
 		overflow: hidden;
@@ -381,8 +383,11 @@
 		justify-content: end;
 	}
 
-	.formVal {
-		margin-top: 50px;
+	.steps1 {
+		height: 62vh;
+		overflow: auto;
+		margin-top: 38px;
+
 	}
 
 	.active1Style {
