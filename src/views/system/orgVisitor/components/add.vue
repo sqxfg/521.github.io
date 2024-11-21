@@ -133,7 +133,7 @@
 					StrId: "",
 					joinTask: "",
 				},
-				specificationVal: "ABCDEFGH",
+				specificationVal: "",
 				healthList: "",
 				structureTypeList: "",
 				typeNameList: "",
@@ -203,9 +203,9 @@
 			},
 			openDrawer() {
 				let userObj = JSON.parse(getStorage("userObj"))
-				// if(userObj.namePrefix){
-				// 	this.specificationVal=userObj.namePrefix
-				// }
+				if(userObj.namePrefix){
+					this.specificationVal=userObj.namePrefix
+				}
 				this.specification = getStorage("specification");
 				this.isRead = false;
 				this.showJoin = false;
