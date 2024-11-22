@@ -1,126 +1,129 @@
 <template>
-	<div class="app-container no-padding">
+	<div class="backView">
 		<backTop backTitle="测评分析"></backTop>
-		<div style="padding-top: 55px">
-			<el-steps :space="800" :active="active" finish-status="success" align-center>
-				<el-step title="检验分析项"></el-step>
-				<el-step title="生成分析报告"></el-step>
-				<el-step title="完成"></el-step>
-			</el-steps>
-			<div v-if="active==1" class="steps1">
-				<el-form label-width="130px" :model="formVal" ref="formVal" :rules="rules">
-					<el-form-item label="检验类型 : ">
-						T检验分析
-					</el-form-item>
-					<el-form-item prop="inspectName" label="检验名称 : ">
-						<el-input v-model="formVal.inspectName" placeholder="请输入检验名称" class="_inputWidth" />
-					</el-form-item>
-					<el-form-item prop="scaleId" label="量表选择 : ">
-						<el-select placeholder="请选择量表" v-model="formVal.scaleId" clearable class="_inputWidth">
-							<el-option :label="item.scaleName" :value="item.scaleId" v-for="(item,index) of scaleList"
-								:key="index" />
-						</el-select>
-					</el-form-item>
-				</el-form>
-				<div v-for="(item,index) of everyForms" class="everyForms">
-					<el-form :model="everyForms[index]" :ref="'everyForms'+index" class="_Form">
-						<div class="textStyle">检验分析至少确保有两个样本数据进行对比分析；请按照以下要求完善检验分析数据。</div>
-						<el-form-item prop="groupName">
-							<el-input v-model="everyForms[index].groupName" placeholder="请输入组名称" class="_inputWidth" />
+		<div class="app-container backfroundNone">
+			<div style="padding-top: 55px">
+				<el-steps :space="800" :active="active" align-center>
+					<el-step title="检验分析项"></el-step>
+					<el-step title="生成分析报告"></el-step>
+					<el-step title="完成"></el-step>
+				</el-steps>
+				<div v-if="active==1" class="steps1">
+					<el-form label-width="130px" :model="formVal" ref="formVal" :rules="rules">
+						<el-form-item label="检验类型 : ">
+							T检验分析
 						</el-form-item>
-						<el-form-item prop="sampleName1">
-							<el-input v-model="everyForms[index].sampleName1" placeholder="请输入样本1名称"
-								class="_inputWidth" />
-							<el-button size="small" type="primary" link @click="checkSampleVal('1',index)"
-								class="checkedBtn">
-								选择样本数据
-							</el-button>
+						<el-form-item prop="inspectName" label="检验名称 : ">
+							<el-input v-model="formVal.inspectName" placeholder="请输入检验名称" class="_inputWidth" />
 						</el-form-item>
-
-						<div class="mb10">
-							<div v-if="everyForms[index].SampleOneVal.sampleStrName" class="strVal">
-								组织 ：
-								<el-tooltip effect="dark" :content="everyForms[index].SampleOneVal.sampleStrName"
-									placement="top-start">
-									<div class="strName">
-										{{everyForms[index].SampleOneVal.sampleStrName}}
-									</div>
-								</el-tooltip>
-							</div>
-							<div v-if="everyForms[index].SampleOneVal.sexName" class="sampleTextStyle">
-								性别 ： {{everyForms[index].SampleOneVal.sexName}}
-							</div>
-						</div>
-						<el-form-item prop="sampleName2">
-							<el-input v-model="everyForms[index].sampleName2" placeholder="请输入样本2名称"
-								class="_inputWidth" />
-							<el-button size="small" type="primary" link @click="checkSampleVal('2',index)"
-								class="checkedBtn">
-								选择样本数据
-							</el-button>
+						<el-form-item prop="scaleId" label="量表选择 : ">
+							<el-select placeholder="请选择量表" v-model="formVal.scaleId" clearable class="_inputWidth">
+								<el-option :label="item.scaleName" :value="item.scaleId"
+									v-for="(item,index) of scaleList" :key="index" />
+							</el-select>
 						</el-form-item>
-						<div class="mb10">
-							<div v-if="everyForms[index].SampleTwoVal.sampleStrName" class="strVal">
-								组织 ：
-								<el-tooltip effect="dark" :content="everyForms[index].SampleTwoVal.sampleStrName"
-									placement="top-start">
-									<div class="strName">
-										{{everyForms[index].SampleTwoVal.sampleStrName}}
-									</div>
-								</el-tooltip>
-							</div>
-							<div v-if="everyForms[index].SampleTwoVal.sexName" class="sampleTextStyle">
-								性别 ： {{everyForms[index].SampleTwoVal.sexName}}
-							</div>
-
-						</div>
 					</el-form>
-					<div class="_text_btns">
-						<div style="margin-right: 12px;">
-							<el-button size="small" type="danger" link @click="empty(index)">
-								清空组
-							</el-button>
-						</div>
-						<div v-if="index+1==everyForms.length">
-							<el-button size="small" type="primary" link @click="delSample(index)" v-if="index!=0">
-								删除组
-							</el-button>
-							<el-button size="small" v-if="everyForms.length<11" type="primary" link
-								@click="addSample(index)">
-								添加组
-							</el-button>
+					<div v-for="(item,index) of everyForms" class="everyForms">
+						<el-form :model="everyForms[index]" :ref="'everyForms'+index" class="_Form">
+							<div class="textStyle">检验分析至少确保有两个样本数据进行对比分析；请按照以下要求完善检验分析数据。</div>
+							<el-form-item prop="groupName">
+								<el-input v-model="everyForms[index].groupName" placeholder="请输入组名称"
+									class="_inputWidth" />
+							</el-form-item>
+							<el-form-item prop="sampleName1">
+								<el-input v-model="everyForms[index].sampleName1" placeholder="请输入样本1名称"
+									class="_inputWidth" />
+								<el-button size="small" type="primary" link @click="checkSampleVal('1',index)"
+									class="checkedBtn">
+									选择样本数据
+								</el-button>
+							</el-form-item>
+
+							<div class="mb10">
+								<div v-if="everyForms[index].SampleOneVal.sampleStrName" class="strVal">
+									组织 ：
+									<el-tooltip effect="dark" :content="everyForms[index].SampleOneVal.sampleStrName"
+										placement="top-start">
+										<div class="strName">
+											{{everyForms[index].SampleOneVal.sampleStrName}}
+										</div>
+									</el-tooltip>
+								</div>
+								<div v-if="everyForms[index].SampleOneVal.sexName" class="sampleTextStyle">
+									性别 ： {{everyForms[index].SampleOneVal.sexName}}
+								</div>
+							</div>
+							<el-form-item prop="sampleName2">
+								<el-input v-model="everyForms[index].sampleName2" placeholder="请输入样本2名称"
+									class="_inputWidth" />
+								<el-button size="small" type="primary" link @click="checkSampleVal('2',index)"
+									class="checkedBtn">
+									选择样本数据
+								</el-button>
+							</el-form-item>
+							<div class="mb10">
+								<div v-if="everyForms[index].SampleTwoVal.sampleStrName" class="strVal">
+									组织 ：
+									<el-tooltip effect="dark" :content="everyForms[index].SampleTwoVal.sampleStrName"
+										placement="top-start">
+										<div class="strName">
+											{{everyForms[index].SampleTwoVal.sampleStrName}}
+										</div>
+									</el-tooltip>
+								</div>
+								<div v-if="everyForms[index].SampleTwoVal.sexName" class="sampleTextStyle">
+									性别 ： {{everyForms[index].SampleTwoVal.sexName}}
+								</div>
+
+							</div>
+						</el-form>
+						<div class="_text_btns">
+							<div style="margin-right: 12px;">
+								<el-button size="small" type="danger" link @click="empty(index)">
+									清空组
+								</el-button>
+							</div>
+							<div v-if="index+1==everyForms.length">
+								<el-button size="small" type="primary" link @click="delSample(index)" v-if="index!=0">
+									删除组
+								</el-button>
+								<el-button size="small" v-if="everyForms.length<11" type="primary" link
+									@click="addSample(index)">
+									添加组
+								</el-button>
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-			<div v-else-if="active==3" class="active3">
-				报告生成中请耐心等待….
-			</div>
-			<div v-else>
-				<div style="padding: 50px;">
-					<div style="font-size: 20px; font-weight: bold;">{{formVal.inspectName}}的检验报告已生成</div>
-					<div style="display: flex; margin-top: 80px;justify-content: space-between;">
-						<el-button size="default" type="primary" link>
-							T检验报告--{{nowDate}}
-						</el-button>
-						<div>
-							<el-button size="default" type="primary" link @click="downloadReport">
-								下载
+				<div v-else-if="active==3" class="active3">
+					报告生成中请耐心等待….
+				</div>
+				<div v-else>
+					<div style="padding: 50px;">
+						<div style="font-size: 20px; font-weight: bold;">{{formVal.inspectName}}的检验报告已生成</div>
+						<div style="display: flex; margin-top: 80px;justify-content: space-between;">
+							<el-button size="default" type="primary" link>
+								T检验报告--{{nowDate}}
 							</el-button>
-							<el-button size="default" type="primary" link @click="preview">
-								预览
-							</el-button>
+							<div>
+								<el-button size="default" type="primary" link @click="downloadReport">
+									下载
+								</el-button>
+								<el-button size="default" type="primary" link @click="preview">
+									预览
+								</el-button>
+							</div>
 						</div>
 					</div>
 				</div>
+				<div class="btnBox">
+					<el-button type="primary" v-if="active==1" @click="produceReport">生成分析报告
+					</el-button>
+				</div>
 			</div>
-			<div class="btnBox">
-				<el-button type="primary" v-if="active==1" @click="produceReport">生成分析报告
-				</el-button>
-			</div>
+			<sampleVal :showDialog="showDialog" :sampleNum="sampleNum" :taskId="taskId" :sampleIndex="sampleIndex">
+			</sampleVal>
 		</div>
-		<sampleVal :showDialog="showDialog" :sampleNum="sampleNum" :taskId="taskId" :sampleIndex="sampleIndex">
-		</sampleVal>
 	</div>
 </template>
 

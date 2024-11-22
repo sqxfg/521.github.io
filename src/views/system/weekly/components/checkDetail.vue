@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container no-padding" style="position: relative">
+	<div class="app-container backfroundNone" style="position: relative">
 		<backTop backTitle="周报详情"></backTop>
 		<div  v-if="isWeek=='1'">
 			<el-form ref="queryForm" :inline="true" class="_form" label-width="230px">

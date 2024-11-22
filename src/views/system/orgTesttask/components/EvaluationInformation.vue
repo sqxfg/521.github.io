@@ -1,69 +1,71 @@
 <template>
-	<div class="app-container no-padding">
+	<div class="backView">
 		<backTop backTitle="测评信息"></backTop>
-		
-		<UniversalTitle :Title="'测评信息'" style="margin-top: 25px;"></UniversalTitle>
-		<el-form label-width="130px" class="_everyForm" label-position="left">
-			<el-form-item label="测评类型 :">
-				{{detailRow.taskType=='1'?'团体测评':'个体测评'}}
-			</el-form-item>
-			<el-form-item label="测评名称 :" v-if="detailRow.taskType=='1'">
-				{{detailRow.taskName}}
-			</el-form-item>
-			<el-form-item label="测评群体 :" v-if="detailRow.taskGroup==0&&detailRow.taskType=='1'">
-				<div v-for="(p,index) of groupList">
-					<span v-if="p.dictValue==detailRow.taskGroup">{{p.dictLabel}}</span>
-				</div>
-			</el-form-item>
-			<el-form-item label="信息补充模板 :" v-if="detailRow.supplement==0">
-				<div v-if="detailRow.templateType==0">
-					简易模板
-				</div>
-				<div v-else>
-					自定义模板
-				</div>
-			</el-form-item>
-			<el-form-item label="测评活动时间 :">
-				<div>
-					{{detailRow.dateStart}}-{{detailRow.dateEnd}}
-				</div>
+		<div class="app-container backfroundNone">
 
-			</el-form-item>
-			<el-form-item label="选择量表 :">
-				{{detailRow.scaleName}}
-			</el-form-item>
-
-			<el-form-item label="咨询师 :">
-				{{detailRow.contactName}}
-			</el-form-item>
-			<el-form-item label="人员类型 :" v-if="detailRow.taskGroup!=2">
-				{{visTypeName}}
-			</el-form-item>
-			<el-form-item label="下属企业 :" v-if="detailRow.taskGroup==1">
-				<div>
-					<div class="_img">图片</div>
-					<div>
-						<el-button size="small" type="primary" link @click="goDetail(scope.row)">查看
-						</el-button>
-						<el-button size="small" type="primary" link @click="goDetail(scope.row)">下载
-						</el-button>
+			<UniversalTitle :Title="'测评信息'" style="margin-top: 25px;"></UniversalTitle>
+			<el-form label-width="130px" class="_everyForm" label-position="left">
+				<el-form-item label="测评类型 :">
+					{{detailRow.taskType=='1'?'团体测评':'个体测评'}}
+				</el-form-item>
+				<el-form-item label="测评名称 :" v-if="detailRow.taskType=='1'">
+					{{detailRow.taskName}}
+				</el-form-item>
+				<el-form-item label="测评群体 :" v-if="detailRow.taskGroup==0&&detailRow.taskType=='1'">
+					<div v-for="(p,index) of groupList">
+						<span v-if="p.dictValue==detailRow.taskGroup">{{p.dictLabel}}</span>
 					</div>
-				</div>
-			</el-form-item>
-			<el-form-item label="测评对象 :" v-if="detailRow.taskGroup!=2">
-				<div class="_personList">
-					<el-tooltip class="item" effect="dark" :content="detailRow.taskRange" placement="top-start">
-						{{detailRow.taskRange}}&nbsp;
-					</el-tooltip>
-				</div>
-			</el-form-item>
-			<el-form-item label="测评二维码 :" v-if="detailRow.taskGroup==2">
-				<div class="imgStyle">
-					<img :src="imgUrl" alt="" style="width: 100%;height: 100%;" />
-				</div>
+				</el-form-item>
+				<el-form-item label="信息补充模板 :" v-if="detailRow.supplement==0">
+					<div v-if="detailRow.templateType==0">
+						简易模板
+					</div>
+					<div v-else>
+						自定义模板
+					</div>
+				</el-form-item>
+				<el-form-item label="测评活动时间 :">
+					<div>
+						{{detailRow.dateStart}}-{{detailRow.dateEnd}}
+					</div>
 
-			</el-form-item>
-		</el-form>
+				</el-form-item>
+				<el-form-item label="选择量表 :">
+					{{detailRow.scaleName}}
+				</el-form-item>
+
+				<el-form-item label="咨询师 :">
+					{{detailRow.contactName}}
+				</el-form-item>
+				<el-form-item label="人员类型 :" v-if="detailRow.taskGroup!=2">
+					{{visTypeName}}
+				</el-form-item>
+				<el-form-item label="下属企业 :" v-if="detailRow.taskGroup==1">
+					<div>
+						<div class="_img">图片</div>
+						<div>
+							<el-button size="small" type="primary" link @click="goDetail(scope.row)">查看
+							</el-button>
+							<el-button size="small" type="primary" link @click="goDetail(scope.row)">下载
+							</el-button>
+						</div>
+					</div>
+				</el-form-item>
+				<el-form-item label="测评对象 :" v-if="detailRow.taskGroup!=2">
+					<div class="_personList">
+						<el-tooltip class="item" effect="dark" :content="detailRow.taskRange" placement="top-start">
+							{{detailRow.taskRange}}&nbsp;
+						</el-tooltip>
+					</div>
+				</el-form-item>
+				<el-form-item label="测评二维码 :" v-if="detailRow.taskGroup==2">
+					<div class="imgStyle">
+						<img :src="imgUrl" alt="" style="width: 100%;height: 100%;" />
+					</div>
+
+				</el-form-item>
+			</el-form>
+		</div>
 	</div>
 </template>
 

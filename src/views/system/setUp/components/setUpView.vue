@@ -1,88 +1,89 @@
 <template>
-	<div class="app-container no-padding" style="position: relative;">
+	<div class="backView">
 		<backTop :backTitle="backTitle"></backTop>
-		<!-- 人员类型 -->
-		<div v-if="setType=='0'">
-			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
-				label-width="68px">
-				<el-form-item prop="typeName">
-					<el-input v-model="queryParams.typeName" placeholder="请输入人员类型" class="_input" />
-				</el-form-item>
-				<el-form-item>
-					<el-button type="primary" icon="Search" @click="search">搜索</el-button>
-					<el-button icon="refresh" @click="reset">重置</el-button>
-				</el-form-item>
-			</el-form>
-			<el-row :gutter="10" class="mb8" >
-				<el-col :span="1.5">
-					<el-button class="_btn" plain type="primary" @click="addType('0')">添加类型</el-button>
-				</el-col>
-			</el-row>
-			<div>
-				<el-table :data="typeNameList" v-loading="loading" style="width: 100%; margin-bottom: 20px"
-					row-key="orgId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
-						width="80" />
-					<el-table-column prop="typeName" label="人员类型" show-overflow-tooltip />
-					<el-table-column prop="remark" label="备注" show-overflow-tooltip />
+		<div class="app-container backfroundNone" style="position: relative;">
 
-					<el-table-column label="操作" width="250">
-						<template #default="scope">
-							<el-button v-if="scope.row.increaseType=='1'" size="small" type="primary" link
-								@click="addType('1',scope.row)">
-								编辑
-							</el-button>
-							<el-button size="small" v-if="scope.row.increaseType=='1'" type="primary" link
-								@click="delectType(scope.row.typeId)">删除
-							</el-button>
-						</template>
-					</el-table-column>
-				</el-table>
+			<!-- 人员类型 -->
+			<div v-if="setType=='0'">
+				<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
+					<el-form-item prop="typeName">
+						<el-input v-model="queryParams.typeName" placeholder="请输入人员类型" class="_input" />
+					</el-form-item>
+					<el-form-item>
+						<el-button type="primary" icon="Search" @click="search">搜索</el-button>
+						<el-button icon="refresh" @click="reset">重置</el-button>
+					</el-form-item>
+				</el-form>
+				<el-row :gutter="10" class="mb8">
+					<el-col :span="1.5">
+						<el-button class="_btn" plain type="primary" @click="addType('0')">添加类型</el-button>
+					</el-col>
+				</el-row>
+				<div>
+					<el-table :data="typeNameList" v-loading="loading" style="width: 100%; margin-bottom: 20px"
+						row-key="orgId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+						<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+							width="80" />
+						<el-table-column prop="typeName" label="人员类型" show-overflow-tooltip />
+						<el-table-column prop="remark" label="备注" show-overflow-tooltip />
 
-			</div>
-			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
-				v-model:limit="queryParams.pageSize" @pagination="getList" />
-		</div>
-		<div v-else>
-			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
-				label-width="68px">
-				<el-form-item prop="temName">
-					<el-input v-model="queryParams.temName" placeholder="请输入模板名称" class="_input" />
-				</el-form-item>
-				<el-form-item>
-					<el-button type="primary" icon="Search" @click="search">搜索</el-button>
-					<el-button icon="refresh" @click="reset">重置</el-button>
-				</el-form-item>
-			</el-form>
-			<el-row :gutter="10" class="mb8" >
-				<el-col :span="1.5">
-					<el-button class="_btn" plain type="primary" @click="operateTem('0')">添加模板</el-button>
-				</el-col>
-			</el-row>
-			<div>
-				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px"
-					row-key="temId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
-					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
-						width="80" />
-					<el-table-column prop="temName" label="模板名称" show-overflow-tooltip />
-					<el-table-column prop="fieldIdNum" label="字段数量" show-overflow-tooltip />
-		
-					<el-table-column label="操作" width="250">
-						<template #default="scope">
-							<el-button size="small" type="primary" link @click="operateTem('1',scope.row)">
-								编辑
-							</el-button>
-							<el-button size="small" type="primary" link @click="delectTem(scope.row.temId)">删除
-							</el-button>
-						</template>
-					</el-table-column>
-				</el-table>
+						<el-table-column label="操作" width="250">
+							<template #default="scope">
+								<el-button v-if="scope.row.increaseType=='1'" size="small" type="primary" link
+									@click="addType('1',scope.row)">
+									编辑
+								</el-button>
+								<el-button size="small" v-if="scope.row.increaseType=='1'" type="primary" link
+									@click="delectType(scope.row.typeId)">删除
+								</el-button>
+							</template>
+						</el-table-column>
+					</el-table>
+
+				</div>
 				<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 					v-model:limit="queryParams.pageSize" @pagination="getList" />
 			</div>
+			<div v-else>
+				<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
+					<el-form-item prop="temName">
+						<el-input v-model="queryParams.temName" placeholder="请输入模板名称" class="_input" />
+					</el-form-item>
+					<el-form-item>
+						<el-button type="primary" icon="Search" @click="search">搜索</el-button>
+						<el-button icon="refresh" @click="reset">重置</el-button>
+					</el-form-item>
+				</el-form>
+				<el-row :gutter="10" class="mb8">
+					<el-col :span="1.5">
+						<el-button class="_btn" plain type="primary" @click="operateTem('0')">添加模板</el-button>
+					</el-col>
+				</el-row>
+				<div>
+					<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px"
+						row-key="temId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+						<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+							width="80" />
+						<el-table-column prop="temName" label="模板名称" show-overflow-tooltip />
+						<el-table-column prop="fieldIdNum" label="字段数量" show-overflow-tooltip />
+
+						<el-table-column label="操作" width="250">
+							<template #default="scope">
+								<el-button size="small" type="primary" link @click="operateTem('1',scope.row)">
+									编辑
+								</el-button>
+								<el-button size="small" type="primary" link @click="delectTem(scope.row.temId)">删除
+								</el-button>
+							</template>
+						</el-table-column>
+					</el-table>
+					<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+						v-model:limit="queryParams.pageSize" @pagination="getList" />
+				</div>
+			</div>
+			<addType :rightDrawer="rightDrawer" :type="type" :row="row"></addType>
+			<addTem :showTem="showTem" :type="temType" :row="row"></addTem>
 		</div>
-		<addType :rightDrawer="rightDrawer" :type="type" :row="row"></addType>
-		<addTem :showTem="showTem" :type="temType" :row="row"></addTem>
 	</div>
 </template>
 
@@ -103,7 +104,7 @@
 		getPersonneTypeList,
 		delectPersonneType
 	} from "@/api/system/orgVisitor";
-	
+
 	export default {
 		data() {
 			return {
@@ -121,10 +122,10 @@
 				setType: "",
 				temType: "",
 				typeNameList: [],
-				rightDrawer:false,
-				type:"",
-				row:"",
-				backTitle:""
+				rightDrawer: false,
+				type: "",
+				row: "",
+				backTitle: ""
 			};
 		},
 		components: {
@@ -222,10 +223,10 @@
 		},
 		mounted() {
 			this.setType = this.$route.query.setType
-			if(this.setType =='0'){
-				this.backTitle="人员类型设置"
-			}else{
-				this.backTitle="基本信息模板设置"
+			if (this.setType == '0') {
+				this.backTitle = "人员类型设置"
+			} else {
+				this.backTitle = "基本信息模板设置"
 			}
 			this.getList()
 		},
@@ -261,15 +262,11 @@
 		margin-top: 10px;
 	}
 
-	
+
 
 	.btn_position {
 		position: absolute;
 		right: 4%;
 		margin-top: 10px;
 	}
-
-	
-
-	
 </style>

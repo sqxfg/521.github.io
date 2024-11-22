@@ -1,44 +1,47 @@
 <template>
-	<div class="app-container no-padding">
+	<div class="backView">
 		<backTop backTitle="绑定推荐量表"></backTop>
-		<el-form :model="queryParams" ref="queryForm" :inline="true" label-width="68px" class="mT25">
-			<el-form-item prop="name">
-				<el-input v-model="queryParams.name" placeholder="请输入量表名称" clearable @keyup.enter="handleQuery" />
-			</el-form-item>
-			<el-form-item>
-				<el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-				<el-button icon="refresh" @click="resetQuery">重置</el-button>
-			</el-form-item>
-		</el-form>
+		<div class="app-container backfroundNone">
 
-		<el-table v-loading="loading" ref="tableRef" :data="scaleList" @select="selectVal"
-			@select-all="getSelectAllVal">
-			<el-table-column type="selection" width="55" align="center" selected />
-			<!-- <el-table-column label="" align="center" hidden prop="id" /> -->
-			<el-table-column label="量表名称" align="center" prop="name" />
-			<el-table-column label="量表介绍" align="center" prop="instruction" show-overflow-tooltip>
-				<template #default="scope">
-					<div v-html="scope.row.instruction"></div>
-				</template>
-			</el-table-column>
-			<el-table-column label="量表标签" align="center" prop="labelName" />
+			<el-form :model="queryParams" ref="queryForm" :inline="true" label-width="68px" class="mT25">
+				<el-form-item prop="name">
+					<el-input v-model="queryParams.name" placeholder="请输入量表名称" clearable @keyup.enter="handleQuery" />
+				</el-form-item>
+				<el-form-item>
+					<el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+					<el-button icon="refresh" @click="resetQuery">重置</el-button>
+				</el-form-item>
+			</el-form>
 
-		</el-table>
+			<el-table v-loading="loading" ref="tableRef" :data="scaleList" @select="selectVal"
+				@select-all="getSelectAllVal">
+				<el-table-column type="selection" width="55" align="center" selected />
+				<!-- <el-table-column label="" align="center" hidden prop="id" /> -->
+				<el-table-column label="量表名称" align="center" prop="name" />
+				<el-table-column label="量表介绍" align="center" prop="instruction" show-overflow-tooltip>
+					<template #default="scope">
+						<div v-html="scope.row.instruction"></div>
+					</template>
+				</el-table-column>
+				<el-table-column label="量表标签" align="center" prop="labelName" />
 
-		<pagination v-show="total>0" :total="total" v-model:page.sync="queryParams.pageNum"
-			v-model:limit.sync="queryParams.pageSize" @pagination="getList" />
-			
-		<div slot="footer" class="btnBox" v-if="isAdmin=='1'">
-			<el-button @click="close">取 消</el-button>
-			<el-button type="primary" @click="submitForm">
-				提交
-			</el-button>
-		</div>
-		<div slot="footer" class="btnBox" v-hasRole="['admin']">
-			<el-button @click="close">取 消</el-button>
-			<el-button type="primary" @click="submitForm">
-				提交
-			</el-button>
+			</el-table>
+
+			<pagination v-show="total>0" :total="total" v-model:page.sync="queryParams.pageNum"
+				v-model:limit.sync="queryParams.pageSize" @pagination="getList" />
+
+			<div slot="footer" class="btnBox" v-if="isAdmin=='1'">
+				<el-button @click="close">取 消</el-button>
+				<el-button type="primary" @click="submitForm">
+					提交
+				</el-button>
+			</div>
+			<div slot="footer" class="btnBox" v-hasRole="['admin']">
+				<el-button @click="close">取 消</el-button>
+				<el-button type="primary" @click="submitForm">
+					提交
+				</el-button>
+			</div>
 		</div>
 	</div>
 </template>
@@ -59,7 +62,7 @@
 	} = getCurrentInstance();
 	const total = ref(0)
 	const labelId = ref("")
-	const  isAdmin = ref("")
+	const isAdmin = ref("")
 	isAdmin.value = proxy.$route.query.isAdmin
 	labelId.value = proxy.$route.query.labelId
 	const loading = ref(false)
@@ -114,7 +117,7 @@
 	}
 
 	function submitForm() {
-		
+
 		if (selectIds.value.length > 3) {
 			proxy.$modal.msgError("最多绑定3个绑定量表");
 			return false
@@ -160,7 +163,7 @@
 						tableRef.value.toggleRowSelection(item,
 							true); //这步操作是让  页面显示选中的数据
 					}
-					
+
 				})
 			})
 			total.value = res.total;

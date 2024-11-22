@@ -1,103 +1,106 @@
 <template>
-	<div class="app-container no-padding">
+	<div class="backView">
 		<backTop backTitle="导入人员数据"></backTop>
-		<div style="padding-top: 55px">
-			<el-steps :space="800" :active="active" finish-status="success" align-center>
-				<el-step title="下载模板"></el-step>
-				<el-step title="导入数据"></el-step>
-				<el-step title="完成"></el-step>
-			</el-steps>
-			<div v-if="active == 1" class="stepView ">
-				<div class="textView">
-					<div>
-						1、数据导入时请仔细核对你您入的用户信息；
-					</div>
-					<div>
-						2、根据模板提示必填字段一定要补充完整；
-					</div>
-					<div>
-						3、导入时数据量越大导入时间越长，建议您拆分数据，多批次导入。
-					</div>
-				</div>
-			</div>
-			<div v-if="active == 2" class="stepView ">
-				<div class="textView " v-if="showProgress">
-					<div>{{fileName}}</div>
-					<el-progress :percentage="progress"></el-progress>
-					<div>
-						正在为您导入请您稍等片刻~
+		<div class="app-container backfroundNone">
+			<div style="padding-top: 55px">
+				<el-steps :space="800" :active="active" align-center>
+					<el-step title="下载模板"></el-step>
+					<el-step title="导入数据"></el-step>
+					<el-step title="完成"></el-step>
+				</el-steps>
+				<div v-if="active == 1" class="stepView ">
+					<div class="textView">
+						<div>
+							1、数据导入时请仔细核对你您入的用户信息；
+						</div>
+						<div>
+							2、根据模板提示必填字段一定要补充完整；
+						</div>
+						<div>
+							3、导入时数据量越大导入时间越长，建议您拆分数据，多批次导入。
+						</div>
 					</div>
 				</div>
-			</div>
-			<div v-if="active == 3" class="stepView " style="padding-top: 50px;">
-				<div class="active3Style">
-					<div>
-						{{msg}}
+				<div v-if="active == 2" class="stepView ">
+					<div class="textView " v-if="showProgress">
+						<div>{{fileName}}</div>
+						<el-progress :percentage="progress"></el-progress>
+						<div>
+							正在为您导入请您稍等片刻~
+						</div>
 					</div>
-					<!-- <el-button size="small" type="primary" link @click="userDetail(scope.row)">下载失败数据
+				</div>
+				<div v-if="active == 3" class="stepView " style="padding-top: 50px;">
+					<div class="active3Style">
+						<div>
+							{{msg}}
+						</div>
+						<!-- <el-button size="small" type="primary" link @click="userDetail(scope.row)">下载失败数据
 					</el-button> -->
+					</div>
+					<el-table :data="tableData" border stripe ref="TABLE" v-if="tableData.length>0">
+						<el-table-column type="selection" width="55" reserve-selection />
+						<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+							width="100" />
+						<el-table-column prop="visitorName" label="姓名" show-overflow-tooltip />
+						<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip v-if="specification=='4'" />
+						<el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip
+							v-if="specification=='2'" />
+						<el-table-column prop="identity" label="身份证号" show-overflow-tooltip v-if="specification=='3'" />
+						<el-table-column prop="sex" label="性别" show-overflow-tooltip>
+							<template #default="scope">
+								<div v-for="item of sexList">
+									<div v-if="scope.row.sex == item.dictValue">
+										{{ item.dictLabel }}
+									</div>
+								</div>
+							</template>
+						</el-table-column>
+						<el-table-column prop="strName" label="组织名称" show-overflow-tooltip />
+						<el-table-column prop="birthday" label="出生日期" show-overflow-tooltip />
+						<el-table-column prop="visTypeLabel" label="人员类型" show-overflow-tooltip />
+						<el-table-column prop="nation" label="民族" show-overflow-tooltip>
+							<template #default="scope">
+								<div v-for="item of nationList">
+									<div v-if="scope.row.nation == item.dictValue">
+										{{ item.dictLabel }}
+									</div>
+								</div>
+							</template>
+						</el-table-column>
+						<el-table-column prop="health" label="健康状况" show-overflow-tooltip>
+							<template #default="scope">
+								<div v-for="item of healthList">
+									<div v-if="scope.row.health == item.dictValue">
+										{{ item.dictLabel }}
+									</div>
+								</div>
+							</template>
+						</el-table-column>
+
+						<el-table-column prop="note" label="错误原因" show-overflow-tooltip />
+					</el-table>
+					<!-- 到了第三步存取错误数据 存取步骤 active的值 如果点了第三步的按钮 那么删除 -->
 				</div>
-				<el-table :data="tableData" border stripe ref="TABLE" v-if="tableData.length>0">
-					<el-table-column type="selection" width="55" reserve-selection />
-					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
-						width="100" />
-					<el-table-column prop="visitorName" label="姓名" show-overflow-tooltip />
-					<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip v-if="specification=='4'" />
-					<el-table-column prop="phonenumber" label="手机号" show-overflow-tooltip v-if="specification=='2'" />
-					<el-table-column prop="identity" label="身份证号" show-overflow-tooltip v-if="specification=='3'" />
-					<el-table-column prop="sex" label="性别" show-overflow-tooltip>
-						<template #default="scope">
-							<div v-for="item of sexList">
-								<div v-if="scope.row.sex == item.dictValue">
-									{{ item.dictLabel }}
-								</div>
-							</div>
-						</template>
-					</el-table-column>
-					<el-table-column prop="strName" label="组织名称" show-overflow-tooltip />
-					<el-table-column prop="birthday" label="出生日期" show-overflow-tooltip />
-					<el-table-column prop="visTypeLabel" label="人员类型" show-overflow-tooltip />
-					<el-table-column prop="nation" label="民族" show-overflow-tooltip>
-						<template #default="scope">
-							<div v-for="item of nationList">
-								<div v-if="scope.row.nation == item.dictValue">
-									{{ item.dictLabel }}
-								</div>
-							</div>
-						</template>
-					</el-table-column>
-					<el-table-column prop="health" label="健康状况" show-overflow-tooltip>
-						<template #default="scope">
-							<div v-for="item of healthList">
-								<div v-if="scope.row.health == item.dictValue">
-									{{ item.dictLabel }}
-								</div>
-							</div>
-						</template>
-					</el-table-column>
 
-					<el-table-column prop="note" label="错误原因" show-overflow-tooltip />
-				</el-table>
-				<!-- 到了第三步存取错误数据 存取步骤 active的值 如果点了第三步的按钮 那么删除 -->
-			</div>
-
-			<!-- 按钮 -->
-			<div class="btnBox" v-if="active==1">
-				<el-button type="primary" @click="downLoadFun">下载模板</el-button>
-				<el-button type="primary" @click="next" class="margin_f_100">下一步</el-button>
-			</div>
-			<div class="btnBox" v-if="active==2">
-				<!-- <el-button v-if="showProgress" type="primary" @click="backTop('1')">后台导入</el-button> -->
-				<!--  -->
-				<el-upload v-if=" !showProgress" ref="uploadRef" :show-file-list="false" class="upload-demo"
-					:headers="uploadData.headers" :action="uploadData.url" :disabled="uploadData.isUploading"
-					:on-progress="handleFileUploadProgress" :on-success="handleFileSuccess" :limit="1">
-					<el-button type="primary">上传导入数据</el-button>
-				</el-upload>
-			</div>
-			<div class="btnBox" v-if="active==3">
-				<el-button type="primary" @click="backTop">导入完成</el-button>
-				<el-button type="primary" @click="backTop" class="margin_f_100">重新导入</el-button>
+				<!-- 按钮 -->
+				<div class="btnBox" v-if="active==1">
+					<el-button type="primary" @click="downLoadFun">下载模板</el-button>
+					<el-button type="primary" @click="next" class="margin_f_100">下一步</el-button>
+				</div>
+				<div class="btnBox" v-if="active==2">
+					<!-- <el-button v-if="showProgress" type="primary" @click="backTop('1')">后台导入</el-button> -->
+					<!--  -->
+					<el-upload v-if=" !showProgress" ref="uploadRef" :show-file-list="false" class="upload-demo"
+						:headers="uploadData.headers" :action="uploadData.url" :disabled="uploadData.isUploading"
+						:on-progress="handleFileUploadProgress" :on-success="handleFileSuccess" :limit="1">
+						<el-button type="primary">上传导入数据</el-button>
+					</el-upload>
+				</div>
+				<div class="btnBox" v-if="active==3">
+					<el-button type="primary" @click="backTop">导入完成</el-button>
+					<el-button type="primary" @click="backTop" class="margin_f_100">重新导入</el-button>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -201,13 +204,13 @@
 			handleFileSuccess(response, file, fileList) {
 				let data = response.data.data
 				this.msg = response.data.msg
-				if(data){
+				if (data) {
 					data.forEach(item => {
 						if (item.createBy) {
 							this.tableData.push(item)
 						}
 					})
-					
+
 					setTimeout(res => {
 						this.active = 3
 						setStorage("visImportData", JSON.stringify(this.tableData))
@@ -215,12 +218,12 @@
 						setStorage("visActive", 3)
 						// 保存接口返回的错误数据+active
 					}, 5000)
-				}else{
+				} else {
 					setTimeout(res => {
 						this.active = 3
 					}, 5000)
 				}
-			
+
 
 			},
 			next() {

@@ -1,13 +1,13 @@
 <template>
-
-	<view class="app-container no-padding">
-		<backTop backTitle="添加周报"></backTop>
+<div class="backdiv"><backTop backTitle="添加周报"></backTop>
+	<div class="app-container backfroundNone">
+		
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form el-form-height" label-width="230px" :rules="rules">
 			<UniversalTitle :Title="'基本信息'"></UniversalTitle>
 			<el-form-item label="周报编号 :" prop="code">
-				<view>
+				<div>
 					{{weekNumber}}
-				</view>
+				</div>
 				<el-select placeholder="请选择周报编号" v-model="queryParams.code" filterable
 					style="width: 100px; margin-left: 10px;">
 					<el-option :label="item" :value="item" v-for="(item,index) of 5" :key="index" />
@@ -16,11 +16,11 @@
 			
 			<UniversalTitle :Title="'周报内容'"></UniversalTitle>
 			<el-form-item prop="followStudent" label="特别关注对象 : ">
-				<view  class="_personList">
+				<div  class="_personList">
 					<el-tooltip class="item" effect="dark" :content="warnVisList.toString()" placement="top-start">
 						{{warnVisList.toString()?warnVisList.toString():'暂无'}}
 					</el-tooltip>
-				</view>
+				</div>
 			</el-form-item>
 			<el-form-item prop="studentTrends" label="本班级学生心理动向 : ">
 				<el-input v-model="queryParams.studentTrends" placeholder="请输入..." class="_textarea" maxlength="200"
@@ -47,7 +47,8 @@
 			<el-button  @click="cancel('queryForm')">取消</el-button>
 			<el-button type="primary" @click="submitForm('queryForm')" class="margin_f_100">保存</el-button>
 		</div>
-	</view>
+	</div>
+	</div>
 </template>
 
 <script>
