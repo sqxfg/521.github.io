@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container" style="position: relative">
+	<div class="app-container no-padding" style="position: relative">
 		<backTop backTitle="危机事件详情"></backTop>
 		<el-descriptions class="el-descriptions-style" title="基本信息" border column="2">
 			<el-descriptions-item label="所属组织 :">{{detailRow.strName}}</el-descriptions-item>

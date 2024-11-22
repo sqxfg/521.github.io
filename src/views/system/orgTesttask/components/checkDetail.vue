@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container">
+	<div class="app-container no-padding">
 		<backTop backTitle="团体报告"></backTop>
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 			<el-form-item prop="strName">

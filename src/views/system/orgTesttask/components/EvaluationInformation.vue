@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container">
+	<div class="app-container no-padding">
 		<backTop backTitle="测评信息"></backTop>
 		
 		<UniversalTitle :Title="'测评信息'" style="margin-top: 25px;"></UniversalTitle>

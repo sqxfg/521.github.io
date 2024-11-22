@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container scaleModal">
+	<div class="app-container scaleModal no-padding">
 		<backTop backTitle="量表详情"></backTop>
 		<el-tabs v-model="activeName" class="mT25">
 			<el-tab-pane label="量表介绍" name="scaleInfo">

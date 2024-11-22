@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container">
+	<div class="app-container no-padding">
 		<backTop backTitle="心理工作详情"></backTop>
 		<div v-if="detailType == 0" class="mT25">
 			<UniversalTitle :Title="'咨询记录'"></UniversalTitle>

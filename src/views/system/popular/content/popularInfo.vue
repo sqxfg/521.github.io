@@ -1,6 +1,6 @@
 <template>
 
-	<div class="app-container" style="position: relative">
+	<div class="app-container no-padding" style="position: relative">
 		<backTop backTitle="科普详情"></backTop>
 		<el-descriptions :column="1">
 			<el-descriptions-item label="标题:" labelClassName="labelClassName">

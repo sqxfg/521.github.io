@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container" style="position: relative;">
+	<div class="app-container no-padding" style="position: relative;">
 		<backTop :backTitle="backTitle"></backTop>
 		<!-- 人员类型 -->
 		<div v-if="setType=='0'">

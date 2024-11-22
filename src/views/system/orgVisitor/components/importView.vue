@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container">
+	<div class="app-container no-padding">
 		<backTop backTitle="导入人员数据"></backTop>
 		<div style="padding-top: 55px">
 			<el-steps :space="800" :active="active" finish-status="success" align-center>
@@ -10,7 +10,7 @@
 			<div v-if="active == 1" class="stepView ">
 				<div class="textView">
 					<div>
-						1、数据导入时请仔细核对你导入的用户信息；
+						1、数据导入时请仔细核对你您入的用户信息；
 					</div>
 					<div>
 						2、根据模板提示必填字段一定要补充完整；

@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container">
+	<div class="app-container no-padding">
 		<backTop backTitle="预警名单"></backTop>
 		<el-row :gutter="10" class="mb8" style="margin-top: 25px">
 			

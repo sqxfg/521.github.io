@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container" style="position: relative">
+	<div class="app-container no-padding" style="position: relative">
 		<backTop backTitle="添加事件"></backTop>
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="230px" :rules="reules">
 			<UniversalTitle :Title="'基本信息'"></UniversalTitle>

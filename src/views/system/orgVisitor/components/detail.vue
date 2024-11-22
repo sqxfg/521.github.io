@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container" style="position: relative">
+	<div class="app-container no-padding" style="position: relative">
 		<backTop backTitle="查看人员"></backTop>
 		<el-descriptions class="el-descriptions-style" border column="2">
 			<div v-for="item of labelList">

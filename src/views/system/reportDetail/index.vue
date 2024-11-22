@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container">
+	<div class="app-container no-padding">
 		<backTop backTitle="报告明细"></backTop>
 		<div style="display: flex;">
 			<div class="_tree">

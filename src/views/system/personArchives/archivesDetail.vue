@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container">
+	<div class="app-container no-padding">
 		<backTop backTitle="查看电子档案"></backTop>
 		<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	" style="margin-top: 25px;">
 			<el-tab-pane :label="item" :name="index" v-for="(item,index) of labelList" >

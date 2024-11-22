@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container">
+	<div class="app-container no-padding">
 		<backTop backTitle="再次测评"></backTop>
 		<el-form label-width="130px" style="position: relative;" class="el-form-height" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="checkList" label="请选择预警范围 : ">

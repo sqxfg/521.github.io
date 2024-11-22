@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container" style="position: relative">
+	<div class="app-container no-padding" style="position: relative">
 		<backTop backTitle="谈心谈话详情"></backTop>
 		<div>
 			<el-descriptions class="el-descriptions-style" border column="2">

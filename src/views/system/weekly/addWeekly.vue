@@ -1,6 +1,6 @@
 <template>
 
-	<view class="app-container">
+	<view class="app-container no-padding">
 		<backTop backTitle="添加周报"></backTop>
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form el-form-height" label-width="230px" :rules="rules">
 			<UniversalTitle :Title="'基本信息'"></UniversalTitle>

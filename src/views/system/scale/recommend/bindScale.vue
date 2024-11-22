@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container">
+	<div class="app-container no-padding">
 		<backTop backTitle="绑定推荐量表"></backTop>
 		<el-form :model="queryParams" ref="queryForm" :inline="true" label-width="68px" class="mT25">
 			<el-form-item prop="name">

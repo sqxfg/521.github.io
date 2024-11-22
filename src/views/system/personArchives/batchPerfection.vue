@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container">
+	<div class="app-container no-padding">
 		<backTop backTitle="完善档案"></backTop>
 		<el-steps :space="800" :active="active" finish-status="success" align-center class="el-steps-style">
 			<el-step title="选择人员"></el-step>

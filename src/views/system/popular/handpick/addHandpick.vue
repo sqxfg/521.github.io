@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container">
+	<div class="app-container no-padding">
 		<backTop backTitle="添加精选"></backTop>
 		<el-form :model="addform" ref="queryFormRef" :inline="true" v-show="showSearch" label-width="68px" class="mt20"
 			@submit.native.prevent>

@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container">
+	<div class="app-container no-padding">
 		<backTop backTitle="预警处理"></backTop>
 		<div v-if="type == 0" class="marginT30">
 			<el-steps :space="800" :active="active" finish-status="success" align-center>

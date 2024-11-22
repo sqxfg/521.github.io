@@ -1,5 +1,5 @@
 <template>
-	<div class="app-container">
+	<div class="app-container no-padding">
 		<backTop backTitle="测评分析"></backTop>
 		<div style="padding-top: 55px">
 			<el-steps :space="800" :active="active" finish-status="success" align-center>
@@ -371,6 +371,7 @@
 		margin-top: 50px;
 		width: 800px;
 	}
+
 
 	._Form {
 		padding: 18px 30px;
