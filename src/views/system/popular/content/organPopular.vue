@@ -6,7 +6,7 @@
       :inline="true"
       label-width="68px"
       @submit.native.prevent
-	  class="_form"
+      class="_form"
     >
       <el-form-item prop="title">
         <el-input
@@ -97,7 +97,6 @@
         v-hasPermi="['popular:content:add']"
         >批量下架</el-button
       >
-     
     </el-row>
     <el-table
       :data="tableList"
@@ -1027,8 +1026,7 @@ getOrgNature();
 const getLabelLists = () => {
   let data = {
     orgId: getStorage("orgId"),
-    pageNum: 1,
-    pageSize: 100,
+    labelType: "1",
   };
   getLabelList(data).then((res) => {
     console.log(res, "resss123124134");

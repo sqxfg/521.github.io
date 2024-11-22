@@ -167,7 +167,7 @@
       <el-form-item label="咨询时间:">
         <span>9:00-10:00</span>
       </el-form-item>
-      <el-form-item label="※咨询维度:" prop="counselingDimension">
+      <el-form-item label="咨询维度:" prop="counselingDimension">
         <el-select
           v-model="appoint.counselingDimension"
           placeholder="请选择咨询维度"
@@ -180,20 +180,20 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="※咨询内容:" prop="counselingContent">
+      <el-form-item label="咨询内容:" prop="counselingContent">
         <el-input
           v-model="appoint.counselingContent"
           type="textarea"
         ></el-input>
       </el-form-item>
-      <el-form-item label="※预约人群:">
+      <el-form-item label="预约人群:">
         <el-radio-group v-model="appoint.appointmentType">
           <el-radio :label="'0'">单位内部人员</el-radio>
           <el-radio :label="'1'">社会游客人员</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item
-        label="※预约人员:"
+        label="预约人员:"
         prop="people"
         v-if="appoint.appointmentType == 0"
       >

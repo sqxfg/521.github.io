@@ -40,34 +40,6 @@
     </div>
     <div class="right-menu">
       <div
-        class="dataBigScreen"
-        style="margin-right: 10px"
-        :style="{ backgroundColor: sliderObj.bgIconColor }"
-        @click="OrgEquipmentMailbox"
-        v-hasPermi="['system:OrgEquipmentMailbox:list']"
-      >
-        <div class="icon">
-          <el-icon :style="{ color: sliderObj.iconColor }">
-            <Opportunity />
-          </el-icon>
-        </div>
-        <div :style="{ color: sliderObj.iconColor }">心理信箱</div>
-      </div>
-      <div
-        v-if="open1"
-        class="dataBigScreen"
-        style="margin-right: 10px"
-        :style="{ backgroundColor: sliderObj.bgIconColor }"
-        @click="setDirver"
-      >
-        <div class="icon">
-          <el-icon :style="{ color: sliderObj.iconColor }">
-            <Opportunity />
-          </el-icon>
-        </div>
-        <div :style="{ color: sliderObj.iconColor }">系统指引</div>
-      </div>
-      <div
         v-if="level == '1' && userStore.userDetail.orgNature != 5"
         class="dataBigScreen"
         :style="{ backgroundColor: sliderObj.bgIconColor }"
@@ -81,6 +53,35 @@
         </div>
         <div :style="{ color: sliderObj.iconColor }">大屏数据</div>
       </div>
+      <div
+        class="dataBigScreen"
+        style="width: 35px; padding: 0"
+        :style="{ backgroundColor: sliderObj.bgIconColor }"
+        @click="OrgEquipmentMailbox"
+        v-hasPermi="['system:OrgEquipmentMailbox:list']"
+      >
+        <div class="icon">
+          <el-icon :style="{ color: sliderObj.iconColor }">
+            <Message />
+          </el-icon>
+        </div>
+        <!-- <div :style="{ color: sliderObj.iconColor }">心理信箱</div> -->
+      </div>
+      <div
+        v-if="open1"
+        class="dataBigScreen"
+        style="width: 35px; padding: 0"
+        :style="{ backgroundColor: sliderObj.bgIconColor }"
+        @click="setDirver"
+      >
+        <div class="icon">
+          <el-icon :style="{ color: sliderObj.iconColor }">
+            <Opportunity />
+          </el-icon>
+        </div>
+        <!-- <div :style="{ color: sliderObj.iconColor }">系统指引</div> -->
+      </div>
+
       <template v-if="false">
         <!-- 	<el-tooltip content="消息" effect="dark" placement="bottom">
 					<div @click="chatClick" style="
@@ -585,6 +586,7 @@ const isSameDay = (currentDate) => {
   height: 35px;
   background: #fff;
   border-radius: 20px;
+  margin: 0 5px;
   text-align: center;
   margin-top: 7.5px;
   line-height: 35px;

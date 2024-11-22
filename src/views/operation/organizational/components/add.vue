@@ -71,7 +71,7 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item prop="AreaCode" label="单位地址 : ">
+        <el-form-item prop="areaRegion" label="单位地址 : ">
           <!-- <el-form-item label="单位地址 : "> -->
           <el-cascader
             placeholder="请选择单位地址"
@@ -460,7 +460,7 @@ export default {
             regName: "单位性质",
           },
         ],
-        AreaCode: [
+        areaRegion: [
           {
             required: true,
             message: "请输入单位地址",

@@ -93,7 +93,7 @@
           label-width="150px"
           :model="info"
           class="_addInputs"
-          ref="formVal"
+          ref="formValss"
           :rules="rules"
         >
           <el-form-item prop="areaRegion" label="单位地址 : ">
@@ -130,11 +130,189 @@
           <el-button type="primary" @click="submit">保存</el-button>
         </div>
       </div>
+      <!-- 系统基础设置 -->
+      <el-dialog
+        :title="title1"
+        v-model="open1"
+        width="1000px"
+        style="text-align: center"
+        :show-close="false"
+        :close-on-click-modal="false"
+        append-to-body
+      >
+        <div>
+          <el-form
+            label-width="150px"
+            :model="formVal"
+            class="_addInputs"
+            ref="formVal"
+            :rules="formrules"
+          >
+            <el-form-item prop="orgName" label="单位名称 : ">
+              {{ formVal.orgName }}
+            </el-form-item>
+            <el-form-item prop="orgNature" label="单位性质 : ">
+              <span v-if="formVal.orgNature == 0">学校</span>
+              <span v-if="formVal.orgNature == 1">事业单位</span>
+              <span v-if="formVal.orgNature == 2">企业单位</span>
+              <span v-if="formVal.orgNature == 3">国家行政机关</span>
+              <span v-if="formVal.orgNature == 4">政府单位</span>
+              <span v-if="formVal.orgNature == 5">心理机构</span>
+            </el-form-item>
+            <el-form-item prop="stage" label="教育阶段 : ">
+              <el-select
+                placeholder="请选择教育阶段"
+                v-model="formVal.stage"
+                @change="changeStage"
+                class="_inputWidth"
+              >
+                <el-option
+                  :label="item.dictLabel"
+                  :value="item.dictValue"
+                  v-for="(item, index) of stageList"
+                  :key="index"
+                />
+              </el-select>
+            </el-form-item>
+            <el-form-item prop="educational" label="教育学制 : ">
+              <el-select
+                placeholder="请选择教育学制"
+                v-model="formVal.educational"
+                class="_inputWidth"
+              >
+                <el-option
+                  :label="item.label"
+                  :value="item.value"
+                  v-for="(item, index) of educationalList"
+                  :key="index"
+                />
+              </el-select>
+            </el-form-item>
+            <el-form-item prop="specification" label="人员账号生成规则 : ">
+              <el-select
+                placeholder="请选择生成规则"
+                v-model="formVal.specification"
+                class="_inputWidth"
+                @change="changeRule"
+              >
+                <el-option
+                  :label="item.dictLabel"
+                  :value="item.dictValue"
+                  v-for="(item, index) of ruleList"
+                  :key="index"
+                />
+              </el-select>
+            </el-form-item>
+            <el-form-item prop="namePrefix" label="自定义前缀 : ">
+              <el-input
+                class="_inputWidth"
+                v-model="formVal.namePrefix"
+                placeholder="请输入自定义前缀"
+                onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')"
+              />
+            </el-form-item>
+            <el-form-item prop="areaRegion" label="单位地址 : ">
+              <el-cascader
+                v-if="!formVal.areaRegion"
+                placeholder="请选择单位地址"
+                v-model="formVal.AreaCode"
+                :options="options"
+                class="_inputWidth"
+                @change="handleChange"
+              >
+              </el-cascader>
+              <div v-else>
+                {{ formVal.areaRegion }}
+              </div>
+            </el-form-item>
+            <el-form-item prop="areaAddress" label="详细地址 : ">
+              <el-input
+                class="_inputWidth"
+                v-model="formVal.areaAddress"
+                placeholder="请输入详细地址"
+                type="textarea"
+                maxlength="500"
+              />
+            </el-form-item>
+          </el-form>
+          <div class="f-text">
+            <div style="font-size: 18px">
+              人员账号生成规则设定后不可进行修改，请谨慎设定
+            </div>
+            <div style="margin: 20px 0">
+              自定义人员账号：系统人员账号可根据自己单位的情况进行手动输入/导入
+            </div>
+            <div style="margin: 20px 0">
+              自定义前缀+自定义账号：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时会在您填写的账号前自动添加该前缀字符
+            </div>
+            <div style="margin: 20px 0">
+              自定义前缀+序列：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时系统会自动为您进行序列编码，你无需填写账号
+            </div>
+            <div style="margin: 20px 0">
+              自定义前缀+序列：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时系统会自动为您编写当前日期+序列编码为您生成账号
+            </div>
+            <div>
+              手机号：此方式需在添加或导入人员时完善手机号作为人员登录账号
+            </div>
+          </div>
+        </div>
+        <template #footer>
+          <div class="dialog-footer">
+            <el-button @click="open1 = false">稍后设置</el-button>
+            <el-button type="primary" @click="exportsReport">
+              保存设置
+            </el-button>
+          </div>
+        </template>
+      </el-dialog>
     </div>
   </div>
 </template>
 
 <script setup>
+// 小学 教育学制
+const educationalList0 = ref([
+  { value: "六年制", label: "六年制" },
+  { value: "五年制", label: "五年制" },
+]);
+// 初中 教育学制
+const educationalList1 = ref([
+  { value: "三年制", label: "三年制" },
+  { value: "四年制", label: "四年制" },
+]);
+// 高中 教育学制
+const educationalList2 = ref([{ value: "三年制", label: "三年制" }]);
+// 大学教育学制
+const educationalList3 = ref([
+  { value: "三年制", label: "三年制" },
+  { value: "四年制", label: "四年制" },
+  { value: "五年制", label: "五年制" },
+]);
+// 中职教育学制
+const educationalList4 = ref([
+  { value: "三年制", label: "三年制" },
+  { value: "五年制", label: "五年制" },
+]);
+// 高职教育学制
+const educationalList5 = ref([
+  { value: "三年制", label: "三年制" },
+  { value: "五年制", label: "五年制" },
+]);
+// 小学 + 初中 教育学制
+const educationalList6 = ref([
+  { value: "六三制", label: "六三制" },
+  { value: "五四制", label: "五四制" },
+]);
+// 初中 + 高中 教育学制
+const educationalList7 = ref([
+  { value: "三三制", label: "三三制" },
+  { value: "四三制", label: "四三制" },
+]);
+// 小学 + 初中 + 高中教育学制
+const educationalList8 = ref([
+  { value: "六三三制", label: "六三三制" },
+  { value: "五四三制", label: "五四三制" },
+]);
 import {
   getOrganizationalDetail,
   getOrgTree,
@@ -153,12 +331,33 @@ const natureList = ref([]);
 const ruleList = ref("");
 const isedit = ref(false);
 const options = ref(city);
+const formVal = ref({});
+const open1 = ref(false);
+const title1 = ref("系统基础设置");
 const { proxy } = getCurrentInstance();
+
+const formrules = {
+  stage: [{ required: true, message: "请选择教育学制", trigger: "blur" }],
+  educational: [{ required: true, message: "请选择教育学制", trigger: "blur" }],
+  specification: [
+    {
+      required: true,
+      message: "请选择人员账号生成规则",
+      trigger: "blur",
+    },
+  ],
+  namePrefix: [
+    { required: true, message: "请输入自定义前缀", trigger: "blur" },
+  ],
+  areaRegion: [{ required: true, message: "请选择单位地址", trigger: "blur" }],
+  areaAddress: [{ required: true, message: "请输入详细地址", trigger: "blur" }],
+};
 const rules = {
   areaRegion: [{ required: true, message: "请选择单位地址", trigger: "blur" }],
   areaAddress: [{ required: true, message: "请输入详细地址", trigger: "blur" }],
   introduce: [{ required: true, message: "请输入单位简介", trigger: "blur" }],
 };
+onMounted(() => {});
 const blockMargin = computed(() => {
   const marginMap = {
     large: "32px",
@@ -169,8 +368,32 @@ const blockMargin = computed(() => {
     marginTop: marginMap[size.value] || marginMap.default,
   };
 });
+const changeStage = (e) => {
+  if (e === "0") {
+    educationalList.value = educationalList0.value;
+  } else if (e === "1") {
+    educationalList.value = educationalList1.value;
+  } else if (e === "2") {
+    educationalList.value = educationalList2.value;
+  } else if (e === "3") {
+    educationalList.value = educationalList3.value;
+  } else if (e === "4") {
+    educationalList.value = educationalList4.value;
+  } else if (e === "5") {
+    educationalList.value = educationalList5.value;
+  } else if (e === "6") {
+    educationalList.value = educationalList6.value;
+  } else if (e === "7") {
+    educationalList.value = educationalList7.value;
+  } else if (e === "8") {
+    educationalList.value = educationalList8.value;
+  } else {
+  }
+  formVal.educational = "";
+};
+const exportsReport = () => {};
 function submit() {
-  proxy.$refs.formVal.validate((valid, fields) => {
+  proxy.$refs.formValss.validate((valid, fields) => {
     if (valid) {
       info.value.areaCode = info.value.areaCode.join("-");
       saveOrganizational(info.value).then((res) => {
@@ -219,6 +442,8 @@ function getDetail() {
   let orgId = getStorage("orgId");
   getOrganizationalDetail(orgId).then((res) => {
     info.value = res.data;
+    formVal.value = res.data;
+    console.log(formVal.value, "111111");
     let start = info.value.contractPeriod.split("~")[0].split("-");
     let end = info.value.contractPeriod.split("~")[1].split("-");
     let days =
@@ -310,5 +535,17 @@ getDetail();
     font-size: 15px;
     color: #666;
   }
+}
+.f-text {
+  text-align: left;
+  background-color: #aaaaaa;
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.dialog-footer {
+  display: flex;
+  justify-content: center;
 }
 </style>

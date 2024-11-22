@@ -6,7 +6,7 @@
       :inline="true"
       label-width="68px"
       @submit.native.prevent
-	   class="_form"
+      class="_form"
     >
       <el-form-item prop="title">
         <el-input
@@ -74,7 +74,6 @@
         v-hasPermi="['popular:handpick:add']"
         >添加精选</el-button
       >
-     
     </el-row>
     <el-table
       :data="tableList"
@@ -357,6 +356,7 @@ const getList = () => {
 const getLabelLists = () => {
   let data = {
     orgId: getStorage("orgId"),
+    labelType: 1,
   };
   getLabelList(data).then((res) => {
     labelList.value = res.rows;

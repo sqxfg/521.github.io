@@ -126,27 +126,10 @@
           :rules="rules"
         >
           <el-form-item prop="orgName" label="单位名称 : ">
-            <!-- <el-input
-              placeholder="请输入单位名称"
-              v-model="formVal.orgName"
-              class="_inputWidth"
-              disabled
-            /> -->
             {{ formVal.orgName }}
           </el-form-item>
           <el-form-item prop="orgNature" label="单位性质 : ">
-            <!-- <el-input
-              placeholder="请输入单位性质"
-              v-model="formVal.orgNature"
-              class="_inputWidth"
-              disabled
-            /> -->
-            <span v-if="formVal.orgNature == 0">学校</span>
-            <span v-if="formVal.orgNature == 1">事业单位</span>
-            <span v-if="formVal.orgNature == 2">企业单位</span>
-            <span v-if="formVal.orgNature == 3">国家行政机关</span>
-            <span v-if="formVal.orgNature == 4">政府单位</span>
-            <span v-if="formVal.orgNature == 5">心理机构</span>
+            {{ formVal.orgNature }}
           </el-form-item>
           <el-form-item prop="stage" label="教育阶段 : ">
             <el-select
