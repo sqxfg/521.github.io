@@ -77,14 +77,14 @@
 
 			<div class="btnBox" v-if="active==4">
 				<el-button type="primary" v-if="active==4" @click="againImport('formVal')" class="">重新导入数据</el-button>
-				<el-button type="primary" v-if="active==4" @click="back('formVal')" class="margin_f_100">完成</el-button>
+				<el-button type="primary" v-if="active==4" @click="back('formVal')" class="margin_f_20">完成</el-button>
 			</div>
 			<div class="btnBox" v-else>
 				<el-button type="primary" v-if="active!=1" @click="lastStep('formVal')" class="">上一步</el-button>
 				<el-button type="primary" v-if="active!=3" @click="submitForm('formVal')"
-					class="margin_f_100">下一步</el-button>
+					class="margin_f_20">下一步</el-button>
 				<el-upload ref="uploadRef" v-if="active==3" :action="uploadUrl" :show-file-list="false" accept=".xlsx"
-					:before-upload="handleUploadImgBefore" class="margin_f_100" :headers="headers" :limit="1"
+					:before-upload="handleUploadImgBefore" class="margin_f_20" :headers="headers" :limit="1"
 					:on-success="handleUploadSuccess" :file-list="fileList" :on-progress="handleFileUploadProgress"
 					:on-change="handleChange" :on-remove="handleRemove">
 					<el-button type="primary">上传导入数据</el-button>

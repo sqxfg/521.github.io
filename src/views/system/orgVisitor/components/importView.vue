@@ -86,7 +86,7 @@
 				<!-- 按钮 -->
 				<div class="btnBox" v-if="active==1">
 					<el-button type="primary" @click="downLoadFun">下载模板</el-button>
-					<el-button type="primary" @click="next" class="margin_f_100">下一步</el-button>
+					<el-button type="primary" @click="next" class="margin_f_20">下一步</el-button>
 				</div>
 				<div class="btnBox" v-if="active==2">
 					<!-- <el-button v-if="showProgress" type="primary" @click="backTop('1')">后台导入</el-button> -->
@@ -99,7 +99,7 @@
 				</div>
 				<div class="btnBox" v-if="active==3">
 					<el-button type="primary" @click="backTop">导入完成</el-button>
-					<el-button type="primary" @click="backTop" class="margin_f_100">重新导入</el-button>
+					<el-button type="primary" @click="backTop" class="margin_f_20">重新导入</el-button>
 				</div>
 			</div>
 		</div>
@@ -250,6 +250,22 @@
 </script>
 
 <style scoped lang="scss">
+	:deep(.el-step__icon) {
+		width: 40px;
+		height: 40px;
+		font-size: 20px;
+	}
+
+	:deep(.el-step__title) {
+		font-weight: 100 !important;
+	}
+
+	:deep(.el-step__line) {
+		left: 60% !important;
+		right: -40% !important;
+		top: 20px !important;
+	}
+
 	.active3Style {
 		display: flex;
 		justify-content: space-between;
@@ -263,26 +279,7 @@
 		min-height: 100%;
 	}
 
-	.btnBox {
-		height: 60px;
-		line-height: 60px;
-		/* padding: 0 10px; */
-		box-shadow: -1.33px -5.33px 13.33px 0px rgba(0, 0, 0, 0.05);
 
-		display: flex;
-		align-items: center;
-		color: #666;
-		font-size: 15px;
-		justify-content: center;
-		position: absolute;
-		width: 100%;
-		left: 0%;
-		bottom: 0;
-
-		.margin_f_100 {
-			margin-left: 100px;
-		}
-	}
 
 	.stepView {
 		width: 70%;

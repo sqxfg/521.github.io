@@ -84,7 +84,7 @@
 			</el-form>
 			<div class="btnBox">
 				<el-button @click="cancel('')">取消</el-button>
-				<el-button type="primary" @click="submitForm('')" class="margin_f_100">保存</el-button>
+				<el-button type="primary" @click="submitForm('')" class="margin_f_20">保存</el-button>
 			</div>
 		</div>
 	</div>
