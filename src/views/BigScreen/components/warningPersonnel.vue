@@ -15,7 +15,6 @@
     </div>
 </template>
 <script  setup>
-import { onMounted, reactive } from "vue"
 import * as echarts from 'echarts';
 const    colorList = [ '#2E84EF','#F5B754','#65CE66','#BBCEF1' ];
 const props = defineProps({
@@ -172,13 +171,12 @@ const  drawLine=(data)=>{
 // },
 legend: {
         left: 'center', // 水平居中
-        bottom: '2%', // 放在底部
+        bottom: '0%', // 放在底部
         textStyle:{
             fonstsiZE: 10, // 字体大小
             color: '#9BB9DD' // 字体颜色
         }
-        // itemWidth: 25, // 设置图例标记的宽度
-        // itemHeight: 25 // 设置图例标记的高度
+
   },
     tooltip: {
       trigger: 'item'
@@ -190,16 +188,17 @@ legend: {
         avoidLabelOverlap: true, // 启用防止标签重叠策略
         name: '',
         type: 'pie',
-        radius: ['40%', '50%'],
-
+        radius: ['30%', '40%'],
+        center: ['50%', '45%'], // 将图表的中心设置在容器的中心，接受百分比或像素值
         itemStyle: {
           borderRadius: 10,
           borderColor: '#B0C5DF',
-          borderWidth: 2
+          borderWidth: 3
         },
 
         label: {
-          fontSize: 8,
+          position: 'outside',
+          fontSize: 9,
             color:'#B0C5DF',
               formatter:  function(params) {
      return  params.name+"\n"+"\n"+params.value+"人"
@@ -210,7 +209,7 @@ legend: {
         labelLine: {
                 normal: {
                     show: true,
-                    length:2, // 调整此值来缩短引导线长度
+                    length:8, // 调整此值来缩短引导线长度
 
                 }
             },
@@ -251,15 +250,17 @@ legend: {
 }
 .leftEchars{
     width: 49%;
-
+position: relative;
     min-height: 25vh;
+  
 }
 .rightEchars{
+  position: relative;
     width: 50%;
    min-height: 25vh;
 }
 .tit{
-    font-size: 14px;
+    font-size:16px;
     color: #FFFFFF;
     background:linear-gradient(#c0f3ff 36%   , #EFFCFE 45%,);
 -webkit-background-clip: text;

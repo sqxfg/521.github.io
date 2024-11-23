@@ -1,38 +1,42 @@
 <template>
-	<div class="app-container">
+	<div class="backView">
 		<backTop backTitle="添加精选"></backTop>
-		<el-form :model="addform" ref="queryFormRef" :inline="true" v-show="showSearch" label-width="68px" class="mt20"
-			@submit.native.prevent>
+		<div class="app-container backfroundNone">
 
-			<el-form-item prop="title">
-				<el-input v-model="addform.title" placeholder="请输入标题名称" clearable @keyup.enter="handleAddQuery" />
-			</el-form-item>
-			<el-form-item>
-				<el-button type="primary" icon="Search" @click="handleAddQuery">搜索</el-button>
-				<el-button icon="refresh" @click="resetQuery">重置</el-button>
-			</el-form-item>
-		</el-form>
-		<el-row class="mb8">
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getAddhandpickList"></right-toolbar>
-		</el-row>
-		<el-table :data="addHandpickList" style="width: 100%">
-			<el-table-column prop="title" label="标题" />
-			<el-table-column prop="typeLabel" label="类型" />
-			<el-table-column prop="createTime" label="时间" />
-			<el-table-column prop="city" label="是否加入">
-				<template #default="scope">
-					<el-switch v-model="scope.row.handpickStatus" @change="handleSwitchChange(scope.row)"></el-switch>
-				</template>
+			<el-form :model="addform" ref="queryFormRef" :inline="true" v-show="showSearch" label-width="68px"
+				class="mt20" @submit.native.prevent>
 
-			</el-table-column>
-		</el-table>
-		<pagination :total="total" v-model:page="addform.pageNum" v-model:limit="addform.pageSize"
-			@pagination="getAddhandpickList" />
-		<div slot="footer" class="btnBox">
+				<el-form-item prop="title">
+					<el-input v-model="addform.title" placeholder="请输入标题名称" clearable @keyup.enter="handleAddQuery" />
+				</el-form-item>
+				<el-form-item>
+					<el-button type="primary" icon="Search" @click="handleAddQuery">搜索</el-button>
+					<el-button icon="refresh" @click="resetQuery">重置</el-button>
+				</el-form-item>
+			</el-form>
+			<el-row class="mb8">
+				<right-toolbar v-model:showSearch="showSearch" @queryTable="getAddhandpickList"></right-toolbar>
+			</el-row>
+			<el-table :data="addHandpickList" style="width: 100%">
+				<el-table-column prop="title" label="标题" />
+				<el-table-column prop="typeLabel" label="类型" />
+				<el-table-column prop="createTime" label="时间" />
+				<el-table-column prop="city" label="是否加入">
+					<template #default="scope">
+						<el-switch v-model="scope.row.handpickStatus"
+							@change="handleSwitchChange(scope.row)"></el-switch>
+					</template>
 
-			<el-button @click="cancel">取 消</el-button>
-			<el-button type="primary" @click="submitForm">保存
-			</el-button>
+				</el-table-column>
+			</el-table>
+			<pagination :total="total" v-model:page="addform.pageNum" v-model:limit="addform.pageSize"
+				@pagination="getAddhandpickList" />
+			<div slot="footer" class="btnBox">
+
+				<el-button @click="cancel">取 消</el-button>
+				<el-button type="primary" @click="submitForm">保存
+				</el-button>
+			</div>
 		</div>
 	</div>
 </template>

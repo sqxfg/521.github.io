@@ -1,143 +1,146 @@
 <template>
-	<div class="app-container">
+	<div class="backView">
 		<backTop backTitle="预警名单"></backTop>
-		<el-row :gutter="10" class="mb8" style="margin-top: 25px">
-			
-			<el-col :span="1.5">
-				<el-button class="" :disabled="isDisabled" v-hasPermi="['system:orgWarning:againTest']" type="primary"
-					plain @click="AgainTest()">再次测评</el-button>
-			</el-col>
-			<el-col :span="1.5">
-				<el-button class="" type="warning" plain @click="exportWarningName()">导出预警名单</el-button>
-			</el-col>
-			<el-col :span="1.5">
-				<el-button class="" type="warning" plain @click="goWarningProcessing('isBatch')">批量处理</el-button>
-			</el-col>
-			<el-col :span="1.5">
+		<div class="app-container backfroundNone">
+			<el-row :gutter="10" class="mb8" style="margin-top: 25px">
 
-				<el-button class="" type="primary" v-if="visType!='18'" plain @click="AgainReferral('1')">转介</el-button>
-			</el-col>
-		</el-row>
-		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
-				border :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" stripe @select="selectVal"
-				@select-all="getSelectAllVal" ref="TABLE">
-				<el-table-column type="selection" width="55" />
-				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
-					width="100" />
-				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
-				<el-table-column prop="visName" label="人员姓名" show-overflow-tooltip />
-				<el-table-column prop="sex" label="性别" show-overflow-tooltip>
-					<template #default="scope">
-						<div v-for="item of sexList">
-							<div v-if="scope.row.sex == item.dictValue">
-								{{ item.dictLabel }}
-							</div>
-						</div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="interveneStatus" label="干预状态" show-overflow-tooltip>
-					<template #default="scope">
-						<!-- 0未处理，1干预中，2已解除） -->
-						<div v-if="scope.row.interveneStatus == 0">未处理</div>
-						<div v-else-if="scope.row.interveneStatus == 1">干预中</div>
-						<div v-else-if="scope.row.interveneStatus == 2">已解除</div>
-					</template>
-				</el-table-column>
+				<el-col :span="1.5">
+					<el-button class="" :disabled="isDisabled" v-hasPermi="['system:orgWarning:againTest']"
+						type="primary" plain @click="AgainTest()">再次测评</el-button>
+				</el-col>
+				<el-col :span="1.5">
+					<el-button class="" type="warning" plain @click="exportWarningName()">导出预警名单</el-button>
+				</el-col>
+				<el-col :span="1.5">
+					<el-button class="" type="warning" plain @click="goWarningProcessing('isBatch')">批量处理</el-button>
+				</el-col>
+				<el-col :span="1.5">
 
-				
-				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
-				<el-table-column prop="strName" label="是否转介" show-overflow-tooltip>
-					<template #default="scope">
-						<span v-if="scope.row.referStatus=='0'">否</span>
-						<span v-if="scope.row.referStatus=='1'">是</span>
-					</template>
-				</el-table-column>
-				<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip>
-					<template #default="scope">
-						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
-							{{ item.scaleName }}
-						</div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="warnStatus" label="轻度预警" show-overflow-tooltip>
-					<template #default="scope">
-						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
-							<div v-if="item.warnLevel == 1">
-								<el-icon color="#E6A23C" size="18">
-									<WarningFilled />
-								</el-icon>
+					<el-button class="" type="primary" v-if="visType!='18'" plain
+						@click="AgainReferral('1')">转介</el-button>
+				</el-col>
+			</el-row>
+			<div>
+				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
+					border :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" stripe @select="selectVal"
+					@select-all="getSelectAllVal" ref="TABLE">
+					<el-table-column type="selection" width="55" />
+					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+						width="100" />
+					<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
+					<el-table-column prop="visName" label="人员姓名" show-overflow-tooltip />
+					<el-table-column prop="sex" label="性别" show-overflow-tooltip>
+						<template #default="scope">
+							<div v-for="item of sexList">
+								<div v-if="scope.row.sex == item.dictValue">
+									{{ item.dictLabel }}
+								</div>
 							</div>
-							<div v-else></div>
-						</div>
-						<div class=" spanRowView" v-for="item of scope.row.scaleName.split(',').length -
-              scope.row.orgTaskReportList.length"></div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="warnStatus" label="中度预警" show-overflow-tooltip>
-					<template #default="scope">
-						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
-							<div v-if="item.warnLevel == 2">
-								<el-icon color="#eb6100" size="18">
-									<WarningFilled />
-								</el-icon>
+						</template>
+					</el-table-column>
+					<el-table-column prop="interveneStatus" label="干预状态" show-overflow-tooltip>
+						<template #default="scope">
+							<!-- 0未处理，1干预中，2已解除） -->
+							<div v-if="scope.row.interveneStatus == 0">未处理</div>
+							<div v-else-if="scope.row.interveneStatus == 1">干预中</div>
+							<div v-else-if="scope.row.interveneStatus == 2">已解除</div>
+						</template>
+					</el-table-column>
+
+
+					<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
+					<el-table-column prop="strName" label="是否转介" show-overflow-tooltip>
+						<template #default="scope">
+							<span v-if="scope.row.referStatus=='0'">否</span>
+							<span v-if="scope.row.referStatus=='1'">是</span>
+						</template>
+					</el-table-column>
+					<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip>
+						<template #default="scope">
+							<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
+								{{ item.scaleName }}
 							</div>
-							<div v-else></div>
-						</div>
-						<div class=" spanRowView" v-for="item of scope.row.scaleName.split(',').length -
-              scope.row.orgTaskReportList.length"></div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="warnStatus" label="重度预警" show-overflow-tooltip>
-					<template #default="scope">
-						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
-							<div v-if="item.warnLevel == 3">
-								<el-icon color="red" size="18">
-									<WarningFilled />
-								</el-icon>
+						</template>
+					</el-table-column>
+					<el-table-column prop="warnStatus" label="轻度预警" show-overflow-tooltip>
+						<template #default="scope">
+							<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
+								<div v-if="item.warnLevel == 1">
+									<el-icon color="#E6A23C" size="18">
+										<WarningFilled />
+									</el-icon>
+								</div>
+								<div v-else></div>
 							</div>
-							<div v-else></div>
-						</div>
-						<div class=" spanRowView" v-for="item of scope.row.scaleName.split(',').length -
+							<div class=" spanRowView" v-for="item of scope.row.scaleName.split(',').length -
               scope.row.orgTaskReportList.length"></div>
-					</template>
-				</el-table-column>
-				<el-table-column label="操作" width="230">
-					<template #default="scope">
-						<div style="display: flex">
-							<div style="
+						</template>
+					</el-table-column>
+					<el-table-column prop="warnStatus" label="中度预警" show-overflow-tooltip>
+						<template #default="scope">
+							<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
+								<div v-if="item.warnLevel == 2">
+									<el-icon color="#eb6100" size="18">
+										<WarningFilled />
+									</el-icon>
+								</div>
+								<div v-else></div>
+							</div>
+							<div class=" spanRowView" v-for="item of scope.row.scaleName.split(',').length -
+              scope.row.orgTaskReportList.length"></div>
+						</template>
+					</el-table-column>
+					<el-table-column prop="warnStatus" label="重度预警" show-overflow-tooltip>
+						<template #default="scope">
+							<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
+								<div v-if="item.warnLevel == 3">
+									<el-icon color="red" size="18">
+										<WarningFilled />
+									</el-icon>
+								</div>
+								<div v-else></div>
+							</div>
+							<div class=" spanRowView" v-for="item of scope.row.scaleName.split(',').length -
+              scope.row.orgTaskReportList.length"></div>
+						</template>
+					</el-table-column>
+					<el-table-column label="操作" width="230">
+						<template #default="scope">
+							<div style="display: flex">
+								<div style="
                   display: flex;
                   flex-direction: column;
                   margin-right: 12px;
                 ">
-								<div class=" spanRowView" v-for="(item, index) of scope.row.orgTaskReportList">
-									<el-button size="small" type="primary"
-										v-hasPermi="['system:report:individualReport']" link
-										@click="lookReport(scope.row, index)">
-										查看报告
-									</el-button>
+									<div class=" spanRowView" v-for="(item, index) of scope.row.orgTaskReportList">
+										<el-button size="small" type="primary"
+											v-hasPermi="['system:report:individualReport']" link
+											@click="lookReport(scope.row, index)">
+											查看报告
+										</el-button>
+									</div>
 								</div>
+								<el-button size="small" type="primary" v-if="scope.row.referStatus==0"
+									v-hasPermi="['system:orgWarning:warningProcessing']" link
+									@click="goWarningProcessing('0', scope.row)">
+									预警处理
+								</el-button>
+								<el-button size="small" type="primary" link @click="goWarningProcessing('1', scope.row)"
+									v-if="scope.row.referStatus == 1">
+									查看干预记录
+								</el-button>
 							</div>
-							<el-button size="small" type="primary" v-if="scope.row.referStatus==0"
-								v-hasPermi="['system:orgWarning:warningProcessing']" link
-								@click="goWarningProcessing('0', scope.row)">
-								预警处理
-							</el-button>
-							<el-button size="small" type="primary" link @click="goWarningProcessing('1', scope.row)"
-								v-if="scope.row.referStatus == 1">
-								查看干预记录
-							</el-button>
-						</div>
-					</template>
-				</el-table-column>
-			</el-table>
-			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
-				@pagination="getList" />
+						</template>
+					</el-table-column>
+				</el-table>
+				<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+					@pagination="getList" />
+			</div>
+			<referral :rightDrawer="rightDrawer" :type="AgainReferralType" :id="personId" ref="addUser">
+			</referral>
+			<warningRecord :showWarning="showWarning" ref="addUser" :type="type" :tableCheckedVal="tableCheckedVal">
+			</warningRecord>
 		</div>
-		<referral :rightDrawer="rightDrawer" :type="AgainReferralType" :id="personId" ref="addUser">
-		</referral>
-		<warningRecord :showWarning="showWarning" ref="addUser" :type="type" :tableCheckedVal="tableCheckedVal">
-		</warningRecord>
 	</div>
 </template>
 
@@ -366,7 +369,7 @@
 					}, 800);
 				});
 			},
-			
+
 			exportWarningName() {
 				let d = new Date();
 				let str = "";
@@ -419,7 +422,6 @@
 </script>
 
 <style scoped>
-	
 	.spanRowView {
 		width: 100%;
 		height: 40px;
@@ -428,6 +430,4 @@
 		text-overflow: ellipsis;
 		padding: 10px 0;
 	}
-
-	
 </style>

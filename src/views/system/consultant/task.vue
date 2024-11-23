@@ -26,6 +26,12 @@
     </el-row>
     <div>
       <el-table :data="tableData" v-loading="loading" style="margin-bottom: 20px" row-key="taskId" border stripe>
+        <template #empty>
+      <div  class="empty-box">
+        <img  class="noDataImage" src="@/assets/images/noData.png" alt="">
+                <p class='noData'>暂无数据~</p>
+      </div>   
+    </template>
         <el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="60" />
         <el-table-column prop="visName" label="测评人" show-overflow-tooltip />
         <el-table-column prop="nickName" label="测评账号" show-overflow-tooltip width="200" />

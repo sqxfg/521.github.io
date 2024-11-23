@@ -1,39 +1,42 @@
 <template>
-	<div class="app-container scaleModal">
+	<div class="backView">
 		<backTop backTitle="量表详情"></backTop>
-		<el-tabs v-model="activeName" class="mT25">
-			<el-tab-pane label="量表介绍" name="scaleInfo">
-				<scale-info-tab :info="scaleInfo" />
-			</el-tab-pane>
-			<el-tab-pane label="量表题目管理" name="scaleSubject" v-if="addtag=='1'">
-				<scaleSubject :rowId="tableId" :isCreateTask="isCreateTask" :addtag="addtag"></scaleSubject>
-			</el-tab-pane>
-			<el-tab-pane label="量表因子管理" name="scaleFactor" v-if="addtag=='1'">
-				<scaleFactor :rowId="tableId" :isCreateTask="isCreateTask"></scaleFactor>
-			</el-tab-pane>
-			<el-tab-pane label="量表表达式管理" name="scaleExpression" v-if="addtag=='1'">
-				<scaleExpression :rowId="tableId" :isCreateTask="isCreateTask"></scaleExpression>
-			</el-tab-pane>
-			<el-tab-pane label="量表常模管理" name="scaleNorm" v-if="addtag=='1'">
-				<scaleNorm :rowId="tableId" :isCreateTask="isCreateTask"></scaleNorm>
-			</el-tab-pane>
-			<el-tab-pane label="量表预警分值管理" name="scaleWarning" v-if="addtag=='1'">
-				<scaleWarning :rowId="tableId" :isCreateTask="isCreateTask"></scaleWarning>
-			</el-tab-pane>
-			<el-tab-pane label="无效测评处理建议" name="invalidScale" v-if="addtag=='1'">
-				<invalidScale :rowId="tableId" :isCreateTask="isCreateTask"
-					v-model:invalidSuggestion="invalidSuggestion"></invalidScale>
-			</el-tab-pane>
-			<el-tab-pane label="学生建议" name="studentAdvice" v-if="addtag=='1'">
-				<studentAdvice :rowId="tableId" :isCreateTask="isCreateTask"></studentAdvice>
-			</el-tab-pane>
-		</el-tabs>
+		<div class="app-container scaleModal backfroundNone">
 
-		<!-- <el-form label-width="100px">
+			<el-tabs v-model="activeName" class="mT25">
+				<el-tab-pane label="量表介绍" name="scaleInfo">
+					<scale-info-tab :info="scaleInfo" />
+				</el-tab-pane>
+				<el-tab-pane label="量表题目管理" name="scaleSubject" v-if="addtag=='1'">
+					<scaleSubject :rowId="tableId" :isCreateTask="isCreateTask" :addtag="addtag"></scaleSubject>
+				</el-tab-pane>
+				<el-tab-pane label="量表因子管理" name="scaleFactor" v-if="addtag=='1'">
+					<scaleFactor :rowId="tableId" :isCreateTask="isCreateTask"></scaleFactor>
+				</el-tab-pane>
+				<el-tab-pane label="量表表达式管理" name="scaleExpression" v-if="addtag=='1'">
+					<scaleExpression :rowId="tableId" :isCreateTask="isCreateTask"></scaleExpression>
+				</el-tab-pane>
+				<el-tab-pane label="量表常模管理" name="scaleNorm" v-if="addtag=='1'">
+					<scaleNorm :rowId="tableId" :isCreateTask="isCreateTask"></scaleNorm>
+				</el-tab-pane>
+				<el-tab-pane label="量表预警分值管理" name="scaleWarning" v-if="addtag=='1'">
+					<scaleWarning :rowId="tableId" :isCreateTask="isCreateTask"></scaleWarning>
+				</el-tab-pane>
+				<el-tab-pane label="无效测评处理建议" name="invalidScale" v-if="addtag=='1'">
+					<invalidScale :rowId="tableId" :isCreateTask="isCreateTask"
+						v-model:invalidSuggestion="invalidSuggestion"></invalidScale>
+				</el-tab-pane>
+				<el-tab-pane label="学生建议" name="studentAdvice" v-if="addtag=='1'">
+					<studentAdvice :rowId="tableId" :isCreateTask="isCreateTask"></studentAdvice>
+				</el-tab-pane>
+			</el-tabs>
+
+			<!-- <el-form label-width="100px">
       <div style="text-align: center;margin-left:-100px;margin-top:10px;">
         <el-button @click="close()">返回</el-button>
       </div>
     </el-form> -->
+		</div>
 	</div>
 </template>
 
@@ -109,7 +112,7 @@
 	});
 </script>
 <style>
-	.mT25{
+	.mT25 {
 		margin-top: 25px;
 	}
 

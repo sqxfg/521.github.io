@@ -1,31 +1,83 @@
 <template>
-	<div class="app-container">
+	<div class="backView">
 		<backTop backTitle="预警处理"></backTop>
-		<div v-if="type == 0" class="marginT30">
-			<el-steps :space="800" :active="active" finish-status="success" align-center>
-				<el-step title="未处理"></el-step>
-				<el-step title="干预中"></el-step>
-				<el-step title="已解除"></el-step>
-			</el-steps>
-			<div v-if="active == 1">
-				<div class="_report">
-					<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link
-						@click="lookReport">
-						查看人员报告
-					</el-button>
+		<div class="app-container backfroundNone">
+
+			<div v-if="type == 0" class="marginT30">
+				<el-steps :space="800" :active="active" align-center>
+					<el-step title="未处理"></el-step>
+					<el-step title="干预中"></el-step>
+					<el-step title="已解除"></el-step>
+				</el-steps>
+				<div v-if="active == 1">
+					<div class="_report">
+						<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link
+							@click="lookReport">
+							查看人员报告
+						</el-button>
+					</div>
+					<div class="title_btn">
+						<div>当前人员还未进行预警干预处理</div>
+						<el-button style="margin-top: 30px" type="primary" plain @click="warningRecord('1')">预警处理
+						</el-button>
+					</div>
 				</div>
-				<div class="title_btn">
-					<div>当前人员还未进行预警干预处理</div>
-					<el-button style="margin-top: 30px" type="primary" plain @click="warningRecord('1')">预警处理
-					</el-button>
+				<div v-if="active == 2 || active == 3">
+					<div class="RecordTitle" v-if="active == 3">当前人员已解除预警</div>
+					<UniversalTitle :Title="'干预记录'"></UniversalTitle>
+					<div style="margin: 20px 20px; display: flex; justify-content: flex-end" v-if="active == 2">
+						<el-button type="primary" plain @click="warningRecord('1')">新增干预记录</el-button>
+					</div>
+					<div class="_timeline">
+						<el-timeline>
+							<el-timeline-item v-for="(activity, index) of InterveneList" :key="index"
+								:timestamp="activity.interveneDate">
+								<div>
+									<el-form class="_everyForm" label-position="left">
+										<el-form-item label="姓名 :">
+											{{ activity.visitorName }}
+										</el-form-item>
+										<el-form-item label="干预人 :">
+											{{ activity.userName }}
+										</el-form-item>
+										<el-form-item label="干预方式 :">
+											<div v-if="activity.interveneWay == 0">团体干预</div>
+											<div v-else>个体干预</div>
+										</el-form-item>
+										<el-form-item label="预警情况 :">
+											<div v-if="activity.interveneType == 1">干预中</div>
+											<div v-else>已解除</div>
+										</el-form-item>
+									</el-form>
+								</div>
+								<div>
+									附件 :
+									<div v-if="activity.enclosureName.length > 0" style="
+                    display: flex;
+                    flex-direction: column;
+                    align-items: self-start;
+                  ">
+										<el-button size="small" type="primary" style="margin: 0"
+											v-for="(item, index) of activity.enclosureName" :key="index" link
+											@click="downLoad(activity.enclosure[index])">{{ item }}</el-button>
+									</div>
+									<span v-else>暂无</span>
+								</div>
+								<div style="margin-top: 20px">
+									干预记录 :{{ activity.interveneContent }}
+								</div>
+								<div style="margin-top: 20px">
+									总结/原因 :{{ activity.remark }}
+								</div>
+							</el-timeline-item>
+						</el-timeline>
+					</div>
 				</div>
+				<warningRecord :showWarning="showWarning" ref="addUser" :type="isOne" :taskObj="taskObj"
+					:warnType="warnType"></warningRecord>
 			</div>
-			<div v-if="active == 2 || active == 3">
-				<div class="RecordTitle" v-if="active == 3">当前人员已解除预警</div>
+			<div v-else class="marginT30">
 				<UniversalTitle :Title="'干预记录'"></UniversalTitle>
-				<div style="margin: 20px 20px; display: flex; justify-content: flex-end" v-if="active == 2">
-					<el-button type="primary" plain @click="warningRecord('1')">新增干预记录</el-button>
-				</div>
 				<div class="_timeline">
 					<el-timeline>
 						<el-timeline-item v-for="(activity, index) of InterveneList" :key="index"
@@ -34,9 +86,6 @@
 								<el-form class="_everyForm" label-position="left">
 									<el-form-item label="姓名 :">
 										{{ activity.visitorName }}
-									</el-form-item>
-									<el-form-item label="干预人 :">
-										{{ activity.userName }}
 									</el-form-item>
 									<el-form-item label="干预方式 :">
 										<div v-if="activity.interveneWay == 0">团体干预</div>
@@ -50,72 +99,26 @@
 							</div>
 							<div>
 								附件 :
-								<div v-if="activity.enclosureName.length > 0" style="
-                    display: flex;
-                    flex-direction: column;
-                    align-items: self-start;
-                  ">
-									<el-button size="small" type="primary" style="margin: 0"
-										v-for="(item, index) of activity.enclosureName" :key="index" link
-										@click="downLoad(activity.enclosure[index])">{{ item }}</el-button>
-								</div>
-								<span v-else>暂无</span>
-							</div>
-							<div style="margin-top: 20px">
-								干预记录 :{{ activity.interveneContent }}
-							</div>
-							<div style="margin-top: 20px">
-								总结/原因 :{{ activity.remark }}
-							</div>
-						</el-timeline-item>
-					</el-timeline>
-				</div>
-			</div>
-			<warningRecord :showWarning="showWarning" ref="addUser" :type="isOne" :taskObj="taskObj"
-				:warnType="warnType"></warningRecord>
-		</div>
-		<div v-else class="marginT30">
-			<UniversalTitle :Title="'干预记录'"></UniversalTitle>
-			<div class="_timeline">
-				<el-timeline>
-					<el-timeline-item v-for="(activity, index) of InterveneList" :key="index"
-						:timestamp="activity.interveneDate">
-						<div>
-							<el-form class="_everyForm" label-position="left">
-								<el-form-item label="姓名 :">
-									{{ activity.visitorName }}
-								</el-form-item>
-								<el-form-item label="干预方式 :">
-									<div v-if="activity.interveneWay == 0">团体干预</div>
-									<div v-else>个体干预</div>
-								</el-form-item>
-								<el-form-item label="预警情况 :">
-									<div v-if="activity.interveneType == 1">干预中</div>
-									<div v-else>已解除</div>
-								</el-form-item>
-							</el-form>
-						</div>
-						<div>
-							附件 :
-							<div style="
+								<div style="
                   display: flex;
                   flex-direction: column;
                   align-items: self-start;
                 ">
-								<el-button size="small" type="primary" style="margin: 0"
-									v-for="(item, index) of activity.enclosureName" :key="index" link
-									@click="downLoad(item, index)">{{ item }}</el-button>
+									<el-button size="small" type="primary" style="margin: 0"
+										v-for="(item, index) of activity.enclosureName" :key="index" link
+										@click="downLoad(item, index)">{{ item }}</el-button>
+								</div>
 							</div>
-						</div>
-						<div style="margin-top: 20px">
-							干预记录 :{{ activity.interveneContent }}
-						</div>
-						<div style="margin-top: 20px">总结/原因 :{{ activity.remark }}</div>
-					</el-timeline-item>
-				</el-timeline>
+							<div style="margin-top: 20px">
+								干预记录 :{{ activity.interveneContent }}
+							</div>
+							<div style="margin-top: 20px">总结/原因 :{{ activity.remark }}</div>
+						</el-timeline-item>
+					</el-timeline>
+				</div>
 			</div>
-		</div>
 
+		</div>
 	</div>
 </template>
 

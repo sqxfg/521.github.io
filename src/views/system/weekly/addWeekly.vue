@@ -1,53 +1,56 @@
 <template>
-
-	<view class="app-container">
+	<div class="backView">
 		<backTop backTitle="添加周报"></backTop>
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form el-form-height" label-width="230px" :rules="rules">
-			<UniversalTitle :Title="'基本信息'"></UniversalTitle>
-			<el-form-item label="周报编号 :" prop="code">
-				<view>
-					{{weekNumber}}
-				</view>
-				<el-select placeholder="请选择周报编号" v-model="queryParams.code" filterable
-					style="width: 100px; margin-left: 10px;">
-					<el-option :label="item" :value="item" v-for="(item,index) of 5" :key="index" />
-				</el-select>
-			</el-form-item>
-			
-			<UniversalTitle :Title="'周报内容'"></UniversalTitle>
-			<el-form-item prop="followStudent" label="特别关注对象 : ">
-				<view  class="_personList">
-					<el-tooltip class="item" effect="dark" :content="warnVisList.toString()" placement="top-start">
-						{{warnVisList.toString()?warnVisList.toString():'暂无'}}
-					</el-tooltip>
-				</view>
-			</el-form-item>
-			<el-form-item prop="studentTrends" label="本班级学生心理动向 : ">
-				<el-input v-model="queryParams.studentTrends" placeholder="请输入..." class="_textarea" maxlength="200"
-					type="textarea" />
-			</el-form-item>
-			<el-form-item prop="psychologyAdvice" label="您对本班级学生心理健康的建议 : ">
-				<el-input v-model="queryParams.psychologyAdvice" placeholder="请输入..." class="_textarea" maxlength="200"
-					type="textarea" />
-			</el-form-item>
-			<el-form-item prop="perception" label="您的经历及感悟 : ">
-				<el-input v-model="queryParams.perception" placeholder="请输入..." class="_textarea" maxlength="200"
-					type="textarea" />
-			</el-form-item>
-			<el-form-item prop="proposal" label="其他问题及建议 : ">
-				<el-input v-model="queryParams.proposal" placeholder="请输入..." class="_textarea" maxlength="200"
-					type="textarea" />
-			</el-form-item>
-			<el-form-item prop="evaluation" label="您对自己的工作评价 : ">
-				<el-input v-model="queryParams.evaluation" placeholder="请输入..." class="_textarea" maxlength="200"
-					type="textarea" />
-			</el-form-item>
-		</el-form>
-		<div class="btnBox" >
-			<el-button  @click="cancel('queryForm')">取消</el-button>
-			<el-button type="primary" @click="submitForm('queryForm')" class="margin_f_100">保存</el-button>
+		<div class="app-container backfroundNone">
+
+			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form el-form-height"
+				label-width="230px" :rules="rules">
+				<UniversalTitle :Title="'基本信息'"></UniversalTitle>
+				<el-form-item label="周报编号 :" prop="code">
+					<div>
+						{{weekNumber}}
+					</div>
+					<el-select placeholder="请选择周报编号" v-model="queryParams.code" filterable
+						style="width: 100px; margin-left: 10px;">
+						<el-option :label="item" :value="item" v-for="(item,index) of 5" :key="index" />
+					</el-select>
+				</el-form-item>
+
+				<UniversalTitle :Title="'周报内容'"></UniversalTitle>
+				<el-form-item prop="followStudent" label="特别关注对象 : ">
+					<div class="_personList">
+						<el-tooltip class="item" effect="dark" :content="warnVisList.toString()" placement="top-start">
+							{{warnVisList.toString()?warnVisList.toString():'暂无'}}
+						</el-tooltip>
+					</div>
+				</el-form-item>
+				<el-form-item prop="studentTrends" label="本班级学生心理动向 : ">
+					<el-input v-model="queryParams.studentTrends" placeholder="请输入..." class="_textarea" maxlength="200"
+						type="textarea" />
+				</el-form-item>
+				<el-form-item prop="psychologyAdvice" label="您对本班级学生心理健康的建议 : ">
+					<el-input v-model="queryParams.psychologyAdvice" placeholder="请输入..." class="_textarea"
+						maxlength="200" type="textarea" />
+				</el-form-item>
+				<el-form-item prop="perception" label="您的经历及感悟 : ">
+					<el-input v-model="queryParams.perception" placeholder="请输入..." class="_textarea" maxlength="200"
+						type="textarea" />
+				</el-form-item>
+				<el-form-item prop="proposal" label="其他问题及建议 : ">
+					<el-input v-model="queryParams.proposal" placeholder="请输入..." class="_textarea" maxlength="200"
+						type="textarea" />
+				</el-form-item>
+				<el-form-item prop="evaluation" label="您对自己的工作评价 : ">
+					<el-input v-model="queryParams.evaluation" placeholder="请输入..." class="_textarea" maxlength="200"
+						type="textarea" />
+				</el-form-item>
+			</el-form>
+			<div class="btnBox">
+				<el-button @click="cancel('queryForm')">取消</el-button>
+				<el-button type="primary" @click="submitForm('queryForm')" class="margin_f_20">保存</el-button>
+			</div>
 		</div>
-	</view>
+	</div>
 </template>
 
 <script>
@@ -88,7 +91,7 @@
 				}, //列表接口数据
 				weekNumber: "",
 				personList: [],
-				warnVisList:[],
+				warnVisList: [],
 				rules: {
 					code: [{
 						required: true,
@@ -138,8 +141,8 @@
 					pageNum: 1,
 					pageSize: 100000,
 					orgId: getStorage("orgId"),
-          userId: getStorage("userId"),
-          roleId: getStorage("roleId")
+					userId: getStorage("userId"),
+					roleId: getStorage("roleId")
 				}
 				getOrgVisitor(visData).then(res => {
 					this.visitorList = res.rows
@@ -181,13 +184,13 @@
 				this.queryParams.escalationTime = year + "-" + month + "-" + day
 				this.queryParams.orgId = getStorage("orgId")
 				this.queryParams.personnelType = "0"
-				this.queryParams.commissioner = getStorage("userId") 
-				this.queryParams.strId = getStorage("strId") 
-				
+				this.queryParams.commissioner = getStorage("userId")
+				this.queryParams.strId = getStorage("strId")
+
 				this.$refs[queryForm].validate((val) => {
 					if (val) {
 						this.queryParams.reportCode = this.weekNumber + "-" + this.queryParams.code
-						this.queryParams.followStudent=this.warnVisList.join(",")
+						this.queryParams.followStudent = this.warnVisList.join(",")
 						addSummaryReport(this.queryParams).then(res => {
 							if (res.code == "200") {
 								this.$message({
@@ -204,17 +207,17 @@
 		},
 
 		mounted() {
-			
+
 			this.weekNumber = new Date().getFullYear() + "-" + parseInt(new Date().getMonth() + 1)
-			let data={}
+			let data = {}
 			data.tenantName = getTenantName()
-			data.orgId=getStorage("orgId")
-			getWarnVisitorList(data).then(res=>{
-				let arr=[]
-				res.rows.forEach(item=>{
+			data.orgId = getStorage("orgId")
+			getWarnVisitorList(data).then(res => {
+				let arr = []
+				res.rows.forEach(item => {
 					arr.push(item.visitorName)
 				})
-				this.warnVisList=arr
+				this.warnVisList = arr
 			})
 		}
 	}

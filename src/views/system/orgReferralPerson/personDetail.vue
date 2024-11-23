@@ -10,6 +10,7 @@
       </div>
 
       </div>
+      <div class="el-drawer-line"></div>
       <div class="table">
         <table>
 	<tr>
@@ -70,6 +71,7 @@
       </div>
 
       </div>
+      <div class="el-drawer-line"></div>
       <div  class="everyRefer">
         <el-menu
       :default-active="data.activeIndex"
@@ -265,22 +267,7 @@ const  handleSelect=(item,index)=>{
   }
   .allTitle {
     display: flex;
-    .line {
-      width: 3px;
-      height: 15px;
-      background-color: #3794fe;
-      margin: 0.75vh 5px 0 0;
-    }
-    .title {
-      font-family: Alibaba PuHuiTi 2, Alibaba PuHuiTi 20;
-      font-weight: normal;
-      font-size: 16px;
-      color: #282d30;
-      line-height: 28px;
-      text-align: left;
-      font-style: normal;
-      text-transform: none;
-    }
+margin-bottom: 20px;
   }
   .table{
     tr{

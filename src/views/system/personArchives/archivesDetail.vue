@@ -1,19 +1,21 @@
 <template>
-	<div class="app-container">
+	<div class="backView">
 		<backTop backTitle="查看电子档案"></backTop>
-		<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	" style="margin-top: 25px;">
-			<el-tab-pane :label="item" :name="index" v-for="(item,index) of labelList" >
-				<information v-if="index==0" :visId="visId" :temId='temId' ref="information"></information>
-				<evaluationList v-else-if="index==1" :visId="visId" ref="evaluationList"></evaluationList>
-				<interveneList v-else-if="index==2" :visId="visId"  ref="interveneList"></interveneList>
-				<recordList v-else-if="index==3" :visId="visId" ref="recordList"></recordList>
-				<talkList v-else-if="index==4" :visId="visId" ref="talkList"></talkList>
-				<evaluateList v-else-if="index==5" :visId="visId" ref="evaluateList"></evaluateList>
-				<eventList v-else-if="index==6" :visId="visId" ref="eventList"></eventList>
-				<fileList v-else ref="fileList" :visId="visId"></fileList>
-			</el-tab-pane>
+		<div class="app-container backfroundNone">
+			<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	" style="margin-top: 25px;">
+				<el-tab-pane :label="item" :name="index" v-for="(item,index) of labelList">
+					<information v-if="index==0" :visId="visId" :temId='temId' ref="information"></information>
+					<evaluationList v-else-if="index==1" :visId="visId" ref="evaluationList"></evaluationList>
+					<interveneList v-else-if="index==2" :visId="visId" ref="interveneList"></interveneList>
+					<recordList v-else-if="index==3" :visId="visId" ref="recordList"></recordList>
+					<talkList v-else-if="index==4" :visId="visId" ref="talkList"></talkList>
+					<evaluateList v-else-if="index==5" :visId="visId" ref="evaluateList"></evaluateList>
+					<eventList v-else-if="index==6" :visId="visId" ref="eventList"></eventList>
+					<fileList v-else ref="fileList" :visId="visId"></fileList>
+				</el-tab-pane>
 
-		</el-tabs>
+			</el-tabs>
+		</div>
 	</div>
 </template>
 
@@ -31,10 +33,10 @@
 		data() {
 			return {
 				activeName: 0,
-				labelList: ["基本信息", "测评记录", "干预记录", "咨询记录", "谈心谈话", "评价记录", "危机事件处理记录","附件记录"  ], 
+				labelList: ["基本信息", "测评记录", "干预记录", "咨询记录", "谈心谈话", "评价记录", "危机事件处理记录", "附件记录"],
 				// ,"附件记录"
-				visId:"",
-				temId:""
+				visId: "",
+				temId: ""
 			}
 		},
 		components: {
@@ -46,14 +48,14 @@
 			evaluateList,
 			eventList,
 			fileList
-			
+
 		},
 		methods: {
-			back(){
+			back() {
 				this.$router.go(-1)
 			},
 			tab_click(e) {
-				
+
 				if (e.props.name == 0) {
 					this.$refs.information[0].getList()
 				} else if (e.props.name == 1) {
@@ -75,14 +77,14 @@
 			}
 		},
 		mounted() {
-			this.visId=this.$route.query.visId
-			this.temId=this.$route.query.temId
+			this.visId = this.$route.query.visId
+			this.temId = this.$route.query.temId
 		}
 	}
 </script>
 
 <style scoped>
-	.btn{
+	.btn {
 		margin: 10px 0;
 	}
 </style>

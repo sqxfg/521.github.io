@@ -1,7 +1,7 @@
 <template>
 	<div class="app-container">
 		<div>
-			<el-steps :space="800" :active="active" finish-status="success" align-center>
+			<el-steps :space="800" :active="active"  align-center>
 				<el-step title="选择数据"></el-step>
 				<el-step title="检验分析项"></el-step>
 				<el-step title="生成分析报告"></el-step>

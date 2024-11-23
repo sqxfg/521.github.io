@@ -1,92 +1,95 @@
 <template>
-	<div class="app-container">
+	<div class="backView">
 		<backTop backTitle="完善档案"></backTop>
-		<el-steps :space="800" :active="active" finish-status="success" align-center class="el-steps-style">
-			<el-step title="选择人员"></el-step>
-			<el-step title="下载模板"></el-step>
-			<el-step title="导入数据"></el-step>
-			<el-step title="完成"></el-step>
-		</el-steps>
-		<div v-if="active==1" class="stepView">
-			<el-form label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-				<el-form-item prop="educational" label="组织架构范围 : ">
-					<el-button type="primary" link @click="checkPerson">点击选择组织架构范围</el-button>
-					<div class="_personList" v-if="checkboxListPersonStr.length>0">
-						<el-tooltip class="item" effect="dark" :content="checkboxListPersonStr.toString()"
-							placement="top-start">
-							{{checkboxListPersonStr.toString()}}&nbsp;
-						</el-tooltip>
-					</div>
-				</el-form-item>
-				<el-form-item prop="VisType" label="请选择人员类型 : ">
-					<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable>
-						<el-option :label="item.typeName" :value="item.typeValue" v-for="(item,index) of typeNameList"
-							:key="index" />
-					</el-select>
-					<div> （若不按人员类型完善可不必选择）</div>
-				</el-form-item>
-				<el-form-item prop="templateId" label="请选择模板 : ">
-					<el-select placeholder="请选择模板" v-model="formVal.templateId" @change="templateSelect">
-						<el-option :label="item.temName" :value="item.temId" v-for="(item, index) of templateList"
-							:key="index" />
-					</el-select>
-				</el-form-item>
-			</el-form>
+		<div class="app-container backfroundNone">
 
-			<checkVisitor :checkVisitor="checkVisitor"></checkVisitor>
-		</div>
-		<div v-else-if="active==2" class="stepView">
-			<div>系统已帮您筛选出{{valNum}}条数据。</div>
-			<div>批量导入模板已生成，请先下载导入模板</div>
-			<div style="margin: 10px 0;">
-				<el-button type="primary" link @click="downTemplate('0')">点击下载导入模板</el-button>
+			<el-steps :space="800" :active="active" align-center class="el-steps-style">
+				<el-step title="选择人员"></el-step>
+				<el-step title="下载模板"></el-step>
+				<el-step title="导入数据"></el-step>
+				<el-step title="完成"></el-step>
+			</el-steps>
+			<div v-if="active==1" class="stepView">
+				<el-form label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+					<el-form-item prop="educational" label="组织架构范围 : ">
+						<el-button type="primary" link @click="checkPerson">点击选择组织架构范围</el-button>
+						<div class="_personList" v-if="checkboxListPersonStr.length>0">
+							<el-tooltip class="item" effect="dark" :content="checkboxListPersonStr.toString()"
+								placement="top-start">
+								{{checkboxListPersonStr.toString()}}&nbsp;
+							</el-tooltip>
+						</div>
+					</el-form-item>
+					<el-form-item prop="VisType" label="请选择人员类型 : ">
+						<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable>
+							<el-option :label="item.typeName" :value="item.typeValue"
+								v-for="(item,index) of typeNameList" :key="index" />
+						</el-select>
+						<div> （若不按人员类型完善可不必选择）</div>
+					</el-form-item>
+					<el-form-item prop="templateId" label="请选择模板 : ">
+						<el-select placeholder="请选择模板" v-model="formVal.templateId" @change="templateSelect">
+							<el-option :label="item.temName" :value="item.temId" v-for="(item, index) of templateList"
+								:key="index" />
+						</el-select>
+					</el-form-item>
+				</el-form>
+
+				<checkVisitor :checkVisitor="checkVisitor"></checkVisitor>
 			</div>
-			<div style="margin: 15px 0; font-weight: 600;font-size: 20px;">温馨提示</div>
-			<div>1、请先下载导入模板，模板中的标注[请勿修改]的数据建议不要修改。</div>
-			<div>2、模板带有*标识的字段为必填字段，否则信息将无法导入。</div>
-			<div>3、重复数据时，后面的数据将覆盖前面的数据。</div>
-		</div>
-		<div v-else-if="active==3" class=" stepView stepView">
+			<div v-else-if="active==2" class="stepView">
+				<div>系统已帮您筛选出{{valNum}}条数据。</div>
+				<div>批量导入模板已生成，请先下载导入模板</div>
+				<div style="margin: 10px 0;">
+					<el-button type="primary" link @click="downTemplate('0')">点击下载导入模板</el-button>
+				</div>
+				<div style="margin: 15px 0; font-weight: 600;font-size: 20px;">温馨提示</div>
+				<div>1、请先下载导入模板，模板中的标注[请勿修改]的数据建议不要修改。</div>
+				<div>2、模板带有*标识的字段为必填字段，否则信息将无法导入。</div>
+				<div>3、重复数据时，后面的数据将覆盖前面的数据。</div>
+			</div>
+			<div v-else-if="active==3" class=" stepView stepView">
 
-			<div class="textView " v-if="showProgress">
-				<el-progress :percentage="progress"></el-progress>
-				<div>
-					正在为您导入请您稍等片刻~
+				<div class="textView " v-if="showProgress">
+					<el-progress :percentage="progress"></el-progress>
+					<div>
+						正在为您导入请您稍等片刻~
+					</div>
+				</div>
+
+			</div>
+			<div v-else-if="active==4" class="stepView">
+				<div class="stepView divStyle">
+					<div v-if="successNum == 0">导入中，请耐心等待。。。</div>
+					<div v-if="successNum == '-1'" style="color:red">{{errMsg}}</div>
+					<div v-if="successNum > 0">您已成功导入{{successNum}}条数据。</div>
+					<div v-if="failNum > 0">
+						<div>有{{failNum}}条数据导入失败。</div>
+						<div><br>导入失败数据具体原因：<div v-html="failInfo"></div>
+						</div>
+						<div style="margin: 10px 0;">
+							<el-button type="primary" link @click="downTemplate('1')">下载失败数据</el-button>
+						</div>
+					</div>
 				</div>
 			</div>
 
-		</div>
-		<div v-else-if="active==4" class="stepView">
-			<div class="stepView divStyle">
-				<div v-if="successNum == 0">导入中，请耐心等待。。。</div>
-				<div v-if="successNum == '-1'" style="color:red">{{errMsg}}</div>
-				<div v-if="successNum > 0">您已成功导入{{successNum}}条数据。</div>
-				<div v-if="failNum > 0">
-					<div>有{{failNum}}条数据导入失败。</div>
-					<div><br>导入失败数据具体原因：<div v-html="failInfo"></div>
-					</div>
-					<div style="margin: 10px 0;">
-						<el-button type="primary" link @click="downTemplate('1')">下载失败数据</el-button>
-					</div>
-				</div>
+
+			<div class="btnBox" v-if="active==4">
+				<el-button type="primary" v-if="active==4" @click="againImport('formVal')" class="">重新导入数据</el-button>
+				<el-button type="primary" v-if="active==4" @click="back('formVal')" class="margin_f_20">完成</el-button>
 			</div>
-		</div>
-
-
-		<div class="btnBox" v-if="active==4">
-			<el-button type="primary" v-if="active==4" @click="againImport('formVal')" class="">重新导入数据</el-button>
-			<el-button type="primary" v-if="active==4" @click="back('formVal')" class="margin_f_100">完成</el-button>
-		</div>
-		<div class="btnBox" v-else>
-			<el-button type="primary" v-if="active!=1" @click="lastStep('formVal')" class="">上一步</el-button>
-			<el-button type="primary" v-if="active!=3" @click="submitForm('formVal')"
-				class="margin_f_100">下一步</el-button>
-			<el-upload ref="uploadRef" v-if="active==3" :action="uploadUrl" :show-file-list="false" accept=".xlsx"
-				:before-upload="handleUploadImgBefore" class="margin_f_100" :headers="headers" :limit="1"
-				:on-success="handleUploadSuccess" :file-list="fileList" :on-progress="handleFileUploadProgress"
-				:on-change="handleChange" :on-remove="handleRemove">
-				<el-button type="primary">上传导入数据</el-button>
-			</el-upload>
+			<div class="btnBox" v-else>
+				<el-button type="primary" v-if="active!=1" @click="lastStep('formVal')" class="">上一步</el-button>
+				<el-button type="primary" v-if="active!=3" @click="submitForm('formVal')"
+					class="margin_f_20">下一步</el-button>
+				<el-upload ref="uploadRef" v-if="active==3" :action="uploadUrl" :show-file-list="false" accept=".xlsx"
+					:before-upload="handleUploadImgBefore" class="margin_f_20" :headers="headers" :limit="1"
+					:on-success="handleUploadSuccess" :file-list="fileList" :on-progress="handleFileUploadProgress"
+					:on-change="handleChange" :on-remove="handleRemove">
+					<el-button type="primary">上传导入数据</el-button>
+				</el-upload>
+			</div>
 		</div>
 	</div>
 </template>
@@ -172,7 +175,7 @@
 				this.failInfo = "";
 				this.failVisIds = "";
 			},
-			
+
 
 			templateSelect(e) {
 				this.uploadUrl += e;

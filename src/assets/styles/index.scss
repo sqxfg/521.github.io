@@ -43,6 +43,13 @@ html {
 .no-padding {
   padding: 0px !important;
 }
+.backView{
+	width: 100%;
+	background-color: #fff !important;
+}
+.backfroundNone{
+	background-color:transparent !important;
+}
 
 .padding-content {
   padding: 4px 0;
@@ -92,12 +99,7 @@ div:focus {
 .block {
   display: block;
 }
-// 取消按钮
-.cancel {
-	background-color: rgba(242, 242, 242, 1) !important;
-	color: #7F7F7F !important;
-	border: none !important;
-}
+
 
 // 筛选图标
 ._icon {
@@ -240,5 +242,23 @@ aside {
     display: inline-block;
     vertical-align: middle;
     margin-bottom: 10px;
+  }
+}
+.empty-box{
+  padding: 8vw 0;
+  .noDataImage{
+    width: 12vw;
+  }
+  .noData{
+    color: #666666;
+    font-family: Alibaba PuHuiTi 2.0;
+font-size: 20px;
+font-weight: 400;
+line-height: 28px;
+text-align: center;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+
+
   }
 }
