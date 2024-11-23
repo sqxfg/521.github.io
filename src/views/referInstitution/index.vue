@@ -76,6 +76,12 @@
         ref="myTable"
         @selection-change="handleSelectionChange"
       >
+      <template #empty>
+      <div  class="empty-box">
+        <img  class="noDataImage" src="@/assets/images/noData.png" alt="">
+                <p class='noData'>暂无数据~</p>
+      </div>   
+    </template>
              <el-table-column type="selection" width="55" align="center" />
         <el-table-column type="index" width="100" align="center" label="序号" />
         <el-table-column
@@ -166,7 +172,6 @@
       </el-table>
   
       <pagination
-        v-show="total > 0"
         :total="total"
         v-model:page="queryParams.pageNum"
         v-model:limit="queryParams.pageSize"

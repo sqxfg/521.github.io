@@ -3,6 +3,7 @@
     <backTop backTitle="干预记录"></backTop>
     <div class="content">
       <UniversalTitle :Title="'干预记录'"></UniversalTitle>
+      <div class="el-drawer-line mt10"></div>
       <div class="_timeline">
         <el-timeline :reverse="true" style="margin-left: 15%">
           <el-timeline-item v-for="(item, index) in interveneList" :key="index">
@@ -161,5 +162,9 @@ export default {
     width: 100%;
     left: 0%;
     bottom: 0;
+}
+.mt10{
+  width: 100%;
+  margin-top: 10px;
 }
 </style>

@@ -257,4 +257,7 @@ button{
 
 }
 	}
+	.el-form-height{
+		padding-right: 1.2vw;
+	}
 </style>

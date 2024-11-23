@@ -31,7 +31,7 @@ const props = defineProps({
      list:{
       type: Object,
       default: null
-     }
+     },
  	});
     const data=reactive({
       sexlist:{
@@ -64,7 +64,7 @@ const  drawLine=(datalist)=>{
   top: "42%",//距离顶部
   textStyle: {//文字配置
     color: "#B0C5DF",//文字颜色
-    fontSize: 14,//字号
+    fontSize: '14',//字号
     align: "center"//对齐方式
   }
 },
@@ -156,6 +156,7 @@ const  drawLine=(datalist)=>{
     text-align: center;
     img{
         width: 2.5vw;
+        min-width: 47px;
         height: auto;
     }
     .value{

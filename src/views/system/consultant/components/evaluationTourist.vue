@@ -31,6 +31,12 @@
         stripe
         row-key="userId"
       >
+      <template #empty>
+      <div  class="empty-box">
+        <img  class="noDataImage" src="@/assets/images/noData.png" alt="">
+                <p class='noData'>暂无数据~</p>
+      </div>   
+    </template>
         <el-table-column
           label="序号"
           type="index"

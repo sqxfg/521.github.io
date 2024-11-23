@@ -7,6 +7,7 @@
         <!-- <div class="line"></div>
         <div class="title">机构信息</div> -->
       </div>
+
       <div class="right">
         <el-button type="primary"  @click="handleUpdate(data.list,'2')" v-if="data.list.status=='1'||data.list.status=='2'||data.list.status=='3'">续约</el-button>
         <el-button type="danger"  @click="handleUpdate(data.list,'1')" v-if="data.list.status=='2'">终止</el-button>
@@ -72,6 +73,7 @@
         <div class="title">操作记录</div> -->
       </div>
       </div>
+  
       <div class="bottom">
         <table>
 	<tr v-for="item in data.list.buLogList" :key="item.id">
@@ -237,32 +239,16 @@ const getToday=()=>{
 .app-containers {
   width: 100vw;
   min-height: 91vh;
-
   padding:0 0 20px;
   background-color: #fff;
   .top {
     display: flex;
     justify-content: space-between;
     padding: 20px;
+    border-bottom: 1px  solid   rgba(151, 151, 151, 0.3);
   }
   .allTitle {
     display: flex;
-    .line {
-      width: 3px;
-      height: 15px;
-      background-color: #3794fe;
-      margin: 0.75vh 5px 0 0;
-    }
-    .title {
-      font-family: Alibaba PuHuiTi 2, Alibaba PuHuiTi 20;
-      font-weight: normal;
-      font-size: 16px;
-      color: #282d30;
-      line-height: 28px;
-      text-align: left;
-      font-style: normal;
-      text-transform: none;
-    }
   }
 }
 .table{

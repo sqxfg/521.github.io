@@ -8,6 +8,9 @@
         <!-- <div class="line"></div>
         <div class="title">机构信息</div> -->
       </div>
+
+      
+      <div class="el-drawer-line  mb10"></div>
 	  <el-form
       :model="data.info"
       ref="queryFormRef"
@@ -327,6 +330,7 @@ const getDetail=()=>{
 
 <style lang="scss"  scoped>
 .el-form{
+  padding-top: 15px;
   padding-right: 10%;
 }
 .app-containers {
@@ -336,7 +340,7 @@ padding-right: 20px;
   background-color: #fff;
   .allTitle {
     display: flex;
-    margin-bottom: 24px;
+    margin-bottom: 14px;
     padding: 20px;
     .line {
       width: 3px;
@@ -390,5 +394,8 @@ padding-right: 20px;
       color: #3794FE;
       margin-right: 1vw;
     }
+  }
+  .mb10{
+    width: 99%;
   }
 </style>

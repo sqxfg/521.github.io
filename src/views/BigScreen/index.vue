@@ -1,6 +1,7 @@
 <template>
   <div class="container"  >
-    <div class="sidebar left">
+<div class="overAuto"   @scroll="handleScroll"  :style="{backgroundPositionX: data.scrollLeft,backgroundPositionY: data.scrollTop}">
+  <div class="sidebar left" >
       <div class="topNumList">
         <div
           class="disflex"
@@ -13,7 +14,7 @@
       </div>
       <div class="everyEchars">
         <div class="titbg"><div class="echarsTit">人员状况统计分析</div></div>
-        <personnelStatus :list="data.sexList"></personnelStatus>
+        <personnelStatus :list="data.sexList"  ></personnelStatus>
       </div>
       <div class="everyEchars">
         <div class="titbg">
@@ -28,10 +29,10 @@
         <div class="titbg">
           <div class="echarsTit">近一年预警人员统计分析</div>
         </div>
-        <warningPersonnel :list="data.warningList"></warningPersonnel>
+        <warningPersonnel :list="data.warningList" ></warningPersonnel>
       </div>
     </div>
-    <div class="main">
+    <div class="main"  >
       <div class="allTit tit" :style="{ fontSize: data.rem }">
         {{ data.screenName }}
       </div>
@@ -120,9 +121,9 @@
         </div>
         <organizations    :list="data.tissueList"  :ids="'organId'"></organizations>
       </div>
-    </div>
-    <div class="sidebar right">
-      <div class="topNumList" style="margin-left: -1vw">
+    </div>  
+    <div class="sidebar right" >
+      <div class="topNumList" >
         <div
           class="disflex"
           v-for="(item, index) in data.rightNumList"
@@ -188,11 +189,12 @@
         <mentalHealth :list="data.factorList"></mentalHealth>
       </div>
     </div>
+</div>
   </div>
 </template>
   
   <script setup>
-import { onMounted, reactive, ref } from "vue";
+import { onMounted, reactive, ref, watch } from "vue";
 import { selectLargeScreen,selectLargeScreenEquipment  } from "@/api/dataAnalysis";
 import personnelStatus from "./components/personnelStatus.vue";
 import doubleFoldLineEchars from "./components/doubleFoldLineEchars.vue";
@@ -206,7 +208,10 @@ import equipmentStatus from "./components/equipmentStatus.vue";
 import {
 		getStorage
 	} from "@/utils/auth";
+import { now } from "@vueuse/core";
 const data = reactive({
+  scrollTop:0,
+  screenLeft:0,
   screenName:'心理健康大数据中心',//大屏标题
   trendChartList:{},
   equipment: 0,
@@ -286,20 +291,38 @@ const setData = (index,code) => {
 
   setEquipment(code)
 };
+const timers=ref('')
 onMounted(() => {
+timers.value=Date.now()
+console.log(timers.value)
+
+setTimeout(() => {
+  console.log(timers.value)
+}, 5000);
   data.screenName=getStorage('orgName')+'心理健康大数据中心'
   let length = data.screenName.length;
   setTitlelength(length);
   getEvery();
 });
+const timer = ref(false);
+ 
+// 视口宽度
+const vieWidth = ref(
+  document.documentElement.clientHeight || document.body.clientHeight
+);
+//监听并更新视口宽度
 const setTitlelength = (length) => {
   if (length > 18) {
-    data.rem = Number(-0.05 * length) + 2.9 + "rem";
+    data.rem = Number(-0.05 * length) + 2 + "vw";
   } else {
-    data.rem = "2rem";
+    data.rem = "34px";
   }
 };
-
+const handleScroll=(event)=>{
+  data.scrollLeft= - event.target.scrollLeft+'px'
+ data.scrollTop=- event.target.scrollTop+'px'
+console.log(event.target.scrollTop,event.target.scrollLeft,'滚动条移动了')
+}
 const getEvery = () => {
   selectLargeScreen()
     .then((res) => {
@@ -381,23 +404,22 @@ const setEquipment =(code)=>{
   <style lang="scss" scoped>
 .container {
   display: flex; /* 启用Flexbox布局 */
-  width: 100%;
+  width: 100vw;
   height: 100vh; /* 容器高度占满视口高度 */
-  background: url("@/assets/bigScreen/bgImage.png") no-repeat;
-  background-size: 100% 100%;
 }
 
 .sidebar {
   flex: 1; /* 侧边栏占据剩余空间 */
   // border:1px solid #f4f4f4; /* 侧边栏背景颜色 */
-  margin: 5.5vh 0 3vh; /* 内边距 */
+  min-width: 445px;
+  margin:52px 0 28px; /* 内边距 */
   .topNumList {
-    width: 120%;
+    width: 100%;
     height: 10%;
+    min-height: 82px;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    margin-left: -1vw;
     .disflex {
       display: flex;
       width: 50%;
@@ -405,32 +427,35 @@ const setEquipment =(code)=>{
     .label {
       font-family: Alibaba PuHuiTi 2;
       font-weight: normal;
-      font-size: 0.8vw;
+      font-size: 16px;
       color: #569edc;
       line-height: 2.5;
     }
     .value {
       font-family: YouSheBiaoTiHei;
       font-weight: 400;
-      font-size: 1.5vw;
+      font-size:30px;
       color: #0effff;
       opacity: 0.8;
     }
   }
   .everyEchars {
     width: 100%;
+
     height: 28%;
+    min-width: 440px;
+    min-height: 244px;
     .titbg {
       width: 100%;
       min-height: 50px;
       background: url("@/assets/bigScreen/everyTit.png") no-repeat;
       background-size: 100% 100%;
       .echarsTit {
-        margin-left: 2vw;
+        margin-left: 35px;
         line-height: 2;
         font-family: Alibaba PuHuiTi 2;
         font-weight: bolder;
-        font-size: 20px;
+        font-size: 21px;
         color: #ffffff;
         background: linear-gradient(#c0f3ff 36%, #effcfe 45%);
         -webkit-background-clip: text;
@@ -443,47 +468,53 @@ const setEquipment =(code)=>{
 .main {
   flex: 2; /* 中间区域占据较大空间 */
   // border:1px solid #ddd; /* 中间区域背景颜色 */
-  padding: 10px; /* 内边距 */
+  min-width:890px;
+  padding: 0.5vw; /* 内边距 */
   margin-bottom: 3vh;
   .tit {
-    font-size: 1.6rem;
+    font-size: 30px;
     font-family: YouSheBiaoTiHei;
     font-weight: 400;
+  
+    width: 100%;
     background: linear-gradient(#91ebff 30%, #fff 62%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
   .allTit {
     font-size: 2rem;
-
     text-align: center;
     width: 100%;
     line-height: 1.5;
+
   }
   .centerTit {
     height: 11vh;
-    line-height: 4;
+    height:104px;
+ display: flex;
+ align-items: center;
     text-align: center;
     width: 100%;
     background: url("@/assets/bigScreen/cenTit.png") no-repeat;
-    background-size: 100% 100%;
+    background-size: 870px 104px;
   }
 }
 
 .right {
   margin-left: auto; /* 右侧区域推至最右端 */
-  margin-right: 3.6vw;
+  margin-right: 67px;
 }
 .left {
-  margin-left: 3.6vw;
+  margin-left: 67px;
 }
 .h31 {
-  height: 31% !important;
+  height: 31vh;
+  min-height: 280px !important;
 }
 .rightBottom {
   display: flex;
   justify-content: space-between;
-  padding: 10px 0;
+  padding: 12px 0;
   border-bottom: 1px dashed #152B4B;
 
   .every {
@@ -505,18 +536,18 @@ const setEquipment =(code)=>{
 .bottom {
   width: 100%;
 
-  margin-top: 1.5vh;
+  margin-top:12px;
   .titbg {
     width: 100%;
     min-height: 50px;
     background: url("@/assets/bigScreen/longEveryTit.png") no-repeat;
     background-size: 100% 100%;
     .echarsTit {
-      margin-left: 2vw;
+      margin-left: 35px;
       line-height: 2;
       font-family: Alibaba PuHuiTi 2;
       font-weight: bolder;
-      font-size: 20px;
+      font-size: 21px;
       color: #ffffff;
       background: linear-gradient(#c0f3ff 36%, #effcfe 45%);
       // background: linear-gradient(#0EC5EC 50%,#EFFCFE 50%);
@@ -527,7 +558,6 @@ const setEquipment =(code)=>{
 
 
   .fwz {
- 
     overflow-x: auto;
     display: flex;
     .items {
@@ -535,8 +565,8 @@ const setEquipment =(code)=>{
       min-height: 39px;
       line-height: 2;
       text-align: center;
-      margin: 10px 10px 0 10px;
-    padding: 0 20px;
+      margin: 0.5vw 0.5vw 0 0.5vw;
+    padding: 0 1.1vw;
       cursor: pointer;
     }
     .leftNum {
@@ -625,9 +655,28 @@ height: 20vh;
 ::-webkit-scrollbar-thumb {
   background: #0E1E32; /* 设置滚动条的颜色 */
 }
- 
+
 /* 当鼠标悬停在滚动条上时 */
 ::-webkit-scrollbar-thumb:hover {
   background: #223f70; /* 更改鼠标悬停时滚动条的颜色 */
 }
+/* .overyAuto{
+  height: 100vh;
+
+  padding-bottom: 4vh;
+  overflow-y: auto;
+} */
+.overAuto{
+ 
+  overflow: auto;
+  display: flex;
+  background: url("@/assets/bigScreen/bgImage.png") ;
+  width: 100vw;
+  height: 100vh;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+background-size: 1920px 1080px;
+
+}
+
 </style>
