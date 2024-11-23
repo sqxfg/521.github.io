@@ -109,17 +109,23 @@ function setDirver() {
   showTips();
 }
 onMounted(async () => {
-  useUserStore()
-    .getInfo()
-    .then((res) => {
-      let guideFlag = res.user.guideFlag;
-      let roleId = res.user.roleId;
-      if (guideFlag == 0 && roleId == "118") {
-        showTips();
-      } else {
-        // showTips();
-      }
-    });
+  //   useUserStore()
+  //     .getInfo()
+  //     .then((res) => {
+  //       let guideFlag = res.user.org.guideFlag;
+  //       let roleId = res.user.roleId;
+  //       if (
+  //         guideFlag == 0 &&
+  //         (roleId == "118" ||
+  //           roleId == "102" ||
+  //           roleId == "5e3b8094ce7b46239891828f34049a72" ||
+  //           roleId == "b4576ce601564116bf91d67a0c6fe775")
+  //       ) {
+  //         // showTips();
+  //       } else {
+  //         // showTips();
+  //       }
+  //     });
 });
 function showTips() {
   const steps = [

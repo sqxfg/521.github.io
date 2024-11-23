@@ -130,142 +130,169 @@
           <el-button type="primary" @click="submit">保存</el-button>
         </div>
       </div>
-      <!-- 系统基础设置 -->
-      <el-dialog
-        :title="title1"
-        v-model="open1"
-        width="1000px"
-        style="text-align: center"
-        :show-close="false"
-        :close-on-click-modal="false"
-        append-to-body
-      >
-        <div>
-          <el-form
-            label-width="150px"
-            :model="formVal"
-            class="_addInputs"
-            ref="formVal"
-            :rules="formrules"
+    </div>
+    <!-- 系统基础设置 -->
+    <el-dialog
+      :title="title1"
+      v-model="open1"
+      width="1000px"
+      style="text-align: center"
+      :show-close="false"
+      :close-on-click-modal="false"
+      append-to-body
+    >
+      <div>
+        <el-form
+          label-width="150px"
+          :model="formVal"
+          class="_addInputs"
+          ref="formVal"
+          :rules="rules"
+        >
+          <el-form-item prop="orgName" label="单位名称 : ">
+            {{ formVal.orgName }}
+          </el-form-item>
+          <el-form-item prop="orgNature" label="单位性质 : ">
+            <span v-if="formVal.orgNature == 0">学校</span>
+            <span v-if="formVal.orgNature == 1">事业单位</span>
+            <span v-if="formVal.orgNature == 2">企业单位</span>
+            <span v-if="formVal.orgNature == 3">国家行政机关</span>
+            <span v-if="formVal.orgNature == 4">政府单位</span>
+            <span v-if="formVal.orgNature == 5">心理机构</span>
+            <span
+              v-if="
+                formVal.orgNature != 1 &&
+                formVal.orgNature != 2 &&
+                formVal.orgNature != 3 &&
+                formVal.orgNature != 4 &&
+                formVal.orgNature != 5
+              "
+              >{{ formVal.orgNature }}</span
+            >
+          </el-form-item>
+          <el-form-item
+            prop="stage"
+            v-if="formVal.orgNature == 0 || formVal.orgNature == '学校'"
+            label="教育阶段 : "
           >
-            <el-form-item prop="orgName" label="单位名称 : ">
-              {{ formVal.orgName }}
-            </el-form-item>
-            <el-form-item prop="orgNature" label="单位性质 : ">
-              <span v-if="formVal.orgNature == 0">学校</span>
-              <span v-if="formVal.orgNature == 1">事业单位</span>
-              <span v-if="formVal.orgNature == 2">企业单位</span>
-              <span v-if="formVal.orgNature == 3">国家行政机关</span>
-              <span v-if="formVal.orgNature == 4">政府单位</span>
-              <span v-if="formVal.orgNature == 5">心理机构</span>
-            </el-form-item>
-            <el-form-item prop="stage" label="教育阶段 : ">
-              <el-select
-                placeholder="请选择教育阶段"
-                v-model="formVal.stage"
-                @change="changeStage"
-                class="_inputWidth"
-              >
-                <el-option
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                  v-for="(item, index) of stageList"
-                  :key="index"
-                />
-              </el-select>
-            </el-form-item>
-            <el-form-item prop="educational" label="教育学制 : ">
-              <el-select
-                placeholder="请选择教育学制"
-                v-model="formVal.educational"
-                class="_inputWidth"
-              >
-                <el-option
-                  :label="item.label"
-                  :value="item.value"
-                  v-for="(item, index) of educationalList"
-                  :key="index"
-                />
-              </el-select>
-            </el-form-item>
-            <el-form-item prop="specification" label="人员账号生成规则 : ">
-              <el-select
-                placeholder="请选择生成规则"
-                v-model="formVal.specification"
-                class="_inputWidth"
-                @change="changeRule"
-              >
-                <el-option
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                  v-for="(item, index) of ruleList"
-                  :key="index"
-                />
-              </el-select>
-            </el-form-item>
-            <el-form-item prop="namePrefix" label="自定义前缀 : ">
-              <el-input
-                class="_inputWidth"
-                v-model="formVal.namePrefix"
-                placeholder="请输入自定义前缀"
-                onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')"
+            <el-select
+              placeholder="请选择教育阶段"
+              v-model="formVal.stage"
+              @change="changeStage"
+              :disabled="stage"
+              class="_inputWidth"
+            >
+              <el-option
+                :label="item.dictLabel"
+                :value="item.dictValue"
+                v-for="(item, index) of stageList"
+                :key="index"
               />
-            </el-form-item>
-            <el-form-item prop="areaRegion" label="单位地址 : ">
-              <el-cascader
-                v-if="!formVal.areaRegion"
-                placeholder="请选择单位地址"
-                v-model="formVal.AreaCode"
-                :options="options"
-                class="_inputWidth"
-                @change="handleChange"
-              >
-              </el-cascader>
-              <div v-else>
-                {{ formVal.areaRegion }}
-              </div>
-            </el-form-item>
-            <el-form-item prop="areaAddress" label="详细地址 : ">
-              <el-input
-                class="_inputWidth"
-                v-model="formVal.areaAddress"
-                placeholder="请输入详细地址"
-                type="textarea"
-                maxlength="500"
+            </el-select>
+          </el-form-item>
+          <el-form-item
+            prop="educational"
+            v-if="formVal.orgNature == 0 || formVal.orgNature == '学校'"
+            label="教育学制 : "
+          >
+            <el-select
+              placeholder="请选择教育学制"
+              v-model="formVal.educational"
+              class="_inputWidth"
+              :disabled="educational"
+            >
+              <el-option
+                :label="item.label"
+                :value="item.value"
+                v-for="(item, index) of educationalList"
+                :key="index"
               />
-            </el-form-item>
-          </el-form>
-          <div class="f-text">
-            <div style="font-size: 18px">
-              人员账号生成规则设定后不可进行修改，请谨慎设定
+            </el-select>
+          </el-form-item>
+          <el-form-item prop="specification" label="人员账号生成规则 : ">
+            <el-select
+              placeholder="请选择生成规则"
+              v-model="formVal.specification"
+              class="_inputWidth"
+              @change="changeRule"
+              :disabled="specification"
+            >
+              <el-option
+                :label="item.dictLabel"
+                :value="item.dictValue"
+                v-for="(item, index) of ruleList"
+                :key="index"
+              />
+            </el-select>
+          </el-form-item>
+          <el-form-item
+            prop="namePrefix"
+            v-if="showRuleInput && formVal.orgNature !== '5'"
+            label="自定义前缀 : "
+          >
+            <el-input
+              class="_inputWidth"
+              :disabled="namePrefix"
+              v-model="formVal.namePrefix"
+              placeholder="请输入自定义前缀"
+              onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')"
+            />
+          </el-form-item>
+          <el-form-item prop="areaRegion" label="单位地址 : ">
+            <el-cascader
+              v-if="!formVal.areaRegion"
+              placeholder="请选择单位地址"
+              v-model="formVal.AreaCode"
+              :options="options"
+              class="_inputWidth"
+              @change="handleChange"
+            >
+            </el-cascader>
+            <div v-else>
+              {{ formVal.areaRegion }}
             </div>
-            <div style="margin: 20px 0">
-              自定义人员账号：系统人员账号可根据自己单位的情况进行手动输入/导入
-            </div>
-            <div style="margin: 20px 0">
-              自定义前缀+自定义账号：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时会在您填写的账号前自动添加该前缀字符
-            </div>
-            <div style="margin: 20px 0">
-              自定义前缀+序列：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时系统会自动为您进行序列编码，你无需填写账号
-            </div>
-            <div style="margin: 20px 0">
-              自定义前缀+序列：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时系统会自动为您编写当前日期+序列编码为您生成账号
-            </div>
-            <div>
-              手机号：此方式需在添加或导入人员时完善手机号作为人员登录账号
-            </div>
+          </el-form-item>
+          <el-form-item prop="areaAddress" label="详细地址 : ">
+            <el-input
+              :disabled="areaAddress"
+              class="_inputWidth"
+              v-model="formVal.areaAddress"
+              placeholder="请输入详细地址"
+              type="textarea"
+              maxlength="500"
+            />
+          </el-form-item>
+        </el-form>
+        <div class="f-text">
+          <div style="font-size: 18px">
+            人员账号生成规则设定后不可进行修改，请谨慎设定
+          </div>
+          <div style="margin: 20px 0">
+            自定义人员账号：系统人员账号可根据自己单位的情况进行手动输入/导入
+          </div>
+          <div style="margin: 20px 0">
+            自定义前缀+自定义账号：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时会在您填写的账号前自动添加该前缀字符
+          </div>
+          <div style="margin: 20px 0">
+            自定义前缀+序列：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时系统会自动为您进行序列编码，你无需填写账号
+          </div>
+          <div style="margin: 20px 0">
+            自定义前缀+序列：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时系统会自动为您编写当前日期+序列编码为您生成账号
+          </div>
+          <div>
+            手机号：此方式需在添加或导入人员时完善手机号作为人员登录账号
           </div>
         </div>
-        <template #footer>
-          <div class="dialog-footer">
-            <el-button @click="open1 = false">稍后设置</el-button>
-            <el-button type="primary" @click="exportsReport">
-              保存设置
-            </el-button>
-          </div>
-        </template>
-      </el-dialog>
-    </div>
+      </div>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button @click="open1 = false">稍后设置</el-button>
+          <el-button type="primary" @click="exportsReport">
+            保存设置
+          </el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -320,7 +347,7 @@ import {
 } from "@/api/system/orgAnizational";
 import { getStorage } from "@/utils/auth";
 import { getData } from "@/api/dictionaryTable";
-import { computed, nextTick } from "vue";
+import { computed, nextTick, ref } from "vue";
 import city from "@/assets/city/code.json";
 const size = ref("medium");
 const info = ref({});
@@ -328,11 +355,28 @@ const stageList = ref("");
 const educationalList = ref("");
 const orgTree = ref("");
 const natureList = ref([]);
+const showRuleInput = ref(false);
 const ruleList = ref("");
 const isedit = ref(false);
 const options = ref(city);
-const formVal = ref({});
-const open1 = ref(false);
+const stage = ref(false);
+const educational = ref(false);
+const specification = ref(false);
+const namePrefix = ref(false);
+const areaRegion = ref(false);
+const areaAddress = ref(false);
+const formVal = ref({
+  orgName: undefined,
+  orgNature: undefined,
+  stage: undefined,
+  educational: undefined,
+  specification: undefined,
+  namePrefix: undefined,
+  AreaCode: undefined,
+  areaRegion: undefined,
+  areaAddress: undefined,
+});
+const open1 = ref(true);
 const title1 = ref("系统基础设置");
 const { proxy } = getCurrentInstance();
 
@@ -368,6 +412,13 @@ const blockMargin = computed(() => {
     marginTop: marginMap[size.value] || marginMap.default,
   };
 });
+const changeRule = (e) => {
+  if (e == 1 || e == 0 || e == 5) {
+    showRuleInput.value = true;
+  } else {
+    showRuleInput.value = false;
+  }
+};
 const changeStage = (e) => {
   if (e === "0") {
     educationalList.value = educationalList0.value;
@@ -442,7 +493,7 @@ function getDetail() {
   let orgId = getStorage("orgId");
   getOrganizationalDetail(orgId).then((res) => {
     info.value = res.data;
-    formVal.value = res.data;
+    formVal.value = info.value;
     console.log(formVal.value, "111111");
     let start = info.value.contractPeriod.split("~")[0].split("-");
     let end = info.value.contractPeriod.split("~")[1].split("-");
@@ -492,7 +543,9 @@ function getDetail() {
     });
   });
 }
-getDetail();
+nextTick(() => {
+  getDetail();
+});
 </script>
 
 <style lang="scss">
@@ -538,7 +591,8 @@ getDetail();
 }
 .f-text {
   text-align: left;
-  background-color: #aaaaaa;
+  background-color: #ebf5ff;
+  border: 2px solid #9fceff;
   width: 100%;
   padding: 20px;
   display: flex;

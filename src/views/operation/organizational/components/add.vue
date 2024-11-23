@@ -214,7 +214,6 @@
           单位个数与系统无关，每增加一个单位其总数+1。
         </div>
         <el-form-item
-          prop="specification"
           label="人员账号生成规则 : "
           label-width="200px"
           v-if="formVal.orgNature !== '5'"
@@ -235,7 +234,6 @@
         </el-form-item>
         <!--				<div class="textStyle">账号生成规则为：【SDDT+年月日+序列】例如：SDDT202305071</div>-->
         <el-form-item
-          prop="namePrefix"
           label="人员账号前缀 : "
           v-if="showRuleInput && formVal.orgNature !== '5'"
         >
