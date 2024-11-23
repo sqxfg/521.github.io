@@ -129,13 +129,33 @@
             {{ formVal.orgName }}
           </el-form-item>
           <el-form-item prop="orgNature" label="单位性质 : ">
-            {{ formVal.orgNature }}
+            <span v-if="formVal.orgNature == 0">学校</span>
+            <span v-if="formVal.orgNature == 1">事业单位</span>
+            <span v-if="formVal.orgNature == 2">企业单位</span>
+            <span v-if="formVal.orgNature == 3">国家行政机关</span>
+            <span v-if="formVal.orgNature == 4">政府单位</span>
+            <span v-if="formVal.orgNature == 5">心理机构</span>
+            <span
+              v-if="
+                formVal.orgNature != 1 &&
+                formVal.orgNature != 2 &&
+                formVal.orgNature != 3 &&
+                formVal.orgNature != 4 &&
+                formVal.orgNature != 5
+              "
+              >{{ formVal.orgNature }}</span
+            >
           </el-form-item>
-          <el-form-item prop="stage" label="教育阶段 : ">
+          <el-form-item
+            prop="stage"
+            v-if="formVal.orgNature == 0 || formVal.orgNature == '学校'"
+            label="教育阶段 : "
+          >
             <el-select
               placeholder="请选择教育阶段"
               v-model="formVal.stage"
               @change="changeStage"
+              :disabled="stage"
               class="_inputWidth"
             >
               <el-option
@@ -146,11 +166,16 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item prop="educational" label="教育学制 : ">
+          <el-form-item
+            prop="educational"
+            v-if="formVal.orgNature == 0 || formVal.orgNature == '学校'"
+            label="教育学制 : "
+          >
             <el-select
               placeholder="请选择教育学制"
               v-model="formVal.educational"
               class="_inputWidth"
+              :disabled="educational"
             >
               <el-option
                 :label="item.label"
@@ -166,6 +191,7 @@
               v-model="formVal.specification"
               class="_inputWidth"
               @change="changeRule"
+              :disabled="specification"
             >
               <el-option
                 :label="item.dictLabel"
@@ -175,9 +201,14 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item prop="namePrefix" label="自定义前缀 : ">
+          <el-form-item
+            prop="namePrefix"
+            v-if="showRuleInput && formVal.orgNature !== '5'"
+            label="自定义前缀 : "
+          >
             <el-input
               class="_inputWidth"
+              :disabled="namePrefix"
               v-model="formVal.namePrefix"
               placeholder="请输入自定义前缀"
               onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')"
@@ -199,6 +230,7 @@
           </el-form-item>
           <el-form-item prop="areaAddress" label="详细地址 : ">
             <el-input
+              :disabled="areaAddress"
               class="_inputWidth"
               v-model="formVal.areaAddress"
               placeholder="请输入详细地址"
@@ -261,6 +293,13 @@
         <span style="cursor: pointer" @click="toCallrecord">前往设置</span>
       </div>
     </el-dialog>
+    <!-- 引导开始遮罩层 -->
+    <div class="guide-mask" v-if="isShowGuide">
+      <div class="guide-content">
+        <img src="@/assets/images/yindao.png" alt="" class="guide-img" />
+        <div class="guide-text" @click="toguide">欢迎使用Daotu云平台</div>
+      </div>
+    </div>
   </div>
   <!-- 机构端首页 -->
   <div class="app-container homes" v-else>
@@ -309,10 +348,13 @@
 </template>
 
 <script>
+import { driver } from "driver.js"; // 引入driver.js
+import "driver.js/dist/driver.css"; // 引入driver.js的样式
 import {
   getOrganizationalDetail,
   saveOrganizational,
 } from "@/api/system/orgAnizational";
+import { guideParams } from "@/api/menu.js";
 import { getTestTask } from "@/api/system/orgTesttask";
 import img1 from "@/assets/images/bgImage/img1.png";
 import img2 from "@/assets/images/bgImage/img2.png";
@@ -329,6 +371,7 @@ import {
   setGuidance,
   getMindStatistic,
 } from "@/api/system/callRecord";
+import useAppStore from "@/store/modules/app";
 import useUserStore from "@/store/modules/user";
 import usePermissionStore from "@/store/modules/permission";
 import { setStorage, getStorage } from "@/utils/auth";
@@ -385,8 +428,16 @@ export default {
       title1: "系统基础设置",
       open: false,
       open1: false,
+      stage: false,
+      educational: false,
+      specification: false,
+      namePrefix: false,
+      areaRegion: false,
+      areaAddress: false,
       adminStatus: "",
       taskList: [],
+      isShowGuide: false,
+      showRuleInput: false,
       leftNum: "",
       rightNum: "",
       formVal: {},
@@ -412,6 +463,7 @@ export default {
           { required: true, message: "请输入详细地址", trigger: "blur" },
         ],
       },
+      perfectInfoFlag: false,
       stageList: [],
       educationalList: [],
       ruleList: [],
@@ -511,17 +563,33 @@ export default {
       .getInfo()
       .then((res) => {
         let roleId = res.user.roleId;
-        let falg = res.user.org.perfectInfoFlag;
+        //引导
+        let guideFlag = res.user.org.guideFlag;
+        //信息完善
+        this.perfectInfoFlag = res.user.org.perfectInfoFlag;
         if (
           (roleId == "118" ||
             roleId == "102" ||
             roleId == "5e3b8094ce7b46239891828f34049a72" ||
             roleId == "b4576ce601564116bf91d67a0c6fe775") &&
-          falg == "0"
+          this.perfectInfoFlag == "0" &&
+          guideFlag != "0"
         ) {
           this.open1 = true;
         } else {
           this.open1 = false;
+        }
+        if (
+          guideFlag == 0 &&
+          (roleId == "118" ||
+            roleId == "102" ||
+            roleId == "5e3b8094ce7b46239891828f34049a72" ||
+            roleId == "b4576ce601564116bf91d67a0c6fe775")
+        ) {
+          //   this.showTips();
+          this.isShowGuide = true;
+        } else {
+          // showTips();
         }
       });
     this.adminStatus = computed(() => useUserStore().adminStatus).value;
@@ -537,6 +605,191 @@ export default {
     }
   },
   methods: {
+    showTips() {
+      const steps = [
+        {
+          element: ".hamburger-container", // 提示框出现的位置
+          popover: {
+            title: "第一步 (1/11)",
+            description: "点击导航可快速查找系统中所有的菜单。快来操作一下吧~",
+            position: "left",
+            onNextClick: async () => {
+              await useAppStore().toggleSideBar();
+              let timer = setTimeout(() => {
+                driverObj.moveNext();
+              }, 200);
+              // 下一步的回调函数，可以自定义，若不写，则默认为下一步
+            },
+          },
+        },
+        {
+          element: "#组织权限",
+          popover: {
+            title: "第二步 (2/11)",
+            side: "left",
+            description:
+              "在组织权限模块可维护您单位的组织结构以及单位管理员等信息~",
+            onNextClick: async () => {
+              driverObj.moveNext();
+            },
+            // onPrevClick: async () => {
+            //   driverObj.movePrev();
+            // },
+          },
+        },
+        {
+          element: "#人员名册",
+          popover: {
+            title: "第三步 (3/11)",
+            side: "right",
+            description:
+              "维护好组织权限后可在此模块维护你单位的人员数据、也可查看对应的人员档案及人员设置~",
+            onNextClick: async () => {
+              driverObj.moveNext();
+              //   showLeader.value = false;
+              //   console.log(showLeader.value);
+            },
+          },
+        },
+        {
+          element: "#创建测评",
+          popover: {
+            title: "第四步 (4/11)",
+            description:
+              "在这里可对您单位所有的人员发起测评及查看测评任务/报告；预警数据的处理和心理工作的记录均在此模块中进行~",
+            side: "right",
+            onNextClick: async () => {
+              driverObj.moveNext();
+            },
+          },
+        },
+        {
+          element: "#资源管理",
+          popover: {
+            title: "第五步 (5/11)",
+            description:
+              "资源管理模块包含了学生/员工所有的心理科普以及心理训练等内容的配置~",
+            side: "right",
+            onNextClick: async () => {
+              driverObj.moveNext();
+            },
+          },
+        },
+        {
+          element: "#预约管理",
+          popover: {
+            title: "第六步 (6/11)",
+            description:
+              "心理咨询师和功能室预约都需要在这里提前配置呦，预约详情、排班、设置等操作均在此模块完成~",
+            side: "right",
+            onNextClick: async () => {
+              driverObj.moveNext();
+            },
+          },
+        },
+        {
+          element: "#数据统计",
+          popover: {
+            title: "第七步 (7/11)",
+            description:
+              "此模块包含大量的数据统计，包含人员、测评、预警、科普、预约等多个模块的数据统计及分析~",
+            side: "right",
+            onNextClick: async () => {
+              driverObj.moveNext();
+            },
+          },
+        },
+        {
+          element: "#物联数据",
+          popover: {
+            title: "第八步 (8/11)",
+            description:
+              "拓展区域内以物联设备为主，若您未采购设备可联系销售人员进行心理设备的采购，若已采购可进行配置设备的具体信息~",
+            side: "right",
+            onNextClick: async () => {
+              await useAppStore().toggleSideBar();
+              driverObj.moveNext();
+            },
+          },
+        },
+        {
+          element: "#bigScreen",
+          popover: {
+            title: "第九步 (9/11)",
+            description:
+              "点击可展示本单位/下属单位的大屏数据，稍后可进行点击尝试一下~",
+            side: "right",
+            onNextClick: async () => {
+              driverObj.moveNext();
+            },
+          },
+        },
+        {
+          element: "#orgModel",
+          popover: {
+            title: "第十步 (10/11)",
+            description: "点击单位名称可对单位信息以及全局的配置信息进行设置~",
+            side: "right",
+            onNextClick: async () => {
+              driverObj.moveNext();
+            },
+          },
+        },
+        {
+          element: "#avatar",
+          popover: {
+            title: "第十一步 (11/11)",
+            description: "点击个人头像可进行个人账号信息进行设置~",
+            side: "right",
+            onNextClick: async () => {
+              driverObj.moveNext();
+            },
+          },
+        },
+      ];
+      const driverObj = new driver({
+        prevBtnText: "上一步",
+        nextBtnText: "下一步",
+        doneBtnText: "我知道了",
+        closeBtnText: "关闭",
+        // showButtons: ["next", "previous", "close"], // 是否显示按钮
+        showButtons: ["next", "close"], // 是否显示按钮
+        showProgress: false, // 是否显示步骤进度
+        steps: steps, // 步骤列表
+        allowClose: true, // 是否点击蒙层进行关闭
+        onDestroyStarted: () => {
+          console.log("onDestroyStarted");
+          let data = {
+            orgId: getStorage("orgId"),
+            guideFlag: 1,
+          };
+          guideParams(data).then((res) => {
+            if (res.code === 200) {
+              driverObj.destroy();
+              if (this.perfectInfoFlag == "0") {
+                this.open1 = true;
+              }
+            }
+          });
+        },
+      });
+
+      driverObj.drive();
+      clearTimeout(timer);
+    },
+    changeRule(e) {
+      if (e == 1 || e == 0 || e == 5) {
+        this.showRuleInput = true;
+      } else {
+        this.showRuleInput = false;
+      }
+    },
+    toguide() {
+      this.isShowGuide = false;
+      setTimeout(() => {
+        this.showTips();
+      }, 500);
+    },
     exportsReport() {
       this.$refs["formVal"].validate((valid) => {
         if (valid) {
@@ -558,6 +811,24 @@ export default {
       let orgId = getStorage("orgId");
       getOrganizationalDetail(orgId).then((res) => {
         this.formVal = res.data;
+        if (this.formVal.stage) {
+          this.stage = true;
+        }
+        if (this.formVal.educational) {
+          this.educational = true;
+        }
+        if (this.formVal.specification) {
+          this.specification = true;
+        }
+        if (this.formVal.namePrefix) {
+          this.namePrefix = true;
+        }
+        if (this.formVal.areaRegion) {
+          this.areaRegion = true;
+        }
+        if (this.formVal.areaAddress) {
+          this.areaAddress = true;
+        }
       });
     },
     handleChange(value) {
@@ -582,7 +853,6 @@ export default {
         }
       });
       this.formVal.areaRegion = areaRegion.join("-");
-      console.log("areaRegion", this.formVal.areaRegion);
       this.formVal.tenantName = getStorage("tenantName");
     },
     changeStage(e) {
@@ -709,7 +979,38 @@ export default {
 .task_ul .li_view:not(:first-child) {
   margin-left: 20px;
 }
-
+.guide-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  .guide-content {
+    position: relative;
+    width: 1000px;
+    height: 530px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    .guide-img {
+      width: 100%;
+      height: 100%;
+    }
+    .guide-text {
+      cursor: pointer;
+      padding: 8px 20px;
+      border-radius: 20px;
+      color: #3f99ff;
+      background-color: #fff;
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+}
 .task_list {
   max-width: 100%;
   width: 1500px;
@@ -1033,7 +1334,8 @@ export default {
 }
 .f-text {
   text-align: left;
-  background-color: #aaaaaa;
+  background-color: #ebf5ff;
+  border: 2px solid #9fceff;
   width: 100%;
   padding: 20px;
   display: flex;
