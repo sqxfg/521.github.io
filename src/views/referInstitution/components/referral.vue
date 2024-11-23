@@ -6,7 +6,7 @@
 			<span class="_title">{{'绑定合作单位'}}</span>
 		</template>
 		<div class="el-drawer-line"></div>
-		<el-form      class="el-form-height" :model="form" label-width="auto" :rules="data.rules" style="max-width: 600px">
+		<el-form   ref="formVal"   class="el-form-height" :model="form" label-width="auto" :rules="data.rules" style="max-width: 600px">
 			<el-form-item label="单位账号" prop="loginName">
 				<div class="logName">
 					<el-input v-model.trim="form.loginName" />
@@ -20,6 +20,7 @@
 			<el-form-item label="单位名称"  prop="name">
 				<el-input v-model="form.name" disabled />
 			</el-form-item>
+
 			<el-form-item label="合同期限" prop="time">
 				<el-date-picker @change="checkEndDate" v-model="form.time" type="daterange" range-separator="-"
 					value-format="YYYY-MM-DD" start-placeholder="开始时间" end-placeholder="结束时间" size="default" />
@@ -68,7 +69,7 @@
 		},
 
 	})
-	
+	const formVal = ref()
 	const user = useUserStore()
 	const {
 		proxy
@@ -84,6 +85,7 @@
 		deep: true
 	})
 	const data = reactive({
+		timeRet:false,
 		rightDrawer: false,
 		org: {},
 		rules: {
@@ -94,7 +96,7 @@
         { required: true, message: "单位名称不能为空", trigger: "blur" },
       ],
       time: [
-        { required: true, message: "合同期限不能为空", trigger: "blur" },
+        { required: true, message: "合同期限不能为空", trigger: "change" },
       ],
     },
 	})
@@ -153,12 +155,11 @@
 	const beforeClose = () => {
 		proxy.parentMethod(false)
 	}
-	const submitForm = async () => {
-		if (form.name) {
-
-
-			if (form.time) {
-				let formData = {
+	const submitForm = async (formEl) => {
+		proxy.$refs[formEl].validate(valid=>{
+//   await formEl.value.validate((valid, fields) => {
+    if (valid) {
+		let formData = {
 					loginName: form.loginName,
 					clientOrgId: data.org.orgId,
 					startTimeCooperation: form.time[0],
@@ -170,16 +171,18 @@
 					if (res.data) {
 						proxy.getList()
 						ElMessage.success('操作成功')
+						cancel()
 					}
 				})
 
-				cancel()
-			} else {
-				ElMessage.error('请输入合同期限')
-			}
-		} else {
-			ElMessage.error('请输入单位账号')
-		}
+    } else {
+      console.log('error submit!', fields)
+    }
+  })
+
+	
+	
+			
 
 	}
 </script>
@@ -248,6 +251,7 @@
 		bottom: 2%;
 		text-align: right;
 		.cancel{
+			color: #333;
 			background: #fff !important;
 			border: 1px solid #C0C5CB !important;
 		}
