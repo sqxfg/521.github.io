@@ -132,7 +132,8 @@
 
 
 	const search = (name) => {
-		getAllOrgByLoginName(name).then(res => {
+		if(name){
+			getAllOrgByLoginName(name).then(res => {
 			if (res.data) {
 				console.log(res)
 				data.org = res.data
@@ -141,6 +142,8 @@
 				ElMessage.error('输入的账号有误')
 			}
 		})
+		}
+
 
 	}
 	const emit = defineEmits(['childEvent']);
