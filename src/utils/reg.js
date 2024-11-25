@@ -12,7 +12,7 @@ export function validateMultipleRegular(rule, value, callback) {
 };
 //万能输入框提示 
 export function validateInputRegular(rule, value, callback) {
-	console.log(value,"@@@");
+	
 	if (!value) {
 		callback(new Error('请输入' + rule.regName));
 	}
@@ -139,7 +139,7 @@ export function validateAnotherUserName(rule, value, callback) {
 export function validateNickName(rule, value, callback) {
 	if (value === null || value === undefined || value === '') {
 		callback(new Error('账号不能为空'));
-	} else if (value.length > 50) {
+	} else if (value.length > 18) {
 		callback(new Error('已超出账号最大长度'));
 	}
 	let reg = /^(?![0-9]+$)[0-9A-Za-z]{6,}$/
@@ -151,9 +151,9 @@ export function validateNickName(rule, value, callback) {
 export function validateNickNameOther(rule, value, callback) {
 	if (value === null || value === undefined || value === '') {
 		callback(new Error('账号不能为空'));
-	} else if (value.length > 50) {
+	} else if ((value+rule.specificationVal).length > 18) {
 		callback(new Error('已超出账号最大长度'));
-	} else if (value.length < 6) {
+	} else if (	(value+rule.specificationVal).length < 6) {
 		callback(new Error('账号必须大于6位数'));
 	}
 	return callback();

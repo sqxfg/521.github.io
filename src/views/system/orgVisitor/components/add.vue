@@ -18,14 +18,14 @@
 			</el-form-item>
 			<el-form-item prop="nickName" label="人员账号 : " v-if="specification === '4' || specification === '5'">
 				<div v-if="type==0">
-					<el-input  v-model="specificationVal"  placeholder="请输入人员账号"
-						style="width: 95px; " class="nickNameLeft"  disabled />
-								
+					<el-input v-model="specificationVal" placeholder="请输入人员账号" style="width: 95px; "
+						class="nickNameLeft" disabled />
+
 					<el-input :disabled="type == 1" v-model="formVal.nickName" placeholder="请输入人员账号"
 						style="width: 189px; " class="nickName" maxlength="20" :readonly="isRead" />
 				</div>
 				<el-input v-else :disabled="type == 1" v-model="formVal.nickName" placeholder="请输入人员账号"
-					class="el-drawer-input-width"  maxlength="20" :readonly="isRead" />
+					class="el-drawer-input-width" maxlength="20" :readonly="isRead" />
 			</el-form-item>
 			<el-form-item prop="sex" label="性别 : ">
 				<el-select placeholder="请选择性别" v-model="formVal.sex" :disabled="isRead" class="el-drawer-input-width">
@@ -36,7 +36,8 @@
 
 			<el-form-item prop="birthday" label="出生日期 : ">
 				<el-date-picker v-model="formVal.birthday" :disabled="isRead" format="YYYY/MM/DD"
-					value-format="YYYY-MM-DD" type="date" placeholder="请选择出生日期" class="el-drawer-input-width" />
+					value-format="YYYY-MM-DD" type="date"  :disabled-date="disabledDate" placeholder="请选择出生日期"
+					class="el-drawer-input-width" />
 			</el-form-item>
 			<el-form-item prop="nation" label="民族 : ">
 				<el-select placeholder="请选择民族" v-model="formVal.nation" :disabled="isRead"
@@ -124,6 +125,11 @@
 				tableData: [],
 				nationList: "",
 				title: "",
+				
+					disabledDate(time) {
+						return time.getTime() > Date.now();
+					},
+				
 				formVal: {
 					visitorName: "",
 					phonenumber: "",
@@ -207,8 +213,8 @@
 			},
 			openDrawer() {
 				let userObj = JSON.parse(getStorage("userObj"))
-				if(userObj.namePrefix){
-					this.specificationVal=userObj.namePrefix
+				if (userObj.namePrefix) {
+					this.specificationVal = userObj.namePrefix
 				}
 				this.specification = getStorage("specification");
 				this.isRead = false;
@@ -239,8 +245,31 @@
 				};
 				getPersonneTypeList(data).then((res) => {
 					this.typeNameList = res.rows;
+					this.typeNameList = this.typeNameList.filter(item => item.typeValue != 18)
 				});
 				this.getRow(this.row);
+
+				this.specification = getStorage("specification");
+				if (this.specification == "2") {
+					this.rules.phonenumber = [{
+						required: true,
+						validator: validateTelNum,
+						trigger: "blur",
+					}, ];
+				} else if (this.specification == "3") {
+					this.rules.identity = [{
+						required: true,
+						validator: validateIdNumber,
+						trigger: "blur",
+					}, ];
+				} else if (this.specification == "4" || this.specification == "5") {
+					this.rules.nickName = [{
+						required: true,
+						validator: validateNickNameOther,
+						trigger: "blur",
+						specificationVal: this.specificationVal,
+					}, ];
+				}
 			},
 			beforeClose() {
 				this.$parent.rightDrawer = false;
@@ -334,45 +363,23 @@
 			},
 		},
 
-		mounted() {
 
-
-			this.specification = getStorage("specification");
-			if (this.specification == "2") {
-				this.rules.phonenumber = [{
-					required: true,
-					validator: validateTelNum,
-					trigger: "blur",
-				}, ];
-			} else if (this.specification == "3") {
-				this.rules.identity = [{
-					required: true,
-					validator: validateIdNumber,
-					trigger: "blur",
-				}, ];
-			} else if (this.specification == "4" || this.specification == "5") {
-				this.rules.nickName = [{
-					required: true,
-					validator: validateNickNameOther,
-					trigger: "blur",
-				}, ];
-			}
-		},
 	};
 </script>
 
-<style  lang="scss">
+<style lang="scss">
 	/* --------添加弹出框--------------- */
 
-	.nickNameLeft{
+	.nickNameLeft {
 		.el-input__wrapper {
 			border-top-right-radius: 0;
 			border-bottom-right-radius: 0;
 		}
 	}
+
 	.nickName {
 		margin-left: -1px;
-	
+
 		.el-input__wrapper {
 			border-top-left-radius: 0;
 			border-bottom-left-radius: 0;

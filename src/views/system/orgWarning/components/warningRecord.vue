@@ -31,8 +31,11 @@
 			<el-form-item prop="interveneWay" label="干预方式 : ">
 				<div class="_radios">
 					<div class="_margin_0_auto">
-						<el-radio-button v-model="formVal.interveneWay" label="0">团体干预</el-radio-button>
-						<el-radio-button v-model="formVal.interveneWay" label="1">个体干预</el-radio-button>
+						<el-radio-group v-model="formVal.interveneWay">
+							<el-radio-button label="0">团体干预</el-radio-button>
+							<el-radio-button label="1">个体干预</el-radio-button>
+						</el-radio-group>
+
 					</div>
 				</div>
 			</el-form-item>
@@ -43,20 +46,23 @@
 				</el-select>
 			</el-form-item>
 			<el-form-item prop="interveneContent" label="干预记录 : ">
-				<el-input v-model="formVal.interveneContent" placeholder="请输入..." class="el-drawer-input-width" maxlength="200"
-					type="textarea" />
+				<el-input v-model="formVal.interveneContent" placeholder="请输入..." class="el-drawer-input-width"
+					maxlength="200" type="textarea" />
 			</el-form-item>
 			<el-form-item prop="interveneType" label="预警情况 : ">
 				<div class="_radios">
 					<div class="_margin_0_auto">
-						<el-radio-button v-model="formVal.interveneType" label="1">干预中</el-radio-button>
-						<el-radio-button v-model="formVal.interveneType" label="2">已解除</el-radio-button>
+						<el-radio-group v-model="formVal.interveneType">
+							<el-radio-button label="1">干预中</el-radio-button>
+							<el-radio-button label="2">已解除</el-radio-button>
+						</el-radio-group>
+
 					</div>
 				</div>
 			</el-form-item>
 			<el-form-item prop="interveneDate" label="干预日期 : ">
 				<el-date-picker v-model="formVal.interveneDate" :disabled-date="disabledDate" format="YYYY/MM/DD"
-					value-format="YYYY-MM-DD" type="date" placeholder="请选择干预日期" class="el-drawer-input-width"/>
+					value-format="YYYY-MM-DD" type="date" placeholder="请选择干预日期" class="el-drawer-input-width" />
 			</el-form-item>
 			<el-form-item prop="remark" label="总结/原因 : ">
 				<el-input v-model="formVal.remark" placeholder="请输入..." class="el-drawer-input-width" maxlength="200"
@@ -128,33 +134,33 @@
 						required: true,
 						validator: validateSelectRegular,
 						trigger: 'blur',
-						regName:"干预人"
+						regName: "干预人"
 					}],
 					interveneDate: [{
 						required: true,
 						validator: validateSelectRegular,
 						trigger: 'blur',
-						regName:"干预日期"
+						regName: "干预日期"
 					}],
 					interveneContent: [{
 						required: true,
 						validator: validateInputRegular,
 						trigger: 'blur',
-						regName:"干预内容"
+						regName: "干预内容"
 					}],
 					remark: [{
 						required: true,
 						validator: validateInputRegular,
 						trigger: 'blur',
-						regName:"总结/原因"
+						regName: "总结/原因"
 					}],
 
 				},
-				personList:"",
-				dataJson:""
+				personList: "",
+				dataJson: ""
 			}
 		},
-		props: ["showWarning", "type", "tableCheckedVal", "taskObj","warnType"],
+		props: ["showWarning", "type", "tableCheckedVal", "taskObj", "warnType"],
 
 		methods: {
 
@@ -190,17 +196,17 @@
 			openDrawer() {
 				this.$refs['formVal'].resetFields();
 				this.fileList = []
-				let personList=[]
-				let ids=[]
-				console.log(this.tableCheckedVal,"tableCheckedValtableCheckedVal");
-				if(this.tableCheckedVal){
-					this.tableCheckedVal.forEach(item=>{
+				let personList = []
+				let ids = []
+				console.log(this.tableCheckedVal, "tableCheckedValtableCheckedVal");
+				if (this.tableCheckedVal) {
+					this.tableCheckedVal.forEach(item => {
 						personList.push(item.split("&")[1]);
 						ids.push(item.split("&")[0])
 					})
 				}
-				this.dataJson=ids
-				this.personList=personList
+				this.dataJson = ids
+				this.personList = personList
 			},
 
 			beforeClose() {
@@ -208,7 +214,7 @@
 				this.$refs.formVal.resetFields();
 			},
 			disabledDate(time) {
-				return time.getTime() > Date.now() ;
+				return time.getTime() > Date.now();
 			},
 			// 添加/编辑框
 			submitForm(formName) {
@@ -216,18 +222,18 @@
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
 						// 批量不传
-						if(this.type==0){
-							this.formVal.dataJson=this.dataJson
-						}else{
+						if (this.type == 0) {
+							this.formVal.dataJson = this.dataJson
+						} else {
 							this.formVal.visId = this.taskObj.visId
 							this.formVal.taskId = this.taskObj.taskId
 						}
-						if(this.warnType){
-							this.formVal.warnType=this.warnType
-						}else{
-							this.formVal.warnType='0'
+						if (this.warnType) {
+							this.formVal.warnType = this.warnType
+						} else {
+							this.formVal.warnType = '0'
 						}
-						
+
 						let enclosure = []
 						let enclosureName = []
 						if (this.fileList.length > 0) {
@@ -246,7 +252,7 @@
 									message: '添加成功',
 									type: 'success'
 								});
-								
+
 								this.$parent.showWarning = false
 								this.$parent.getList()
 							}
@@ -285,10 +291,10 @@
 </script>
 
 <style scoped>
-	:deep(.el-form-item){
+	:deep(.el-form-item) {
 		align-items: flex-start;
 	}
-	
+
 
 	.personNum {
 		display: flex;
@@ -298,7 +304,7 @@
 		color: #333;
 		width: 325px;
 	}
-	
+
 	._personList {
 		width: 325px;
 		margin: 20px 0 0 85px;
@@ -312,5 +318,4 @@
 		justify-content: center;
 		flex-direction: column;
 	}
-
 </style>

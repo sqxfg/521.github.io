@@ -6,9 +6,9 @@
 				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" />
 			</el-form-item>
 
-			<el-form-item prop="strId">
+			<el-form-item prop="commissioner">
 				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
-					clearable placeholder="请选择所属组织" v-model="queryParams.strId"></el-cascader>
+					clearable placeholder="请选择所属组织" v-model="queryParams.commissioner"></el-cascader>
 			</el-form-item>
 
 			<!-- <el-form-item prop="status">
@@ -189,6 +189,7 @@
 					pageSize: 10,
 					interveneStatus: "",
 					strId: "",
+					commissioner:""
 				}, //列表接口数据
 				warnLevel: ["正常", " 轻度", " 中度", " 重度"],
 				tableData: [],
@@ -337,9 +338,6 @@
 			},
 			// ***********************************//
 			search() {
-				if (this.queryParams.strId) {
-					this.queryParams.strId = this.queryParams.strId.slice(-1).join(",")
-				}
 				this.getList()
 			},
 			reset() {
@@ -386,6 +384,11 @@
 				this.queryParams.orgId = getStorage("orgId")
 				this.queryParams.userId = getStorage("userId")
 				this.queryParams.roleId = getStorage("roleId")
+				if (this.queryParams.commissioner) {
+					this.queryParams.strId = this.queryParams.commissioner.join(",");
+				} else {
+					this.queryParams.strId = ""
+				}
 				getOrgVisitor(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
@@ -421,11 +424,12 @@
 				let data2 = {
 					typeKey: "org_members",
 					pageNum: 1,
-					pageSize: 1000,
+					pageSize: 100,
 					orgId: localStorage.getItem("orgId"),
 				};
 				getPersonneTypeList(data2).then((res) => {
 					this.typeNameList = res.rows;
+					this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
 				});
 			},
 			cancel() {

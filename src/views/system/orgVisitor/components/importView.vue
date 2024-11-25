@@ -11,7 +11,7 @@
 				<div v-if="active == 1" class="stepView ">
 					<div class="textView">
 						<div>
-							1、数据导入时请仔细核对你您入的用户信息；
+							1、数据导入时请仔细核对您导入的用户信息；
 						</div>
 						<div>
 							2、根据模板提示必填字段一定要补充完整；

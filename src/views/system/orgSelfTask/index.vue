@@ -157,6 +157,7 @@
 				}
 				getPersonneTypeList(data).then(res => {
 					this.typeNameList = res.rows
+					this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
 					this.queryParams.orgId = localStorage.getItem("orgId")
 					getSelfTaskList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 						this.tableData = res.rows

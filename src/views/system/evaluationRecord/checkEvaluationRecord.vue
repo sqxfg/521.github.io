@@ -200,6 +200,7 @@
 				}
 				getPersonneTypeList(data).then(res => {
 					this.typeNameList = res.rows
+					this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
 				})
 			}
 		},

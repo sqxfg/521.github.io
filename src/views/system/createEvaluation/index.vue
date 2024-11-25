@@ -27,16 +27,16 @@
 							value-format="YYYY-MM-DD HH:mm:ss" :default-time="defaultTime" />
 					</div>
 				</el-form-item>
-				<el-form-item prop="supplement " label="补充信息 : ">
+				<el-form-item label="补充信息 : " required>
 
 					<el-radio-group v-model="formVal.templateType">
-						<el-radio-button label="0" style="margin-left: 10px;"
+						<el-radio-button label="0" 
 							@click="checkTemplate('0')">简易信息模板</el-radio-button>
 						<el-radio-button label="1" @click="checkTemplate('1')">自定义信息模板</el-radio-button>
 					</el-radio-group>
 				</el-form-item>
 
-				<el-form-item label="选择量表 : ">
+				<el-form-item label="选择量表 : " required>
 					<el-tag v-for="tag in tableCheckedVal" :key="tag.name" closable @close="delectScale(tag)">
 						{{tag.name}}
 					</el-tag>
@@ -46,9 +46,12 @@
 					<el-button type="primary" link @click="lookScale">查看推荐量表</el-button>
 				</el-form-item>
 
-				<el-form-item label="是否开启量表介绍 : ">
-					<el-switch v-model="formVal.isOpen"
-						style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4" />
+				<el-form-item label="量表介绍 : " required>
+					<el-radio-group v-model="formVal.scaleIntroduce">
+						<el-radio-button label="0" >开启</el-radio-button>
+						<el-radio-button label="1">关闭</el-radio-button>
+					</el-radio-group>
+
 				</el-form-item>
 				<el-form-item prop="contactName" label="负责人 : ">
 					<el-select placeholder="请选择负责人" v-model="formVal.contactName">
@@ -68,7 +71,7 @@
 							:key="index" />
 					</el-select>
 				</el-form-item>
-				<el-form-item prop="educational" label="测评对象 : " v-if="formVal.taskGroup=='0'">
+				<el-form-item label="测评对象 : " required v-if="formVal.taskGroup=='0'">
 					<el-button type="primary" link @click="checkPerson">请选择测评对象</el-button>
 					<div class="_personList" v-if="checkboxListPersonStr.length>0">
 						<el-tooltip class="item" effect="dark" :content="checkboxListPersonStr.toString()"
@@ -127,7 +130,6 @@
 					pageNum: 1,
 					pageSize: 1000,
 					taskType: "0",
-					isOpen: false,
 					taskName: "",
 					taskGroup: "0",
 					VisType: [],
@@ -237,13 +239,9 @@
 			},
 			checkEvaluation(e) {
 				let arr = []
-				this.groupList.forEach(item => {
-					if (item.dictValue == '0') {
-						arr.push(item)
-					}
-				})
+
 				if (e.target._value == 0) {
-					this.groupList = arr
+					this.groupList = this.groupList.filter(item => item.dictValue != 1)
 				} else {
 					this.getTask_group()
 				}
@@ -315,11 +313,7 @@
 							this.formVal.strIds = []
 							this.formVal.visitorIds = []
 						}
-						if (this.formVal.isOpen == true) {
-							this.formVal.scaleIntroduce = '0'
-						} else {
-							this.formVal.scaleIntroduce = '1'
-						}
+
 
 						this.formVal.tenantName = getTenantName()
 						this.formVal.taskRange = this.checkboxListPersonStr.toString()
@@ -377,48 +371,40 @@
 			getTask_group() {
 				//测评群体
 				getData("task_group").then(res => {
-					this.groupList = res.data
-					let arr = []
-					this.groupList.forEach(item => {
-						if (item.dictValue != 1) {
-							arr.push(item)
-						}
-					})
-					let arr2 = []
-					this.groupList.forEach(item => {
-						if (item.dictValue == '0') {
-							arr2.push(item)
-						}
-					})
-					if (getStorage(
-							'subordinateLimitation') == '1') {
-						if (getStorage('touristTask') == '1') {
-							this.groupList = arr2
-						} else {
-							this.groupList = arr
-						}
+					let groupList = res.data
 
-					} else {
-						if (this.formVal.taskType == 0) {
-							this.groupList = arr
+					let arr = []
+					// touristTask 1 关闭游客
+					//0 subordinateLimitation允许创建下级单位
+					if (getStorage('touristTask') == '1') {
+						if (getStorage('subordinateLimitation') ==
+							'0') {
+							this.groupList = groupList.filter(item => item.dictValue != 2)
 						} else {
-							this.groupList = res.data
+							this.groupList = groupList.filter(item => item.dictValue == 0)
+						}
+					} else {
+
+
+						if (getStorage('subordinateLimitation') ==
+							'1') {
+							this.groupList = groupList.filter(item => item.dictValue != 1)
+						} else {
+							this.groupList = groupList
 						}
 					}
-
-
 				})
 			},
 			getTypeList() {
 				let data = {
 					typeKey: "org_members",
 					pageNum: 1,
-					pageSize: 30,
+					pageSize: 50,
 					orgId: localStorage.getItem("orgId")
 				}
 				getPersonneTypeList(data).then(res => {
 					this.typeNameList = res.rows
-
+					this.typeNameList = this.typeNameList.filter(item => item.typeValue != 18)
 				})
 			}
 

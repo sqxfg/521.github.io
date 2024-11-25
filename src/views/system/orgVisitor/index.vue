@@ -7,7 +7,7 @@
 			</el-form-item>
 			<!-- strId -->
 			<el-form-item prop="commissioner">
-				<el-cascader style="width: 260px;" :options="treeList" ref="cascader" @change="changeStr"
+				<el-cascader  :options="treeList" ref="cascader" @change="changeStr"
 					:props="{ checkStrictly: true, value: 'strId', label: 'strName' }" clearable placeholder="请选择所属组织"
 					v-model="queryParams.commissioner"></el-cascader>
 			</el-form-item>
@@ -527,11 +527,12 @@
 				let data2 = {
 					typeKey: "org_members",
 					pageNum: 1,
-					pageSize: 1000,
+					pageSize: 100,
 					orgId: localStorage.getItem("orgId"),
 				};
 				getPersonneTypeList(data2).then((res) => {
 					this.typeNameList = res.rows;
+					this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
 				});
 			},
 		},

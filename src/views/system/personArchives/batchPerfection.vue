@@ -11,7 +11,7 @@
 			</el-steps>
 			<div v-if="active==1" class="stepView">
 				<el-form label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-					<el-form-item prop="educational" label="组织架构范围 : ">
+					<el-form-item  label="组织架构范围 : " required>
 						<el-button type="primary" link @click="checkPerson">点击选择组织架构范围</el-button>
 						<div class="_personList" v-if="checkboxListPersonStr.length>0">
 							<el-tooltip class="item" effect="dark" :content="checkboxListPersonStr.toString()"
