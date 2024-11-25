@@ -226,8 +226,10 @@
   
   <script setup >
 import consultantForm from './components/consultantForm.vue'
-  import{getOrgReferralUserVoList,updateStatus,updateConsultantId,updateStatusById} from '@/api/cooperate/index'
+  import{getOrgReferralUserVoList,updateStatus,updateConsultantId,updateStatusById,getOrgReferralUserVosConsultantList} from '@/api/cooperate/index'
   import { listConsultant} from "@/api/system/consultant";
+  import useUserStore from '@/store/modules/user'
+	const userStore = useUserStore()
 import { onMounted } from "vue";
   const { proxy } = getCurrentInstance();
   const dataList = ref([]);
@@ -283,8 +285,13 @@ orgId:orgId
   /** 查询角色列表 */
   function getList() {
     loading.value = true;
-  
-    getOrgReferralUserVoList(queryParams.value).then(res=>{
+    console.log()
+    let url=getOrgReferralUserVosConsultantList
+  if(userStore.organInfo.roles[0].roleName=='心理机构管理员'){
+url=getOrgReferralUserVoList
+
+  }
+    url(queryParams.value).then(res=>{
       if(res.code==200){
         total.value=res.total
         dataList.value=res.rows

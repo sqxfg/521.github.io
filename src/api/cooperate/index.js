@@ -158,6 +158,16 @@ export function getCounselorOrg() {
 		})
 	  }
 
+	  export function getOrgReferralUserVosConsultantList(params) {
+		return request({
+		  url: '/system/warningReferral/getOrgReferralUserVosConsultantList',
+		  method: 'get',
+		  params
+		})
+	  }
+
+
+
 	    //转介人员  单个接受
 	export function updateStatusById(id) {
 		return request({
