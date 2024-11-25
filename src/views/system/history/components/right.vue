@@ -246,12 +246,12 @@
 			let data = {
 				typeKey: "org_members",
 				pageNum: 1,
-				pageSize: 10,
+				pageSize: 100,
 				orgId: localStorage.getItem("orgId")
 			}
 			getPersonneTypeList(data).then(res => {
 				this.typeNameList = res.rows
-
+				this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
 			})
 
 		}

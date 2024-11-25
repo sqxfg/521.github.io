@@ -69,7 +69,7 @@
 				</el-form-item>
 			</el-form>
 			<span class="">
-				<el-button v-if="!dialogData.hiddenCancel"  @click="beforeClose">取消</el-button>
+				<el-button v-if="!dialogData.hiddenCancel" @click="beforeClose">取消</el-button>
 				<el-button type="primary" @click="submit">
 					{{dialogData.btnContent}}
 				</el-button>
@@ -112,20 +112,20 @@
 		},
 		props: ["dialogData", "dialogVisible"],
 		methods: {
-			open(){
-				if(this.dialogData.isChange){
+			open() {
+				if (this.dialogData.isChange) {
 					this.checkPWD()
 				}
 			},
 			beforeClose() {
 				this.$parent.dialogVisible = false
-				if(this.dialogData.isPas){
+				if (this.dialogData.isPas) {
 					this.$refs.formVal.resetFields();
 				}
 			},
 			checkPWD(value) {
-				let val=this.formVal.password==''?value:this.formVal.password
-				 
+				let val = this.formVal.password == '' ? value : this.formVal.password
+
 				let reg = /^(?=.*[A-Z])/
 				let reg2 = /^(?=.*[a-z])/
 				let reg3 = /[!@#$%^&*()\-_=+\[\]{}|\\;:'",.<>/?]/
@@ -212,7 +212,9 @@
 					let visitorId = ""
 					if (this.dialogData.isBatch) {
 						this.$refs['formVal'].validate((val) => {
-							if (this.this.hasMinLength == '0' && this.formVal.hasSpecial == '0' && this.formVal.hasUpperCase == '0' &&
+							console.log();
+							if (this.formVal.hasMinLength == '0' && this.formVal.hasSpecial == '0' && this.formVal
+								.hasUpperCase == '0' &&
 								this.formVal
 								.hasLowerCase == '0'
 							) {
@@ -235,8 +237,8 @@
 									})
 								}
 							} else {
-								proxy.$modal
-									.confirm("请根据提示正确填写密码！")
+								this.$modal.confirm("请根据提示正确填写密码！")
+
 							}
 						})
 
@@ -244,23 +246,32 @@
 
 					} else {
 						this.$refs['formVal'].validate((val) => {
-							if (val) {
-								visitorId = this.dialogData.visitorId
-								let data = {
-									visitorId: visitorId,
-									tenantName: getStorage("tenantName"),
-									password: this.formVal.password
-								}
-								resetPwd(data).then(res => {
-									if (res.code == "200") {
-										this.$message({
-											message: `${this.dialogData.btnContent}成功`,
-											type: 'success'
-										});
-										this.$parent.dialogVisible = false
-										this.$parent.getList()
+
+							if (this.formVal.hasMinLength == '0' && this.formVal.hasSpecial == '0' && this.formVal
+								.hasUpperCase == '0' &&
+								this.formVal
+								.hasLowerCase == '0'
+							) {
+								if (val) {
+									visitorId = this.dialogData.visitorId
+									let data = {
+										visitorId: visitorId,
+										tenantName: getStorage("tenantName"),
+										password: this.formVal.password
 									}
-								})
+									resetPwd(data).then(res => {
+										if (res.code == "200") {
+											this.$message({
+												message: `${this.dialogData.btnContent}成功`,
+												type: 'success'
+											});
+											this.$parent.dialogVisible = false
+											this.$parent.getList()
+										}
+									})
+								}
+							}else{
+								this.$modal.confirm("请根据提示正确填写密码！")
 							}
 						})
 

@@ -4,7 +4,7 @@
 		<div class="app-container backfroundNone" style="position: relative;">
 
 			<!-- 人员类型 -->
-			<div v-if="setType=='0'">
+			<div v-if="setTypeView=='0'">
 				<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 					<el-form-item prop="typeName">
 						<el-input v-model="queryParams.typeName" placeholder="请输入人员类型" class="_input" />
@@ -81,7 +81,7 @@
 						v-model:limit="queryParams.pageSize" @pagination="getList" />
 				</div>
 			</div>
-			<addType :rightDrawer="rightDrawer" :type="type" :row="row"></addType>
+			<addType :rightDrawer="rightDrawer" :type="setType" :row="row"></addType>
 			<addTem :showTem="showTem" :type="temType" :row="row"></addTem>
 		</div>
 	</div>
@@ -119,11 +119,11 @@
 				total: 0,
 				loading: true,
 				showTem: false,
+				setTypeView: "",
 				setType: "",
 				temType: "",
 				typeNameList: [],
 				rightDrawer: false,
-				type: "",
 				row: "",
 				backTitle: ""
 			};
@@ -136,6 +136,7 @@
 		methods: {
 
 			addType(type, row) {
+				
 				this.rightDrawer = true
 				this.setType = type
 				this.row = row
@@ -198,10 +199,11 @@
 			getList() {
 				this.queryParams.orgId = getStorage("orgId")
 				this.loading = true
-				if (this.setType == '0') {
+				if (this.setTypeView == '0') {
 					this.queryParams.typeKey = "org_members";
 					getPersonneTypeList(this.queryParams).then(res => {
 						this.typeNameList = res.rows
+						this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
 						this.total = res.total
 						setTimeout(() => {
 							this.loading = false
@@ -222,8 +224,8 @@
 			},
 		},
 		mounted() {
-			this.setType = this.$route.query.setType
-			if (this.setType == '0') {
+			this.setTypeView = this.$route.query.setType
+			if (this.setTypeView == '0') {
 				this.backTitle = "人员类型设置"
 			} else {
 				this.backTitle = "基本信息模板设置"

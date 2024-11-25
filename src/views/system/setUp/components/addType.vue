@@ -8,7 +8,6 @@
 			<el-form-item prop="typeName" label="类型名称 : ">
 				<el-input class="el-drawer-input-width" v-model="formVal.typeName" placeholder="请输入类型名称" />
 			</el-form-item>
-
 			<el-form-item prop="remark" label="备注 : ">
 				<el-input class="el-drawer-input-width" v-model="formVal.remark" placeholder="请输入备注" maxlength="50" />
 			</el-form-item>
@@ -51,11 +50,10 @@
 		components: {},
 		methods: {
 			getRow(val) {
-				this.$nextTick(() => {
+					console.log(this.type);
 					if (this.type == "1") {
 						this.formVal = JSON.parse(JSON.stringify(val))
 					}
-				})
 			},
 			openDrawer() {
 				this.getRow(this.row)

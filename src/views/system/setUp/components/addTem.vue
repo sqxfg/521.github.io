@@ -7,7 +7,7 @@
 				<el-form-item prop="temName" label="模板名称 : ">
 					<el-input class="el-drawer-input-width" v-model="formVal.temName" placeholder="请输入模板名称" />
 				</el-form-item>
-				<el-form-item prop="nickName" label="请选择字段 : ">
+				<el-form-item  label="请选择字段 : " required>
 					
 				</el-form-item>
 				<div class="text">

@@ -409,7 +409,7 @@
 				];
 				this.labelList = arr;
 			},
-			getPersonneTypeList() {},
+			
 		},
 		mounted() {
 			this.detail = JSON.parse(this.$route.query.detail);
@@ -424,6 +424,7 @@
 			};
 			getPersonneTypeList(data2).then((res) => {
 				this.typeNameList = res.rows;
+				this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
 				this.getInfo(this.detail);
 			});
 			//民族
