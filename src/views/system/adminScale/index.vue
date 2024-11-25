@@ -17,6 +17,16 @@
           style="width: 200px"
         />
       </el-form-item>
+      <el-form-item prop="labelId">
+        <el-select v-model="queryParams.labelId" placeholder="请选择标签">
+          <el-option
+            v-for="item in labelList"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery"
           >搜索</el-button
@@ -371,6 +381,7 @@ export default {
         pageNum: 1,
         pageSize: 10,
         name: null,
+        labelId: undefined,
       },
       // 表单参数
       form: {},

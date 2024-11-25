@@ -6,7 +6,7 @@
       :inline="true"
       label-width="68px"
       @submit.native.prevent
-	  class="_form"
+      class="_form"
     >
       <el-form-item prop="name">
         <el-input
@@ -16,6 +16,16 @@
           @keyup.enter="handleQuery"
           style="width: 200px"
         />
+      </el-form-item>
+      <el-form-item prop="labelId">
+        <el-select v-model="queryParams.labelId" placeholder="请选择标签">
+          <el-option
+            v-for="item in labelList"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery"
@@ -100,7 +110,7 @@
           align="center"
           prop="minage"
         />
-        <el-table-column label="量表总分" align="center" prop="scorenum" />
+        <el-table-column label="量表分" align="center" prop="scorenum" />
         <el-table-column
           label="操作"
           width="250"
@@ -401,6 +411,7 @@ export default {
         pageNum: 1,
         pageSize: 10,
         name: null,
+        labelId: undefined,
       },
       // 表单参数
       form: {},

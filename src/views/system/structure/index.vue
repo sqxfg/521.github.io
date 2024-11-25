@@ -405,7 +405,7 @@ export default {
 }
 
 .el-form-item {
-  margin-bottom: 0px !important;
+  /* margin-bottom: 0px !important; */
   margin-top: 20px;
   align-items: center;
 }

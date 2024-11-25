@@ -16,7 +16,7 @@
     </template>
 
     <el-form
-      label-width="155px"
+      label-width="160px"
       class="el-form-height"
       :model="formVal"
       ref="formVal"
@@ -41,16 +41,17 @@
           maxlength="50"
         />
       </el-form-item>
+      <span style="color: #aaa; font-size: 12px; margin-left: 155px">
+        手机号可作为登录账号登录该系统
+      </span>
       <el-form-item prop="phonenumber" label="手机号 : ">
         <el-input
           class="el-drawer-input-width"
           v-model="formVal.phonenumber"
           placeholder="请输入手机号"
         />
-        <div style="color: #aaa; font-size: 12px">
-          手机号可作为登录账号登录该系统
-        </div>
       </el-form-item>
+
       <el-form-item prop="specification" label="人员账号生成规则 : ">
         <el-select
           placeholder="请选择生成规则"

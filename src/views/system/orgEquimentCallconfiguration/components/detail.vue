@@ -3,10 +3,16 @@
     <backTop backTitle="查看"></backTop>
     <div style="padding: 15px">
       <div class="top">
-        <div class="span"></div>
-        <div class="title">信息详情</div>
+        <UniversalTitle :Title="'信息详情'"></UniversalTitle>
       </div>
-      <div class="flex-box">
+      <el-descriptions class="el-descriptions-style" border column="2">
+        <div v-for="item of labelList">
+          <el-descriptions-item :label="item.label + '：'" v-if="item.value">
+            {{ item.value }}
+          </el-descriptions-item>
+        </div>
+      </el-descriptions>
+      <!-- <div class="flex-box">
         <div class="flex-item">
           <span>单位名称：</span>
           <span>{{ formVal.orgName }}</span>
@@ -43,7 +49,7 @@
           <span>剩余分钟数：</span>
           <span>{{ formVal.balanceTime }}</span>
         </div>
-      </div>
+      </div> -->
       <el-form
         style="margin-top: 40px"
         :model="queryParams"
@@ -124,6 +130,7 @@ export default {
   name: "orgEquipmentCallRecord",
   data() {
     return {
+      labelList: [],
       formVal: {},
       // 显示搜索条件
       showSearch: true,
@@ -148,6 +155,45 @@ export default {
   mounted() {
     this.formVal = JSON.parse(this.$route.query.detail);
     console.log(this.formVal, "this.formVal");
+    let arr = [
+      {
+        label: "单位名称",
+        value: this.formVal.orgName,
+      },
+      {
+        label: "单位账号",
+        value: this.formVal.userName,
+      },
+      {
+        label: "联系人姓名",
+        value: this.formVal.nickName,
+      },
+      {
+        label: "设备名称",
+        value: this.formVal.softwareBrandLabel,
+      },
+      {
+        label: "设备数量",
+        value: this.formVal.equNum,
+      },
+      {
+        label: "单位关系",
+        value: this.formVal.orgType,
+      },
+      {
+        label: "总时长",
+        value: this.formVal.totalTime,
+      },
+      {
+        label: "使用分钟数",
+        value: this.formVal.usedTime,
+      },
+      {
+        label: "剩余分钟数",
+        value: this.formVal.balanceTime,
+      },
+    ];
+    this.labelList = arr;
     this.getList();
   },
   methods: {

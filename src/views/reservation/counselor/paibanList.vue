@@ -234,6 +234,7 @@ const weeksList = ref([]);
 // 取消弹窗
 const showCancle = ref(false);
 // 取消参数
+const counselorId = ref("");
 const cancleData = ref({
   counselorId: "", //咨询师id
   modelDetailId: "", //时间段id
@@ -244,7 +245,6 @@ const cancleData = ref({
 //多选数组
 const multipleSelection = ref([]);
 const handleSelectionChange = (val) => {
-  console.log(val, 123);
   let arr = [];
   val.forEach((item) => {
     arr.push(item.date.substring(0, 10));
@@ -351,7 +351,18 @@ const goPaiBan2 = (e) => {
   });
 };
 const submitForm = () => {
-  let data = [];
+  console.log(multipleSelection.value, "form.value.value");
+  let data = {};
+  data.dateTimes = multipleSelection.value;
+  data.counselorId = counselorId.value;
+  batchCancelSchedule(data).then((res) => {
+    if (res.code == 200) {
+      proxy.$modal.msgSuccess(res.msg);
+      multipleSelection.value = [];
+      open.value = false;
+      init(0);
+    }
+  });
 };
 // 点击取消
 const cancelPb = (row, e) => {
@@ -385,6 +396,7 @@ function cancel() {
   multipleSelection.value = [];
 }
 const cancelfun = (e) => {
+  counselorId.value = e.counselorId;
   let counselorName = e.counselorName;
   open.value = true;
   getCounselorScheduleList(e.counselorId).then((res) => {
