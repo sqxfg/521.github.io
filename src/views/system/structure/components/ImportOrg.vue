@@ -217,7 +217,9 @@ export default {
           if (this.progress == "100") {
             console.log("结束");
             clearInterval(timer);
-            this.showProgress = false;
+            setTimeout(() => {
+              this.showProgress = false;
+            }, 1500);
             this.uploadData.isUploading = true;
             this.$message({
               message: `组织数据导入完成`,
@@ -225,7 +227,7 @@ export default {
             });
           }
         });
-      }, 1000);
+      }, 500);
 
       //   setTimeout(() => {
       //     this.progress = 50;

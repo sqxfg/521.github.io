@@ -728,7 +728,8 @@ const cancle = () => {
     width: 100%;
     display: flex;
     justify-content: flex-start;
-    background-color: #f2f2f2;
+    background-color: #ebf5ff;
+    border: 1px solid #9FCEFF;
     padding: 10px 5px;
     
     ::v-deep .el-form-item__label{
