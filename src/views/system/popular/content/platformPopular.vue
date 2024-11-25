@@ -1,6 +1,6 @@
 <template>
 	<div class="organpopular">
-		<el-form :model="queryParams" ref="queryFormRef" :inline="true"  label-width="68px"  class="_form"
+		<el-form :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px" class="_form"
 			@submit.native.prevent>
 			<el-form-item prop="title">
 				<el-input v-model="queryParams.title" placeholder="请输入科普标题" clearable @keyup.enter="handleQuery"
@@ -43,6 +43,8 @@
 				v-hasPermi="['popular:content:add']">添加科普内容</el-button>
 			<el-button type="warning" plain @click="handleBachStatus('0')" v-hasRole="['admin']">批量上架</el-button>
 			<el-button type="warning" plain @click="handleBachStatus('1')" v-hasRole="['admin']">批量下架</el-button>
+			<el-button type="warning" plain @click="handleBachEnable('0')" v-if="!adminStatus">批量启用</el-button>
+			<el-button type="warning" plain @click="handleBachEnable('1')" v-if="!adminStatus">批量禁用</el-button>
 		</el-row>
 		<el-table :data="tableList" v-loading="loading" style="width: 100%" @selection-change="handleSelectionChange">
 			<el-table-column type="selection" width="50" align="center" />
@@ -268,7 +270,9 @@
 		popularCancelTop,
 		popularSetTop,
 		bachSetShelf,
-		bachCancelShelf
+		bachCancelShelf,
+		bachUnEnable,
+		bachEnable
 	} from "@/api/system/popularScience"
 	import {
 		getOrgNatureList
@@ -408,6 +412,7 @@
 			trigger: "blur"
 		}],
 	}
+	
 	const checkedList = ref([])
 	const loading = ref(false)
 	const labelList = ref([])
@@ -430,7 +435,7 @@
 		})
 	}
 	const radioChange = (val) => {
-		console.log(val)
+		
 		radioVal.value = val
 		if (val == 1) {
 			btnTitle.value = '选择音频文件'
@@ -566,6 +571,34 @@
 			proxy.$modal.msgSuccess("操作成功");
 		}).catch(() => {});
 	}
+	//批量启停
+	const handleBachEnable = (e) => {
+		let arr = [];
+		for (let i = 0; i < checkedList.value.length; i++) {
+			arr.push(checkedList.value[i].id);
+		}
+		if (arr.length > 0) {
+			if (e == '0') {
+				proxy.$modal.confirm('确认启用所选中科普').then(function() {
+					return bachUnEnable(arr.join(","))
+				}).then(() => {
+					getList();
+					proxy.$modal.msgSuccess("操作成功");
+				}).catch(() => {});
+			} else {
+
+				proxy.$modal.confirm('确认禁用所选中科普').then(function() {
+					return bachEnable(arr.join(","))
+				}).then(() => {
+					getList();
+					proxy.$modal.msgSuccess("操作成功");
+				}).catch(() => {});
+			}
+		} else {
+			proxy.$modal.msgError("请先选中数据！");
+		}
+
+	}
 	//批量操作
 	const handleBachStatus = (e) => {
 		let arr = []
@@ -685,7 +718,7 @@
 	}
 	const handleSelectionChange = (arr) => {
 		checkedList.value = arr
-		console.log(checkedList.value)
+		
 	}
 	const handleClose = () => {
 		reset()
@@ -728,7 +761,7 @@
 			}
 		})
 	}
-	
+
 	const addContent = () => {
 		addform.value.orgId = getStorage("orgId")
 		if (!addform.value.id) {

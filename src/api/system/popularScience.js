@@ -37,6 +37,21 @@ export function popularDelete(id) {
     method: 'delete'
   })
 }
+
+//批量启
+export function bachUnEnable(id){
+	return request({
+	  url: '/popular/content/bachUnEnable/' + id,
+	  method: 'put',
+	})
+}
+//批量停
+export function bachEnable(id){
+	return request({
+	  url: '/popular/content/bachEnable/' + id,
+	  method: 'put',
+	})
+}
 //批量下
 export function bachSetShelf(id){
 	return request({

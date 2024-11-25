@@ -1,7 +1,7 @@
 <template>
 	<div class="organpopular">
 
-		<el-form :model="queryParams" ref="queryFormRef" :inline="true"  label-width="68px"  class="_form"
+		<el-form :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px" class="_form"
 			@submit.native.prevent>
 			<el-form-item prop="title">
 				<el-input v-model="queryParams.title" placeholder="请输入科普标题" clearable @keyup.enter="handleQuery"
@@ -40,6 +40,8 @@
 			</el-form-item>
 		</el-form>
 		<el-row class="mb8">
+			<el-button type="warning" plain @click="handleBachEnable('0')">批量启用</el-button>
+			<el-button type="warning" plain @click="handleBachEnable('1')">批量禁用</el-button>
 		</el-row>
 		<el-table :data="tableList" style="width: 100%" @selection-change="handleSelectionChange">
 			<el-table-column type="selection" width="50" align="center" />
@@ -114,7 +116,9 @@
 		popularCancelTop,
 		popularSetTop,
 		popularEnable,
-		popularDisabled
+		popularDisabled,
+		bachUnEnable,
+		bachEnable
 	} from "@/api/system/popularScience"
 	import popularInfo from "./popularInfo.vue"
 	import {
@@ -130,7 +134,7 @@
 	const barWidth = computed(() => {
 		return variables.leaderbarWidth
 	})
-	console.log(barWidth, "barWidth")
+
 	const {
 		proxy
 	} = getCurrentInstance();
@@ -181,6 +185,7 @@
 		// 上传的地址
 		url: import.meta.env.VITE_APP_BASE_API + "/file/upload"
 	})
+	const checkedList = ref([])
 	const videoId = ref()
 	const switchChange = (val) => {}
 	//查看详情
@@ -218,6 +223,34 @@
 	const handleCloseInfo = () => {
 		openInfo.value = false;
 		openInfoStatus.value = false;
+	}
+	//批量启停
+	const handleBachEnable = (e) => {
+		let arr = [];
+		for (let i = 0; i < checkedList.value.length; i++) {
+			arr.push(checkedList.value[i].id);
+		}
+		if (arr.length > 0) {
+			if (e == '0') {
+				proxy.$modal.confirm('确认启用所选中科普').then(function() {
+					return bachUnEnable(arr.join(","))
+				}).then(() => {
+					getList();
+					proxy.$modal.msgSuccess("操作成功");
+				}).catch(() => {});
+			} else {
+
+				proxy.$modal.confirm('确认禁用所选中科普').then(function() {
+					return bachEnable(arr.join(","))
+				}).then(() => {
+					getList();
+					proxy.$modal.msgSuccess("操作成功");
+				}).catch(() => {});
+			}
+		} else {
+			proxy.$modal.msgError("请先选中数据！");
+		}
+
 	}
 	//禁用
 	const handleDisabled = (e) => {
@@ -291,7 +324,7 @@
 	}
 
 	const handleSelectionChange = () => {
-
+		checkedList.value = arr
 	}
 	const handleClose = () => {
 		open.value = false;
