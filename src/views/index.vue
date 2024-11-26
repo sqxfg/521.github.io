@@ -759,6 +759,7 @@ export default {
         },
       ];
       const driverObj = new driver({
+        popoverClass: "driverjs-theme",
         prevBtnText: "上一步",
         nextBtnText: "下一步",
         doneBtnText: "我知道了",
@@ -987,6 +988,13 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.driver-popover .driverjs-theme {
+  background-color: #fde047;
+  color: #000;
+}
+.driver-popover .driverjs-theme .driver-popover-title {
+  display: none;
+}
 .task_ul .li_view:not(:first-child) {
   margin-left: 20px;
 }
