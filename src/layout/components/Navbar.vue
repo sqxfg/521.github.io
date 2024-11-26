@@ -205,12 +205,8 @@ const sideTheme = computed(() => {
   return sliderObj;
 });
 onMounted(() => {
-  window.addEventListener("message", payEvent);
-  console.log(userStore.userDetail.orgNature, orgNature, "orgNature");
-  useUserStore()
-    .getInfo()
-    .then((res) => {
-      let roleId = res.user.roleId;
+ 
+      let roleId = getStorage("roleId");
       if (
         roleId == "118" ||
         roleId == "102" ||
@@ -221,18 +217,9 @@ onMounted(() => {
       } else {
         open1.value = false;
       }
-    });
 });
 
-function payEvent(e) {
-  unreadNum.value = e.data;
-  if (unreadNum.value > 99) {
-    unreadNum.value = "99+";
-  }
-  if (e.data == 0) {
-    unreadNum.value = "";
-  }
-}
+
 
 function chatClick() {
   console.log(proxy.$modal);
