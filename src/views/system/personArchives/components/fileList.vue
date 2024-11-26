@@ -8,6 +8,12 @@
 		</el-row>
 		<el-table :data="tableData"  row-key="visitorId" border stripe
 			ref="TABLE">
+			<template #empty>
+				<div class="empty-box">
+					<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+					<p class='noData'>暂无数据~</p>
+				</div>
+			</template>
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
 			<el-table-column prop="birthday" label="文件名称" show-overflow-tooltip width="300" />

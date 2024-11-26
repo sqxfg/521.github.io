@@ -15,6 +15,12 @@
 
 			<el-table v-loading="loading" ref="tableRef" :data="scaleList" @select="selectVal"
 				@select-all="getSelectAllVal">
+				<template #empty>
+					<div class="empty-box">
+						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+						<p class='noData'>暂无数据~</p>
+					</div>
+				</template>
 				<el-table-column type="selection" width="55" align="center" selected />
 				<!-- <el-table-column label="" align="center" hidden prop="id" /> -->
 				<el-table-column label="量表名称" align="center" prop="name" />

@@ -1,6 +1,5 @@
 <template>
 	<div class="app-container">
-		<el-alert title="自主测评数据为单位人员通过小程序自主发起的测评活动，后台统计出了测评报告及测评数据，仅供参考。" type="success" show-icon />
 		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="单位人员账号/姓名" class="_input" />
@@ -27,6 +26,12 @@
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
 				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+				<template #empty>
+					<div class="empty-box">
+						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+						<p class='noData'>暂无数据~</p>
+					</div>
+				</template>
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />

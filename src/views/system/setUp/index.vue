@@ -1,6 +1,5 @@
 <template>
 	<div class="app-container" style="position: relative;">
-		<el-alert title="您可以根据单位的实际情况，对以下信息进行个性化设置。" type="success" show-icon />
 		<div class="everyDiv">
 			<div class="_display">
 				<UniversalTitle :Title="'人员类型设置'"></UniversalTitle> <el-button style="margin: 0 0 10px 10px;"

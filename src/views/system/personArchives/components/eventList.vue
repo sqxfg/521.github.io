@@ -3,6 +3,12 @@
 
 		<el-table :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="visitorId" border stripe
 			ref="TABLE">
+			<template #empty>
+				<div class="empty-box">
+					<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+					<p class='noData'>暂无数据~</p>
+				</div>
+			</template>
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
 			<el-table-column prop="createBy" label="提交人" show-overflow-tooltip />

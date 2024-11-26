@@ -1,7 +1,6 @@
 <template>
 	<div>
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
-			label-width="68px">
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="请输入上报人/谈话对象" class="_input" />
 			</el-form-item>
@@ -27,7 +26,7 @@
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
 		</el-form>
-		<el-row :gutter="10" class="mb8" >
+		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5" v-hasPermi="['system:communicatePerson:addTalk']">
 				<el-button class="_btn" plain type="primary" @click="AddTalk('')">添加谈话记录</el-button>
 			</el-col>
@@ -39,6 +38,12 @@
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id" border
 				:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe ref="TABLE">
+				<template #empty>
+					<div class="empty-box">
+						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+						<p class='noData'>暂无数据~</p>
+					</div>
+				</template>
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
@@ -257,7 +262,7 @@
 
 			//点击导出
 			exportTalk() {
-				
+
 				let d = new Date()
 				let str = ""
 				str += d.getFullYear() + '-'; //获取当前年份
@@ -303,5 +308,5 @@
 
 </style>
 <style scoped>
-	
+
 </style>
