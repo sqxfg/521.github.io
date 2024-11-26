@@ -171,7 +171,6 @@
 	const dataInfo = ref({})
 	const pickerVal = ref('')
 	const InfoSource = ref("content")
-	const tableRowId = ref()
 	const openInfo = ref(false)
 	const openInfoStatus = ref(true)
 	const uploadALYRef = ref()
@@ -194,9 +193,8 @@
 	const checkedList = ref([])
 	const videoId = ref()
 	const switchChange = (val) => {}
-	//查看详情
+
 	const handleLook = (e) => {
-		tableRowId.value = e.id
 		getPopularInfo(e.id).then(res => {
 			if (res.data.text) {
 				if (res.data.text.indexOf("img") > -1) {
@@ -207,10 +205,15 @@
 					}
 				}
 			}
-			dataInfo.value = res.data;
-			openInfo.value = true;
-			openInfoStatus.value = true;
+			proxy.$router.push({
+				path: '/popular/popularInfo',
+				query: {
+					info: JSON.stringify(res.data),
+					source: InfoSource.value
+				},
+			})
 		})
+	
 	}
 	//时间选择监听
 	const pickerChange = (val) => {
@@ -329,7 +332,7 @@
 		open.value = true;
 	}
 
-	const handleSelectionChange = () => {
+	const handleSelectionChange = (arr) => {
 		checkedList.value = arr
 	}
 	const handleClose = () => {
