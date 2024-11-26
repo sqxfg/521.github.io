@@ -611,7 +611,7 @@
 		for (let i = 0; i < checkedList.value.length; i++) {
 			arr.push(checkedList.value[i].id)
 			if (checkedList.value[i].top == '1' && checkedList.value[i].status == '1') {
-				proxy.$modal.confirm('所选数据不能同时包含"已上架""已置顶"状态')
+				proxy.$modal.confirm('所选数据不能同时包含"已上架""已置顶"状态,请先取消已置顶状态')
 				return false
 			}
 		}
