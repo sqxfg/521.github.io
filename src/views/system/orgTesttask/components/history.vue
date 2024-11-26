@@ -25,6 +25,12 @@
 			<div>
 				<el-table :data="inspectList" v-loading="loading" style="width: 100%; margin-bottom: 20px"
 					row-key="visitorId" border stripe ref="TABLE">
+					<template #empty>
+						<div class="empty-box">
+							<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+							<p class='noData'>暂无数据~</p>
+						</div>
+					</template>
 					<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 						width="80" />
 					<el-table-column prop="inspectName" label="活动名称" show-overflow-tooltip />

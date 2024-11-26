@@ -44,6 +44,12 @@
 			<el-button type="warning" plain @click="handleBachEnable('1')">批量禁用</el-button>
 		</el-row>
 		<el-table :data="tableList" style="width: 100%" @selection-change="handleSelectionChange">
+			<template #empty>
+				<div class="empty-box">
+					<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+					<p class='noData'>暂无数据~</p>
+				</div>
+			</template>
 			<el-table-column type="selection" width="50" align="center" />
 			<el-table-column type="index" width="50" align="center" label="序号" />
 			<el-table-column prop="testOrder" align="center" label="内容类别">

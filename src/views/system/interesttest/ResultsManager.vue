@@ -7,6 +7,12 @@
 		<el-button type="primary" plain @click="handleAddFun" v-hasPermi="['system:interesttest:add']">添加分值统计</el-button>
 	</el-row>
 	<el-table :data="tableList" style="width: 100%" >
+		<template #empty>
+			<div class="empty-box">
+				<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+				<p class='noData'>暂无数据~</p>
+			</div>
+		</template>
 <!--		<el-table-column type="index" width="80" align="center" label="题目序号" />-->
      <el-table-column prop="resultOrder" align="center" label="答案顺序" />
 		 <el-table-column  align="center" label="对应分数" v-if="testType=='0'">

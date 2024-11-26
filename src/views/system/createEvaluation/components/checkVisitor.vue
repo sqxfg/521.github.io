@@ -1,12 +1,6 @@
 <template>
 	<el-dialog v-model="isShow" title="人员选择" width="50%" @closed="beforeClose" @open="beforeOpen">
-		<!-- <div class="right_header">
-			已选 : 您已选择<span v-if="taskType=='1'">{{checkboxListOrg.length}}个组织;</span>
-			{{checkboxListPerson.length}}个人员;
-			<el-icon @click="closeBtn">
-				<Close />
-			</el-icon>
-		</div> -->
+		
 		<div class="orgVisitor">
 			<div class="left">
 				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	" >

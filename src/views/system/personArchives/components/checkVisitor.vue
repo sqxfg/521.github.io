@@ -1,12 +1,6 @@
 <template>
 	<el-dialog v-model="isShow" title="人员选择" width="50%" @closed="beforeClose" @open="beforeOpen">
-		<div class="right_header">
-			已选 : 您已选择<span>{{checkboxListOrg.length}}个组织;</span>
-			{{checkboxListPerson.length}}个人员;
-			<el-icon @click="closeBtn">
-				<Close />
-			</el-icon>
-		</div>
+		
 		<div class="orgVisitor">
 			<div class="left">
 				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	">
@@ -35,7 +29,7 @@
 		</div>
 		<template #footer>
 			<span class="dialog-footer">
-				<el-button type="primary" @click="cancel()" class=" cancel">取消</el-button>
+				<el-button  @click="cancel()" >取消</el-button>
 				<el-button type="primary" @click="submit" class="">确定</el-button>
 			</span>
 		</template>
@@ -303,13 +297,7 @@
 		--el-tabs-header-height: 60px;
 	}
 
-	.right_header {
-		height: 60px;
-		line-height: 60px;
-		padding: 0 10px;
-		display: flex;
-		align-items: center;
-	}
+
 
 	.el-breadcrumb {
 		display: flex;

@@ -53,7 +53,6 @@
 </template>
 
 <script>
-	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	import {
 		validateInputRegular,
 		validateSelectRegular,
@@ -123,9 +122,7 @@
 			}
 		},
 		props: ["showAdd"],
-		components: {
-			UniversalTitle,
-		},
+		
 		methods: {
 			changeStr(e) {
 				let id = e.slice(-1).join(",")
