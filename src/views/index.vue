@@ -141,7 +141,8 @@
                 formVal.orgNature != 2 &&
                 formVal.orgNature != 3 &&
                 formVal.orgNature != 4 &&
-                formVal.orgNature != 5
+                formVal.orgNature != 5 &&
+                formVal.orgNature != 0
               "
               >{{ formVal.orgNature }}</span
             >
@@ -611,7 +612,7 @@ export default {
           element: ".hamburger-container", // 提示框出现的位置
           popover: {
             popoverClass: "driverjs-theme",
-            title: "第一步 (1/11)",
+            title: "第一步 ( 1 / 11 )",
             description: "点击导航可快速查找系统中所有的菜单。快来操作一下吧~",
             position: "left",
             onNextClick: async () => {

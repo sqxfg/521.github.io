@@ -144,40 +144,40 @@
       <div>
         <el-form
           label-width="150px"
-          :model="formVal"
+          :model="dataList"
           class="_addInputs"
-          ref="formVal"
+          ref="dataList"
           :rules="rules"
         >
           <el-form-item prop="orgName" label="单位名称 : ">
-            {{ formVal.orgName }}
+            {{ dataList.orgName }}
           </el-form-item>
           <el-form-item prop="orgNature" label="单位性质 : ">
-            <span v-if="formVal.orgNature == 0">学校</span>
-            <span v-if="formVal.orgNature == 1">事业单位</span>
-            <span v-if="formVal.orgNature == 2">企业单位</span>
-            <span v-if="formVal.orgNature == 3">国家行政机关</span>
-            <span v-if="formVal.orgNature == 4">政府单位</span>
-            <span v-if="formVal.orgNature == 5">心理机构</span>
+            <span v-if="dataList.orgNature == 0">学校</span>
+            <span v-if="dataList.orgNature == 1">事业单位</span>
+            <span v-if="dataList.orgNature == 2">企业单位</span>
+            <span v-if="dataList.orgNature == 3">国家行政机关</span>
+            <span v-if="dataList.orgNature == 4">政府单位</span>
+            <span v-if="dataList.orgNature == 5">心理机构</span>
             <span
               v-if="
-                formVal.orgNature != 1 &&
-                formVal.orgNature != 2 &&
-                formVal.orgNature != 3 &&
-                formVal.orgNature != 4 &&
-                formVal.orgNature != 5
+                dataList.orgNature != 1 &&
+                dataList.orgNature != 2 &&
+                dataList.orgNature != 3 &&
+                dataList.orgNature != 4 &&
+                dataList.orgNature != 5
               "
-              >{{ formVal.orgNature }}</span
+              >{{ dataList.orgNature }}</span
             >
           </el-form-item>
           <el-form-item
             prop="stage"
-            v-if="formVal.orgNature == 0 || formVal.orgNature == '学校'"
+            v-if="dataList.orgNature == 0 || dataList.orgNature == '学校'"
             label="教育阶段 : "
           >
             <el-select
               placeholder="请选择教育阶段"
-              v-model="formVal.stage"
+              v-model="dataList.stage"
               @change="changeStage"
               :disabled="stage"
               class="_inputWidth"
@@ -192,12 +192,12 @@
           </el-form-item>
           <el-form-item
             prop="educational"
-            v-if="formVal.orgNature == 0 || formVal.orgNature == '学校'"
+            v-if="dataList.orgNature == 0 || dataList.orgNature == '学校'"
             label="教育学制 : "
           >
             <el-select
               placeholder="请选择教育学制"
-              v-model="formVal.educational"
+              v-model="dataList.educational"
               class="_inputWidth"
               :disabled="educational"
             >
@@ -212,7 +212,7 @@
           <el-form-item prop="specification" label="人员账号生成规则 : ">
             <el-select
               placeholder="请选择生成规则"
-              v-model="formVal.specification"
+              v-model="dataList.specification"
               class="_inputWidth"
               @change="changeRule"
               :disabled="specification"
@@ -227,36 +227,36 @@
           </el-form-item>
           <el-form-item
             prop="namePrefix"
-            v-if="showRuleInput && formVal.orgNature !== '5'"
+            v-if="showRuleInput && dataList.orgNature !== '5'"
             label="自定义前缀 : "
           >
             <el-input
               class="_inputWidth"
               :disabled="namePrefix"
-              v-model="formVal.namePrefix"
+              v-model="dataList.namePrefix"
               placeholder="请输入自定义前缀"
               onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')"
             />
           </el-form-item>
           <el-form-item prop="areaRegion" label="单位地址 : ">
             <el-cascader
-              v-if="!formVal.areaRegion"
+              v-if="!dataList.areaRegion"
               placeholder="请选择单位地址"
-              v-model="formVal.AreaCode"
+              v-model="dataList.AreaCode"
               :options="options"
               class="_inputWidth"
               @change="handleChange"
             >
             </el-cascader>
             <div v-else>
-              {{ formVal.areaRegion }}
+              {{ dataList.areaRegion }}
             </div>
           </el-form-item>
           <el-form-item prop="areaAddress" label="详细地址 : ">
             <el-input
               :disabled="areaAddress"
               class="_inputWidth"
-              v-model="formVal.areaAddress"
+              v-model="dataList.areaAddress"
               placeholder="请输入详细地址"
               type="textarea"
               maxlength="500"
@@ -340,6 +340,7 @@ const educationalList8 = ref([
   { value: "六三三制", label: "六三三制" },
   { value: "五四三制", label: "五四三制" },
 ]);
+import useUserStore from "@/store/modules/user";
 import {
   getOrganizationalDetail,
   getOrgTree,
@@ -365,7 +366,7 @@ const specification = ref(false);
 const namePrefix = ref(false);
 const areaRegion = ref(false);
 const areaAddress = ref(false);
-const formVal = ref({
+const dataList = ref({
   orgName: undefined,
   orgNature: undefined,
   stage: undefined,
@@ -376,7 +377,7 @@ const formVal = ref({
   areaRegion: undefined,
   areaAddress: undefined,
 });
-const open1 = ref(true);
+const open1 = ref(false);
 const title1 = ref("系统基础设置");
 const { proxy } = getCurrentInstance();
 
@@ -401,7 +402,26 @@ const rules = {
   areaAddress: [{ required: true, message: "请输入详细地址", trigger: "blur" }],
   introduce: [{ required: true, message: "请输入单位简介", trigger: "blur" }],
 };
-onMounted(() => {});
+onMounted(() => {
+  useUserStore()
+    .getInfo()
+    .then((res) => {
+      let roleId = res.user.roleId;
+      //信息完善
+      let perfectInfoFlag = res.user.org.perfectInfoFlag;
+      if (
+        (roleId == "118" ||
+          roleId == "102" ||
+          roleId == "5e3b8094ce7b46239891828f34049a72" ||
+          roleId == "b4576ce601564116bf91d67a0c6fe775") &&
+        perfectInfoFlag == "0"
+      ) {
+        open1.value = true;
+      } else {
+        open1.value = false;
+      }
+    });
+});
 const blockMargin = computed(() => {
   const marginMap = {
     large: "32px",
@@ -440,7 +460,7 @@ const changeStage = (e) => {
     educationalList.value = educationalList8.value;
   } else {
   }
-  formVal.educational = "";
+  dataList.educational = "";
 };
 const exportsReport = () => {};
 function submit() {
@@ -491,10 +511,11 @@ function canceledit() {
 }
 function getDetail() {
   let orgId = getStorage("orgId");
+
   getOrganizationalDetail(orgId).then((res) => {
     info.value = res.data;
-    formVal.value = info.value;
-    console.log(formVal.value, "111111");
+    dataList.value = info.value;
+    console.log(dataList.value, "111111");
     let start = info.value.contractPeriod.split("~")[0].split("-");
     let end = info.value.contractPeriod.split("~")[1].split("-");
     let days =
