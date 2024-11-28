@@ -275,7 +275,6 @@
 
 	:deep(.el-scrollbar) {
 		height: 500px;
-
 		min-height: 100%;
 	}
 

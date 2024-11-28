@@ -80,7 +80,6 @@
 			<el-table-column prop="author" align="center" label="上传人/作者" />
 			<el-table-column prop="createTime" align="center" label="最新发布时间" />
 			<el-table-column prop="createTime" align="center" label="创建时间" />
-			<el-table-column prop="statusLabel" align="center" label="上架状态" />
 			<el-table-column prop="topLabel" align="center" label="是否置顶" />
 			<el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
 				<template #default="scope">

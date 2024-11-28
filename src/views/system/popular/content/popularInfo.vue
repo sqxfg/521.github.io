@@ -5,7 +5,6 @@
 			<el-descriptions :column="1">
 				<el-descriptions-item label="标题:" labelClassName="labelClassName">
 					<div>{{info.title}}</div>
-
 				</el-descriptions-item>
 				<el-descriptions-item label="标签:"
 					labelClassName="labelClassName">{{info.labelNames}}</el-descriptions-item>

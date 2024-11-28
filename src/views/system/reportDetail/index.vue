@@ -207,6 +207,7 @@
 				<repairTest :showRepairTest="showRepairTest" :taskId="queryParams.taskId"></repairTest>
 			</div>
 		</div>
+		<importDataView :showDialog="showDialog" :importData="importData"></importDataView>
 	</div>
 </template>
 
@@ -229,6 +230,8 @@
 	export default {
 		data() {
 			return {
+				showDialog: false,
+				importData: {},
 				total: 0, //列表条数
 				queryParams: {
 					pageNum: 1,
@@ -260,6 +263,7 @@
 		},
 		methods: {
 			exportView(e) {
+
 				if (e == '1') {
 					let d = new Date();
 					let str = "";
@@ -315,25 +319,28 @@
 						console.log(res, "res");
 					})
 				} else {
-					let d = new Date();
-					let str = "";
-					str += d.getFullYear() + "-"; //获取当前年份
-					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
-					str += d.getDate() + " ";
 
+					let reportNum = 0
+					this.tableCheckedVal.forEach(item => {
+						reportNum += Number(item.reportData.length)
+					})
 					let data = {
 						taskId: this.queryParams.taskId,
 						tenantName: getTenantName(),
 						exportType: "0"
 					}
-
-					this.download(
-						"testtask/taskReport/exportAllSingle", {
-							...data
-						}, `个体报告${str}.zip`
-					).then(res => {
-						console.log(res, "res");
-					})
+					this.showDialog = true
+					this.importData = {
+						title: "导出报告",
+						content: `你已选中${this.tableCheckedVal.length}个人，共计${reportNum}份报告。您是否要导出这些人员数据报告?`,
+						data: data,
+						url: "testtask/taskReport/exportAllSingle",
+						fileName: `个体报告${this.getNowData()}.zip`,
+						importType: e
+					}
+					if (this.tableCheckedVal.length == 0) {
+						this.importData.content = "您是否要导出所有人员数据报告?"
+					}
 				}
 			},
 			lookReport(row, index) {
@@ -367,10 +374,11 @@
 				let selected = rows.length && rows.indexOf(row) !== -1
 				if (selected == true) {
 					// 如果没有row的ID就添加
-					if (this.tableCheckedVal.indexOf(row.id) < 0) {
+					if (!this.tableCheckedVal.some(item => item.id === row.id)) {
 						let p = {
 							id: row.id,
-							name: row.visName
+							name: row.visName,
+							reportData: row.orgTaskReportList
 						}
 						this.tableCheckedVal.push(p)
 					}
@@ -380,19 +388,25 @@
 							this.tableCheckedVal.splice(index, 1)
 						}
 					})
-					// 如果有row的ID就删除
 
 				}
 			},
 			//全选
 			getSelectAllVal(val) {
-				val.forEach(item => {
-					let p = {
-						id: item.id,
-						name: item.visName
-					}
-					this.tableCheckedVal.push(p)
-				})
+				if (val.length == 0) {
+					this.tableCheckedVal = [];
+				} else {
+					this.tableCheckedVal = []
+					val.forEach(item => {
+						let p = {
+							id: item.id,
+							name: item.visName,
+							reportData: item.orgTaskReportList
+						}
+						this.tableCheckedVal.push(p)
+					})
+				}
+
 			},
 
 			// 表格序号
@@ -508,6 +522,5 @@
 
 	._table {
 		width: 98%;
-		height: 85vh;
 	}
 </style>

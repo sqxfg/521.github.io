@@ -40,6 +40,7 @@
                   auto-complete="off"
                   placeholder="密码"
                   @keyup.enter="handleLogin"
+				  show-password
                 >
                   <template #prefix
                     ><svg-icon

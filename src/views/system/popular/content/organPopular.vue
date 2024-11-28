@@ -185,7 +185,7 @@
 						v-model:Title="addform.title">
 					</uploadALY>
 				</el-form-item>
-				<el-form-item label="音频介绍:" prop="introduce" required>
+				<el-form-item label="音频介绍:" prop="introduce" required v-if="addform.type == '1'">
 					<el-input v-model="addform.introduce" type="textarea" class="el-drawer-input-width"
 						placeholder="请输入音频介绍" clearable />
 				</el-form-item>
@@ -196,7 +196,7 @@
 						v-model:Title="addform.title">
 					</uploadALY>
 				</el-form-item>
-				<el-form-item label="视频介绍:" prop="introduce" required>
+				<el-form-item label="视频介绍:" prop="introduce" required v-if="addform.type == '2'">
 					<el-input v-model="addform.introduce" type="textarea" placeholder="请输入视频介绍" clearable
 						class="el-drawer-input-width" />
 				</el-form-item>
@@ -426,7 +426,7 @@
 		});
 	};
 	const radioChange = (val) => {
-		console.log(val);
+		
 		radioVal.value = val;
 		if (val == 1) {
 			btnTitle.value = "选择音频文件";

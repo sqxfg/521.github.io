@@ -825,20 +825,42 @@
 	getList()
 	getLabelLists()
 </script>
-
 <style lang="scss">
-	.organpopular {
+	.organpopular{
 		padding: 0 0 20px;
-
-		.el-form-item {
+		.el-form-item{
 			align-items: center;
 		}
-	}
+	} 
+	
 </style>
 <style scoped>
-	.avatar-uploader .avatar {
-		width: 120px;
-		height: 120px;
-		display: block;
-	}
+.avatar-uploader .avatar {
+  width: 120px;
+  height: 120px;
+  display: block;
+}
+
+</style>
+<style>
+.avatar-uploader .el-upload {
+  border: 1px dashed var(--el-border-color);
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: var(--el-transition-duration-fast);
+}
+
+.avatar-uploader .el-upload:hover {
+  border-color: var(--el-color-primary);
+}
+
+.el-icon.avatar-uploader-icon {
+  font-size: 28px;
+  color: #8c939d;
+  width: 120px;
+  height: 120px;
+  text-align: center;
+}
 </style>

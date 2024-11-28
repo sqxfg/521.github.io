@@ -27,6 +27,10 @@ import plugins from './plugins' // plugins
 import {
 	download
 } from '@/utils/request'
+// 获取当前年月日
+import {
+	getNowData
+} from '@/utils/nowDate'
 
 // svg图标
 import 'virtual:svg-icons-register'
@@ -65,6 +69,7 @@ import TreeSelect from '@/components/TreeSelect'
 import DictTag from '@/components/DictTag'
 import backTop from "@/components/backTop/index.vue";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
+import importDataView from "@/components/importDataView";
 
 //滑块认证
 //import dragVerify from '@/vue-drag-verify2'
@@ -73,6 +78,8 @@ const app = createApp(App)
 // 全局方法挂载
 app.config.globalProperties.useDict = useDict
 app.config.globalProperties.download = download
+app.config.globalProperties.getNowData = getNowData
+
 app.config.globalProperties.parseTime = parseTime
 app.config.globalProperties.resetForm = resetForm
 app.config.globalProperties.handleTree = handleTree
@@ -84,6 +91,7 @@ app.config.globalProperties.selectDictLabels = selectDictLabels
 // 全局组件挂载
 app.component('DictTag', DictTag)
 app.component('UniversalTitle', UniversalTitle)
+app.component('importDataView', importDataView)
 
 app.component('backTop', backTop)
 

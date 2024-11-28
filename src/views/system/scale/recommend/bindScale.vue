@@ -26,11 +26,10 @@
 				<el-table-column label="量表名称" align="center" prop="name" />
 				<el-table-column label="量表介绍" align="center" prop="instruction" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-html="scope.row.instruction"></div>
+						<div v-html="scope.row.introduce"></div>
 					</template>
 				</el-table-column>
 				<el-table-column label="量表标签" align="center" prop="labelName" />
-
 			</el-table>
 
 			<pagination v-show="total>0" :total="total" v-model:page.sync="queryParams.pageNum"
@@ -180,12 +179,17 @@
 	}
 	getList()
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 	.mT25 {
 		margin-top: 25px;
 
 	}
-
+	// 表格超出问题
+	:deep(.el-scrollbar) {
+		max-height: 500px;
+		min-height: 100%;
+		overflow-y: auto;
+	}
 	.instructionDiv {
 		width: 200px;
 		overflow: hidden;

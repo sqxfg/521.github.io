@@ -6,8 +6,7 @@
 			</el-col>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
-		<el-table :data="tableData"  row-key="visitorId" border stripe
-			ref="TABLE">
+		<el-table :data="tableData" row-key="visitorId" border stripe ref="TABLE">
 			<template #empty>
 				<div class="empty-box">
 					<img class="noDataImage" src="@/assets/images/noData.png" alt="">
@@ -16,14 +15,14 @@
 			</template>
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
-			<el-table-column prop="birthday" label="文件名称" show-overflow-tooltip width="300" />
-			<el-table-column prop="nickName" label="上传时间" show-overflow-tooltip />
-			<el-table-column prop="nickName" label="上传人" show-overflow-tooltip />
+			<el-table-column prop="uploadName" label="文件名称" show-overflow-tooltip width="300" />
+			<el-table-column prop="createTime" label="上传时间" show-overflow-tooltip />
+			<el-table-column prop="commissioner" label="上传人" show-overflow-tooltip />
 			<el-table-column prop="nickName" label="附件来源" show-overflow-tooltip />
-			<el-table-column prop="nickName" label="附件" show-overflow-tooltip />
+			<el-table-column prop="uploadName" label="附件" show-overflow-tooltip />
 			<el-table-column label="操作" width="250">
 				<template #default="scope">
-					<el-button size="small" type="primary" link @click="goDetail(scope.row)">
+					<el-button size="small" type="primary" link @click="delFile(scope.row)">
 						删除
 					</el-button>
 					<el-button size="small" type="primary" link @click="download(scope.row,index)">下载
@@ -37,14 +36,14 @@
 		<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 			v-model:limit="queryParams.pageSize" @pagination="getList" />
 
-		<el-drawer modal-class="custom-drawer-modal" v-model="isShow"  size="25%"
-			 class="el-drawer-pr" direction="rtl" :modal="true" title="添加附件">
+		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" size="25%" class="el-drawer-pr" direction="rtl"
+			:modal="true" title="添加附件">
 			<div class="el-drawer-line"></div>
 			<el-form label-width="100px" :model="formVal" ref="formVal" :rules="rules" class="el-form-height">
-				<el-form-item prop="fileName" label="附件名称 : ">
-					<el-input v-model="formVal.fileName" placeholder="请输入附件名称" class="el-drawer-input-width" />
+				<el-form-item prop="uploadName" label="附件名称 : ">
+					<el-input v-model="formVal.uploadName" placeholder="请输入附件名称" class="el-drawer-input-width" />
 				</el-form-item>
-				<el-form-item label="添加附件 : " prop="fileList">
+				<el-form-item label="添加附件 : " required>
 					<el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx"
 						:before-upload="handleUploadImgBefore" class="avatar-uploader" :headers="headers" :limit="1"
 						:on-success="handleUploadSuccess" :on-exceed="on_exceed" :on-remove="handleRemove"
@@ -69,7 +68,9 @@
 
 <script>
 	import {
-		getTaskTesterList,
+		getFileList,
+		addFile,
+		delFile,
 	} from "@/api/system/personArchives";
 	import {
 		getTenantName,
@@ -86,19 +87,17 @@
 					Authorization: "Bearer " + getToken(),
 					Tenantname: getTenantName()
 				},
-				
 				uploadUrl: import.meta.env.VITE_APP_BASE_API + "/file/upload",
 				formVal: {
-					fileName: "",
-					fileList:[]
+					uploadName: "",
+					fileList: []
 				},
 				rules: {
-					fileName: [{
+					uploadName: [{
 						required: true,
 						validator: validateInputRegular,
 						trigger: 'blur'
 					}],
-					
 				},
 				isShow: false,
 				tableData: [],
@@ -106,50 +105,57 @@
 				queryParams: {
 					pageNum: 1,
 					pageSize: 10,
-					visId: "fc9dc1b74130439b827395f6185ebc21",
-					tenantName: getTenantName(),
-					fileName: ""
+					uploadName: ""
 				}, //列表接口数据
 				total: 0,
 			}
 		},
-
+		props: ["visId"],
 		methods: {
-			download(item,index) {
-				window.open(item.enclosure[index], '_personArchives_file')
+			download(item, index) {
+				window.open(item.uploadFile, '_personArchives_file')
 			},
-			
+
 			search() {
 				this.getList()
 			},
 			reset() {
 				this.search()
 			},
+			delFile(row) {
+				let id = row.fileId
+				this.$modal
+					.confirm("是否确认删除选中附件记录？")
+					.then(function() {
+						return delFile(id);
+					}).then(() => {
+						this.getList();
+						this.$modal.msgSuccess("删除成功");
+					})
+
+			},
 			// 添加/编辑框
 			submitForm(formName) {
 
 				this.$refs[formName].validate((valid) => {
 					if (valid) {
-						
+
 						let enclosure = []
-						let enclosureName = []
 						if (this.formVal.fileList.length > 0) {
 							this.formVal.fileList.forEach(item => {
 								enclosure.push(item.url)
-								enclosureName.push(item.name)
 							})
-						}else{
+						} else {
 							this.$message({
 								message: '请上传附件',
 								type: 'error'
 							});
 							return false
 						}
-						this.formVal.enclosure = enclosure.join(",")
-						this.formVal.enclosureName = enclosureName.join(",")
-						this.formVal.orgId = localStorage.getItem("orgId")
+						this.formVal.uploadFile = enclosure.join(",")
+						this.formVal.visId = this.visId
 
-						addRecord(this.formVal).then(res => {
+						addFile(this.formVal).then(res => {
 							if (res.code == "200") {
 								this.$message({
 									message: '添加成功',
@@ -204,10 +210,11 @@
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
 
-			
+
 			getList() {
 				//任务列表
-				getTaskTesterList(this.queryParams).then(res => {
+				this.queryParams.visId = this.visId
+				getFileList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
 				})
@@ -217,7 +224,7 @@
 </script>
 
 <style scoped>
-	:deep(.el-form-item){
+	:deep(.el-form-item) {
 		align-items: flex-start;
 	}
 </style>
