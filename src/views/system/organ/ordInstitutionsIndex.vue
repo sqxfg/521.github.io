@@ -144,40 +144,40 @@
       <div>
         <el-form
           label-width="150px"
-          :model="dataList"
+          :model="info"
           class="_addInputs"
-          ref="dataList"
+          ref="formVal"
           :rules="rules"
         >
           <el-form-item prop="orgName" label="单位名称 : ">
-            {{ dataList.orgName }}
+            {{ info.orgName }}
           </el-form-item>
           <el-form-item prop="orgNature" label="单位性质 : ">
-            <span v-if="dataList.orgNature == 0">学校</span>
-            <span v-if="dataList.orgNature == 1">事业单位</span>
-            <span v-if="dataList.orgNature == 2">企业单位</span>
-            <span v-if="dataList.orgNature == 3">国家行政机关</span>
-            <span v-if="dataList.orgNature == 4">政府单位</span>
-            <span v-if="dataList.orgNature == 5">心理机构</span>
+            <span v-if="info.orgNature == 0">学校</span>
+            <span v-if="info.orgNature == 1">事业单位</span>
+            <span v-if="info.orgNature == 2">企业单位</span>
+            <span v-if="info.orgNature == 3">国家行政机关</span>
+            <span v-if="info.orgNature == 4">政府单位</span>
+            <span v-if="info.orgNature == 5">心理机构</span>
             <span
               v-if="
-                dataList.orgNature != 1 &&
-                dataList.orgNature != 2 &&
-                dataList.orgNature != 3 &&
-                dataList.orgNature != 4 &&
-                dataList.orgNature != 5
+                info.orgNature != 1 &&
+                info.orgNature != 2 &&
+                info.orgNature != 3 &&
+                info.orgNature != 4 &&
+                info.orgNature != 5
               "
-              >{{ dataList.orgNature }}</span
+              >{{ info.orgNature }}</span
             >
           </el-form-item>
           <el-form-item
             prop="stage"
-            v-if="dataList.orgNature == 0 || dataList.orgNature == '学校'"
+            v-if="info.orgNature == 0 || info.orgNature == '学校'"
             label="教育阶段 : "
           >
             <el-select
               placeholder="请选择教育阶段"
-              v-model="dataList.stage"
+              v-model="info.stage"
               @change="changeStage"
               :disabled="stage"
               class="_inputWidth"
@@ -192,12 +192,12 @@
           </el-form-item>
           <el-form-item
             prop="educational"
-            v-if="dataList.orgNature == 0 || dataList.orgNature == '学校'"
+            v-if="info.orgNature == 0 || info.orgNature == '学校'"
             label="教育学制 : "
           >
             <el-select
               placeholder="请选择教育学制"
-              v-model="dataList.educational"
+              v-model="info.educational"
               class="_inputWidth"
               :disabled="educational"
             >
@@ -212,7 +212,7 @@
           <el-form-item prop="specification" label="人员账号生成规则 : ">
             <el-select
               placeholder="请选择生成规则"
-              v-model="dataList.specification"
+              v-model="info.specification"
               class="_inputWidth"
               @change="changeRule"
               :disabled="specification"
@@ -227,36 +227,36 @@
           </el-form-item>
           <el-form-item
             prop="namePrefix"
-            v-if="showRuleInput && dataList.orgNature !== '5'"
+            v-if="showRuleInput && info.orgNature !== '5'"
             label="自定义前缀 : "
           >
             <el-input
               class="_inputWidth"
               :disabled="namePrefix"
-              v-model="dataList.namePrefix"
+              v-model="info.namePrefix"
               placeholder="请输入自定义前缀"
               onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')"
             />
           </el-form-item>
           <el-form-item prop="areaRegion" label="单位地址 : ">
             <el-cascader
-              v-if="!dataList.areaRegion"
+              v-if="!info.areaRegion"
               placeholder="请选择单位地址"
-              v-model="dataList.AreaCode"
+              v-model="info.AreaCode"
               :options="options"
               class="_inputWidth"
               @change="handleChange"
             >
             </el-cascader>
             <div v-else>
-              {{ dataList.areaRegion }}
+              {{ info.areaRegion }}
             </div>
           </el-form-item>
           <el-form-item prop="areaAddress" label="详细地址 : ">
             <el-input
               :disabled="areaAddress"
               class="_inputWidth"
-              v-model="dataList.areaAddress"
+              v-model="info.areaAddress"
               placeholder="请输入详细地址"
               type="textarea"
               maxlength="500"
@@ -460,9 +460,22 @@ const changeStage = (e) => {
     educationalList.value = educationalList8.value;
   } else {
   }
-  dataList.educational = "";
+  info.educational = "";
 };
-const exportsReport = () => {};
+const exportsReport = () => {
+  proxy.$refs.formVal.validate((valid, fields) => {
+    if (valid) {
+      saveOrganizational(info.value).then((res) => {
+        if (res.code == 200) {
+          proxy.$modal.msgSuccess("保存成功");
+          open1.value = false;
+        } else {
+          proxy.$modal.msgError(res.msg);
+        }
+      });
+    }
+  });
+};
 function submit() {
   proxy.$refs.formValss.validate((valid, fields) => {
     if (valid) {
@@ -511,11 +524,27 @@ function canceledit() {
 }
 function getDetail() {
   let orgId = getStorage("orgId");
-
   getOrganizationalDetail(orgId).then((res) => {
     info.value = res.data;
-    dataList.value = info.value;
-    console.log(dataList.value, "111111");
+    // dataList.value = res.data;
+    if (info.value.stage) {
+      stage.value = true;
+    }
+    if (info.value.educational) {
+      educational.value = true;
+    }
+    if (info.value.specification) {
+      specification.value = true;
+    }
+    if (info.value.namePrefix) {
+      namePrefix.value = true;
+    }
+    if (info.value.areaRegion) {
+      areaRegion.value = true;
+    }
+    if (info.value.areaAddress) {
+      areaAddress.value = true;
+    }
     let start = info.value.contractPeriod.split("~")[0].split("-");
     let end = info.value.contractPeriod.split("~")[1].split("-");
     let days =
