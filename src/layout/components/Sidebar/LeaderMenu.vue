@@ -203,7 +203,6 @@ const extendRouters = ref([]);
 const oldSidebarRouters = computed(() => permissionStore.sidebarRouters);
 const sidebarRouters = ref("");
 sidebarRouters.value = oldSidebarRouters.value;
-console.log("sidebarRouters", sidebarRouters.value);
 sidebarRouters.value.forEach((item) => {
   if (item.type == 1) {
     basicsRouters.value.push(item);
@@ -427,7 +426,6 @@ function handleSelect(key, keyPath) {
 const roleData = ref({});
 
 function firstFun(e) {
-  console.log(e);
   roleData.value = {
     orgId: getStorage("orgId"),
     roleId: getStorage("roleId"),

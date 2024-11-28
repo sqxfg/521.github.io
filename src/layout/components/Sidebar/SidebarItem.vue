@@ -18,7 +18,10 @@
         >
           <!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> resolvePath(onlyOneChild.path, onlyOneChild.query)-->
           <template #title>
-            <li v-if="!onlyOneChild.meta.isClass" class="el-menus-item"></li>
+            <span
+              v-if="!onlyOneChild.meta.isClass"
+              class="el-menus-item"
+            ></span>
             <span
               class="menu-title d111"
               :title="hasTitle(onlyOneChild.meta.title)"
@@ -59,7 +62,6 @@
 import { isExternal } from "@/utils/validate";
 import AppLink from "./Link";
 import { getNormalPath } from "@/utils/ruoyi";
-import { color } from "echarts";
 const props = defineProps({
   // route object
   item: {

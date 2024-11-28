@@ -611,7 +611,6 @@ export default {
         {
           element: ".hamburger-container", // 提示框出现的位置
           popover: {
-            popoverClass: "driverjs-theme",
             title: "第一步 ( 1 / 11 )",
             description: "点击导航可快速查找系统中所有的菜单。快来操作一下吧~",
             position: "left",
@@ -627,7 +626,6 @@ export default {
         {
           element: "#组织权限",
           popover: {
-            popoverClass: "driverjs-theme",
             title: "第二步 (2/11)",
             side: "left",
             description:
@@ -643,7 +641,6 @@ export default {
         {
           element: "#人员名册",
           popover: {
-            popoverClass: "driverjs-theme",
             title: "第三步 (3/11)",
             side: "right",
             description:
@@ -658,7 +655,6 @@ export default {
         {
           element: "#创建测评",
           popover: {
-            popoverClass: "driverjs-theme",
             title: "第四步 (4/11)",
             description:
               "在这里可对您单位所有的人员发起测评及查看测评任务/报告；预警数据的处理和心理工作的记录均在此模块中进行~",
@@ -671,7 +667,6 @@ export default {
         {
           element: "#资源管理",
           popover: {
-            popoverClass: "driverjs-theme",
             title: "第五步 (5/11)",
             description:
               "资源管理模块包含了学生/员工所有的心理科普以及心理训练等内容的配置~",
@@ -684,7 +679,6 @@ export default {
         {
           element: "#预约管理",
           popover: {
-            popoverClass: "driverjs-theme",
             title: "第六步 (6/11)",
             description:
               "心理咨询师和功能室预约都需要在这里提前配置呦，预约详情、排班、设置等操作均在此模块完成~",
@@ -697,7 +691,6 @@ export default {
         {
           element: "#数据统计",
           popover: {
-            popoverClass: "driverjs-theme",
             title: "第七步 (7/11)",
             description:
               "此模块包含大量的数据统计，包含人员、测评、预警、科普、预约等多个模块的数据统计及分析~",
@@ -710,7 +703,6 @@ export default {
         {
           element: "#物联数据",
           popover: {
-            popoverClass: "driverjs-theme",
             title: "第八步 (8/11)",
             description:
               "拓展区域内以物联设备为主，若您未采购设备可联系销售人员进行心理设备的采购，若已采购可进行配置设备的具体信息~",
@@ -724,7 +716,6 @@ export default {
         {
           element: "#bigScreen",
           popover: {
-            popoverClass: "driverjs-theme",
             title: "第九步 (9/11)",
             description:
               "点击可展示本单位/下属单位的大屏数据，稍后可进行点击尝试一下~",
@@ -737,7 +728,6 @@ export default {
         {
           element: "#orgModel",
           popover: {
-            popoverClass: "driverjs-theme",
             title: "第十步 (10/11)",
             description: "点击单位名称可对单位信息以及全局的配置信息进行设置~",
             side: "right",
@@ -749,7 +739,6 @@ export default {
         {
           element: "#avatar",
           popover: {
-            popoverClass: "driverjs-theme",
             title: "第十一步 (11/11)",
             description: "点击个人头像可进行个人账号信息进行设置~",
             side: "right",
@@ -760,7 +749,6 @@ export default {
         },
       ];
       const driverObj = new driver({
-        popoverClass: "driverjs-theme",
         prevBtnText: "上一步",
         nextBtnText: "下一步",
         doneBtnText: "我知道了",
@@ -989,13 +977,6 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.driver-popover .driverjs-theme {
-  background-color: #fde047;
-  color: #000;
-}
-.driver-popover .driverjs-theme .driver-popover-title {
-  display: none;
-}
 .task_ul .li_view:not(:first-child) {
   margin-left: 20px;
 }
