@@ -43,7 +43,13 @@
             :disabled-date="disabledDate"
           />
         </el-form-item>
-
+        <el-form-item prop="type" label="排班时段 : ">
+          <el-radio-group v-model="data.type" @input="checkEvaluation">
+            <el-radio-button label="0">全天</el-radio-button>
+            <el-radio-button label="1">上午</el-radio-button>
+            <el-radio-button label="2">下午</el-radio-button>
+          </el-radio-group>
+        </el-form-item>
         <el-form-item label="选择时间模版：" prop="modelId">
           <el-select
             v-model="data.modelId"
@@ -57,6 +63,7 @@
             ></el-option>
           </el-select>
         </el-form-item>
+
         <span class="labelSpan">时间模板可在【预约时间模板】中进行添加</span>
 
         <div class="rankSee">
@@ -128,7 +135,14 @@
         <el-form-item label="附加配置：">
           <el-switch v-model="data.show"></el-switch>
         </el-form-item>
-
+        <el-form-item
+          v-if="data.show"
+          style="margin-left: 7vw"
+          label="咨询地点："
+          prop="appointmentLocation"
+        >
+          <el-input v-model="data.appointmentLocation" />
+        </el-form-item>
         <el-form-item
           v-if="data.show"
           style="margin-left: 7vw"
@@ -182,8 +196,10 @@ const data = ref({
   additionalConfiguration: 0,
   counselorTitle: "",
   counselorProfile: "",
+  type: "",
+  appointmentLocation: "",
 });
-
+const modelScenario = ref("");
 const disabledDate = (time) => {
   return time.getTime() <= Date.now();
 };
@@ -206,12 +222,27 @@ const modelData = ref([]);
 
 // 表单校验
 const rules = ref({
+  appointmentLocation: [
+    {
+      required: true,
+      message: "请输入咨询地点",
+      trigger: "blur",
+    },
+  ],
   counselorId: [
     {
       required: true,
       validator: validateSelectRegular,
       trigger: "blur",
       regName: "排班人员",
+    },
+  ],
+  type: [
+    {
+      required: true,
+      message: "请选择排班时段",
+      trigger: "blur",
+      regName: "排班时段",
     },
   ],
   roleId: [
@@ -270,6 +301,18 @@ onMounted(() => {
   getModels();
 });
 const roleList = ref({});
+const checkEvaluation = (e) => {
+  modelScenario.value = e.target._value;
+  getModelList("0", modelScenario.value).then((res) => {
+    res.forEach((item) => {
+      let arr = {};
+      arr.value = item.id;
+      arr.label = item.modelName;
+      temList.value.push(arr);
+    });
+    modelData.value = res;
+  });
+};
 // 选择人员
 const selectUser = (e) => {
   console.log(e, 179);
@@ -319,7 +362,13 @@ const getAllList = () => {
 };
 // 获取所有的时间模板
 const getModels = () => {
-  getModelList(0).then((res) => {
+  let e = "";
+  if (modelScenario.value) {
+    e = modelScenario.value;
+  } else {
+    e = "0";
+  }
+  getModelList("0", e).then((res) => {
     res.forEach((item) => {
       let arr = {};
       arr.value = item.id;
@@ -402,7 +451,7 @@ const cancle = () => {
   }
 }
 .timeBox {
-  width: 100%;
+  //   width: 100%;
   display: flex;
   justify-content: flex-start;
   background-color: #f2f2f2;
@@ -488,8 +537,8 @@ const cancle = () => {
   justify-content: center !important;
 }
 .endBtnDiv {
-  position: absolute;
-  bottom: 5vh;
+  // position: absolute;
+  // bottom: 5vh;
   width: 100%;
   display: flex;
   justify-content: center;
