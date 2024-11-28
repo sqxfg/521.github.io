@@ -19,10 +19,6 @@
           <!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> resolvePath(onlyOneChild.path, onlyOneChild.query)-->
           <template #title>
             <span
-              v-if="!onlyOneChild.meta.isClass"
-              class="el-menus-item"
-            ></span>
-            <span
               class="menu-title d111"
               :title="hasTitle(onlyOneChild.meta.title)"
               >{{ onlyOneChild.meta.title }}</span
@@ -88,11 +84,6 @@ function hasOneShowingChild(children = [], parent) {
     } else {
       // Temp set(will be used if only has one showing child)
       onlyOneChild.value = item;
-      if (onlyOneChild.value && onlyOneChild.value.alwaysShow) {
-        for (let i = 0; i < onlyOneChild.value.children.length; i++) {
-          onlyOneChild.value.children[i].meta.isClass = true;
-        }
-      }
       return true;
     }
   });
@@ -151,18 +142,5 @@ function hasTitle(title) {
 }
 .ddd .el-menu-item {
   padding: 15px !important;
-}
-.el-menus-item {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  position: absolute;
-  left: 10px;
-  top: calc(50% - 4px);
-  border: 2px solid #333;
-}
-.ddd .el-menu-item.el-menu-item.is-active .el-menus-item {
-  background-color: #3794fe;
-  border: 1px solid #3794fe;
 }
 </style>
