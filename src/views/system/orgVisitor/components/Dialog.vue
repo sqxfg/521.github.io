@@ -128,7 +128,7 @@
 
 				let reg = /^(?=.*[A-Z])/
 				let reg2 = /^(?=.*[a-z])/
-				let reg3 = /[!@#$%^&*()\-_=+\[\]{}|\\;:'",.<>/?]/
+				let reg3 = /[!@#$%^&*()~\-_=+\[\]{}|\\;:'",.<>/?]/
 
 				if (val.length > 18 || val.length < 8) {
 					this.formVal.hasMinLength = '1'
@@ -212,7 +212,6 @@
 					let visitorId = ""
 					if (this.dialogData.isBatch) {
 						this.$refs['formVal'].validate((val) => {
-							console.log();
 							if (this.formVal.hasMinLength == '0' && this.formVal.hasSpecial == '0' && this.formVal
 								.hasUpperCase == '0' &&
 								this.formVal

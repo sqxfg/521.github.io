@@ -1,5 +1,15 @@
 <template>
 	<div class="app-container">
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form"
+			label-width="68px">
+			<el-form-item prop="uploadName">
+				<el-input v-model="queryParams.uploadName" placeholder="请输入附件名称" class="_input" />
+			</el-form-item>
+			<el-form-item>
+				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
+				<el-button icon="refresh" @click="reset">重置</el-button>
+			</el-form-item>
+		</el-form>
 		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
 			<el-col :span="1.5">
 				<el-button plain type="primary" @click="addfile">添加附件</el-button>
@@ -18,7 +28,6 @@
 			<el-table-column prop="uploadName" label="文件名称" show-overflow-tooltip width="300" />
 			<el-table-column prop="createTime" label="上传时间" show-overflow-tooltip />
 			<el-table-column prop="commissioner" label="上传人" show-overflow-tooltip />
-			<el-table-column prop="nickName" label="附件来源" show-overflow-tooltip />
 			<el-table-column prop="uploadName" label="附件" show-overflow-tooltip />
 			<el-table-column label="操作" width="250">
 				<template #default="scope">
@@ -96,7 +105,8 @@
 					uploadName: [{
 						required: true,
 						validator: validateInputRegular,
-						trigger: 'blur'
+						trigger: 'blur',
+						regName:"附件名称"
 					}],
 				},
 				isShow: false,
@@ -120,6 +130,7 @@
 				this.getList()
 			},
 			reset() {
+				this.$refs.queryForm.resetFields()
 				this.search()
 			},
 			delFile(row) {

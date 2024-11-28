@@ -147,7 +147,7 @@
 					OrgIds: "",
 					templateType: "", //模板类型 简单 /自定义
 					supplement: 0, //是否开启模板
-
+					scaleIntroduce:"1",
 					persionType: '1', //区分是测评完善信息还是档案完善
 				},
 				groupList: [],
