@@ -9,102 +9,102 @@
 import request from '@/utils/request.js'
 
 // 咨询室查询列表
-export function roomList(query){
+export function roomList(query) {
     return request({
-        url:'/system/room/list',
-        method:'get',
-        params:query
+        url: '/system/room/list',
+        method: 'get',
+        params: query
     })
 }
 
 // 添加咨询室
-export function addRoom(data){
+export function addRoom(data) {
     return request({
-        url:'/system/room',
-        method:'post',
-        data:data
+        url: '/system/room',
+        method: 'post',
+        data: data
     })
 }
 
 // 编辑咨询室
-export function editRoom(data){
+export function editRoom(data) {
     return request({
-        url:'/system/room',
-        method:'put',
-        data:data
+        url: '/system/room',
+        method: 'put',
+        data: data
     })
 }
 
 // 删除咨询室
-export function delRoom(ids){
+export function delRoom(ids) {
     return request({
-        url:`/system/room/deleteRoom/${ids}`,
-        method:'delete'
+        url: `/system/room/deleteRoom/${ids}`,
+        method: 'delete'
     })
 }
 
 // 根据id查询咨询室
-export function getRoomById(id){
+export function getRoomById(id) {
     return request({
-        url:`/system/room/${id}`,
-        method:'get'
+        url: `/system/room/${id}`,
+        method: 'get'
     })
 }
 
 // 咨询室排班新增编辑
-export function insertSchedule(data){
+export function insertSchedule(data) {
     return request({
-        url:`/system/room/insertSchedule`,
-        method:'post',
-        data:data
+        url: `/system/room/insertSchedule`,
+        method: 'post',
+        data: data
     })
 }
 
 // 获取所有模版list
-export function getModelList(modelScenario){
+export function getModelList(modelScenario, type) {
     return request({
-        url:`/system/model/getModelList/${modelScenario}`,
-        method:'get'
+        url: `/system/model/getModelList/${modelScenario}?type=${type}`,
+        method: 'get'
     })
 }
 
 // 查询咨询室排班记录
-export function getSchedulesHistory(roomId){
+export function getSchedulesHistory(roomId) {
     return request({
-        url:`/system/room/getSchedulesHistory/${roomId}`,
-        method:'get'
+        url: `/system/room/getSchedulesHistory/${roomId}`,
+        method: 'get'
     })
 }
 
 // 咨询室预约概览
-export function getConsultingRoomList(data){
+export function getConsultingRoomList(data) {
     return request({
-        url:'/system/room/getConsultingRoomList',
-        method:'post',
-        data:data
+        url: '/system/room/getConsultingRoomList',
+        method: 'post',
+        data: data
     })
 }
 
 // 咨询室每个时间段的预约详情
-export function getConsultingRoomReservations(detailId,roomId,reservationDate){
+export function getConsultingRoomReservations(detailId, roomId, reservationDate) {
     return request({
-        url:`/system/roomAppointments/getConsultingRoomAppointments/${detailId}/${roomId}/${reservationDate}`,
-        method:'get'
+        url: `/system/roomAppointments/getConsultingRoomAppointments/${detailId}/${roomId}/${reservationDate}`,
+        method: 'get'
     })
 }
 
 // 根据咨询室id 查看排班信息
-export function getConsultingRoomSchedule(roomId){
+export function getConsultingRoomSchedule(roomId) {
     return request({
-        url:`/system/room/getConsultingRoomSchedule/${roomId}`,
-        method:'get'
+        url: `/system/room/getConsultingRoomSchedule/${roomId}`,
+        method: 'get'
     })
 }
 
 // 获取日期
-export function getWeeks(offset){
+export function getWeeks(offset) {
     return request({
-        url:`/system/room/getWeeks/${offset}`,
-        method:'get'
+        url: `/system/room/getWeeks/${offset}`,
+        method: 'get'
     })
 }
