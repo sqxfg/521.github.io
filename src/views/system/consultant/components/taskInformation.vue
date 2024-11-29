@@ -77,6 +77,7 @@
 			getQrCode() {
 				let data={
 					taskId:this.detailRow.taskId,
+					orgId:useUserStore().userDetail.orgId,
 					tenantName:getTenantName(),
 					orgNature:useUserStore().userDetail.orgNature
 				}

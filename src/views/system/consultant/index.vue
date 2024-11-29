@@ -248,6 +248,7 @@ this.cooperativeUnitList=res.data
       this.rightDrawer = true;
       this.type = type;
       this.row = row;
+      console.log(row)
     },
     goDetail(row) {
       this.$router.push({

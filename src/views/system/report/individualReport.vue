@@ -878,7 +878,7 @@
 	}
 
 	.allContent {
-		width: 100vw;
+		width: 91vw;
 		display: flex;
 		justify-content: center;
 	}

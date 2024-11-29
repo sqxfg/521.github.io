@@ -207,7 +207,7 @@ export default {
       this.$router.push({
         path: "interveneRecord",
         query: {
-          taskId: row.taskId,
+          taskId: row.templateId,
           visId: row.visId,
           tenantName: row.tenantName,
           visitorName: row.visName,
