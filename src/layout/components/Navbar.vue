@@ -2,24 +2,29 @@
   <div class="navbar" :style="{ backgroundColor: sideTheme.sliderBg }">
     <div class="left-menu">
       <div class="orgModel" v-if="!adminStatus" :id="'orgModel'">
-        <el-dropdown @command="handleCommandOrg" trigger="click">
+        <span
+          @click="toNav"
+          :style="{ color: sideTheme.bgColor }"
+          style="font-size: 16px; cursor: pointer"
+        >
+          {{ orgName }}
+        </span>
+        <!-- <el-dropdown @command="handleCommandOrg" trigger="click">
           <span :style="{ color: sideTheme.bgColor }" style="font-size: 16px">
             {{ orgName }}
           </span>
           <template #dropdown>
             <el-dropdown-menu>
-              <!-- <router-link to="/orginfo/orginfo"> -->
+        
               <el-dropdown-item command="a">单位信息</el-dropdown-item>
-              <!-- </router-link> -->
-              <!-- <app-link to="/user/profile"> -->
+          
               <el-dropdown-item command="b">切换账号</el-dropdown-item>
-              <!-- </app-link> -->
-              <!-- <app-link to="/user/profile"> -->
+           
               <el-dropdown-item command="b">切换角色</el-dropdown-item>
-              <!-- </app-link> -->
+          
             </el-dropdown-menu>
           </template>
-        </el-dropdown>
+        </el-dropdown> -->
       </div>
       <hamburger
         id="hamburger-container"
@@ -113,8 +118,6 @@
         </el-dropdown>
       </div>
     </div>
-
-   
   </div>
 </template>
 
@@ -205,21 +208,18 @@ const sideTheme = computed(() => {
   return sliderObj;
 });
 onMounted(() => {
- 
-      let roleId = getStorage("roleId");
-      if (
-        roleId == "118" ||
-        roleId == "102" ||
-        roleId == "5e3b8094ce7b46239891828f34049a72" ||
-        roleId == "b4576ce601564116bf91d67a0c6fe775"
-      ) {
-        open1.value = true;
-      } else {
-        open1.value = false;
-      }
+  let roleId = getStorage("roleId");
+  if (
+    roleId == "118" ||
+    roleId == "102" ||
+    roleId == "5e3b8094ce7b46239891828f34049a72" ||
+    roleId == "b4576ce601564116bf91d67a0c6fe775"
+  ) {
+    open1.value = true;
+  } else {
+    open1.value = false;
+  }
 });
-
-
 
 function chatClick() {
   console.log(proxy.$modal);
@@ -240,7 +240,11 @@ function handleCommandOrg(command) {
       break;
   }
 }
-
+function toNav() {
+  proxy.$router.push({
+    path: "/orginfo/orginfo",
+  });
+}
 function junporg() {
   const roleData = {
     orgId: getStorage("orgId"),

@@ -99,7 +99,6 @@ function hasOneShowingChild(children = [], parent) {
 
     return true;
   }
-  console.log("onlyOneChild", onlyOneChild.value);
   return false;
 }
 function resolvePath(routePath, routeQuery) {

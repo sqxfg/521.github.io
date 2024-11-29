@@ -190,7 +190,8 @@ export default {
     },
     getcallerList() {
       const orgId = getStorage("orgId");
-      getMentalHotlineContactList(orgId).then((response) => {
+      let data = { orgId: orgId };
+      getMentalHotlineContactList(data).then((response) => {
         this.virtualCallerList = response.data;
       });
     },
