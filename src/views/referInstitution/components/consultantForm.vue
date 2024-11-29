@@ -6,7 +6,7 @@
 			<span class="_title">{{data.list.title}}</span>
 		</template>
 		<div class="el-drawer-line"></div>
-		<el-form      class="el-form-height" :model="data.list" label-width="auto" :rules="data.rules" style="max-width: 600px">
+		<el-form     ref="formVal"   class="el-form-height" :model="data.list" label-width="auto" :rules="data.rules" style="max-width: 600px">
 			<div class="tipOne" v-if="data.list.personNum">你当前已选择{{data.list.personNum}}条数据，是否对该数据进行处理？  </div>
         <div class="tipOne" v-else>你是否要接收{{ data.list.person.nickName }} </div>
         <div class="tips">接收后该数据将会同步到转介人员列表，请在转介人员列表进行数据的预警干预处理。</div>
@@ -27,7 +27,7 @@
 		</el-form>
 
 		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
+			<el-button type="primary" @click="cancel('formVal')" class="cancel">取消</el-button>
 			<el-button type="primary" @click="submit('formVal')">保存</el-button>
 		</div>
 	</el-drawer>
@@ -153,7 +153,11 @@ console.log(data.list)
 	const beforeClose = () => {
 		cancel()
 	}
-	const submit=()=>{
+	const submit= async (formEl)=>{
+		await proxy.$refs[formEl].validate(valid=>{
+			if(valid){
+				
+	
       updateConsultantId({ids:data.list.ids,counselorId: data.list.consultantId
       }).then(res=>{
         if(res.data){
@@ -164,7 +168,8 @@ console.log(data.list)
           proxy.$modal.msgError("操作失败");
         }
       })
-    
+	}
+		})
   }
 
 </script>
@@ -254,5 +259,7 @@ button{
   :deep(.el-select){
 	width: 98%;
   }
-
+.cancel{
+	color: #333;
+}
 </style>

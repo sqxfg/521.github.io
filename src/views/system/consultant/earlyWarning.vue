@@ -2,7 +2,8 @@
   <div class="app-container">
     <div>
       <el-tabs v-model="activeName" @tab-change="tabshandleClick">
-        <el-tab-pane label="转介人员" name="1">
+        <el-tab-pane label="转介人员
+        " name="1">
           <referralPeople @tab="tab"></referralPeople>
         </el-tab-pane>
         <el-tab-pane label="测评预警" name="2">
