@@ -59,12 +59,12 @@
       :data="scaleList"
       @selection-change="handleSelectionChange"
     >
-	<template #empty>
-		<div class="empty-box">
-			<img class="noDataImage" src="@/assets/images/noData.png" alt="">
-			<p class='noData'>暂无数据~</p>
-		</div>
-	</template>
+      <template #empty>
+        <div class="empty-box">
+          <img class="noDataImage" src="@/assets/images/noData.png" alt="" />
+          <p class="noData">暂无数据~</p>
+        </div>
+      </template>
       <el-table-column type="selection" width="55" align="center" />
       <!-- <el-table-column label="" align="center" hidden prop="id" /> -->
       <el-table-column label="量表名称" align="center" prop="name" />
@@ -114,7 +114,12 @@
 </template>
 
 <script>
-import { listScale, selfScaleUpdate, getLabelList } from "@/api/system/scale";
+import {
+  listScale,
+  selfScaleUpdate,
+  getLabelList,
+  getLabelListAll,
+} from "@/api/system/scale";
 export default {
   name: "Scale",
   data() {
@@ -161,7 +166,7 @@ export default {
       let data = {
         labelType: "0",
       };
-      getLabelList(data).then((res) => {
+      getLabelListAll(data).then((res) => {
         this.labelList = res.rows;
       });
     },
