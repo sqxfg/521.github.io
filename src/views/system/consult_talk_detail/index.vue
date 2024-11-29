@@ -353,7 +353,7 @@
 
 			let data = {
 				pageNum: 1,
-				pageSize: 1000,
+				
 				orgId: getStorage("orgId")
 			}
 			getLabelList(data).then((res) => {

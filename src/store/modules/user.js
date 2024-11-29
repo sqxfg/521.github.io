@@ -79,6 +79,8 @@ const useUserStore = defineStore(
                     setStorage("stage", stage)
                     // 功能权限
                     setStorage("userObj", JSON.stringify(user.org))
+					// 首页弹出 单位信息是否完善 1为完善0未完善
+					setStorage("perfectInfoFlag", user.org.perfectInfoFlag)
                     setStorage("userName", user.userName)
                     setStorage("strId", user.strIds)
                     this.userDetail = user

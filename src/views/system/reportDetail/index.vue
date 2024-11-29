@@ -7,7 +7,15 @@
 				<div class="_tree">
 					<el-input v-model="queryParams.strName" placeholder="请输入组织名称" class="_input" clearable
 						@input="searchVal" />
-					<el-tree :data="treeData" class="el_tree" @node-click="clickTree"></el-tree>
+					<el-tree :data="treeData" class="el_tree" @node-click="clickTree">
+						<template #default="{ node, data }">
+							<span class="treeContent">
+								<el-tooltip  effect="dark" placement="top-start" :content="node.label">
+									<span >{{ node.label }}</span>
+								</el-tooltip>
+							</span>
+						</template>
+					</el-tree>
 				</div>
 				<div class="_table">
 					<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
@@ -262,6 +270,7 @@
 			repairTest,
 		},
 		methods: {
+
 			exportView(e) {
 
 				if (e == '1') {
@@ -485,7 +494,7 @@
 </script>
 
 <style scoped>
-	:deep(.el-tree-node__label) {
+	.treeContent {
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;

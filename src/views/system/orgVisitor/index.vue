@@ -1,13 +1,12 @@
 <template>
 	<div class="app-container">
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
-			label-width="68px">
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" style="width: 160px;" />
 			</el-form-item>
 			<!-- strId -->
 			<el-form-item prop="commissioner">
-				<el-cascader  :options="treeList" ref="cascader" @change="changeStr"
+				<el-cascader :options="treeList" ref="cascader" @change="changeStr"
 					:props="{ checkStrictly: true, value: 'strId', label: 'strName' }" clearable placeholder="请选择所属组织"
 					v-model="queryParams.commissioner"></el-cascader>
 			</el-form-item>
@@ -148,7 +147,6 @@
 			:row="row"></addUser>
 		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :visitorIdList="visitorIdList"
 			:row="row"></moveUser>
-		<setSpecification :specificationShow="specificationShow" ref="setSpecificationRef"></setSpecification>
 	</div>
 </template>
 
@@ -173,8 +171,9 @@
 	import {
 		getData
 	} from "@/api/dictionaryTable";
-	import setSpecification from "@/views/system/organizational/components/setSpecification.vue";
-
+	import {
+		ElMessageBox
+	} from 'element-plus'
 	export default {
 		data() {
 			return {
@@ -191,7 +190,6 @@
 				}, //列表接口数据
 				isNo: false,
 				dialogVisible: false,
-				specificationShow: false,
 				specification: "",
 				tableData: [],
 				structureTreeList: [],
@@ -208,7 +206,7 @@
 				row: "",
 				loading: true,
 				sexList: "",
-				
+
 			};
 		},
 		components: {
@@ -216,7 +214,6 @@
 			Dialog,
 			moveUser,
 			importDialog,
-			setSpecification,
 		},
 		methods: {
 			changeStr(e) {
@@ -232,12 +229,23 @@
 				});
 			},
 			importVal(e) {
-				
-				
+
+
 				if (e == 1) {
-					// 未设置人员账号生成规则时
-					if (getStorage("specification") == "null" || getStorage("specification") == "") {
-						this.specificationShow = true
+					// 未完善首页弹出框 信息
+					if (getStorage("perfectInfoFlag") == "0") {
+						ElMessageBox.confirm(
+								'当前单位有未完善的系统基础设置，请先在单位信息中进行完善!', '系统提示', {
+									confirmButtonText: '前往完善',
+									cancelButtonText: '取消',
+								}
+							)
+							.then(() => {
+								this.$router.push({
+									path:"/orginfo/orginfo"
+								})
+							}).catch()
+
 					} else {
 						this.specification = getStorage("specification");
 						this.$router.push({
@@ -382,7 +390,7 @@
 						this.$message.error("请选择数据后再进行批量操作");
 						return false;
 					}
-					
+
 					this.dialogVisible = true;
 					this.dialogData = {
 						dialogTitle: "重置密码",
@@ -394,7 +402,7 @@
 						isPas: true
 					};
 				} else {
-					
+
 					this.dialogVisible = true;
 					this.dialogData = {
 						dialogTitle: "重置密码",
@@ -407,14 +415,26 @@
 				}
 			},
 			addUser(row, type) {
-				// 未设置人员账号生成规则时
-				if (getStorage("specification") == "null" || getStorage("specification") == "") {
-					this.specificationShow = true
-				} else {
+				
+				if (getStorage("perfectInfoFlag") == "0"&&type=='0') {
+					ElMessageBox.confirm(
+							'当前单位有未完善的系统基础设置，请先在单位信息中进行完善!', '系统提示', {
+								confirmButtonText: '前往完善',
+								cancelButtonText: '取消',
+							}
+						)
+						.then(() => {
+							this.$router.push({
+								path:"/orginfo/orginfo"
+							})
+						}).catch()
+				
+				}else{
 					this.rightDrawer = true;
 					this.type = type;
 					this.row = row;
 				}
+				
 			},
 			NoUse(val, isBatch) {
 				// isBatch 是否批量
@@ -538,19 +558,14 @@
 				};
 				getPersonneTypeList(data2).then((res) => {
 					this.typeNameList = res.rows;
-					this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
+					this.typeNameList = this.typeNameList.filter(item => item.typeValue != 18)
 				});
 			},
 		},
 		mounted() {
 			this.getList();
 			this.getTree();
-			// 判断是否设置了人员账号生成规则
-			if (getStorage("specification") == "null" || getStorage("specification") == "") {
-				this.specificationShow = true
-			} else {
-				this.specification = getStorage("specification")
-			}
+
 		},
 	};
 </script>
@@ -558,5 +573,5 @@
 <style scoped>
 
 
-	
+
 </style>

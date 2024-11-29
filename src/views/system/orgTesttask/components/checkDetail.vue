@@ -32,7 +32,7 @@
 							</div>
 						</template>
 						<el-table-column type="selection" width="55" />
-						<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+						<el-table-column label="序号" type="index" prop="num" index="index" show-overflow-tooltip
 							width="100" />
 						<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
 						<el-table-column prop="contactName" label="咨询师" show-overflow-tooltip />
@@ -53,8 +53,8 @@
 							</template>
 						</el-table-column>
 					</el-table>
-					<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
-						@pagination="getList" />
+					<!-- <pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+						@pagination="getList" /> -->
 				</div>
 			</div>
 		</div>
@@ -77,8 +77,8 @@
 				tableData: [],
 				queryParams: {
 					strName: "",
-					pageNum: 1,
-					pageSize: 10,
+					// pageNum: 1,
+					// pageSize: 10,
 				}, //列表接口数据
 				loading: "",
 
