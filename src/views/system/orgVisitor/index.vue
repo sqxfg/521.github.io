@@ -416,7 +416,7 @@
 			},
 			addUser(row, type) {
 				
-				if (getStorage("perfectInfoFlag") == "0") {
+				if (getStorage("perfectInfoFlag") == "0"&&type=='0') {
 					ElMessageBox.confirm(
 							'当前单位有未完善的系统基础设置，请先在单位信息中进行完善!', '系统提示', {
 								confirmButtonText: '前往完善',
