@@ -127,8 +127,7 @@ export function selfScaleUpdate(data) {
 //获取标签列表
 export function getLabelList(query) {
     return request({
-        // url: '/system/label/selectLabelListPage',
-        url: '/system/label/list',
+        url: '/system/label/selectLabelListPage',
         method: 'get',
         params: query
     })
