@@ -96,9 +96,10 @@ function hasOneShowingChild(children = [], parent) {
   // Show parent if there are no child router to display
   if (showingChildren.length === 0) {
     onlyOneChild.value = { ...parent, path: "", noShowingChildren: true };
+
     return true;
   }
-
+  console.log("onlyOneChild", onlyOneChild.value);
   return false;
 }
 function resolvePath(routePath, routeQuery) {

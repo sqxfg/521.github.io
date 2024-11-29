@@ -6,7 +6,7 @@
       :inline="true"
       label-width="68px"
       @submit.native.prevent
-	  class="_form"
+      class="_form"
     >
       <el-form-item prop="name">
         <el-input
@@ -40,17 +40,16 @@
           <el-button icon="refresh" @click="resetQuery">重置</el-button>
         </div>
       </el-form-item>
-      
     </el-form>
-	<el-row class="mb8">
-	  <el-button
-	    type="primary"
-	    plain
-	    @click="addFun"
-	    v-hasPermi="['system:label:add']"
-	    >添加标签</el-button
-	  >
-	</el-row>
+    <el-row class="mb8">
+      <el-button
+        type="primary"
+        plain
+        @click="addFun"
+        v-hasPermi="['system:label:add']"
+        >添加标签</el-button
+      >
+    </el-row>
     <el-table
       :data="labelList"
       style="width: 100%"
@@ -190,6 +189,7 @@ import { getTenantName, getStorage } from "@/utils/auth";
 import {
   addScaleLabel,
   getLabelList,
+  getScaleList,
   labelTableDelete,
   labelTableUpdate,
 } from "@/api/system/scale";
@@ -241,7 +241,7 @@ const rowDdataId = ref("");
 function getList() {
   loading.value = true;
   queryParams.value.orgId = getStorage("orgId");
-  getLabelList(queryParams.value).then((res) => {
+  getScaleList(queryParams.value).then((res) => {
     labelList.value = res.rows;
     total.value = res.total;
     setTimeout(() => {
@@ -251,6 +251,7 @@ function getList() {
 }
 
 function resetQuery() {
+  queryParams.value.pageNum = 1;
   proxy.resetForm("queryForm");
   getList();
 }

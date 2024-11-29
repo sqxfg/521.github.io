@@ -146,7 +146,7 @@
           label-width="150px"
           :model="info"
           class="_addInputs"
-          ref="formVal"
+          ref="formRef"
           :rules="rules"
         >
           <el-form-item prop="orgName" label="单位名称 : ">
@@ -286,7 +286,7 @@
       </div>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="open1 = false">稍后设置</el-button>
+          <el-button @click="shaohou">稍后设置</el-button>
           <el-button type="primary" @click="exportsReport">
             保存设置
           </el-button>
@@ -341,6 +341,7 @@ const educationalList8 = ref([
   { value: "五四三制", label: "五四三制" },
 ]);
 import useUserStore from "@/store/modules/user";
+const router = useRouter();
 import {
   getOrganizationalDetail,
   getOrgTree,
@@ -358,6 +359,8 @@ const orgTree = ref("");
 const natureList = ref([]);
 const showRuleInput = ref(false);
 const ruleList = ref("");
+const formRef = ref(null);
+const formValss = ref({});
 const isedit = ref(false);
 const options = ref(city);
 const stage = ref(false);
@@ -432,6 +435,11 @@ const blockMargin = computed(() => {
     marginTop: marginMap[size.value] || marginMap.default,
   };
 });
+const shaohou = () => {
+  proxy.$router.push({
+    path: "/",
+  });
+};
 const changeRule = (e) => {
   if (e == 1 || e == 0 || e == 5) {
     showRuleInput.value = true;
@@ -463,7 +471,7 @@ const changeStage = (e) => {
   info.educational = "";
 };
 const exportsReport = () => {
-  proxy.$refs.formVal.validate((valid, fields) => {
+  proxy.$refs.formRef.validate((valid, fields) => {
     if (valid) {
       saveOrganizational(info.value).then((res) => {
         if (res.code == 200) {
@@ -521,6 +529,8 @@ function toedit() {
 }
 function canceledit() {
   isedit.value = false;
+  proxy.resetForm("formValss");
+  getDetail();
 }
 function getDetail() {
   let orgId = getStorage("orgId");

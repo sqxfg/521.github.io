@@ -133,6 +133,14 @@ export function getLabelList(query) {
         params: query
     })
 }
+// 查询分页
+export function getScaleList(query) {
+    return request({
+        url: '/system/label/selectLabelListPage',
+        method: 'get',
+        params: query
+    })
+}
 //量表标签表格删除事件
 export function labelTableDelete(e) {
     return request({
