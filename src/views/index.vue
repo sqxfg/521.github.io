@@ -279,10 +279,10 @@
       append-to-body
     >
       <div style="text-align: left; margin: 30px 20px; font-size: 20px">
-        系统监测到您的单位已开通专线通话功能，是否需要前往设置您的通话配置？
+        系统监测到您的单位已开通专线通话功能，是否需要前往设置您的通话配置?
       </div>
       <div style="text-align: left; margin: 20px">
-        1/在通话管理-通话设备中点击配置即可配置您公司的心理专线
+        1/在单位信息-心理热线中进行配置；配置完成后即可正常使用通话功能
       </div>
       <div style="text-align: left; margin: 20px">
         2/心理专线号码最多可添加3个

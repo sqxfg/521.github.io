@@ -206,6 +206,7 @@ import { getStructure, structureType } from "@/api/system/structure";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 import addOrg from "./components/add";
 import Dialog from "./components/Dialog";
+import { ElMessageBox } from "element-plus";
 import importDialog from "@/components/importDialog.vue";
 export default {
   data() {
@@ -277,9 +278,26 @@ export default {
     // 导入
     importVal() {
       //   this.openImportDialog = true;
-      this.$router.push({
-        path: "ImportOrg",
-      });
+      if (getStorage("perfectInfoFlag") == "0") {
+        ElMessageBox.confirm(
+          "当前单位有未完善的系统基础设置，请先在单位信息中进行完善!",
+          "系统提示",
+          {
+            confirmButtonText: "前往完善",
+            cancelButtonText: "取消",
+          }
+        )
+          .then(() => {
+            this.$router.push({
+              path: "/orginfo/orginfo",
+            });
+          })
+          .catch();
+      } else {
+        this.$router.push({
+          path: "ImportOrg",
+        });
+      }
     },
     //列表操作栏
     delect(val) {
@@ -302,9 +320,26 @@ export default {
       };
     },
     add(row, type) {
-      this.rightDrawer = true;
-      this.type = type;
-      this.row = row;
+      if (getStorage("perfectInfoFlag") == "0" && type == "0") {
+        ElMessageBox.confirm(
+          "当前单位有未完善的系统基础设置，请先在单位信息中进行完善!",
+          "系统提示",
+          {
+            confirmButtonText: "前往完善",
+            cancelButtonText: "取消",
+          }
+        )
+          .then(() => {
+            this.$router.push({
+              path: "/orginfo/orginfo",
+            });
+          })
+          .catch();
+      } else {
+        this.rightDrawer = true;
+        this.type = type;
+        this.row = row;
+      }
     },
 
     getList() {
