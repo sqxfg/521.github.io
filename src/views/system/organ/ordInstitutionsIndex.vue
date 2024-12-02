@@ -438,6 +438,7 @@ const blockMargin = computed(() => {
 const shaohou = () => {
   proxy.$router.push({
     path: "/",
+    query: { displayflag: 1 },
   });
 };
 const changeRule = (e) => {

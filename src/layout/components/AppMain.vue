@@ -1,5 +1,9 @@
 <template>
-  <div class="man-silderBar" style="background-color: #fff">
+  <div
+    class="man-silderBar"
+    style="background-color: #fff"
+    :style="displaySidebar ? 'display:none' : 'display:block'"
+  >
     <!-- v-if="statusSlide=='true'" -->
     <sidebar-main
       v-model:statusSlide="statusSlide"
@@ -28,10 +32,13 @@ import useTagsViewStore from "@/store/modules/tagsView";
 import SidebarMain from "./Sidebar/index.vue";
 import useAppStore from "@/store/modules/app";
 import { getMenuStatus, setStorage, getStorage } from "@/utils/auth";
-import { nextTick, onMounted, onUpdated } from "vue";
+import { nextTick, onMounted, onUpdated, ref } from "vue";
 import usePermissionStore from "@/store/modules/permission";
 import { getRoutersParam } from "@/api/menu";
 import { toRefs } from "@vueuse/core";
+
+import { useRoute } from "vue-router";
+const route = useRoute();
 const props = defineProps({
   roleData: {
     type: Object,
@@ -39,12 +46,21 @@ const props = defineProps({
   },
 });
 const { roleData } = toRefs(props);
+const displaySidebar = ref(false);
 const appStore = useAppStore();
 const sidebarSo = computed(() => appStore.sidebar);
 const tagsViewStore = useTagsViewStore();
 const statusSlide = ref("true"); //localStorage.getItem("MenuStatus")
 const emits = defineEmits();
 const pageSidebarRouters = ref([]);
+onMounted(() => {
+  const query = route.query;
+  if (query.displayflag) {
+    displaySidebar.value = true;
+  } else {
+    displaySidebar.value = false;
+  }
+});
 watchEffect(() => {
   // console.log(roleData.value,"roleDataroleDataroleDataroleData")
 

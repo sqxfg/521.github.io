@@ -644,7 +644,7 @@ export default {
             title: "第三步 (3/11)",
             side: "right",
             description:
-              "维护好组织权限后可在此模块维护你单位的人员数据、也可查看对应的人员档案及人员设置~",
+              "维护好组织权限后可在此模块维护您单位的人员数据、也可查看对应的人员档案及人员设置~",
             onNextClick: async () => {
               driverObj.moveNext();
               //   showLeader.value = false;
@@ -653,7 +653,7 @@ export default {
           },
         },
         {
-          element: "#创建测评",
+          element: "#心理测评",
           popover: {
             title: "第四步 (4/11)",
             description:
@@ -757,7 +757,29 @@ export default {
         showButtons: ["next", "close"], // 是否显示按钮
         showProgress: false, // 是否显示步骤进度
         steps: steps, // 步骤列表
-        allowClose: true, // 是否点击蒙层进行关闭
+        allowClose: false, // 是否点击蒙层进行关闭
+        onPopoverRender: (popover, { config, state }) => {
+          const firstButton = document.createElement("span");
+          firstButton.classList.add("pass-btn");
+          firstButton.innerText = "跳过";
+          firstButton.style.cssText =
+            "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #fff;font-size: 14px;";
+          popover.footerButtons.appendChild(firstButton);
+          firstButton.addEventListener("click", () => {
+            let data = {
+              orgId: getStorage("orgId"),
+              guideFlag: 1,
+            };
+            guideParams(data).then((res) => {
+              if (res.code === 200) {
+                driverObj.destroy();
+                if (this.perfectInfoFlag == "0") {
+                  this.open1 = true;
+                }
+              }
+            });
+          });
+        },
         onDestroyStarted: () => {
           console.log("onDestroyStarted");
           let data = {
