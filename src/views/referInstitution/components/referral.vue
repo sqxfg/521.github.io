@@ -1,12 +1,13 @@
 <template>
 
-	<el-drawer class="custom-drawer-modal" v-model="data.rightDrawer" direction="rtl" :modal="true"
+	<el-drawer    class="custom-drawer-modal el-drawer-pr" v-model="data.rightDrawer"   direction="rtl" :modal="true"
 		@closed="beforeClose" size="25%" @open="beforeOpen">
 		<template #header>
 			<span class="_title">{{'绑定合作单位'}}</span>
 		</template>
-		<el-form :model="form" label-width="auto" style="max-width: 600px">
-			<el-form-item label="单位账号">
+		<div class="el-drawer-line"></div>
+		<el-form   ref="formVal"   class="el-form-height" :model="form" label-width="auto" :rules="data.rules" style="max-width: 600px">
+			<el-form-item label="单位账号" prop="loginName">
 				<div class="logName">
 					<el-input v-model.trim="form.loginName" />
 					<div class="search" @click="search(form.loginName)"><el-icon>
@@ -16,10 +17,11 @@
 
 
 			</el-form-item>
-			<el-form-item label="单位名称">
+			<el-form-item label="单位名称"  prop="name">
 				<el-input v-model="form.name" disabled />
 			</el-form-item>
-			<el-form-item label="合同期限">
+
+			<el-form-item label="合同期限" prop="time">
 				<el-date-picker @change="checkEndDate" v-model="form.time" type="daterange" range-separator="-"
 					value-format="YYYY-MM-DD" start-placeholder="开始时间" end-placeholder="结束时间" size="default" />
 			</el-form-item>
@@ -65,7 +67,9 @@
 		getList: {
 			type: Function,
 		},
+
 	})
+	const formVal = ref()
 	const user = useUserStore()
 	const {
 		proxy
@@ -81,9 +85,20 @@
 		deep: true
 	})
 	const data = reactive({
+		timeRet:false,
 		rightDrawer: false,
 		org: {},
-
+		rules: {
+			loginName: [
+        { required: true, message: "单位账号不能为空", trigger: "blur" },
+      ],
+      name: [
+        { required: true, message: "单位名称不能为空", trigger: "blur" },
+      ],
+      time: [
+        { required: true, message: "合同期限不能为空", trigger: "change" },
+      ],
+    },
 	})
 	let form = reactive({
 
@@ -117,7 +132,8 @@
 
 
 	const search = (name) => {
-		getAllOrgByLoginName(name).then(res => {
+		if(name){
+			getAllOrgByLoginName(name).then(res => {
 			if (res.data) {
 				console.log(res)
 				data.org = res.data
@@ -126,6 +142,8 @@
 				ElMessage.error('输入的账号有误')
 			}
 		})
+		}
+
 
 	}
 	const emit = defineEmits(['childEvent']);
@@ -140,12 +158,11 @@
 	const beforeClose = () => {
 		proxy.parentMethod(false)
 	}
-	const submitForm = async () => {
-		if (form.name) {
-
-
-			if (form.time) {
-				let formData = {
+	const submitForm = async (formEl) => {
+		proxy.$refs[formEl].validate(valid=>{
+//   await formEl.value.validate((valid, fields) => {
+    if (valid) {
+		let formData = {
 					loginName: form.loginName,
 					clientOrgId: data.org.orgId,
 					startTimeCooperation: form.time[0],
@@ -157,21 +174,23 @@
 					if (res.data) {
 						proxy.getList()
 						ElMessage.success('操作成功')
+						cancel()
 					}
 				})
 
-				cancel()
-			} else {
-				ElMessage.error('请输入合同期限')
-			}
-		} else {
-			ElMessage.error('请输入单位账号')
-		}
+    } else {
+      console.log('error submit!', fields)
+    }
+  })
+
+	
+	
+			
 
 	}
 </script>
 
-<style scoped>
+<style  lang="scss" scoped>
 	/* --------添加弹出框--------------- */
 	._personList {
 		width: 100%;
@@ -207,8 +226,9 @@
 	}
 
 	._title {
-		color: #000;
-		font-weight: bolder;
+		color: #333;
+		font-size: 18px;
+		font-weight: 400;
 	}
 
 	.logName {
@@ -221,5 +241,30 @@
 		font-size: 20px;
 		cursor: pointer;
 		color: #D7D7D7;
+	}
+	.line{
+    width: 98%;
+    height:15px;
+    margin: 0 auto;
+    border-top: 1px solid #E1E3E6;
+  }
+  ._btns {
+		position: absolute;
+		right: 5%;
+		bottom: 2%;
+		text-align: right;
+		.cancel{
+			color: #333;
+			background: #fff !important;
+			border: 1px solid #C0C5CB !important;
+		}
+button{
+	width: 80px;
+	height: 38px;
+
+}
+	}
+	.el-form-height{
+		padding-right: 1.2vw;
 	}
 </style>
