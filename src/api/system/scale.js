@@ -132,6 +132,14 @@ export function getLabelList(query) {
         params: query
     })
 }
+// 查询全部标签
+export function getLabelListAll(query) {
+    return request({
+        url: '/system/label/list',
+        method: 'get',
+        params: query
+    })
+}
 // 查询分页
 export function getScaleList(query) {
     return request({

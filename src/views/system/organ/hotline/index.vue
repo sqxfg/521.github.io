@@ -126,6 +126,20 @@ import { getData } from "@/api/dictionaryTable";
 import { setStorage, getStorage } from "@/utils/auth";
 export default {
   data() {
+    /* 手机号码格式校验 */
+    const chekcPhone = (rule, value, callback) => {
+      if (!value) {
+        return callback(new Error("手机号不能为空"));
+      } else {
+        let reg = /^(400|400\d{3}|400\d{3}\d{4})$/;
+        let regs = /^1[3|4|5|6|7|8|9][0-9]\d{8}$/;
+        if (reg.test(value) || regs.test(value)) {
+          callback();
+        } else {
+          callback(new Error("请输入正确的手机号或者400热线"));
+        }
+      }
+    };
     return {
       adminStatus: "",
       answeringMode: "",
@@ -137,7 +151,7 @@ export default {
         phone: [
           { required: true, message: "热线电话不能为空", trigger: "blur" },
           {
-            pattern: /^1[34578]\d{9}$/,
+            validator: chekcPhone,
             message: "请输入正确的手机号",
             trigger: "blur",
           },
@@ -190,7 +204,8 @@ export default {
     },
     getcallerList() {
       const orgId = getStorage("orgId");
-      getMentalHotlineContactList(orgId).then((response) => {
+      let data = { orgId: orgId };
+      getMentalHotlineContactList(data).then((response) => {
         this.virtualCallerList = response.data;
       });
     },

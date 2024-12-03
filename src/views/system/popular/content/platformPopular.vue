@@ -31,9 +31,9 @@
         <el-select v-model="queryParams.labelId" placeholder="请选择标签">
           <el-option
             v-for="item in labelList"
-            :key="item.labelId"
+            :key="item.id"
             :label="item.name"
-            :value="item.labelId"
+            :value="item.id"
           />
         </el-select>
       </el-form-item>
@@ -337,9 +337,9 @@
           >
             <el-option
               v-for="item in labelList"
-              :key="item.labelId"
+              :key="item.id"
               :label="item.name"
-              :value="item.labelId"
+              :value="item.id"
             />
           </el-select>
         </el-form-item>
@@ -512,7 +512,7 @@
 </template>
 
 <script setup>
-import { getLabelList } from "@/api/system/scale";
+import { getLabelList, getLabelListAll } from "@/api/system/scale";
 import { getStorage } from "@/utils/auth";
 import {
   getPopularList,
@@ -1137,12 +1137,9 @@ const getLabelLists = () => {
     orgId: getStorage("orgId"),
     labelType: "1",
   };
-  getLabelList(data).then((res) => {
+  getLabelListAll(data).then((res) => {
     labelList.value = res.rows;
   });
-  // popularSelectLabelList(orgId).then(res => {
-  // 	labelList.value = res.data;
-  // })
 };
 getList();
 getLabelLists();

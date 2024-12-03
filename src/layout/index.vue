@@ -105,32 +105,19 @@ function setLayout() {
   settingRef.value.openSetting();
 }
 function setDirver() {
-  // 引导开启
-  showTips();
+  if (sidebar.value.opened) {
+    useAppStore().closeSideBar({
+      withoutAnimation: false,
+    });
+    showTips();
+  } else {
+    showTips();
+  }
 }
-onMounted(async () => {
-  //   useUserStore()
-  //     .getInfo()
-  //     .then((res) => {
-  //       let guideFlag = res.user.org.guideFlag;
-  //       let roleId = res.user.roleId;
-  //       if (
-  //         guideFlag == 0 &&
-  //         (roleId == "118" ||
-  //           roleId == "102" ||
-  //           roleId == "5e3b8094ce7b46239891828f34049a72" ||
-  //           roleId == "b4576ce601564116bf91d67a0c6fe775")
-  //       ) {
-  //         // showTips();
-  //       } else {
-  //         // showTips();
-  //       }
-  //     });
-});
 function showTips() {
   const steps = [
     {
-      element: ".hamburger-container", // 提示框出现的位置
+      element: "#hamburger-text", // 提示框出现的位置
       popover: {
         title: "第一步 (1/11)",
         description: "点击导航可快速查找系统中所有的菜单。快来操作一下吧~",
@@ -165,7 +152,7 @@ function showTips() {
         title: "第三步 (3/11)",
         side: "right",
         description:
-          "维护好组织权限后可在此模块维护你单位的人员数据、也可查看对应的人员档案及人员设置~",
+          "维护好组织权限后可在此模块维护您单位的人员数据、也可查看对应的人员档案及人员设置~",
         onNextClick: async () => {
           driverObj.moveNext();
           //   showLeader.value = false;
@@ -174,7 +161,7 @@ function showTips() {
       },
     },
     {
-      element: "#创建测评",
+      element: "#心理测评",
       popover: {
         title: "第四步 (4/11)",
         description:
@@ -278,7 +265,26 @@ function showTips() {
     showButtons: ["next", "close"], // 是否显示按钮
     showProgress: false, // 是否显示步骤进度
     steps: steps, // 步骤列表
-    allowClose: true, // 是否点击蒙层进行关闭
+    allowClose: false, // 是否点击蒙层进行关闭
+    onPopoverRender: (popover, { config, state }) => {
+      const firstButton = document.createElement("span");
+      firstButton.classList.add("pass-btn");
+      firstButton.innerText = "跳过";
+      firstButton.style.cssText =
+        "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #fff;font-size: 14px;";
+      popover.footerButtons.appendChild(firstButton);
+      firstButton.addEventListener("click", () => {
+        let data = {
+          orgId: getStorage("orgId"),
+          guideFlag: 1,
+        };
+        guideParams(data).then((res) => {
+          if (res.code === 200) {
+            driverObj.destroy();
+          }
+        });
+      });
+    },
     onDestroyStarted: () => {
       console.log("onDestroyStarted");
       let data = {

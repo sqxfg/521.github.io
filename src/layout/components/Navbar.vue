@@ -1,32 +1,37 @@
 <template>
   <div class="navbar" :style="{ backgroundColor: sideTheme.sliderBg }">
     <div class="left-menu">
-      <div class="orgModel" v-if="!adminStatus" :id="'orgModel'">
-        <el-dropdown @command="handleCommandOrg" trigger="click">
-          <span :style="{ color: sideTheme.bgColor }" style="font-size: 16px">
-            {{ orgName }}
-          </span>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <!-- <router-link to="/orginfo/orginfo"> -->
-              <el-dropdown-item command="a">单位信息</el-dropdown-item>
-              <!-- </router-link> -->
-              <!-- <app-link to="/user/profile"> -->
-              <el-dropdown-item command="b">切换账号</el-dropdown-item>
-              <!-- </app-link> -->
-              <!-- <app-link to="/user/profile"> -->
-              <el-dropdown-item command="b">切换角色</el-dropdown-item>
-              <!-- </app-link> -->
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
-      </div>
       <hamburger
         id="hamburger-container"
         :is-active="appStore.sidebar.opened"
         class="hamburger-container"
         @toggleClick="toggleSideBar"
       />
+      <div class="orgModel" v-if="!adminStatus" :id="'orgModel'">
+        <span
+          @click="toNav"
+          :style="{ color: sideTheme.bgColor }"
+          style="font-size: 16px; cursor: pointer"
+        >
+          {{ orgName }}
+        </span>
+        <!-- <el-dropdown @command="handleCommandOrg" trigger="click">
+          <span :style="{ color: sideTheme.bgColor }" style="font-size: 16px">
+            {{ orgName }}
+          </span>
+          <template #dropdown>
+            <el-dropdown-menu>
+        
+              <el-dropdown-item command="a">单位信息</el-dropdown-item>
+          
+              <el-dropdown-item command="b">切换账号</el-dropdown-item>
+           
+              <el-dropdown-item command="b">切换角色</el-dropdown-item>
+          
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown> -->
+      </div>
       <!-- <breadcrumb
         id="breadcrumb-container"
         class="breadcrumb-container"
@@ -113,8 +118,6 @@
         </el-dropdown>
       </div>
     </div>
-
-   
   </div>
 </template>
 
@@ -205,21 +208,18 @@ const sideTheme = computed(() => {
   return sliderObj;
 });
 onMounted(() => {
- 
-      let roleId = getStorage("roleId");
-      if (
-        roleId == "118" ||
-        roleId == "102" ||
-        roleId == "5e3b8094ce7b46239891828f34049a72" ||
-        roleId == "b4576ce601564116bf91d67a0c6fe775"
-      ) {
-        open1.value = true;
-      } else {
-        open1.value = false;
-      }
+  let roleId = getStorage("roleId");
+  if (
+    roleId == "118" ||
+    roleId == "102" ||
+    roleId == "5e3b8094ce7b46239891828f34049a72" ||
+    roleId == "b4576ce601564116bf91d67a0c6fe775"
+  ) {
+    open1.value = true;
+  } else {
+    open1.value = false;
+  }
 });
-
-
 
 function chatClick() {
   console.log(proxy.$modal);
@@ -240,7 +240,14 @@ function handleCommandOrg(command) {
       break;
   }
 }
-
+function toNav() {
+  if (sidebarSo.value.opened) {
+    toggleSideBar();
+  }
+  proxy.$router.push({
+    path: "/orginfo/orginfo",
+  });
+}
 function junporg() {
   const roleData = {
     orgId: getStorage("orgId"),
@@ -382,15 +389,15 @@ const isSameDay = (currentDate) => {
   justify-content: space-between;
 
   .hamburger-container {
-    line-height: 46px;
-    height: 100%;
+    // line-height: 46px;
+    // height: 100%;
     float: left;
     cursor: pointer;
     transition: background 0.3s;
     -webkit-tap-highlight-color: transparent;
 
     &:hover {
-      background: rgba(0, 0, 0, 0.025);
+      //   background: rgba(0, 0, 0, 0.025);
     }
   }
 

@@ -251,13 +251,13 @@
             自定义前缀+自定义账号：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时会在您填写的账号前自动添加该前缀字符
           </div>
           <div style="margin: 20px 0">
-            自定义前缀+序列：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时系统会自动为您进行序列编码，你无需填写账号
+            自定义前缀+序列：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时系统会自动为您进行序列编码，您无需填写账号
           </div>
           <div style="margin: 20px 0">
-            自定义前缀+序列：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时系统会自动为您编写当前日期+序列编码为您生成账号
+            自定义前缀+年月日+序列：此方式需在配置界面配置好前缀字符，后期在添加或导入人员时系统会自动为您编写当前日期+序列编码为您生成账号
           </div>
-          <div>
-            手机号：此方式需在添加或导入人员时完善手机号作为人员登录账号
+          <div style="margin: 20px 0">
+            手机号/身份证号：此方式需在添加或导入人员时完善手机号/身份证号作为人员登录账号
           </div>
         </div>
       </div>
@@ -279,10 +279,10 @@
       append-to-body
     >
       <div style="text-align: left; margin: 30px 20px; font-size: 20px">
-        系统监测到您的单位已开通专线通话功能，是否需要前往设置您的通话配置？
+        系统监测到您的单位已开通专线通话功能，是否需要前往设置您的通话配置?
       </div>
       <div style="text-align: left; margin: 20px">
-        1/在通话管理-通话设备中点击配置即可配置您公司的心理专线
+        1/在单位信息-心理热线中进行配置；配置完成后即可正常使用通话功能
       </div>
       <div style="text-align: left; margin: 20px">
         2/心理专线号码最多可添加3个
@@ -644,7 +644,7 @@ export default {
             title: "第三步 (3/11)",
             side: "right",
             description:
-              "维护好组织权限后可在此模块维护你单位的人员数据、也可查看对应的人员档案及人员设置~",
+              "维护好组织权限后可在此模块维护您单位的人员数据、也可查看对应的人员档案及人员设置~",
             onNextClick: async () => {
               driverObj.moveNext();
               //   showLeader.value = false;
@@ -653,7 +653,7 @@ export default {
           },
         },
         {
-          element: "#创建测评",
+          element: "#心理测评",
           popover: {
             title: "第四步 (4/11)",
             description:
@@ -757,7 +757,29 @@ export default {
         showButtons: ["next", "close"], // 是否显示按钮
         showProgress: false, // 是否显示步骤进度
         steps: steps, // 步骤列表
-        allowClose: true, // 是否点击蒙层进行关闭
+        allowClose: false, // 是否点击蒙层进行关闭
+        onPopoverRender: (popover, { config, state }) => {
+          const firstButton = document.createElement("span");
+          firstButton.classList.add("pass-btn");
+          firstButton.innerText = "跳过";
+          firstButton.style.cssText =
+            "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #fff;font-size: 14px;";
+          popover.footerButtons.appendChild(firstButton);
+          firstButton.addEventListener("click", () => {
+            let data = {
+              orgId: getStorage("orgId"),
+              guideFlag: 1,
+            };
+            guideParams(data).then((res) => {
+              if (res.code === 200) {
+                driverObj.destroy();
+                if (this.perfectInfoFlag == "0") {
+                  this.open1 = true;
+                }
+              }
+            });
+          });
+        },
         onDestroyStarted: () => {
           console.log("onDestroyStarted");
           let data = {

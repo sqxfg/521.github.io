@@ -75,12 +75,12 @@
         />
       </div>
     </div>
-    <UniversalTitle :Title="'小程序常用功能设置'"></UniversalTitle>
+    <!-- <UniversalTitle :Title="'小程序常用功能设置'"></UniversalTitle>
     <div class="everyView">
       <div class="label">联系我们 :</div>
       <div v-if="showPhone">{{ linkMan }} {{ linkMobile }}</div>
       <el-button type="primary" link @click="setUp">设置</el-button>
-    </div>
+    </div> -->
     <div v-if="showSet">
       <el-form
         label-width="100px"

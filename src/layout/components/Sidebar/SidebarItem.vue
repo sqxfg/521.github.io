@@ -18,6 +18,11 @@
         >
           <!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> resolvePath(onlyOneChild.path, onlyOneChild.query)-->
           <template #title>
+            <!-- <span
+              v-if="!onlyOneChild.meta.isClass"
+              class="circlebox d111"
+            ></span> -->
+
             <span
               class="menu-title d111"
               :title="hasTitle(onlyOneChild.meta.title)"
@@ -84,6 +89,12 @@ function hasOneShowingChild(children = [], parent) {
     } else {
       // Temp set(will be used if only has one showing child)
       onlyOneChild.value = item;
+      //   if (onlyOneChild.value && onlyOneChild.value.alwaysShow) {
+      //     for (let i = 0; i < onlyOneChild.value.children.length; i++) {
+      //       onlyOneChild.value.children[i].meta.isClass = true;
+      //     }
+      //   }
+
       return true;
     }
   });
@@ -99,7 +110,6 @@ function hasOneShowingChild(children = [], parent) {
 
     return true;
   }
-  console.log("onlyOneChild", onlyOneChild.value);
   return false;
 }
 function resolvePath(routePath, routeQuery) {
@@ -144,4 +154,17 @@ function hasTitle(title) {
 .ddd .el-menu-item {
   padding: 15px !important;
 }
+/* .circlebox {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  position: absolute;
+  left: 10px;
+  top: calc(50% - 4px);
+  border: 2px solid #333;
+}
+.ddd .is-active .circlebox {
+  background-color: #3794fe;
+  border: 1px solid #3794fe;
+} */
 </style>

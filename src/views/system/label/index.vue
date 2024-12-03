@@ -87,7 +87,7 @@
             @click="handleDelete(scope.row)"
             >删除</el-button
           >
-          <el-button
+          <!-- <el-button
             link
             type="primary"
             size="small"
@@ -104,7 +104,7 @@
             v-hasPermi="['system:label:remove']"
             @click="handleDelete(scope.row)"
             >删除</el-button
-          >
+          > -->
           <!-- <el-button
             link
             type="primary"
@@ -243,13 +243,14 @@ function getList() {
   queryParams.value.orgId = getStorage("orgId");
   getScaleList(queryParams.value).then((res) => {
     labelList.value = res.rows;
+    console.log(labelList.value, "labelList.value");
     total.value = res.total;
     setTimeout(() => {
       loading.value = false;
     }, 800);
   });
 }
-
+function handleSelectionChange(val) {}
 function resetQuery() {
   queryParams.value.pageNum = 1;
   proxy.resetForm("queryForm");

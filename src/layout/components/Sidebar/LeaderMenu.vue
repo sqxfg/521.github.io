@@ -42,12 +42,12 @@
         :class="{ 'has-logo': showLogo }"
         style="background-color: #fff"
         class="leader-menu"
-        v-if="sidebarRouters.length > 0"
+        v-if="basicsRouters.length > 0"
       >
         <el-scrollbar :class="sideTheme.class" wrap-class="scrollbar-wrapper">
           <div class="leader-menu-box">
             <template
-              v-for="(route, index) in sidebarRouters"
+              v-for="(route, index) in basicsRouters"
               :key="route.path + index"
             >
               <template v-if="!route.hidden">
@@ -210,6 +210,7 @@ sidebarRouters.value.forEach((item) => {
     extendRouters.value.push(item);
   }
 });
+console.log(extendRouters.value, basicsRouters.value);
 const showLogo = computed(() => settingsStore.sidebarLogo);
 const sidebarSo = computed(() => appStore.sidebar);
 const emit = defineEmits();
