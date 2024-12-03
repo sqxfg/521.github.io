@@ -12,8 +12,10 @@
     <template #header>
       <span class="_title">{{ headerTitle }}</span>
     </template>
+    <div class="el-drawer-line" style="margin-top: 20px"></div>
     <el-form
       label-position="left"
+      style="margin-top: 20px"
       v-if="type == '3'"
       label-width="100px"
       class="el-form-height"
@@ -49,6 +51,7 @@
         </el-form-item>
       </div>
     </el-form>
+
     <el-form
       v-else
       label-width="155px"
@@ -74,7 +77,7 @@
           ref="cascader"
         ></el-cascader>
       </el-form-item>
-      <div class="text-right">
+      <div class="text-right" style="margin-right: 30px">
         目前仅支持单个组织批量添加；若在多组织下批量添加可尝试多次添加或者导入添加
       </div>
       <el-form-item v-if="type != 4" prop="strName" label="组织名称 : ">
@@ -136,6 +139,7 @@
       <el-form-item v-if="type == 4" prop="strName">
         <el-input
           type="textarea"
+          style="margin: 0"
           :rows="6"
           v-model="formVal.strName"
           placeholder="输入您要添加的组织,用【Enter】键换行隔开"
@@ -174,7 +178,13 @@
       <el-button icon="Plus" v-if="isAdd" @click="addElement" class=" "
         >添加</el-button
       >
-
+      <el-button
+        type="primary"
+        v-if="isAdd"
+        @click="cancel('formVal')"
+        class=" "
+        >完成</el-button
+      >
       <!-- <el-button type="primary" @click="cancel('formVal')" class="cancel"
         >取消</el-button
       > -->
@@ -254,7 +264,7 @@ export default {
         strName: [
           {
             required: true,
-            validator: validateOrgName,
+            message: "请输入组织名称",
             trigger: "blur",
           },
         ],
@@ -404,16 +414,18 @@ export default {
           } else if (this.type == "4") {
             // let strNames = this.formVal.strName.split("\n");
             this.formVal.level = parseInt(parseInt(this.formVal.level) + 1);
-            addStructureBatch(this.formVal).then((res) => {
-              if (res.code == "200") {
-                this.$message({
-                  message: "批量添加成功",
-                  type: "success",
-                });
-                this.$parent.rightDrawer = false;
-                this.$parent.getList();
-              }
-            });
+            addStructureBatch(this.formVal)
+              .then((res) => {
+                if (res.code == "200") {
+                  this.$message({
+                    message: "批量添加成功",
+                    type: "success",
+                  });
+                  this.$parent.rightDrawer = false;
+                  this.$parent.getList();
+                }
+              })
+              .catch((err) => {});
           } else if (this.type == "1") {
             editStructure(this.formVal).then((res) => {
               if (res.code == "200") {

@@ -1,6 +1,12 @@
 <template>
   <div class="navbar" :style="{ backgroundColor: sideTheme.sliderBg }">
     <div class="left-menu">
+      <hamburger
+        id="hamburger-container"
+        :is-active="appStore.sidebar.opened"
+        class="hamburger-container"
+        @toggleClick="toggleSideBar"
+      />
       <div class="orgModel" v-if="!adminStatus" :id="'orgModel'">
         <span
           @click="toNav"
@@ -26,12 +32,6 @@
           </template>
         </el-dropdown> -->
       </div>
-      <hamburger
-        id="hamburger-container"
-        :is-active="appStore.sidebar.opened"
-        class="hamburger-container"
-        @toggleClick="toggleSideBar"
-      />
       <!-- <breadcrumb
         id="breadcrumb-container"
         class="breadcrumb-container"
@@ -241,6 +241,9 @@ function handleCommandOrg(command) {
   }
 }
 function toNav() {
+  if (sidebarSo.value.opened) {
+    toggleSideBar();
+  }
   proxy.$router.push({
     path: "/orginfo/orginfo",
   });
@@ -386,15 +389,15 @@ const isSameDay = (currentDate) => {
   justify-content: space-between;
 
   .hamburger-container {
-    line-height: 46px;
-    height: 100%;
+    // line-height: 46px;
+    // height: 100%;
     float: left;
     cursor: pointer;
     transition: background 0.3s;
     -webkit-tap-highlight-color: transparent;
 
     &:hover {
-      background: rgba(0, 0, 0, 0.025);
+      //   background: rgba(0, 0, 0, 0.025);
     }
   }
 

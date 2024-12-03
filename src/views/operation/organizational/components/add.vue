@@ -71,8 +71,8 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item prop="areaRegion" label="单位地址 : ">
-          <!-- <el-form-item label="单位地址 : "> -->
+        <!-- <el-form-item prop="areaRegion" label="单位地址 : "> -->
+        <el-form-item label="单位地址 : ">
           <el-cascader
             placeholder="请选择单位地址"
             v-model="formVal.AreaCode"

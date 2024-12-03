@@ -67,11 +67,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item
-        prop="namePrefix"
-        label="人员账号前缀 : "
-        v-if="showRuleInput"
-      >
+      <el-form-item label="人员账号前缀 : " v-if="showRuleInput">
         <el-input
           class="el-drawer-input-width"
           v-model="formVal.namePrefix"
@@ -113,7 +109,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item prop="stage" label="教育阶段 : " v-if="orgNatureVal">
+      <el-form-item label="教育阶段 : " v-if="orgNatureVal">
         <el-select
           class="m-2 el-drawer-input-width"
           placeholder="请选择教育阶段"
@@ -129,7 +125,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item prop="educational" label="教育学制 : " v-if="stageVal">
+      <el-form-item label="教育学制 : " v-if="stageVal">
         <el-select
           class="m-2 el-drawer-input-width"
           placeholder="请选择教育学制"
@@ -151,7 +147,7 @@
           placeholder="请输入单位名称"
         />
       </el-form-item>
-      <el-form-item prop="AreaCode" label="单位地址 : ">
+      <el-form-item label="单位地址 : ">
         <el-cascader
           class="m-2 el-drawer-input-width"
           placeholder="请选择单位地址"
