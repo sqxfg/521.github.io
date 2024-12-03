@@ -132,7 +132,7 @@ export default {
       dataJson:""
     }
   },
-  props: ["rightDrawer", "type", "tab", "row", "tableCheckedVal"],
+    props: ["rightDrawer", "type", "tab", "row", "tableCheckedVal"],
   methods: {
     openPersonList() {
       this.showPerson = !this.showPerson
@@ -175,7 +175,7 @@ export default {
       if(this.tableCheckedVal){
         this.tableCheckedVal.forEach(item=>{
           personList.push(item.split("&")[2]);
-          ids.push(item.split("&")[0] + "&" +  item.split("&")[1])
+          ids.push(item.split("&")[0] + "&" +  item.split("&")[1]+ "&" +  item.split("&")[3])
         })
       }
       this.dataJson=ids
@@ -204,8 +204,9 @@ export default {
             this.formVal.dataJson=this.dataJson
           } else {
             this.formVal.visId = this.row.visId
-            this.formVal.taskId = this.row.templateId
+            this.formVal.taskId = this.row.taskId
             this.formVal.tenantName = this.row.tenantName;
+			this.formVal.templateId=this.row.templateId
           }
           this.formVal.warnType='0'
 
@@ -247,6 +248,7 @@ export default {
   watch: {
     rightDrawer(val) {
       this.isShow = val
+	  console.log(this.isShow)
     },
   },
 

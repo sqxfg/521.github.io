@@ -26,7 +26,7 @@
 		</el-form>
 
 		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
+			<el-button type="primary" @click="cancel('formVal')" class="cancel">取消</el-button>
 			<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
 		</div>
 	</el-drawer>
@@ -116,6 +116,7 @@ const submitForm=(formVal)=>{
 		bottom: 2%;
 		text-align: right;
 		.cancel{
+			color: #666666;
 			background: #fff !important;
 			border: 1px solid #C0C5CB !important;
 		}

@@ -298,7 +298,7 @@ export default {
       this.$router.push({
         path: "interveneRecord",
         query: {
-          taskId: row.templateId,
+          taskId: row.taskId,
           visId: row.visId,
           tenantName: row.tenantName,
           visitorName: row.visName,
@@ -324,7 +324,7 @@ export default {
       this.getList();
     },
     process(type, row) {
-      console.log(row)
+    
       // type 0个体1团体
    
       if (type == "1" && this.tableCheckedVal.length < 1) {
@@ -332,7 +332,7 @@ export default {
         return false;
       }else if(!row){
         console.log(this.selectionList)
-        if(this.selectionList.filter(el=>el.interveneType=='2').length>0){
+        if(type == "1"&&this.selectionList.filter(el=>el.interveneType=='2').length>0){
         this.$message.error("所选数据中包含已解除数据");
         return false;
       }
@@ -344,10 +344,9 @@ export default {
       this.rightDrawer = true;
     },
 
-    // 多选框选中数据
     handleSelectionChange(selection) {
       this.tableCheckedVal = selection.map(
-        (item) => item.templateId + "&" + item.visId + "&" + item.visName
+        (item) => item.taskId + "&" + item.visId + "&" + item.visName+ "&" + item.templateId
       );
       this.selectionList=selection
       this.single = selection.length !== 1;
