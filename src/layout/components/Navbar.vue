@@ -244,6 +244,18 @@ function toNav() {
   if (sidebarSo.value.opened) {
     toggleSideBar();
   }
+  const roleData = {
+    orgId: getStorage("orgId"),
+    roleId: getStorage("roleId"),
+    menuId: "e19d72a4a667436f99bcf850ed05714c",
+  };
+  if (getStorage("menuId") == "e19d72a4a667436f99bcf850ed05714c") {
+    proxy.$router.push({
+      path: "/orginfo/orginfo",
+    });
+    return false;
+  }
+  usePermissionStore().getRoutersParamFun(roleData);
   proxy.$router.push({
     path: "/orginfo/orginfo",
   });
@@ -418,7 +430,7 @@ const isSameDay = (currentDate) => {
   .left-menu {
     display: flex;
     align-items: center;
-    padding-left: 20px;
+    padding-left: 10px;
 
     .orgModel {
       display: flex;

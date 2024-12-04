@@ -298,7 +298,14 @@
     <div class="guide-mask" v-if="isShowGuide">
       <div class="guide-content">
         <img src="@/assets/images/yindao.png" alt="" class="guide-img" />
-        <div class="guide-text" @click="toguide">欢迎使用Daotu云平台</div>
+        <div class="guide-text" @click="toguide">了解生理生态云平台</div>
+      </div>
+    </div>
+    <!-- 引导结束遮罩层 -->
+    <div class="guide-mask" v-if="isShowEnd">
+      <div class="guide-content">
+        <img src="@/assets/images/Group.png" alt="" class="guide-img" />
+        <div class="guide-text-end" @click="endguide">扬帆起航</div>
       </div>
     </div>
   </div>
@@ -438,6 +445,7 @@ export default {
       adminStatus: "",
       taskList: [],
       isShowGuide: false,
+      isShowEnd: false,
       showRuleInput: false,
       leftNum: "",
       rightNum: "",
@@ -606,6 +614,12 @@ export default {
     }
   },
   methods: {
+    endguide() {
+      this.isShowEnd = false;
+      if (this.perfectInfoFlag == "0") {
+        this.open1 = true;
+      }
+    },
     showTips() {
       const steps = [
         {
@@ -766,6 +780,7 @@ export default {
             "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #fff;font-size: 14px;";
           popover.footerButtons.appendChild(firstButton);
           firstButton.addEventListener("click", () => {
+            this.isShowEnd = true;
             let data = {
               orgId: getStorage("orgId"),
               guideFlag: 1,
@@ -773,15 +788,13 @@ export default {
             guideParams(data).then((res) => {
               if (res.code === 200) {
                 driverObj.destroy();
-                if (this.perfectInfoFlag == "0") {
-                  this.open1 = true;
-                }
               }
             });
           });
         },
         onDestroyStarted: () => {
           console.log("onDestroyStarted");
+          this.isShowEnd = true;
           let data = {
             orgId: getStorage("orgId"),
             guideFlag: 1,
@@ -789,9 +802,6 @@ export default {
           guideParams(data).then((res) => {
             if (res.code === 200) {
               driverObj.destroy();
-              if (this.perfectInfoFlag == "0") {
-                this.open1 = true;
-              }
             }
           });
         },
@@ -1028,7 +1038,18 @@ export default {
       color: #3f99ff;
       background-color: #fff;
       position: absolute;
-      bottom: 20px;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .guide-text-end {
+      cursor: pointer;
+      padding: 8px 30px;
+      border-radius: 5px;
+      color: #fff;
+      background-color: #3f99ff;
+      position: absolute;
+      bottom: 30px;
       left: 50%;
       transform: translateX(-50%);
     }

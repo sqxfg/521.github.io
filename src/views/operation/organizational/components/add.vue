@@ -16,10 +16,11 @@
             placeholder="请输入单位名称"
           />
         </el-form-item>
-        <el-form-item prop="customer_attribution" label="客户归属 : ">
+        <el-form-item prop="customerAttribution" label="客户归属 : ">
           <el-select
+            class="_inputWidth"
             placeholder="请选择客户归属"
-            v-model="formVal.customer_attribution"
+            v-model="formVal.customerAttribution"
           >
             <el-option label="道图心理" value="0" />
             <el-option label="心悦灵" value="1" />
@@ -71,8 +72,8 @@
             />
           </el-select>
         </el-form-item>
-        <!-- <el-form-item prop="areaRegion" label="单位地址 : "> -->
-        <el-form-item label="单位地址 : ">
+        <el-form-item prop="areaRegion" label="单位地址 : ">
+          <!-- <el-form-item label="单位地址 : "> -->
           <el-cascader
             placeholder="请选择单位地址"
             v-model="formVal.AreaCode"
@@ -553,7 +554,7 @@ export default {
             regName: "合同期限",
           },
         ],
-        customer_attribution: [
+        customerAttribution: [
           {
             required: true,
             message: "请选择客户归属",
