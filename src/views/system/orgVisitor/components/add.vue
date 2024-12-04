@@ -36,7 +36,7 @@
 
 			<el-form-item prop="birthday" label="出生日期 : ">
 				<el-date-picker v-model="formVal.birthday" :disabled="isRead" format="YYYY/MM/DD"
-					value-format="YYYY-MM-DD" type="date"  :disabled-date="disabledDate" placeholder="请选择出生日期"
+					value-format="YYYY-MM-DD" type="date" :disabled-date="disabledDate" placeholder="请选择出生日期"
 					class="el-drawer-input-width" />
 			</el-form-item>
 			<el-form-item prop="nation" label="民族 : ">
@@ -125,11 +125,11 @@
 				tableData: [],
 				nationList: "",
 				title: "",
-				
-					disabledDate(time) {
-						return time.getTime() > Date.now();
-					},
-				
+
+				disabledDate(time) {
+					return time.getTime() > Date.now();
+				},
+
 				formVal: {
 					visitorName: "",
 					phonenumber: "",
@@ -249,27 +249,7 @@
 				});
 				this.getRow(this.row);
 
-				this.specification = getStorage("specification");
-				if (this.specification == "2") {
-					this.rules.phonenumber = [{
-						required: true,
-						validator: validateTelNum,
-						trigger: "blur",
-					}, ];
-				} else if (this.specification == "3") {
-					this.rules.identity = [{
-						required: true,
-						validator: validateIdNumber,
-						trigger: "blur",
-					}, ];
-				} else if (this.specification == "4" || this.specification == "5") {
-					this.rules.nickName = [{
-						required: true,
-						validator: validateNickNameOther,
-						trigger: "blur",
-						specificationVal: this.specificationVal,
-					}, ];
-				}
+				
 			},
 			beforeClose() {
 				this.$parent.rightDrawer = false;
@@ -362,7 +342,29 @@
 				this.isShow = val;
 			},
 		},
-
+		mounted() {
+			// this.specification = getStorage("specification");
+			// if (this.specification == "2") {
+			// 	this.rules.phonenumber = [{
+			// 		required: true,
+			// 		validator: validateTelNum,
+			// 		trigger: "blur",
+			// 	}, ];
+			// } else if (this.specification == "3") {
+			// 	this.rules.identity = [{
+			// 		required: true,
+			// 		validator: validateIdNumber,
+			// 		trigger: "blur",
+			// 	}, ];
+			// } else if (this.specification == "4" || this.specification == "5") {
+			// 	this.rules.nickName = [{
+			// 		required: true,
+			// 		validator: validateNickNameOther,
+			// 		trigger: "blur",
+			// 		specificationVal: this.specificationVal,
+			// 	}, ];
+			// }
+		}
 
 	};
 </script>

@@ -86,7 +86,19 @@
         </div>
         <!-- <div :style="{ color: sliderObj.iconColor }">系统指引</div> -->
       </div>
-
+      <div
+        class="dataBigScreen"
+        style="width: 35px; padding: 0"
+        :style="{ backgroundColor: sliderObj.bgIconColor }"
+        @click="noteMsg"
+      >
+        <div class="icon">
+          <el-icon :style="{ color: sliderObj.iconColor }">
+            <Bell />
+          </el-icon>
+        </div>
+      </div>
+      <notMsg :showMsg="showMsg" @msg:show="changeShowMsg"></notMsg>
       <div class="avatar-container" :id="'avatar'">
         <el-dropdown
           @command="handleCommand"
@@ -137,6 +149,7 @@ import useSettingsStore from "@/store/modules/settings";
 import usePermissionStore from "@/store/modules/permission";
 import AppLink from "./Sidebar/Link.vue";
 import variables from "@/assets/styles/variables.module.scss";
+import notMsg from "./notMsg";
 import {
   getToken,
   getStorage,
@@ -161,7 +174,7 @@ let sliderObj = {
 };
 const unreadNum = ref("");
 const param = computed(() => userStore.userDetail.userName);
-
+const showMsg = ref(false);
 const chatVisible = ref(false);
 const orgName = computed(() => {
   if (getStorage("orgName")) {
@@ -222,10 +235,16 @@ onMounted(() => {
 });
 
 function chatClick() {
-  console.log(proxy.$modal);
   chatVisible.value = true;
 }
+// 通知
 
+const changeShowMsg = (val) => {
+  showMsg.value = val;
+};
+const noteMsg = () => {
+  showMsg.value = !showMsg.value;
+};
 function toggleSideBar() {
   appStore.toggleSideBar();
 }
