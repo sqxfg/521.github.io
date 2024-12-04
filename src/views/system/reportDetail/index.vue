@@ -10,8 +10,8 @@
 					<el-tree :data="treeData" class="el_tree" @node-click="clickTree">
 						<template #default="{ node, data }">
 							<span class="treeContent">
-								<el-tooltip  effect="dark" placement="top-start" :content="node.label">
-									<span >{{ node.label }}</span>
+								<el-tooltip effect="dark" placement="top-start" :content="node.label">
+									<span>{{ node.label }}</span>
 								</el-tooltip>
 							</span>
 						</template>
@@ -57,7 +57,7 @@
 					<el-button type="warning" plain >批量转介</el-button>
 				</el-col> -->
 						<el-col :span="1.5">
-							<el-dropdown size="small">
+							<el-dropdown size="small" @command="exportView" ref="dropdown" trigger="click">
 								<el-button type="warning" plain>
 									更多操作<el-icon class="el-icon--right">
 										<arrow-down />
@@ -65,10 +65,10 @@
 								</el-button>
 								<template #dropdown>
 									<el-dropdown-menu>
-										<el-dropdown-item @click="exportView('0')">导出报告</el-dropdown-item>
-										<el-dropdown-item @click="exportView('1')">导出列表</el-dropdown-item>
-										<el-dropdown-item @click="exportView('2')">导出原始数据</el-dropdown-item>
-										<el-dropdown-item @click="exportView('3')">导出选项统计</el-dropdown-item>
+										<el-dropdown-item command="0">导出报告</el-dropdown-item>
+										<el-dropdown-item command="1">导出列表</el-dropdown-item>
+										<el-dropdown-item command="2">导出原始数据</el-dropdown-item>
+										<el-dropdown-item command="3">导出选项统计</el-dropdown-item>
 									</el-dropdown-menu>
 								</template>
 							</el-dropdown>
@@ -270,63 +270,49 @@
 			repairTest,
 		},
 		methods: {
-
+			
 			exportView(e) {
-
+				this.showDialog = true
 				if (e == '1') {
-					let d = new Date();
-					let str = "";
-					str += d.getFullYear() + "-"; //获取当前年份
-					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
-					str += d.getDate() + " ";
-
 					let data = {
 						taskId: this.queryParams.taskId,
 						status: this.queryParams.status
 					}
-
-					this.download(
-						"testtask/testtask/exportTaskTester", {
-							...data
-						}, `任务列表${str}.xlsx`
-					).then(res => {
-						console.log(res, "res");
-					})
+					this.importData = {
+						title: "导出列表",
+						content: `您是否要导出列表数据?`,
+						data: data,
+						url: "testtask/testtask/exportTaskTester",
+						fileName: `任务列表${this.getNowData()}.xlsx`,
+						importType: e
+					}
 				} else
 				if (e == '2') {
-					let d = new Date();
-					let str = "";
-					str += d.getFullYear() + "-"; //获取当前年份
-					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
-					str += d.getDate() + " ";
+
 
 					let data = {
 						taskId: this.queryParams.taskId,
 					}
-
-					this.download(
-						"testtask/testtask/exportRowData", {
-							...data
-						}, `原始数据列表${str}.xlsx`
-					).then(res => {
-						console.log(res, "res");
-					})
+					this.importData = {
+						title: "导出原始数据列表",
+						content: `您是否要导出原始数据列表?`,
+						data: data,
+						url: "testtask/testtask/exportRowData",
+						fileName: `原始数据列表${this.getNowData()}.xlsx`,
+						importType: e
+					}
 				} else if (e == '3') {
-					let d = new Date();
-					let str = "";
-					str += d.getFullYear() + "-"; //获取当前年份
-					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
-					str += d.getDate() + " ";
 					let data = {
 						taskId: this.queryParams.taskId,
 					}
-					this.download(
-						"testtask/testtask/exportTestResult", {
-							...data
-						}, `选项统计列表${str}.xlsx`
-					).then(res => {
-						console.log(res, "res");
-					})
+					this.importData = {
+						title: "导出选项统计列表",
+						content: `您是否要导出选项统计列表?`,
+						data: data,
+						url: "testtask/testtask/exportTestResult",
+						fileName: `选项统计列表${this.getNowData()}.xlsx`,
+						importType: e
+					}
 				} else {
 
 					let reportNum = 0
@@ -338,7 +324,6 @@
 						tenantName: getTenantName(),
 						exportType: "0"
 					}
-					this.showDialog = true
 					this.importData = {
 						title: "导出报告",
 						content: `你已选中${this.tableCheckedVal.length}个人，共计${reportNum}份报告。您是否要导出这些人员数据报告?`,

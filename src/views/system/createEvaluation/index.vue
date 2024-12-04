@@ -53,6 +53,13 @@
 					</el-radio-group>
 
 				</el-form-item>
+				<el-form-item label="测评报告 : " required>
+					<el-radio-group v-model="formVal.reportDisplay">
+						<el-radio-button label="0" >显示</el-radio-button>
+						<el-radio-button label="1">不显示</el-radio-button>
+					</el-radio-group>
+				
+				</el-form-item>
 				<el-form-item prop="contactName" label="负责人 : ">
 					<el-select placeholder="请选择负责人" v-model="formVal.contactName">
 						<el-option :label="item.nickName" :value="item.nickName" v-for="(item,index) of contactNameList"
@@ -149,6 +156,7 @@
 					supplement: 0, //是否开启模板
 					scaleIntroduce:"1",
 					persionType: '1', //区分是测评完善信息还是档案完善
+					reportDisplay:"0"
 				},
 				groupList: [],
 				contactNameList: [], //负责人列表

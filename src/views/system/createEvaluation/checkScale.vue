@@ -34,7 +34,7 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 			<div class="btnBox">
-				<el-button type="primary" @click="cancel">取消</el-button>
+				<el-button  @click="cancel">取消</el-button>
 				<el-button type="primary" @click="submitForm" class="">确定</el-button>
 			</div>
 		</div>
