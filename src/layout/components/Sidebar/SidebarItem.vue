@@ -18,7 +18,7 @@
         >
           <!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> resolvePath(onlyOneChild.path, onlyOneChild.query)-->
           <template #title>
-            <li v-if="!onlyOneChild.isClass" class="circlebox"></li>
+            <!-- <li v-if="!onlyOneChild.isClass" class="circlebox"></li> -->
             <span
               class="menu-title d111"
               :title="hasTitle(onlyOneChild.meta.title)"
@@ -85,11 +85,11 @@ function hasOneShowingChild(children = [], parent) {
     } else {
       // Temp set(will be used if only has one showing child)
       onlyOneChild.value = item;
-      if (onlyOneChild.value && onlyOneChild.value.alwaysShow) {
-        for (let i = 0; i < onlyOneChild.value.children.length; i++) {
-          onlyOneChild.value.children[i].isClass = true;
-        }
-      }
+      //   if (onlyOneChild.value && onlyOneChild.value.alwaysShow) {
+      //     for (let i = 0; i < onlyOneChild.value.children.length; i++) {
+      //       onlyOneChild.value.children[i].isClass = true;
+      //     }
+      //   }
       //   console.log(onlyOneChild.value, "onlyOneChild");
       return true;
     }
