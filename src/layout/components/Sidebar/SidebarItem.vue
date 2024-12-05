@@ -18,11 +18,7 @@
         >
           <!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> resolvePath(onlyOneChild.path, onlyOneChild.query)-->
           <template #title>
-            <!-- <span
-              v-if="!onlyOneChild.meta.isClass"
-              class="circlebox d111"
-            ></span> -->
-
+            <li v-if="!onlyOneChild.isClass" class="circlebox"></li>
             <span
               class="menu-title d111"
               :title="hasTitle(onlyOneChild.meta.title)"
@@ -89,12 +85,12 @@ function hasOneShowingChild(children = [], parent) {
     } else {
       // Temp set(will be used if only has one showing child)
       onlyOneChild.value = item;
-      //   if (onlyOneChild.value && onlyOneChild.value.alwaysShow) {
-      //     for (let i = 0; i < onlyOneChild.value.children.length; i++) {
-      //       onlyOneChild.value.children[i].meta.isClass = true;
-      //     }
-      //   }
-
+      if (onlyOneChild.value && onlyOneChild.value.alwaysShow) {
+        for (let i = 0; i < onlyOneChild.value.children.length; i++) {
+          onlyOneChild.value.children[i].isClass = true;
+        }
+      }
+      //   console.log(onlyOneChild.value, "onlyOneChild");
       return true;
     }
   });
@@ -107,7 +103,6 @@ function hasOneShowingChild(children = [], parent) {
   // Show parent if there are no child router to display
   if (showingChildren.length === 0) {
     onlyOneChild.value = { ...parent, path: "", noShowingChildren: true };
-
     return true;
   }
   return false;
@@ -154,7 +149,7 @@ function hasTitle(title) {
 .ddd .el-menu-item {
   padding: 15px !important;
 }
-/* .circlebox {
+.circlebox {
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -163,7 +158,7 @@ function hasTitle(title) {
   top: calc(50% - 4px);
   border: 2px solid #333;
 }
-.ddd .is-active .circlebox {
+/* .ddd .is-active .circlebox {
   background-color: #3794fe;
   border: 1px solid #3794fe;
 } */

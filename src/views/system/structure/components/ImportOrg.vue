@@ -29,11 +29,11 @@
         </div>
       </div>
       <div v-if="active == 3" class="stepView" style="padding-top: 50px">
-        <div class="active3Style">
+        <div class="active3Style" v-if="tableData.length > 0">
           <div>
             {{ msg }}
           </div>
-          <el-button type="primary" link @click="userDetail()"
+          <el-button type="primary" @click="userDetail()"
             >下载错误数据
           </el-button>
         </div>
@@ -74,6 +74,12 @@
             show-overflow-tooltip
           />
         </el-table>
+        <div v-if="tableData.length == 0" class="nodataStyle">
+          <img src="../../../../assets/images/result-icon.png" alt="" />
+          <div style="margin-top: 20px">
+            {{ msg }}
+          </div>
+        </div>
         <!-- 到了第三步存取错误数据 存取步骤 active的值 如果点了第三步的按钮 那么删除 -->
       </div>
 
@@ -108,6 +114,7 @@
           >导入完成</el-button
         >
         <el-button
+          v-if="tableData.length > 0"
           type="primary"
           @click="delTissueError('2')"
           class="margin_f_100"
@@ -266,6 +273,7 @@ export default {
     },
     /** 文件上传成功处理 */
     handleFileSuccess(response, file, fileList) {
+      console.log(response, "response");
       let data = response.data;
       this.msg = response.msg;
       setStorage("visMsg", this.msg);
@@ -355,7 +363,10 @@ export default {
   margin-bottom: 20px;
   color: #333;
 }
-
+.nodataStyle {
+  text-align: center;
+  margin: 20px 0;
+}
 :deep(.el-scrollbar) {
   height: 500px;
 
