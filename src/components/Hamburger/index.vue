@@ -1,7 +1,7 @@
 <template>
   <div
     class="svg-div"
-    :style="{ backgroundColor: sliderObj.bgIconColor }"
+    :style="{ backgroundColor: sideTheme.bgColor }"
     @click="toggleClick"
   >
     <!-- <svg
@@ -18,11 +18,11 @@
       />
     </svg> -->
     <div class="icon">
-      <el-icon class="icon" :style="{ color: sliderObj.iconColor }">
+      <el-icon class="icon" :style="{ color: sideTheme.sliderBg }">
         <Promotion />
       </el-icon>
     </div>
-    <p class="text" id="hamburger-text" :style="{ color: sideTheme.iconColor }">
+    <p class="text" id="hamburger-text" :style="{ color: sideTheme.sliderBg }">
       导航
     </p>
   </div>
@@ -50,12 +50,12 @@ onMounted(() => {});
 const toggleClick = () => {
   emit("toggleClick");
 };
-let sliderObj = {
+const sliderObj = {
   sliderBg: "",
   textColor: "",
   bgColor: "",
   iconColor: "",
-  bgIconColor: "",
+  bgIconColor: "#fff",
 };
 const sideTheme = computed(() => {
   switch (settingsStore.sideTheme) {
@@ -109,7 +109,7 @@ const sideTheme = computed(() => {
   width: 160px;
   height: 33px;
   margin-right: 20px;
-  background-color: #fff;
+  background: #fff;
   border-radius: 5px;
   display: flex;
   justify-content: center;

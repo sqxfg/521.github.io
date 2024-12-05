@@ -74,6 +74,14 @@ const props = defineProps({
     default: "",
   },
 });
+itemFun();
+function itemFun() {
+  //   if (props.item.children && props.item.component != "Layout") {
+  //     for (let i = 0; i < props.item.children.length; i++) {
+  //       props.item.children[i].isClass = true;
+  //     }
+  //   }
+}
 const onlyOneChild = ref({});
 function hasOneShowingChild(children = [], parent) {
   if (!children) {
@@ -85,12 +93,6 @@ function hasOneShowingChild(children = [], parent) {
     } else {
       // Temp set(will be used if only has one showing child)
       onlyOneChild.value = item;
-      //   if (onlyOneChild.value && onlyOneChild.value.alwaysShow) {
-      //     for (let i = 0; i < onlyOneChild.value.children.length; i++) {
-      //       onlyOneChild.value.children[i].isClass = true;
-      //     }
-      //   }
-      //   console.log(onlyOneChild.value, "onlyOneChild");
       return true;
     }
   });
@@ -149,7 +151,7 @@ function hasTitle(title) {
 .ddd .el-menu-item {
   padding: 15px !important;
 }
-.circlebox {
+/* .circlebox {
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -158,7 +160,7 @@ function hasTitle(title) {
   top: calc(50% - 4px);
   border: 2px solid #333;
 }
-/* .ddd .is-active .circlebox {
+.ddd .is-active .circlebox {
   background-color: #3794fe;
   border: 1px solid #3794fe;
 } */

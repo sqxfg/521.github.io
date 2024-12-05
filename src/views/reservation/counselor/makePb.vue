@@ -63,6 +63,16 @@
             ></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="seeModel">查看时间模版</el-button>
+        </el-form-item>
+        <el-form-item label="咨询地点：" prop="appointmentLocation">
+          <el-input
+            placeholder="请输入咨询地点"
+            v-model="data.appointmentLocation"
+            style="width: 235px !important"
+          />
+        </el-form-item>
 
         <span class="labelSpan">时间模板可在【预约时间模板】中进行添加</span>
 
@@ -135,14 +145,7 @@
         <el-form-item label="附加配置：">
           <el-switch v-model="data.show"></el-switch>
         </el-form-item>
-        <el-form-item
-          v-if="data.show"
-          style="margin-left: 7vw"
-          label="咨询地点："
-          prop="appointmentLocation"
-        >
-          <el-input v-model="data.appointmentLocation" />
-        </el-form-item>
+
         <el-form-item
           v-if="data.show"
           style="margin-left: 7vw"
@@ -303,6 +306,7 @@ onMounted(() => {
 const roleList = ref({});
 const checkEvaluation = (e) => {
   modelScenario.value = e.target._value;
+  temList.value = [];
   getModelList("0", modelScenario.value).then((res) => {
     res.forEach((item) => {
       let arr = {};
@@ -320,11 +324,18 @@ const selectUser = (e) => {
     roleList.value = res.data;
   });
 };
-
+const seeModel = () => {
+  let modelId = data.value.modelId;
+  if (modelId) {
+    formModel(modelId);
+  } else {
+    proxy.$message.error("请先选择时间模版");
+  }
+};
 // 选择模版
 const selectModel = () => {
-  let modelId = data.value.modelId;
-  formModel(modelId);
+  //   let modelId = data.value.modelId;
+  //   formModel(modelId);
 };
 
 watch(
@@ -354,7 +365,7 @@ const getAllList = () => {
   getCounselorList().then((res) => {
     res.forEach((item) => {
       peopleList.value.push({
-        label: item.nickName,
+        label: item.nickName + " (" + item.userName + ")",
         value: item.userId,
       });
     });
@@ -368,15 +379,15 @@ const getModels = () => {
   } else {
     e = "0";
   }
-  getModelList("0", e).then((res) => {
-    res.forEach((item) => {
-      let arr = {};
-      arr.value = item.id;
-      arr.label = item.modelName;
-      temList.value.push(arr);
-    });
-    modelData.value = res;
-  });
+  //   getModelList("0", e).then((res) => {
+  //     res.forEach((item) => {
+  //       let arr = {};
+  //       arr.value = item.id;
+  //       arr.label = item.modelName;
+  //       temList.value.push(arr);
+  //     });
+  //     modelData.value = res;
+  //   });
 };
 
 // 格式化模版 用于渲染
