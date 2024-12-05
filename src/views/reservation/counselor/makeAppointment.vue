@@ -139,7 +139,7 @@ import {
   appointments,
   getOrgVisitor,
 } from "@/api/reservation/counselor.js";
-import { getLabelList } from "@/api/system/scale";
+import { getLabelList, getLabelListAll } from "@/api/system/scale";
 import { validateInputRegular, validateMultipleRegular } from "@/utils/reg.js";
 import { setStorage, getStorage } from "@/utils/auth";
 const { proxy } = getCurrentInstance();
@@ -254,7 +254,7 @@ const getDictList = () => {
     orgId: getStorage("orgId"),
     labelType: "3",
   };
-  getLabelList(data).then((res) => {
+  getLabelListAll(data).then((res) => {
     dataList.value = res.rows;
   });
   //   getDictDataList(dictType.value).then((res) => {

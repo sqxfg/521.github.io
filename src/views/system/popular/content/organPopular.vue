@@ -467,7 +467,7 @@
 </template>
 
 <script setup>
-import { getLabelList } from "@/api/system/scale";
+import { getLabelList ,getLabelListAll} from "@/api/system/scale";
 import { getStorage, getToken } from "@/utils/auth";
 import {
   getPopularList,
@@ -1045,8 +1045,7 @@ const getLabelLists = () => {
     orgId: getStorage("orgId"),
     labelType: "1",
   };
-  getLabelList(data).then((res) => {
-    console.log(res, "resss123124134");
+  getLabelListAll(data).then((res) => {
     labelList.value = res.rows;
   });
 };

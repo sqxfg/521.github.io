@@ -211,7 +211,7 @@
 </template>
 
 <script setup>
-import { getLabelList } from "@/api/system/scale";
+import { getLabelList, getLabelListAll } from "@/api/system/scale";
 import {
   getPopularList,
   addPopularContent,
@@ -480,7 +480,7 @@ const getLabelLists = () => {
     orgId: getStorage("orgId"),
     labelType: "1",
   };
-  getLabelList(data).then((res) => {
+  getLabelListAll(data).then((res) => {
     labelList.value = res.rows;
   });
   // popularSelectLabelList(orgId).then(res => {

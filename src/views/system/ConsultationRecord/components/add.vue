@@ -131,7 +131,7 @@ import {
 } from "@/utils/reg.js";
 import { addConsultRecord } from "@/api/system/psychologicalWork";
 
-import { getLabelList } from "@/api/system/scale";
+import { getLabelList, getLabelListAll } from "@/api/system/scale";
 import { getTenantName, getToken, getStorage } from "@/utils/auth";
 import { getOrgVisitor } from "@/api/system/orgVisitor";
 export default {
@@ -245,7 +245,7 @@ export default {
         labelType: "2",
         orgId: getStorage("orgId"),
       };
-      getLabelList(data).then((res) => {
+      getLabelListAll(data).then((res) => {
         this.labelList = res.rows;
         this.getList();
       });
