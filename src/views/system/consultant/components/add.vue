@@ -3,14 +3,18 @@
     modal-class="custom-drawer-modal"
     v-model="isShow"
     direction="rtl"
+    class="el-drawer-pr" size="25%"
     :modal="true"
     @closed="beforeClose"
-    @open="openDrawer"
+		@open="beforeOpen"
+    
   >
-    <template #header>
-      <span class="_title">{{ !type ? "添加咨询师" : "编辑咨询师" }}</span>
-    </template>
-    <el-form label-width="180px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+
+		<template #header>
+      <div class="_title">{{ !type ? "添加咨询师" : "编辑咨询师" }}</div>
+		</template>
+		<div class="el-drawer-line"></div>
+    <el-form label-width="120px"    style="max-width: 600px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
       <el-form-item prop="userName" label="咨询师账号 : ">
         <el-input
           class="_input"
@@ -128,21 +132,21 @@ export default {
     };
   },
   props: ["rightDrawer", "type", "row", "sexList", "cooperativeUnitList"],
-  methods: {
-    getValue(val) {
-
-  let list=this.cooperativeUnitList.filter(el=>el.bindingStatus==1)
+  methods: {   
+     getValue(val) {
+    
+if(this.oldServiceOrgIds.length>this.formVal.serviceOrgIds.length){return}
+        let list=this.cooperativeUnitList.filter(el=>el.bindingStatus==1)
   list.forEach(el => {
     if(val.length&&el.clientOrgId==val[val.length-1]){
+      console.log(el)
       this.$message.error(el.clientOrgName+'已绑定咨询师，请先解绑再绑定')
       this.formVal.serviceOrgIds.pop();
   
-      return
+    
     }
   });
-     
-      
-    },
+},    
     beforeClose() {
       this.$parent.rightDrawer = false;
       this.$refs.formVal.resetFields();
@@ -221,7 +225,7 @@ export default {
 };
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 /* --------添加弹出框--------------- */
 :deep(.el-input--suffix) {
   height: 100% !important;
@@ -238,7 +242,7 @@ export default {
 }
 
 ._input {
-  width: 250px;
+  width: 93%;
 }
 
 .el-form-item {
@@ -246,27 +250,46 @@ export default {
   align-items: center;
 }
 
-._textarea {
-  width: 250px;
-}
 
-::v-deep .el-tree__empty-text {
-  width: 100px;
-  margin-left: 50px;
-  text-align: center;
-  display: inline-block;
-}
 
-:deep(.el-form-item__label) {
+
+:deep(.el-select){
+  width: 100%;
+}
+:deep(.el-input__wrapper) {
   /* width: 162px !important; */
+  width: 93% !important;
 }
 
 ._title {
-  color: #000;
-  font-weight: bolder;
+  color: #333;
+		font-weight: 400;
+		font-size: 18px;
 }
 
 :deep(.el-tooltip__trigger) {
-  width: 250px !important;
+  width: 93% !important;
 }
+.line{
+    width: 98%;
+    height:15px;
+    margin: 0 auto;
+    border-top: 1px solid #E1E3E6;
+  }
+  ._btns {
+		position: absolute;
+		right: 5%;
+		bottom: 2%;
+		text-align: right;
+		.cancel{
+			background: #fff !important;
+			border: 1px solid #C0C5CB !important;
+		}
+button{
+	width: 80px;
+	height: 38px;
+
+}
+	}
 </style>
+

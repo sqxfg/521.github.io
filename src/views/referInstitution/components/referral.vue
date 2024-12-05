@@ -34,7 +34,7 @@
 		</el-form>
 
 		<div class="_btns">
-			<el-button type="primary" @click="cancel('formVal')" class=" cancel">取消</el-button>
+			<el-button type="primary" @click="cancel('formVal')" class="cancel">取消</el-button>
 			<el-button type="primary" @click="submitForm('formVal')">保存</el-button>
 		</div>
 	</el-drawer>
@@ -157,6 +157,7 @@
 	}
 	const beforeClose = () => {
 		proxy.parentMethod(false)
+		cancel()
 	}
 	const submitForm = async (formEl) => {
 		proxy.$refs[formEl].validate(valid=>{

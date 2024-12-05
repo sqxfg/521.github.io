@@ -76,6 +76,12 @@
         ref="myTable"
         @selection-change="handleSelectionChange"
       >
+      <template #empty>
+      <div  class="empty-box">
+        <img  class="noDataImage" src="@/assets/images/noData.png" alt="">
+                <p class='noData'>暂无数据~</p>
+      </div>   
+    </template>
              <el-table-column type="selection" width="55" align="center" />
         <el-table-column type="index" width="100" align="center" label="序号" />
         <el-table-column
@@ -106,6 +112,7 @@
         <el-table-column
           label="更新时间"
           prop="updateTime"
+          width="180"
 
         />
         <el-table-column
@@ -125,56 +132,53 @@
         
         <el-table-column
           label="操作"
-          align="center"
-          width="400"
+          align="left"
+          width="250"
           class-name="small-padding fixed-width"
         >
           <template #default="scope">
-            <el-button
-            type="primary"
-        
-            text
+            <span
+            class="zdyBtn"
             @click="handlelook(scope.row)"
-            >查看详情</el-button
+            >查看详情</span
           >
-          <el-button
+          <span
           v-if="scope.row.status==0"
-            type="primary"
+          class="zdyBtn"
             v-hasPermi="['referInstitution:refer:BatchConsultants']"
             text
             @click="handleAddone(scope.row)"
-            >指派咨询师</el-button
+            >指派咨询师</span
           >
  
-          <el-button
-            type="primary"
+          <span
+          class="zdyBtn"
             v-if="scope.row.status==1"
             text
             v-hasPermi="['referInstitution:refer:UpdateConsultants']"
             @click="handleUpdate(scope.row)"
-            >更换咨询师</el-button
+            >更换咨询师</span
           >
-          <el-button
-            type="primary"
+          <span
+          class="zdyBtn"
             v-hasPermi="['referInstitution:refer:reception']"
             text
             v-if="scope.row.status==0" 
             @click="handleReceive(scope.row)"
-            >接收</el-button
+            >接收</span
           >
           </template>
         </el-table-column>
       </el-table>
   
       <pagination
-        v-show="total > 0"
         :total="total"
         v-model:page="queryParams.pageNum"
         v-model:limit="queryParams.pageSize"
         @pagination="getList"
       />
   
-      <el-dialog v-model="open" :title="title" width="800">
+      <el-dialog v-model="open" :title="title" width="700">
         <div class="tipOne" v-if="data.personNum">你当前已选择{{data.personNum}}条数据，是否对该数据进行处理？  </div>
         <div class="tipOne" v-else>你是否要接收{{ data.person.nickName }} </div>
         <div class="tips">接收后该数据将会同步到转介人员列表，请在转介人员列表进行数据的预警干预处理。</div>
@@ -210,17 +214,27 @@
       </div>
     </template>
   </el-dialog>
+  <consultantForm
+
+  :rightDrawer="rightDrawer"
+:list=data.list
+@setOpen="(msg) =>rightDrawer= msg"
+:getList="getList"
+  ></consultantForm>
     </div>
   </template>
   
   <script setup >
-
-  import{getOrgReferralUserVoList,updateStatus,updateConsultantId,updateStatusById} from '@/api/cooperate/index'
+import consultantForm from './components/consultantForm.vue'
+  import{getOrgReferralUserVoList,updateStatus,updateConsultantId,updateStatusById,getOrgReferralUserVosConsultantList} from '@/api/cooperate/index'
   import { listConsultant} from "@/api/system/consultant";
+  import useUserStore from '@/store/modules/user'
+	const userStore = useUserStore()
 import { onMounted } from "vue";
   const { proxy } = getCurrentInstance();
   const dataList = ref([]);
   const open = ref(false);
+  const rightDrawer = ref(false);
   const loading = ref(true);
   const showSearch = ref(true);
   const ids = ref([]);
@@ -241,6 +255,7 @@ import { onMounted } from "vue";
   ]);
   
   const data = reactive({
+    list:{},
     selection:{},
     person:{},
     personNum:0,
@@ -270,8 +285,13 @@ orgId:orgId
   /** 查询角色列表 */
   function getList() {
     loading.value = true;
-  
-    getOrgReferralUserVoList(queryParams.value).then(res=>{
+    console.log()
+    let url=getOrgReferralUserVosConsultantList
+  if(userStore.organInfo.roles[0].roleName=='心理机构管理员'){
+url=getOrgReferralUserVoList
+
+  }
+    url(queryParams.value).then(res=>{
       if(res.code==200){
         total.value=res.total
         dataList.value=res.rows
@@ -329,16 +349,31 @@ orgId:orgId
     data.personNum=1
     console.log(ids)
     handMovement.value=1
-    open.value = true;
     title.value = "指派咨询师";
+    rightDrawer.value = true;
+    data.list={
+  ids:ids.value,
+  consultantList:data.ConsultantList,
+      personNum:data.personNum,
+      title: "指派咨询师"
+    }
+
+
   }
   const handleUpdate=(row)=>{
     ids.value=[row.id]
     data.personNum=1
     console.log(ids)
     handMovement.value=1
-    open.value = true;
+  rightDrawer.value = true;
     title.value = "更换咨询师";
+    data.list={
+  ids:ids.value,
+  consultantList:data.ConsultantList,
+      personNum:data.personNum,
+      title:  title.value,
+      // consultantId:row.consultantId
+    }
   }
   const handleJs=()=>{
     updateStatusById(data.person.id).then(res=>{
@@ -392,9 +427,16 @@ handMovement.value=status
 
 if(status==1){
   if(ids.value.length){
+
 data.personNum=ids.value.length
-open.value = true;
+rightDrawer.value = true;
 title.value = "批量指派咨询师";
+data.list={
+  ids:ids.value,
+  consultantList:data.ConsultantList,
+      personNum:data.personNum,
+      title: "批量指派咨询师"
+    }
 }else{
     proxy.$modal.msgError("请先选择用户");  
 }
@@ -448,6 +490,14 @@ onMounted(() => {
     display: flex;
     justify-content: space-between;
     padding-right: 2vw;
+  }
+  :deep(.el-overlay-dialog){
+    top: 25%;
+  }
+  .zdyBtn{
+    margin-right: 20px;
+    color: #409EFF;
+    cursor: pointer;
   }
   </style>
   
