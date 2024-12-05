@@ -106,9 +106,9 @@ const sideTheme = computed(() => {
   transform: rotate(180deg);
 }
 .svg-div {
-  width: 140px;
-  height: 30px;
-  margin: 0 20px;
+  width: 160px;
+  height: 33px;
+  margin-right: 20px;
   background-color: #fff;
   border-radius: 5px;
   display: flex;

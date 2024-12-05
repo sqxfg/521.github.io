@@ -298,6 +298,7 @@ const onlyOneChild = ref({});
 function goIndex() {
   proxy.$router.push({
     path: "/index",
+    query: { displayflag: 1 },
   });
   handleClose();
 }

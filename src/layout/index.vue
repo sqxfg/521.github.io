@@ -28,6 +28,13 @@
       </div>
       <settings ref="settingRef" />
     </div>
+    <!-- 引导结束遮罩层 -->
+    <div class="guide-mask" v-if="isShowEnd">
+      <div class="guide-content">
+        <img src="@/assets/images/Group.png" alt="" class="guide-img" />
+        <div class="guide-text-end" @click="endguide">扬帆起航</div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -71,6 +78,7 @@ const classObj = computed(() => ({
   mobile: device.value === "mobile",
 }));
 const { width, height } = useWindowSize();
+const isShowEnd = ref(false);
 const roleDatas = ref({});
 const WIDTH = 992; // refer to Bootstrap's responsive design
 watchEffect(() => {
@@ -113,6 +121,9 @@ function setDirver() {
   } else {
     showTips();
   }
+}
+function endguide() {
+  isShowEnd.value = false;
 }
 function showTips() {
   const steps = [
@@ -274,6 +285,7 @@ function showTips() {
         "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #fff;font-size: 14px;";
       popover.footerButtons.appendChild(firstButton);
       firstButton.addEventListener("click", () => {
+        isShowEnd.value = true;
         let data = {
           orgId: getStorage("orgId"),
           guideFlag: 1,
@@ -286,7 +298,7 @@ function showTips() {
       });
     },
     onDestroyStarted: () => {
-      console.log("onDestroyStarted");
+      isShowEnd.value = true;
       let data = {
         orgId: getStorage("orgId"),
         guideFlag: 1,
@@ -321,7 +333,38 @@ onUnmounted(() => {
     top: 0;
   }
 }
-
+.guide-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  .guide-content {
+    position: relative;
+    width: 1000px;
+    height: 530px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    .guide-img {
+      width: 100%;
+      height: 100%;
+    }
+    .guide-text-end {
+      cursor: pointer;
+      padding: 8px 30px;
+      border-radius: 5px;
+      color: #fff;
+      background-color: #3f99ff;
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+}
 .drawer-bg {
   background: #000;
   opacity: 0.3;
