@@ -17,7 +17,7 @@
         :model="data.ruleForm"
         :rules="data.rules"
         class="el-form-height"
-        label-width="155px"
+        label-width="105px"
         :size="formSize"
         status-icon
       >
@@ -57,6 +57,7 @@
 <script setup>
 import { reactive, ref } from "vue";
 import { ElMessageBox } from "element-plus";
+import { getMindOrgList, saveBindingMind } from "@/api/cooperate";
 const { proxy } = getCurrentInstance();
 const drawer = ref(false);
 const drawer2 = ref(false);
@@ -159,5 +160,11 @@ const confirmClick = () => {
   height: 15px;
   margin: 0 auto;
   border-top: 1px solid #e1e3e6;
+}
+.el-drawer-input-width{
+  width: 92% !important;
+}
+.el-drawer__body{
+  overflow: hidden !important;
 }
 </style>
