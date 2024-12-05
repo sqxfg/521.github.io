@@ -1,6 +1,42 @@
 import request from '@/utils/request'
 import { parseStrEmpty } from "@/utils/ruoyi";
 
+// 消息删除
+export function deleteNotice(id) {
+  return request({
+    url: '/system/notice/'+id,
+    method: 'DELETE'
+  })
+}
+
+// 消息全部删除
+export function deleteAll(id) {
+  return request({
+    url: '/system/notice/deleteAll',
+    method: 'DELETE'
+  })
+}
+// 消息全部已读
+export function setReadAll(id) {
+  return request({
+    url: '/system/notice/setReadAll',
+    method: 'DELETE'
+  })
+}
+// 消息已读
+export function setRead(id) {
+  return request({
+    url: '/system/notice/setRead/'+id,
+    method: 'DELETE'
+  })
+}
+//查询机构消息通知
+export function getListNoPage(isRead) {
+  return request({
+    url: '/system/notice/listNoPage?isRead='+isRead,
+    method: 'get'
+  })
+}
 // 查询用户列表
 export function listUserAdmin(query) {
   return request({

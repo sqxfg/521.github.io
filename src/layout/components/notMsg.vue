@@ -1,41 +1,47 @@
 <template>
-	<div v-if="showMsg">
+	<div v-show="showMsg">
 		<div class="msgContent" v-if="showDetail">
 			<div class="top">
 				<el-tabs v-model="activeName" type="card" @tab-change="changeTab">
 					<el-tab-pane label="未读" name="0">
-						<div class="msgItemContent" v-for="p of 6">
+						<div class="msgItemContent" v-for="p of msgList">
 							<div class="msgLeft">
 								<div class="msgLeftView" style="display: flex;">
 									<div class="redIcon"></div>
-									<div class="msgLeftViewTitle">续费通知</div>
-									<div class="leftTime">2022.1.1</div>
+									<div class="msgLeftViewTitle">{{p.noticeTitle}}</div>
+									<div class="leftTime">{{p.createTime}}</div>
 								</div>
 								<div class="msgLeftView">
-									续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知</div>
+									{{p.noticeContent}}
+								</div>
 							</div>
 							<div>
-								<el-button link type="primary" @click="detail()">查看</el-button>
+								<el-button link type="primary" @click="detail(p)">查看</el-button>
 							</div>
 						</div>
-
+						<div v-if="msgList.length==0">
+							<div class="noDataImg">
+								<img src="@/assets/images/msgBG.png" alt="">
+							</div>
+						</div>
 					</el-tab-pane>
 					<el-tab-pane label="已读" name="1">
-						<!-- <div class="msgItemContent" v-for="p of 6">
+						<div class="msgItemContent" v-for="p of msgList">
 							<div class="msgLeft">
 								<div class="msgLeftView" style="display: flex;">
-									<div class="msgLeftViewTitle">续费通知</div>
-									<div class="leftTime">2022.1.1</div>
+									<div class="msgLeftViewTitle">{{p.noticeTitle}}</div>
+									<div class="leftTime">{{p.createTime}}</div>
 								</div>
 								<div class="msgLeftView">
-									续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知续费通知</div>
+									{{p.noticeContent}}
+								</div>
 							</div>
 							<div class="msgRight">
-								<el-button link type="danger" @click="delect()">删除</el-button>
-								<el-button link type="primary" @click="detail()">查看</el-button>
+								<el-button link type="danger" @click="delect(p)">删除</el-button>
+								<el-button link type="primary" @click="detail(p)">查看</el-button>
 							</div>
-						</div> -->
-						<div class="noDataImg">
+						</div>
+						<div class="noDataImg" v-if="msgList.length==0">
 							<img src="@/assets/images/msgBG.png" alt="">
 						</div>
 					</el-tab-pane>
@@ -49,16 +55,17 @@
 		</div>
 		<div class="msgContent" v-else>
 			<div class="detailView">
-				<el-button link type="primary" @click="back()">返回</el-button>
-				<div class="detailTitle">系统通知</div>
+				<div class="detailTop">
+					<div class="detailTitle">{{detailVal.noticeTitle}}</div>
+					<el-button link type="primary" @click="back()">返回</el-button>
+				</div>
 				<div class="detailText">
-					内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容
-					内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容
+					{{detailVal.noticeContent}}
 				</div>
 
 				<div class="footView">
 					<div class="footTitle">心理生态云平台</div>
-					<div class="footTime">2020-02-34 08.23</div>
+					<div class="footTime">{{detailVal.createTime}}</div>
 				</div>
 
 			</div>
@@ -67,6 +74,13 @@
 </template>
 
 <script setup>
+	import {
+		getListNoPage,
+		setRead,
+		setReadAll,
+		deleteNotice,
+		deleteAll
+	} from "@/api/system/user";
 	import {
 		ref
 	} from 'vue';
@@ -77,24 +91,40 @@
 		showMsg: {
 			type: Boolean,
 			required: true
-		}
-	});
+		},
 
+	});
+	const msgList = ref([])
 	const activeName = ref('0');
 	const BtnText = ref('全部已读');
 	const emit = defineEmits(['msg:show']);
 	const showMsg = toRef(props, 'showMsg');
 	const isShow = ref(false);
 	const showDetail = ref(true);
+	const detailVal = ref('');
 
 
 	function delect(e) {
-		console.log("删除");
+		console.log("删除", e);
+		proxy.$modal
+			.confirm('是否确认删除该通知？')
+			.then(function() {
+				return deleteNotice(e.noticeId);
+			})
+			.then(() => {
+				getList(activeName.value)
+				proxy.$modal.msgSuccess("删除成功");
+			})
+			.catch(() => {});
 	}
 
 	function detail(e) {
-		console.log("查看");
-		showDetail.value = false
+		console.log("查看", e);
+		setRead(e.noticeId).then(res => {
+			detailVal.value = e
+			showDetail.value = false
+			getList(activeName.value)
+		})
 	}
 
 	function back(e) {
@@ -104,25 +134,49 @@
 	function changeTab(e) {
 		if (e == '0') {
 			BtnText.value = "全部已读"
+
 		} else {
 			BtnText.value = "全部清空"
 		}
+		getList(e)
 	}
 
 	function btnClick() {
 		if (activeName.value == '0') {
-			console.log("全部已读");
+			setReadAll().then(res => {
+				getList(activeName.value)
+			})
 		} else {
 			console.log("全部清空");
+			proxy.$modal
+				.confirm('是否确认全部清空通知？')
+				.then(function() {
+					return deleteAll();
+				})
+				.then(() => {
+					getList(activeName.value)
+					proxy.$modal.msgSuccess("清空成功");
+				})
+				.catch(() => {});
 		}
 	}
 
 	function close() {
 		emit('msg:show', !isShow);
 	}
+
+
+	function getList(index) {
+		msgList.value = []
+		getListNoPage(index).then(res => {
+			msgList.value = res.rows
+		})
+	}
 	watch(showMsg, (newValue, oldValue) => {
 		isShow.value = newValue
+		showDetail.value = true
 	});
+	getList(activeName.value)
 </script>
 
 <style scoped lang="scss">
@@ -145,13 +199,20 @@
 		}
 
 		.detailView {
-			padding: 10px 20px;
+
+			.detailTop {
+				display: flex;
+				justify-content: space-between;
+				border-bottom: 1px solid rgba(229, 230, 235, 1);
+				margin-bottom: 10px;
+				padding: 3px 20px;
+			}
 
 			.footView {
 				display: flex;
 				flex-direction: column;
 				align-items: end;
-				margin-right: 42px;
+				margin-right: 35px;
 				margin-top: 20px;
 
 				.footTitle {
@@ -171,17 +232,19 @@
 
 
 			.detailText {
-				padding: 0 30px;
-				font-size: 14px;
+				font-size: 15px;
 				color: #999;
 				line-height: 25px;
-				height: 300px;
+				height: 340px;
 				overflow-y: auto;
+				text-indent: 30px;
+				padding: 10px 20px;
 			}
 
 			.detailTitle {
 				font-weight: bold;
 				color: #333;
+				font-size: 18px;
 			}
 		}
 
