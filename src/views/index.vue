@@ -298,7 +298,7 @@
     <div class="guide-mask" v-if="isShowGuide">
       <div class="guide-content">
         <img src="@/assets/images/yindao.png" alt="" class="guide-img" />
-        <div class="guide-text" @click="toguide">了解生理生态云平台</div>
+        <div class="guide-text" @click="toguide">了解心理生态云平台</div>
       </div>
     </div>
     <!-- 引导结束遮罩层 -->
@@ -777,7 +777,7 @@ export default {
           firstButton.classList.add("pass-btn");
           firstButton.innerText = "跳过";
           firstButton.style.cssText =
-            "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #fff;font-size: 14px;";
+            "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #ccc;font-size: 14px;";
           popover.footerButtons.appendChild(firstButton);
           firstButton.addEventListener("click", () => {
             this.isShowEnd = true;

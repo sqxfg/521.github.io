@@ -128,7 +128,7 @@ function endguide() {
 function showTips() {
   const steps = [
     {
-      element: "#hamburger-text", // 提示框出现的位置
+      element: ".hamburger-container", // 提示框出现的位置
       popover: {
         title: "第一步 (1/11)",
         description: "点击导航可快速查找系统中所有的菜单。快来操作一下吧~",
@@ -282,7 +282,7 @@ function showTips() {
       firstButton.classList.add("pass-btn");
       firstButton.innerText = "跳过";
       firstButton.style.cssText =
-        "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #fff;font-size: 14px;";
+        "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #ccc;font-size: 14px;";
       popover.footerButtons.appendChild(firstButton);
       firstButton.addEventListener("click", () => {
         isShowEnd.value = true;
