@@ -322,7 +322,7 @@
 			</div> -->
 			</div>
 			<div class="_btns">
-				<el-button class="_btn"  type="primary" @click="goExports()">导出报告</el-button>
+				<el-button class="_btn" type="primary" @click="goExports()">导出报告</el-button>
 			</div>
 		</div>
 	</div>
@@ -593,9 +593,10 @@
 									allObj.factorNum = ppp.factorNum
 									proportionObj.factorNum = ppp.factorNumProportion ==
 										'NaN' ? '0' + "%" : ppp.factorNumProportion + "%"
-
-									arr.push(proportionObj)
 									arr.push(allObj)
+									arr.push(proportionObj)
+
+									console.log(arr, "@@@#！@#！");
 									if (pppp) {
 										wholeTopObj.factorName = pppp.factorName
 										wholeBottomObj.factorName = pppp.factorName
@@ -654,6 +655,7 @@
 										FactorStatisticalAnalysis.push(noWarningArr)
 									}
 									/* ******************** */
+									console.log(arr, "arr");
 									factorArr.push(arr)
 								}
 							}
@@ -986,6 +988,7 @@
 		color: #000;
 		font-size: 26px;
 	}
+
 	._content {
 		width: 55vw;
 		padding: 10px;
