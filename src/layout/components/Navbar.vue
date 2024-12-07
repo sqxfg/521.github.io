@@ -73,8 +73,8 @@
         <!-- <div :style="{ color: sliderObj.iconColor }">心理信箱</div> -->
       </div>
       <div
-        v-if="open1"
         class="dataBigScreen"
+        v-if="open1"
         style="width: 35px; padding: 0"
         :style="{ backgroundColor: sliderObj.bgIconColor }"
         @click="setDirver"
@@ -153,11 +153,13 @@ import notMsg from "./notMsg";
 import {
   getToken,
   getStorage,
+  setStorage,
   removeStorage,
   removeMenuRoute,
   removeMenuStatus,
 } from "@/utils/auth.js";
 import { number } from "echarts/core";
+import { set } from "nprogress";
 const { proxy } = getCurrentInstance();
 
 const appStore = useAppStore();
@@ -260,35 +262,38 @@ function handleCommandOrg(command) {
   }
 }
 function toNav() {
-  if (sidebarSo.value.opened) {
-    toggleSideBar();
-  }
-  const roleData = {
-    orgId: getStorage("orgId"),
-    roleId: getStorage("roleId"),
-    menuId: "e19d72a4a667436f99bcf850ed05714c",
-  };
-  if (getStorage("menuId") == "e19d72a4a667436f99bcf850ed05714c") {
+  if (getStorage("guiding")) {
+  } else {
+    if (sidebarSo.value.opened) {
+      toggleSideBar();
+    }
+    const roleData = {
+      orgId: getStorage("orgId"),
+      roleId: getStorage("roleId"),
+      menuId: "e19d72a4a667436f99bcf850ed05714c",
+    };
+    if (getStorage("menuId") == "e19d72a4a667436f99bcf850ed05714c") {
+      proxy.$router.push({
+        path: "/orginfo/orginfo",
+      });
+      return false;
+    }
+    usePermissionStore().getRoutersParamFun(roleData);
     proxy.$router.push({
       path: "/orginfo/orginfo",
     });
-    return false;
   }
-  usePermissionStore().getRoutersParamFun(roleData);
-  proxy.$router.push({
-    path: "/orginfo/orginfo",
-  });
-}
-function junporg() {
-  const roleData = {
-    orgId: getStorage("orgId"),
-    roleId: getStorage("roleId"),
-    menuId: "B",
-  };
-  usePermissionStore().getRoutersParamFun(roleData);
-  proxy.$router.push({
-    path: "/user/profile",
-  });
+  function junporg() {
+    const roleData = {
+      orgId: getStorage("orgId"),
+      roleId: getStorage("roleId"),
+      menuId: "B",
+    };
+    usePermissionStore().getRoutersParamFun(roleData);
+    proxy.$router.push({
+      path: "/user/profile",
+    });
+  }
 }
 
 function jumpOrgInfo() {
@@ -380,16 +385,19 @@ const setDirver = () => {
 };
 const setBigScreen = () => {
   console.log(isSameDay(userStore.userDetail.createTime));
-  if (isSameDay(userStore.userDetail.createTime)) {
-    ElMessage({
-      message: "新创建账号请次日查看大屏数据分析",
-      type: "warning",
-    });
+  if (getStorage("guiding")) {
   } else {
-    const url = proxy.$router.resolve({
-      path: "/BigScreen",
-    });
-    window.open(url.href, "_blank");
+    if (isSameDay(userStore.userDetail.createTime)) {
+      ElMessage({
+        message: "新创建账号请次日查看大屏数据分析",
+        type: "warning",
+      });
+    } else {
+      const url = proxy.$router.resolve({
+        path: "/BigScreen",
+      });
+      window.open(url.href, "_blank");
+    }
   }
 };
 const isSameDay = (currentDate) => {

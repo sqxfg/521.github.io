@@ -9,7 +9,18 @@
 </template>
 <script setup>
 import { getToken } from "@/utils/auth";
+import usePermissionStore from "@/store/modules/permission";
 import { onMounted, ref, getCurrentInstance, toRefs } from "vue";
+import {
+  setMenuRoute,
+  setMenuStatus,
+  getMenuRoute,
+  removeMenuRoute,
+  getMenuStatus,
+  setStorage,
+  getStorage,
+  removeStorage,
+} from "@/utils/auth";
 const { proxy } = getCurrentInstance();
 const emit = defineEmits(["update"]);
 const props = defineProps({
@@ -18,6 +29,12 @@ const props = defineProps({
   },
 });
 const backfun = () => {
+  const roleData = {
+    orgId: getStorage("orgId"),
+    roleId: getStorage("roleId"),
+    menuId: getStorage("menuId"),
+  };
+  usePermissionStore().getRoutersParamFun(roleData);
   proxy.$router.go(-1);
 };
 </script>

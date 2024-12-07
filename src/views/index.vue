@@ -616,11 +616,15 @@ export default {
   methods: {
     endguide() {
       this.isShowEnd = false;
+      if (getStorage("guiding")) {
+        removeStorage("guiding");
+      }
       if (this.perfectInfoFlag == "0") {
         this.open1 = true;
       }
     },
     showTips() {
+      setStorage("guiding", "1");
       const steps = [
         {
           element: ".hamburger-container", // 提示框出现的位置
@@ -790,11 +794,17 @@ export default {
                 driverObj.destroy();
               }
             });
+            if (getStorage("guiding")) {
+              removeStorage("guiding");
+            }
           });
         },
         onDestroyStarted: () => {
           console.log("onDestroyStarted");
           this.isShowEnd = true;
+          if (getStorage("guiding")) {
+            removeStorage("guiding");
+          }
           let data = {
             orgId: getStorage("orgId"),
             guideFlag: 1,
@@ -1018,6 +1028,7 @@ export default {
   left: 0;
   right: 0;
   bottom: 0;
+  z-index: 9999;
   background: rgba(0, 0, 0, 0.5);
   .guide-content {
     position: relative;
@@ -1026,6 +1037,7 @@ export default {
     position: absolute;
     left: 50%;
     top: 50%;
+
     transform: translate(-50%, -50%);
     .guide-img {
       width: 100%;

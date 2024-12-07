@@ -19,6 +19,7 @@
         <el-form-item prop="customerAttribution" label="客户归属 : ">
           <el-select
             class="_inputWidth"
+            disabled
             placeholder="请选择客户归属"
             v-model="formVal.customerAttribution"
           >

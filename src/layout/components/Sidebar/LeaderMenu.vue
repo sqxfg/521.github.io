@@ -54,18 +54,21 @@
                 <div class="leader-list">
                   <div class="leader-list-lf">
                     <!-- 登陆单位没有附属单位菜单权限的判断 -->
-                    <app-link
+                    <!-- <app-link
                       @click="firstFun(route)"
-                      :to="
-                        route.name == 'OrgAuthority' && route.children[0].hidden
-                          ? route.children[1].pathTo
+                      :to="route.name == 'OrgAuthority' && route.children[0].hidden ? route.children[1].pathTo
                           : route.path + route.redirect
                       "
                     >
                       <div v-if="route.meta" :id="[route.meta.title]">
                         {{ route.meta.title }}
                       </div>
-                    </app-link>
+                    </app-link> -->
+                    <div style="cursor: pointer" @click="firstFun(route)">
+                      <div v-if="route.meta" :id="[route.meta.title]">
+                        {{ route.meta.title }}
+                      </div>
+                    </div>
                   </div>
 
                   <div class="leader-list-rt">
@@ -428,28 +431,41 @@ function handleSelect(key, keyPath) {
 const roleData = ref({});
 
 function firstFun(e) {
-  roleData.value = {
-    orgId: getStorage("orgId"),
-    roleId: getStorage("roleId"),
-    menuId: e.menuId,
-  };
-  // e1b4f171ec8648ad827a23777d36d094
-  if (e.menuId == getStorage("menuId")) {
+  if (getStorage("guiding")) {
+    console.log("??zouma 1", e);
+  } else {
+    if (e.name == "OrgAuthority" && e.children[0].hidden) {
+      proxy.$router.push({
+        path: e.children[1].pathTo,
+      });
+    } else {
+      proxy.$router.push({
+        path: e.path + e.redirect,
+      });
+    }
+    roleData.value = {
+      orgId: getStorage("orgId"),
+      roleId: getStorage("roleId"),
+      menuId: e.menuId,
+    };
+    // e1b4f171ec8648ad827a23777d36d094
+    if (e.menuId == getStorage("menuId")) {
+      if (appStore.sidebar.opened) {
+        appStore.sidebar.opened = !appStore.sidebar.opened;
+      }
+      return false;
+    }
+    if (e.name == "homePage") {
+      roleData.value.menuId = "SY";
+      removeStorage("menuId");
+    }
+    console.log("??zouma 2");
+    usePermissionStore().getRoutersParamFun(roleData.value);
+    emit("firstFunClick", roleData.value);
+
     if (appStore.sidebar.opened) {
       appStore.sidebar.opened = !appStore.sidebar.opened;
     }
-    return false;
-  }
-  if (e.name == "homePage") {
-    roleData.value.menuId = "SY";
-    removeStorage("menuId");
-  }
-  console.log("??zouma 2");
-  usePermissionStore().getRoutersParamFun(roleData.value);
-  emit("firstFunClick", roleData.value);
-
-  if (appStore.sidebar.opened) {
-    appStore.sidebar.opened = !appStore.sidebar.opened;
   }
 }
 

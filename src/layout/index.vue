@@ -55,6 +55,7 @@ import {
   getStorage,
   setMenuRoute,
   setMenuStatus,
+  removeStorage,
   getMenuRoute,
 } from "@/utils/auth";
 import usePermissionStore from "@/store/modules/permission";
@@ -117,15 +118,14 @@ function setDirver() {
     useAppStore().closeSideBar({
       withoutAnimation: false,
     });
-    showTips();
-  } else {
-    showTips();
   }
+  showTips();
 }
 function endguide() {
   isShowEnd.value = false;
 }
 function showTips() {
+  setStorage("guiding", "1");
   const steps = [
     {
       element: ".hamburger-container", // 提示框出现的位置
@@ -295,6 +295,9 @@ function showTips() {
             driverObj.destroy();
           }
         });
+        if (getStorage("guiding")) {
+          removeStorage("guiding");
+        }
       });
     },
     onDestroyStarted: () => {
@@ -308,6 +311,9 @@ function showTips() {
           driverObj.destroy();
         }
       });
+      if (getStorage("guiding")) {
+        removeStorage("guiding");
+      }
     },
   });
 
@@ -339,6 +345,7 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   bottom: 0;
+  z-index: 9999;
   background: rgba(0, 0, 0, 0.5);
   .guide-content {
     position: relative;
@@ -347,6 +354,7 @@ onUnmounted(() => {
     position: absolute;
     left: 50%;
     top: 50%;
+
     transform: translate(-50%, -50%);
     .guide-img {
       width: 100%;

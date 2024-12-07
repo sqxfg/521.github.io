@@ -38,6 +38,14 @@ defineProps({
 import useAppStore from "@/store/modules/app";
 import useSettingsStore from "@/store/modules/settings";
 import { onMounted, ref } from "vue";
+import {
+  getMenuStatus,
+  setStorage,
+  getStorage,
+  setMenuRoute,
+  setMenuStatus,
+  getMenuRoute,
+} from "@/utils/auth";
 const appStore = useAppStore();
 import variables from "@/assets/styles/variables.module.scss";
 const settingsStore = useSettingsStore();
@@ -48,7 +56,10 @@ const svgColor = ref("#333"); // 默认颜色为红色
 const emit = defineEmits();
 onMounted(() => {});
 const toggleClick = () => {
-  emit("toggleClick");
+  if (getStorage("guiding")) {
+  } else {
+    emit("toggleClick");
+  }
 };
 const sliderObj = {
   sliderBg: "",
