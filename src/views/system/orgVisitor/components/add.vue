@@ -261,9 +261,7 @@
 						if (this.type == "1" || this.type == "2") {
 							this.formVal = JSON.parse(JSON.stringify(val));
 							this.formVal.StrId = this.formVal.strId.split(",");
-							if (!this.formVal.identity || this.formVal.identity == null) {
-								this.formVal.identity = this.formVal.nickName;
-							}
+							
 						}
 					}
 				});
