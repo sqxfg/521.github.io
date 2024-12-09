@@ -27,15 +27,24 @@ const props = defineProps({
   backTitle: {
     type: String,
   },
+  userContent: {
+    type: Boolean,
+    default: false,
+  },
 });
 const backfun = () => {
-  const roleData = {
-    orgId: getStorage("orgId"),
-    roleId: getStorage("roleId"),
-    menuId: getStorage("menuId"),
-  };
-  usePermissionStore().getRoutersParamFun(roleData);
-  proxy.$router.go(-1);
+  console.log(props.userContent);
+  if (props.userContent) {
+    const roleData = {
+      orgId: getStorage("orgId"),
+      roleId: getStorage("roleId"),
+      menuId: getStorage("menuId"),
+    };
+    usePermissionStore().getRoutersParamFun(roleData);
+    proxy.$router.go(-1);
+  } else {
+    proxy.$router.go(-1);
+  }
 };
 </script>
 

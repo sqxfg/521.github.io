@@ -16,7 +16,7 @@
             placeholder="请输入单位名称"
           />
         </el-form-item>
-        <el-form-item prop="customerAttribution" label="客户归属 : ">
+        <el-form-item label="客户归属 : ">
           <el-select
             class="_inputWidth"
             disabled

@@ -22,9 +22,7 @@
         <Promotion />
       </el-icon>
     </div>
-    <p class="text" id="hamburger-text" :style="{ color: sideTheme.sliderBg }">
-      导航
-    </p>
+    <p class="text" :style="{ color: sideTheme.sliderBg }">导航</p>
   </div>
 </template>
 

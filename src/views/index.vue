@@ -382,7 +382,7 @@ import {
 import useAppStore from "@/store/modules/app";
 import useUserStore from "@/store/modules/user";
 import usePermissionStore from "@/store/modules/permission";
-import { setStorage, getStorage } from "@/utils/auth";
+import { setStorage, getStorage, removeStorage } from "@/utils/auth";
 import { getData, getDatabase } from "@/api/dictionaryTable";
 import city from "@/assets/city/code.json";
 // 小学 教育学制
@@ -627,7 +627,7 @@ export default {
       setStorage("guiding", "1");
       const steps = [
         {
-          element: ".hamburger-container", // 提示框出现的位置
+          element: "#hamburger-container", // 提示框出现的位置
           popover: {
             title: "第一步 ( 1 / 11 )",
             description: "点击导航可快速查找系统中所有的菜单。快来操作一下吧~",
@@ -714,7 +714,9 @@ export default {
               "此模块包含大量的数据统计，包含人员、测评、预警、科普、预约等多个模块的数据统计及分析~",
             side: "right",
             onNextClick: async () => {
-              driverObj.moveNext();
+              let timer1 = setTimeout(() => {
+                driverObj.moveNext();
+              }, 200);
             },
           },
         },
@@ -727,7 +729,9 @@ export default {
             side: "right",
             onNextClick: async () => {
               await useAppStore().toggleSideBar();
-              driverObj.moveNext();
+              let timer2 = setTimeout(() => {
+                driverObj.moveNext();
+              }, 200);
             },
           },
         },
@@ -819,6 +823,8 @@ export default {
 
       driverObj.drive();
       clearTimeout(timer);
+      clearTimeout(timer1);
+      clearTimeout(timer2);
     },
     changeRule(e) {
       if (e == 1 || e == 0 || e == 5) {

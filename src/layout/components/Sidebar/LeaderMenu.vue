@@ -118,7 +118,7 @@
                 <div class="leader-list">
                   <div class="leader-list-lf">
                     <!-- 登陆单位没有附属单位菜单权限的判断 -->
-                    <app-link
+                    <!-- <app-link
                       @click="firstFun(route)"
                       :to="
                         route.name == 'OrgAuthority' && route.children[0].hidden
@@ -129,7 +129,12 @@
                       <div v-if="route.meta" :id="[route.meta.title]">
                         {{ route.meta.title }}
                       </div>
-                    </app-link>
+                    </app-link> -->
+                    <div style="cursor: pointer" @click="firstFun(route)">
+                      <div v-if="route.meta" :id="[route.meta.title]">
+                        {{ route.meta.title }}
+                      </div>
+                    </div>
                   </div>
 
                   <div class="leader-list-rt">
@@ -207,9 +212,9 @@ const oldSidebarRouters = computed(() => permissionStore.sidebarRouters);
 const sidebarRouters = ref("");
 sidebarRouters.value = oldSidebarRouters.value;
 sidebarRouters.value.forEach((item) => {
-  if (item.type == 1) {
+  if (item.type == "1") {
     basicsRouters.value.push(item);
-  } else if (item.type == 2) {
+  } else if (item.type == "2") {
     extendRouters.value.push(item);
   }
 });
@@ -431,8 +436,8 @@ function handleSelect(key, keyPath) {
 const roleData = ref({});
 
 function firstFun(e) {
+  console.log(getStorage("guiding"), "getStorage()");
   if (getStorage("guiding")) {
-    console.log("??zouma 1", e);
   } else {
     if (e.name == "OrgAuthority" && e.children[0].hidden) {
       proxy.$router.push({
@@ -448,7 +453,6 @@ function firstFun(e) {
       roleId: getStorage("roleId"),
       menuId: e.menuId,
     };
-    // e1b4f171ec8648ad827a23777d36d094
     if (e.menuId == getStorage("menuId")) {
       if (appStore.sidebar.opened) {
         appStore.sidebar.opened = !appStore.sidebar.opened;

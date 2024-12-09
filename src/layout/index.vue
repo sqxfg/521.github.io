@@ -128,7 +128,7 @@ function showTips() {
   setStorage("guiding", "1");
   const steps = [
     {
-      element: ".hamburger-container", // 提示框出现的位置
+      element: "#hamburger-container", // 提示框出现的位置
       popover: {
         title: "第一步 (1/11)",
         description: "点击导航可快速查找系统中所有的菜单。快来操作一下吧~",
