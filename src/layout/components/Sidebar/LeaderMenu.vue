@@ -79,7 +79,7 @@
                         <template v-if="route.alwaysShow">
                           <app-link
                             v-if="child.meta && child.pathTo"
-                            @click="firstnextFun(route, '1')"
+                            @click="firstnextFun(route, '1', child)"
                             :to="child.pathTo"
                           >
                             <!-- <a :href="child.pathTo" v-if="child.meta && child.pathTo" @click="firstFun(route)" target="_top"> -->
@@ -189,6 +189,7 @@ import useAppStore from "@/store/modules/app";
 import useSettingsStore from "@/store/modules/settings";
 import usePermissionStore from "@/store/modules/permission";
 import { getRoutersParam } from "@/api/menu";
+
 import {
   setStorage,
   getStorage,
@@ -442,7 +443,7 @@ function handleSelect(key, keyPath) {
   //menuArr=keyPath
 }
 const roleData = ref({});
-function firstnextFun(e, index) {
+function firstnextFun(e, index, child) {
   if (index == 1) {
     roleData.value = {
       orgId: getStorage("orgId"),
