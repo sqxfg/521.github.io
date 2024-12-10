@@ -145,7 +145,11 @@
                 :content="scope.row.dateWeekVoList[j].reason"
                 placement="top"
               >
-                <span class="curson">已取消</span>
+                <span
+                  class="curson"
+                  @click="cancelHF(scope.row, scope.row.dateWeekVoList[j])"
+                  >已取消</span
+                >
               </el-tooltip>
             </template>
           </el-table-column>
@@ -218,6 +222,7 @@ import {
   cancelSchedule,
   scheduledListByModelId,
   checkAppointment,
+  recoverSchedule,
   getCounselorScheduleList,
   batchCancelSchedule,
 } from "@/api/reservation/counselor.js";
@@ -282,6 +287,7 @@ const changeWeek = (type, e, index) => {
     init(1);
   }
 };
+
 // 获取人员list
 const init = (a) => {
   if (a !== 1) {
@@ -363,6 +369,24 @@ const submitForm = () => {
       init(0);
     }
   });
+};
+// 恢复取消排班
+const cancelHF = (row, e) => {
+  let data = {};
+  data.counselorId = row.counselorId;
+  data.modelDetailId = row.id;
+  data.dateTime = e.date;
+  proxy.$modal
+    .confirm("您是否要恢复当前日期的排版记录？")
+    .then(() => {
+      recoverSchedule(data).then((res) => {
+        if (res.code == 200) {
+          proxy.$modal.msgSuccess(res.msg);
+          init(0);
+        }
+      });
+    })
+    .catch(() => {});
 };
 // 点击取消
 const cancelPb = (row, e) => {

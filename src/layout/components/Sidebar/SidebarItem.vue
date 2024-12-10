@@ -18,7 +18,7 @@
         >
           <!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> resolvePath(onlyOneChild.path, onlyOneChild.query)-->
           <template #title>
-            <li v-if="onlyOneChild.menuLevalFlag" class="circlebox"></li>
+            <span :class="onlyOneChild.menuLevalFlag ? 'circlebox' : ''"></span>
             <span
               class="menu-title d111"
               :title="hasTitle(onlyOneChild.meta.title)"
@@ -74,6 +74,7 @@ const props = defineProps({
     default: "",
   },
 });
+
 const onlyOneChild = ref({});
 function hasOneShowingChild(children = [], parent) {
   if (!children) {
@@ -97,7 +98,6 @@ function hasOneShowingChild(children = [], parent) {
   // Show parent if there are no child router to display
   if (showingChildren.length === 0) {
     onlyOneChild.value = { ...parent, path: "", noShowingChildren: true };
-    console.log("resolvePath", onlyOneChild.value);
     return true;
   }
   return false;
@@ -152,9 +152,11 @@ function hasTitle(title) {
   left: 10px;
   top: calc(50% - 4px);
   border: 2px solid #333;
+  z-index: 9999;
 }
 .ddd .is-active .circlebox {
   background-color: #3794fe;
   border: 1px solid #3794fe;
+  z-index: 9999;
 }
 </style>

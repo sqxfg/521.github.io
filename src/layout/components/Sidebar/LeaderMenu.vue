@@ -66,7 +66,7 @@
                         {{ route.meta.title }}
                       </div>
                     </app-link> -->
-                    <div style="cursor: pointer" @click="firstFun(route)">
+                    <div style="cursor: pointer" @click="firstFun(route, '1')">
                       <div v-if="route.meta" :id="[route.meta.title]">
                         {{ route.meta.title }}
                       </div>
@@ -79,7 +79,7 @@
                         <template v-if="route.alwaysShow">
                           <app-link
                             v-if="child.meta && child.pathTo"
-                            @click="firstnextFun(route)"
+                            @click="firstnextFun(route, '1')"
                             :to="child.pathTo"
                           >
                             <!-- <a :href="child.pathTo" v-if="child.meta && child.pathTo" @click="firstFun(route)" target="_top"> -->
@@ -132,7 +132,7 @@
                         {{ route.meta.title }}
                       </div>
                     </app-link> -->
-                    <div style="cursor: pointer" @click="firstFun(route)">
+                    <div style="cursor: pointer" @click="firstFun(route, '2')">
                       <div v-if="route.meta" :id="[route.meta.title]">
                         {{ route.meta.title }}
                       </div>
@@ -143,18 +143,24 @@
                     <template v-for="(child, i) in route.children" :key="i">
                       <div class="leader-item-div" v-if="!child.hidden">
                         <template v-if="route.alwaysShow">
-                          <app-link
+                          <!-- <app-link
                             v-if="child.meta && child.pathTo"
                             @click="firstnextFun(route)"
                             :to="child.pathTo"
                           >
-                            <!-- <a :href="child.pathTo" v-if="child.meta && child.pathTo" @click="firstFun(route)" target="_top"> -->
                             <div class="class111">
-                              <!-- <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"/> -->
                               <p>{{ child.meta.title }}</p>
                             </div>
-                            <!-- </a> -->
-                          </app-link>
+                          </app-link> -->
+                          <div
+                            style="cursor: pointer"
+                            v-if="child.meta && child.pathTo"
+                            @click="firstnextFun(child, '2')"
+                          >
+                            <div>
+                              {{ child.meta.title }}
+                            </div>
+                          </div>
                         </template>
                       </div>
                     </template>
@@ -436,33 +442,37 @@ function handleSelect(key, keyPath) {
   //menuArr=keyPath
 }
 const roleData = ref({});
-function firstnextFun(e) {
-  roleData.value = {
-    orgId: getStorage("orgId"),
-    roleId: getStorage("roleId"),
-    menuId: e.menuId,
-  };
-  if (e.menuId == getStorage("menuId")) {
+function firstnextFun(e, index) {
+  if (index == 1) {
+    roleData.value = {
+      orgId: getStorage("orgId"),
+      roleId: getStorage("roleId"),
+      menuId: e.menuId,
+    };
+    if (e.menuId == getStorage("menuId")) {
+      if (appStore.sidebar.opened) {
+        appStore.sidebar.opened = !appStore.sidebar.opened;
+      }
+      return false;
+    }
+    if (e.name == "homePage") {
+      roleData.value.menuId = "SY";
+      removeStorage("menuId");
+    }
+    console.log("??zouma 2");
+    usePermissionStore().getRoutersParamFun(roleData.value);
+    emit("firstFunClick", roleData.value);
+
     if (appStore.sidebar.opened) {
       appStore.sidebar.opened = !appStore.sidebar.opened;
     }
-    return false;
-  }
-  if (e.name == "homePage") {
-    roleData.value.menuId = "SY";
-    removeStorage("menuId");
-  }
-  console.log("??zouma 2");
-  usePermissionStore().getRoutersParamFun(roleData.value);
-  emit("firstFunClick", roleData.value);
-
-  if (appStore.sidebar.opened) {
-    appStore.sidebar.opened = !appStore.sidebar.opened;
+  } else {
+    let name = e.meta.title;
+    proxy.$modal.msgWarning("您当前企业还未购买 " + name + "设备");
   }
 }
-function firstFun(e) {
-  console.log(getStorage("guiding"), "getStorage()");
-  if (getStorage("guiding")) {
+function firstFun(e, index) {
+  if (getStorage("guiding") || index == 2) {
   } else {
     if (e.name == "OrgAuthority" && e.children[0].hidden) {
       proxy.$router.push({

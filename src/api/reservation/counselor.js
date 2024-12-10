@@ -194,3 +194,12 @@ export function batchCancelSchedule(data) {
         data: data
     })
 }
+
+// 取消后重新恢复咨询师当前时间的排班
+export function recoverSchedule(data) {
+    return request({
+        url: `/system/scheduling/cancelRecoveryScheduleByTime`,
+        method: 'post',
+        data: data
+    })
+}
