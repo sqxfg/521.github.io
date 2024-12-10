@@ -145,6 +145,7 @@ function hasTitle(title) {
   padding: 15px !important;
 }
 .circlebox {
+  display: block;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -152,11 +153,10 @@ function hasTitle(title) {
   left: 10px;
   top: calc(50% - 4px);
   border: 2px solid #333;
-  z-index: 9999;
+  z-index: 999;
 }
 .ddd .is-active .circlebox {
   background-color: #3794fe;
   border: 1px solid #3794fe;
-  z-index: 9999;
 }
 </style>
