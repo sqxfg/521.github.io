@@ -1,7 +1,7 @@
 <template>
 
 <el-drawer class="custom-drawer-modal" v-model="props.rightDrawer"   direction="rtl" :modal="true"
-		@closed="beforeClose" size="25%" @open="beforeOpen">
+		 size="25%" >
 		<template #header>
 			<span class="_title">{{'设置'}}</span>
 		</template>

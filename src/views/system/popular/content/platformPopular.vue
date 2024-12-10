@@ -160,8 +160,9 @@
 		<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 			v-model:limit="queryParams.pageSize" @pagination="getList" />
 		<!-- 添加子题目-->
-		<el-drawer :title="title" v-model="open" @close="handleClose" size="700px" modal-class="custom-drawer-modal">
-			<el-form ref="addformRef" :model="addform" :rules="addrules" class="el-form" label-width="100px">
+		<el-drawer :title="title" class="el-drawer-pr" size="25%" v-model="open" @close="handleClose"  modal-class="custom-drawer-modal">
+			<div class="el-drawer-line"></div>
+			<el-form ref="addformRef" :model="addform" :rules="addrules" class="el-form-height" label-width="100px">
 				<el-form-item label="内容类别:" prop="type" required>
 					<el-radio-group v-model="addform.type" @change="radioChange">
 						<el-radio-button v-for="(item, index) in popular_science_type" size="large"
@@ -169,19 +170,19 @@
 					</el-radio-group>
 				</el-form-item>
 				<el-form-item label="标题:" prop="title" required>
-					<el-input v-model="addform.title" placeholder="请输入标题" clearable />
+					<el-input v-model="addform.title" placeholder="请输入标题" clearable  class="el-drawer-input-width"/>
 				</el-form-item>
 				<el-form-item label="标签:" prop="labelIds_" required>
-					<el-select v-model="addform.labelIds_" multiple placeholder="请选择标签" :multiple-limit="5"
-						style="width: 100%">
+					<el-select v-model="addform.labelIds_" multiple placeholder="请选择标签" :multiple-limit="5" class="el-drawer-input-width"
+						>
 						<el-option v-for="item in labelList" :key="item.id" :label="item.name" :value="item.id" />
 					</el-select>
 				</el-form-item>
 				<el-form-item label="来源:" prop="source" required>
-					<el-input v-model="addform.source" placeholder="请输入来源" clearable />
+					<el-input v-model="addform.source" placeholder="请输入来源" clearable class="el-drawer-input-width"/>
 				</el-form-item>
 				<el-form-item label="作者:" prop="author" required>
-					<el-input v-model="addform.author" placeholder="请输入作者" clearable />
+					<el-input v-model="addform.author" placeholder="请输入作者" clearable class="el-drawer-input-width"/>
 				</el-form-item>
 				<!-- <el-form-item label="设备类型:" prop="softwareBrand" style="display: none;">
 					<el-checkbox-group v-model="addform.softwareBrand" >
@@ -207,7 +208,7 @@
 						</uploadALY>
 					</el-form-item>
 					<el-form-item label="音频介绍:" prop="introduce" required>
-						<el-input v-model="addform.introduce" type="textarea" placeholder="请输入音频介绍" clearable />
+						<el-input v-model="addform.introduce" type="textarea" placeholder="请输入音频介绍" clearable class="el-drawer-input-width"/>
 					</el-form-item>
 				</div>
 				<div v-if="addform.type == '2'">
@@ -219,12 +220,12 @@
 						</uploadALY>
 					</el-form-item>
 					<el-form-item label="视频介绍:" prop="introduce" required>
-						<el-input v-model="addform.introduce" type="textarea" placeholder="请输入视频介绍" clearable />
+						<el-input v-model="addform.introduce" type="textarea" class="el-drawer-input-width" placeholder="请输入视频介绍" clearable />
 					</el-form-item>
 				</div>
 				<template v-if="addform.type == '0'">
 					<el-form-item label="正文:" prop="text" required>
-						<Editor v-model="addform.text" :min-height="192"></Editor>
+						<Editor v-model="addform.text" :min-height="192" class="el-drawer-input-width"></Editor>
 					</el-form-item>
 				</template>
 				<el-form-item label="发布终端:" prop="softwareBrands" required v-if="adminStatus">
@@ -241,7 +242,7 @@
 				</el-form-item>
 				<template v-if="orgNatureArr.includes('0')">
 					<el-form-item label="教育阶段:" prop="stages" required>
-						<el-select v-model="addform.stages" multiple placeholder="请选择教育阶段">
+						<el-select v-model="addform.stages" multiple placeholder="请选择教育阶段" class="el-drawer-input-width">
 							<el-option v-for="item in org_stage" :key="item.value" :label="item.label"
 								:value="item.value" />
 						</el-select>
