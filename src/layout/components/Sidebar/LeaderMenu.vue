@@ -56,7 +56,9 @@
                     <!-- 登陆单位没有附属单位菜单权限的判断 -->
                     <!-- <app-link
                       @click="firstFun(route)"
-                      :to="route.name == 'OrgAuthority' && route.children[0].hidden ? route.children[1].pathTo
+                      :to="
+                        route.name == 'OrgAuthority' && route.children[0].hidden
+                          ? route.children[1].pathTo
                           : route.path + route.redirect
                       "
                     >
@@ -77,7 +79,7 @@
                         <template v-if="route.alwaysShow">
                           <app-link
                             v-if="child.meta && child.pathTo"
-                            @click="firstFun(route)"
+                            @click="firstnextFun(route)"
                             :to="child.pathTo"
                           >
                             <!-- <a :href="child.pathTo" v-if="child.meta && child.pathTo" @click="firstFun(route)" target="_top"> -->
@@ -143,7 +145,7 @@
                         <template v-if="route.alwaysShow">
                           <app-link
                             v-if="child.meta && child.pathTo"
-                            @click="firstFun(route)"
+                            @click="firstnextFun(route)"
                             :to="child.pathTo"
                           >
                             <!-- <a :href="child.pathTo" v-if="child.meta && child.pathTo" @click="firstFun(route)" target="_top"> -->
@@ -434,7 +436,30 @@ function handleSelect(key, keyPath) {
   //menuArr=keyPath
 }
 const roleData = ref({});
+function firstnextFun(e) {
+  roleData.value = {
+    orgId: getStorage("orgId"),
+    roleId: getStorage("roleId"),
+    menuId: e.menuId,
+  };
+  if (e.menuId == getStorage("menuId")) {
+    if (appStore.sidebar.opened) {
+      appStore.sidebar.opened = !appStore.sidebar.opened;
+    }
+    return false;
+  }
+  if (e.name == "homePage") {
+    roleData.value.menuId = "SY";
+    removeStorage("menuId");
+  }
+  console.log("??zouma 2");
+  usePermissionStore().getRoutersParamFun(roleData.value);
+  emit("firstFunClick", roleData.value);
 
+  if (appStore.sidebar.opened) {
+    appStore.sidebar.opened = !appStore.sidebar.opened;
+  }
+}
 function firstFun(e) {
   console.log(getStorage("guiding"), "getStorage()");
   if (getStorage("guiding")) {

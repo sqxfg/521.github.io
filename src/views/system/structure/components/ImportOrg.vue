@@ -2,12 +2,7 @@
   <div class="app-container">
     <backTop backTitle="导入组织数据"></backTop>
     <div style="padding-top: 55px">
-      <el-steps
-        :space="800"
-        :active="active"
-        finish-status="success"
-        align-center
-      >
+      <el-steps :space="800" :active="active" align-center>
         <el-step title="下载模板"></el-step>
         <el-step title="导入数据"></el-step>
         <el-step title="完成"></el-step>
@@ -75,7 +70,16 @@
           />
         </el-table>
         <div v-if="tableData.length == 0" class="nodataStyle">
-          <img src="../../../../assets/images/result-icon.png" alt="" />
+          <img
+            v-if="correct == 1"
+            src="../../../../assets/images/result-icon.png"
+            alt=""
+          />
+          <img
+            v-if="correct == 2"
+            src="../../../../assets/images/error-icon.png"
+            alt=""
+          />
           <div style="margin-top: 20px">
             {{ msg }}
           </div>
@@ -110,11 +114,14 @@
       </div>
       <div class="btnBox" v-if="active == 3">
         <!-- <el-button type="primary" @click="backTop">导入完成</el-button> -->
-        <el-button type="primary" @click="delTissueError('1')"
+        <el-button
+          v-if="tableData.length == 0 && correct == '1'"
+          type="primary"
+          @click="delTissueError('1')"
           >导入完成</el-button
         >
         <el-button
-          v-if="tableData.length > 0"
+          v-if="tableData.length > 0 || correct == '2'"
           type="primary"
           @click="delTissueError('2')"
           class="margin_f_100"
@@ -146,6 +153,7 @@ export default {
       active: 1,
       progress: 0,
       fileName: "",
+      correct: "",
       showProgress: false,
       uploadData: {
         // 是否显示弹出层（用户导入）
@@ -235,18 +243,6 @@ export default {
           }
         });
       }, 500);
-
-      //   setTimeout(() => {
-      //     this.progress = 50;
-      //     setTimeout((res) => {
-      //       this.progress = (event.loaded / event.total) * 100;
-      //       this.uploadData.isUploading = true;
-      //       this.$message({
-      //         message: `组织数据导入完成`,
-      //         type: "success",
-      //       });
-      //     }, 3000);
-      //   }, 1000);
     },
     // 导出错误数据
     userDetail() {
@@ -274,6 +270,11 @@ export default {
     /** 文件上传成功处理 */
     handleFileSuccess(response, file, fileList) {
       console.log(response, "response");
+      if (response.code == 200) {
+        this.correct = "1";
+      } else {
+        this.correct = "2";
+      }
       let data = response.data;
       this.msg = response.msg;
       setStorage("visMsg", this.msg);
@@ -283,7 +284,6 @@ export default {
             this.tableData.push(item);
           }
         });
-
         setTimeout((res) => {
           this.active = 3;
           //   setStorage("visImportData", JSON.stringify(this.tableData));

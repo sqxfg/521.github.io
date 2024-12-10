@@ -536,6 +536,7 @@ export default {
             required: true,
             validator: validateTelNum,
             trigger: "blur",
+            regName: "登录手机号",
           },
         ],
         roleIds: [

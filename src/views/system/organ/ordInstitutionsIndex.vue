@@ -147,7 +147,7 @@
           :model="info"
           class="_addInputs"
           ref="formRef"
-          :rules="rules"
+          :rules="formrules"
         >
           <el-form-item prop="orgName" label="单位名称 : ">
             {{ info.orgName }}
