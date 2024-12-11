@@ -3,130 +3,234 @@
 		@open="openDrawer" class="el-drawer-pr" size="25%" :title="title">
 
 		<div class="el-drawer-line"></div>
-		11
-		<!-- <el-form label-width="120px" class="el-form-height" :model="formVal" ref="formVal" :rules="rules">
-			<el-form-item prop="visitorName" label="姓名 : ">
-				<el-input v-model="formVal.visitorName" placeholder="请输入姓名" class="el-drawer-input-width"
-					:readonly="isRead" />
+
+
+		<el-form ref="addformRef" :model="addform" :rules="addrules" class="el-form-height" label-width="100px">
+			<el-form-item label="公告名称:" prop="noticeTitle" required>
+				<el-input v-model="addform.noticeTitle" placeholder="请输入标题" clearable class="el-drawer-input-width" />
 			</el-form-item>
-			<el-form-item prop="phonenumber" label="手机号 : " v-if="specification === '2'">
-				<el-input :disabled="type == 1" v-model="formVal.phonenumber" placeholder="请输入手机号"
-					class="el-drawer-input-width" type="number" :readonly="isRead" />
-			</el-form-item>
-			<el-form-item prop="identity" label="身份证号 : " v-if="specification === '3'">
-				<el-input :disabled="type == 1" v-model="formVal.identity" placeholder="请输入身份证号"
-					class="el-drawer-input-width" maxlength="50" :readonly="isRead" />
-			</el-form-item>
-			<el-form-item prop="nickName" label="人员账号 : " v-if="specification === '4' || specification === '5'">
-				<div v-if="type==0">
-					<el-input v-model="specificationVal" placeholder="请输入人员账号" style="width: 95px; "
-						class="nickNameLeft" disabled />
-	
-					<el-input :disabled="type == 1" v-model="formVal.nickName" placeholder="请输入人员账号"
-						style="width: 189px; " class="nickName" maxlength="20" :readonly="isRead" />
-				</div>
-				<el-input v-else :disabled="type == 1" v-model="formVal.nickName" placeholder="请输入人员账号"
-					class="el-drawer-input-width" maxlength="20" :readonly="isRead" />
-			</el-form-item>
-			<el-form-item prop="sex" label="性别 : ">
-				<el-select placeholder="请选择性别" v-model="formVal.sex" :disabled="isRead" class="el-drawer-input-width">
-					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item, index) of sexList"
-						:key="index" />
+			<el-form-item label="公告类型:" prop="noticeType" required>
+				<el-select v-model="addform.noticeType" placeholder="请选择标签" class="el-drawer-input-width">
+					<el-option v-for="item in sys_notice_type" :label="item.label" :value="item.value" />
 				</el-select>
 			</el-form-item>
-	
-			<el-form-item prop="birthday" label="出生日期 : ">
-				<el-date-picker v-model="formVal.birthday" :disabled="isRead" format="YYYY/MM/DD"
-					value-format="YYYY-MM-DD" type="date" :disabled-date="disabledDate" placeholder="请选择出生日期"
-					class="el-drawer-input-width" />
-			</el-form-item>
-			<el-form-item prop="nation" label="民族 : ">
-				<el-select placeholder="请选择民族" v-model="formVal.nation" :disabled="isRead"
-					class="el-drawer-input-width">
-					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item, index) of nationList"
-						:key="index" />
+			<el-form-item label="公告规则:" prop="noticeRule" required>
+				<el-select v-model="addform.noticeRule" placeholder="请选择规则" class="el-drawer-input-width">
+					<el-option v-for="item in sys_notice_rule" :label="item.label" :value="item.value" />
 				</el-select>
 			</el-form-item>
-			<el-form-item prop="visType" label="人员类型 : ">
-				<el-select placeholder="请选择人员类型" v-model="formVal.visType" :disabled="isRead"
-					class="el-drawer-input-width">
-					<el-option :label="item.typeName" :value="item.typeValue" v-for="(item, index) of typeNameList"
-						:key="index" />
-				</el-select>
+			<el-form-item label="发布时间 : " prop="startTime">
+
+				<el-date-picker v-model="addform.startTime" type="datetime" class="el-drawer-input-width"
+					value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择发布时间" />
 			</el-form-item>
-			<el-form-item prop="health" label="健康状态 : ">
-				<el-select placeholder="请选择健康状态" v-model="formVal.health" :disabled="isRead"
-					class="el-drawer-input-width">
-					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item, index) of healthList"
-						:key="index" />
-				</el-select>
+			<el-form-item label="结束时间 : " prop="endTime">
+
+				<el-date-picker v-model="addform.endTime" type="datetime" class="el-drawer-input-width"
+					value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择结束时间" />
 			</el-form-item>
-			<el-form-item prop="StrId" label="所属组织 : ">
-				<el-cascader ref="cascader" :options="treeList" :props="{
-	        value: 'strId',
-	        label: 'strName',
-	        checkStrictly: 'true',
-	        disabled: 'isDisabled',
-	      }" clearable :disabled="isRead || type == 1" placeholder="请选择所属组织" v-model="formVal.StrId"
-					@change="changeStr" class="el-drawer-input-width"></el-cascader>
+
+
+			<el-form-item label="发布终端" prop="terminal" required>
+				<el-radio-group v-model="addform.terminal">
+					<el-radio-button label="2">客户端</el-radio-button>
+					<el-radio-button label="3">用户端</el-radio-button>
+				</el-radio-group>
 			</el-form-item>
-			<el-form-item prop="joinTask" v-if="showJoin">
-				<div class="_radios">
-					<div class="_text _margin_0_auto">
-						当前组织内有测评任务，新添加人员是否加入此次测评任务？
-					</div>
-					<el-radio-group v-model="formVal.joinTask" class="_margin_0_auto">
-						<el-radio-button label="0">加入</el-radio-button>
-						<el-radio-button label="1">不加入</el-radio-button>
-					</el-radio-group>
-	
-				</div>
+			<el-form-item label="消息内容:" prop="noticeContent" required>
+				<Editor v-model="addform.noticeContent" :min-height="192" class="el-drawer-input-width"></Editor>
 			</el-form-item>
-		</el-form> -->
-		<div slot="footer" class="el-drawer-btns" v-if="type != 2">
-			<el-button @click="cancel('formVal')">取 消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')">确 定</el-button>
+			<el-form-item label="添加附件 : " required>
+				<el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx"
+					:before-upload="handleUploadImgBefore" class="avatar-uploader" :headers="headers" :limit="3"
+					:on-success="handleUploadSuccess" :on-exceed="on_exceed" :on-remove="handleRemove"
+					:file-list="addform.fileList">
+					<el-button size="default">点击上传</el-button>
+					<template #tip>
+						<div class="el-upload__tip">
+							支持上传jpg/jpeg/png/pdf/excel/doc上传文件大小不能超过10M
+						</div>
+					</template>
+				</el-upload>
+
+			</el-form-item>
+		</el-form>
+		<div slot="footer" class="el-drawer-btns" v-if="props.type != 2">
+			<el-button @click="cancel">取 消</el-button>
+			<el-button type="primary" @click="submitForm">
+				<span>提交</span>
+			</el-button>
 		</div>
 	</el-drawer>
 </template>
 
 <script setup>
+	import {
+		updateNotice,
+		addNotice,
+	} from "@/api/system/notice";
+	import {
+		getTenantName,
+		getToken
+	} from '@/utils/auth'
 	const isShow = ref(false);
 	const title = ref("");
-	
-	const props=defineProps({
-		
-		rightDrawer:{
-			type:Boolean,
-			default:false
-		},
-		type:{
-			type:String,
-		},
-		row:{
-			type:Object,
-		},
-	
+	const addform = ref({
+		noticeTitle: "",
+		noticeType: "",
+		noticeRule: "",
+		startTime: "",
+		endTime: "",
+		terminal: "2",
+		noticeContent: "",
+		fileList: "",
+	});
+	const addrules = {
+		noticeTitle: [{
+			required: true,
+			message: "公告名称不可为空",
+			trigger: "blur",
+		}, ],
+		noticeType: [{
+			required: true,
+			message: "请选择公告类型",
+			trigger: "blur",
+		}, ],
+		noticeRule: [{
+			required: true,
+			message: "请选择公告规则",
+			trigger: "blur",
+		}, ],
+
+		startTime: [{
+			required: true,
+			message: "请选择开始时间",
+			trigger: "blur",
+		}, ],
+		endTime: [{
+			required: true,
+			message: "请选择结束时间",
+			trigger: "blur",
+		}, ],
+		noticeContent: [{
+			required: true,
+			message: "消息内容不可为空",
+			trigger: "blur",
+		}, ],
+
+	};
+	const {
+		proxy
+	} = getCurrentInstance();
+	const emit = defineEmits(['notice:show']);
+	const {
+		sys_notice_type,
+		sys_notice_rule
+	} = proxy.useDict("sys_notice_type", "sys_notice_rule");
+
+	const headers = ref({
+		Authorization: "Bearer " + getToken(),
+		Tenantname: getTenantName()
 	})
-	
-	
-	function beforeClose() {
-		
+	const uploadUrl = ref(import.meta.env.VITE_APP_BASE_API + "/file/upload")
+
+	const props = defineProps({
+
+		rightDrawer: {
+			type: Boolean,
+			default: false
+		},
+		type: {
+			type: String,
+		},
+		row: {
+			type: Object,
+		},
+
+	})
+	const cancel = () => {
+		emit('notice:show', false);
+	};
+	const submitForm = () => {
+		proxy.$refs["addformRef"].validate((valid) => {
+			if (valid) {
+
+				let enclosure = []
+				let enclosureName = []
+				if (addform.value.fileList.length > 0) {
+					addform.value.fileList.forEach(item => {
+						enclosure.push(item.url)
+						enclosureName.push(item.name)
+					})
+				}
+				addform.value.noticeFiles = enclosure.join(",")
+				addform.value.noticeFilesName = enclosureName.join(",")
+
+				if (props.type == "0") {
+					// addNotice().then(res=>{
+					// 	console.log(res,"？？");
+					// })
+					console.log("添加");
+				} else if (props.type == "1") {
+					//	updateNotice().then(res=>{
+					// 	console.log(res,"？？");
+					// })
+					console.log("编辑");
+				}
+			}
+		})
 	}
+
+	function handleRemove(file, fileList) {
+		addform.value.fileList = fileList
+	}
+
+	function handleUploadSuccess(res, file) {
+		if (res.code === 200) {
+			let data = {
+				name: res.data.name,
+				url: res.data.url
+			}
+
+			addform.value.fileList.push(data)
+		}
+	}
+
+	function on_exceed() {
+		this.$message.error('附件最多可上传3个!');
+	}
+
+	//文件上传前
+	function handleUploadImgBefore(file) {
+		const is10M = file.size / 1024 / 1024 < 10;
+		if (!is10M) {
+			this.$message.error('上传附件大小不能超过 10MB!');
+			return false
+		}
+	}
+
+	function beforeClose() {
+		cancel()
+	}
+
+
 	function openDrawer() {
-		
-		if(props.type=="0"){
-			title.value="添加公告"
-		}else if(props.type=="1"){
-			title.value="编辑公告"
-		}else{
-			title.value="查看公告"
+
+		if (props.type == "0") {
+			title.value = "添加公告"
+		} else if (props.type == "1") {
+			title.value = "编辑公告"
+		} else {
+			title.value = "查看公告"
 		}
 	}
 	watch(() => props.rightDrawer, (val) => {
-		isShow.value=val
+		isShow.value = val
 	})
 </script>
 
-<style>
+<style scoped>
+	:deep(.el-form-item) {
+		align-items: flex-start;
+	}
 </style>

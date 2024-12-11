@@ -55,12 +55,12 @@
 			<el-table-column label="状态" align="center" prop="createTime" width="180" />
 			<el-table-column label="操作" align="center" class-name="small-padding fixed-width">
 				<template #default="scope">
-					<el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row,'2')"
+					<el-button link type="primary"  @click="handleUpdate(scope.row,'2')"
 						v-hasPermi="['system:notice:edit']">查看</el-button>
-					<el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row,'1')"
+					<el-button link type="primary"  @click="handleUpdate(scope.row,'1')"
 						v-hasPermi="['system:notice:edit']">修改</el-button>
-					<el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-						v-hasPermi="['system:notice:remove']">撤销</el-button>
+					<el-button link type="primary"  @click="handleDelete(scope.row)"
+						v-hasPermi="['system:notice:remove']">删除</el-button>
 				</template>
 			</el-table-column>
 		</el-table>
@@ -68,17 +68,14 @@
 		<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 			v-model:limit="queryParams.pageSize" @pagination="getList" />
 
-		<addNoticeView :rightDrawer="open" :type="type" :row="row"></addNoticeView>
+		<addNoticeView :rightDrawer="open" @notice:show="changeShowNotice" :type="type" :row="row"></addNoticeView>
 	</div>
 </template>
 
 <script setup name="Notice">
 	import {
 		listNotice,
-		getNotice,
 		delNotice,
-		addNotice,
-		updateNotice
 	} from "@/api/system/notice";
 	import addNoticeView from "./addNotice";
 	const {
@@ -86,8 +83,9 @@
 	} = getCurrentInstance();
 	const {
 		sys_notice_status,
-		sys_notice_type
-	} = proxy.useDict("sys_notice_status", "sys_notice_type");
+		sys_notice_type,
+		sys_notice_rule
+	} = proxy.useDict("sys_notice_status", "sys_notice_rule","sys_notice_type");
 
 	const noticeList = ref([]);
 	const open = ref(false);
@@ -128,7 +126,10 @@
 		form,
 		rules
 	} = toRefs(data);
-
+	
+	const changeShowNotice = (val) => {
+	  open.value = val;
+	};
 	/** 查询公告列表 */
 	function getList() {
 		loading.value = true;
@@ -182,11 +183,7 @@
 		open.value = true;
 		row.value=row
 		type.value=typeVal
-		// const noticeId = row.noticeId || ids.value;
-		// getNotice(noticeId).then(response => {
-		// 	form.value = response.data;
-		// 	open.value = true;
-		// });
+		
 	}
 	/** 提交按钮 */
 	function submitForm() {
@@ -210,8 +207,8 @@
 	}
 	/** 删除按钮操作 */
 	function handleDelete(row) {
-		const noticeIds = row.noticeId || ids.value
-		proxy.$modal.confirm('是否确认删除公告编号为"' + noticeIds + '"的数据项？').then(function() {
+		const noticeIds = row.noticeId 
+		proxy.$modal.confirm('是否确认删除该公告？').then(function() {
 			return delNotice(noticeIds);
 		}).then(() => {
 			getList();
