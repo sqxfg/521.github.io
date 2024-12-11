@@ -36,8 +36,8 @@ echartInit(xAxisData,yAxisData)
         var option = {
             grid: {
      
-     bottom: '22%',  // 距离底部的距离
-    top:'2%',
+     bottom: '15%',  // 距离底部的距离
+    top:'12%',
     left:'0%',
     right:'0%',
   
@@ -53,7 +53,7 @@ echartInit(xAxisData,yAxisData)
                 "</br>" +
                 parms[0].marker +
                 
-                parms[0].value + '次'
+                parms[0].value + '分'
               return str;
             },
    
@@ -66,8 +66,8 @@ echartInit(xAxisData,yAxisData)
             containLabel: true,
             left: "10%",
             top: "10%",
-            bottom: "10%",
-            right: "10%",
+            bottom: "2%",
+            right: "2%",
           },
           xAxis: {
             type: "category",

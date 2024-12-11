@@ -597,6 +597,7 @@ function handleWheel(event) {
 .mapWrapper {
   width: 100%;
   height: 50vh;
+  min-height: 476px;
   padding: 0 10px;
 position: relative;
   cursor: pointer;
@@ -626,7 +627,7 @@ color: #A9B7CF;
 width: 80px;
 position: absolute;
 z-index: 99;
- right: 0;
+ right: 3%;
  top: 5%;
 }
 .el-loading-mask{

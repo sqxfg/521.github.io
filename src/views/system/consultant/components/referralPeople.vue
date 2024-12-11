@@ -50,6 +50,12 @@
         row-key="userId"
         @selection-change="handleSelectionChange"
       >
+      <template #empty>
+      <div  class="empty-box">
+        <img  class="noDataImage" src="@/assets/images/noData.png" alt="">
+                <p class='noData'>暂无数据~</p>
+      </div>   
+    </template>
         <el-table-column type="selection" width="55" />
         <el-table-column
           label="序号"
@@ -292,7 +298,7 @@ export default {
       this.$router.push({
         path: "interveneRecord",
         query: {
-          taskId: row.templateId,
+          taskId: row.taskId,
           visId: row.visId,
           tenantName: row.tenantName,
           visitorName: row.visName,
@@ -318,15 +324,19 @@ export default {
       this.getList();
     },
     process(type, row) {
+    
       // type 0个体1团体
    
       if (type == "1" && this.tableCheckedVal.length < 1) {
         this.$message.error("请选择数据后再进行批量操作");
         return false;
-      }
-      else if(   this.selectionList.filter(el=>el.interveneType=='2').length>0){
+      }else if(!row){
+        console.log(this.selectionList)
+        if(type == "1"&&this.selectionList.filter(el=>el.interveneType=='2').length>0){
         this.$message.error("所选数据中包含已解除数据");
         return false;
+      }
+
       }
 
       this.type = type;
@@ -334,10 +344,9 @@ export default {
       this.rightDrawer = true;
     },
 
-    // 多选框选中数据
     handleSelectionChange(selection) {
       this.tableCheckedVal = selection.map(
-        (item) => item.templateId + "&" + item.visId + "&" + item.visName
+        (item) => item.taskId + "&" + item.visId + "&" + item.visName+ "&" + item.templateId
       );
       this.selectionList=selection
       this.single = selection.length !== 1;
@@ -386,5 +395,8 @@ export default {
 
 .border_t {
   border-bottom: 1px solid #ebeef5;
+}
+:deep(.el-tooltip) :last-child{
+  border: none;
 }
 </style>
