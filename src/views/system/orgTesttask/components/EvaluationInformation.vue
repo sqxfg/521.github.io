@@ -40,15 +40,7 @@
 					{{visTypeName}}
 				</el-form-item>
 				<el-form-item label="下属企业 :" v-if="detailRow.taskGroup==1">
-					<div>
-						<div class="_img">图片</div>
-						<div>
-							<el-button size="small" type="primary" link @click="goDetail(scope.row)">查看
-							</el-button>
-							<el-button size="small" type="primary" link @click="goDetail(scope.row)">下载
-							</el-button>
-						</div>
-					</div>
+					{{detailRow.taskOrgName?detailRow.taskOrgName.slice(1,-1):"暂无"}}
 				</el-form-item>
 				<el-form-item label="测评对象 :" v-if="detailRow.taskGroup!=2">
 					<div class="_personList">
