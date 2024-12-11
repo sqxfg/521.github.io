@@ -674,6 +674,17 @@ export default {
 
     // 添加/编辑框
     submitForm() {
+      if (this.formVal.namePrefix) {
+        if (!/^[a-zA-Z]+$/.test(this.formVal.namePrefix)) {
+          this.$message({
+            message: "账号前缀必须纯字母",
+            type: "warning",
+          });
+          return;
+        } else {
+          return true;
+        }
+      }
       this.$refs["formVal"].validate((valid) => {
         if (valid) {
           this.$refs["formVal1"].validate((valid) => {

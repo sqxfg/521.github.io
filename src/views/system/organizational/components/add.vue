@@ -524,6 +524,17 @@ export default {
     },
     // 添加/编辑框
     submitForm(formName) {
+      if (this.formVal.namePrefix) {
+        if (!/^[a-zA-Z]+$/.test(this.formVal.namePrefix)) {
+          this.$message({
+            message: "账号前缀必须纯字母",
+            type: "warning",
+          });
+          return;
+        } else {
+          return true;
+        }
+      }
       this.$refs[formName].validate((valid) => {
         if (valid) {
           this.formVal.areaCode = this.formVal.AreaCode.join("-");
