@@ -173,7 +173,7 @@
 									type: 'success'
 								});
 
-								this.isShow = false
+								this.cancel(formName)
 								this.getList()
 							}
 						})
@@ -185,6 +185,7 @@
 			cancel(formName) {
 				this.isShow = false
 				this.$refs[formName].resetFields();
+				this.formVal.fileList=[]
 			},
 
 			handleRemove(file, fileList) {

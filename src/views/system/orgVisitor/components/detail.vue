@@ -396,7 +396,7 @@
 					},
 					{
 						label: "所属组织",
-						value: detail.strName.slice(0, -1),
+						value: detail.strName,
 					},
 					{
 						label: "账号状态",

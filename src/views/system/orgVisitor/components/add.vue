@@ -212,10 +212,7 @@
 				this.$refs.cascader.togglePopperVisible(false)
 			},
 			openDrawer() {
-				let userObj = JSON.parse(getStorage("userObj"))
-				if (userObj.namePrefix) {
-					this.specificationVal = userObj.namePrefix
-				}
+				
 				this.specification = getStorage("specification");
 				this.isRead = false;
 				this.showJoin = false;
@@ -341,27 +338,31 @@
 			},
 		},
 		mounted() {
-			// this.specification = getStorage("specification");
-			// if (this.specification == "2") {
-			// 	this.rules.phonenumber = [{
-			// 		required: true,
-			// 		validator: validateTelNum,
-			// 		trigger: "blur",
-			// 	}, ];
-			// } else if (this.specification == "3") {
-			// 	this.rules.identity = [{
-			// 		required: true,
-			// 		validator: validateIdNumber,
-			// 		trigger: "blur",
-			// 	}, ];
-			// } else if (this.specification == "4" || this.specification == "5") {
-			// 	this.rules.nickName = [{
-			// 		required: true,
-			// 		validator: validateNickNameOther,
-			// 		trigger: "blur",
-			// 		specificationVal: this.specificationVal,
-			// 	}, ];
-			// }
+			let userObj = JSON.parse(getStorage("userObj"))
+			if (userObj.namePrefix) {
+				this.specificationVal = userObj.namePrefix
+			}
+			this.specification = getStorage("specification");
+			if (this.specification == "2") {
+				this.rules.phonenumber = [{
+					required: true,
+					validator: validateTelNum,
+					trigger: "blur",
+				}, ];
+			} else if (this.specification == "3") {
+				this.rules.identity = [{
+					required: true,
+					validator: validateIdNumber,
+					trigger: "blur",
+				}, ];
+			} else if (this.specification == "4" || this.specification == "5") {
+				this.rules.nickName = [{
+					required: true,
+					validator: validateNickNameOther,
+					trigger: "blur",
+					specificationVal: this.specificationVal,
+				}, ];
+			}
 		}
 
 	};
