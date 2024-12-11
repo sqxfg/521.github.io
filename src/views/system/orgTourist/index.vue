@@ -139,7 +139,7 @@
 			},
 			reset() {
 				this.$refs.queryForm.resetFields();
-				this.createTime = "";
+				console.log(this.queryParams,"??");
 				this.getList();
 			},
 
@@ -182,6 +182,7 @@
 			getList() {
 				this.loading = true;
 				this.queryParams.orgId = getStorage("orgId");
+				this.queryParams.dateRange=this.queryParams.dateRange?this.queryParams.dateRange:[],
 				console.log(this.queryParams.dateRange, "this.queryParams.dateRange");
 				getOrgTourist(
 					this.addDateRange(this.queryParams, this.queryParams.dateRange)
