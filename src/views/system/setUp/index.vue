@@ -65,7 +65,7 @@
 			changeStatus() {
 
 				
-					this.$confirm("设置成功后需重新登陆才可生效,是否重新登陆？", "提示", {
+					this.$confirm("设置成功后需重新登录才可生效,是否重新登录？", "提示", {
 						confirmButtonText: "立即退出",
 						cancelButtonText: "稍后处理",
 					})

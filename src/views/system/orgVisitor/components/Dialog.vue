@@ -3,7 +3,7 @@
 		@closed="beforeClose" @open="open">
 		<span>{{dialogData.dialogContent}}</span>
 		<template #footer>
-			<el-form class="_addInputs" :model="formVal" ref="formVal" v-if="dialogData.isPas" :rules="rules">
+			<el-form class="_addInputs" @submit.native.prevent :model="formVal" ref="formVal" v-if="dialogData.isPas" :rules="rules">
 				<el-form-item prop="password" label="新密码 : " required>
 					<el-input class="el-drawer-input-width" v-model="formVal.password" placeholder="请输入密码"
 						type="password" show-password @input="checkPWD" />
