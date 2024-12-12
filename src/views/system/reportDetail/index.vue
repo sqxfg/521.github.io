@@ -65,10 +65,25 @@
 								</el-button>
 								<template #dropdown>
 									<el-dropdown-menu>
-										<el-dropdown-item command="0">导出报告</el-dropdown-item>
-										<el-dropdown-item command="1">导出列表</el-dropdown-item>
-										<el-dropdown-item command="2">导出原始数据</el-dropdown-item>
-										<el-dropdown-item command="3">导出选项统计</el-dropdown-item>
+										<el-dropdown-item command="0">导出报告<el-icon v-if="showReportIcon" color="red"
+												size="12px">
+												<StarFilled />
+											</el-icon>
+										</el-dropdown-item>
+
+										<el-dropdown-item command="1">导出列表<el-icon v-if="showListIcon" color="red"
+												size="12px">
+												<StarFilled />
+											</el-icon></el-dropdown-item>
+										<el-dropdown-item command="2">导出原始数据<el-icon v-if="showOriginalIcon" color="red"
+												size="12px">
+												<StarFilled />
+											</el-icon></el-dropdown-item>
+											
+										<el-dropdown-item command="3">导出选项统计<el-icon v-if="showOptionIcon" color="red"
+												size="12px">
+												<StarFilled />
+											</el-icon></el-dropdown-item>
 									</el-dropdown-menu>
 								</template>
 							</el-dropdown>
@@ -215,7 +230,9 @@
 				<repairTest :showRepairTest="showRepairTest" :taskId="queryParams.taskId"></repairTest>
 			</div>
 		</div>
-		<importDataView :showDialog="showDialog" :importData="importData"></importDataView>
+		<importDataView :showDialog="showDialog"  @showReportIconFun="changeShowReport"
+		@showListIconFun="changeShowList" @showOriginalIconFun="changeShowOriginal"  @showOptionIconFun="changeShowOption"
+			:importData="importData"></importDataView>
 	</div>
 </template>
 
@@ -223,7 +240,8 @@
 	import repairTest from "./components/repairTest"
 	import {
 		getStorage,
-		getTenantName
+		getTenantName,
+		setStorage
 	} from "@/utils/auth"
 	import {
 		taskTesterList,
@@ -263,7 +281,10 @@
 				taskTesterListData: [],
 				sexList: [],
 				isDisabled: true,
-
+				showReportIcon: false,
+				showListIcon: false,
+				showOriginalIcon:false,
+				showOptionIcon:false
 			}
 		},
 		components: {
@@ -271,20 +292,39 @@
 		},
 		methods: {
 			
+			changeShowOption(val) {
+				setStorage("showOptionIcon", val)
+				this.showOptionIcon = val
+			},
+			changeShowOriginal(val) {
+				setStorage("showOriginalIcon", val)
+				this.showOriginalIcon = val
+			},
+			changeShowList(val) {
+				setStorage("showListIcon", val)
+				this.showListIcon = val
+			},
+			changeShowReport(val) {
+				setStorage("showReportIcon", val)
+				this.showReportIcon = val
+			},
 			exportView(e) {
 				this.showDialog = true
+				
 				if (e == '1') {
 					let data = {
 						taskId: this.queryParams.taskId,
 						status: this.queryParams.status
 					}
+					
 					this.importData = {
 						title: "导出列表",
 						content: `您是否要导出列表数据?`,
 						data: data,
 						url: "testtask/testtask/exportTaskTester",
 						fileName: `任务列表${this.getNowData()}.xlsx`,
-						importType: e
+						importType: e,
+						showEnd:this.showListIcon
 					}
 				} else
 				if (e == '2') {
@@ -299,7 +339,9 @@
 						data: data,
 						url: "testtask/testtask/exportRowData",
 						fileName: `原始数据列表${this.getNowData()}.xlsx`,
-						importType: e
+						importType: e,
+						showEnd:this.showOriginalIcon
+						
 					}
 				} else if (e == '3') {
 					let data = {
@@ -311,7 +353,8 @@
 						data: data,
 						url: "testtask/testtask/exportTestResult",
 						fileName: `选项统计列表${this.getNowData()}.xlsx`,
-						importType: e
+						importType: e,
+						showEnd:this.showOptionIcon
 					}
 				} else {
 
@@ -330,7 +373,8 @@
 						data: data,
 						url: "testtask/taskReport/exportAllSingle",
 						fileName: `个体报告${this.getNowData()}.zip`,
-						importType: e
+						importType: e,
+						showEnd:this.showReportIcon
 					}
 					if (this.tableCheckedVal.length == 0) {
 						this.importData.content = "您是否要导出所有人员数据报告?"
@@ -447,8 +491,6 @@
 					this.taskTesterListData = res.rows
 					this.total = res.total
 
-					console.log(this.$route.query.repairState, this.taskTesterListData,
-						"this.$route.query.repairState");
 					if (this.taskTesterListData.length > 0 && (this.taskTesterListData[0].orgTesttask.taskStatus ==
 							"4" || this.taskTesterListData[0].orgTesttask.taskStatus ==
 							"2") && this.$route.query.repairState == '0') {
@@ -473,7 +515,18 @@
 			getData("sys_user_sex").then(res => {
 				this.sexList = res.data
 			})
-
+			if (this.queryParams.taskId != getStorage("reportDetailTaskId")) {
+				this.showReportIcon = false
+				this.showListIcon = false
+				this.showOriginalIcon = false
+				this.showOptionIcon=false
+			} else {
+				this.showReportIcon = getStorage('showReportIcon') === 'false' ? false : true
+				this.showListIcon = getStorage('showListIcon') === 'false' ? false : true
+				this.showOriginalIcon = getStorage('showOriginalIcon') === 'false' ? false : true
+				this.showOptionIcon = getStorage('showOptionIcon') === 'false' ? false : true
+				
+			}
 		}
 	}
 </script>
