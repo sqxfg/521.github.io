@@ -131,10 +131,10 @@
           />
         </el-select>
         <!-- <div>当前负责人未关联管理员角色，请及时关联对应账号角色</div> -->
-        <div style="color: #d88208">
-          负责人不存在的话，请在子管理员页面添加。
-        </div>
       </el-form-item>
+      <div style="color: #d88208; text-align: center; margin-bottom: 10px">
+        负责人不存在的话，请在子管理员页面添加。
+      </div>
       <div class="lable-title" v-if="type == 4">输入您要添加的组织 :</div>
       <el-form-item v-if="type == 4" prop="strName">
         <el-input
@@ -185,9 +185,9 @@
         class=" "
         >完成</el-button
       >
-      <!-- <el-button type="primary" @click="cancel('formVal')" class="cancel"
+      <el-button type="primary" @click="cancel('formVal')" class="cancel"
         >取消</el-button
-      > -->
+      >
       <el-button
         v-if="type != '3'"
         @click="submitForm('formVal', '0')"
