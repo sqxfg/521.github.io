@@ -377,7 +377,7 @@ const cancelHF = (row, e) => {
   data.modelDetailId = row.id;
   data.dateTime = e.date;
   proxy.$modal
-    .confirm("您是否要恢复当前日期的排版记录？")
+    .confirm("您是否要恢复当前日期的排班记录？")
     .then(() => {
       recoverSchedule(data).then((res) => {
         if (res.code == 200) {
