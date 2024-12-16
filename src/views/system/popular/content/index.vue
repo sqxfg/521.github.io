@@ -22,6 +22,7 @@
 	const userStore = useUserStore()
 	const adminStatus = computed(() => userStore.adminStatus)
 	const level = computed(() => userStore.level)
+	level.value=Number(level.value)
 	console.log(level,"level");
 	const activeName = ref('0')
 
