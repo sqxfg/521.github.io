@@ -1,12 +1,11 @@
 import {
-	createApp
+    createApp
 } from 'vue'
 
 import Cookies from 'js-cookie'
 
 import ElementPlus from 'element-plus'
 import locale from 'element-plus/lib/locale/lang/zh-cn' // 中文语言
-
 
 import '@/assets/styles/index.scss' // global css
 import '@/assets/fonts/fonts.css'
@@ -18,18 +17,18 @@ import directive from './directive' // directive
 // 引入echarts
 import VChart from "vue-echarts";
 import {
-	use
+    use
 } from "echarts/core";
 import "echarts";
 
 // 注册指令
 import plugins from './plugins' // plugins
 import {
-	download
+    download
 } from '@/utils/request'
 // 获取当前年月日
 import {
-	getNowData
+    getNowData
 } from '@/utils/nowDate'
 
 // svg图标
@@ -39,15 +38,15 @@ import elementIcons from '@/components/SvgIcon/svgicon'
 import './permission' // permission control
 
 import {
-	useDict
+    useDict
 } from '@/utils/dict'
 import {
-	parseTime,
-	resetForm,
-	addDateRange,
-	handleTree,
-	selectDictLabel,
-	selectDictLabels
+    parseTime,
+    resetForm,
+    addDateRange,
+    handleTree,
+    selectDictLabel,
+    selectDictLabels
 } from '@/utils/ruoyi'
 
 
@@ -116,8 +115,8 @@ app.component('svg-icon', SvgIcon)
 directive(app)
 // 使用element-plus 并且设置全局的大小
 app.use(ElementPlus, {
-	locale: locale,
-	// 支持 large、default、small
-	size: Cookies.get('size') || 'default'
+    locale: locale,
+    // 支持 large、default、small
+    size: Cookies.get('size') || 'default'
 })
 app.mount('#app')

@@ -59,7 +59,7 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item prop="educational" label="教育学制 : " v-if="stageVal">
+        <el-form-item label="教育学制 : " v-if="stageVal">
           <el-select
             placeholder="请选择教育学制"
             v-model="formVal.educational"
@@ -209,7 +209,6 @@
           单位个数与系统无关，每增加一个单位其总数+1。
         </div>
         <el-form-item
-          prop="specification"
           label="人员账号生成规则 : "
           label-width="200px"
           v-if="formVal.orgNature !== '5'"
@@ -231,11 +230,7 @@
         <div class="textStyle" v-if="formVal.orgNature !== '5'">
           账号生成规则为：【SDDT+年月日+序列】例如：SDDT202305071
         </div>
-        <el-form-item
-          prop="namePrefix"
-          label="人员账号前缀 : "
-          v-if="showRuleInput"
-        >
+        <el-form-item label="人员账号前缀 : " v-if="showRuleInput">
           <el-input
             class="_inputWidth"
             v-model="formVal.namePrefix"
@@ -469,6 +464,7 @@ export default {
             required: true,
             validator: validateTelNum,
             trigger: "blur",
+            regName: "登录手机号",
           },
         ],
         roleIds: [
@@ -490,7 +486,14 @@ export default {
       },
     };
   },
-
+  watch: {
+    "formVal.orgNature"(val) {
+      this.changeOrgNature(val);
+    },
+    "formVal.specification"(val) {
+      this.changeRule(val);
+    },
+  },
   methods: {
     changeRule(e) {
       if (e == 1 || e == 0 || e == 5) {

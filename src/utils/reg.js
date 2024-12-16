@@ -241,29 +241,42 @@ export function validateCounselorIntroduce(rule, value, callback) {
 
 //手机号
 export function validateTelNum(rule, value, callback) {
-    let reg = /^[1][3,4,5,6,7,8,9][0-9]{9}$/
-    if (rule.required) {
-        if (value) {
-            if (value.length != 11) {
-                callback(new Error('请输入规范的手机号'));
-            } else if (!reg.test(value)) {
-                callback(new Error('请输入规范的手机号'));
-            }
-        } else {
-            callback(new Error('手机号不能为空'));
-        }
-    } else {
-        if (value) {
-            if (value.length != 11) {
-                callback(new Error('请输入规范的手机号'));
-            } else if (!reg.test(value)) {
-                callback(new Error('请输入规范的手机号'));
-            }
-        }
+    // let reg = /^[1][3,4,5,6,7,8,9][0-9]{9}$/
+    // if (rule.required) {
+    //     if (value) {
+    //         if (value.length != 11) {
+    //             callback(new Error('请输入规范的手机号'));
+    //         } else if (!reg.test(value)) {
+    //             callback(new Error('请输入规范的手机号'));
+    //         }
+    //     } else {
+    //         callback(new Error('手机号不能为空'));
+    //     }
+    // } else {
+    //     if (value) {
+    //         if (value.length != 11) {
+    //             callback(new Error('请输入规范的手机号'));
+    //         } else if (!reg.test(value)) {
+    //             callback(new Error('请输入规范的手机号'));
+    //         }
+    //     }
 
+    // }
+    // return callback();
+    const reg = /^[1][3,4,5,6,7,8,9][0-9]{9}$/
+    if (value === undefined) {
+        return callback()
+    }
+    if (value === '') {
+        callback(new Error('请输入手机号'))
+    } else {
+        if ((!reg.test(value)) && value !== '') {
+            callback(new Error('请输入正确的手机号'))
+        } else {
+            callback()
+        }
     }
 
-    return callback();
 };
 //上级单位
 export function validateSuperiorOrg(rule, value, callback) {

@@ -488,8 +488,15 @@ const exportsReport = () => {
 function submit() {
   proxy.$refs.formValss.validate((valid, fields) => {
     if (valid) {
-      info.value.areaCode = info.value.areaCode.join("-");
-      saveOrganizational(info.value).then((res) => {
+      let data = {
+        areaRegion: info.value.areaRegion,
+        areaCode: info.value.areaCode.join("-"),
+        areaAddress: info.value.areaAddress,
+        introduce: info.value.introduce,
+        orgId: info.value.orgId,
+      };
+      //   info.value.areaCode = info.value.areaCode.join("-");
+      saveOrganizational(data).then((res) => {
         if (res.code == 200) {
           proxy.$modal.msgSuccess("修改成功");
           isedit.value = false;

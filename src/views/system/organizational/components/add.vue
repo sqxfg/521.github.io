@@ -147,7 +147,7 @@
           placeholder="请输入单位名称"
         />
       </el-form-item>
-      <el-form-item label="单位地址 : ">
+      <el-form-item prop="AreaCode" label="单位地址 : ">
         <el-cascader
           class="m-2 el-drawer-input-width"
           placeholder="请选择单位地址"

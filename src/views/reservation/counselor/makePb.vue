@@ -42,6 +42,18 @@
             end-placeholder="结束日期"
             :disabled-date="disabledDate"
           />
+
+          <!-- <el-date-picker
+            v-model="dateList"
+            type="dates"
+            :shortcuts="shortcuts"
+            @change="changeDatelist"
+            format="YYYY/MM/DD"
+            value-format="YYYY-MM-DD"
+            :disabled-date="disabledDate"
+            placeholder="选择多个日期"
+          >
+          </el-date-picker> -->
         </el-form-item>
         <el-form-item prop="type" label="排班时段 : ">
           <el-radio-group v-model="data.type" @input="checkEvaluation">
@@ -169,6 +181,33 @@
         </div>
       </el-form>
     </div>
+    <!-- 排班弹窗 -->
+    <el-drawer
+      :title="排班"
+      v-model="open"
+      size="25%"
+      modal-class="custom-drawer-modal"
+      class="el-drawer-pr"
+    >
+      <el-table
+        :data="dataList"
+        ref="myTable"
+        @selection-change="handleSelectionChange"
+      >
+        <el-table-column prop="date" label="预约日期"> </el-table-column>
+        <el-table-column
+          type="selection"
+          width="55"
+          align="center"
+        ></el-table-column>
+      </el-table>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">取 消</el-button>
+        </div>
+      </template>
+    </el-drawer>
   </div>
 </template>
 
@@ -188,6 +227,7 @@ import {
 } from "@/utils/reg.js";
 const { proxy } = getCurrentInstance();
 const router = useRouter();
+const dateList = ref([]);
 const data = ref({
   counselorId: "",
   roleId: "",
@@ -206,7 +246,22 @@ const modelScenario = ref("");
 const disabledDate = (time) => {
   return time.getTime() <= Date.now();
 };
-
+const shortcuts = [
+  //   {
+  //     text: "未来7天",
+  //     value: () => {
+  //       const date = new Date();
+  //       date.setTime(date.getTime() + 3600 * 1000 * 24);
+  //       const arr = [];
+  //       for (let i = 0; i < 7; i++) {
+  //         arr.push(date);
+  //         date.setTime(date.getTime() + 3600 * 1000 * 24);
+  //       }
+  //       return arr;
+  //     },
+  //   },
+];
+const isAllSelected = ref(false);
 // 可选排班人员
 const peopleList = ref([]);
 // 类型0咨询师 1咨询室
@@ -304,6 +359,8 @@ onMounted(() => {
   getModels();
 });
 const roleList = ref({});
+const dataList = ref([]);
+const open = ref(false);
 const checkEvaluation = (e) => {
   modelScenario.value = e.target._value;
   temList.value = [];
@@ -317,6 +374,7 @@ const checkEvaluation = (e) => {
     modelData.value = res;
   });
 };
+
 // 选择人员
 const selectUser = (e) => {
   console.log(e, 179);
@@ -353,6 +411,9 @@ watch(
   },
   { deep: true }
 );
+const changeDatelist = (e) => {
+  console.log(e, 193);
+};
 
 // 选择日期
 const changeDate = () => {
@@ -496,6 +557,12 @@ const cancle = () => {
     border: 1px solid #d7d7d7;
     margin-right: 2%;
   }
+}
+.datefooter {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
 }
 .rankSee {
   display: flex;

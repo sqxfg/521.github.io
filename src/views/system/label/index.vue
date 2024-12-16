@@ -73,7 +73,7 @@
             link
             type="primary"
             size="small"
-            v-if="scope.row.type == '1'"
+            v-if="scope.row.type == '1' || adminStatus"
             v-hasPermi="['system:label:edit']"
             @click="handleUpdate(scope.row)"
             >修改</el-button
@@ -82,7 +82,7 @@
             link
             type="primary"
             size="small"
-            v-if="scope.row.type == '1'"
+            v-if="scope.row.type == '1' || adminStatus"
             v-hasPermi="['system:label:remove']"
             @click="handleDelete(scope.row)"
             >删除</el-button
@@ -186,6 +186,7 @@
 <script setup name="labels">
 import useDictStore from "@/store/modules/dict";
 import { getTenantName, getStorage } from "@/utils/auth";
+import useUserStore from "@/store/modules/user";
 import {
   addScaleLabel,
   getLabelList,
@@ -203,6 +204,8 @@ const queryParams = ref({
   name: undefined,
   labelType: undefined,
 });
+const userStore = useUserStore();
+const adminStatus = computed(() => userStore.adminStatus);
 const rules = reactive({
   name: [
     {

@@ -423,6 +423,7 @@ const cancelfun = (e) => {
   counselorId.value = e.counselorId;
   let counselorName = e.counselorName;
   open.value = true;
+  dataList.value = [];
   getCounselorScheduleList(e.counselorId).then((res) => {
     let list = [];
     res.data.optTime.forEach((item) => {
