@@ -172,6 +172,7 @@ export default {
         url: "",
       },
       processNum: "",
+      timer: null,
       downLoadUrl: "system/orgVisitor/importTemplate", //模板下载地址
       tableData: [],
       msg: "",
@@ -217,6 +218,12 @@ export default {
       this.msg = getStorage("visMsg");
     }
   },
+  beforeDestroy() {
+    // 在组件销毁前，清除定时器，避免内存泄漏
+    if (this.timer) {
+      clearInterval(this.timer);
+    }
+  },
   methods: {
     indexMethod(index) {
       return (1 - 1) * 1 + index + 1;
@@ -225,13 +232,13 @@ export default {
     handleFileUploadProgress(event, file, fileList) {
       this.fileName = file.name;
       this.showProgress = true;
-      let timer = setInterval(() => {
+      this.timer = setInterval(() => {
         getImportProcess(this.processNum).then((res) => {
           this.progress = res.data.percent.slice(0, -1);
           console.log(this.progress, "progress");
           if (this.progress == "100") {
             console.log("结束");
-            clearInterval(timer);
+            clearInterval(this.timer);
             setTimeout(() => {
               this.showProgress = false;
             }, 1500);
@@ -274,7 +281,9 @@ export default {
         this.correct = "1";
       } else {
         this.correct = "2";
+        clearInterval(this.timer);
       }
+
       let data = response.data;
       this.msg = response.msg;
       setStorage("visMsg", this.msg);

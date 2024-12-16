@@ -246,25 +246,34 @@ export default {
           }
         });
       } else if (this.dialogData.isPas) {
-        this.$refs["formVal"].validate((val) => {
-          if (val) {
-            //重置密码
-            let data = {
-              userId: this.dialogData.userId,
-              password: this.formVal.password,
-            };
-            resetPwd(data).then((res) => {
-              if (res.code == "200") {
-                this.$message({
-                  message: `${this.dialogData.btnContent}成功`,
-                  type: "success",
-                });
-                this.$parent.dialogVisible = false;
-                this.$parent.getList();
-              }
-            });
-          }
-        });
+        if (
+          this.formVal.hasMinLength == "0" &&
+          this.formVal.hasSpecial == "0" &&
+          this.formVal.hasUpperCase == "0" &&
+          this.formVal.hasLowerCase == "0"
+        ) {
+          this.$refs["formVal"].validate((val) => {
+            if (val) {
+              //重置密码
+              let data = {
+                userId: this.dialogData.userId,
+                password: this.formVal.password,
+              };
+              resetPwd(data).then((res) => {
+                if (res.code == "200") {
+                  this.$message({
+                    message: `${this.dialogData.btnContent}成功`,
+                    type: "success",
+                  });
+                  this.$parent.dialogVisible = false;
+                  this.$parent.getList();
+                }
+              });
+            }
+          });
+        } else {
+          this.$modal.confirm("请根据提示正确填写密码！");
+        }
       }
     },
   },

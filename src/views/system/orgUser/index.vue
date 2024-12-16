@@ -347,6 +347,11 @@ export default {
     },
   },
   mounted() {
+    window.onkeydown = function (e) {
+      if (e.keyCode === 13) {
+        return false;
+      }
+    };
     this.getList();
   },
 };

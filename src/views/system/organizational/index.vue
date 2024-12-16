@@ -544,6 +544,11 @@ export default {
   },
 
   mounted() {
+    window.onkeydown = function (e) {
+      if (e.keyCode === 13) {
+        return false;
+      }
+    };
     // 超级管理员、系统管理员
     if ("01" === getStorage("userType") || "11" === getStorage("userType")) {
       this.adminUserFlag = true;

@@ -130,7 +130,11 @@
             "
           /> -->
         </el-form-item>
-        <el-form-item label="封面图片：" prop="image">
+        <el-form-item
+          label="封面图片："
+          prop="image"
+          style="padding-right: 20px"
+        >
           <el-upload
             :action="upload.url"
             accept="image/#"
