@@ -529,6 +529,7 @@ function handleClose() {
 <style lang="scss">
 .el-drawer__body {
   padding-top: 0 !important;
+  //   overflow-y: hidden !important;
 }
 
 .topSearch {

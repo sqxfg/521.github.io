@@ -23,7 +23,11 @@
           <div>正在为您导入请您稍等片刻~</div>
         </div>
       </div>
-      <div v-if="active == 3" class="stepView" style="padding-top: 50px">
+      <div
+        v-if="active == 3"
+        class="stepView"
+        style="padding-top: 50px; overflow-y: auto"
+      >
         <div class="active3Style" v-if="tableData.length > 0">
           <div>
             {{ msg }}
@@ -382,6 +386,7 @@ export default {
   padding: 0;
 }
 .active3Style {
+  padding-right: 10px;
   display: flex;
   justify-content: space-between;
   margin-bottom: 20px;

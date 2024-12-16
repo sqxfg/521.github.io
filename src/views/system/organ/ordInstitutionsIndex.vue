@@ -165,7 +165,8 @@
                 info.orgNature != 2 &&
                 info.orgNature != 3 &&
                 info.orgNature != 4 &&
-                info.orgNature != 5
+                info.orgNature != 5 &&
+                info.orgNature != 0
               "
               >{{ info.orgNature }}</span
             >
@@ -472,18 +473,19 @@ const changeStage = (e) => {
   info.educational = "";
 };
 const exportsReport = () => {
-  proxy.$refs.formRef.validate((valid, fields) => {
-    if (valid) {
-      saveOrganizational(info.value).then((res) => {
-        if (res.code == 200) {
-          proxy.$modal.msgSuccess("保存成功");
-          open1.value = false;
-        } else {
-          proxy.$modal.msgError(res.msg);
-        }
-      });
-    }
-  });
+  console.log(info.value);
+  //   proxy.$refs.formRef.validate((valid, fields) => {
+  //     if (valid) {
+  //       saveOrganizational(info.value).then((res) => {
+  //         if (res.code == 200) {
+  //           proxy.$modal.msgSuccess("保存成功");
+  //           open1.value = false;
+  //         } else {
+  //           proxy.$modal.msgError(res.msg);
+  //         }
+  //       });
+  //     }
+  //   });
 };
 function submit() {
   proxy.$refs.formValss.validate((valid, fields) => {
@@ -585,11 +587,11 @@ function getDetail() {
     //教育阶段
     getData("org_stage").then((res) => {
       stageList.value = res.data;
-      stageList.value.forEach((item) => {
-        if (item.dictValue == info.value.stage) {
-          info.value.stage = item.dictLabel;
-        }
-      });
+      //   stageList.value.forEach((item) => {
+      //     if (item.dictValue == info.value.stage) {
+      //       info.value.stage = item.dictLabel;
+      //     }
+      //   });
     });
     // //学制
     // getData("org_educational").then(res => {
@@ -603,11 +605,11 @@ function getDetail() {
     // })
     getData("org_nature").then((res) => {
       natureList.value = res.data;
-      natureList.value.forEach((item) => {
-        if (item.dictValue == info.value.orgNature) {
-          info.value.orgNature = item.dictLabel;
-        }
-      });
+      //   natureList.value.forEach((item) => {
+      //     if (item.dictValue == info.value.orgNature) {
+      //       info.value.orgNature = item.dictLabel;
+      //     }
+      //   });
     });
   });
 }
