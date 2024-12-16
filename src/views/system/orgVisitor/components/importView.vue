@@ -89,7 +89,7 @@
 					<el-button type="primary" @click="next" class="margin_f_20">下一步</el-button>
 				</div>
 				<div class="btnBox" v-if="active==2">
-					<!-- <el-button v-if="showProgress" type="primary" @click="backTop('1')">后台导入</el-button> -->
+					<el-button v-if="showProgress" type="primary" @click="backTop('1')">后台导入</el-button>
 					<!--  -->
 					<el-upload v-if=" !showProgress" ref="uploadRef" :show-file-list="false" class="upload-demo"
 						:headers="uploadData.headers" :action="uploadData.url" :disabled="uploadData.isUploading"

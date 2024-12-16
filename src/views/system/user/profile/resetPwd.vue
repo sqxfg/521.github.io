@@ -230,7 +230,7 @@
 						.confirm("重置密码后会退出系统,是否确定？")
 						.then(() => {
 							updateUserPwd(user.oldPassword, user.newPassword).then((response) => {
-
+								
 								useUserStore()
 									.logOut()
 									.then(() => {
