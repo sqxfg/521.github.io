@@ -198,7 +198,13 @@
           label-width="200px"
           v-if="showInput && formVal.orgNature !== '5'"
         >
-          <el-select
+          <el-input
+            class="_inputWidth"
+            v-model="formVal.subordinateNum"
+            placeholder="请输入下属个数"
+            type="number"
+          />
+          <!-- <el-select
             placeholder="请下属个数"
             v-model="formVal.subordinateNum"
             class="_inputWidth"
@@ -209,7 +215,7 @@
               v-for="(item, index) of quantityList"
               :key="index"
             />
-          </el-select>
+          </el-select> -->
         </el-form-item>
         <div class="textStyle" v-if="showInput && formVal.orgNature !== '5'">
           单位个数与系统无关，每增加一个单位其总数+1。

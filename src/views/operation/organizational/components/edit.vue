@@ -192,7 +192,13 @@
           label-width="200px"
           v-if="showInput"
         >
-          <el-select
+          <el-input
+            class="_inputWidth"
+            v-model="formVal.subordinateNum"
+            placeholder="请输入下属个数"
+            type="number"
+          />
+          <!-- <el-select
             placeholder="请下属个数"
             v-model="formVal.subordinateNum"
             class="_inputWidth"
@@ -203,7 +209,7 @@
               v-for="(item, index) of quantityList"
               :key="index"
             />
-          </el-select>
+          </el-select> -->
         </el-form-item>
         <div class="textStyle" v-if="showInput">
           单位个数与系统无关，每增加一个单位其总数+1。
@@ -487,12 +493,12 @@ export default {
     };
   },
   watch: {
-    "formVal.orgNature"(val) {
-      this.changeOrgNature(val);
-    },
-    "formVal.specification"(val) {
-      this.changeRule(val);
-    },
+    // "formVal.orgNature"(val) {
+    //   this.changeOrgNature(val);
+    // },
+    // "formVal.specification"(val) {
+    //   this.changeRule(val);
+    // },
   },
   methods: {
     changeRule(e) {
@@ -609,9 +615,9 @@ export default {
       if ("0" == this.formVal.orgNature) {
         this.orgNatureVal = true;
       }
-      if (this.formVal.stage !== null) {
-        this.stageVal = true;
-      }
+      //   if (this.formVal.stage !== null) {
+      //     this.stageVal = true;
+      //   }
       if (this.formVal.reportsLimitation == "0") {
         this.formVal.reportsLimitation = true;
       } else {
@@ -644,6 +650,7 @@ export default {
       this.formVal.user = {};
       this.formVal.tenantName = getStorage("tenantName");
       this.formVal.roleIds = this.formVal.roleId.replace(/,/g, "");
+      console.log(this.formVal, "formVal");
       let data = {
         pageNum: 1,
         pageSize: 100,

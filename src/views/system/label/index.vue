@@ -277,11 +277,15 @@ function submitForm() {
       addform.value.orgId = getStorage("orgId");
       addform.value.labelType = addform.value.labelType.join(",");
       if (drawerNum.value == 1) {
-        addScaleLabel(addform.value).then((res) => {
-          proxy.$modal.msgSuccess("添加成功");
-          open.value = false;
-          getList();
-        });
+        addScaleLabel(addform.value)
+          .then((res) => {
+            proxy.$modal.msgSuccess("添加成功");
+            open.value = false;
+            getList();
+          })
+          .catch(() => {
+            proxy.resetForm("form");
+          });
       }
       if (drawerNum.value == 2) {
         addform.value.labelType = addform.value.labelType.toString();

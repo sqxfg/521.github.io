@@ -290,6 +290,7 @@ export default {
       });
     },
     editClient(row) {
+      console.log(row, "row");
       this.$router.push({
         path: "editOrganizational",
         query: {
