@@ -263,7 +263,7 @@
       </div>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="open1 = false">稍后设置</el-button>
+          <el-button @click="closefun">稍后设置</el-button>
           <el-button type="primary" @click="exportsReport">
             保存设置
           </el-button>
@@ -273,7 +273,7 @@
     <!-- 通话配置绑定指引 -->
     <el-dialog
       :title="title"
-      v-model="open"
+      v-model="open2"
       width="800px"
       style="text-align: center"
       append-to-body
@@ -490,7 +490,8 @@ export default {
       options: city,
       title: "通话配置绑定指引",
       title1: "系统基础设置",
-      open: false,
+      callbind: false,
+      open2: false,
       open1: false,
       stage: false,
       educational: false,
@@ -550,7 +551,7 @@ export default {
           },
         ],
       },
-      perfectInfoFlag: false,
+      perfectInfoFlag: "",
       stageList: [],
       educationalList: [],
       ruleList: [],
@@ -644,8 +645,9 @@ export default {
     };
   },
   mounted() {
-    this.getList();
-    this.getDetail();
+    let that = this;
+    that.getList();
+    that.getDetail();
     useUserStore()
       .getInfo()
       .then((res) => {
@@ -653,18 +655,18 @@ export default {
         //引导
         let guideFlag = res.user.org.guideFlag;
         //信息完善
-        this.perfectInfoFlag = res.user.org.perfectInfoFlag;
+        that.perfectInfoFlag = res.user.org.perfectInfoFlag;
         if (
           (roleId == "118" ||
             roleId == "102" ||
             roleId == "5e3b8094ce7b46239891828f34049a72" ||
             roleId == "b4576ce601564116bf91d67a0c6fe775") &&
-          this.perfectInfoFlag == "0" &&
+          that.perfectInfoFlag == "0" &&
           guideFlag != "0"
         ) {
-          this.open1 = true;
+          that.open1 = true;
         } else {
-          this.open1 = false;
+          that.open1 = false;
         }
         if (
           guideFlag == 0 &&
@@ -673,25 +675,32 @@ export default {
             roleId == "5e3b8094ce7b46239891828f34049a72" ||
             roleId == "b4576ce601564116bf91d67a0c6fe775")
         ) {
-          //   this.showTips();
-          this.isShowGuide = true;
+          //   that.showTips();
+          that.isShowGuide = true;
         } else {
           // showTips();
         }
       });
-    this.adminStatus = computed(() => useUserStore().adminStatus).value;
-    if (!this.adminStatus) {
-      let orgId = getStorage("orgId");
-      bindingDirective(orgId).then((response) => {
-        if (response.data.Bound == 1) {
-          this.open = false;
-        } else {
-          this.open = false;
-        }
-      });
+    that.adminStatus = computed(() => useUserStore().adminStatus).value;
+    if (!that.adminStatus) {
+      setTimeout(() => {
+        that.bindingDirective();
+      }, 500);
     }
   },
   methods: {
+    bindingDirective() {
+      let orgId = getStorage("orgId");
+      bindingDirective(orgId).then((response) => {
+        if (response.data.Bound == 1 && this.perfectInfoFlag == "1") {
+          this.open2 = true;
+          this.callbind = true;
+        } else {
+          this.open2 = false;
+          this.callbind = false;
+        }
+      });
+    },
     endguide() {
       this.isShowEnd = false;
       if (getStorage("guiding")) {
@@ -917,27 +926,36 @@ export default {
         this.showTips();
       }, 500);
     },
+    closefun() {
+      this.open1 = false;
+      if (this.callbind) {
+        this.open2 = true;
+      }
+    },
     exportsReport() {
-      console.log(this.formVal, "formVal");
-      // this.$refs["formVal"].validate((valid) => {
-      // 	if (valid) {
-      // 		saveOrganizational(this.formVal).then((res) => {
-      // 			if (res.code == 200) {
-      // 				useUserStore()
-      // 					.getInfo().then(res => {
-      // 						this.$message({
-      // 							message: "保存成功",
-      // 							type: "success",
-      // 						});
-      // 					})
+      this.$refs["formVal"].validate((valid) => {
+        if (valid) {
+          saveOrganizational(this.formVal).then((res) => {
+            if (res.code == 200) {
+              useUserStore()
+                .getInfo()
+                .then((res) => {
+                  this.$message({
+                    message: "保存成功",
+                    type: "success",
+                  });
+                });
 
-      // 				this.open1 = false;
-      // 			} else {
-      // 				this.$message.error(res.msg);
-      // 			}
-      // 		});
-      // 	}
-      // });
+              this.open1 = false;
+              if (this.callbind) {
+                this.open2 = true;
+              }
+            } else {
+              this.$message.error(res.msg);
+            }
+          });
+        }
+      });
     },
     getDetail() {
       let orgId = getStorage("orgId");
@@ -1094,7 +1112,7 @@ export default {
       }
     },
     toCallrecord() {
-      this.open = false;
+      this.open2 = false;
       let data = {
         orgId: getStorage("orgId"),
       };
