@@ -104,7 +104,12 @@
 						</el-button>
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">团体报告
 						</el-button>
-						<el-dropdown size="small">
+						<!-- 当前为上级创建测评时展示 -->
+						<text v-if="scope.row.orgId!=queryParams.orgId">
+							<el-button size="small" type="primary" link @click="testDetail(scope.row)">测评信息
+							</el-button>
+						</text>
+						<el-dropdown size="small" v-else>
 							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
