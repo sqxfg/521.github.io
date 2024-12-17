@@ -36,9 +36,21 @@
 							width="100" />
 						<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
 						<el-table-column prop="contactName" label="咨询师" show-overflow-tooltip />
-						<el-table-column prop="reportStatus" label="报告状态" show-overflow-tooltip />
-						<el-table-column prop="phonenumber" label="预警比例" show-overflow-tooltip />
-						<el-table-column prop="nickName" label="预警因子" show-overflow-tooltip />
+						<el-table-column prop="reportStatus" label="报告状态" show-overflow-tooltip>
+							<template #default="scope">
+								<div v-if="scope.row.reportStatus==0">
+									未完成
+								</div>
+								<div v-else-if="scope.row.reportStatus==1">
+									已完成
+								</div>
+							</template>
+						</el-table-column>
+						<el-table-column prop="warnProportion" label="预警比例" show-overflow-tooltip>
+							<template #default="scope">
+								{{scope.row.warnProportion}}%
+							</template>
+						</el-table-column>
 						<el-table-column prop="testNum" label="参与人数" show-overflow-tooltip />
 						<el-table-column label="操作" width="150">
 							<template #default="scope">

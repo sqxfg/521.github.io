@@ -421,7 +421,7 @@
 		},
 
 		mounted() {
-
+			this.formVal.scaleIntroduce=JSON.parse(getStorage("userObj")).scaleIntroduce
 			let Data = {
 				ancestors: localStorage.getItem("orgId")
 			}

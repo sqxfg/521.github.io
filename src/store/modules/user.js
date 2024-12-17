@@ -76,6 +76,9 @@ const useUserStore = defineStore(
                     setStorage("orgNature", user.org.orgNature)
                     // 是否开启游客测评功能 0开启 1关闭
                     setStorage("touristTask", user.org.touristTask)
+					// 查询当前机构层级0最顶级
+                    setStorage("level", user.org.level)
+					
                     setStorage("stage", stage)
                     // 功能权限
                     setStorage("userObj", JSON.stringify(user.org))
