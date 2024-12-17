@@ -73,7 +73,8 @@
 		getWarnList,
 	} from "@/api/system/orgWarning";
 	import {
-		getStorage
+		getStorage,
+		getTenantName
 	} from "@/utils/auth"
 	export default {
 		data() {
@@ -207,6 +208,7 @@
 			getList() {
 				this.loading = true
 				this.queryParams.taskType = 1
+				this.queryParams.tenantName=getTenantName()
 				getWarnList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total

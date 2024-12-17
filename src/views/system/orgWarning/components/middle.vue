@@ -128,7 +128,8 @@
 	import Dialog from "./Dialog";
 	import Extension from "./Extension";
 	import {
-		getStorage
+		getStorage,
+		getTenantName
 	} from "@/utils/auth";
 	import {
 		getPersonneTypeList,
@@ -210,6 +211,7 @@
 			getList() {
 				this.loading = true;
 				this.queryParams.taskType = 0;
+				this.queryParams.tenantName=getTenantName()
 				getWarnList(
 					this.addDateRange(this.queryParams, this.queryParams.dateRange)
 				).then((res) => {

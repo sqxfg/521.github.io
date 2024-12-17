@@ -89,7 +89,8 @@
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
 	import {
-		getStorage
+		getStorage,
+		getTenantName
 	} from "@/utils/auth"
 	import {
 		getData,
@@ -166,7 +167,7 @@
 				this.loading = true
 				this.queryParams.orgId = getStorage("orgId")
 				this.queryParams.examine = "0"
-
+this.queryParams.tenantName=getTenantName()
 				getCommentsList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
