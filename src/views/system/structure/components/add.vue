@@ -61,6 +61,7 @@
       <el-form-item
         prop="SuperiorsId"
         label="上级组织 : "
+        style="margin-left: -70px"
         v-if="formVal.superiorsId != '0'"
       >
         <el-cascader
@@ -72,26 +73,38 @@
           class="m-2 el-drawer-input-width"
           placeholder="请选择上级组织"
           v-model="formVal.SuperiorsId"
+          style="width: 344px !important"
           ref="cascader"
         ></el-cascader>
       </el-form-item>
       <div class="text-right" style="margin-right: 30px">
         目前仅支持单个组织批量添加；若在多组织下批量添加可尝试多次添加或者导入添加
       </div>
-      <el-form-item v-if="type != 4" prop="strName" label="组织名称 : ">
+      <el-form-item
+        v-if="type != 4"
+        style="margin-left: -70px"
+        prop="strName"
+        label="组织名称 : "
+      >
         <el-input
           v-model="formVal.strName"
           placeholder="请输入组织名称"
           class="el-drawer-input-width"
+          style="width: 344px !important"
           :disabled="type === '1' && this.formVal.upgrade"
         />
       </el-form-item>
 
-      <el-form-item prop="strType" label="组织类型 : ">
+      <el-form-item
+        style="margin-left: -70px"
+        prop="strType"
+        label="组织类型 : "
+      >
         <el-select
           placeholder="请选择组织类型"
           v-model="formVal.strType"
           class="m-2 el-drawer-input-width"
+          style="width: 344px !important"
         >
           <el-option
             :label="item.typeName"
@@ -104,6 +117,7 @@
 
       <el-form-item
         prop="grade"
+        style="margin-left: -70px"
         label="年级信息 : "
         v-if="this.orgNature === '0' && type === '1'"
       >
@@ -111,15 +125,22 @@
           v-model="formVal.grade"
           placeholder="请输入年级信息"
           class="el-drawer-input-width"
+          style="width: 344px !important"
         />
       </el-form-item>
 
-      <el-form-item v-if="type != 4" prop="headUser" label="组织负责人 : ">
+      <el-form-item
+        v-if="type != 4"
+        style="margin-left: -70px"
+        prop="headUser"
+        label="组织负责人 : "
+      >
         <el-select
           placeholder="请选择组织负责人"
           v-model="formVal.headUser"
           @change="changeHeadUser($event)"
           class="m-2 el-drawer-input-width"
+          style="width: 344px !important"
         >
           <el-option
             :label="item.nickName"

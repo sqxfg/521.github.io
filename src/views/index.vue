@@ -684,7 +684,7 @@ export default {
       let orgId = getStorage("orgId");
       bindingDirective(orgId).then((response) => {
         if (response.data.Bound == 1) {
-          this.open = true;
+          this.open = false;
         } else {
           this.open = false;
         }
