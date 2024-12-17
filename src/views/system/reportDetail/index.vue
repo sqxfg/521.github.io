@@ -515,16 +515,18 @@
 			getData("sys_user_sex").then(res => {
 				this.sexList = res.data
 			})
+			
 			if (this.queryParams.taskId != getStorage("reportDetailTaskId")) {
 				this.showReportIcon = false
 				this.showListIcon = false
 				this.showOriginalIcon = false
 				this.showOptionIcon=false
 			} else {
-				this.showReportIcon = getStorage('showReportIcon') === 'false' ? false : true
-				this.showListIcon = getStorage('showListIcon') === 'false' ? false : true
-				this.showOriginalIcon = getStorage('showOriginalIcon') === 'false' ? false : true
-				this.showOptionIcon = getStorage('showOptionIcon') === 'false' ? false : true
+				
+				this.showReportIcon =(getStorage('showReportIcon')==null||getStorage('showReportIcon') === 'false') ? false : true
+				this.showListIcon = (getStorage('showListIcon')==null||getStorage('showListIcon') === 'false') ? false : true
+				this.showOriginalIcon = (getStorage('showOriginalIcon')==null||getStorage('showOriginalIcon') === 'false') ? false : true
+				this.showOptionIcon = (getStorage('showOptionIcon')==null||getStorage('showOptionIcon') === 'false') ? false : true
 				
 			}
 		}

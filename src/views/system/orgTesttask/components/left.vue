@@ -1,7 +1,6 @@
 <template>
 	<div>
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
-			label-width="68px">
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 			<el-form-item prop="taskName">
 				<el-input v-model="queryParams.taskName" placeholder="请输入活动名称" class="_input" />
 			</el-form-item>
@@ -31,7 +30,7 @@
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
 		</el-form>
-		<el-row :gutter="10" class="mb8" >
+		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5" v-hasPermi="['testtask:testtask:add']">
 				<el-button class="_btn" plain type="primary" @click="addUser('')">创建测评数据</el-button>
 			</el-col>
@@ -108,7 +107,14 @@
 						</text>
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">团体报告
 						</el-button>
-						<el-dropdown size="small">
+						<!-- 当前为上级创建测评时展示 -->
+						<text v-if="scope.row.orgId!=queryParams.orgId">
+							<el-button size="small" type="primary" link @click="testDetail(scope.row)">测评信息
+							</el-button>
+						</text>
+
+
+						<el-dropdown size="small" v-else>
 							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
@@ -140,8 +146,8 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		
-		
+
+
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 
@@ -150,8 +156,6 @@
 </template>
 
 <script>
-	
-
 	import Dialog from "./Dialog"
 	import Extension from "./Extension"
 	import {
@@ -197,10 +201,10 @@
 			};
 		},
 		components: {
-			
+
 			Dialog,
 			Extension,
-			
+
 		},
 		methods: {
 			testAnalyse(row) {
@@ -347,7 +351,7 @@
 				}
 				getPersonneTypeList(data).then(res => {
 					this.typeNameList = res.rows
-					this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
+					this.typeNameList = this.typeNameList.filter(item => item.typeValue != 18)
 					getTestTask(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 						this.tableData = res.rows
 						this.tableData.forEach(item => {
