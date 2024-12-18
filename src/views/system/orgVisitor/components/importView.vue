@@ -22,6 +22,7 @@
 					</div>
 				</div>
 				<div v-if="active == 2" class="stepView ">
+
 					<div class="textView " v-if="showProgress">
 						<div>{{fileName}}</div>
 						<el-progress :percentage="progress"></el-progress>
@@ -29,14 +30,19 @@
 							正在为您导入请您稍等片刻~
 						</div>
 					</div>
+					<!-- <div v-else class="joinTask">
+						导入人员是否要加入到该组织的测评活动?
+						<el-switch v-model="joinTask"
+							style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
+					</div> -->
 				</div>
 				<div v-if="active == 3" class="stepView " style="padding-top: 50px;">
 					<div class="active3Style">
 						<div>
 							{{msg}}
 						</div>
-						<!-- <el-button size="small" type="primary" link @click="userDetail(scope.row)">下载失败数据
-					</el-button> -->
+						<el-button size="small" type="primary" link @click="getVisVal">下载失败数据
+						</el-button>
 					</div>
 					<el-table :data="tableData" border stripe ref="TABLE" v-if="tableData.length>0">
 						<el-table-column type="selection" width="55" reserve-selection />
@@ -117,13 +123,13 @@
 	import {
 		getData
 	} from "@/api/dictionaryTable";
-	import {
-		number
-	} from "echarts";
+
+
 	export default {
 		data() {
 			return {
 				active: 1,
+				joinTask: false,
 				progress: 0,
 				fileName: "",
 				showProgress: false,
@@ -180,15 +186,31 @@
 			}
 		},
 		methods: {
+			getVisVal() {
+				let d = new Date();
+				let str = "";
+				str += d.getFullYear() + "-"; //获取当前年份
+				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+				str += d.getDate() + " ";
+				
+				this.download(
+					"system/orgVisitor/exportVisitorError", this.tableData,
+					`人员列表${str}.xlsx`,"1"
+				).then((res) => {
+					
+				});
+				
+			},
 			indexMethod(index) {
 				return (
 					(1 - 1) * 1 + index + 1
 				);
 			},
+
 			/**文件上传中处理 */
 			handleFileUploadProgress(event, file, fileList) {
 				setTimeout(res => {
-					if (file.response.code != '500') {
+					if (file.response.code && file.response.code != '500') {
 						this.fileName = file.name
 						this.showProgress = true
 						setTimeout(() => {
@@ -284,6 +306,13 @@
 </script>
 
 <style scoped lang="scss">
+	.joinTask {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 356px;
+	}
+
 	:deep(.el-step__icon) {
 		width: 40px;
 		height: 40px;
