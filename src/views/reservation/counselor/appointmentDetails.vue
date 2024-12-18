@@ -293,15 +293,20 @@ const getDetails = (date, counselorId, modelDetailId) => {
   // 获取预约详情
   appointmentDetail(date, counselorId, modelDetailId).then((res) => {
     msg.value = res.data;
-    dataList.value.forEach((item) => {
-      if (item.id == res.data.counselingDimension) {
-        msg.value.counselingDimension = item.name;
-      }
-    });
     msg.value.counselingDimension = msg.value.counselingDimension.replace(
       "#",
       ","
     );
+    msg.value.counselingDimension = msg.value.counselingDimension.split(",");
+    const a = [];
+    msg.value.counselingDimension.forEach((item2) => {
+      dataList.value.forEach((item) => {
+        if (item.id == item2) {
+          a.push(item.name);
+        }
+      });
+      msg.value.counselingDimension = a.join(",");
+    });
     getHistoryConsultationRecord(data.value.counselorId, res.data.userId).then(
       (res) => {
         history.value = res.data;
