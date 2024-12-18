@@ -11,11 +11,12 @@
 					clearable placeholder="请选择所属组织" v-model="queryParams.commissioner"></el-cascader>
 			</el-form-item>
 
-			<!-- <el-form-item prop="status">
-				<el-select placeholder="请选择心理健康状态" v-model="queryParams.status">
-					<el-option :label="item" :value="index" v-for="(item,index) of warnLevel" :key="index" />
+			<el-form-item prop="perfectType">
+				<el-select placeholder="请选择是否完善" v-model="queryParams.perfectType">
+					<el-option label="未完善" value="0"  />
+					<el-option label="已完善" value="1"  />
 				</el-select>
-			</el-form-item> -->
+			</el-form-item>
 			<el-form-item prop="interveneStatus">
 				<el-select placeholder="请选择预警处理状态" v-model="queryParams.interveneStatus">
 					<el-option label="未处理" value="0" />
@@ -70,8 +71,8 @@
 				</el-table-column>
 				<el-table-column prop="perfectType" label="档案完善状态" width="120" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-if="scope.row.fieldId">已完善</div>
-						<div v-else>未完善</div>
+						<div v-if="scope.row.perfectType==0">未完善</div>
+						<div v-else>已完善</div>
 					</template>
 				</el-table-column>
 				<el-table-column prop="warnLevel" label="心理健康状态" show-overflow-tooltip>
