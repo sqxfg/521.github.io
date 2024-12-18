@@ -694,10 +694,11 @@ export default {
       bindingDirective(orgId).then((response) => {
         if (response.data.Bound == 1 && this.perfectInfoFlag == "1") {
           this.open2 = true;
-          this.callbind = true;
         } else {
           this.open2 = false;
-          this.callbind = false;
+        }
+        if (response.data.Bound == 1) {
+          this.callbind = true;
         }
       });
     },
@@ -1118,7 +1119,7 @@ export default {
       };
       setGuidance(data).then((res) => {});
       this.$router.push({
-        path: "callManage/orgEquimentCallconfiguration",
+        path: "/orginfo/hotline",
       });
     },
   },
