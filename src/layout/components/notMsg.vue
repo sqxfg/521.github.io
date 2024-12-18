@@ -161,15 +161,16 @@
 		}
 	}
 
-	function close() {
-		emit('msg:show', !isShow);
-	}
+	
 
 
 	function getList(index) {
 		msgList.value = []
 		getListNoPage(index).then(res => {
 			msgList.value = res.rows
+			if(index==0){
+				emit('msg:show', msgList.value)
+			}
 		})
 	}
 	watch(showMsg, (newValue, oldValue) => {
@@ -180,6 +181,7 @@
 </script>
 
 <style scoped lang="scss">
+	
 	.msgContent {
 		width: 500px;
 		height: 500px;
