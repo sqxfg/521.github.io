@@ -44,22 +44,25 @@
 					<dict-tag :options="sys_notice_type" :value="scope.row.noticeType" />
 				</template>
 			</el-table-column>
-			<el-table-column label="提醒规则" align="center" show-overflow-tooltip prop="noticeContent" width="500" />
+			<el-table-column label="公告内容" align="center" show-overflow-tooltip prop="noticeContent" width="500" >
+			<template #default="scope">
+					<div v-html="scope.row.noticeContent"></div>
+				</template>
+			</el-table-column>
 			<el-table-column label="状态" align="center" prop="status" width="100">
 				<template #default="scope">
 					<dict-tag :options="sys_notice_status" :value="scope.row.status" />
 				</template>
 			</el-table-column>
-			<el-table-column label="发布时间" align="center" prop="createBy" width="100" />
-			<el-table-column label="结束时间" align="center" prop="createTime" width="180" />
-			<el-table-column label="状态" align="center" prop="createTime" width="180" />
+			<el-table-column label="发布时间" align="center" prop="createTime" width="100" />
+			<el-table-column label="结束时间" align="center" prop="endTime" width="180" />
 			<el-table-column label="操作" align="center" class-name="small-padding fixed-width">
 				<template #default="scope">
-					<el-button link type="primary"  @click="handleUpdate(scope.row,'2')"
+					<el-button link type="primary" size="small"  @click="handleUpdate(scope.row,'2')"
 						v-hasPermi="['system:notice:edit']">查看</el-button>
-					<el-button link type="primary"  @click="handleUpdate(scope.row,'1')"
+					<el-button link type="primary" size="small"   @click="handleUpdate(scope.row,'1')"
 						v-hasPermi="['system:notice:edit']">修改</el-button>
-					<el-button link type="primary"  @click="handleDelete(scope.row)"
+					<el-button link type="primary" size="small"   @click="handleDelete(scope.row)"
 						v-hasPermi="['system:notice:remove']">删除</el-button>
 				</template>
 			</el-table-column>
@@ -68,7 +71,7 @@
 		<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 			v-model:limit="queryParams.pageSize" @pagination="getList" />
 
-		<addNoticeView :rightDrawer="open" @notice:show="changeShowNotice" :type="type" :row="row"></addNoticeView>
+		<addNoticeView :rightDrawer="open" @notice:show="changeShowNotice"  :type="type" :rowVal="row"></addNoticeView>
 	</div>
 </template>
 
@@ -129,6 +132,7 @@
 	
 	const changeShowNotice = (val) => {
 	  open.value = val;
+	  getList()
 	};
 	/** 查询公告列表 */
 	function getList() {
@@ -178,12 +182,12 @@
 		open.value = true;
 	}
 	/**修改按钮操作 */
-	function handleUpdate(row,typeVal) {
-		reset();
-		open.value = true;
-		row.value=row
-		type.value=typeVal
+	function handleUpdate(rowVal,typeVal) {
 		
+		open.value = true;
+		row.value=rowVal;
+		type.value=typeVal;
+		reset();
 	}
 	/** 提交按钮 */
 	function submitForm() {
