@@ -1,14 +1,15 @@
 <template>
   <el-drawer
     size="25%"
-    modal-class="custom-drawer-modal"
-    class="el-drawer-pr"
     v-model="isShow"
     title="查看"
     direction="rtl"
     @closed="beforeClose"
     @open="open"
+    modal-class="custom-drawer-modal"
+    class="el-drawer-pr"
   >
+    <div class="el-drawer-line"></div>
     <div style="margin-top: 20px">
       <UniversalTitle :Title="'账号信息'"></UniversalTitle>
       <el-form label-width="155px" class="el-form-height" label-position="left">
@@ -183,6 +184,7 @@ export default {
   },
 };
 </script>
+
 <style scoped>
 .textStyle {
   width: 100px;

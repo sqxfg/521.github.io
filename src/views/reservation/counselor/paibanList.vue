@@ -164,7 +164,9 @@
       modal-class="custom-drawer-modal"
       class="el-drawer-pr"
     >
+      <div class="el-drawer-line"></div>
       <el-table
+        style="margin-top: 10px"
         :data="dataList"
         ref="myTable"
         @selection-change="handleSelectionChange"

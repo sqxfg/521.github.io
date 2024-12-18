@@ -607,7 +607,7 @@ export default {
 }
 
 :deep(.el-drawer__header) {
-  margin-bottom: 0px !important;
+  /* margin-bottom: 0px !important; */
 }
 
 .btn_position {

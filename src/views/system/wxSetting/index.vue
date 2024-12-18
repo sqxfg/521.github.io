@@ -1,6 +1,8 @@
 <template>
   <div class="app-container">
-    <UniversalTitle :Title="'小程序常用功能启用设置'"></UniversalTitle>
+    <div class="titleStyle">
+      <UniversalTitle :Title="'小程序常用功能启用设置'"></UniversalTitle>
+    </div>
     <div style="display: flex; flex-direction: column">
       <div class="everyView">
         <div class="label">量表介绍 :</div>
@@ -10,6 +12,7 @@
           @change="changeVal('scaleIntroduce')"
         />
       </div>
+      <el-divider border-style="dashed" />
       <div class="titleStyle">
         <UniversalTitle :Title="'平台科普设置'"></UniversalTitle>
         <span class="spanText">此区域只屏蔽科普资源；不屏蔽此功能内容。</span>
@@ -46,9 +49,10 @@
           @change="changeVal('mentalTrainingHandpick')"
         />
       </div>
+      <el-divider border-style="dashed" />
       <div class="titleStyle">
         <UniversalTitle :Title="'自主测评设置'"></UniversalTitle>
-        <span class="spanText">此区域只屏蔽科普资源；不屏蔽此功能内容。</span>
+        <span class="spanText">自主测评设置只屏蔽量表;不屏蔽功能</span>
       </div>
       <div class="everyView">
         <div class="label">是否开放自主测评 :</div>
@@ -65,7 +69,10 @@
 					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4"
 					@change="changeVal('publicEvaluation')" />
 			</div> -->
-      <UniversalTitle :Title="'预约功能设置'"></UniversalTitle>
+      <el-divider border-style="dashed" />
+      <div class="titleStyle">
+        <UniversalTitle :Title="'预约功能设置'"></UniversalTitle>
+      </div>
       <div class="everyView">
         <div class="label">预约咨询 :</div>
         <el-switch
@@ -256,7 +263,7 @@ export default {
 }
 
 .titleStyle {
-  font-weight: 600;
+  font-weight: 400;
 
   .spanText {
     font-size: 12px;
@@ -266,12 +273,10 @@ export default {
 
 .everyView {
   display: flex;
-  margin-left: 20px;
   align-items: center;
   width: 300px;
   justify-content: space-between;
   margin: 10px 0;
-  margin-left: 30px;
   font-size: 14px;
 }
 </style>

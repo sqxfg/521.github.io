@@ -467,7 +467,7 @@
 </template>
 
 <script setup>
-import { getLabelList ,getLabelListAll} from "@/api/system/scale";
+import { getLabelList, getLabelListAll } from "@/api/system/scale";
 import { getStorage, getToken } from "@/utils/auth";
 import {
   getPopularList,
