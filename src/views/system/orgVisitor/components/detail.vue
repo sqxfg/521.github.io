@@ -301,6 +301,7 @@
 					data.pageSize = this.queryParams.pageSize;
 					data.visId = this.detail.visitorId;
 					data.warnLevel = this.queryParams.warnLevel;
+					data.tenantName=getTenantName()
 					this.loading = true;
 					getSelfTaskList(
 						this.addDateRange(data, this.queryParams.dateRange)

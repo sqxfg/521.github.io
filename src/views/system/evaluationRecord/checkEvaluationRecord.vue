@@ -1,8 +1,7 @@
 <template>
 	<div class="app-container">
 
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
-			label-width="68px">
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="请输入被评价人员账号/姓名" />
 			</el-form-item>
@@ -11,11 +10,11 @@
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
 		</el-form>
-		<el-row :gutter="10" class="mb8" >
+		<el-row :gutter="10" class="mb8">
 		</el-row>
 		<div>
-			<el-table :data="tableData" v-loading="loading"  row-key="orgId"
-				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+			<el-table :data="tableData" v-loading="loading" row-key="orgId" border
+				:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
 				<template #empty>
 					<div class="empty-box">
 						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
@@ -91,7 +90,8 @@
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
 	import {
-		getStorage
+		getStorage,
+		getTenantName
 	} from "@/utils/auth"
 	import {
 		getData,
@@ -176,14 +176,14 @@
 						type: 'success'
 					});
 					this.getList()
-					
+
 				}).catch(() => {});
 			},
 			getList() {
 				this.loading = true
 				this.queryParams.orgId = getStorage("orgId")
 				this.queryParams.examine = "1"
-
+				this.queryParams.tenantName = getTenantName()
 				getCommentsList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
@@ -206,7 +206,7 @@
 				}
 				getPersonneTypeList(data).then(res => {
 					this.typeNameList = res.rows
-					this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
+					this.typeNameList = this.typeNameList.filter(item => item.typeValue != 18)
 				})
 			}
 		},
@@ -223,5 +223,5 @@
 
 </style>
 <style scoped>
-	
+
 </style>

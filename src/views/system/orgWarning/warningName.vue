@@ -159,6 +159,7 @@
 		getStorage,
 		getMenuStatus,
 		removeStorage,
+		getTenantName
 	} from "@/utils/auth";
 	import {
 		getWarnVisitorList,
@@ -367,6 +368,7 @@
 			getList() {
 				this.loading = true;
 				this.queryParams.taskId = this.$route.query.taskId;
+				this.queryParams.tenantName=getTenantName()
 				getWarnVisitorList(this.queryParams).then((res) => {
 					this.tableData = res.rows;
 					this.total = res.total;

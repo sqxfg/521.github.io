@@ -95,6 +95,10 @@
 	import {
 		getSelfTaskList,
 	} from "@/api/system/orgTesttask";
+	import {
+		getStorage,
+		getTenantName
+	} from "@/utils/auth"
 	export default {
 		data() {
 			return {
@@ -164,6 +168,7 @@
 					this.typeNameList = res.rows
 					this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
 					this.queryParams.orgId = localStorage.getItem("orgId")
+					this.queryParams.tenantName=getTenantName()
 					getSelfTaskList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 						this.tableData = res.rows
 						this.tableData.forEach(item => {
