@@ -14,6 +14,7 @@
         !type ? "添加角色" : type == "1" ? "编辑角色" : "查看角色"
       }}</span>
     </template>
+    <div class="el-drawer-line"></div>
     <el-form
       label-width="155px"
       class="el-form-height"
@@ -221,8 +222,9 @@ export default {
 }
 
 ._title {
-  color: #000;
-  font-weight: bolder;
+  color: #333;
+  font-size: 18px;
+  font-weight: 400;
 }
 
 /* :deep(.el-tooltip__trigger) {

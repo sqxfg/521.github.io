@@ -873,7 +873,7 @@ export default {
           firstButton.classList.add("pass-btn");
           firstButton.innerText = "跳过";
           firstButton.style.cssText =
-            "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #ccc;font-size: 14px;";
+            "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #fff;font-size: 14px;";
           popover.footerButtons.appendChild(firstButton);
           firstButton.addEventListener("click", () => {
             this.isShowEnd = true;
