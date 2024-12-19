@@ -40,10 +40,10 @@
 					<el-tag v-for="tag in tableCheckedVal" :key="tag.name" closable @close="delectScale(tag)">
 						{{tag.name}}
 					</el-tag>
-					<el-button type="primary" link @click="checkScale" v-if="tableCheckedVal.length!=3">请选择量表
+					<el-button type="primary" link @click="checkScale" v-if="tableCheckedVal.length!=3">自主选择量表
 					</el-button>
 
-					<el-button type="primary" link @click="lookScale">查看推荐量表</el-button>
+					<el-button type="primary" link @click="lookScale">系统推荐量表组合</el-button>
 				</el-form-item>
 
 				<el-form-item label="量表介绍 : " required>
