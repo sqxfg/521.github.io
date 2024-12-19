@@ -19,7 +19,7 @@ COPY ./dtgrowUp /home/daotu/projects/dtgrowUp
 COPY ./gzhuser /home/daotu/projects/gzhuser
 #COPY ./bbt525.cn.key /etc/nginx/
 #COPY ./bbt525.cn.pem /etc/nginx/
-#COPY ./BN9iQqSGGL.txt /home/daotu/projects/daotu-ui
+COPY ./80k6HK40P6.txt /home/daotu/projects/daotu-ui
 # 指定路径
 WORKDIR /home/daotu/projects/daotu-ui/
 # 复制conf文件到路径
