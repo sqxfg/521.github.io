@@ -31,7 +31,7 @@
     <!-- 引导结束遮罩层 -->
     <div class="guide-mask" v-if="isShowEnd">
       <div class="guide-content">
-        <img src="../assets/images/Group.png" alt="" class="guide-img" />
+        <img src="@/assets/images/Group.png" alt="" class="guide-img" />
         <div class="guide-text-end" @click="endguide">扬帆起航</div>
       </div>
     </div>
@@ -130,7 +130,6 @@ function showTips() {
     {
       element: "#hamburger-container", // 提示框出现的位置
       popover: {
-        popoverClass: "driverjs-theme",
         title: "第一步 (1/11)",
         description: "点击导航可快速查找系统中所有的菜单。快来操作一下吧~",
         position: "left",
@@ -272,7 +271,6 @@ function showTips() {
     prevBtnText: "上一步",
     nextBtnText: "下一步",
     doneBtnText: "我知道了",
-    stageBackground: "#000",
     closeBtnText: "关闭",
     // showButtons: ["next", "previous", "close"], // 是否显示按钮
     showButtons: ["next", "close"], // 是否显示按钮
@@ -284,7 +282,7 @@ function showTips() {
       firstButton.classList.add("pass-btn");
       firstButton.innerText = "跳过";
       firstButton.style.cssText =
-        "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #000;font-size: 14px;";
+        "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #fff;font-size: 14px;";
       popover.footerButtons.appendChild(firstButton);
       firstButton.addEventListener("click", () => {
         isShowEnd.value = true;
