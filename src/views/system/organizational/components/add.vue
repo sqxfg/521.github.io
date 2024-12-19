@@ -530,9 +530,7 @@ export default {
             message: "账号前缀必须纯字母",
             type: "warning",
           });
-          return;
-        } else {
-          return true;
+          return false;
         }
       }
       this.$refs[formName].validate((valid) => {

@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <div class="titleStyle">
+    <div class="titleStyle" style="margin-top: 20px">
       <UniversalTitle :Title="'小程序常用功能启用设置'"></UniversalTitle>
     </div>
     <div style="display: flex; flex-direction: column">

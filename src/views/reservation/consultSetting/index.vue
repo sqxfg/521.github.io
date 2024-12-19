@@ -14,6 +14,7 @@
       <UniversalTitle :Title="'心理咨询预约须知'"></UniversalTitle>
       <el-switch
         class="switch"
+        style="--el-switch-on-color: #13ce66; --el-switch-off-color: #c9cdd4"
         v-model="notice"
         @change="noticeChange"
       ></el-switch>
@@ -28,12 +29,13 @@
       maxlength="300"
       v-model="data.counselorNotice"
     ></el-input>
-
+    <el-divider border-style="dashed" />
     <!-- 咨询室预约须知 -->
     <div class="msgTitle">
-      <UniversalTitle :Title="'咨询室预约须知'"></UniversalTitle>
+      <UniversalTitle :Title="'活动室预约须知'"></UniversalTitle>
       <el-switch
         class="switch"
+        style="--el-switch-on-color: #13ce66; --el-switch-off-color: #c9cdd4"
         v-model="roomNotice"
         @change="roomNoticeChange"
       ></el-switch>
@@ -48,7 +50,7 @@
       maxlength="300"
       v-model="data.consultationNotice"
     ></el-input>
-
+    <el-divider border-style="dashed" />
     <!-- 失约人员 -->
     <div class="msgTitle">
       <UniversalTitle :Title="'失约人员'"></UniversalTitle>
@@ -67,7 +69,7 @@
         >
       </li>
     </ul>
-
+    <el-divider border-style="dashed" />
     <!-- 失约次数设置 -->
     <div class="msgTitle">
       <UniversalTitle :Title="'失约次数设置'"></UniversalTitle>
@@ -264,6 +266,7 @@ const getSetting = () => {
 
 <style lang="scss" scoped>
 .msgTitle {
+  margin-top: 20px;
   .line::before {
     content: "";
     border: 2px solid #3794fe;

@@ -11,9 +11,9 @@
   <div class="app-container">
     <!-- 顶部title -->
     <div class="topTitle">
-      <div class="h1tit">以下为本单位所有咨询室，您可对其进行管理</div>
+      <div class="h1tit">以下为本单位所有活动室，您可对其进行管理</div>
       <el-button class="addRoom" type="primary" @click="addRoomShow"
-        >添加咨询室</el-button
+        >添加活动室</el-button
       >
     </div>
     <!-- 信息 -->
@@ -75,7 +75,7 @@
       size="25%"
       modal-class="custom-drawer-modal"
       class="el-drawer-pr"
-      :title="id ? '编辑咨询室' : '添加咨询室'"
+      :title="id ? '编辑活动室' : '添加活动室'"
       @close="closeRoom"
     >
       <div class="el-drawer-line"></div>
@@ -86,10 +86,10 @@
         ref="formRef"
         class="el-form-height"
       >
-        <el-form-item label="咨询室名称：" prop="consultingName">
+        <el-form-item label="活动室名称：" prop="consultingName">
           <el-input
             class="el-drawer-input-width"
-            placeholder="请输入咨询室名称"
+            placeholder="请输入活动室名称"
             v-model="data.consultingName"
           ></el-input>
         </el-form-item>
@@ -211,7 +211,7 @@ const rules = ref({
       required: true,
       validator: validateInputRegular,
       trigger: "blur",
-      regName: "咨询室名称",
+      regName: "活动室名称",
     },
   ],
   contactPerson: [
@@ -343,7 +343,7 @@ const saveRoom = () => {
 const deleteRoom = (e) => {
   if (e.isScheduling == 1) {
     proxy.$modal
-      .confirm("该咨询室已排班，确定将其删除并清除对应排班记录吗?")
+      .confirm("该活动室已排班，确定将其删除并清除对应排班记录吗?")
       .then(() => {
         delRoom(e.id).then(async (res) => {
           proxy.$modal.msgSuccess("删除成功!");
@@ -352,7 +352,7 @@ const deleteRoom = (e) => {
         });
       });
   } else {
-    proxy.$modal.confirm("确认删除该咨询室吗？").then(() => {
+    proxy.$modal.confirm("确认删除该活动室吗？").then(() => {
       delRoom(e.id).then(async (res) => {
         proxy.$modal.msgSuccess("删除成功!");
         refreshForm();

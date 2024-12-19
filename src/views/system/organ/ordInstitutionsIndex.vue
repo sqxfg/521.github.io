@@ -620,6 +620,7 @@ nextTick(() => {
 
 <style lang="scss">
 .organInfoView {
+  margin-top: 20px;
   //   margin-left: 120px;
   .container-title {
     margin-top: 15px;
