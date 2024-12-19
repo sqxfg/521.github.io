@@ -34,9 +34,9 @@
 		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5">
 				<el-button class="_btn" type="primary" plain @click="importArchives">批量导出档案</el-button>
-				<el-button class="_btn" type="warning" plain @click="sendArchives('','1')">批量发送档案完善</el-button>
+				<el-button class="_btn" type="warning" plain @click="sendArchives('','1')">自主完善个人信息</el-button>
 				<el-button class="_btn" type="warning" plain v-hasPermi="['system:personArchives:batchPerfection']"
-					@click="improveArchives">批量完善档案信息</el-button>
+					@click="improveArchives">批量导入个人信息</el-button>
 			</el-col>
 
 		</el-row>
