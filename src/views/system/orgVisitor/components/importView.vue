@@ -22,6 +22,7 @@
 					</div>
 				</div>
 				<div v-if="active == 2" class="stepView ">
+
 					<div class="textView " v-if="showProgress">
 						<div>{{fileName}}</div>
 						<el-progress :percentage="progress"></el-progress>
@@ -29,14 +30,19 @@
 							正在为您导入请您稍等片刻~
 						</div>
 					</div>
+					<!-- <div v-else class="joinTask">
+						导入人员是否要加入到该组织的测评活动?
+						<el-switch v-model="joinTask"
+							style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
+					</div> -->
 				</div>
 				<div v-if="active == 3" class="stepView " style="padding-top: 50px;">
 					<div class="active3Style">
 						<div>
 							{{msg}}
 						</div>
-						<!-- <el-button size="small" type="primary" link @click="userDetail(scope.row)">下载失败数据
-					</el-button> -->
+						<el-button size="small" type="primary" link @click="getVisVal">下载失败数据
+						</el-button>
 					</div>
 					<el-table :data="tableData" border stripe ref="TABLE" v-if="tableData.length>0">
 						<el-table-column type="selection" width="55" reserve-selection />
@@ -93,7 +99,7 @@
 					<!--  -->
 					<el-upload v-if=" !showProgress" ref="uploadRef" :show-file-list="false" class="upload-demo"
 						:headers="uploadData.headers" :action="uploadData.url" :disabled="uploadData.isUploading"
-						:on-progress="handleFileUploadProgress" :on-success="handleFileSuccess" :limit="1">
+						:on-progress="handleFileUploadProgress" :on-success="handleFileSuccess">
 						<el-button type="primary">上传导入数据</el-button>
 					</el-upload>
 				</div>
@@ -117,10 +123,13 @@
 	import {
 		getData
 	} from "@/api/dictionaryTable";
+
+
 	export default {
 		data() {
 			return {
 				active: 1,
+				joinTask: false,
 				progress: 0,
 				fileName: "",
 				showProgress: false,
@@ -169,7 +178,7 @@
 				this.tableData = JSON.parse(getStorage("visImportData"))
 			}
 			if (getStorage("visActive")) {
-				this.active = getStorage("visActive")
+				this.active = Number(getStorage("visActive"))
 			}
 
 			if (getStorage("visMsg")) {
@@ -177,31 +186,60 @@
 			}
 		},
 		methods: {
+			getVisVal() {
+				let d = new Date();
+				let str = "";
+				str += d.getFullYear() + "-"; //获取当前年份
+				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+				str += d.getDate() + " ";
+				
+				this.download(
+					"system/orgVisitor/exportVisitorError", this.tableData,
+					`人员列表${str}.xlsx`,"1"
+				).then((res) => {
+					
+				});
+				
+			},
 			indexMethod(index) {
 				return (
 					(1 - 1) * 1 + index + 1
 				);
 			},
+
 			/**文件上传中处理 */
 			handleFileUploadProgress(event, file, fileList) {
-				this.fileName = file.name
-				this.showProgress = true
-				setTimeout(() => {
-					this.progress = 50;
-					setTimeout(res => {
-						this.progress = (event.loaded / event.total) * 100;
-						this.uploadData.isUploading = true;
-						this.$message({
-							message: `人员数据导入完成`,
-							type: 'success'
-						});
-					}, 3000)
-				}, 1000)
+				setTimeout(res => {
+					if (file.response.code && file.response.code != '500') {
+						this.fileName = file.name
+						this.showProgress = true
+						setTimeout(() => {
+							this.progress = 50;
+							setTimeout(res => {
+								this.progress = (event.loaded / event.total) * 100;
+								this.uploadData.isUploading = true;
+								this.$message({
+									message: `人员数据导入完成`,
+									type: 'success'
+								});
+							}, 3000)
+						}, 1000)
+					}
+				}, 100)
+
 
 
 			},
 			/** 文件上传成功处理 */
 			handleFileSuccess(response, file, fileList) {
+				if (response.code == '500') {
+					this.$message({
+						message: response.msg,
+						type: 'error'
+					});
+					return false
+				}
+
 				let data = response.data.data
 				this.msg = response.data.msg
 				if (data) {
@@ -230,11 +268,29 @@
 				this.active = 2
 			},
 			downLoadFun() {
+				if (getStorage("specification") == '3') {
+					window.open(
+						"https://dtxl.oss-cn-qingdao.aliyuncs.com/templates/%E4%BA%BA%E5%91%98%E5%AF%BC%E5%85%A5%E7%94%A8%E6%96%87%E4%BB%B6%E6%A8%A1%E7%89%88%203%28%E8%BA%AB%E4%BB%BD%E8%AF%81%E5%8F%B7%29.xlsx",
+						"_self"
+					);
+				} else if (getStorage("specification") == '4' || getStorage("specification") == '5') {
+					window.open(
+						"https://dtxl.oss-cn-qingdao.aliyuncs.com/templates/%E4%BA%BA%E5%91%98%E5%AF%BC%E5%85%A5%E7%94%A8%E6%96%87%E4%BB%B6%E6%A8%A1%E7%89%884%E3%80%815%20%28%E8%87%AA%E5%AE%9A%E4%B9%89%E4%BA%BA%E5%91%98%E8%B4%A6%E5%8F%B7%29.xlsx",
+						"_self"
+					);
+				} else if (getStorage("specification") == '0' || getStorage("specification") == '1') {
+					window.open(
+						"https://dtxl.oss-cn-qingdao.aliyuncs.com/templates/%E4%BA%BA%E5%91%98%E5%AF%BC%E5%85%A5%E7%94%A8%E6%96%87%E4%BB%B6%E6%A8%A1%E7%89%880%E3%80%811%20%28%E8%87%AA%E5%AE%9A%E4%B9%89%E5%89%8D%E7%BC%80%2B%E5%BA%8F%E5%88%97%29.xlsx",
+						"_self"
+					);
+				} else if (getStorage("specification") == '2') {
+					window.open(
+						"https://dtxl.oss-cn-qingdao.aliyuncs.com/templates/%E4%BA%BA%E5%91%98%E5%AF%BC%E5%85%A5%E7%94%A8%E6%96%87%E4%BB%B6%E6%A8%A1%E7%89%88%202%28%E6%89%8B%E6%9C%BA%E5%8F%B7%29.xlsx",
+						"_self"
+					);
+				}
 
-				window.open(
-					"https://dtxl.oss-cn-qingdao.aliyuncs.com/templates/%E4%BA%BA%E5%91%98%E5%AF%BC%E5%85%A5%E7%94%A8%E6%96%87%E4%BB%B6%E6%A8%A1%E7%89%88.xlsx",
-					"_self"
-				);
+
 			},
 			backTop(index) {
 				if (index != '1') {
@@ -250,6 +306,13 @@
 </script>
 
 <style scoped lang="scss">
+	.joinTask {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 356px;
+	}
+
 	:deep(.el-step__icon) {
 		width: 40px;
 		height: 40px;

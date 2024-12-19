@@ -84,9 +84,9 @@
 				<el-button type="primary" v-if="active!=3" @click="submitForm('formVal')"
 					class="margin_f_20">下一步</el-button>
 				<el-upload ref="uploadRef" v-if="active==3" :action="uploadUrl" :show-file-list="false" accept=".xlsx"
-					:before-upload="handleUploadImgBefore" class="margin_f_20" :headers="headers" :limit="1"
+					:before-upload="handleUploadImgBefore" class="margin_f_20" :headers="headers" 
 					:on-success="handleUploadSuccess" :file-list="fileList" :on-progress="handleFileUploadProgress"
-					:on-change="handleChange" :on-remove="handleRemove">
+					>
 					<el-button type="primary">上传导入数据</el-button>
 				</el-upload>
 			</div>
@@ -187,23 +187,33 @@
 			},
 			/**文件上传中处理 */
 			handleFileUploadProgress(event, file, fileList) {
-				this.fileName = file.name
-				this.showProgress = true
-				setTimeout(() => {
-					this.progress = 50;
-					setTimeout(res => {
-						this.progress = (event.loaded / event.total) * 100;
-						this.$message({
-							message: `导入完成`,
-							type: 'success'
-						});
-					}, 3000)
-				}, 1000)
-
+				setTimeout(res=>{
+					if(file.response.code!='500'){
+						this.fileName = file.name
+						this.showProgress = true
+						setTimeout(() => {
+							this.progress = 50;
+							setTimeout(res => {
+								this.progress = (event.loaded / event.total) * 100;
+								this.$message({
+									message: `导入完成`,
+									type: 'success'
+								});
+							}, 3000)
+						}, 1000)
+					}
+				},100)
 
 			},
 			handleUploadSuccess(res, file) {
-				this.handleRemove(file);
+				if(res.code=='500'){
+					this.$message({
+						message: res.msg,
+						type: 'error'
+					});
+					return false
+				}
+				
 				if (res.code === 200) {
 					this.successNum = res.data.successNum;
 					this.failNum = res.data.failNum;
@@ -212,27 +222,12 @@
 					setTimeout(res => {
 						this.active = 4
 					}, 5000)
-				} else {
-					this.successNum = "-1";
-					this.errMsg = res.msg;
-				}
+				} 
 			},
 
-			handleChange(file, fileList) {
-				if (file.status === 'ready') {
-					// 文件选择
-					this.fileList.push(file);
-				} else if (file.status === 'success') {
-					// 文件上传成功
-				} else if (file.status === 'fail') {
-					// 文件上传失败
-				}
-			},
+		
 
-			handleRemove(file, fileList) {
-				// 删除文件时，从 fileList 中移除对应的文件即可
-				this.fileList = this.fileList.filter(item => item !== file);
-			},
+		
 
 			//文件上传前
 			handleUploadImgBefore(file) {
