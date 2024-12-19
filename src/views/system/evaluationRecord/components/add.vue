@@ -77,7 +77,7 @@ import {
 import { getOrgVisitor } from "@/api/system/orgVisitor";
 import { addComments } from "@/api/system/psychologicalWork";
 
-import { getLabelList } from "@/api/system/scale";
+import { getLabelList, getLabelListAll } from "@/api/system/scale";
 export default {
   data() {
     return {
@@ -186,8 +186,9 @@ export default {
         labelType: "2",
         orgId: getStorage("orgId"),
       };
-      getLabelList(data2).then((res) => {
+      getLabelListAll(data2).then((res) => {
         this.labelList = res.rows;
+        console.log(this.labelList, "labelList");
       });
     },
   },

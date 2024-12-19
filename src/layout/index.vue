@@ -31,7 +31,7 @@
     <!-- 引导结束遮罩层 -->
     <div class="guide-mask" v-if="isShowEnd">
       <div class="guide-content">
-        <img src="@/assets/images/Group.png" alt="" class="guide-img" />
+        <img src="../assets/images/Group.png" alt="" class="guide-img" />
         <div class="guide-text-end" @click="endguide">扬帆起航</div>
       </div>
     </div>
