@@ -11,7 +11,7 @@
 			</el-steps>
 			<div v-if="active==1" class="stepView">
 				<el-form label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
-					<el-form-item  label="组织架构范围 : " required>
+					<el-form-item label="组织架构范围 : " required>
 						<el-button type="primary" link @click="checkPerson">点击选择组织架构范围</el-button>
 						<div class="_personList" v-if="checkboxListPersonStr.length>0">
 							<el-tooltip class="item" effect="dark" :content="checkboxListPersonStr.toString()"
@@ -66,7 +66,7 @@
 					<div v-if="successNum > 0">您已成功导入{{successNum}}条数据。</div>
 					<div v-if="failNum > 0">
 						<div>有{{failNum}}条数据导入失败。</div>
-						<div><br>导入失败数据具体原因：<div v-html="failInfo"></div>
+						<div class="failVal"><br>导入失败数据具体原因：<div v-html="failInfo"></div>
 						</div>
 						<div style="margin: 10px 0;">
 							<el-button type="primary" link @click="downTemplate('1')">下载失败数据</el-button>
@@ -85,9 +85,8 @@
 				<el-button type="primary" v-if="active!=3" @click="submitForm('formVal')"
 					class="margin_f_20">下一步</el-button>
 				<el-upload ref="uploadRef" v-if="active==3" :action="uploadUrl" :show-file-list="false" accept=".xlsx"
-					:before-upload="handleUploadImgBefore" class="margin_f_20" :headers="headers" 
-					:on-success="handleUploadSuccess" :file-list="fileList" :on-progress="handleFileUploadProgress"
-					>
+					:before-upload="handleUploadImgBefore" class="margin_f_20" :headers="headers"
+					:on-success="handleUploadSuccess" :file-list="fileList" :on-progress="handleFileUploadProgress">
 					<el-button type="primary">上传导入数据</el-button>
 				</el-upload>
 			</div>
@@ -188,12 +187,12 @@
 			},
 			/**文件上传中处理 */
 			handleFileUploadProgress(event, file, fileList) {
-						
-						
+
+
 
 			},
 			handleUploadSuccess(res, file) {
-				if(res.code=='500'){
+				if (res.code == '500') {
 					this.$message({
 						message: res.msg,
 						type: 'error'
@@ -220,12 +219,12 @@
 					setTimeout(res => {
 						this.active = 4
 					}, 5000)
-				} 
+				}
 			},
 
-		
 
-		
+
+
 
 			//文件上传前
 			handleUploadImgBefore(file) {
@@ -328,6 +327,11 @@
 </script>
 
 <style scoped lang="scss">
+	.failVal {
+		height: 200px;
+		overflow-y: auto;
+	}
+
 	.stepView {
 		width: 70%;
 		height: 550px;

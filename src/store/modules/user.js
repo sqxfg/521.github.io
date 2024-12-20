@@ -136,6 +136,12 @@ const useUserStore = defineStore(
                     localStorage.removeItem("roleIds")
                     removeStorage('specification')
                     removeStorage('subordinateLimitation')
+					// 人员导入所存储的数据
+					/****************/
+					removeStorage("visImportData")
+					removeStorage("visMsg")
+					removeStorage("visActive")
+					/****************/
                     removeToken()
                     removeTenantName()
                     resolve()
