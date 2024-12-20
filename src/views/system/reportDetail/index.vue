@@ -201,7 +201,10 @@
 										{{item.factorName.toString()?item.factorName.toString():'正常'}}
 									</el-tooltip>
 								</div>
-
+								<div class=" spanRowView"
+									v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
+									暂无
+								</div>
 							</template>
 						</el-table-column>
 						<el-table-column label="操作" width="120">

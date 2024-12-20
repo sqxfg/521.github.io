@@ -17,7 +17,7 @@
 					class="el-drawer-input-width" maxlength="50" :readonly="isRead" />
 			</el-form-item>
 			<el-form-item prop="nickName" label="人员账号 : " v-if="specification === '4' || specification === '5'">
-				<div v-if="type==0">
+				<div v-if="type==0&&specification === '5'">
 					<el-input v-model="specificationVal" placeholder="请输入人员账号" style="width: 95px; "
 						class="nickNameLeft" disabled />
 
