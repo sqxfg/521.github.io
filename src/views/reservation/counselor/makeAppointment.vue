@@ -96,7 +96,7 @@
     v-model="showDia"
     width="30%"
     class="selDialog"
-    style="position: absolute; top: 20%; left: 30%"
+    style="position: absolute; top: 10%; left: 30%"
   >
     <div class="selectBody">
       <div class="leftName">
@@ -110,11 +110,13 @@
           >
           <el-button type="" @click="reset">重置</el-button>
         </div>
-        <el-radio-group v-model="appoint.userId" class="nameList">
-          <el-radio v-for="item in vistorsList" :label="item.visitorId">{{
-            item.visitorName
-          }}</el-radio>
-        </el-radio-group>
+        <div class="namebox">
+          <el-radio-group v-model="appoint.userId" class="nameList">
+            <el-radio v-for="item in vistorsList" :label="item.visitorId">{{
+              item.visitorName
+            }}</el-radio>
+          </el-radio-group>
+        </div>
       </div>
       <div class="rightName">
         已选择：<span class="selectName"
@@ -399,6 +401,10 @@ defineExpose({
 .searchLine {
   display: flex;
   margin-bottom: 2vh;
+}
+.namebox {
+  max-height: 40vh;
+  overflow-y: scroll;
 }
 .nameList {
   display: flex;

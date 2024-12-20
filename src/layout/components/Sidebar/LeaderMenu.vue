@@ -298,9 +298,19 @@ const isCollapse = computed(() => !appStore.sidebar.opened);
 const moduleValue = ref("");
 function inputModule(e) {
   console.log("e", e);
-  sidebarRouters.value = oldSidebarRouters.value.filter(
-    (item) => item.meta && item.meta.title.indexOf(e) > -1
-  );
+  basicsRouters.value = [];
+  extendRouters.value = [];
+  oldSidebarRouters.value.forEach((item) => {
+    if (item.type == "1") {
+      if (item.meta && item.meta.title.indexOf(e) > -1) {
+        basicsRouters.value.push(item);
+      }
+    } else if (item.type == "2") {
+      if (item.meta && item.meta.title.indexOf(e) > -1) {
+        extendRouters.value.push(item);
+      }
+    }
+  });
 }
 const activeMenu = computed(() => {
   const { meta, path } = route;

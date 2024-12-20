@@ -158,7 +158,7 @@ function showTips() {
       },
     },
     {
-      element: "#人员名册",
+      element: "#人员管理",
       popover: {
         title: "第三步 (3/11)",
         side: "right",
@@ -172,7 +172,7 @@ function showTips() {
       },
     },
     {
-      element: "#心理测评",
+      element: "#测评中心",
       popover: {
         title: "第四步 (4/11)",
         description:
