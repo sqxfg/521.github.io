@@ -326,6 +326,7 @@ function changeRole(value, item) {
   height: 18px;
   border: 2px solid var(--el-color-primary);
   margin-right: 5px;
+  border-radius: 8px;
 }
 
 .flex-item {
@@ -369,6 +370,7 @@ function changeRole(value, item) {
 }
 
 .orgList {
+  padding-left:1vw;
   display: flex;
   justify-content: flex-start;
 
@@ -411,5 +413,8 @@ function changeRole(value, item) {
       margin-top: 10px;
     }
   }
+}
+.el-avatar{
+background: #fff !important;
 }
 </style>
