@@ -141,6 +141,16 @@ const useUserStore = defineStore(
 					removeStorage("visImportData")
 					removeStorage("visMsg")
 					removeStorage("visActive")
+					// ****清除报告详情标识
+					removeStorage("showReportIcon")
+					removeStorage("showListIcon")
+					removeStorage("showOriginalIcon")
+					removeStorage("showOptionIcon")
+					
+					// ****
+					
+					
+					
 					/****************/
                     removeToken()
                     removeTenantName()
