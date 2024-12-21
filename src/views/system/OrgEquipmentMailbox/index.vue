@@ -150,7 +150,6 @@
 				terminalList: [],
 				loading: true,
 				total: 0,
-				replyContent: "",
 				replytype: "",
 				isdisclosure: "",
 				disclosureId: "",
@@ -158,23 +157,7 @@
 		},
 
 		methods: {
-			reply() {
-				if (!this.replyContent) {
-					this.$message.error("回复内容不能为空");
-					return;
-				} else {
-					let data = {
-						id: this.detailRow.id,
-						replyContent: this.replyContent,
-					};
-					psychologicalReply(data).then((res) => {
-						this.$message.success("回复成功");
-						this.isShow = false;
-						this.replyContent = "";
-						this.getList();
-					});
-				}
-			},
+			
 			pickerChange(val) {
 				if (val) {
 					this.queryParams.params = {
