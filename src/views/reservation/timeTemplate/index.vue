@@ -44,7 +44,7 @@
       </el-table-column>
       <el-table-column label="应用场景" prop="modelScenario" align="center">
         <template #default="scope">
-          {{ scope.row.modelScenario == 0 ? "心理咨询师" : "活动室" }}
+          {{ scope.row.modelScenario == 0 ? "心理咨询师" : "功能室" }}
         </template>
       </el-table-column>
       <el-table-column

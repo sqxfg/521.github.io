@@ -32,7 +32,7 @@
     <!-- 可预约 -->
     <div class="conBody">
       <div class="todayRoom">
-        <span class="tit">今日可预约活动室：</span>
+        <span class="tit">今日可预约功能室：</span>
         <div class="names">
           <div class="nameItem" v-for="(item, index) in names" :key="index">
             <span
@@ -52,7 +52,7 @@
         height="600"
       >
         <el-table-column
-          label="活动室名称"
+          label="功能室名称"
           prop="consultingName"
           align="center"
         ></el-table-column>

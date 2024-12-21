@@ -4,10 +4,10 @@
     <el-form :rules="addRules" ref="addForm" :model="data">
       <el-form-item label="请选择应用场景：" v-if="!queryDataEdit.id.length">
         <el-button :type="type == 0 ? 'primary' : ''" @click="changeType(0)"
-          >心理咨询师</el-button
+          >预约咨询师</el-button
         >
         <el-button :type="type == 1 ? 'primary' : ''" @click="changeType(1)"
-          >活动室</el-button
+          >预约功能室</el-button
         >
       </el-form-item>
 
@@ -54,7 +54,9 @@
               </el-time-picker>
             </el-form-item>
             <el-form-item
-              :label="type == 0 ? '单位时段/分/人：' : '单位时段/分：'"
+              :label="
+                type == 0 ? '单次咨询时长(分钟)：' : '单次使用时长(分钟)：'
+              "
               prop="periodAm"
             >
               <el-select
@@ -177,7 +179,9 @@
               </el-time-picker>
             </el-form-item>
             <el-form-item
-              :label="type == 0 ? '单位时段/分/人：' : '单位时段/分：'"
+              :label="
+                type == 0 ? '单次咨询时长(分钟)：' : '单次使用时长(分钟)：'
+              "
               prop="periodPm"
             >
               <el-select

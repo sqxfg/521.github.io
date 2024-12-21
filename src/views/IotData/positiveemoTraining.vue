@@ -2,8 +2,8 @@
 <template>
   <div class="app-container" v-if="isShow">
     <el-tabs v-model="data.titleChange" @tab-click="setData(data.titleChange)">
-      <el-tab-pane label="测评报告" name="0"> </el-tab-pane>
-      <el-tab-pane label="检测报告" name="1"> </el-tab-pane>
+      <el-tab-pane label="量表测评报告" name="0"> </el-tab-pane>
+      <el-tab-pane label="生理检测报告" name="1"> </el-tab-pane>
     </el-tabs>
     <component
       :is="data.type"

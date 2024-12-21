@@ -83,7 +83,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item prop="handleText" label="咨询记录 : ">
+      <el-form-item prop="handleText" label="咨询内容 : ">
         <el-input
           v-model="formVal.handleText"
           placeholder="请输入..."

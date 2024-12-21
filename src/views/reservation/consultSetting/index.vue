@@ -32,7 +32,7 @@
     <el-divider border-style="dashed" />
     <!-- 咨询室预约须知 -->
     <div class="msgTitle">
-      <UniversalTitle :Title="'活动室预约须知'"></UniversalTitle>
+      <UniversalTitle :Title="'功能室预约须知'"></UniversalTitle>
       <el-switch
         class="switch"
         style="--el-switch-on-color: #13ce66; --el-switch-off-color: #c9cdd4"

@@ -473,19 +473,19 @@ const changeStage = (e) => {
   info.educational = "";
 };
 const exportsReport = () => {
-  console.log(info.value);
-  //   proxy.$refs.formRef.validate((valid, fields) => {
-  //     if (valid) {
-  //       saveOrganizational(info.value).then((res) => {
-  //         if (res.code == 200) {
-  //           proxy.$modal.msgSuccess("保存成功");
-  //           open1.value = false;
-  //         } else {
-  //           proxy.$modal.msgError(res.msg);
-  //         }
-  //       });
-  //     }
-  //   });
+  //   console.log(info.value);
+  proxy.$refs.formRef.validate((valid, fields) => {
+    if (valid) {
+      saveOrganizational(info.value).then((res) => {
+        if (res.code == 200) {
+          proxy.$modal.msgSuccess("保存成功");
+          open1.value = false;
+        } else {
+          proxy.$modal.msgError(res.msg);
+        }
+      });
+    }
+  });
 };
 function submit() {
   proxy.$refs.formValss.validate((valid, fields) => {

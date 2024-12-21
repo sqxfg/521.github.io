@@ -20,7 +20,7 @@
     <div class="tit">
       <el-row>
         <el-col :span="4">
-          <span>活动室名称：{{ msg.consultingName }}</span>
+          <span>功能室名称：{{ msg.consultingName }}</span>
         </el-col>
         <el-col :span="6">
           <span>地址：{{ msg.consultingAddress }}</span>
@@ -54,7 +54,7 @@
             :disabled-date="disabledDate"
           />
         </el-form-item>
-        <el-form-item label="请选择排班模版：" prop="model">
+        <el-form-item label="请选择时间模版：" prop="model">
           <el-select
             v-model="fromData.model"
             placeholder=""
@@ -154,7 +154,7 @@
           <div class="desc">
             排班时间{{ item.scheduleStartdate }}至{{
               item.scheduleEnddate
-            }}；排班模版<span
+            }}；时间模版<span
               class="green"
               @click="showTemplateDialog(item.modelId)"
               >{{ item.modelName }}</span

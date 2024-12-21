@@ -107,7 +107,7 @@
         />
         <el-table-column
           prop="mentalityStatus"
-          label="学生心理状态"
+          label="人员心理状态"
           show-overflow-tooltip
         >
           <!-- （0正常1异常） -->

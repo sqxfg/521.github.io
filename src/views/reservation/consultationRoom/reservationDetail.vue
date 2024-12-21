@@ -17,7 +17,7 @@
       </div>
       <el-row>
         <el-col :span="4">
-          <span>活动室名称：{{ msg.consultingName }}</span>
+          <span>功能室名称：{{ msg.consultingName }}</span>
         </el-col>
         <el-col :span="5">
           <span>地址：{{ msg.consultingAddress }}</span>
