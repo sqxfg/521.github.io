@@ -153,7 +153,7 @@ if(this.oldServiceOrgIds.length>this.formVal.serviceOrgIds.length){return}
     },
 
     openDrawer() {
-      if (!this.type) {
+      if (this.type!=1) {
         this.formVal= {
           userName: "",
           phonenumber: "",
@@ -161,8 +161,10 @@ if(this.oldServiceOrgIds.length>this.formVal.serviceOrgIds.length){return}
           sex: "",
           serviceOrgIds: [],
         }
+        console.log(  this.formVal,this.type)
       } else {
         this.getRow(this.row);
+        console.log(this.row)
       }
     },
 
@@ -211,6 +213,7 @@ if(this.oldServiceOrgIds.length>this.formVal.serviceOrgIds.length){return}
       this.$nextTick(() => {
         if (val && this.type == "1") {
           this.formVal = JSON.parse(JSON.stringify(val));
+          console.log(this.formVal)
         }
       });
     },
@@ -218,6 +221,7 @@ if(this.oldServiceOrgIds.length>this.formVal.serviceOrgIds.length){return}
   watch: {
     rightDrawer(val) {
       this.isShow = val;
+      this.openDrawer()
     },
   },
   mounted() {

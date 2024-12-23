@@ -1,9 +1,9 @@
 <template>
-  <div class="app-container">
-    <div class="top">
-      <div class="span"></div>
-      <div class="title">机构信息</div>
-    </div>
+  <div class="app-containers">
+    <backTop backTitle="咨询师详情"></backTop>
+    <div class="content">
+      
+ 
     <el-descriptions
       class="margin-top"
       title=""
@@ -39,8 +39,9 @@
       </el-descriptions-item>
     </el-descriptions>
     <div class="top" style="margin-top: 10px">
-      <div class="span"></div>
-      <div class="title">数据信息</div>
+      <UniversalTitle :Title="'数据信息'"></UniversalTitle>
+      <!-- <div class="span"></div>
+      <div class="title">数据信息</div> -->
     </div>
     <div class="num-box">
       <div class="num-item">
@@ -79,6 +80,7 @@
       </div>
     </div>
   </div>
+  </div>
 </template>
 
 <script>
@@ -109,7 +111,7 @@ export default {
   },
 };
 </script>
-<style scoped>
+<style lang="scss" scoped>
 .top {
   display: flex;
   align-items: center;
@@ -152,4 +154,14 @@ export default {
     }
   }
 }
+.app-containers {
+  width: 100vw;
+  min-height: 91vh;
+
+  padding:0 0 20px;
+  background-color: #fff;
+  }
+  .content {
+    padding: 20px;
+  }
 </style>

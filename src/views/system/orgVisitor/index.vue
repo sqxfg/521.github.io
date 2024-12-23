@@ -1,13 +1,12 @@
 <template>
 	<div class="app-container">
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
-			label-width="68px">
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" style="width: 160px;" />
 			</el-form-item>
 			<!-- strId -->
 			<el-form-item prop="commissioner">
-				<el-cascader style="width: 260px;" :options="treeList" ref="cascader" @change="changeStr"
+				<el-cascader :options="treeList" ref="cascader" @change="changeStr"
 					:props="{ checkStrictly: true, value: 'strId', label: 'strName' }" clearable placeholder="请选择所属组织"
 					v-model="queryParams.commissioner"></el-cascader>
 			</el-form-item>
@@ -62,7 +61,6 @@
 				</el-dropdown>
 			</el-col>
 
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
@@ -70,6 +68,12 @@
 		<div>
 			<el-table v-loading="loading" :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="visitorId"
 				border stripe ref="TABLE" @select="selectVal" @select-all="getSelectAllVal">
+				<template #empty>
+					<div class="empty-box">
+						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+						<p class='noData'>暂无数据~</p>
+					</div>
+				</template>
 				<el-table-column type="selection" width="55" reserve-selection />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
@@ -143,12 +147,6 @@
 			:row="row"></addUser>
 		<moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :visitorIdList="visitorIdList"
 			:row="row"></moveUser>
-		<checkVisitor :dialogVisible="true"></checkVisitor>
-		<importDialog v-model:outerVisible="openImportDialog" ref="ImportDialogRef" :action="actionUrl"
-			:downLoadUrl="downLoadUrl" @childEvent="getList" :upload="uploadData" :BtnText="importTitle"
-			:specification="specification">
-		</importDialog>
-		<setSpecification :specificationShow="specificationShow" ref="setSpecificationRef"></setSpecification>
 	</div>
 </template>
 
@@ -157,14 +155,13 @@
 	import addUser from "./components/add";
 	import moveUser from "./components/moveUser";
 	import Dialog from "./components/Dialog";
-	import checkVisitor from "./components/checkVisitor";
 	import {
 		getToken,
 		getTenantName,
 		getStorage
 	} from "@/utils/auth";
 	import {
-		getOrgVisitorPlus,
+		getOrgVisitor,
 		getPersonneTypeList
 	} from "@/api/system/orgVisitor";
 	import {
@@ -174,12 +171,12 @@
 	import {
 		getData
 	} from "@/api/dictionaryTable";
-	import setSpecification from "@/views/system/organizational/components/setSpecification.vue";
-
+	import {
+		ElMessageBox
+	} from 'element-plus'
 	export default {
 		data() {
 			return {
-				showSearch: true,
 				queryParams: {
 					dateRange: [],
 					searchValue: "",
@@ -193,7 +190,6 @@
 				}, //列表接口数据
 				isNo: false,
 				dialogVisible: false,
-				specificationShow: false,
 				specification: "",
 				tableData: [],
 				structureTreeList: [],
@@ -210,37 +206,14 @@
 				row: "",
 				loading: true,
 				sexList: "",
-				// 导入
-				openImportDialog: false,
-				importTitle: "人员导入",
-				uploadData: {
-					// 是否显示弹出层（用户导入）
-					open: false,
-					// 弹出层标题（用户导入）
-					title: "",
-					// 是否禁用上传
-					isUploading: false,
-					// 是否更新已经存在的用户数据
-					updateSupport: 0,
-					// 设置上传的请求头部
-					headers: {
-						Authorization: "Bearer " + getToken(),
-						Tenantname: getTenantName(),
-					},
-					// 上传的地址
-					url: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData/" + getStorage("orgId"),
-				},
-				actionUrl: import.meta.env.VITE_APP_BASE_API + "/system/orgVisitor/importData/" + getStorage("orgId"),
-				downLoadUrl: "system/orgVisitor/importTemplate", //模板下载地址
+
 			};
 		},
 		components: {
 			addUser,
 			Dialog,
 			moveUser,
-			checkVisitor,
 			importDialog,
-			setSpecification,
 		},
 		methods: {
 			changeStr(e) {
@@ -256,14 +229,28 @@
 				});
 			},
 			importVal(e) {
+
+
 				if (e == 1) {
-					// 未设置人员账号生成规则时
-					if (getStorage("specification") == "null" || getStorage("specification") == "") {
-						this.specificationShow = true
+					// 未完善首页弹出框 信息
+					if (getStorage("perfectInfoFlag") == "0") {
+						ElMessageBox.confirm(
+								'当前单位有未完善的系统基础设置，请先在单位信息中进行完善!', '系统提示', {
+									confirmButtonText: '前往完善',
+									cancelButtonText: '取消',
+								}
+							)
+							.then(() => {
+								this.$router.push({
+									path:"/orginfo/orginfo"
+								})
+							}).catch()
+
 					} else {
 						this.specification = getStorage("specification");
-						console.log(this.specification)
-						this.openImportDialog = true;
+						this.$router.push({
+							path: "importView",
+						});
 					}
 				} else {
 					let d = new Date();
@@ -403,15 +390,6 @@
 						this.$message.error("请选择数据后再进行批量操作");
 						return false;
 					}
-					// this.dialogVisible = true;
-					// this.dialogData = {
-					// 	dialogTitle: "重置密码",
-					// 	dialogContent: `您一共选中${this.tableCheckedVal.length}人，请确定是否要重置这些人员的账号数据。重置后密码将修改为账号后六位`,
-					// 	btnContent: "重置密码",
-					// 	visitorId: this.tableCheckedVal,
-					// 	isChange: true,
-					// 	isBatch: isBatch,
-					// };
 
 					this.dialogVisible = true;
 					this.dialogData = {
@@ -424,15 +402,7 @@
 						isPas: true
 					};
 				} else {
-					// this.dialogVisible = true;
-					// this.dialogData = {
-					// 	dialogTitle: "重置密码",
-					// 	dialogContent: `你确定要重置${val.visitorName}的密码吗？重置后密码将修改为XLjk@2024! `,
-					// 	btnContent: "重置密码",
-					// 	visitorId: val.visitorId,
-					// 	isChange: true,
-					// 	pasword: val.nickName.slice(-6),
-					// };
+
 					this.dialogVisible = true;
 					this.dialogData = {
 						dialogTitle: "重置密码",
@@ -445,14 +415,26 @@
 				}
 			},
 			addUser(row, type) {
-				// 未设置人员账号生成规则时
-				if (getStorage("specification") == "null" || getStorage("specification") == "") {
-					this.specificationShow = true
-				} else {
+				
+				if (getStorage("perfectInfoFlag") == "0"&&type=='0') {
+					ElMessageBox.confirm(
+							'当前单位有未完善的系统基础设置，请先在单位信息中进行完善!', '系统提示', {
+								confirmButtonText: '前往完善',
+								cancelButtonText: '取消',
+							}
+						)
+						.then(() => {
+							this.$router.push({
+								path:"/orginfo/orginfo"
+							})
+						}).catch()
+				
+				}else{
 					this.rightDrawer = true;
 					this.type = type;
 					this.row = row;
 				}
+				
 			},
 			NoUse(val, isBatch) {
 				// isBatch 是否批量
@@ -524,7 +506,7 @@
 				} else {
 					this.queryParams.strId = ""
 				}
-				getOrgVisitorPlus(
+				getOrgVisitor(
 					this.addDateRange(this.queryParams, this.queryParams.dateRange)
 				).then((res) => {
 					this.tableData = res.rows;
@@ -571,93 +553,25 @@
 				let data2 = {
 					typeKey: "org_members",
 					pageNum: 1,
-					pageSize: 1000,
+					pageSize: 100,
 					orgId: localStorage.getItem("orgId"),
 				};
 				getPersonneTypeList(data2).then((res) => {
 					this.typeNameList = res.rows;
+					this.typeNameList = this.typeNameList.filter(item => item.typeValue != 18)
 				});
 			},
 		},
 		mounted() {
 			this.getList();
 			this.getTree();
-			// 判断是否设置了人员账号生成规则
-			if (getStorage("specification") == "null" || getStorage("specification") == "") {
-				this.specificationShow = true
-			} else {
-				this.specification = getStorage("specification")
-			}
+
 		},
 	};
 </script>
 <style></style>
 <style scoped>
-	.ellipsis {
-		margin: 3px 0 0 12px;
-	}
 
-	/* ------------------------- */
-	:deep(.is-text) {
-		width: 40px !important;
-	}
 
-	:deep(.asterisk-left) {
-		margin-top: 10px !important;
-	}
 
-	/* 	:deep(.el-dialog:not(.is-fullscreen)) {
-		margin-top: 30vh !important;
-	}
- */
-	.closeBtn {
-		width: 15px;
-		height: 15px;
-		line-height: 11px;
-		border: 1px solid #aaa;
-		border-radius: 50%;
-		margin-left: 8px;
-		cursor: pointer;
-		text-align: center;
-		font-size: 12px;
-	}
-
-	.numColor {
-		color: #eb6100;
-	}
-
-	.conditions {
-		width: 170px;
-		color: #aaaaaa;
-		margin-left: 20px;
-		height: 40px;
-		line-height: 40px;
-		display: flex;
-		align-items: center;
-		margin-top: 10px;
-	}
-
-	.btn_position {
-		position: absolute;
-		right: 4%;
-		margin-top: 10px;
-	}
-
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 20px;
-		align-items: center;
-	}
-
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
-
-	._more {
-		color: #00bfbf;
-	}
-
-	._pointer {
-		cursor: pointer;
-	}
 </style>

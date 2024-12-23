@@ -1,6 +1,6 @@
 <template>
 	<div class="app-container">
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
 			label-width="68px">
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="请输入提交人/月报名称" class="_input" />
@@ -24,7 +24,7 @@
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
 		</el-form>
-		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+		<el-row :gutter="10" class="mb8" >
 			<el-col :span="1.5">
 				<el-button class="_btn" plain type="primary" @click="addMonthly('')"
 					v-hasPermi="['system:monthly:addMonthly']">添加心理月报</el-button>
@@ -32,11 +32,16 @@
 			<el-col :span="1.5">
 				<el-button class="_btn" plain type="warning" @click="exportList('')">导出心理月报</el-button>
 			</el-col>
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id" border
+			<el-table :data="tableData" v-loading="loading"  row-key="id" border
 				:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe ref="TABLE">
+				<template #empty>
+					<div class="empty-box">
+						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+						<p class='noData'>暂无数据~</p>
+					</div>
+				</template>
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="80" />
@@ -67,13 +72,11 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" :detailRow="detailRow"></checkDetail>
 
 	</div>
 </template>
 
 <script>
-	import checkDetail from "./components/checkDetail"
 	import {
 		getSummaryReportList,
 		
@@ -87,7 +90,6 @@
 		data() {
 
 			return {
-				showSearch: true,
 				queryParams: {
 					pageNum: 1,
 					pageSize: 10,
@@ -98,15 +100,11 @@
 				}, //列表接口数据
 				total: 0, //列表条数
 				tableData: [],
-				checkDetail: false,
 				showAdd: false,
 				loading: true,
-				detailRow: ""
 			};
 		},
-		components: {
-			checkDetail,
-		},
+		
 		methods: {
 			search() {
 				this.getList()
@@ -126,9 +124,6 @@
 				});
 			},
 			operateBtn(item) {
-				// this.$modal.confirm('是否确认删除心理量表名为"' + row.name + '"的数据项？').then(function() {
-				// 	return delScale(ids);
-				// })
 				let data = {}
 				data.id = item.id
 				data.reportType = "1"
@@ -148,8 +143,13 @@
 
 			},
 			goDetail(row) {
-				this.detailRow = row
-				this.checkDetail = true
+				
+				this.$router.push({
+					path: "weekMonthDetail",
+					query:{
+						detailRow:JSON.stringify(row)
+					}
+				});
 			},
 			//点击导出
 			exportList() {
@@ -188,51 +188,3 @@
 	};
 </script>
 
-<style scoped>
-	.closeBtn {
-		width: 15px;
-		height: 15px;
-		line-height: 15px;
-		border: 1px solid #aaa;
-		border-radius: 50%;
-		margin-left: 8px;
-		cursor: pointer;
-		text-align: center;
-		font-size: 12px;
-	}
-
-	.numColor {
-		color: #eb6100;
-	}
-
-	.conditions {
-		width: 170px;
-		color: #AAAAAA;
-		margin-left: 20px;
-		height: 40px;
-		line-height: 40px;
-		display: flex;
-		align-items: center;
-		margin-top: 10px;
-	}
-
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
-
-	.btn_position {
-		position: absolute;
-		right: 4%;
-		margin-top: 10px;
-	}
-
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 10px;
-		align-items: center;
-	}
-
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
-</style>

@@ -1,149 +1,155 @@
 <template>
-  <div class="app-container">
-    <div style="width: 72%">
-      <UniversalTitle :Title="'基本信息'"></UniversalTitle>
-      <el-form
-        label-width="120px"
-        class="queryForm"
-        :model="queryParams"
-        ref="formVal"
-        :rules="rules"
-      >
-        <el-form-item prop="StrId" label="※所属组织 : ">
-          <el-cascader
-            :options="treeList"
-            :props="{
-              checkStrictly: true,
-              value: 'strId',
-              label: 'strName',
-              disabled: 'isDisabled',
-            }"
-            class="_inputWidth"
-            placeholder="请选择所属组织"
-            v-model="queryParams.StrId"
-            @change="changeStr"
-          ></el-cascader>
-        </el-form-item>
-        <el-form-item prop="visId" label="※姓名 :">
-          <el-select
-            class="_inputWidth"
-            placeholder="请选择姓名"
-            v-model="queryParams.visId"
-            filterable
-            @change="changeName"
-          >
-            <el-option
-              :label="item.label"
-              :value="item.value"
-              v-for="(item, index) of personList"
-              :key="index"
-            />
-          </el-select>
-        </el-form-item>
+  <div class="backView">
+    <backTop backTitle="添加谈话"></backTop>
+    <div class="app-container backfroundNone">
+      <div style="width: 72%">
+        <UniversalTitle :Title="'基本信息'"></UniversalTitle>
+        <el-form
+          label-width="120px"
+          class="queryForm"
+          :model="queryParams"
+          ref="formVal"
+          :rules="rules"
+        >
+          <el-form-item prop="StrId" label="所属组织 : ">
+            <el-cascader
+              :options="treeList"
+              :props="{
+                checkStrictly: true,
+                value: 'strId',
+                label: 'strName',
+                disabled: 'isDisabled',
+              }"
+              class="_inputWidth"
+              placeholder="请选择所属组织"
+              v-model="queryParams.StrId"
+              @change="changeStr"
+            ></el-cascader>
+          </el-form-item>
+          <el-form-item prop="visId" label="姓名 :">
+            <el-select
+              class="_inputWidth"
+              placeholder="请选择姓名"
+              v-model="queryParams.visId"
+              filterable
+              @change="changeName"
+            >
+              <el-option
+                :label="item.label"
+                :value="item.value"
+                v-for="(item, index) of personList"
+                :key="index"
+              />
+            </el-select>
+          </el-form-item>
 
-        <el-form-item prop="sex" label="性别 :">
-          <el-select
-            placeholder="请选择性别"
-            v-model="queryParams.sex"
-            class="_inputWidth"
-            disabled
-          >
-            <el-option
-              :label="item.dictLabel"
-              :value="item.dictValue"
-              v-for="(item, index) of sexList"
-              :key="index"
+          <el-form-item prop="sex" label="性别 :">
+            <el-select
+              placeholder="请选择性别"
+              v-model="queryParams.sex"
+              class="_inputWidth"
+              disabled
+            >
+              <el-option
+                :label="item.dictLabel"
+                :value="item.dictValue"
+                v-for="(item, index) of sexList"
+                :key="index"
+              />
+            </el-select>
+          </el-form-item>
+          <el-form-item prop="place" label="谈话地点 :">
+            <el-input
+              v-model="queryParams.place"
+              placeholder="请输入谈话地点"
+              class="_inputWidth"
             />
-          </el-select>
-        </el-form-item>
-        <el-form-item prop="place" label="※谈话地点 :">
-          <el-input
-            v-model="queryParams.place"
-            placeholder="请输入谈话地点"
-            class="_inputWidth"
-          />
-        </el-form-item>
-        <el-form-item prop="reason" label="※谈话原因 :">
-          <el-input
-            v-model="queryParams.reason"
-            placeholder="请输入谈话原因"
-            class="_inputWidth"
-          />
-        </el-form-item>
-        <el-form-item prop="communicateDate" label="※谈话时间 :">
-          <el-date-picker
-            v-model="queryParams.communicateDate"
-            type="datetime"
-            placeholder="请选择谈话时间"
-            align="right"
-            class="_inputWidth"
-            value-format="YYYY-MM-DD HH:mm:ss"
+          </el-form-item>
+          <el-form-item prop="reason" label="谈话原因 :">
+            <el-input
+              v-model="queryParams.reason"
+              placeholder="请输入谈话原因"
+              class="_inputWidth"
+            />
+          </el-form-item>
+          <el-form-item prop="communicateDate" label="谈话时间 :">
+            <el-date-picker
+              v-model="queryParams.communicateDate"
+              type="datetime"
+              placeholder="请选择谈话时间"
+              align="right"
+              class="_inputWidth"
+              value-format="YYYY-MM-DD HH:mm:ss"
+            >
+            </el-date-picker>
+          </el-form-item>
+          <el-form-item prop="mentalityStatus" label="心理状况处理 : ">
+            <el-radio-group
+              v-model="queryParams.mentalityStatus"
+              @change="changeStatus"
+            >
+              <el-radio-button label="0">正常</el-radio-button>
+              <el-radio-button label="1">异常</el-radio-button>
+            </el-radio-group>
+          </el-form-item>
+          <div
+            v-if="queryParams.mentalityStatus == '1'"
+            style="margin-left: 20px"
           >
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item prop="mentalityStatus" label="心理状况处理 : ">
-          <el-radio-group
-            v-model="queryParams.mentalityStatus"
-            @change="changeStatus"
+            <el-radio-group v-model="queryParams.mentalityWarn">
+              <el-radio-button label="1">轻度</el-radio-button>
+              <el-radio-button label="2">中度</el-radio-button>
+              <el-radio-button label="3">重度</el-radio-button>
+            </el-radio-group>
+          </div>
+          <el-form-item prop="privacyStatus" label="隐私设置 : ">
+            <el-radio-group
+              v-model="queryParams.privacyStatus"
+              :disabled="isDisabled"
+            >
+              <el-radio-button label="1">否</el-radio-button>
+              <el-radio-button label="0">是</el-radio-button>
+            </el-radio-group>
+          </el-form-item>
+          <el-form-item prop="communicateText" label="谈话内容 : ">
+            <!-- <editor v-model="queryParams.communicateText" :min-height="192" /> -->
+            <editor v-model="queryParams.communicateText" :min-height="192" />
+          </el-form-item>
+        </el-form>
+        <div class="_display _Dis">
+          <div class="_span">上传附件 :</div>
+          <el-upload
+            :action="action"
+            :file-list="fileList"
+            accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx"
+            :before-upload="handleUploadFileBefore"
+            class="avatar-uploader"
+            :headers="headers"
+            :on-error="handleUploadError"
+            :limit="3"
+            :on-success="handleUploadSuccess"
+            :on-remove="handleRemove"
+            :show-file-list="true"
           >
-            <el-radio label="0">正常</el-radio>
-            <el-radio label="1">异常</el-radio>
-          </el-radio-group>
-        </el-form-item>
-        <div
-          v-if="queryParams.mentalityStatus == '1'"
-          style="margin-left: 20px"
-        >
-          <el-radio-group v-model="queryParams.mentalityWarn">
-            <el-radio-button label="1">轻度</el-radio-button>
-            <el-radio-button label="2">中度</el-radio-button>
-            <el-radio-button label="3">重度</el-radio-button>
-          </el-radio-group>
+            <el-button size="small" type="primary">点击上传</el-button>
+            <template #tip>
+              <div class="el-upload__tip">
+                支持上传jpg/jpeg/png/pdf/excel/doc上传文件大小不能超过10M
+              </div>
+            </template>
+          </el-upload>
         </div>
-        <el-form-item prop="privacyStatus" label="隐私设置 : ">
-          <el-radio-group
-            v-model="queryParams.privacyStatus"
-            :disabled="isDisabled"
-          >
-            <el-radio label="1">否</el-radio>
-            <el-radio label="0">是</el-radio>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item prop="communicateText" label="谈话内容 : ">
-          <editor v-model="queryParams.communicateText" :min-height="192" />
-        </el-form-item>
-      </el-form>
-      <div class="_display _Dis">
-        <div class="_span">上传附件 :</div>
-        <el-upload
-          :action="action"
-          :file-list="fileList"
-          accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx"
-          :before-upload="handleUploadFileBefore"
-          class="avatar-uploader"
-          :headers="headers"
-          :on-error="handleUploadError"
-          :limit="3"
-          :on-success="handleUploadSuccess"
-          :on-remove="handleRemove"
-          :show-file-list="true"
-        >
-          <el-button size="small" type="primary">点击上传</el-button>
-          <template #tip>
-            <div class="el-upload__tip">
-              支持上传jpg/jpeg/png/pdf/excel/doc上传文件大小不能超过10M
-            </div>
-          </template>
-        </el-upload>
       </div>
-    </div>
-    <div class="_btns">
-      <el-button type="primary" @click="cancel('formVal')" class="cancel"
-        >取消</el-button
-      >
-      <el-button type="primary" @click="submitForm('formVal')" class=""
-        >保存</el-button
-      >
+
+      <div class="btnBox">
+        <el-button @click="cancel('formVal')">取消</el-button>
+        <el-button
+          type="primary"
+          @click="submitForm('formVal')"
+          class="margin_f_20"
+          >保存</el-button
+        >
+      </div>
     </div>
   </div>
 </template>
@@ -192,7 +198,8 @@ export default {
         communicateDate: "",
         mentalityStatus: "0",
         privacyStatus: "1",
-        communicateText: text,
+        // communicateText: text,
+        communicateText: "",
         mentalityWarn: "",
         tenantName: getTenantName(),
         orgId: getStorage("orgId"),

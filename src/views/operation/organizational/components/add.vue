@@ -16,8 +16,12 @@
             placeholder="请输入单位名称"
           />
         </el-form-item>
-        <el-form-item prop="orgNature" label="客户归属 : ">
-          <el-select placeholder="请选择客户归属" v-model="formVal.khgs">
+        <el-form-item prop="customerAttribution" label="客户归属 : ">
+          <el-select
+            class="_inputWidth"
+            placeholder="请选择客户归属"
+            v-model="formVal.customerAttribution"
+          >
             <el-option label="道图心理" value="0" />
             <el-option label="心悦灵" value="1" />
           </el-select>
@@ -68,8 +72,8 @@
             />
           </el-select>
         </el-form-item>
-        <!-- <el-form-item prop="AreaCode" label="单位地址 : "> -->
-        <el-form-item label="单位地址 : ">
+        <el-form-item prop="areaRegion" label="单位地址 : ">
+          <!-- <el-form-item label="单位地址 : "> -->
           <el-cascader
             placeholder="请选择单位地址"
             v-model="formVal.AreaCode"
@@ -194,7 +198,13 @@
           label-width="200px"
           v-if="showInput && formVal.orgNature !== '5'"
         >
-          <el-select
+          <el-input
+            class="_inputWidth"
+            v-model="formVal.subordinateNum"
+            placeholder="请输入下属个数"
+            type="number"
+          />
+          <!-- <el-select
             placeholder="请下属个数"
             v-model="formVal.subordinateNum"
             class="_inputWidth"
@@ -205,13 +215,12 @@
               v-for="(item, index) of quantityList"
               :key="index"
             />
-          </el-select>
+          </el-select> -->
         </el-form-item>
         <div class="textStyle" v-if="showInput && formVal.orgNature !== '5'">
           单位个数与系统无关，每增加一个单位其总数+1。
         </div>
         <el-form-item
-          prop="specification"
           label="人员账号生成规则 : "
           label-width="200px"
           v-if="formVal.orgNature !== '5'"
@@ -232,7 +241,6 @@
         </el-form-item>
         <!--				<div class="textStyle">账号生成规则为：【SDDT+年月日+序列】例如：SDDT202305071</div>-->
         <el-form-item
-          prop="namePrefix"
           label="人员账号前缀 : "
           v-if="showRuleInput && formVal.orgNature !== '5'"
         >
@@ -457,10 +465,10 @@ export default {
             regName: "单位性质",
           },
         ],
-        AreaCode: [
+        areaRegion: [
           {
             required: true,
-            validator: validateSelectRegular,
+            message: "请输入单位地址",
             trigger: "blur",
             regName: "单位地址",
           },
@@ -534,6 +542,7 @@ export default {
             required: true,
             validator: validateTelNum,
             trigger: "blur",
+            regName: "登录手机号",
           },
         ],
         roleIds: [
@@ -550,6 +559,14 @@ export default {
             validator: validateContracrDate,
             trigger: "change",
             regName: "合同期限",
+          },
+        ],
+        customerAttribution: [
+          {
+            required: true,
+            message: "请选择客户归属",
+            trigger: "blur",
+            regName: "客户归属",
           },
         ],
       },
@@ -663,10 +680,22 @@ export default {
 
     // 添加/编辑框
     submitForm() {
+      if (this.formVal.namePrefix) {
+        if (!/^[a-zA-Z]+$/.test(this.formVal.namePrefix)) {
+          this.$message({
+            message: "账号前缀必须纯字母",
+            type: "warning",
+          });
+          return;
+        } else {
+          return true;
+        }
+      }
       this.$refs["formVal"].validate((valid) => {
         if (valid) {
           this.$refs["formVal1"].validate((valid) => {
             if (valid) {
+              console.log("123", this.formVal);
               if (this.formVal.reportsLimitation) {
                 this.formVal.reportsLimitation = "0";
               } else {
@@ -677,9 +706,9 @@ export default {
               } else {
                 this.formVal.subordinateLimitation = "1";
               }
-
-              this.formVal.areaCode = this.formVal.AreaCode.join("-");
-
+              if (this.formVal.AreaCode.length > 0) {
+                this.formVal.areaCode = this.formVal.AreaCode.join("-");
+              }
               this.formVal.user.nickName = this.formVal.nickName;
               this.formVal.user.userName = this.formVal.userName;
               this.formVal.user.phonenumber = this.formVal.phonenumber;
@@ -693,7 +722,7 @@ export default {
                   "~" +
                   this.formVal.ContracrDate[1];
               }
-
+              console.log(this.formVal, "formVal");
               addCustomer(this.formVal)
                 .then((res) => {
                   if (res.code == "200") {

@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
 			label-width="68px">
 			<el-form-item prop="taskName">
 				<el-input v-model="queryParams.taskName" placeholder="请输入活动名称" class="_input" />
@@ -31,13 +31,18 @@
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
 		</el-form>
-		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+		<el-row :gutter="10" class="mb8" >
 			
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id"
 				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+				<template #empty>
+					<div class="empty-box">
+						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+						<p class='noData'>暂无数据~</p>
+					</div>
+				</template>
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="80" />
@@ -99,7 +104,12 @@
 						</el-button>
 						<el-button size="small" type="primary" link @click="goDetail(scope.row)">团体报告
 						</el-button>
-						<el-dropdown size="small">
+						<!-- 当前为上级创建测评时展示 -->
+						<text v-if="scope.row.orgId!=queryParams.orgId">
+							<el-button size="small" type="primary" link @click="testDetail(scope.row)">测评信息
+							</el-button>
+						</text>
+						<el-dropdown size="small" v-else>
 							<el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
@@ -116,19 +126,11 @@
 			<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<checkDetail :checkDetail="checkDetail" ref="checkDetail">
-		</checkDetail>
-		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow"
-			ref="EvaluationInformation">
-		</EvaluationInformation>
-		<!-- 点击导出 -->
-
 	</div>
 </template>
 
 <script>
-	import checkDetail from "./checkDetail"
-	import EvaluationInformation from "./EvaluationInformation"
+	
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
@@ -145,15 +147,10 @@
 	export default {
 		data() {
 			return {
-				showSearch: true,
 				queryParams: {
 					taskName: "",
-					taskType: "1",
 					pageNum: 1,
 					pageSize: 10,
-					orgNature: "",
-					contractPeriod: "",
-					areaCode: [],
 					taskStatus: "",
 					status: "",
 					visType: "",
@@ -161,27 +158,23 @@
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
-				isNo: false,
 				tableData: [],
-				checkDetail: false,
 				loading: true,
-				natureList: [],
 				detailRow: "",
 				dateRange: [], //日期筛选
-				taskId: "",
-				EvaluationInformation: false,
 				typeNameList: ""
 			};
 		},
-		components: {
-			checkDetail,
-			EvaluationInformation
-		},
+		
 		methods: {
 
 			testDetail(row) {
-				this.EvaluationInformation = true
-				this.detailRow = row
+				this.$router.push({
+					path: "EvaluationInformation",
+					query: {
+						detailRow: JSON.stringify(row),
+					},
+				});
 			},
 			search() {
 				if (this.createTime) {
@@ -217,13 +210,22 @@
 				});
 			},
 			goDetail(row) {
-				this.$router.push({
-					path: "teamReport",
-					query: {
-						taskId: row.taskId,
-						taskName:row.taskName
-					}
-				})
+				// 18代表游客测评
+				if (row.visType == '18') {
+					this.$router.push({
+						path: "teamReport",
+						query: {
+							taskId: row.taskId,
+						}
+					});
+				} else {
+					this.$router.push({
+						path: "testtaskCheckDetail",
+						query: {
+							taskId: row.taskId,
+						}
+					});
+				}
 			},
 			
 			getList() {
@@ -265,6 +267,7 @@
 			}
 			getPersonneTypeList(data).then(res => {
 				this.typeNameList = res.rows
+				this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
 				setTimeout(() => {
 					this.loading = false
 				}, 800)
@@ -277,56 +280,4 @@
 
 
 
-</style>
-<style scoped>
-	.ellipsis{
-		margin: 3px 0 0 12px;
-		
-	}
-	.closeBtn {
-		width: 15px;
-		height: 15px;
-		line-height: 15px;
-		border: 1px solid #aaa;
-		border-radius: 50%;
-		margin-left: 8px;
-		cursor: pointer;
-		text-align: center;
-		font-size: 12px;
-	}
-
-	.numColor {
-		color: #eb6100;
-	}
-
-	.conditions {
-		width: 170px;
-		color: #AAAAAA;
-		margin-left: 20px;
-		height: 40px;
-		line-height: 40px;
-		display: flex;
-		align-items: center;
-		margin-top: 10px;
-	}
-
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
-
-	.btn_position {
-		position: absolute;
-		right: 4%;
-		margin-top: 10px;
-	}
-
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 10px;
-		align-items: center;
-	}
-
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
 </style>

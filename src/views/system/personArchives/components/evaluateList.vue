@@ -3,6 +3,12 @@
 
 		<el-table :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="visitorId" border stripe
 			ref="TABLE">
+			<template #empty>
+				<div class="empty-box">
+					<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+					<p class='noData'>暂无数据~</p>
+				</div>
+			</template>
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
 			<el-table-column prop="userName" label="评价人员" show-overflow-tooltip width="300" />
@@ -16,12 +22,13 @@
 </template>
 
 <script>
-	import {
-		getData,
-	} from "@/api/dictionaryTable";
+	
 	import {
 		getDetailsList
 	} from "@/api/system/psychologicalWork";
+	import {
+		getLabelList
+	} from "@/api/system/scale";
 	import {
 		getTenantName,
 		getStorage
@@ -50,31 +57,38 @@
 			},
 
 			getList() {
-				this.queryParams.visId=this.visId
-				//任务列表
-				getDetailsList(this.queryParams).then(res => {
-					this.tableData = res.rows
-					this.tableData.forEach(item => {
-						let arr = []
-						item.commentsType = item.commentsType.split(",")
-						item.commentsType.forEach(Item => {
-							this.labelList.forEach(p => {
-								if (Item == p.dictValue) {
-									arr.push(p.dictLabel)
-								}
-					
+				let data = {
+					pageNum: 1,
+				
+					orgId: getStorage("orgId")
+				}
+				getLabelList(data).then((res) => {
+					this.labelList = res.rows;
+					this.queryParams.visId=this.visId
+					//任务列表
+					getDetailsList(this.queryParams).then(res => {
+						this.tableData = res.rows
+						this.tableData.forEach(item => {
+							let arr = []
+							item.commentsType = item.commentsType.split(",")
+							item.commentsType.forEach(Item => {
+								this.labelList.forEach(p => {
+									if (Item == p.id) {
+										arr.push(p.name)
+									}
+						
+								})
 							})
+							item.commentsTypeVal = arr.join(',')
 						})
-						item.commentsTypeVal = arr.join(',')
+						this.total = res.total
 					})
-					this.total = res.total
-				})
+				});
+			
 			}
 		},
 		mounted() {
-			getData("sys_dimension").then(res => {
-				this.labelList = res.data
-			})
+			
 		}
 	}
 </script>

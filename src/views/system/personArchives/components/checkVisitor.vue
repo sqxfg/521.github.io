@@ -1,24 +1,18 @@
 <template>
 	<el-dialog v-model="isShow" title="人员选择" width="50%" @closed="beforeClose" @open="beforeOpen">
-		<div class="right_header">
-			已选 : 您已选择<span>{{checkboxListOrg.length}}个组织;</span>
-			{{checkboxListPerson.length}}个人员;
-			<el-icon @click="closeBtn">
-				<Close />
-			</el-icon>
-		</div>
+		
 		<div class="orgVisitor">
 			<div class="left">
 				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	">
-					<el-tab-pane label="按组织选择" name="left">
+					<el-tab-pane label="按组织选择" name="left" v-loading="loadding">
 						<el-input v-model="queryParams.strName" placeholder="请输入组织名称" @input="searchVal('0')" clearable
 							style="width: 100%;" />
 						<div class="_personListLeft">
 							<el-tree :data="orgList" show-checkbox node-key="strId" :props="defaultProps"
-							:default-checked-keys="keysArr"	@check-change="checkBoxClick" ref="tree" />
+								:default-checked-keys="keysArr" @check-change="checkBoxClick" ref="tree" />
 						</div>
 					</el-tab-pane>
-					<el-tab-pane label="按人员选择" name="right">
+					<el-tab-pane label="按人员选择" name="right" v-loading="loadding">
 						<el-input v-model="queryParams.visitorName" placeholder="搜索" clearable @input="searchVal('1')"
 							style="width: 100%;" />
 						<div class="_personList">
@@ -31,11 +25,11 @@
 					</el-tab-pane>
 				</el-tabs>
 			</div>
-			
+
 		</div>
 		<template #footer>
 			<span class="dialog-footer">
-				<el-button type="primary" @click="cancel()" class=" cancel">取消</el-button>
+				<el-button  @click="cancel()" >取消</el-button>
 				<el-button type="primary" @click="submit" class="">确定</el-button>
 			</span>
 		</template>
@@ -77,6 +71,7 @@
 					visitorName: ""
 				},
 				tableData: [],
+				loadding: ""
 			}
 		},
 		props: ["checkVisitor", ],
@@ -86,9 +81,15 @@
 				this.checkboxListPerson = []
 				this.$refs.tree.setCheckedNodes([])
 				this.checkList = []
+				if (e == '0') {
+					this.getOrgList()
+				} else {
+					this.getList()
+				}
 			},
 			beforeOpen() {
 				this.$refs.tree.setCheckedNodes([])
+				this.getOrgList()
 			},
 			textClick(e) {
 				if (!e.isEnd) {
@@ -132,9 +133,6 @@
 					}
 
 				}
-				// console.log(this.checkboxListOrg, "1111");
-				// console.log(this.keysArr, "2222");
-				// console.log(this.checkboxListPerson, "3333");
 			},
 			searchVal(type) {
 				if (type == 0) {
@@ -144,7 +142,6 @@
 				}
 			},
 			delectPerson(id, type) {
-				console.log(type, "？");
 				this.checkboxListOrg.forEach((item, index) => {
 					if (item.strId == id) {
 						this.checkboxListOrg.splice(index, 1)
@@ -160,7 +157,6 @@
 						this.keysArr.splice(index, 1)
 					}
 				})
-				console.log(this.keysArr, "this.keysArr");
 				this.$refs.tree.setCheckedKeys(this.keysArr)
 
 			},
@@ -182,7 +178,6 @@
 				this.checkboxListPerson = []
 				if (this.activeName == 'left') {
 					this.$refs.tree.setCheckedNodes([])
-
 				}
 
 			},
@@ -209,16 +204,16 @@
 					OrgArr.push(item.strId)
 				})
 				this.checkboxListPerson.forEach(item => {
-					if(this.activeName=='left'){
+					if (this.activeName == 'left') {
 						arr.push(item.strName)
 						PersonArr.push(item.strId)
-					}else{
+					} else {
 						arr.push(item.label)
 						PersonArr.push(item.id)
 					}
-					
+
 				})
-				
+
 				// 父组件显示文本
 				this.$parent.checkboxListPersonStr = arr
 				// 选中人和组织的id集合
@@ -231,8 +226,12 @@
 				this.queryParams.orgId = getStorage("orgId");
 				this.queryParams.userId = getStorage("userId");
 				this.queryParams.roleId = getStorage("roleId");
+				this.loadding = true
 				getOrgVisitor(this.queryParams).then(res => {
 					this.tableData = res.rows
+					setTimeout(res => {
+						this.loadding = false
+					}, 500)
 				})
 			},
 
@@ -247,15 +246,18 @@
 					"userId": userId,
 					"strName": this.queryParams.strName
 				}
+				this.loadding = true
 				getStructureVisitorList(data).then(res => {
 					this.orgList = res.data
+					setTimeout(res => {
+						this.loadding = false
+					}, 500)
 				})
 			},
 			// ***************
 		},
 		mounted() {
-			this.getList()
-			this.getOrgList()
+
 		},
 		watch: {
 			checkVisitor(val) {
@@ -295,13 +297,7 @@
 		--el-tabs-header-height: 60px;
 	}
 
-	.right_header {
-		height: 60px;
-		line-height: 60px;
-		padding: 0 10px;
-		display: flex;
-		align-items: center;
-	}
+
 
 	.el-breadcrumb {
 		display: flex;

@@ -132,16 +132,17 @@
       :title="title1"
       v-model="open1"
       @close="handleClose"
-      size="550"
-      modal-class="custom-drawer-modal custom-drawer-modal1"
+      size="25%"
+      modal-class="custom-drawer-modal"
+      class="el-drawer-pr"
     >
       <el-form
         ref="addformRef"
         :inline="true"
         :rules="rules"
         :model="addform"
-        class="el-form"
-        label-width="120px"
+        class="el-form-height"
+        label-width="155px"
         @submit.native.prevent
       >
         <el-form-item label="充值账号：" prop="userName">
@@ -150,7 +151,7 @@
             @blur="showvalue"
             placeholder="请输入充值账号"
             clearable
-            style="width: 380px"
+            class="el-drawer-input-width"
           />
         </el-form-item>
         <el-form-item label="充值单位：" prop="orgName">
@@ -159,14 +160,14 @@
             v-model="addform.orgName"
             placeholder=""
             clearable
-            style="width: 380px"
+            class="el-drawer-input-width"
           />
         </el-form-item>
         <el-form-item label="充值类型：" prop="rechargeType">
           <el-select
             v-model="addform.rechargeType"
             placeholder="请选择充值类型"
-            style="width: 380px"
+            class="m-2 el-drawer-input-width"
             clearable
           >
             <el-option
@@ -182,7 +183,7 @@
             v-model="addform.rechargeMinutes"
             placeholder="请输入充值分钟数"
             clearable
-            style="width: 380px"
+            class="el-drawer-input-width"
           />
         </el-form-item>
         <el-form-item label="充值人：" prop="rechargePersonal">
@@ -190,7 +191,7 @@
             v-model="addform.rechargePersonal"
             placeholder="请输入充值人"
             clearable
-            style="width: 380px"
+            class="el-drawer-input-width"
           />
         </el-form-item>
         <el-form-item label="充值金额：" prop="rechargeAmount">
@@ -198,7 +199,7 @@
             v-model="addform.rechargeAmount"
             placeholder="请输入充值金额"
             clearable
-            style="width: 380px"
+            class="el-drawer-input-width"
           />
         </el-form-item>
         <el-form-item label="证明资料：" prop="evidentiaryMaterial">
@@ -206,7 +207,7 @@
         </el-form-item>
         <el-form-item label="备注：" prop="note">
           <el-input
-            style="width: 380px"
+            class="el-drawer-input-width"
             type="textarea"
             :rows="5"
             maxlength="250"
@@ -216,11 +217,7 @@
           />
         </el-form-item>
       </el-form>
-      <div
-        slot="footer"
-        class="dialog-footer"
-        style="text-align: center; margin-top: 50px"
-      >
+      <div slot="footer" class="el-drawer-btns">
         <el-button @click="cancel">取 消</el-button>
         <el-button type="primary" @click="submitForm">保 存</el-button>
       </div>

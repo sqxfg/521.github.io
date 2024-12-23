@@ -177,10 +177,11 @@ const handleClose = () => {
 .btnItem {
   margin: 10px 0;
 }
-.upload-demo /deep/ .el-upload-list .el-progress {
+
+:deep(.el-progress){
   display: none !important;
 }
-.upload-demo /deep/ .el-upload-list .el-icon {
+.el-icon :deep(.el-icon ){
   display: none !important;
 }
 </style>

@@ -37,6 +37,35 @@ export function popularDelete(id) {
     method: 'delete'
   })
 }
+
+//批量启
+export function bachUnEnable(id){
+	return request({
+	  url: '/popular/content/bachUnEnable/' + id,
+	  method: 'put',
+	})
+}
+//批量停
+export function bachEnable(id){
+	return request({
+	  url: '/popular/content/bachEnable/' + id,
+	  method: 'put',
+	})
+}
+//批量下
+export function bachSetShelf(id){
+	return request({
+	  url: '/popular/content/bachSetShelf/' + id,
+	  method: 'put',
+	})
+}
+//批量上
+export function bachCancelShelf(id){
+	return request({
+	  url: '/popular/content/bachCancelShelf/' + id,
+	  method: 'put',
+	})
+}
 //科普上架 /content/cancelShelf/{id}
 export function popularGrounding(id){
 	return request({

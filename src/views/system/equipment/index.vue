@@ -96,9 +96,28 @@
             @click="handleDel(scope.row)"
             >解除绑定</el-button
           >
+          <el-button
+          v-if="scope.row.softwarebrand==5"
+            link
+            type="primary"
+            v-hasPermi="['system:orgEquipment:setAircondition']"
+            @click="handleSetAircondition(scope.row)"
+            >设置</el-button
+          >
+
+   
         </template>
       </el-table-column>
     </el-table>
+    <formAircondition
+    :rightDrawer=data.rightDrawer
+      :list="data.row"
+   :getList='getList'
+      @setOpen="(msg) =>data.rightDrawer= msg"  
+    >
+
+      
+    </formAircondition>
     <pagination
       v-show="total > 0"
       :total="total"
@@ -111,7 +130,9 @@
 
 <script setup>
 import { getStorage } from "@/utils/auth";
+import formAircondition from './components/formAircondition'
 import { equipmentList, equipmentDel } from "@/api/system/equipment";
+import { reactive } from "vue";
 const { proxy } = getCurrentInstance();
 const queryParams = ref({
   pageNum: 1,
@@ -125,6 +146,10 @@ const total = ref(0);
 const showSearch = ref(true);
 const tableList = ref([]);
 const checkedList = ref([]);
+const data=reactive({
+  rightDrawer:false,
+  row:{},
+})
 //搜索确认按钮
 function handleQuery() {
   queryParams.value.pageNum = 1;
@@ -139,6 +164,10 @@ function resetQuery() {
 const getRowKeys = (row) => {
   return row.id;
 };
+const handleSetAircondition=(row)=>{
+  data.row=row
+  data.rightDrawer=true
+}
 const handleSelectionChange = (arr) => {
   checkedList.value = arr;
 };
@@ -166,4 +195,6 @@ function getList() {
 getList();
 </script>
 
-<style></style>
+<style lang="scss" scoped>
+
+</style>

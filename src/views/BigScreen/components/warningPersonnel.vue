@@ -201,7 +201,7 @@ legend: {
           fontSize: 9,
             color:'#B0C5DF',
               formatter:  function(params) {
-     return  params.name+"\n"+"\n"+params.value+"人"
+     return  params.value+"人"
 }
               
            

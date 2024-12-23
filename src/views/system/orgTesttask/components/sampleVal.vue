@@ -5,7 +5,7 @@
 		<el-form label-width="100px" :model="FormVal" ref="FormVal" :rules="rules" class="_Form">
 			<div class="textStyle">此次测评活动共计包含以下组织，请在以下组织中选择出作为样本{{sampleNum}}的数据。</div>
 
-			<el-form-item prop="sampleStrId" label="※数据选择 : ">
+			<el-form-item prop="sampleStrId" label="数据选择 : ">
 				<el-select placeholder="请选择组织" v-model="FormVal.sampleStrId" multiple clearable class="_inputWidth">
 					<el-option :label="item.strName" :value="item.strId" v-for="(item,index) of strList" :key="index" />
 				</el-select>
@@ -20,7 +20,7 @@
 		</el-form>
 		<template #footer>
 			<span class="dialog-footer">
-				<el-button type="primary" @click="beforeClosed">取消</el-button>
+				<el-button  @click="beforeClosed">取消</el-button>
 				<el-button type="primary" @click="submit" class="_btn">
 					确定
 				</el-button>

@@ -1,5 +1,7 @@
 <template>
-	<div class="popularinfo" style="width:$base-leaderbar-width;">
+	<div class="backView" >
+		<backTop backTitle="科普详情"></backTop>
+		<div class="app-container backfroundNone" style="position: relative">
 		<div class="infoTip">基本信息</div>
 		<el-descriptions
 		    :column="1"
@@ -101,6 +103,7 @@
 				</div>
 			</template>
 		  </el-dialog>
+		</div>
 	</div>
 </template>
 
@@ -144,16 +147,25 @@ import { watchEffect } from "vue";
 	const trainnerNum=ref(0)
 	const srcList =ref([]) 
 	const info=ref({})
-	const props=defineProps({
-		RowId:String,
-		source:String,
-		videoCurrentTime:Number
-	})
+	// const props=defineProps({
+	// 	RowId:String,
+	// 	source:String,
+	// 	videoCurrentTime:Number
+	// })
 	const tableList=ref([]);
 	const timer=ref({})
 	const videoProcessTime=ref(0);
-	const {RowId,source,videoCurrentTime} = toRefs(props);
+	const RowId = ref()
+	const source = ref()
+	const videoCurrentTime = ref()
 	const typeVal=ref(0)// 0七天 1 半个月 2 一个月 3 半年 4 一年
+	onMounted(()=>{
+		RowId.value=proxy.$route.query.RowId
+		source.value=proxy.$route.query.source
+		videoCurrentTime.value=proxy.$route.query.videoCurrentTime
+		getInfoFun()
+		getData()
+	})
 	function handleDataType(e){
 		console.log(e,"erere")
 		if(e==1){
@@ -219,7 +231,7 @@ import { watchEffect } from "vue";
 			//info.value.text=texts
 		})
 	}
-	getInfoFun()
+
 	const optionData=ref({
 		/* title:{
 			text:'青少年心理训练动态图'
@@ -257,7 +269,7 @@ import { watchEffect } from "vue";
 			echartY.value=res.data.data;
 		})
 	}
-	getData()
+
 	const playHandle=(e)=>{
 		//setIntervalFun()
 	}

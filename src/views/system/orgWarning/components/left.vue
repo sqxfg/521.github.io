@@ -1,11 +1,11 @@
 <template>
 	<div>
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
 			label-width="68px">
 			<el-form-item prop="taskName">
 				<el-input v-model="queryParams.taskName" placeholder="请输入活动名称" class="_input" />
 			</el-form-item>
-			<el-form-item prop="createTime" style="margin-left: 30px;">
+			<el-form-item prop="createTime" >
 				<el-date-picker v-model="createTime" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
 					range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
 				</el-date-picker>
@@ -15,12 +15,17 @@
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
 		</el-form>
-		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+		<el-row :gutter="10" class="mb8" >
 		</el-row>
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
 				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+				<template #empty>
+					<div class="empty-box">
+						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+						<p class='noData'>暂无数据~</p>
+					</div>
+				</template>
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
 				<el-table-column prop="taskName" label="测评活动" show-overflow-tooltip />
@@ -56,33 +61,28 @@
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 
-<checkDetail :checkDetail="checkDetail"  ref="checkDetail" :taskId="taskId">
-		</checkDetail>
+
 		<Extension :Extension="Extension"></Extension>
 	</div>
 </template>
 
 <script>
 	import Dialog from "./Dialog"
-	import checkDetail from "../../orgTesttask/components/checkDetail"
 	import Extension from "./Extension"
 	import {
 		getWarnList,
 	} from "@/api/system/orgWarning";
 	import {
-		getStorage
+		getStorage,
+		getTenantName
 	} from "@/utils/auth"
 	export default {
 		data() {
 			return {
-				showSearch: true,
 				queryParams: {
 					taskName: "",
 					pageNum: 1,
 					pageSize: 10,
-					orgNature: "",
-					contractPeriod: "",
-					areaCode: [],
 					status: "",
 					searchValue: "",
 					orgId: getStorage("orgId")
@@ -93,19 +93,14 @@
 				dialogVisible: false,
 				tableData: [],
 				dialogData: {}, //对话框内容
-				searchValue: "",
 				loading: true,
-				detailRow: "",
 				dateRange: [], //日期筛选
 				Extension: false,
-				taskId:"",
-				checkDetail:false
 			};
 		},
 		components: {
 			Dialog,
 			Extension,
-			checkDetail
 		},
 		methods: {
 			goDetail(row) {
@@ -118,8 +113,12 @@
 						}
 					});
 				}else{
-					this.taskId = row.taskId
-					this.checkDetail = true
+					this.$router.push({
+						path: "testtaskCheckDetail",
+						query: {
+							taskId: row.taskId,
+						}
+					});
 				}
 				
 			},
@@ -209,6 +208,7 @@
 			getList() {
 				this.loading = true
 				this.queryParams.taskType = 1
+				this.queryParams.tenantName=getTenantName()
 				getWarnList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
@@ -232,50 +232,5 @@
 
 </style>
 <style scoped>
-	.closeBtn {
-		width: 15px;
-		height: 15px;
-		line-height: 15px;
-		border: 1px solid #aaa;
-		border-radius: 50%;
-		margin-left: 8px;
-		cursor: pointer;
-		text-align: center;
-		font-size: 12px;
-	}
-
-	.numColor {
-		color: #eb6100;
-	}
-
-	.conditions {
-		width: 170px;
-		color: #AAAAAA;
-		margin-left: 20px;
-		height: 40px;
-		line-height: 40px;
-		display: flex;
-		align-items: center;
-		margin-top: 10px;
-	}
-
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
-
-	.btn_position {
-		position: absolute;
-		right: 4%;
-		margin-top: 10px;
-	}
-
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 10px;
-		align-items: center;
-	}
-
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
+	
 </style>

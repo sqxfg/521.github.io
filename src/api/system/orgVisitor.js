@@ -37,20 +37,12 @@ export function getWarnVisitorList(data) {
 // 查询人员列表
 export function getOrgVisitor(data) {
 	return request({
-		url: '/system/orgVisitor/list',
-		method: 'get',
-		params: data
-	})
-}
-
-// 优化后获取人员名册列表
-export function getOrgVisitorPlus(data) {
-	return request({
 		url: '/system/orgVisitor/list/plus',
 		method: 'get',
 		params: data
 	})
 }
+
 
 // 获取简略信息的人员名册列表
 export function getOrgVisitorSimple(data) {

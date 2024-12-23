@@ -14,3 +14,11 @@ export function equipmentDel(ids) {
     method: 'delete'
   })
 }
+//设置空调
+export function editByOpenAirconditionFlag(data) {
+  return request({
+    url: '/system/orgEquipment/editByOpenAirconditionFlag',
+    method: 'post',
+  data
+  })
+}

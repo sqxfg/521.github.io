@@ -222,4 +222,20 @@ export function getMindStatistic() {
     })
 }
 
+// 心理热线列表
+export function getMentalHotlineList(query) {
+    return request({
+        url: '/system/sysEquipmentCall/list',
+        method: 'get',
+        params: query
+    })
+}
 
+// 心理热线查询联系人
+export function getMentalHotlineContactList(query) {
+    return request({
+        url: '/system/orgUser/selectByOrgId',
+        method: 'get',
+        params: query
+    })
+}

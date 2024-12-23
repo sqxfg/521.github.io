@@ -77,10 +77,10 @@
 				</el-form-item>
 				
 				<el-form-item label="在线咨询 :">
-					<el-switch v-model="consultation" style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changeOnLine"/>
+					<el-switch v-model="consultation" style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4" @change="changeOnLine"/>
 				</el-form-item>
 				<el-form-item label="量表介绍 :">
-					<el-switch v-model="scaleIntroduce" style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" @change="changeIntrduce"/>
+					<el-switch v-model="scaleIntroduce" style="--el-switch-on-color: #13ce66; --el-switch-off-color: #C9CDD4" @change="changeIntrduce"/>
 
 				</el-form-item>
 			</el-form>
