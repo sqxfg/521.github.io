@@ -108,13 +108,6 @@
 							</template>
 						</el-table-column>
 
-<<<<<<< HEAD
-					<el-table-column label="操作" width="150">
-						<template #default="scope">
-							<div class="border_t spanRowView" v-for="(item,index) of scope.row.orgTaskReportList">
-								<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']"
-									link @click="userReport(scope.row, '0',index)">
-=======
 						<el-table-column label="操作" width="150">
 							<template #default="scope">
 								<div class="border_t spanRowView" v-for="(item,index) of scope.row.orgTaskReportList">
@@ -200,7 +193,6 @@
 							<template #default="scope">
 								<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']"
 									link @click="userReport(scope.row, '1')">
-
 									报告详情
 								</el-button>
 							</template>
@@ -262,10 +254,9 @@
 				console.log(this.queryParams, "？");
 				this.getList(index);
 			},
-			userReport(row, type,index) {
+			userReport(row, type, index) {
 				if (type == '0') {
-					let scaleId=row.orgTaskReportList[index].scaleId
-
+					let scaleId = row.orgTaskReportList[index].scaleId
 					this.$router.push({
 						path: "/testTask/individualReport",
 						query: {
