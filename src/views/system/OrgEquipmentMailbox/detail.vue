@@ -77,12 +77,36 @@
 </template>
 
 <script>
+	import {
+		psychologicalReply,
+	} from "@/api/system/mailbox";
 	export default {
 		data() {
 			return {
 				detailRow: {}, //详情数据
-				replytype:""
+				replytype:"",
+				replyContent: "",
 			}
+		},
+		methods:{
+			reply() {
+				if (!this.replyContent) {
+					this.$message.error("回复内容不能为空");
+					return;
+				} else {
+					let data = {
+						id: this.detailRow.id,
+						replyContent: this.replyContent,
+					};
+					psychologicalReply(data).then((res) => {
+						this.$message.success("回复成功");
+						setTimeout(res=>{
+							this.$router.go(-1)
+						})
+						
+					});
+				}
+			},
 		},
 		mounted() {
 			this.detailRow=JSON.parse(this.$route.query.detailRow) 
