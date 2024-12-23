@@ -1,5 +1,8 @@
 <template>
+<<<<<<< HEAD
 
+=======
+>>>>>>> remotes/origin/test
 	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" direction="rtl" size="25%" :modal="true" @closed="beforeClose"
 		@open="open" title="人员补测" class="el-drawer-pr">
 		<div class="el-drawer-line"></div>

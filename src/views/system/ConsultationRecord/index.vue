@@ -180,9 +180,13 @@
 				getData("sys_user_sex").then(res => {
 					this.sexList = res.data
 				})
+<<<<<<< HEAD
 
 			
 
+=======
+				
+>>>>>>> remotes/origin/test
 
 			}
 		},
@@ -194,6 +198,7 @@
 </script>
 
 
+<<<<<<< HEAD
 
 
 <style scoped>
@@ -244,3 +249,5 @@
 		margin-left: 0px !important;
 	}
 </style>
+=======
+>>>>>>> remotes/origin/test
