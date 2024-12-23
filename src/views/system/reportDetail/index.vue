@@ -56,171 +56,6 @@
 						<!-- <el-col :span="1.5">
 					<el-button type="warning" plain >批量转介</el-button>
 				</el-col> -->
-<<<<<<< HEAD
-				<el-col :span="1.5">
-					<el-dropdown size="small">
-						<el-button type="warning" plain>
-							更多操作<el-icon class="el-icon--right">
-								<arrow-down />
-							</el-icon>
-						</el-button>
-						<template #dropdown>
-							<el-dropdown-menu>
-								<el-dropdown-item @click="exportView('0')">导出报告</el-dropdown-item>
-								<el-dropdown-item @click="exportView('1')">导出列表</el-dropdown-item>
-								<el-dropdown-item @click="exportView('2')">导出原始数据</el-dropdown-item>
-								<el-dropdown-item @click="exportView('3')">导出选项统计</el-dropdown-item>
-							</el-dropdown-menu>
-						</template>
-					</el-dropdown>
-				</el-col>
-				<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
-			</el-row>
-			<el-table :data="taskTesterListData" v-loading="loading" style="width: 100%; margin-bottom: 20px"
-				row-key="id" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe
-				@select="selectVal" @select-all="getSelectAllVal">
-				<el-table-column type="selection" width="55" />
-				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
-					width="100" />
-				<el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
-				<el-table-column prop="visName" label="姓名" show-overflow-tooltip />
-				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
-				<el-table-column prop="sex" label="性别" align="center">
-					<template #default="scope">
-						<div v-for="item of sexList">
-							<div v-if="scope.row.sex==item.dictValue">{{item.dictLabel}}</div>
-						</div>
-					</template>
-				</el-table-column>
-				<!-- <el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
-					转介状态（0未转介 1已转介）
-					<template #default="scope">
-						<div v-if="scope.row.referStatus==0">
-							未转介
-						</div>
-						<div v-else>
-							已转介
-						</div>
-					</template>
-				</el-table-column> -->
-				<el-table-column prop="status" label="报告状态" show-overflow-tooltip>
-					<!-- 报告状态(0.未完成,1.已完成) -->
-					<template #default="scope">
-						<div v-if="scope.row.status==0">
-							未完成
-						</div>
-						<div v-else>
-							已完成
-						</div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip>
-					<template #default="scope">
-						<div class=" spanRowView" v-for="item of scope.row.scaleName">{{item}}
-						</div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="valid" label="测评效度" show-overflow-tooltip>
-					<template #default="scope">
-						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
-							<div v-if="item.valid=='0'">
-								无效
-							</div>
-							<div v-else-if="item.valid=='1'">
-								有效
-							</div>
-						</div>
-						<div class=" spanRowView"
-							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
-							暂无
-						</div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="updateTime" label="测评完成时间" show-overflow-tooltip>
-					<template #default="scope">
-						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
-							{{item.createTime}}
-
-						</div>
-						<div class=" spanRowView"
-							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
-							暂无
-						</div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="testTime" label="测评用时" show-overflow-tooltip>
-					<template #default="scope">
-						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">{{parseInt(item.testTime)}}秒
-
-						</div>
-						<div class=" spanRowView"
-							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
-							暂无
-						</div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="warnStatus" label="预警状态" show-overflow-tooltip>
-					<!-- 报告状态(0.正常,.轻中重) -->
-					<template #default="scope">
-						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
-							<div v-if="item.warnLevel==0">
-								正常
-							</div>
-							<div v-else-if="item.warnLevel==1">
-								轻度
-							</div>
-							<div v-else-if="item.warnLevel==2">
-								中度
-							</div>
-							<div v-else-if="item.warnLevel==3">
-								重度
-							</div>
-
-						</div>
-						<div class=" spanRowView"
-							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
-							暂无
-						</div>
-
-					</template>
-				</el-table-column>
-				<el-table-column prop="warnFactor" label="预警因子">
-					<template #default="scope">
-						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
-							<el-tooltip class="item" effect="dark" :content="item.factorName.toString()"
-								placement="top-start">
-								{{item.factorName.toString()?item.factorName.toString():'正常'}}
-							</el-tooltip>
-						</div>
-						
-					</template>
-				</el-table-column>
-				<el-table-column label="操作" width="120">
-					<template #default="scope">
-
-						<div class=" spanRowView" v-for="(item,index) of scope.row.orgTaskReportList">
-							<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link
-								@click="lookReport(scope.row,index)">
-								报告详情
-							</el-button>
-						</div>
-						<div class=" spanRowView"
-							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
-							<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link
-								disabled>
-								报告详情
-							</el-button>
-						</div>
-					</template>
-				</el-table-column>
-			</el-table>
-			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
-				@pagination="getList" />
-		</div>
-		<repairTest :showRepairTest="showRepairTest" 
-			:taskId="queryParams.taskId"></repairTest>
-
-=======
 						<el-col :span="1.5">
 							<el-dropdown size="small" @command="exportView" ref="dropdown" trigger="click">
 								<el-button type="warning" plain>
@@ -449,7 +284,6 @@
 				taskTesterListData: [],
 				sexList: [],
 				isDisabled: true,
-
 				showReportIcon: false,
 				showListIcon: false,
 				showOriginalIcon:false,
@@ -665,10 +499,9 @@
 							"2") && this.$route.query.repairState == '0') {
 						this.isDisabled = false
 					}
-					
+
 					this.taskTesterListData.forEach(item => {
 						item.scaleName = item.scaleName.split(",")
-					
 
 					})
 
