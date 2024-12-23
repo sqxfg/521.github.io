@@ -1,6 +1,12 @@
 <template>
 	<div class="app-container">
 		<el-table :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="id" border stripe ref="TABLE">
+			<template #empty>
+				<div class="empty-box">
+					<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+					<p class='noData'>暂无数据~</p>
+				</div>
+			</template>
 			<el-table-column type="selection" width="55" reserve-selection />
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
@@ -38,7 +44,7 @@
 			<el-table-column prop="scaleName" label="量表" show-overflow-tooltip>
 				<template #default="scope" >
 					<div >
-						<div class="border_t spanRowView" v-for="item of scope.row.scaleName">
+						<div class=" spanRowView" v-for="item of scope.row.scaleName">
 							{{item}}
 						</div>
 					</div>
@@ -49,7 +55,7 @@
 			<el-table-column prop="warnLevel" label="预警状态" show-overflow-tooltip>
 				<template #default="scope">
 					<div v-if="scope.row.orgTaskReportList">
-						<div class="border_t spanRowView" v-for="item of scope.row.orgTaskReportList">
+						<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
 							<div v-if="item.warnLevel==0">
 								正常
 							</div>
@@ -63,7 +69,7 @@
 								重度
 							</div>
 						</div>
-						<div class="border_t spanRowView"
+						<div class=" spanRowView"
 							v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
 							暂无
 						</div>
@@ -73,12 +79,12 @@
 			<el-table-column label="操作" width="150">
 				<template #default="scope">
 
-					<div class="border_t spanRowView" v-for="(item,index) of scope.row.orgTaskReportList">
+					<div class=" spanRowView" v-for="(item,index) of scope.row.orgTaskReportList">
 						<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link @click="lookReport(scope.row,index)">
 							报告详情
 						</el-button>
 					</div>
-					<div class="border_t spanRowView"
+					<div class=" spanRowView"
 						v-for="item of scope.row.scaleName.length-scope.row.orgTaskReportList.length">
 						<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link disabled>
 							报告详情
@@ -161,7 +167,7 @@
 		padding: 10px 0;
 	}
 
-	.border_t {
+	. {
 		border-bottom: 1px solid #ebeef5;
 	}
 </style>

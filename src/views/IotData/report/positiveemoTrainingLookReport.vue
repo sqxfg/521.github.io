@@ -1,5 +1,7 @@
 <template>
-	<div class="allContent" v-loading="data.Loading">
+	<div class="container"  v-loading="data.Loading">
+<backTop :routeName="'检测报告'" :export="newimge"></backTop>
+		<div class="allContent">
 
 		<div class="_content">
             <div id="exportfileOne">
@@ -349,32 +351,13 @@
 			</div>
 
 		</div>
-		<div class="_btns">
-			<el-button class="_btn" plain type="primary" @click="newimge()">导出</el-button>
-			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
-		</div>
-		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
-			<span>请选择报告类型</span>
-			<div>
-				<el-radio-group v-model="reportTemplate">
-					<el-radio label="0">普通版</el-radio>
-					<el-radio label="1">简易版</el-radio>
-				</el-radio-group>
-			</div>
-			<template #footer>
-				<div class="dialog-footer">
-					<el-button @click="showDialog=false">取消</el-button>
-					<el-button type="primary" @click="exportsReport">
-						确定
-					</el-button>
-				</div>
-			</template>
-		</el-dialog>
-	</div>
 
+	</div>
+</div>
 </template>
 
 <script setup>
+import backTop from '../components/backTop.vue';
 	import {
 		
 		getStorage
@@ -1126,20 +1109,26 @@ const	newimgeOne=()=>{
 
 	._content {
 		width: 55vw;
-		padding: 10px;
+		padding: 10px 10px 6vh;
 		background-color: #fff;
 		height: 94vh;
 		overflow-y: auto;
 	padding-bottom: 30px;
 	}
 
+    .container{
+	width: 100%;
+		background-color: #F7F8F9;
+
+}
 	.allContent {
 		width: 100%;
-		background-color: #aaa;
-		display: flex;
-		justify-content: center;
-		display: flex;
-		justify-content: center;
+          background-color: #F7F8F9;
+          display: flex;
+          justify-content: center;
+          display: flex;
+          justify-content: center;
+		padding-bottom: 1vw;
 	}
     .scale-line{
         display: inline-block;

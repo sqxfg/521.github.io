@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
 			label-width="68px">
 			<el-form-item prop="taskRange">
 				<el-input v-model="queryParams.taskRange" placeholder="请输入测评人员姓名" class="_input" />
@@ -36,7 +36,7 @@
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
 		</el-form>
-		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+		<el-row :gutter="10" class="mb8" >
 			
 			<el-col :span="1.5">
 				<el-dropdown size="small">
@@ -56,11 +56,16 @@
 				</el-dropdown>
 			</el-col>
 
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id" border
 				:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+				<template #empty>
+					<div class="empty-box">
+						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+						<p class='noData'>暂无数据~</p>
+					</div>
+				</template>
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
@@ -118,14 +123,12 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum"
 				v-model:limit="queryParams.pageSize" @pagination="getList" />
 		</div>
-		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :detailRow="detailRow"
-			ref="EvaluationInformation">
-		</EvaluationInformation>
+		
 
 	</div>
 </template>
 <script>
-	import EvaluationInformation from "./EvaluationInformation"
+
 	import {
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
@@ -140,14 +143,11 @@
 		data() {
 
 			return {
-				showSearch: true,
 				queryParams: {
 					taskType: "0",
 					taskRange: "",
 					pageNum: 1,
 					pageSize: 10,
-					orgNature: "",
-					contractPeriod: "",
 					status: "",
 					visType: "",
 					taskStatus: "",
@@ -156,25 +156,14 @@
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
-				isNo: false,
-				drawer: false, //筛选是否弹出
 				tableData: [],
-				isShowCondition: "",
-				conditionNum: "",
-				EvaluationInformation: false,
-				searchValue: "",
 				loading: true,
-				natureList: [],
-				taskId: "",
-				detailRow: "",
 				dateRange: [], //日期筛选
 				typeNameList: ""
 			};
 		},
 		props: ["activeName"],
-		components: {
-			EvaluationInformation,
-		},
+		
 		methods: {
 			end(row) {
 				let d = new Date()
@@ -232,19 +221,17 @@
 					}
 				})
 			},
-			addUser(row) {
-				this.$router.push({
-					path: "createEvaluation",
-					query: {
-						taskType: "0"
-					}
-				})
-
-			},
+			
 
 			goDetail(row) {
-				this.EvaluationInformation = true
-				this.detailRow = row
+				
+				
+				this.$router.push({
+					path: "EvaluationInformation",
+					query: {
+						detailRow: JSON.stringify(row),
+					},
+				});
 			},
 			
 
@@ -265,70 +252,14 @@
 			let data = {
 				typeKey: "org_members",
 				pageNum: 1,
-				pageSize: 10,
+				pageSize: 100,
 				orgId: localStorage.getItem("orgId")
 			}
 			getPersonneTypeList(data).then(res => {
 				this.typeNameList = res.rows
-
+				this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
 			})
 
 		}
 	};
 </script>
-<style>
-
-
-</style>
-<style scoped>
-	.ellipsis{
-		margin: 3px 0 0 12px;
-		
-	}
-	.closeBtn {
-		width: 15px;
-		height: 15px;
-		line-height: 15px;
-		border: 1px solid #aaa;
-		border-radius: 50%;
-		margin-left: 8px;
-		cursor: pointer;
-		text-align: center;
-		font-size: 12px;
-	}
-
-	.numColor {
-		color: #eb6100;
-	}
-
-	.conditions {
-		width: 170px;
-		color: #AAAAAA;
-		margin-left: 20px;
-		height: 40px;
-		line-height: 40px;
-		display: flex;
-		align-items: center;
-		margin-top: 10px;
-	}
-
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
-
-	.btn_position {
-		position: absolute;
-		right: 4%;
-		margin-top: 10px;
-	}
-
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 10px;
-		align-items: center;
-	}
-
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
-</style>

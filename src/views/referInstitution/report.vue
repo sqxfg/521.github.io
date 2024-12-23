@@ -1,4 +1,6 @@
 <template>
+<div>
+	<backTop backTitle="个体报告"></backTop>
 	<div class="allContent">
 		<div class="_content">
 			<div class="_top">
@@ -189,8 +191,8 @@
 			</div>
 		</div>
 		<div class="_btns">
-			<el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button>
-			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
+			<el-button class="_btn"  type="primary" @click="goExports()">导出报告</el-button>
+			
 		</div>
 		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
 			<span>请选择报告类型</span>
@@ -208,6 +210,7 @@
 			</template>
 		</el-dialog>
 	</div>
+</div>
 </template>
 
 <script>
@@ -634,8 +637,8 @@
 
 	._btns {
 		position: absolute;
-		right: 10%;
-		top: 4%;
+		right: 5%;
+		top: 1%;
 	}
 
 	.scaleName {
@@ -835,18 +838,17 @@
 		width: 55vw;
 		padding: 10px;
 		background-color: #fff;
-		height: 94vh;
+		height: 84vh;
 		overflow-y: auto;
+		margin-top: 25px;
 	}
 
 	.allContent {
-		width: 100%;
-		background-color: #aaa;
-		display: flex;
-		justify-content: center;
+		width: 100vw;
 		display: flex;
 		justify-content: center;
 	}
+
 	:deep(.el-dialog:not(.is-fullscreen)) {
 	    margin-top: 30vh !important;
 	}

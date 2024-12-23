@@ -50,7 +50,7 @@
           type="primary"
           plain
           v-hasPermi="['system:orgUser:add']"
-          @click="addUser('')"
+          @click="addUserfun('')"
           >添加用户</el-button
         >
       </el-col>
@@ -121,7 +121,7 @@
             type="primary"
             v-hasPermi="['system:orgUser:edit']"
             link
-            @click="addUser(scope.row, '1')"
+            @click="addUserfun(scope.row, '1')"
             >编辑
           </el-button>
           <el-button
@@ -167,19 +167,19 @@
       v-model:limit="queryParams.pageSize"
       @pagination="getList"
     />
-    <addUser
+    <!-- <addUser
       :rightDrawer="rightDrawer"
       :rowsList="rowsList"
       :row="row"
       :type="type"
       ref="addUser"
-    ></addUser>
+    ></addUser> -->
   </div>
 </template>
 
 <script>
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
-import addUser from "./components/add";
+// import addUser from "./components/add";
 import Dialog from "./components/Dialog";
 import { getListUser, getRoletUser } from "@/api/system/orgUser";
 import { getOrgRole } from "@/api/system/orgRole";
@@ -214,11 +214,21 @@ export default {
   },
   components: {
     UniversalTitle,
-    addUser,
+    // addUser,
     Dialog,
   },
 
   methods: {
+    addUserfun(row, type) {
+      this.$router.push({
+        path: "orgUserAdd",
+        query: {
+          rowsList: JSON.stringify(this.rowsList),
+          row: JSON.stringify(row),
+          type: type,
+        },
+      });
+    },
     search() {
       if (this.createTime) {
         this.dateRange[0] = this.createTime[0];
@@ -269,7 +279,7 @@ export default {
         btnContent: "重置密码",
         isChange: true,
         userId: val.userId,
-		isPas:true
+        isPas: true,
       };
     },
     addUser(row, type) {
@@ -337,6 +347,11 @@ export default {
     },
   },
   mounted() {
+    window.onkeydown = function (e) {
+      if (e.keyCode === 13) {
+        return false;
+      }
+    };
     this.getList();
   },
 };
@@ -398,7 +413,7 @@ export default {
 }
 
 .el-form-item {
-  margin-bottom: 0px !important;
+  /* margin-bottom: 0px !important; */
   margin-top: 20px;
   align-items: center;
 }

@@ -1,189 +1,196 @@
 <template>
-  <el-drawer
-    modal-class="custom-drawer-modal"
-    v-model="isShow"
-    direction="rtl"
-    :modal="true"
-    @closed="beforeClose"
-    @open="openDrawer"
-    size="95%"
-  >
-    <template #header>
-      <span class="_title">{{ !type ? "添加用户" : "编辑用户" }}</span>
-    </template>
-    <el-form
-      label-width="180px"
-      class="_addInputs"
-      :model="formVal"
-      ref="formVal"
-      :rules="rules"
+  <div class="app-container">
+    <backTop></backTop>
+    <div class="backTitle">
+      <UniversalTitle :Title="backTitle"></UniversalTitle>
+    </div>
+    <div
+      style="
+        padding-top: 55px;
+        height: 620px;
+        overflow-y: auto;
+        overflow-x: hidden;
+      "
     >
-      <el-row :gutter="24">
-        <el-col :span="6">
-          <el-form-item prop="phonenumber" label="手机号 : ">
-            <el-input
-              v-model="formVal.phonenumber"
-              oninput="value=value.replace(/[^\d]/g,'')"
-              placeholder="请输入手机号"
-              class="_input"
-            />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row :gutter="24">
-        <el-col :span="6">
-          <el-form-item prop="userName" label="登录账号 : ">
-            <el-input
-              class="_input"
-              :disabled="type ? true : false"
-              v-model="formVal.userName"
-              placeholder="请输入登录账号"
-              onkeyup="value=value.replace(/[^\x00-\xff]/g, '')"
-            />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row :gutter="24">
-        <el-col :span="6">
-          <el-form-item prop="nickName" label="姓名 : ">
-            <el-input
-              v-model="formVal.nickName"
-              placeholder="请输入姓名"
-              class="_input"
-            />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row :gutter="24">
-        <el-col :span="6">
-          <el-form-item prop="remark" label="备注 : ">
-            <el-input
-              v-model="formVal.remark"
-              placeholder="请输入..."
-              class="_textarea"
-              maxlength="200"
-              type="textarea"
-            />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <div v-if="isShowInterView">
-        <el-row
-          :gutter="24"
-          style="align-items: center"
-          v-for="(item, index) of formVal.roleStructureJson"
-          :key="index"
-        >
+      <el-form
+        label-width="180px"
+        class="_addInputs"
+        :model="formVal"
+        ref="formVal"
+        :rules="rules"
+      >
+        <el-row :gutter="24">
           <el-col :span="6">
-            <el-form-item
-              :label="'分配角色 ：'"
-              :prop="'roleStructureJson.' + index + '.RoleId'"
-              :rules="rules.roleStructureJson.RoleId"
-            >
-              <el-select
-                placeholder="请选择分配的角色"
-                v-model="item.RoleId"
-                @change="changeRole($event, index)"
-              >
-                <el-option
-                  :label="item.roleName"
-                  :value="item.roleId"
-                  :disabled="item.disabled"
-                  v-for="(item, index) of rowsList"
-                  :key="index"
-                />
-              </el-select>
+            <el-form-item prop="phonenumber" label="手机号 : ">
+              <el-input
+                v-model="formVal.phonenumber"
+                oninput="value=value.replace(/[^\d]/g,'')"
+                placeholder="请输入手机号"
+                class="_input"
+              />
             </el-form-item>
-          </el-col>
-          <!-- 等同院系年级班级 -->
-          <el-col :span="6">
-            <el-form-item
-              :label="'分配数据权限 ：'"
-              :prop="'roleStructureJson.' + index + '.postIds'"
-              :rules="rules.roleStructureJson.postIds"
-            >
-              <el-tree
-                :data="tableData"
-                show-checkbox
-                node-key="strId"
-                :ref="'tree' + index"
-                @check-change="
-                  (node, isSelect, isChildSelect) =>
-                    handleCheckChange(node, isSelect, index)
-                "
-                :props="{ label: 'label', children: 'children' }"
-                :default-checked-keys="item.postIds.split(',')"
-              >
-              </el-tree>
-            </el-form-item>
-          </el-col>
-          <!--          <el-col :span="6">-->
-          <!--            <el-form-item-->
-          <!--              :label="'是否设置负责人 ：'"-->
-          <!--              :prop="'xfxdyxInterviewPersonVos.' + index + '.isperson'"-->
-          <!--            >-->
-          <!--              <el-switch v-model="item.isperson" class="drawer-switch" />-->
-          <!--            </el-form-item>-->
-          <!--          </el-col>-->
-          <!--          <el-col :span="6">-->
-          <!--            <el-form-item-->
-          <!--              :label="'请勾选您要负责的组织 ：'"-->
-          <!--              :prop="'xfxdyxInterviewPersonVos.' + index + '.xxxx'"-->
-          <!--              :rules="rules.xfxdyxInterviewPersonVos.xxxx"-->
-          <!--            >-->
-          <!--              <el-select-->
-          <!--                placeholder="请设置负责的组织"-->
-          <!--                v-model="item.xxxx"-->
-          <!--                @change="changeRole"-->
-          <!--              >-->
-          <!--                <el-option-->
-          <!--                  :label="item.roleName"-->
-          <!--                  :value="item.roleId"-->
-          <!--                  v-for="(item, index) of rowsList"-->
-          <!--                  :key="index"-->
-          <!--                />-->
-          <!--              </el-select>-->
-          <!--            </el-form-item>-->
-          <!--          </el-col>-->
-          <el-col :span="6">
-            <el-button
-              size="small"
-              type="danger"
-              style=""
-              @click.prevent="removeDomain(item, index)"
-              v-if="formVal.roleStructureJson.length > 1"
-              >删除</el-button
-            >
           </el-col>
         </el-row>
-      </div>
-      <el-form-item style="float: left; margin-left: 100px">
-        <el-button @click="addDomain">添加多角色</el-button>
-      </el-form-item>
-      <el-form-item prop="attendantId" label="坐席工号 : " v-if="isAttendantId">
-        <el-input
-          v-model="formVal.attendantId"
-          placeholder="请输入坐席工号"
-          class="_input"
-        />
-      </el-form-item>
+        <el-row :gutter="24">
+          <el-col :span="6">
+            <el-form-item prop="userName" label="登录账号 : ">
+              <el-input
+                class="_input"
+                :disabled="type ? true : false"
+                v-model="formVal.userName"
+                placeholder="请输入登录账号"
+                onkeyup="value=value.replace(/[^\x00-\xff]/g, '')"
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="24">
+          <el-col :span="6">
+            <el-form-item prop="nickName" label="姓名 : ">
+              <el-input
+                v-model="formVal.nickName"
+                placeholder="请输入姓名"
+                class="_input"
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="24">
+          <el-col :span="6">
+            <el-form-item prop="remark" label="备注 : ">
+              <el-input
+                v-model="formVal.remark"
+                placeholder="请输入..."
+                class="_textarea"
+                maxlength="200"
+                type="textarea"
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <div v-if="isShowInterView">
+          <el-row
+            :gutter="24"
+            v-for="(item, index) of formVal.roleStructureJson"
+            :key="index"
+          >
+            <el-col :span="6">
+              <el-form-item
+                :label="'分配角色 ：'"
+                :prop="'roleStructureJson.' + index + '.RoleId'"
+                :rules="rules.roleStructureJson.RoleId"
+              >
+                <el-select
+                  placeholder="请选择分配的角色"
+                  v-model="item.RoleId"
+                  @change="changeRole($event, index)"
+                >
+                  <el-option
+                    :label="item.roleName"
+                    :value="item.roleId"
+                    :disabled="item.disabled"
+                    v-for="(item, index) of rowsList"
+                    :key="index"
+                  />
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <!-- 等同院系年级班级 -->
+            <el-col :span="6">
+              <el-form-item
+                style="align-items: start"
+                :label="'分配数据权限 ：'"
+                :prop="'roleStructureJson.' + index + '.postIds'"
+                :rules="rules.roleStructureJson.postIds"
+              >
+                <el-tree
+                  :data="tableData"
+                  show-checkbox
+                  node-key="strId"
+                  :ref="'tree' + index"
+                  @check-change="
+                    (node, isSelect, isChildSelect) =>
+                      handleCheckChange(node, isSelect, index)
+                  "
+                  :props="{ label: 'label', children: 'children' }"
+                  :default-checked-keys="item.postIds.split(',')"
+                >
+                </el-tree>
+              </el-form-item>
+            </el-col>
+            <!--          <el-col :span="6">-->
+            <!--            <el-form-item-->
+            <!--              :label="'是否设置负责人 ：'"-->
+            <!--              :prop="'xfxdyxInterviewPersonVos.' + index + '.isperson'"-->
+            <!--            >-->
+            <!--              <el-switch v-model="item.isperson" class="drawer-switch" />-->
+            <!--            </el-form-item>-->
+            <!--          </el-col>-->
+            <!--          <el-col :span="6">-->
+            <!--            <el-form-item-->
+            <!--              :label="'请勾选您要负责的组织 ：'"-->
+            <!--              :prop="'xfxdyxInterviewPersonVos.' + index + '.xxxx'"-->
+            <!--              :rules="rules.xfxdyxInterviewPersonVos.xxxx"-->
+            <!--            >-->
+            <!--              <el-select-->
+            <!--                placeholder="请设置负责的组织"-->
+            <!--                v-model="item.xxxx"-->
+            <!--                @change="changeRole"-->
+            <!--              >-->
+            <!--                <el-option-->
+            <!--                  :label="item.roleName"-->
+            <!--                  :value="item.roleId"-->
+            <!--                  v-for="(item, index) of rowsList"-->
+            <!--                  :key="index"-->
+            <!--                />-->
+            <!--              </el-select>-->
+            <!--            </el-form-item>-->
+            <!--          </el-col>-->
+            <el-col :span="6">
+              <el-button
+                size="small"
+                type="danger"
+                style="margin-top: 10px"
+                @click.prevent="removeDomain(item, index)"
+                v-if="formVal.roleStructureJson.length > 1"
+                >删除</el-button
+              >
+            </el-col>
+          </el-row>
+        </div>
 
-      <el-form-item prop="introduce" label="咨询师介绍 : " v-if="isIntroduce">
-        <el-input
-          v-model="formVal.introduce"
-          placeholder="请输入咨询师介绍"
-          class="_textarea"
-          type="textarea"
-        />
-      </el-form-item>
-    </el-form>
-    <div class="_btns">
-      <el-button type="primary" @click="cancel('formVal')" class="cancel"
-        >取消</el-button
-      >
-      <el-button type="primary" @click="submitForm('formVal')">保存</el-button>
+        <el-form-item
+          prop="attendantId"
+          label="坐席工号 : "
+          v-if="isAttendantId"
+        >
+          <el-input
+            v-model="formVal.attendantId"
+            placeholder="请输入坐席工号"
+            class="_input"
+          />
+        </el-form-item>
+
+        <el-form-item prop="introduce" label="咨询师介绍 : " v-if="isIntroduce">
+          <el-input
+            v-model="formVal.introduce"
+            placeholder="请输入咨询师介绍"
+            class="_textarea"
+            type="textarea"
+          />
+        </el-form-item>
+      </el-form>
+      <div class="_btns">
+        <el-button class="_btnadd" @click="addDomain">添加多角色</el-button>
+        <el-button type="primary" @click="cancel('formVal')" class="cancel"
+          >取消</el-button
+        >
+        <el-button type="primary" @click="submitForm('formVal')"
+          >保存</el-button
+        >
+      </div>
     </div>
-  </el-drawer>
+  </div>
 </template>
 
 <script>
@@ -203,9 +210,13 @@ import { RoletUser, editRoletUser } from "@/api/system/orgUser";
 export default {
   data() {
     return {
+      backTitle: "",
       props: {
         multiple: true,
       },
+      type: "",
+      row: {},
+      rowsList: [], //角色列表
       isIntroduce: false, //显示咨询师介绍
       isAttendantId: false, //显示坐席工号
       isShow: false, //添加是否弹出
@@ -276,7 +287,7 @@ export default {
       tableData: "",
     };
   },
-  props: ["rightDrawer", "type", "rowsList", "row"],
+
   methods: {
     removeDomain(item, index) {
       this.rowsList.forEach((row) => {
@@ -337,29 +348,7 @@ export default {
       this.isIntroduce = false;
       this.isAttendantId = false;
     },
-    openDrawer() {
-      let that = this;
-      if (!that.type) {
-        that.formVal = {
-          userName: "",
-          phonenumber: "",
-          nickName: "",
-          roleStructureJson: [
-            {
-              RoleId: "",
-              postIds: "",
-              roleName: "",
-            },
-          ],
-          attendantId: "",
-          introduce: "",
-          remark: "",
-        }
-        that.isAttendantId = false;
-      } else {
-        that.getRow(that.row);
-      }
-    },
+
     // 添加/编辑框
     submitForm(formName) {
       this.$refs[formName].validate((val) => {
@@ -373,8 +362,9 @@ export default {
                   message: "编辑成功",
                   type: "success",
                 });
-                this.$parent.rightDrawer = false;
-                this.$parent.getList();
+                // this.$parent.rightDrawer = false;
+                // this.$parent.getList();
+                this.$router.go(-1);
               }
             });
           } else {
@@ -389,9 +379,10 @@ export default {
                 ) {
                   this.$refs["tree" + i][0].setCheckedKeys([]);
                 }
-                this.$parent.rightDrawer = false;
+                // this.$parent.rightDrawer = false;
                 this.$refs.formVal.resetFields();
-                this.$parent.getList();
+                this.$router.go(-1);
+                // this.$parent.getList();
               } else {
                 this.$message.error(res.msg);
               }
@@ -402,10 +393,11 @@ export default {
     },
 
     cancel(formName) {
-      this.$nextTick(() => {
-        this.$refs[formName].resetFields();
-        this.$parent.rightDrawer = false;
-      });
+      this.$router.go(-1);
+      //   this.$nextTick(() => {
+      //     this.$refs[formName].resetFields();
+      //     this.$parent.rightDrawer = false;
+      //   });
     },
     getRow(val) {
       this.$nextTick(() => {
@@ -472,19 +464,41 @@ export default {
       return childrenEach(arrData, depth);
     },
   },
-  watch: {
-    rightDrawer(val) {
-      this.isShow = val;
-    },
-  },
   mounted() {
+    let that = this;
+    that.type = that.$route.query.type;
+    that.row = JSON.parse(that.$route.query.row);
+    that.rowsList = JSON.parse(that.$route.query.rowsList);
+    console.log(that.type, that.rowsList, "that.type");
+    if (!that.type) {
+      that.backTitle = "添加用户";
+      that.formVal = {
+        userName: "",
+        phonenumber: "",
+        nickName: "",
+        roleStructureJson: [
+          {
+            RoleId: "",
+            postIds: "",
+            roleName: "",
+          },
+        ],
+        attendantId: "",
+        introduce: "",
+        remark: "",
+      };
+      that.isAttendantId = false;
+    } else {
+      that.backTitle = "编辑用户";
+      that.getRow(that.row);
+    }
     let data = {
       orgId: getStorage("orgId"),
       status: "0",
     };
     getStructure(data).then((res) => {
-      this.tableData = res.data;
-      this.change(this.tableData);
+      that.tableData = res.data;
+      that.change(that.tableData);
     });
   },
 };
@@ -495,7 +509,32 @@ export default {
 :deep(.el-input--suffix) {
   height: 100% !important;
 }
-
+.app-container {
+  padding: 0;
+  overflow: hidden;
+}
+._btns {
+  position: relative;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  box-shadow: 0px -5px 5px 0px rgba(0, 0, 0, 0.1);
+  ._btnadd {
+    position: absolute;
+    left: 100px;
+    top: 25px;
+  }
+}
+.backTitle {
+  margin-top: 20px;
+  padding: 0 10px;
+  border-bottom: 1px solid rgba(229, 229, 229, 1);
+}
 .cancel {
   background-color: rgba(242, 242, 242, 1) !important;
   color: #7f7f7f !important;

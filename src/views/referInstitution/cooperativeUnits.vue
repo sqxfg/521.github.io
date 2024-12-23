@@ -54,6 +54,12 @@
         v-loading="loading"
         :data="roleList"
       >
+      <template #empty>
+      <div  class="empty-box">
+        <img  class="noDataImage" src="@/assets/images/noData.png" alt="">
+                <p class='noData'>暂无数据~</p>
+      </div>   
+    </template>
         <el-table-column type="index" width="100" align="center" label="序号" />
         <el-table-column
           label="合作单位"
@@ -86,23 +92,24 @@
                </el-table-column>
         <el-table-column
           label="操作"
-          align="center"
+          width="180"
+          align="left"
           class-name="small-padding fixed-width"
         >
           <template #default="scope">
-            <el-button  type="primary"   text @click="handleLookUnit(scope.row)" >查看</el-button>
-            <el-button  type="primary" v-if="scope.row.status=='0'"   text @click="handleUpdate(scope.row,'0')" >审核</el-button>
-            <el-button  type="primary"  v-if="scope.row.status=='2'||scope.row.status=='1'"   text @click="handleUpdate(scope.row,'1')" >终止</el-button>
-            <el-button  type="primary"  v-if="scope.row.status=='1'||scope.row.status=='2'||scope.row.status=='3'"  text @click="handleUpdate(scope.row,'2')" >续约</el-button>
+            <span            class="zdyBtn"   text @click="handleLookUnit(scope.row)" >查看</span>
+            <span            class="zdyBtn" v-if="scope.row.status=='0'"   text @click="handleUpdate(scope.row,'0')" >审核</span>
+            <span            class="zdyBtn"  v-if="scope.row.status=='2'||scope.row.status=='1'"   text @click="handleUpdate(scope.row,'1')" >终止</span>
+            <span            class="zdyBtn"  v-if="scope.row.status=='1'||scope.row.status=='2'||scope.row.status=='3'"  text @click="handleUpdate(scope.row,'2')" >续约</span>
 
-            <el-button  type="primary"   v-if="scope.row.status=='4'" text @click="handleUpdate(scope.row,'3')" >恢复</el-button>
+            <span            class="zdyBtn"   v-if="scope.row.status=='4'" text @click="handleUpdate(scope.row,'3')" >恢复</span>
 
           </template>
         </el-table-column>
       </el-table>
   
       <pagination
-        v-show="total > 0"
+
         :total="total"
         v-model:page="queryParams.pageNum"
         v-model:limit="queryParams.pageSize"
@@ -274,7 +281,7 @@ open.value = type
 }
 
 
-  /** 批量指派咨询师 */
+
   const handleAdd=()=>{
     open.value = true;
   }
@@ -354,6 +361,14 @@ const getToday=()=>{
     display: flex;
     justify-content: space-between;
     padding-right: 2vw;
+  }
+  :deep(.el-overlay-dialog){
+    top: 25%;
+  }
+  .zdyBtn{
+    margin-right: 20px;
+    color: #409EFF;
+    cursor: pointer;
   }
   </style>
   

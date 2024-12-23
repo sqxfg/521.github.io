@@ -1,211 +1,209 @@
 <template>
-	<div class="allContent">
-		<div class="_content">
-			<div class="_top">
-				<div class="scaleTitle">{{ templates.visitorName }} 的个体报告</div>
-				<div style="padding: 20px 0">
-					<el-form class="_form information" label-position="left" v-if="informationArr.length > 0">
-						<el-form-item prop="userName" :label="item.key" v-for="item of formVal"
-							class="form_item_content">
-							<div class="item_content">
-								{{ item.val }}
-							</div>
-						</el-form-item>
-						<el-form-item prop="userName" :label="item.label" v-for="item of informationArr"
-							class="form_item_content">
-							<div class="item_content">
-								{{ item.value }}
-							</div>
-						</el-form-item>
-					</el-form>
+	<div>
+		<backTop backTitle="个体报告"></backTop>
 
-					<el-form class="_form information" label-position="left" v-if="informationArr2.length > 0">
-						<el-form-item prop="userName" :label="item.label" v-for="item of informationArr2"
-							class="form_item_content">
-							<div class="item_content">
-								{{ item.value }}
-							</div>
-						</el-form-item>
-					</el-form>
-				</div>
-			</div>
-			<div class="_body" v-for="(item, index) of scaleData" :key="index">
-				<div class="scaleName">{{ item.scaleName }}</div>
-				<div class="intriduce border">
-					<div class="topIcon">量表介绍</div>
-					<div class="TextStyle" v-html="item.instruction"></div>
-				</div>
-				<div class="intriduce border" v-if="item.readingnotes">
-					<div class="topIcon">量表说明</div>
-					<div class="TextStyle" v-html="item.readingnotes"></div>
-				</div>
-				<div class="intriduce border">
-					<div class="topIcon">测评结果</div>
-					<div class="titleStyle">
-						<div class="_display_row">
-							<div v-if="item.iswarning == '0'">
-								预警程度:{{ item.scaleWarnLevelName }}
-							</div>
-							<div v-if="item.iswarning == '0'">
-								效度判定:{{ item.validity }}
-							</div>
+		<div class="allContent">
+			<div class="_content">
+				<div class="_top">
+					<div class="scaleTitle">{{ templates.visitorName }} 的个体报告</div>
+					<div style="padding: 20px 0">
+						<el-form class="_form information" label-position="left" v-if="informationArr.length > 0">
+							<el-form-item prop="userName" :label="item.key" v-for="item of formVal"
+								class="form_item_content">
+								<div class="item_content">
+									{{ item.val }}
+								</div>
+							</el-form-item>
+							<el-form-item prop="userName" :label="item.label" v-for="item of informationArr"
+								class="form_item_content">
+								<div class="item_content">
+									{{ item.value }}
+								</div>
+							</el-form-item>
+						</el-form>
 
-							<div v-else>效度判定:无效</div>
-						</div>
-						<div class="_display_row" v-if="item.iswarning == '0'">
-							<div v-for="degreeItem of degree" class="everyOne">
-								<div class="icon" :style="{ 'background-color': degreeItem.color }"></div>
-								<div>{{ degreeItem.value }}</div>
-							</div>
-						</div>
+						<el-form class="_form information" label-position="left" v-if="informationArr2.length > 0">
+							<el-form-item prop="userName" :label="item.label" v-for="item of informationArr2"
+								class="form_item_content">
+								<div class="item_content">
+									{{ item.value }}
+								</div>
+							</el-form-item>
+						</el-form>
 					</div>
-					<div>
-						<el-table :data="item.factorData" style="width: 100%; margin-bottom: 20px" row-key="scaleId"
-							border :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" stripe>
-							<el-table-column prop="factorName" label="因子名称" show-overflow-tooltip align="center" />
-							<el-table-column prop="originalScore" label="原始分" show-overflow-tooltip align="center" />
-							<el-table-column prop="factorScore" label="标准分" show-overflow-tooltip align="center">
-								<template #default="scope">
-									<div :style="[
+				</div>
+				<div class="_body" v-for="(item, index) of scaleData" :key="index">
+					<div class="scaleName">{{ item.scaleName }}</div>
+					<div class="intriduce border">
+						<div class="topIcon">量表介绍</div>
+						<div class="TextStyle" v-html="item.instruction"></div>
+					</div>
+					<div class="intriduce border" v-if="item.readingnotes">
+						<div class="topIcon">量表说明</div>
+						<div class="TextStyle" v-html="item.readingnotes"></div>
+					</div>
+					<div class="intriduce border">
+						<div class="topIcon">测评结果</div>
+						<div class="titleStyle">
+							<div class="_display_row">
+								<div v-if="item.iswarning == '0'">
+									预警程度:{{ item.scaleWarnLevelName }}
+								</div>
+								<div>效度判定:{{ item.validity }}</div>
+							</div>
+							<div class="_display_row" v-if="item.iswarning == '0'">
+								<div v-for="degreeItem of degree" class="everyOne">
+									<div class="icon" :style="{ 'background-color': degreeItem.color }"></div>
+									<div>{{ degreeItem.value }}</div>
+								</div>
+							</div>
+						</div>
+						<div>
+							<el-table :data="item.factorData" style="width: 100%; margin-bottom: 20px" row-key="scaleId"
+								border :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" stripe>
+								<el-table-column prop="factorName" label="因子名称" show-overflow-tooltip align="center" />
+								<el-table-column prop="originalScore" label="原始分" show-overflow-tooltip
+									align="center" />
+								<el-table-column prop="factorScore" label="标准分" show-overflow-tooltip align="center">
+									<template #default="scope">
+										<div :style="[
                       { 'background-color': scope.row.color },
                       { color: scope.row.color ? '#fff' : '#000' },
                     ]">
-										{{ scope.row.factorScore }}
-									</div>
-								</template>
-							</el-table-column>
-							<el-table-column prop="scoreRegular" label="正常参考值" v-if="item.iswarning == '0'"
-								show-overflow-tooltip align="center" />
-							<el-table-column prop="scoreYellow" label="轻度参考值" v-if="item.iswarning == '0'"
-								show-overflow-tooltip align="center" />
-							<el-table-column prop="scoreOrange" label="中度参考值" v-if="item.iswarning == '0'"
-								show-overflow-tooltip align="center" />
-							<el-table-column prop="scoreRed" label="重度参考值" v-if="item.iswarning == '0'"
-								show-overflow-tooltip align="center" />
-						</el-table>
-					</div>
-					<div>
-						提示：<span v-if="item.iswarning == '0'">轻中重度参考值，</span>仅作为测评人员在本次测评活动中心理健康状态的评估参考。
-					</div>
-				</div>
-				<div class="intriduce border" v-if="item.factorAnalysis.length > 0">
-					<div class="topIcon">因子分析</div>
-					<div class="titleStyle" style="justify-content: end" v-if="item.iswarning == '0'">
-						<div class="_display_row">
-							<div v-for="degreeItem of degree" class="everyOne">
-								<div class="icon" :style="{ 'background-color': degreeItem.color }"></div>
-								<div>{{ degreeItem.value }}</div>
-							</div>
+											{{ scope.row.factorScore }}
+										</div>
+									</template>
+								</el-table-column>
+								<el-table-column prop="scoreRegular" label="正常参考值" v-if="item.iswarning == '0'"
+									show-overflow-tooltip align="center" />
+								<el-table-column prop="scoreYellow" label="轻度参考值" v-if="item.iswarning == '0'"
+									show-overflow-tooltip align="center" />
+								<el-table-column prop="scoreOrange" label="中度参考值" v-if="item.iswarning == '0'"
+									show-overflow-tooltip align="center" />
+								<el-table-column prop="scoreRed" label="重度参考值" v-if="item.iswarning == '0'"
+									show-overflow-tooltip align="center" />
+							</el-table>
+						</div>
+						<div>
+							提示：<span v-if="item.iswarning == '0'">轻中重度参考值，</span>仅作为测评人员在本次测评活动中心理健康状态的评估参考。
 						</div>
 					</div>
-					<div class="factorContent">
-						<div class="everyFactor" v-for="p of item.factorAnalysis">
-							<div class="factorTitle" :style="{ 'background-color': p.color }">
-								<div class="margin_f_10">因子名称:{{ p.factorName }}</div>
-								<div class="margin_f_10">得分:{{ p.factorScore }}</div>
-								<div class="margin_f_10">因子结果:{{ p.result }}</div>
-							</div>
-							<div class="factorText">
-								<div class="margin_t_10 fontStyle">因子分析 :</div>
-								<div v-html="p.analysis">
-								</div>
-								<div class="margin_t_10 fontStyle">指导建议 :</div>
-								<div v-html="p.proposal">
+					<div class="intriduce border" v-if="item.factorAnalysis.length > 0">
+						<div class="topIcon">因子分析</div>
+						<div class="titleStyle" style="justify-content: end" v-if="item.iswarning == '0'">
+							<div class="_display_row">
+								<div v-for="degreeItem of degree" class="everyOne">
+									<div class="icon" :style="{ 'background-color': degreeItem.color }"></div>
+									<div>{{ degreeItem.value }}</div>
 								</div>
 							</div>
 						</div>
+						<div class="factorContent">
+							<div class="everyFactor" v-for="p of item.factorAnalysis">
+								<div class="factorTitle" :style="{ 'background-color': p.color }">
+									<div class="margin_f_10">因子名称:{{ p.factorName }}</div>
+									<div class="margin_f_10">得分:{{ p.factorScore }}</div>
+									<div class="margin_f_10">因子结果:{{ p.result }}</div>
+								</div>
+								<div class="factorText">
+									<div class="margin_t_10 fontStyle">因子分析 :</div>
+									<div v-html="p.analysis"></div>
+									<div class="margin_t_10 fontStyle">指导建议 :</div>
+									<div v-html="p.proposal"></div>
+								</div>
+							</div>
+						</div>
 					</div>
-				</div>
-				<div class="intriduce border">
-					<div class="topIcon">答题情况</div>
-					<div class="titleStyle">
-						<div class="_display_row" style="width: 380px">
-							该量表主要测查测试群体在{{
+					<div class="intriduce border">
+						<div class="topIcon">答题情况</div>
+						<div class="titleStyle">
+							<div class="_display_row" style="width: 380px">
+								该量表主要测查测试群体在{{
                 item.factorAnswer.length
               }}个因子上的情况，结果如下：
+							</div>
+						</div>
+						<div>
+							<el-table :data="item.factorAnswer" style="width: 100%; margin-bottom: 20px" row-key="orgId"
+								border :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" stripe>
+								<el-table-column prop="factorName" label="分类" show-overflow-tooltip />
+								<el-table-column prop="topicNumber" label="题号" show-overflow-tooltip>
+									<template #default="scope">
+										<div v-for="p of scope.row.topicNumber" class="border_t spanRowView">
+											<div>{{ p }}</div>
+										</div>
+									</template>
+								</el-table-column>
+								<el-table-column prop="topic" label="题目">
+									<template #default="scope">
+										<div v-for="p of scope.row.topic" class="border_t spanRowView">
+											<el-tooltip class="item" effect="dark" :content="p.toString()"
+												placement="top-start">
+												{{ p.toString() }}
+											</el-tooltip>
+										</div>
+									</template>
+								</el-table-column>
+								<el-table-column prop="answer" label="选项" show-overflow-tooltip>
+									<template #default="scope">
+										<div v-for="p of scope.row.answer" class="border_t spanRowView">
+											<el-tooltip class="item" effect="dark" :content="p.toString()"
+												placement="top-start">
+												{{ p.toString() }}
+											</el-tooltip>
+										</div>
+									</template>
+								</el-table-column>
+							</el-table>
 						</div>
 					</div>
-					<div>
-						<el-table :data="item.factorAnswer" style="width: 100%; margin-bottom: 20px" row-key="orgId"
-							border :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" stripe>
-							<el-table-column prop="factorName" label="分类" show-overflow-tooltip />
-							<el-table-column prop="topicNumber" label="题号" show-overflow-tooltip>
-								<template #default="scope">
-									<div v-for="p of scope.row.topicNumber" class="border_t spanRowView">
-										<div>{{ p }}</div>
-									</div>
-								</template>
-							</el-table-column>
-							<el-table-column prop="topic" label="题目">
-								<template #default="scope">
-									<div v-for="p of scope.row.topic" class="border_t spanRowView">
-										<el-tooltip class="item" effect="dark" :content="p.toString()"
-											placement="top-start">
-											{{ p.toString() }}
-										</el-tooltip>
-									</div>
-								</template>
-							</el-table-column>
-							<el-table-column prop="answer" label="选项" show-overflow-tooltip>
-								<template #default="scope">
-									<div v-for="p of scope.row.answer" class="border_t spanRowView">
-										<el-tooltip class="item" effect="dark" :content="p.toString()"
-											placement="top-start">
-											{{ p.toString() }}
-										</el-tooltip>
-									</div>
-								</template>
-							</el-table-column>
-						</el-table>
+				</div>
+				<div class="_foot">
+					<div class="intriduce border" v-if="recommendList.length > 0">
+						<div class="topIcon">心理训练</div>
+						<div v-for="p of recommendList" class="everyArticle">
+							<div class="_left_img">
+								<img class="images" :src="p.coverSrc" alt="" srcset="" />
+							</div>
+							<div class="articleContent">
+								<div class="articleTitle">{{ p.title }}</div>
+								<div class="contentStyle" v-if="p.intriduce" v-html="p.intriduce"></div>
+							</div>
+						</div>
+					</div>
+					<div class="intriduce border" v-if="RecommendList.length > 0">
+						<div class="topIcon">专属推荐</div>
+						<div v-for="p of RecommendList" class="everyArticle">
+							<div class="_left_img">
+								<img class="images" :src="p.coverSrc" alt="" srcset="" />
+							</div>
+							<div class="articleContent">
+								<div class="articleTitle">{{ p.title }}</div>
+								<div class="contentStyle" v-if="p.text" v-html="p.text"></div>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
-			<div class="_foot">
-				<div class="intriduce border" v-if="recommendList.length > 0">
-					<div class="topIcon">心理训练</div>
-					<div v-for="p of recommendList" class="everyArticle">
-						<div class="_left_img">
-							<img class="images" :src="p.coverSrc" alt="" srcset="" />
-						</div>
-						<div class="articleContent">
-							<div class="articleTitle">{{ p.title }}</div>
-							<div class="contentStyle" v-if="p.intriduce" v-html="p.intriduce"></div>
-						</div>
-					</div>
+			<div class="_btns">
+				<el-button class="_btn"  type="primary" @click="goExports()">导出报告</el-button>
+			</div> 
+			<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
+				<span>请选择报告类型</span>
+				<div>
+					<el-radio-group v-model="exportType">
+						<el-radio label="0">普通版</el-radio>
+						<el-radio label="1">简易版</el-radio>
+					</el-radio-group>
 				</div>
-				<div class="intriduce border" v-if="RecommendList.length > 0">
-					<div class="topIcon">专属推荐</div>
-					<div v-for="p of RecommendList" class="everyArticle">
-						<div class="_left_img">
-							<img class="images" :src="p.coverSrc" alt="" srcset="" />
-						</div>
-						<div class="articleContent">
-							<div class="articleTitle">{{ p.title }}</div>
-							<div class="contentStyle" v-if="p.text" v-html="p.text"></div>
-						</div>
+				<template #footer>
+					<div class="dialog-footer">
+						<el-button @click="showDialog = false">取消</el-button>
+						<el-button type="primary" @click="exportsReport"> 确定 </el-button>
 					</div>
-				</div>
-			</div>
+				</template>
+			</el-dialog>
 		</div>
-		<div class="_btns">
-			<el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button>
-			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
-		</div>
-		<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
-			<span>请选择报告类型</span>
-			<div>
-				<el-radio-group v-model="exportType">
-					<el-radio label="0">普通版</el-radio>
-					<el-radio label="1">简易版</el-radio>
-				</el-radio-group>
-			</div>
-			<template #footer>
-				<div class="dialog-footer">
-					<el-button @click="showDialog = false">取消</el-button>
-					<el-button type="primary" @click="exportsReport"> 确定 </el-button>
-				</div>
-			</template>
-		</el-dialog>
 	</div>
 </template>
 
@@ -331,8 +329,6 @@
 						this.dialogClosed();
 					});
 				}
-
-
 			},
 			goExports() {
 				this.showDialog = true;
@@ -356,8 +352,8 @@
 			getReport() {
 				const loading = this.$loading({
 					lock: true,
-					text: 'Loading',
-					background: 'rgba(0, 0, 0, 0.7)'
+					text: "Loading",
+					background: "rgba(0, 0, 0, 0.7)",
 				});
 
 				let data = {
@@ -585,12 +581,12 @@
 				let rightNum = "";
 				let rightIcon = "";
 				if (strArr.length == 2) {
-					leftNum = strArr[0].replace(/#/g, '');
-					rightNum = strArr[1].replace(/#/g, '');
-					leftIcon = leftNum.match(/([<>]=?)/g)[0]
-					rightIcon = rightNum.match(/([<>]=?)/g)[0]
-					leftNum = leftNum.replace(/([<>]=?)/g, '')
-					rightNum = rightNum.replace(/([<>]=?)/g, '')
+					leftNum = strArr[0].replace(/#/g, "");
+					rightNum = strArr[1].replace(/#/g, "");
+					leftIcon = leftNum.match(/([<>]=?)/g)[0];
+					rightIcon = rightNum.match(/([<>]=?)/g)[0];
+					leftNum = leftNum.replace(/([<>]=?)/g, "");
+					rightNum = rightNum.replace(/([<>]=?)/g, "");
 					if (
 						this.compareLeftNum(Number(num), Number(leftNum), leftIcon) &&
 						this.compareRightNum(num, rightNum, rightIcon)
@@ -601,8 +597,8 @@
 					}
 				} else if (strArr.length > 0 && strArr.length != 2) {
 					leftNum = strArr[0].replace(/^#/, "");
-					leftIcon = leftNum.match(/([<>]=?)/g)[0]
-					leftNum = leftNum.replace(/([<>]=?)/g, '');
+					leftIcon = leftNum.match(/([<>]=?)/g)[0];
+					leftNum = leftNum.replace(/([<>]=?)/g, "");
 
 					if (this.compareLeftNum(Number(num), Number(leftNum), leftIcon)) {
 						return true;
@@ -675,8 +671,8 @@
 
 	._btns {
 		position: absolute;
-		right: 10%;
-		top: 4%;
+		right: 5%;
+		top: 1%;
 	}
 
 	.scaleName {
@@ -876,15 +872,13 @@
 		width: 55vw;
 		padding: 10px;
 		background-color: #fff;
-		height: 94vh;
+		height: 84vh;
 		overflow-y: auto;
+		margin-top: 25px;
 	}
 
 	.allContent {
-		width: 100%;
-		background-color: #aaa;
-		display: flex;
-		justify-content: center;
+		width: 91vw;
 		display: flex;
 		justify-content: center;
 	}

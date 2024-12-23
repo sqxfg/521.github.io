@@ -190,16 +190,17 @@ const  drawLine=(data)=>{
 }
 .leftEchars{
     width: 49%;
+    position: relative;
 
-    min-height: 19vh;
 }
 .rightEchars{
     width: 50%;
-   min-height: 20vh;
+ 
+    position: relative;
 
 }
 .tit{
-    font-size: 14px;
+    font-size: 16px;
     background:linear-gradient(#c0f3ff 36%   , #EFFCFE 45%,);
 -webkit-background-clip: text;
 -webkit-text-fill-color: transparent;

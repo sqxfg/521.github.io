@@ -375,7 +375,7 @@ export default {
         btnContent: "重置密码",
         isChange: true,
         userId: val.userId,
-		isPas:true
+        isPas: true,
       };
     },
     moveOrg() {
@@ -544,6 +544,11 @@ export default {
   },
 
   mounted() {
+    window.onkeydown = function (e) {
+      if (e.keyCode === 13) {
+        return false;
+      }
+    };
     // 超级管理员、系统管理员
     if ("01" === getStorage("userType") || "11" === getStorage("userType")) {
       this.adminUserFlag = true;
@@ -556,7 +561,7 @@ export default {
       // this.natureList = res.data;
       // 新增附属单位时，不允许单位性质是'心理机构'
       res.data.forEach((item) => {
-        if (item.dictLabel !== '心理机构') {
+        if (item.dictLabel !== "心理机构") {
           this.natureList.push(item);
         }
       });
@@ -602,7 +607,7 @@ export default {
 }
 
 :deep(.el-drawer__header) {
-  margin-bottom: 0px !important;
+  /* margin-bottom: 0px !important; */
 }
 
 .btn_position {
@@ -612,7 +617,7 @@ export default {
 }
 
 .el-form-item {
-  margin-bottom: 0px !important;
+  /* margin-bottom: 0px !important; */
   margin-top: 10px;
   align-items: center;
 }

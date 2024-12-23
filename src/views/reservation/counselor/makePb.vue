@@ -1,408 +1,626 @@
 <!-- 人员排班 -->
 <!-- 新增时间模版 -->
 <template>
-    <div class="app-container">
-        <el-form :rules="rules" label-width="7vw" :model="data" ref="formRef">
-            <el-form-item label="请选择排班人员：" prop="counselorId">
-                <el-select v-model="data.counselorId"  placeholder="请选择排班人员" @change="selectUser">
-                  <el-option v-for="item in peopleList" :label="item.label" :value="item.value" :key="item.value"></el-option>
-                </el-select>
-            </el-form-item>
+  <div class="app-container">
+    <backTop backTitle="人员排班"></backTop>
+    <div style="padding: 20px">
+      <el-form :rules="rules" label-width="7vw" :model="data" ref="formRef">
+        <el-form-item label="请选择排班人员：" prop="counselorId">
+          <el-select
+            v-model="data.counselorId"
+            placeholder="请选择排班人员"
+            @change="selectUser"
+          >
+            <el-option
+              v-for="item in peopleList"
+              :label="item.label"
+              :value="item.value"
+              :key="item.value"
+            ></el-option>
+          </el-select>
+        </el-form-item>
 
-            <el-form-item label="请选择排班角色：" prop="roleId">
-                <el-select v-model="data.roleId"  placeholder="请选择排班角色" >
-                  <el-option v-for="item in roleList" :label="item.roleName" :value="item.roleId" :key="item.roleId"></el-option>
-                </el-select>
-            </el-form-item>
+        <el-form-item label="请选择排班角色：" prop="roleId">
+          <el-select v-model="data.roleId" placeholder="请选择排班角色">
+            <el-option
+              v-for="item in roleList"
+              :label="item.roleName"
+              :value="item.roleId"
+              :key="item.roleId"
+            ></el-option>
+          </el-select>
+        </el-form-item>
 
-            <el-form-item label="排班日期：" prop="date" class="rangeContent">
-                <el-date-picker
-                  v-model="data.date"
-                  type="daterange"
-                  @change="changeDate"
-                  range-separator="-"
-                  value-format="YYYY-MM-DD"
-                  start-placeholder="开始日期"
-                  end-placeholder="结束日期"
-                  :disabled-date="disabledDate"
-                />
-            </el-form-item>
+        <el-form-item label="排班日期：" prop="date" class="rangeContent">
+          <el-date-picker
+            v-model="data.date"
+            type="daterange"
+            @change="changeDate"
+            range-separator="-"
+            value-format="YYYY-MM-DD"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+            :disabled-date="disabledDate"
+          />
 
-            <el-form-item label="选择时间模版：" prop="modelId" >
-                <el-select v-model="data.modelId" placeholder="请选择模版名称" @change="selectModel" >
-                  <el-option v-for="item in temList" :label="item.label" :value="item.value"></el-option>
-                </el-select>
-            </el-form-item>
-            <span class="labelSpan">时间模板可在【预约时间模板】中进行添加</span>
+          <!-- <el-date-picker
+            v-model="dateList"
+            type="dates"
+            :shortcuts="shortcuts"
+            @change="changeDatelist"
+            format="YYYY/MM/DD"
+            value-format="YYYY-MM-DD"
+            :disabled-date="disabledDate"
+            placeholder="选择多个日期"
+          >
+          </el-date-picker> -->
+        </el-form-item>
+        <el-form-item prop="type" label="排班时段 : ">
+          <el-radio-group v-model="data.type" @input="checkEvaluation">
+            <el-radio-button label="0">全天</el-radio-button>
+            <el-radio-button label="1">上午</el-radio-button>
+            <el-radio-button label="2">下午</el-radio-button>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item label="选择时间模版：" prop="modelId">
+          <el-select
+            v-model="data.modelId"
+            placeholder="请选择模版名称"
+            @change="selectModel"
+          >
+            <el-option
+              v-for="item in temList"
+              :label="item.label"
+              :value="item.value"
+            ></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="seeModel">查看时间模版</el-button>
+        </el-form-item>
+        <el-form-item label="咨询地点：" prop="appointmentLocation">
+          <el-input
+            placeholder="请输入咨询地点"
+            v-model="data.appointmentLocation"
+            style="width: 235px !important"
+          />
+        </el-form-item>
 
-            <div class="rankSee">
-                <div class="amRank">
-                    <span class="label labelSpan">上午时间安排</span>
-                    <el-table :data="amTable" height="300" width="200">
-                        <el-table-column label="序号" width="80" type="index"  align="center"></el-table-column>
-                        <el-table-column label="开始时间" prop="startDate" align="center"></el-table-column>
-                        <el-table-column label="结束时间" prop="endDate" align="center"></el-table-column>
-                        <el-table-column label="单位时间段/分/人" prop="periodAm" align="center"></el-table-column>
-                        <el-table-column label="可接人员" prop="reservationNum" align="center"></el-table-column>
-                    </el-table>
-                </div>
-        
-                <div class="pmRank">
-                    <span class="label labelSpan">下午时间安排</span>
-                    <el-table :data="pmTable" height="300" width="200">
-                        <el-table-column label="序号" width="80" type="index"  align="center"></el-table-column>
-                        <el-table-column label="开始时间" prop="startDate" align="center"></el-table-column>
-                        <el-table-column label="结束时间" prop="endDate" align="center"></el-table-column>
-                        <el-table-column label="单位时间段/分/人" prop="periodPm" align="center"></el-table-column>
-                        <el-table-column label="可接人员" prop="reservationNum" align="center"></el-table-column>
-                    </el-table>
-                </div>
-            </div>
-            
+        <span class="labelSpan">时间模板可在【预约时间模板】中进行添加</span>
 
-            <el-form-item label="附加配置：">
-                <el-switch v-model="data.show" ></el-switch>
-            </el-form-item>
+        <div class="rankSee">
+          <div class="amRank">
+            <span class="label labelSpan">上午时间安排</span>
+            <el-table :data="amTable" height="300" width="200">
+              <el-table-column
+                label="序号"
+                width="80"
+                type="index"
+                align="center"
+              ></el-table-column>
+              <el-table-column
+                label="开始时间"
+                prop="startDate"
+                align="center"
+              ></el-table-column>
+              <el-table-column
+                label="结束时间"
+                prop="endDate"
+                align="center"
+              ></el-table-column>
+              <el-table-column
+                label="单位时间段/分/人"
+                prop="periodAm"
+                align="center"
+              ></el-table-column>
+              <el-table-column
+                label="可接人员"
+                prop="reservationNum"
+                align="center"
+              ></el-table-column>
+            </el-table>
+          </div>
 
-            <el-form-item v-if="data.show " style="margin-left:7vw" label="显示职称："  prop="counselorTitle">
-                <el-input v-model="data.counselorTitle"></el-input>
-            </el-form-item>
-            <el-form-item v-if="data.show " style="margin-left:7vw" label="排班人员简介："  prop="counselorProfile">
-                <el-input type="textarea" v-model="data.counselorProfile"></el-input>
-            </el-form-item>
+          <div class="pmRank">
+            <span class="label labelSpan">下午时间安排</span>
+            <el-table :data="pmTable" height="300" width="200">
+              <el-table-column
+                label="序号"
+                width="80"
+                type="index"
+                align="center"
+              ></el-table-column>
+              <el-table-column
+                label="开始时间"
+                prop="startDate"
+                align="center"
+              ></el-table-column>
+              <el-table-column
+                label="结束时间"
+                prop="endDate"
+                align="center"
+              ></el-table-column>
+              <el-table-column
+                label="单位时间段/分/人"
+                prop="periodPm"
+                align="center"
+              ></el-table-column>
+              <el-table-column
+                label="可接人员"
+                prop="reservationNum"
+                align="center"
+              ></el-table-column>
+            </el-table>
+          </div>
+        </div>
 
-            <div class="endBtnDiv">
-                <el-button @click="cancle">取消</el-button>
-              <el-button type="primary" @click="addScheduling">保存</el-button>
-            </div>
-        </el-form>
+        <el-form-item label="附加配置：">
+          <el-switch v-model="data.show"></el-switch>
+        </el-form-item>
+
+        <el-form-item
+          v-if="data.show"
+          style="margin-left: 7vw"
+          label="显示职称："
+          prop="counselorTitle"
+        >
+          <el-input v-model="data.counselorTitle"></el-input>
+        </el-form-item>
+        <el-form-item
+          v-if="data.show"
+          style="margin-left: 7vw"
+          label="排班人员简介："
+          prop="counselorProfile"
+        >
+          <el-input type="textarea" v-model="data.counselorProfile"></el-input>
+        </el-form-item>
+
+        <div class="endBtnDiv">
+          <el-button @click="cancle">取消</el-button>
+          <el-button type="primary" @click="addScheduling">保存</el-button>
+        </div>
+      </el-form>
     </div>
+    <!-- 排班弹窗 -->
+    <el-drawer
+      :title="排班"
+      v-model="open"
+      size="25%"
+      modal-class="custom-drawer-modal"
+      class="el-drawer-pr"
+    >
+      <el-table
+        :data="dataList"
+        ref="myTable"
+        @selection-change="handleSelectionChange"
+      >
+        <el-table-column prop="date" label="预约日期"> </el-table-column>
+        <el-table-column
+          type="selection"
+          width="55"
+          align="center"
+        ></el-table-column>
+      </el-table>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">取 消</el-button>
+        </div>
+      </template>
+    </el-drawer>
+  </div>
 </template>
 
 <script setup>
-import { ref,onMounted ,watch, computed} from 'vue';
-import { useRouter,useRoute } from 'vue-router';
-import { getCounselorList,scheduling,getUserRoleList } from '@/api/reservation/counselor.js';
-import { getModelList } from '@/api/reservation/roomManage.js'
+import { ref, onMounted, watch, computed } from "vue";
+import { useRouter, useRoute } from "vue-router";
 import {
-	validateSelectRegular,
-    validateTime,
-    validateInputRegular
-} from "@/utils/reg.js"
+  getCounselorList,
+  scheduling,
+  getUserRoleList,
+  getModelDetail,
+} from "@/api/reservation/counselor.js";
+import { getModelList } from "@/api/reservation/roomManage.js";
+import {
+  validateSelectRegular,
+  validateTime,
+  validateInputRegular,
+} from "@/utils/reg.js";
 const { proxy } = getCurrentInstance();
-const router = useRouter()
+const router = useRouter();
+const dateList = ref([]);
 const data = ref({
-    counselorId:'',
-    roleId:'',
-    startTime:'',
-    endTime:'',
-    modelId:'',
-    date:'',
-    show:false,
-    additionalConfiguration:0,
-    counselorTitle:'',
-    counselorProfile:''
-})
-
-
+  counselorId: "",
+  roleId: "",
+  startTime: "",
+  endTime: "",
+  modelId: "",
+  date: "",
+  show: false,
+  additionalConfiguration: 0,
+  counselorTitle: "",
+  counselorProfile: "",
+  type: "",
+  appointmentLocation: "",
+});
+const modelScenario = ref("");
 const disabledDate = (time) => {
-  return time.getTime() <= Date.now()
-}
-
+  return time.getTime() <= Date.now();
+};
+const shortcuts = [
+  //   {
+  //     text: "未来7天",
+  //     value: () => {
+  //       const date = new Date();
+  //       date.setTime(date.getTime() + 3600 * 1000 * 24);
+  //       const arr = [];
+  //       for (let i = 0; i < 7; i++) {
+  //         arr.push(date);
+  //         date.setTime(date.getTime() + 3600 * 1000 * 24);
+  //       }
+  //       return arr;
+  //     },
+  //   },
+];
+const isAllSelected = ref(false);
 // 可选排班人员
-const peopleList = ref([]) 
+const peopleList = ref([]);
 // 类型0咨询师 1咨询室
-const type = ref(0)
+const type = ref(0);
 
 // 上午table
-const amTable = ref([])
+const amTable = ref([]);
 // 下午table
-const pmTable = ref([])
+const pmTable = ref([]);
 
 // 时间模板数组
-const temList = ref([])
+const temList = ref([]);
 
 // table数据
-const modelData = ref([])
+const modelData = ref([]);
 
 // 表单校验
 const rules = ref({
-    counselorId:[
-        {
-            required: true,
-			validator: validateSelectRegular,
-			trigger: 'blur',
-		    regName: "排班人员"
-        }
-    ],
-    roleId:[
-        {
-            required: true,
-			validator: validateSelectRegular,
-			trigger: 'blur',
-		    regName: "排班角色"
-        }
-    ],
-    date:[
-        {
-            required: true,
-			validator: validateTime,
-			trigger: 'blur',
-		    regName: "排班日期"
-        }
-    ],
-    modelId:[
-        {
-            required: true,
-			validator: validateSelectRegular,
-			trigger: 'blur',
-		    regName: "排班模版"
-        }
-    ],
-    counselorTitle:[
-        {
-            required:true,
-            validator:validateInputRegular,
-            trigger: 'blur',
-		    regName: "咨询师职称"
-        }
-    ],
-    counselorProfile:[
-        {
-            required:true,
-            validator:validateInputRegular,
-            trigger: 'blur',
-		    regName: "咨询师简介"
-        }
-    ]
-})
+  appointmentLocation: [
+    {
+      required: true,
+      message: "请输入咨询地点",
+      trigger: "blur",
+    },
+  ],
+  counselorId: [
+    {
+      required: true,
+      validator: validateSelectRegular,
+      trigger: "blur",
+      regName: "排班人员",
+    },
+  ],
+  type: [
+    {
+      required: true,
+      message: "请选择排班时段",
+      trigger: "blur",
+      regName: "排班时段",
+    },
+  ],
+  roleId: [
+    {
+      required: true,
+      validator: validateSelectRegular,
+      trigger: "blur",
+      regName: "排班角色",
+    },
+  ],
+  date: [
+    {
+      required: true,
+      validator: validateTime,
+      trigger: "blur",
+      regName: "排班日期",
+    },
+  ],
+  modelId: [
+    {
+      required: true,
+      validator: validateSelectRegular,
+      trigger: "blur",
+      regName: "排班模版",
+    },
+  ],
+  counselorTitle: [
+    {
+      required: true,
+      validator: validateInputRegular,
+      trigger: "blur",
+      regName: "咨询师职称",
+    },
+  ],
+  counselorProfile: [
+    {
+      required: true,
+      validator: validateInputRegular,
+      trigger: "blur",
+      regName: "咨询师简介",
+    },
+  ],
+});
 
-const changeType = state => {
-    type.value = state
-}
+const changeType = (state) => {
+  type.value = state;
+};
 
-const route = useRoute()
+const route = useRoute();
 onMounted(() => {
-    if(route.query.id){
-        data.value.counselorId = route.query.id
-        selectUser(data.value.counselorId)
-    }
-    getAllList()
-    getModels()
-})
-const roleList = ref({})
+  if (route.query.id) {
+    data.value.counselorId = route.query.id;
+    selectUser(data.value.counselorId);
+  }
+  getAllList();
+  getModels();
+});
+const roleList = ref({});
+const dataList = ref([]);
+const open = ref(false);
+const checkEvaluation = (e) => {
+  modelScenario.value = e.target._value;
+  temList.value = [];
+  getModelList("0", modelScenario.value).then((res) => {
+    res.forEach((item) => {
+      let arr = {};
+      arr.value = item.id;
+      arr.label = item.modelName;
+      temList.value.push(arr);
+    });
+    modelData.value = res;
+  });
+};
+
 // 选择人员
 const selectUser = (e) => {
-    console.log(e,179)
-    getUserRoleList(e).then(res => {
-        roleList.value = res.data
-    })
-}
-
+  console.log(e, 179);
+  getUserRoleList(e).then((res) => {
+    roleList.value = res.data;
+  });
+  getModelDetail(e).then((res) => {});
+};
+const seeModel = () => {
+  let modelId = data.value.modelId;
+  if (modelId) {
+    formModel(modelId);
+  } else {
+    proxy.$message.error("请先选择时间模版");
+  }
+};
 // 选择模版
 const selectModel = () => {
-    let modelId = data.value.modelId
-    formModel(modelId) 
-}
+  //   let modelId = data.value.modelId;
+  //   formModel(modelId);
+};
 
-watch(() => data.value.modelId,() => {
-    selectModel()
-}, { deep: true })
+watch(
+  () => data.value.modelId,
+  () => {
+    selectModel();
+  },
+  { deep: true }
+);
 
-
-watch(() => data.value.date,() => {
-    changeDate()
-}, { deep: true })
+watch(
+  () => data.value.date,
+  () => {
+    changeDate();
+  },
+  { deep: true }
+);
+const changeDatelist = (e) => {
+  console.log(e, 193);
+};
 
 // 选择日期
 const changeDate = () => {
-    data.value.startTime = data.value.date[0]
-    data.value.endTime = data.value.date[1]
-}
+  data.value.startTime = data.value.date[0];
+  data.value.endTime = data.value.date[1];
+};
 // 获取所有可排班人员
 const getAllList = () => {
-    peopleList.value = []
-    getCounselorList().then(res => {
-        res.forEach(item => {
-            peopleList.value.push({
-                label:item.nickName,
-                value:item.userId
-            })
-        })
-    })
-}
+  peopleList.value = [];
+  getCounselorList().then((res) => {
+    res.forEach((item) => {
+      peopleList.value.push({
+        label: item.nickName + " (" + item.userName + ")",
+        value: item.userId,
+      });
+    });
+  });
+};
 // 获取所有的时间模板
 const getModels = () => {
-    getModelList(0).then(res => {
-        res.forEach(item => {
-            let arr = {}
-            arr.value = item.id
-            arr.label = item.modelName
-            temList.value.push(arr)
-        })
-        modelData.value = res
-    })
-}
+  let e = "";
+  if (modelScenario.value) {
+    e = modelScenario.value;
+  } else {
+    e = "0";
+  }
+  //   getModelList("0", e).then((res) => {
+  //     res.forEach((item) => {
+  //       let arr = {};
+  //       arr.value = item.id;
+  //       arr.label = item.modelName;
+  //       temList.value.push(arr);
+  //     });
+  //     modelData.value = res;
+  //   });
+};
 
 // 格式化模版 用于渲染
 const formModel = (modelId) => {
-    let tableList = []
-    modelData.value.forEach(item => {
-        if(item.id == modelId){
-            item.reservationModelDetailList.forEach(list => {
-                list.periodAm = item.periodAm
-                list.periodPm = item.periodPm
-            })
-            return tableList = item.reservationModelDetailList
-        }
-    })
-    amTable.value = tableList.filter(tab => tab.ampm == 'am')
-    pmTable.value = tableList.filter(tab => tab.ampm == 'pm')
-    
-}
+  let tableList = [];
+  modelData.value.forEach((item) => {
+    if (item.id == modelId) {
+      item.reservationModelDetailList.forEach((list) => {
+        list.periodAm = item.periodAm;
+        list.periodPm = item.periodPm;
+      });
+      return (tableList = item.reservationModelDetailList);
+    }
+  });
+  amTable.value = tableList.filter((tab) => tab.ampm == "am");
+  pmTable.value = tableList.filter((tab) => tab.ampm == "pm");
+};
 
-const formRef = ref(null)
+const formRef = ref(null);
 // 新增排班
 const addScheduling = () => {
-    // delete data.value.date
-    data.additionalConfiguration = data.show ? 0 : 1
-    // delete data.value.show
-    formRef.value.validate((valid) => {
-        if(valid){
-            if(!isNaN(new Date(Date.parse(data.value.startTime)))  && new Date(Date.parse(data.value.startTime)) < Date.now()){
-                proxy.$modal.msgError('排班开始时间不能早于或等于今日！')
-                return
-            }
-            scheduling(data.value).then(res => {
-                if(res.code == 200){
-                    proxy.$modal.msgSuccess('添加成功！')
-                    router.back()
-                }else{
-
-                }
-            })
-        
+  // delete data.value.date
+  data.additionalConfiguration = data.show ? 0 : 1;
+  // delete data.value.show
+  formRef.value.validate((valid) => {
+    if (valid) {
+      if (
+        !isNaN(new Date(Date.parse(data.value.startTime))) &&
+        new Date(Date.parse(data.value.startTime)) < Date.now()
+      ) {
+        proxy.$modal.msgError("排班开始时间不能早于或等于今日！");
+        return;
+      }
+      scheduling(data.value).then((res) => {
+        if (res.code == 200) {
+          proxy.$modal.msgSuccess("添加成功！");
+          router.back();
+        } else {
         }
-    })
-}
+      });
+    }
+  });
+};
 
 // 取消
 const cancle = () => {
-    data.value = {
-        counselorId:'',
-        startTime:'',
-        endTime:'',
-        modelId:'',
-        date:'',
-        show:false,
-        additionalConfiguration:0,
-        counselorTitle:'',
-        counselorProfile:''
-    }
-    formRef.value.clearValidate()
-    router.back()
-}
+  data.value = {
+    counselorId: "",
+    startTime: "",
+    endTime: "",
+    modelId: "",
+    date: "",
+    show: false,
+    additionalConfiguration: 0,
+    counselorTitle: "",
+    counselorProfile: "",
+  };
+  formRef.value.clearValidate();
+  router.back();
+};
 </script>
 
 <style lang="scss" scoped>
-.wrapline{
-    display: flex;
-    flex-direction: column;
-    ::v-deep .el-form-item__label{
-        justify-content: flex-start;
-    }
+.app-container {
+  padding: 0;
 }
-.timeBox{
-    width: 100%;
-    display: flex;
+.wrapline {
+  display: flex;
+  flex-direction: column;
+  ::v-deep .el-form-item__label {
     justify-content: flex-start;
-    background-color: #f2f2f2;
-    padding: 10px 5px;
-    
-    ::v-deep .el-form-item__label{
-        width: 35%;
-        justify-content:flex-end;
-    }
+  }
+}
+.timeBox {
+  //   width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  background-color: #f2f2f2;
+  padding: 10px 5px;
 
-    ::v-deep .el-select{
-        min-width: 100%!important;
-    }
+  ::v-deep .el-form-item__label {
+    width: 35%;
+    justify-content: flex-end;
+  }
 
-    ::v-deep .el-select-dropdown{
-        min-width: 50%!important;
+  ::v-deep .el-select {
+    min-width: 100% !important;
+  }
+
+  ::v-deep .el-select-dropdown {
+    min-width: 50% !important;
+  }
+  ::v-deep .el-input {
+    width: 75%;
+  }
+  .left-form {
+    width: 30%;
+    ::v-deep .el-form-item {
+      margin-bottom: 18px;
     }
-    ::v-deep .el-input{ 
-        width: 75%;
-    }
-    .left-form{
-        width: 30%;
-        ::v-deep .el-form-item{
-            margin-bottom: 18px;
-        }
-    }
-    .rightTemplate{
-        width: 60%;
-    }
-    .line{
-        border: 1px solid #d7d7d7;
-        margin-right: 2%;
-    }
+  }
+  .rightTemplate {
+    width: 60%;
+  }
+  .line {
+    border: 1px solid #d7d7d7;
+    margin-right: 2%;
+  }
 }
-.rankSee{
-    display: flex;
-    justify-content: space-between;
-    margin-top: 2vh;
-    .amRank,.pmRank{
-        width: 40vw;
-    }
+.datefooter {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+}
+.rankSee {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2vh;
+  .amRank,
+  .pmRank {
+    width: 40vw;
+  }
 }
 
-::v-deep .el-range-input{
-    width: 39%!important;
+::v-deep .el-range-input {
+  width: 39% !important;
 }
-::v-deep .el-range-separator{
-    flex: 0!important;
+::v-deep .el-range-separator {
+  flex: 0 !important;
 }
-::v-deep .el-range-editor.el-input__wrapper{
-    justify-content: flex-start!important;
+::v-deep .el-range-editor.el-input__wrapper {
+  justify-content: flex-start !important;
 }
 
-
-::v-deep .el-form-item__label{
-    justify-content: flex-start!important;
+::v-deep .el-form-item__label {
+  justify-content: flex-start !important;
 }
-.labelSpan{
-    font-size: 14px;
-    color: #606266;
-    font-weight: 700;
+.labelSpan {
+  font-size: 14px;
+  color: #606266;
+  font-weight: 700;
 }
-::v-deep .el-form-item__content{
-    flex: 0;
-    min-width: 40%!important;
+::v-deep .el-form-item__content {
+  flex: 0;
+  min-width: 40% !important;
 }
-::v-deep .el-input{
-    width: 115%!important;
+::v-deep .el-input {
+  width: 115% !important;
 }
-::v-deep .rangeContent .el-form-item__content{
-    min-width: 14%!important;
+::v-deep .rangeContent .el-form-item__content {
+  min-width: 14% !important;
 }
-::v-deep .btnForm{
-    width:100vw;
-    display:flex;
-    justify-content:center;
-    position: absolute;
-    bottom:5vh;
-    // margin-left: ;
+::v-deep .btnForm {
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  bottom: 5vh;
+  // margin-left: ;
 }
-::v-deep .btnForm .el-form-item__content{
-    display: flex!important;
-    justify-content: center!important;
+::v-deep .btnForm .el-form-item__content {
+  display: flex !important;
+  justify-content: center !important;
 }
-.endBtnDiv{
-    position: absolute;
-    bottom: 5vh;
-    width: 100%;
-    display: flex;
-    justify-content: center;
+.endBtnDiv {
+  // position: absolute;
+  // bottom: 5vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 </style>

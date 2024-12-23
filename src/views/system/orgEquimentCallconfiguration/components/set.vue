@@ -1,8 +1,7 @@
 <template>
   <div class="app-container">
     <div class="top">
-      <div class="span"></div>
-      <div class="title">通话配置</div>
+      <UniversalTitle :Title="'通话配置'"></UniversalTitle>
     </div>
     <div class="flex-box">
       <div
@@ -41,8 +40,7 @@
       </div>
     </div>
     <div class="top">
-      <div class="span"></div>
-      <div class="title">以下为单位绑定的接听老师</div>
+      <UniversalTitle :Title="'以下为单位绑定的接听老师'"></UniversalTitle>
     </div>
     <div style="padding: 20px 0; position: relative">
       <el-table

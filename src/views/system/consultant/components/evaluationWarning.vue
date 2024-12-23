@@ -31,6 +31,12 @@
         stripe
         row-key="userId"
       >
+      <template #empty>
+      <div  class="empty-box">
+        <img  class="noDataImage" src="@/assets/images/noData.png" alt="">
+                <p class='noData'>暂无数据~</p>
+      </div>   
+    </template>
         <el-table-column
           label="序号"
           type="index"
@@ -68,7 +74,7 @@
         />
         <el-table-column prop="taskStatus" label="报告状态">
           <template #default="scope">
-            <div v-if="scope.row.taskStatus !== '2'">未完成</div>
+            <div v-if="scope.row.status !== '1'">未完成</div>
             <div v-else>已完成</div>
           </template>
         </el-table-column>

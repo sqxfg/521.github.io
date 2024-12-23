@@ -1,57 +1,58 @@
 <template>
+	<div class="backView">
+		<backTop backTitle="添加月报"></backTop>
+		<div class="app-container backfroundNone">
+			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form el-form-height"
+				label-width="230px" :rules="rules">
+				<UniversalTitle :Title="'基本信息'"></UniversalTitle>
+				<el-form-item label="月报编号 :" prop="code">
+					<div>
+						{{monthlyNumber}}
+					</div>
+					<el-select placeholder="请选择月报编号" v-model="queryParams.code" filterable
+						style="width: 100px; margin-left: 10px;">
+						<el-option :label="item" :value="item" v-for="(item,index) of 12" :key="index" />
+					</el-select>
+				</el-form-item>
 
-	<div class="app-container">
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="230px" :rules="rules">
-			<UniversalTitle :Title="'基本信息'"></UniversalTitle>
-			<el-form-item label="※月报编号 :" prop="code">
-				<div>
-					{{monthlyNumber}}
-				</div>
-				<el-select placeholder="请选择月报编号" v-model="queryParams.code" filterable
-					style="width: 100px; margin-left: 10px;">
-					<el-option :label="item" :value="item" v-for="(item,index) of 12" :key="index" />
-				</el-select>
-			</el-form-item>
-
-			<UniversalTitle :Title="'月报内容'"></UniversalTitle>
-			<el-form-item prop="followStudent" label="特别关注对象 : ">
-				<div class="_personList">
-					<el-tooltip class="item" effect="dark" :content="warnVisList.toString()" placement="top-start">
-						{{warnVisList.toString()}}
-					</el-tooltip>
-				</div>
-			</el-form-item>
-			<el-form-item prop="studentTrends" label="※本班级学生心理动向 : ">
-				<el-input v-model="queryParams.studentTrends" placeholder="请输入..." class="_textarea" maxlength="200"
-					type="textarea" />
-			</el-form-item>
-			<el-form-item prop="psychologyAdvice" label="您对本班级学生心理健康的建议 : ">
-				<el-input v-model="queryParams.psychologyAdvice" placeholder="请输入..." class="_textarea" maxlength="200"
-					type="textarea" />
-			</el-form-item>
-			<el-form-item prop="perception" label="您的经历及感悟 : ">
-				<el-input v-model="queryParams.perception" placeholder="请输入..." class="_textarea" maxlength="200"
-					type="textarea" />
-			</el-form-item>
-			<el-form-item prop="proposal" label="其他问题及建议 : ">
-				<el-input v-model="queryParams.proposal" placeholder="请输入..." class="_textarea" maxlength="200"
-					type="textarea" />
-			</el-form-item>
-			<el-form-item prop="evaluation" label="※您对自己的工作评价 : ">
-				<el-input v-model="queryParams.evaluation" placeholder="请输入..." class="_textarea" maxlength="200"
-					type="textarea" />
-			</el-form-item>
-		</el-form>
-		<div class="_btns">
-
-			<el-button type="primary" @click="cancel('queryForm')" class=" cancel">取消</el-button>
-			<el-button type="primary" @click="submitForm('queryForm')">保存</el-button>
+				<UniversalTitle :Title="'月报内容'"></UniversalTitle>
+				<el-form-item prop="followStudent" label="特别关注对象 : ">
+					<div class="_personList">
+						<el-tooltip class="item" effect="dark" :content="warnVisList.toString()" placement="top-start">
+							{{warnVisList.toString()}}
+						</el-tooltip>
+					</div>
+				</el-form-item>
+				<el-form-item prop="studentTrends" label="本班级学生心理动向 : ">
+					<el-input v-model="queryParams.studentTrends" placeholder="请输入..." class="_textarea" maxlength="200"
+						type="textarea" />
+				</el-form-item>
+				<el-form-item prop="psychologyAdvice" label="您对本班级学生心理健康的建议 : ">
+					<el-input v-model="queryParams.psychologyAdvice" placeholder="请输入..." class="_textarea"
+						maxlength="200" type="textarea" />
+				</el-form-item>
+				<el-form-item prop="perception" label="您的经历及感悟 : ">
+					<el-input v-model="queryParams.perception" placeholder="请输入..." class="_textarea" maxlength="200"
+						type="textarea" />
+				</el-form-item>
+				<el-form-item prop="proposal" label="其他问题及建议 : ">
+					<el-input v-model="queryParams.proposal" placeholder="请输入..." class="_textarea" maxlength="200"
+						type="textarea" />
+				</el-form-item>
+				<el-form-item prop="evaluation" label="您对自己的工作评价 : ">
+					<el-input v-model="queryParams.evaluation" placeholder="请输入..." class="_textarea" maxlength="200"
+						type="textarea" />
+				</el-form-item>
+			</el-form>
+			<div class="btnBox">
+				<el-button @click="cancel('queryForm')">取消</el-button>
+				<el-button type="primary" @click="submitForm('queryForm')" class="margin_f_20">保存</el-button>
+			</div>
 		</div>
 	</div>
 </template>
 
 <script>
-	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle"
 	import {
 		validateInputRegular,
 		validateSelectRegular,
@@ -121,9 +122,7 @@
 			}
 		},
 		props: ["showAdd"],
-		components: {
-			UniversalTitle,
-		},
+		
 		methods: {
 			changeStr(e) {
 				let id = e.slice(-1).join(",")
@@ -134,7 +133,7 @@
 				let visData = {
 					strId: strId,
 					pageNum: 1,
-					pageSize: 300,
+					pageSize: 100000,
 					orgId: getStorage("orgId"),
 					userId: getStorage("userId"),
 					roleId: getStorage("roleId")

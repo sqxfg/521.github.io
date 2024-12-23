@@ -192,14 +192,14 @@ textStyle: {
         .leftT{
             font-family: Alibaba PuHuiTi 2.0;
 font-weight: normal;
-font-size: 0.5vw;
+font-size: 12px;
 color:#AEC3DC;
 margin-top: 0.7vh;
         }
         .cenT{
             font-family: YouSheBiaoTiHei;
 font-weight: 400;
-font-size: 0.8vw;
+font-size:16px;
 color: #0EFFFF;
 margin-top: 0.1vh;
 opacity: 0.8;

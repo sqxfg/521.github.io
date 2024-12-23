@@ -1,10 +1,11 @@
 <template>
-	<div>
-		<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="设置" direction="rtl" size="91vw"
-			@closed="beforeClose" class="_bodyContent" @open="beforeOpen">
-			<div v-if="setType==0">
-				<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
-					label-width="68px">
+	<div class="backView">
+		<backTop :backTitle="backTitle"></backTop>
+		<div class="app-container backfroundNone" style="position: relative;">
+
+			<!-- 人员类型 -->
+			<div v-if="setTypeView=='0'">
+				<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 					<el-form-item prop="typeName">
 						<el-input v-model="queryParams.typeName" placeholder="请输入人员类型" class="_input" />
 					</el-form-item>
@@ -13,15 +14,20 @@
 						<el-button icon="refresh" @click="reset">重置</el-button>
 					</el-form-item>
 				</el-form>
-				<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+				<el-row :gutter="10" class="mb8">
 					<el-col :span="1.5">
 						<el-button class="_btn" plain type="primary" @click="addType('0')">添加类型</el-button>
 					</el-col>
-					<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 				</el-row>
 				<div>
 					<el-table :data="typeNameList" v-loading="loading" style="width: 100%; margin-bottom: 20px"
 						row-key="orgId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+						<template #empty>
+							<div class="empty-box">
+								<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+								<p class='noData'>暂无数据~</p>
+							</div>
+						</template>
 						<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 							width="80" />
 						<el-table-column prop="typeName" label="人员类型" show-overflow-tooltip />
@@ -29,7 +35,8 @@
 
 						<el-table-column label="操作" width="250">
 							<template #default="scope">
-								<el-button v-if="scope.row.increaseType=='1'" size="small" type="primary" link @click="addType('1',scope.row)">
+								<el-button v-if="scope.row.increaseType=='1'" size="small" type="primary" link
+									@click="addType('1',scope.row)">
 									编辑
 								</el-button>
 								<el-button size="small" v-if="scope.row.increaseType=='1'" type="primary" link
@@ -38,14 +45,13 @@
 							</template>
 						</el-table-column>
 					</el-table>
-					
+
 				</div>
 				<pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
 					v-model:limit="queryParams.pageSize" @pagination="getList" />
 			</div>
 			<div v-else>
-				<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
-					label-width="68px">
+				<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 					<el-form-item prop="temName">
 						<el-input v-model="queryParams.temName" placeholder="请输入模板名称" class="_input" />
 					</el-form-item>
@@ -54,15 +60,20 @@
 						<el-button icon="refresh" @click="reset">重置</el-button>
 					</el-form-item>
 				</el-form>
-				<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+				<el-row :gutter="10" class="mb8">
 					<el-col :span="1.5">
 						<el-button class="_btn" plain type="primary" @click="operateTem('0')">添加模板</el-button>
 					</el-col>
-					<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 				</el-row>
 				<div>
 					<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px"
 						row-key="temId" border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+						<template #empty>
+							<div class="empty-box">
+								<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+								<p class='noData'>暂无数据~</p>
+							</div>
+						</template>
 						<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 							width="80" />
 						<el-table-column prop="temName" label="模板名称" show-overflow-tooltip />
@@ -82,31 +93,33 @@
 						v-model:limit="queryParams.pageSize" @pagination="getList" />
 				</div>
 			</div>
-		</el-drawer>
+			<addType :rightDrawer="rightDrawer" :type="setType" :row="row"></addType>
+			<addTem :showTem="showTem" :type="temType" :row="row"></addTem>
+		</div>
 	</div>
-	<addType :rightDrawer="rightDrawer" :type="type" :row="row"></addType>
-	<addTem :showTem="showTem" :type="temType" :row="row"></addTem>
 </template>
 
 <script>
 	import addType from "./addType"
 	import addTem from "./addTem"
 	import {
-		getData,
+		getData
 	} from "@/api/dictionaryTable";
 	import {
+		getStorage
+	} from "@/utils/auth";
+	import {
 		getTemplateList,
-		deleteTemplate 
+		deleteTemplate
 	} from "@/api/system/orgTesttask";
 	import {
 		getPersonneTypeList,
 		delectPersonneType
 	} from "@/api/system/orgVisitor";
+
 	export default {
 		data() {
 			return {
-				isShow: false,
-				showSearch: true,
 				queryParams: {
 					pageNum: 1,
 					pageSize: 10,
@@ -117,33 +130,33 @@
 				tableData: [],
 				total: 0,
 				loading: true,
-				rightDrawer: false,
 				showTem: false,
-				type: "",
+				setTypeView: "",
+				setType: "",
 				temType: "",
 				typeNameList: [],
+				rightDrawer: false,
 				row: "",
-				
+				backTitle: ""
 			};
 		},
 		components: {
 			addType,
 			addTem
 		},
-		props: ["showSetUp", "setType"],
+
 		methods: {
-			beforeOpen() {
-				this.getList()
-			},
+
 			addType(type, row) {
+				
 				this.rightDrawer = true
-				this.type = type
+				this.setType = type
 				this.row = row
 			},
 			delectType(typeId) {
-				let data={
-					typeId:typeId,
-					orgId:localStorage.getItem("orgId")
+				let data = {
+					typeId: typeId,
+					orgId: getStorage("orgId")
 				}
 				delectPersonneType(data).then(res => {
 					if (res.code == "200") {
@@ -196,19 +209,20 @@
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
 			getList() {
-				this.queryParams.orgId = localStorage.getItem("orgId")
+				this.queryParams.orgId = getStorage("orgId")
 				this.loading = true
-				if (this.setType == '0') {
+				if (this.setTypeView == '0') {
 					this.queryParams.typeKey = "org_members";
 					getPersonneTypeList(this.queryParams).then(res => {
 						this.typeNameList = res.rows
+						this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
 						this.total = res.total
 						setTimeout(() => {
 							this.loading = false
 						}, 800)
 					})
 				} else {
-					this.queryParams.persionType="0"
+					this.queryParams.persionType = "0"
 					getTemplateList(this.queryParams).then(res => {
 						this.tableData = res.rows
 						this.total = res.total
@@ -221,20 +235,19 @@
 				}
 			},
 		},
-		mounted() {},
-		watch: {
-			showSetUp(val) {
-				this.isShow = val
-			},
-
+		mounted() {
+			this.setTypeView = this.$route.query.setType
+			if (this.setTypeView == '0') {
+				this.backTitle = "人员类型设置"
+			} else {
+				this.backTitle = "基本信息模板设置"
+			}
+			this.getList()
 		},
+
 	};
 </script>
-<style>
 
-
-
-</style>
 <style scoped>
 	.closeBtn {
 		width: 15px;
@@ -263,23 +276,11 @@
 		margin-top: 10px;
 	}
 
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
+
 
 	.btn_position {
 		position: absolute;
 		right: 4%;
 		margin-top: 10px;
-	}
-
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 10px;
-		align-items: center;
-	}
-
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
 	}
 </style>

@@ -9,20 +9,8 @@
       :modal-append-to-body="false"
       :append-to-body="false"
       :visible.sync="visible"
-      size="900"
+      size="1050"
     >
-      <div class="manipulate" v-if="orgNature !== '5'">
-        <div class="manipulate-lf">快捷操作</div>
-        <div class="manipulate-rg">
-          <div
-            v-for="(p, index) of moduleList"
-            @click="toRouter(index)"
-            class="manipulate-module"
-          >
-            {{ p.title }}
-          </div>
-        </div>
-      </div>
       <div class="topSearch">
         <div class="topSearch_left" @click="goIndex">首页</div>
         <div class="topSearch_right" v-if="orgNature !== '5'">
@@ -36,22 +24,37 @@
           </el-input>
         </div>
       </div>
+      <div class="manipulate" v-if="orgNature !== '5'">
+        <div class="manipulate-lf"></div>
+        <div class="manipulate-rg">
+          <div
+            v-for="(p, index) of moduleList"
+            @click="toRouter(index)"
+            class="manipulate-module"
+            :id="p.title"
+          >
+            {{ p.title }}
+          </div>
+        </div>
+      </div>
+      <div class="area-title">基础功能区</div>
       <div
         :class="{ 'has-logo': showLogo }"
         style="background-color: #fff"
         class="leader-menu"
+        v-if="basicsRouters.length > 0"
       >
         <el-scrollbar :class="sideTheme.class" wrap-class="scrollbar-wrapper">
           <div class="leader-menu-box">
             <template
-              v-for="(route, index) in sidebarRouters"
+              v-for="(route, index) in basicsRouters"
               :key="route.path + index"
             >
               <template v-if="!route.hidden">
                 <div class="leader-list">
                   <div class="leader-list-lf">
                     <!-- 登陆单位没有附属单位菜单权限的判断 -->
-                    <app-link
+                    <!-- <app-link
                       @click="firstFun(route)"
                       :to="
                         route.name == 'OrgAuthority' && route.children[0].hidden
@@ -59,8 +62,15 @@
                           : route.path + route.redirect
                       "
                     >
-                      <div v-if="route.meta">{{ route.meta.title }}</div>
-                    </app-link>
+                      <div v-if="route.meta" :id="[route.meta.title]">
+                        {{ route.meta.title }}
+                      </div>
+                    </app-link> -->
+                    <div style="cursor: pointer" @click="firstFun(route, '1')">
+                      <div v-if="route.meta" :id="[route.meta.title]">
+                        {{ route.meta.title }}
+                      </div>
+                    </div>
                   </div>
 
                   <div class="leader-list-rt">
@@ -69,7 +79,7 @@
                         <template v-if="route.alwaysShow">
                           <app-link
                             v-if="child.meta && child.pathTo"
-                            @click="firstFun(route)"
+                            @click="firstnextFun(route, '1', child)"
                             :to="child.pathTo"
                           >
                             <!-- <a :href="child.pathTo" v-if="child.meta && child.pathTo" @click="firstFun(route)" target="_top"> -->
@@ -89,6 +99,82 @@
           </div>
         </el-scrollbar>
       </div>
+      <div v-else class="logo-zanwu">
+        <img class="logoimg" src="@/assets/logo/11.png" alt="" />
+        <div>暂无数据~</div>
+      </div>
+      <div class="area-title">可拓展功能区</div>
+      <div
+        :class="{ 'has-logo': showLogo }"
+        style="background-color: #fff"
+        class="leader-menu"
+        v-if="extendRouters.length > 0"
+      >
+        <el-scrollbar :class="sideTheme.class" wrap-class="scrollbar-wrapper">
+          <div class="leader-menu-box">
+            <template
+              v-for="(route, index) in extendRouters"
+              :key="route.path + index"
+            >
+              <template v-if="!route.hidden">
+                <div class="leader-list">
+                  <div class="leader-list-lf">
+                    <!-- 登陆单位没有附属单位菜单权限的判断 -->
+                    <!-- <app-link
+                      @click="firstFun(route)"
+                      :to="
+                        route.name == 'OrgAuthority' && route.children[0].hidden
+                          ? route.children[1].pathTo
+                          : route.path + route.redirect
+                      "
+                    >
+                      <div v-if="route.meta" :id="[route.meta.title]">
+                        {{ route.meta.title }}
+                      </div>
+                    </app-link> -->
+                    <div style="cursor: pointer" @click="firstFun(route, '2')">
+                      <div v-if="route.meta" :id="[route.meta.title]">
+                        {{ route.meta.title }}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="leader-list-rt">
+                    <template v-for="(child, i) in route.children" :key="i">
+                      <div class="leader-item-div" v-if="!child.hidden">
+                        <template v-if="route.alwaysShow">
+                          <!-- <app-link
+                            v-if="child.meta && child.pathTo"
+                            @click="firstnextFun(route)"
+                            :to="child.pathTo"
+                          >
+                            <div class="class111">
+                              <p>{{ child.meta.title }}</p>
+                            </div>
+                          </app-link> -->
+                          <div
+                            style="cursor: pointer"
+                            v-if="child.meta && child.pathTo"
+                            @click="firstnextFun(child, '2')"
+                          >
+                            <div>
+                              {{ child.meta.title }}
+                            </div>
+                          </div>
+                        </template>
+                      </div>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </template>
+          </div>
+        </el-scrollbar>
+      </div>
+      <div v-else class="logo-zanwu">
+        <img class="logoimg" src="@/assets/logo/11.png" alt="" />
+        <div>暂无数据~</div>
+      </div>
     </el-drawer>
   </div>
 </template>
@@ -103,6 +189,7 @@ import useAppStore from "@/store/modules/app";
 import useSettingsStore from "@/store/modules/settings";
 import usePermissionStore from "@/store/modules/permission";
 import { getRoutersParam } from "@/api/menu";
+
 import {
   setStorage,
   getStorage,
@@ -124,12 +211,23 @@ const route = useRoute();
 const appStore = useAppStore();
 const settingsStore = useSettingsStore();
 const permissionStore = usePermissionStore();
+//基础功能区
+const basicsRouters = ref([]);
+// 可拓展功能区
+const extendRouters = ref([]);
 // const sidebarRouters = computed(() => permissionStore.sidebarRouters);
 // 可在前端筛选
 const oldSidebarRouters = computed(() => permissionStore.sidebarRouters);
 const sidebarRouters = ref("");
 sidebarRouters.value = oldSidebarRouters.value;
-
+sidebarRouters.value.forEach((item) => {
+  if (item.type == "1") {
+    basicsRouters.value.push(item);
+  } else if (item.type == "2") {
+    extendRouters.value.push(item);
+  }
+});
+console.log(extendRouters.value, basicsRouters.value);
 const showLogo = computed(() => settingsStore.sidebarLogo);
 const sidebarSo = computed(() => appStore.sidebar);
 const emit = defineEmits();
@@ -200,9 +298,19 @@ const isCollapse = computed(() => !appStore.sidebar.opened);
 const moduleValue = ref("");
 function inputModule(e) {
   console.log("e", e);
-  sidebarRouters.value = oldSidebarRouters.value.filter(
-    (item) => item.meta && item.meta.title.indexOf(e) > -1
-  );
+  basicsRouters.value = [];
+  extendRouters.value = [];
+  oldSidebarRouters.value.forEach((item) => {
+    if (item.type == "1") {
+      if (item.meta && item.meta.title.indexOf(e) > -1) {
+        basicsRouters.value.push(item);
+      }
+    } else if (item.type == "2") {
+      if (item.meta && item.meta.title.indexOf(e) > -1) {
+        extendRouters.value.push(item);
+      }
+    }
+  });
 }
 const activeMenu = computed(() => {
   const { meta, path } = route;
@@ -217,6 +325,7 @@ const onlyOneChild = ref({});
 function goIndex() {
   proxy.$router.push({
     path: "/index",
+    query: { displayflag: 1 },
   });
   handleClose();
 }
@@ -344,30 +453,69 @@ function handleSelect(key, keyPath) {
   //menuArr=keyPath
 }
 const roleData = ref({});
+function firstnextFun(e, index, child) {
+  if (index == 1) {
+    roleData.value = {
+      orgId: getStorage("orgId"),
+      roleId: getStorage("roleId"),
+      menuId: e.menuId,
+    };
+    if (e.menuId == getStorage("menuId")) {
+      if (appStore.sidebar.opened) {
+        appStore.sidebar.opened = !appStore.sidebar.opened;
+      }
+      return false;
+    }
+    if (e.name == "homePage") {
+      roleData.value.menuId = "SY";
+      removeStorage("menuId");
+    }
+    console.log("??zouma 2");
+    usePermissionStore().getRoutersParamFun(roleData.value);
+    emit("firstFunClick", roleData.value);
 
-function firstFun(e) {
-  roleData.value = {
-    orgId: getStorage("orgId"),
-    roleId: getStorage("roleId"),
-    menuId: e.menuId,
-  };
-  // e1b4f171ec8648ad827a23777d36d094
-  if (e.menuId == getStorage("menuId")) {
     if (appStore.sidebar.opened) {
       appStore.sidebar.opened = !appStore.sidebar.opened;
     }
-    return false;
+  } else {
+    let name = e.meta.title;
+    proxy.$modal.msgWarning("您当前企业还未购买 " + name + "设备");
   }
-  if (e.name == "homePage") {
-    roleData.value.menuId = "SY";
-    removeStorage("menuId");
-  }
-  console.log("??zouma 2");
-  usePermissionStore().getRoutersParamFun(roleData.value);
-  emit("firstFunClick", roleData.value);
+}
+function firstFun(e, index) {
+  if (getStorage("guiding") || index == 2) {
+  } else {
+    if (e.name == "OrgAuthority" && e.children[0].hidden) {
+      proxy.$router.push({
+        path: e.children[1].pathTo,
+      });
+    } else {
+      proxy.$router.push({
+        path: e.path + e.redirect,
+      });
+    }
+    roleData.value = {
+      orgId: getStorage("orgId"),
+      roleId: getStorage("roleId"),
+      menuId: e.menuId,
+    };
+    if (e.menuId == getStorage("menuId")) {
+      if (appStore.sidebar.opened) {
+        appStore.sidebar.opened = !appStore.sidebar.opened;
+      }
+      return false;
+    }
+    if (e.name == "homePage") {
+      roleData.value.menuId = "SY";
+      removeStorage("menuId");
+    }
+    console.log("??zouma 2");
+    usePermissionStore().getRoutersParamFun(roleData.value);
+    emit("firstFunClick", roleData.value);
 
-  if (appStore.sidebar.opened) {
-    appStore.sidebar.opened = !appStore.sidebar.opened;
+    if (appStore.sidebar.opened) {
+      appStore.sidebar.opened = !appStore.sidebar.opened;
+    }
   }
 }
 
@@ -391,11 +539,11 @@ function handleClose() {
 <style lang="scss">
 .el-drawer__body {
   padding-top: 0 !important;
+  //   overflow-y: hidden !important;
 }
 
 .topSearch {
   display: flex;
-  margin-top: 30px;
   align-items: center;
 
   .topSearch_left {
@@ -403,13 +551,15 @@ function handleClose() {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #d8eaff;
+    background-color: #3794fe;
     padding: 10px 0;
+    color: #fff;
+    border-radius: 5px;
     cursor: pointer;
   }
 
   .topSearch_right {
-    width: 725px;
+    width: calc(100% - 130px);
     height: 42px;
     margin-left: 10px;
   }
@@ -417,7 +567,7 @@ function handleClose() {
 
 .manipulate {
   display: flex;
-
+  margin-top: 10px;
   .manipulate-lf {
     width: 120px;
     text-align: center;
@@ -426,14 +576,15 @@ function handleClose() {
   }
 
   .manipulate-rg {
-    width: 700px;
+    width: calc(100% - 130px);
+    padding: 0 20px;
     display: flex;
     margin-left: 10px;
     justify-content: space-between;
 
     .manipulate-module {
-      background: rgba(55, 148, 254, 0.6);
-      color: #fff;
+      //   background: rgba(55, 148, 254, 0.6);
+      color: #3794fe;
       padding: 8px 14px;
       width: 100px;
       text-align: center;
@@ -441,6 +592,16 @@ function handleClose() {
       cursor: pointer;
     }
   }
+}
+.area-title {
+  width: 100%;
+  height: 45px;
+  margin-top: 15px;
+  line-height: 45px;
+  padding: 0 20px;
+  color: #333;
+  font-weight: 500;
+  background-color: #f3f3f3;
 }
 
 .leader-menu-box {
@@ -471,11 +632,12 @@ function handleClose() {
       flex-wrap: wrap;
       justify-content: flex-start;
       align-items: center;
-      padding: 8px 0;
+      padding: 0 8px;
       background-color: #ecf4ff;
       margin-left: 10px;
 
       .leader-item-div {
+        box-sizing: border-box;
         padding: 5px;
         display: flex;
         align-items: center;
@@ -484,9 +646,36 @@ function handleClose() {
       }
 
       .leader-item-div:hover {
-        color: #666;
+        color: #3794fe;
       }
+      //   .leader-item-div:hover::after {
+      //     content: "";
+      //     cursor: pointer;
+      //     position: absolute;
+      //     width: 6px;
+      //     height: 6px;
+      //     border-color: #3794fe;
+      //     border-style: solid;
+      //     border-width: 1px 1px 0 0;
+      //     right: 0;
+      //     bottom: 0;
+      //     z-index: 999;
+      //     position: relative;
+      //     transform: rotate(45deg);
+      //   }
     }
+  }
+}
+.logo-zanwu {
+  width: 100%;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  .logoimg {
+    width: 200px;
+    height: 180px;
   }
 }
 </style>

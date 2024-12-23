@@ -76,9 +76,14 @@ const useUserStore = defineStore(
                     setStorage("orgNature", user.org.orgNature)
                     // 是否开启游客测评功能 0开启 1关闭
                     setStorage("touristTask", user.org.touristTask)
+					// 查询当前机构层级0最顶级
+                    setStorage("level", user.org.level)
+					
                     setStorage("stage", stage)
                     // 功能权限
                     setStorage("userObj", JSON.stringify(user.org))
+					// 首页弹出 单位信息是否完善 1为完善0未完善
+					setStorage("perfectInfoFlag", user.org.perfectInfoFlag)
                     setStorage("userName", user.userName)
                     setStorage("strId", user.strIds)
                     this.userDetail = user
@@ -131,6 +136,22 @@ const useUserStore = defineStore(
                     localStorage.removeItem("roleIds")
                     removeStorage('specification')
                     removeStorage('subordinateLimitation')
+					// 人员导入所存储的数据
+					/****************/
+					removeStorage("visImportData")
+					removeStorage("visMsg")
+					removeStorage("visActive")
+					// ****清除报告详情标识
+					removeStorage("showReportIcon")
+					removeStorage("showListIcon")
+					removeStorage("showOriginalIcon")
+					removeStorage("showOptionIcon")
+					
+					// ****
+					
+					
+					
+					/****************/
                     removeToken()
                     removeTenantName()
                     resolve()

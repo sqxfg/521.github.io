@@ -1,8 +1,26 @@
 import request from '@/utils/request'
+// 附件上传
+export function getFileList(data) {
+	return request({
+		url: '/system/file/list',
+		method: 'get',
+		params: data
+	})
+}
+export function addFile(data) {
+	return request({
+		url: '/system/file',
+		method: 'post',
+		data: data
+	})
+}
+export function delFile(data) {
+	return request({
+		url: '/system/file/'+data,
+		method: 'delete',
+	})
+}
 //人员档案折线图
-
-
-
 
 
 export function getTrackingList(data) {

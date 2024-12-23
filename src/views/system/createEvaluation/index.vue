@@ -1,88 +1,103 @@
 <template>
-	<div class="app-container">
-		<el-form label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules"
-			style="margin-top: 50px;">
-			<el-form-item prop=" taskType" label="测评类型 : ">
-				<el-radio-group v-model="formVal.taskType" @input="checkEvaluation">
-					<el-radio label="1">团体测评</el-radio>
-					<el-radio label="0" :disabled="taskGroup2">个体测评</el-radio>
-				</el-radio-group>
-			</el-form-item>
-			<el-form-item prop="taskGroup" label="测评群体 : ">
-				<el-radio-group v-model="formVal.taskGroup" @change="changeTaskGroup">
-					<el-radio :label="item.dictValue" v-for="item of groupList">{{item.dictLabel}}</el-radio>
-				</el-radio-group>
-			</el-form-item>
-			<el-form-item prop="taskName" label="※测评名称 : "
-				v-if="formVal. taskType==1||(formVal.taskType==0&&formVal.taskGroup!=0)">
-				<el-input class="_inputWidth" v-model="formVal.taskName" placeholder="请输入测评名称" maxlength="50" />
-			</el-form-item>
-			<el-form-item prop="contractPeriod" label="※测评时间 : ">
-				<div style="width: 250px;">
-					<el-date-picker v-model="formVal.contractPeriod" :disabled-date="disabledDate" type="datetimerange"
-						range-separator="~" start-placeholder="开始时间" end-placeholder="结束时间"
-						value-format="YYYY-MM-DD HH:mm:ss"  :default-time="defaultTime"/>
-				</div>
-			</el-form-item>
-			<el-form-item prop="supplement " label="补充信息 : ">
+	<div class="backView">
+		<backTop backTitle="创建测评"></backTop>
+		<div class="app-container backfroundNone">
+			<el-form label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules"
+				style="margin-top: 50px;">
+				<el-form-item prop=" taskType" label="测评类型 : ">
+					<el-radio-group v-model="formVal.taskType" @input="checkEvaluation">
+						<el-radio-button label="1">团体测评</el-radio-button>
+						<el-radio-button label="0" :disabled="taskGroup2">个体测评</el-radio-button>
+					</el-radio-group>
+				</el-form-item>
+				<el-form-item prop="taskGroup" label="测评群体 : ">
+					<el-radio-group v-model="formVal.taskGroup" @change="changeTaskGroup">
+						<el-radio-button :label="item.dictValue"
+							v-for="item of groupList">{{item.dictLabel}}</el-radio-button>
+					</el-radio-group>
+				</el-form-item>
+				<el-form-item prop="taskName" label="测评名称 : "
+					v-if="formVal. taskType==1||(formVal.taskType==0&&formVal.taskGroup!=0)">
+					<el-input class="_inputWidth" v-model="formVal.taskName" placeholder="请输入测评名称" maxlength="50" />
+				</el-form-item>
+				<el-form-item prop="contractPeriod" label="测评时间 : ">
+					<div style="width: 250px;">
+						<el-date-picker v-model="formVal.contractPeriod" :disabled-date="disabledDate"
+							type="datetimerange" range-separator="~" start-placeholder="开始时间" end-placeholder="结束时间"
+							value-format="YYYY-MM-DD HH:mm:ss" :default-time="defaultTime" />
+					</div>
+				</el-form-item>
+				<el-form-item label="补充信息 : " required>
 
-				<el-radio-group v-model="formVal.templateType" @input="checkTemplate">
-					<el-radio label="0" style="margin-left: 10px;">简易信息模板</el-radio>
-					<el-radio label="1">自定义信息模板</el-radio>
-				</el-radio-group>
-			</el-form-item>
+					<el-radio-group v-model="formVal.templateType">
+						<el-radio-button label="0" 
+							@click="checkTemplate('0')">简易信息模板</el-radio-button>
+						<el-radio-button label="1" @click="checkTemplate('1')">自定义信息模板</el-radio-button>
+					</el-radio-group>
+				</el-form-item>
 
-			<el-form-item label="选择量表 : ">
-				<el-tag v-for="tag in tableCheckedVal" :key="tag.name" closable @close="delectScale(tag)">
-					{{tag.name}}
-				</el-tag>
-				<el-button type="primary" link @click="checkScale" v-if="tableCheckedVal.length!=3">请选择量表
-				</el-button>
+				<el-form-item label="选择量表 : " required>
+					<el-tag v-for="tag in tableCheckedVal" :key="tag.name" closable @close="delectScale(tag)">
+						{{tag.name}}
+					</el-tag>
+					<el-button type="primary" link @click="checkScale" v-if="tableCheckedVal.length!=3">自主选择量表
+					</el-button>
 
-				<el-button type="primary" link @click="lookScale">查看推荐量表</el-button>
-			</el-form-item>
+					<el-button type="primary" link @click="lookScale">系统推荐量表组合</el-button>
+				</el-form-item>
 
-			<el-form-item label="是否开启量表介绍 : ">
-				<el-switch v-model="formVal.isOpen"
-					style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
-			</el-form-item>
-			<el-form-item prop="contactName" label="※负责人 : ">
-				<el-select placeholder="请选择负责人" v-model="formVal.contactName">
-					<el-option :label="item.nickName" :value="item.nickName" v-for="(item,index) of contactNameList"
-						:key="index" />
-				</el-select>
-			</el-form-item>
-			<el-form-item prop="OrgIds" label="※选择下属单位 : " v-if="formVal.taskGroup=='1'">
+				<el-form-item label="量表介绍 : " required>
+					<el-radio-group v-model="formVal.scaleIntroduce">
+						<el-radio-button label="0" >开启</el-radio-button>
+						<el-radio-button label="1">关闭</el-radio-button>
+					</el-radio-group>
 
-				<el-cascader :options="orgTree"
-					:props="{  multiple: true, emitPath:false, value:'orgId',label:'orgName'}"
-					clearable placeholder="请选择下属单位" v-model="formVal.OrgIds" ref="cascader"></el-cascader>
-			</el-form-item>
-			<el-form-item prop="VisType" label="※关联人员类型 : " v-if="formVal.taskGroup!='2' && formVal.taskType=='1' ">
-				<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable>
-					<el-option :label="item.typeName" :value="item.typeValue" v-for="(item,index) of typeNameList"
-						:key="index" />
-				</el-select>
-			</el-form-item>
-			<el-form-item prop="educational" label="测评对象 : " v-if="formVal.taskGroup=='0'">
-				<el-button type="primary" link @click="checkPerson">请选择测评对象</el-button>
-				<div class="_personList" v-if="checkboxListPersonStr.length>0">
-					<el-tooltip class="item" effect="dark" :content="checkboxListPersonStr.toString()"
-						placement="top-start">
-						{{checkboxListPersonStr.toString()}}&nbsp;
-					</el-tooltip>
-				</div>
+				</el-form-item>
+				<el-form-item label="测评报告 : " required>
+					<el-radio-group v-model="formVal.reportDisplay">
+						<el-radio-button label="0" >显示</el-radio-button>
+						<el-radio-button label="1">不显示</el-radio-button>
+					</el-radio-group>
+				
+				</el-form-item>
+				<el-form-item prop="contactName" label="负责人 : ">
+					<el-select placeholder="请选择负责人" v-model="formVal.contactName">
+						<el-option :label="item.nickName" :value="item.nickName" v-for="(item,index) of contactNameList"
+							:key="index" />
+					</el-select>
+				</el-form-item>
+				<el-form-item prop="OrgIds" label="选择下属单位 : " v-if="formVal.taskGroup=='1'">
 
-			</el-form-item>
+					<el-cascader :options="orgTree"
+						:props="{  multiple: true, emitPath:false, value:'orgId',label:'orgName'}" clearable
+						placeholder="请选择下属单位" v-model="formVal.OrgIds" ref="cascader"></el-cascader>
+				</el-form-item>
+				<el-form-item prop="VisType" label="关联人员类型 : " v-if="formVal.taskGroup!='2' && formVal.taskType=='1' ">
+					<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable>
+						<el-option :label="item.typeName" :value="item.typeValue" v-for="(item,index) of typeNameList"
+							:key="index" />
+					</el-select>
+				</el-form-item>
+				<el-form-item label="测评对象 : " required v-if="formVal.taskGroup=='0'">
+					<el-button type="primary" link @click="checkPerson">请选择测评对象</el-button>
+					<div class="_personList" v-if="checkboxListPersonStr.length>0">
+						<el-tooltip class="item" effect="dark" :content="checkboxListPersonStr.toString()"
+							placement="top-start">
+							{{checkboxListPersonStr.toString()}}&nbsp;
+						</el-tooltip>
+					</div>
 
-		</el-form>
-		<div class="_btns">
-			<el-button type="primary" @click="cancel()" class=" cancel">取消</el-button>
-			<el-button type="primary" @click="submitForm('formVal')" class="">保存</el-button>
+				</el-form-item>
+
+			</el-form>
+			<div class="btnBox">
+				<el-button @click="cancel('queryForm')">取消</el-button>
+				<el-button type="primary" @click="submitForm('formVal')" class="margin_f_20">保存</el-button>
+			</div>
+			<checkVisitor :checkVisitor="checkVisitor" ref="checkVisitor" :taskType="formVal.taskType"
+				:strIds="formVal.strIds" :visitorIds="formVal.visitorIds"></checkVisitor>
+			<customTemplate :showTemplate="showTemplate" :templateType="formVal.templateType"></customTemplate>
 		</div>
-		<checkVisitor :checkVisitor="checkVisitor" ref="checkVisitor" :taskType="formVal.taskType"
-			:strIds="formVal.strIds" :visitorIds="formVal.visitorIds"></checkVisitor>
-		<customTemplate :showTemplate="showTemplate" :templateType="formVal.templateType"></customTemplate>
 	</div>
 </template>
 
@@ -122,7 +137,6 @@
 					pageNum: 1,
 					pageSize: 1000,
 					taskType: "0",
-					isOpen: false,
 					taskName: "",
 					taskGroup: "0",
 					VisType: [],
@@ -140,8 +154,9 @@
 					OrgIds: "",
 					templateType: "", //模板类型 简单 /自定义
 					supplement: 0, //是否开启模板
-
+					scaleIntroduce:"1",
 					persionType: '1', //区分是测评完善信息还是档案完善
+					reportDisplay:"0"
 				},
 				groupList: [],
 				contactNameList: [], //负责人列表
@@ -152,7 +167,7 @@
 				checkVisitor: false,
 				taskGroup2: false,
 				typeNameList: "",
-				defaultTime:[new Date(0,0,0,0,0,0), new Date(0,0,0,23,59,59)],
+				defaultTime: [new Date(0, 0, 0, 0, 0, 0), new Date(0, 0, 0, 23, 59, 59)],
 				rules: {
 					contractPeriod: [{
 						required: true,
@@ -226,19 +241,15 @@
 			},
 
 			checkTemplate(e) {
-				let index = e.target._value
+				let index = e
 				this.showTemplate = true
 				this.formVal.templateType = index
 			},
 			checkEvaluation(e) {
 				let arr = []
-				this.groupList.forEach(item => {
-					if (item.dictValue == '0') {
-						arr.push(item)
-					}
-				})
+
 				if (e.target._value == 0) {
-					this.groupList = arr
+					this.groupList = this.groupList.filter(item => item.dictValue != 1)
 				} else {
 					this.getTask_group()
 				}
@@ -291,11 +302,11 @@
 						if (this.formVal.VisType.length > 0) {
 							this.formVal.visType = this.formVal.VisType.join(",")
 						}
-						let OrgIds=[]
+						let OrgIds = []
 						if (this.formVal.OrgIds) {
 							if (this.formVal.OrgIds.length > 0) {
-								let arr=this.$refs['cascader'].getCheckedNodes()
-								arr.forEach(ITEM=>{
+								let arr = this.$refs['cascader'].getCheckedNodes()
+								arr.forEach(ITEM => {
 									OrgIds.push(ITEM.value)
 								})
 								this.formVal.orgIds = OrgIds.join(",")
@@ -310,11 +321,7 @@
 							this.formVal.strIds = []
 							this.formVal.visitorIds = []
 						}
-						if (this.formVal.isOpen == true) {
-							this.formVal.scaleIntroduce = '0'
-						} else {
-							this.formVal.scaleIntroduce = '1'
-						}
+
 
 						this.formVal.tenantName = getTenantName()
 						this.formVal.taskRange = this.checkboxListPersonStr.toString()
@@ -372,48 +379,40 @@
 			getTask_group() {
 				//测评群体
 				getData("task_group").then(res => {
-					this.groupList = res.data
-					let arr = []
-					this.groupList.forEach(item => {
-						if (item.dictValue != 1) {
-							arr.push(item)
-						}
-					})
-					let arr2 = []
-					this.groupList.forEach(item => {
-						if (item.dictValue == '0') {
-							arr2.push(item)
-						}
-					})
-					if (getStorage(
-							'subordinateLimitation') == '1') {
-						if (getStorage('touristTask') == '1') {
-							this.groupList = arr2
-						} else {
-							this.groupList = arr
-						}
+					let groupList = res.data
 
-					} else {
-						if (this.formVal.taskType == 0) {
-							this.groupList = arr
+					let arr = []
+					// touristTask 1 关闭游客
+					//0 subordinateLimitation允许创建下级单位
+					if (getStorage('touristTask') == '1') {
+						if (getStorage('subordinateLimitation') ==
+							'0') {
+							this.groupList = groupList.filter(item => item.dictValue != 2)
 						} else {
-							this.groupList = res.data
+							this.groupList = groupList.filter(item => item.dictValue == 0)
+						}
+					} else {
+
+
+						if (getStorage('subordinateLimitation') ==
+							'1') {
+							this.groupList = groupList.filter(item => item.dictValue != 1)
+						} else {
+							this.groupList = groupList
 						}
 					}
-
-
 				})
 			},
 			getTypeList() {
 				let data = {
 					typeKey: "org_members",
 					pageNum: 1,
-					pageSize: 30,
+					pageSize: 50,
 					orgId: localStorage.getItem("orgId")
 				}
 				getPersonneTypeList(data).then(res => {
 					this.typeNameList = res.rows
-
+					this.typeNameList = this.typeNameList.filter(item => item.typeValue != 18)
 				})
 			}
 
@@ -422,7 +421,7 @@
 		},
 
 		mounted() {
-
+			this.formVal.scaleIntroduce=JSON.parse(getStorage("userObj")).scaleIntroduce
 			let Data = {
 				ancestors: localStorage.getItem("orgId")
 			}

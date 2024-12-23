@@ -6,7 +6,7 @@
 			<span class="_title">延长测评时间</span>
 		</template>
 		<el-form label-width="120px" class="_addInputs" :model="formVal" ref="formVal" >
-			<el-form-item prop="visitorName" label="※延长天数 : ">
+			<el-form-item prop="visitorName" label="延长天数 : ">
 				<el-input v-model="formVal.visitorName" placeholder="请输入天数"  class="_input" />天
 			</el-form-item>
 		</el-form>

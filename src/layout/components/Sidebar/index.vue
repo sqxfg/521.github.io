@@ -159,20 +159,7 @@ watchEffect(() => {
   /* display: none; */
   color: #fff;
 }
-.el-menu-item::before {
-  content: "";
-  display: block;
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 2px solid #666666;
-  left: 10px;
-}
-.el-menu-item.is-active::before {
-  background-color: #3794fe;
-  border: 1px solid #3794fe;
-}
+
 .menu-title {
   margin-left: 10px;
 }

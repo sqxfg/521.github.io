@@ -31,6 +31,12 @@
         stripe
         row-key="userId"
       >
+      <template #empty>
+      <div  class="empty-box">
+        <img  class="noDataImage" src="@/assets/images/noData.png" alt="">
+                <p class='noData'>暂无数据~</p>
+      </div>   
+    </template>
         <el-table-column
           label="序号"
           type="index"
@@ -74,7 +80,7 @@
         />
         <el-table-column prop="taskStatus" label="报告状态">
           <template #default="scope">
-            <div v-if="scope.row.taskStatus !== '2'">未完成</div>
+            <div v-if="scope.row.status !== '1'">未完成</div>
             <div v-else>已完成</div>
           </template>
         </el-table-column>
@@ -174,7 +180,7 @@ export default {
     getList() {
       this.loading = true;
       this.queryParams.visType = "18";
-      this.queryParams.taskStatus = "2";
+      this.queryParams.status = "1";
       this.queryParams.iswarning = "1";
       if ("02" === getStorage("userType")) {
         this.queryParams.consultantId = getStorage("userId");

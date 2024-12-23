@@ -1,8 +1,7 @@
 <template>
 	<div class="app-container">
 
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
-			label-width="68px">
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="请输入被评价人员账号/姓名" />
 			</el-form-item>
@@ -11,12 +10,17 @@
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
 		</el-form>
-		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+		<el-row :gutter="10" class="mb8">
 		</el-row>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
-				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+			<el-table :data="tableData" v-loading="loading" row-key="orgId" border
+				:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+				<template #empty>
+					<div class="empty-box">
+						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+						<p class='noData'>暂无数据~</p>
+					</div>
+				</template>
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
 				<el-table-column prop="userNick" label="被评价人员账号" show-overflow-tooltip />
@@ -86,7 +90,8 @@
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
 	import {
-		getStorage
+		getStorage,
+		getTenantName
 	} from "@/utils/auth"
 	import {
 		getData,
@@ -100,7 +105,6 @@
 		data() {
 
 			return {
-				showSearch: true,
 				queryParams: {
 					searchValue: "",
 					pageNum: 1,
@@ -172,14 +176,14 @@
 						type: 'success'
 					});
 					this.getList()
-					
+
 				}).catch(() => {});
 			},
 			getList() {
 				this.loading = true
 				this.queryParams.orgId = getStorage("orgId")
 				this.queryParams.examine = "1"
-
+				this.queryParams.tenantName = getTenantName()
 				getCommentsList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
@@ -202,6 +206,7 @@
 				}
 				getPersonneTypeList(data).then(res => {
 					this.typeNameList = res.rows
+					this.typeNameList = this.typeNameList.filter(item => item.typeValue != 18)
 				})
 			}
 		},
@@ -218,50 +223,5 @@
 
 </style>
 <style scoped>
-	.closeBtn {
-		width: 15px;
-		height: 15px;
-		line-height: 15px;
-		border: 1px solid #aaa;
-		border-radius: 50%;
-		margin-left: 8px;
-		cursor: pointer;
-		text-align: center;
-		font-size: 12px;
-	}
 
-	.numColor {
-		color: #eb6100;
-	}
-
-	.conditions {
-		width: 170px;
-		color: #AAAAAA;
-		margin-left: 20px;
-		height: 40px;
-		line-height: 40px;
-		display: flex;
-		align-items: center;
-		margin-top: 10px;
-	}
-
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
-
-	.btn_position {
-		position: absolute;
-		right: 4%;
-		margin-top: 10px;
-	}
-
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 10px;
-		align-items: center;
-	}
-
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
 </style>

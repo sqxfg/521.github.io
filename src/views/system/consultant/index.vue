@@ -20,7 +20,7 @@
         <el-button icon="refresh" @click="reset">重置</el-button>
       </el-form-item>
     </el-form>
-    <el-row :gutter="10" class="mb8">
+    <el-row :gutter="10" class="mb8 mt18">
       <el-col :span="1.5">
         <el-button
           class="_btn"
@@ -32,10 +32,10 @@
           添加咨询师
         </el-button>
       </el-col>
-      <right-toolbar
+      <!-- <right-toolbar
         v-model:showSearch="showSearch"
         @queryTable="getList"
-      ></right-toolbar>
+      ></right-toolbar> -->
     </el-row>
     <!-- 点击导出 -->
     <Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
@@ -48,6 +48,13 @@
       stripe
       row-key="userId"
     >
+    <template #empty>
+      <div  class="empty-box">
+        <img  class="noDataImage" src="@/assets/images/noData.png" alt="">
+                <p class='noData'>暂无数据~</p>
+      </div>   
+    </template>
+
       <el-table-column
         label="序号"
         type="index"
@@ -241,6 +248,7 @@ this.cooperativeUnitList=res.data
       this.rightDrawer = true;
       this.type = type;
       this.row = row;
+      console.log(row)
     },
     goDetail(row) {
       this.$router.push({
@@ -297,7 +305,7 @@ this.cooperativeUnitList=res.data
 };
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 ._input {
   width: 200px;
 }
@@ -338,13 +346,8 @@ this.cooperativeUnitList=res.data
   margin-top: 10px;
 }
 
-:deep(.el-drawer__body) {
-  padding: 10px 20px;
-}
 
-:deep(.el-drawer__header) {
-  margin-bottom: 0px !important;
-}
+
 
 .btn_position {
   position: absolute;
@@ -377,4 +380,8 @@ this.cooperativeUnitList=res.data
 ._pointer {
   cursor: pointer;
 }
+.mt18{
+  margin-top: 18px;
+}
+
 </style>

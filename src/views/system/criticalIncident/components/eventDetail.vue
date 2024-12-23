@@ -1,8 +1,8 @@
 <template>
-	<el-drawer modal-class="custom-drawer-modal" v-model="isShow" title="危机事件查看" direction="rtl" size="100%"
-		@closed="beforeClose" class="_bodyContent" @open="open">
-		<div class="">
-			<el-descriptions title="基本信息">
+	<div class="backView">
+		<backTop backTitle="危机事件详情"></backTop>
+		<div class="app-container backfroundNone" style="position: relative">
+			<el-descriptions class="el-descriptions-style" title="基本信息" border column="2">
 				<el-descriptions-item label="所属组织 :">{{detailRow.strName}}</el-descriptions-item>
 				<el-descriptions-item label="姓名 :">
 					{{detailRow.visName}}
@@ -21,7 +21,7 @@
 					{{detailRow.phone}}
 				</el-descriptions-item>
 			</el-descriptions>
-			<el-descriptions title="事件内容">
+			<el-descriptions class="el-descriptions-style" title="事件内容" border column="2">
 				<el-descriptions-item label="处理时间 :">{{detailRow.conversationDate}}</el-descriptions-item>
 				<el-descriptions-item label="事件概述 :">
 					{{detailRow.summary}}
@@ -44,7 +44,7 @@
 				</el-descriptions-item>
 			</el-descriptions>
 		</div>
-	</el-drawer>
+	</div>
 </template>
 
 <script>
@@ -58,10 +58,10 @@
 		data() {
 			return {
 				isShow: false,
-				sexList: []
+				sexList: [],
+				detailRow: ""
 			}
 		},
-		props: ["lookDetail", "detailRow"],
 
 		methods: {
 			downLoad(item) {
@@ -69,22 +69,18 @@
 
 			},
 
-			beforeClose() {
-				this.$parent.lookDetail = false
-			},
+
 			open() {
 				//性别
 				getData("sys_user_sex").then(res => {
 					this.sexList = res.data
 				})
+				this.detailRow = JSON.parse(this.$route.query.detailRow)
 			},
 		},
-		watch: {
-			lookDetail(val) {
-				console.log(this.detailRow, "？？");
-				this.isShow = val
-			}
-		},
+		mounted() {
+			this.open()
+		}
 	}
 </script>
 <style scoped>

@@ -1,16 +1,10 @@
 <template>
 	<el-dialog v-model="isShow" title="人员选择" width="50%" @closed="beforeClose" @open="beforeOpen">
-		<div class="right_header">
-			已选 : 您已选择<span v-if="taskType=='1'">{{checkboxListOrg.length}}个组织;</span>
-			{{checkboxListPerson.length}}个人员;
-			<el-icon @click="closeBtn">
-				<Close />
-			</el-icon>
-		</div>
+		
 		<div class="orgVisitor">
 			<div class="left">
-				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	">
-					<el-tab-pane label="按组织选择" name="left" v-if="taskType=='1'">
+				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	" >
+					<el-tab-pane label="按组织选择" name="left" v-if="taskType=='1'"  v-loading="loadding">
 						<el-input v-model="queryParams.strName" placeholder="请输入组织名称" @input="searchVal('0')" clearable
 							style="width: 100%;" />
 						<div class="_personListLeft">
@@ -19,20 +13,20 @@
 								ref="tree" />
 						</div>
 					</el-tab-pane>
-					<el-tab-pane label="按人员选择" name="right">
+					<el-tab-pane label="按人员选择" name="right" v-loading="loadding">
 						<el-input v-model="queryParams.visitorName" placeholder="搜索" clearable @input="searchVal('1')"
 							style="width: 100%;" />
 						<div class="_personList" v-if="taskType==0">
 							<el-radio-group v-model="queryParams.resource" class="_checkBox" style="align-items: normal"
 								@input="changeInputGroup">
 								<el-radio :label="item.visitorId+'-'+item.visitorName"
-									v-for="(item,index) of tableData">{{item.visitorName}}</el-radio>
+									v-for="(item,index) of tableData">{{item.visitorName}} （{{item.nickName}}）</el-radio>
 							</el-radio-group>
 						</div>
 						<div class="_personList" v-else>
 							<el-checkbox-group v-model="checkList" class="_checkBox" @change="changeGroup">
 								<el-checkbox :label="item.visitorId+'-'+item.visitorName" v-for="item of tableData">
-									{{item.visitorName}}
+									{{item.visitorName}} （{{item.nickName}}）
 								</el-checkbox>
 							</el-checkbox-group>
 						</div>
@@ -43,7 +37,7 @@
 		</div>
 		<template #footer>
 			<span class="dialog-footer">
-				<el-button type="primary" @click="cancel()" class=" cancel">取消</el-button>
+				<el-button  @click="cancel()" >取消</el-button>
 				<el-button type="primary" @click="submit" class="">确定</el-button>
 			</span>
 		</template>
@@ -79,11 +73,12 @@
 				queryParams: {
 					resource: "",
 					pageNum: 1,
-					pageSize: 10000,
+					pageSize: 100000,
 					strName: "",
 					visitorName: ""
 				},
 				tableData: [],
+				loadding:true
 			}
 		},
 		props: ["checkVisitor", "taskType"],
@@ -98,21 +93,28 @@
 				this.checkboxListPerson = personLable
 			},
 			tab_click(e) {
+				
 				this.checkboxListOrg = []
 				this.checkboxListPerson = []
 				if (this.taskType == '1') {
 					this.$refs.tree.setCheckedNodes([])
 				}
 				this.checkList = []
+				if(e=='0'){
+					this.getOrgList()
+				}else
+				{
+					this.getList()
+				}
 			},
 			beforeOpen() {
 				if (this.taskType == '1') {
 					this.$refs.tree.setCheckedNodes([])
 				} else {
 					this.activeName = "right"
-
+					this.getList()
 				}
-				this.getList()
+				
 				this.getOrgList()
 			},
 
@@ -223,7 +225,6 @@
 				let PersonArr = []
 				let OrgArr = []
 				let arr = []
-				console.log(this.checkboxListOrg, this.checkboxListPerson, this.keysArr, "this.checkboxListPerson");
 				this.checkboxListOrg.forEach(item => {
 					arr.push(item.strName)
 					OrgArr.push(item.strId)
@@ -247,10 +248,14 @@
 			},
 
 			getList() {
+				this.loadding=true
 				this.queryParams.orgId = getStorage("orgId");
 				this.queryParams.status = "0";
 				getOrgVisitorSimple(this.queryParams).then(res => {
 					this.tableData = res.rows
+					setTimeout(res=>{
+						this.loadding=false
+					},500)
 				})
 			},
 
@@ -265,8 +270,12 @@
 					"userId": userId,
 					"strName": this.queryParams.strName
 				}
+				this.loadding=true
 				getStructureVisitorList(data).then(res => {
 					this.orgList = res.data
+					setTimeout(res=>{
+						this.loadding=false
+					},500)
 				})
 			},
 			// ***************

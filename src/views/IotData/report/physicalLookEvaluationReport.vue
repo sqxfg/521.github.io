@@ -1,5 +1,8 @@
 <template>
-	<div class="allContent" v-loading="data.Loading">
+	<div  class="container"  v-loading="data.Loading">
+		<backTop :routeName="'个体报告'" :export="exportsReport"></backTop>
+	
+	<div class="allContent" >
 
 		<div class="_content" >
 			<div id="exportfileOne">
@@ -101,6 +104,7 @@
 								<div v-if="p.scaleId=='8e781fccf8f74eb6a2786cf6bfa16b91'"  v-html="p.analysis "></div>
 								<div v-else  >
 									{{ p.analysis }}
+									
 								</div>
 							</div>
 						</div>
@@ -198,32 +202,13 @@
 				</div>
 			</div>
 		</div>
-		<div class="_btns">
-			<el-button class="_btn" plain type="primary" @click="getExport()">导出</el-button>
-			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
-		</div>
-		<el-dialog v-model="data.showDialog" title="导出" width="500" @closed="dialogClosed()">
-			<span>请选择报告类型</span>
-			<div>
-				<el-radio-group v-model="data.reportTemplate">
-					<el-radio label="0">普通版</el-radio>
-					<el-radio label="1">简易版</el-radio>
-				</el-radio-group>
-			</div>
-			<template #footer>
-				<div class="dialog-footer">
-					<el-button @click="showDialog=false">取消</el-button>
-					<el-button type="primary" @click="exportsReport">
-						确定
-					</el-button>
-				</div>
-			</template>
-		</el-dialog>
-	</div>
 
+	</div>
+</div>
 </template>
 
 <script  setup>
+import backTop from '../components/backTop.vue';
 	import {
 		queryReportPopularScienceList,
 		reportMentalTrainingOrg
@@ -523,7 +508,7 @@ if (p.factorData[0]) {
 
 
 			const exportsReport=()=> {
-		debugger
+
 				let d = new Date();
 				let str = "";
 				str += d.getFullYear() + "-"; //获取当前年份
@@ -780,19 +765,24 @@ if (p.factorData[0]) {
 
 	._content {
 		width: 55vw;
-		padding: 10px;
+		padding: 10px 10px 6vh;
 		background-color: #fff;
 		height: 94vh;
 		overflow-y: auto;
 	}
+	.container{
+	width: 100%;
+		background-color: #F7F8F9;
 
+}
 	.allContent {
 		width: 100%;
-		background-color: #aaa;
-		display: flex;
-		justify-content: center;
-		display: flex;
-		justify-content: center;
+          background-color: #F7F8F9;
+          display: flex;
+          justify-content: center;
+          display: flex;
+          justify-content: center;
+		padding-bottom: 1vw;
 	}
 	:deep(.el-form-item__content){
 		font-size: 18px !important;

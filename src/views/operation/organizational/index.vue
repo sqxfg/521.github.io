@@ -19,25 +19,31 @@
       <el-form-item prop="orgNature">
         <el-select placeholder="请选择单位性质" v-model="queryParams.orgNature">
           <el-option
-              :label="item.dictLabel"
-              :value="item.dictValue"
-              v-for="(item, index) of natureList"
-              :key="index"
+            :label="item.dictLabel"
+            :value="item.dictValue"
+            v-for="(item, index) of natureList"
+            :key="index"
           />
         </el-select>
       </el-form-item>
+      <el-form-item prop="customerAttribution">
+        <el-select
+          placeholder="请选择客户归属"
+          v-model="queryParams.customerAttribution"
+        >
+          <el-option label="道图心理" value="0" />
+          <el-option label="心悦灵" value="1" />
+        </el-select>
+      </el-form-item>
       <el-form-item
-          prop="rootFlag"
-          label="结果是否包含附属单位 : "
-          label-width="200px"
+        prop="rootFlag"
+        label="结果是否包含附属单位 : "
+        label-width="200px"
       >
         <el-switch
-            v-model="queryParams.rootFlag"
-            @change="changeSwitch"
-            style="
-              --el-switch-on-color: #13ce66;
-              --el-switch-off-color: #ff4949;
-            "
+          v-model="queryParams.rootFlag"
+          @change="changeSwitch"
+          style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
         />
       </el-form-item>
       <el-form-item>
@@ -45,7 +51,7 @@
         <el-button icon="refresh" @click="reset">重置</el-button>
       </el-form-item>
     </el-form>
-    <el-row :gutter="10" class="mb8">
+    <el-row :gutter="10" class="mb8" style="margin-top: 10px">
       <el-col :span="1.5">
         <el-button type="primary" plain @click="addClient(' ', '0')"
           >添加客户</el-button
@@ -90,9 +96,9 @@
           show-overflow-tooltip
         />
         <el-table-column
-            prop="orgNature"
-            label="单位性质"
-            show-overflow-tooltip
+          prop="orgNature"
+          label="单位性质"
+          show-overflow-tooltip
         >
           <template #default="scope">
             <div v-for="(item, index) in natureList">
@@ -117,6 +123,16 @@
           <template #default="scope">
             <div v-if="scope.row.status == 0">启用</div>
             <div v-else>停用</div>
+          </template>
+        </el-table-column>
+        <el-table-column
+          prop="customerAttribution"
+          label="客户归属"
+          show-overflow-tooltip
+        >
+          <template #default="scope">
+            <div v-if="scope.row.customerAttribution == 0">道图心理</div>
+            <div v-if="scope.row.customerAttribution == 1">心悦灵</div>
           </template>
         </el-table-column>
         <el-table-column
@@ -264,7 +280,7 @@ export default {
     },
     reset() {
       this.$refs.queryForm.resetFields();
-      this.queryParams.level = '0';
+      this.queryParams.level = "0";
       this.getList();
     },
 
@@ -274,6 +290,7 @@ export default {
       });
     },
     editClient(row) {
+      console.log(row, "row");
       this.$router.push({
         path: "editOrganizational",
         query: {
@@ -332,9 +349,9 @@ export default {
 
     changeSwitch(e) {
       if (e) {
-        this.queryParams.level = '';
+        this.queryParams.level = "";
       } else {
-        this.queryParams.level = '0';
+        this.queryParams.level = "0";
       }
     },
   },

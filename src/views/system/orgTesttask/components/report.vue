@@ -1,110 +1,111 @@
 <template>
-	<div class="allContent">
-		<div>
-			<div class="_btns">
-				<el-button class="_btn" plain type="primary" @click="goExports()">导出</el-button>
-				<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
-			</div>
-			<div class="_content">
-				<div class="_top">
-					<div class="scaleTitle">
-						{{inspectName}}
-					</div>
-					<div class="inspectTitle">
-						以下采集样本数量共计{{sampleNum}}个，通过对数据的分析对比生成以下T检验报告，报告数据仅供参考。
-					</div>
-					<el-form class="_form information " label-position="left">
-						<el-form-item label="测评任务 : " v-for="item of orgTesttaskList" class="form_item_content">
-							<div class="item_content">
-								{{item.taskName}}
-							</div>
-						</el-form-item>
-						<el-form-item label="测评时间 : " v-for="item of orgTesttaskList" class="form_item_content">
-							<div class="item_content">
-								{{item.taskStartAndEndTime}}
-							</div>
-						</el-form-item>
-						<el-form-item label="生成账号 : " class="form_item_content">
-							<div class="item_content">
-								{{detail.createBy}}
-							</div>
-						</el-form-item>
-						<el-form-item label="报告生成时间 : " class="form_item_content">
-							<div class="item_content">
-								{{convertMillisecondsToDateTime(detail.createTime)}}
-							</div>
-						</el-form-item>
-					</el-form>
-				</div>
-				<div class="_body" v-for="(item,index) of inspectGroupList" :key="index">
-					<div class="scaleName">{{item.groupName}}</div>
-					<div class="intriduce border">
-						<div class="topIcon">差异检验统计表</div>
-						<div>
-							<el-table :data="item.dataVal" border style="width: 100%" :span-method="arraySpanMethod">
-								<!-- 自定义表头 -->
-								<el-table-column label="差异检验统计表" prop="leftName"></el-table-column>
-								<el-table-column :label="item.inspectSampleList[0].sampleName"
-									prop="val1"></el-table-column>
-								<el-table-column :label="item.inspectSampleList[1].sampleName"
-									prop="val2"></el-table-column>
-							</el-table>
-						</div>
-						<div class="msg">
-							<p>检验的零假设H0：两个组之间没有显著差异</p>
-							<p>H1：两个组之间有显著差异</p>
-							<p>结论：按0.05水准拒绝H0，接受H1，即两个组在该项可能存在显著差异。（拒绝零假设为“是”时，即p ≤0.05时）</p>
-							<p>结论：按0.05水准不能拒绝H0，即两个组在该项可能没有显著差异。（拒绝零假设为“否”时，即p＞0.05时）</p>
-						</div>
-					</div>
-					<div class="intriduce border">
-						<div class="topIcon">正态分布图</div>
-						<div class="Echart">
-							<v-chart class="chart"
-								:option="getOptions(item.inspectSampleBasicsList[0].distribution)"></v-chart>
-						</div>
-
-					</div>
-					<div class="intriduce border">
-						<div class="topIcon">因子分析</div>
-						<div class="titleStyle" style="justify-content: end;">
-
-						</div>
-						<div class="factorContent">
-							<div class="everyFactor" v-for="(ITEM,INDEX) of item.factorVal">
-								<div class="factorTitle">
-									<div class="margin_f_10">因子名称:{{ITEM[0].factorName}}</div>
-								</div>
-								<div>
-									<el-table :data="ITEM" border style="width: 100%" :span-method="arraySpanMethod">
-										<!-- 自定义表头 -->
-										<el-table-column label="差异检验统计表" prop="leftName"></el-table-column>
-										<el-table-column :label="item.inspectSampleList[0].sampleName"
-											prop="val1"></el-table-column>
-										<el-table-column :label="item.inspectSampleList[1].sampleName"
-											prop="val2"></el-table-column>
-									</el-table>
-								</div>
-								<div class="msg">
-									<p>检验的零假设H0：两个组之间没有显著差异</p>
-									<p>H1：两个组之间有显著差异</p>
-									<p>结论：按0.05水准拒绝H0，接受H1，即两个组在该项可能存在显著差异。（拒绝零假设为“是”时，即p ≤0.05时）</p>
-									<p>结论：按0.05水准不能拒绝H0，即两个组在该项可能没有显著差异。（拒绝零假设为“否”时，即p＞0.05时）</p>
-								</div>
-								<div class="Echart">
-									<v-chart class="chart"
-										:option="getOptions(item.inspectSampleFactorList[INDEX].distribution)"></v-chart>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-
-		</div>
+	<div>
+		<backTop backTitle="T检验报告"></backTop>
 		<div class="_btns">
-			<el-button class="_btn" plain type="primary" @click="goExports()">下载</el-button>
-			<el-button class="_btn" plain type="primary" @click="back()">返回</el-button>
+			<el-button class="_btn"  type="primary" @click="goExports()">导出报告</el-button>
+		</div> 
+		<div class="allContent">
+			<div>
+				<div class="_content">
+					<div class="_top">
+						<div class="scaleTitle">
+							{{inspectName}}
+						</div>
+						<div class="inspectTitle">
+							以下采集样本数量共计{{sampleNum}}个，通过对数据的分析对比生成以下T检验报告，报告数据仅供参考。
+						</div>
+						<el-form class="_form information " label-position="left">
+							<el-form-item label="测评任务 : " v-for="item of orgTesttaskList" class="form_item_content">
+								<div class="item_content">
+									{{item.taskName}}
+								</div>
+							</el-form-item>
+							<el-form-item label="测评时间 : " v-for="item of orgTesttaskList" class="form_item_content">
+								<div class="item_content">
+									{{item.taskStartAndEndTime}}
+								</div>
+							</el-form-item>
+							<el-form-item label="生成账号 : " class="form_item_content">
+								<div class="item_content">
+									{{detail.createBy}}
+								</div>
+							</el-form-item>
+							<el-form-item label="报告生成时间 : " class="form_item_content">
+								<div class="item_content">
+									{{convertMillisecondsToDateTime(detail.createTime)}}
+								</div>
+							</el-form-item>
+						</el-form>
+					</div>
+					<div class="_body" v-for="(item,index) of inspectGroupList" :key="index">
+						<div class="scaleName">{{item.groupName}}</div>
+						<div class="intriduce border">
+							<div class="topIcon">差异检验统计表</div>
+							<div>
+								<el-table :data="item.dataVal" border style="width: 100%"
+									:span-method="arraySpanMethod">
+									<!-- 自定义表头 -->
+									<el-table-column label="差异检验统计表" prop="leftName"></el-table-column>
+									<el-table-column :label="item.inspectSampleList[0].sampleName"
+										prop="val1"></el-table-column>
+									<el-table-column :label="item.inspectSampleList[1].sampleName"
+										prop="val2"></el-table-column>
+								</el-table>
+							</div>
+							<div class="msg">
+								<p>检验的零假设H0：两个组之间没有显著差异</p>
+								<p>H1：两个组之间有显著差异</p>
+								<p>结论：按0.05水准拒绝H0，接受H1，即两个组在该项可能存在显著差异。（拒绝零假设为“是”时，即p ≤0.05时）</p>
+								<p>结论：按0.05水准不能拒绝H0，即两个组在该项可能没有显著差异。（拒绝零假设为“否”时，即p＞0.05时）</p>
+							</div>
+						</div>
+						<div class="intriduce border">
+							<div class="topIcon">正态分布图</div>
+							<div class="Echart">
+								<v-chart class="chart"
+									:option="getOptions(item.inspectSampleBasicsList[0].distribution)"></v-chart>
+							</div>
+
+						</div>
+						<div class="intriduce border">
+							<div class="topIcon">因子分析</div>
+							<div class="titleStyle" style="justify-content: end;">
+
+							</div>
+							<div class="factorContent">
+								<div class="everyFactor" v-for="(ITEM,INDEX) of item.factorVal">
+									<div class="factorTitle">
+										<div class="margin_f_10">因子名称:{{ITEM[0].factorName}}</div>
+									</div>
+									<div>
+										<el-table :data="ITEM" border style="width: 100%"
+											:span-method="arraySpanMethod">
+											<!-- 自定义表头 -->
+											<el-table-column label="差异检验统计表" prop="leftName"></el-table-column>
+											<el-table-column :label="item.inspectSampleList[0].sampleName"
+												prop="val1"></el-table-column>
+											<el-table-column :label="item.inspectSampleList[1].sampleName"
+												prop="val2"></el-table-column>
+										</el-table>
+									</div>
+									<div class="msg">
+										<p>检验的零假设H0：两个组之间没有显著差异</p>
+										<p>H1：两个组之间有显著差异</p>
+										<p>结论：按0.05水准拒绝H0，接受H1，即两个组在该项可能存在显著差异。（拒绝零假设为“是”时，即p ≤0.05时）</p>
+										<p>结论：按0.05水准不能拒绝H0，即两个组在该项可能没有显著差异。（拒绝零假设为“否”时，即p＞0.05时）</p>
+									</div>
+									<div class="Echart">
+										<v-chart class="chart"
+											:option="getOptions(item.inspectSampleFactorList[INDEX].distribution)"></v-chart>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+			
 		</div>
 	</div>
 </template>
@@ -249,13 +250,12 @@
 				data.id = this.$route.query.id
 				getInspectList(data).then(res => {
 					this.detail = JSON.parse(res.rows[0].inspectContent).taskInspect
+					console.log(JSON.parse(res.rows[0].inspectContent).taskInspect, "？？？");
 					this.orgTesttaskList = this.detail.orgTesttaskList
 					this.inspectGroupList = this.detail.inspectGroupList
 					let arr = ["样本数", "平均值", "标准差", "方差", "a显著性水平", "F值", "P值(F,双尾)", "t值", "p值(T,双尾)", "拒绝零假设"]
 					this.inspectGroupList.forEach((item, idx) => {
-						console.log(item.inspectSampleBasicsList, "item.inspectSampleBasicsList");
 						let dataVal = []
-						let factorVal = []
 						arr.forEach((pp, index) => {
 							let dataObj = {}
 							dataObj.leftName = pp
@@ -285,8 +285,14 @@
 								dataObj.val1 = item.inspectSampleBasicsList[0]['hypothesis']
 							}
 							dataVal.push(dataObj)
-							let factorObj = {}
-							item.inspectSampleFactorList.forEach((ITEM, INDEX) => {
+
+						})
+						item.dataVal = dataVal
+						item.factorVal = []
+						item.inspectSampleFactorList.forEach((ITEM, INDEX) => {
+							let factorVal = []
+							arr.forEach((pp, index) => {
+								let factorObj = {}
 								factorObj.leftName = pp
 								factorObj.factorName = ITEM.factorName
 								if (index == 0) {
@@ -318,12 +324,11 @@
 								} else if (index == 9) {
 									factorObj.val1 = ITEM['hypothesis']
 								}
+								factorVal.push(factorObj)
 							})
-							factorVal.push(factorObj)
+
+							item.factorVal.push(factorVal)
 						})
-						item.dataVal = dataVal
-						item.factorVal = []
-						item.factorVal.push(factorVal)
 					})
 					console.log(this.inspectGroupList, "inspectGroupList");
 					this.inspectName = res.rows[0].inspectName
@@ -345,7 +350,7 @@
 				this.download(
 					"testtask/dataCheck/exportInspect", {
 						...data
-					}, `T检验报告${str}.docx`
+					}, `${this.inspectName}${str}.docx`
 				).then(res => {
 					console.log(res, "res");
 				})
@@ -399,8 +404,8 @@
 
 	._btns {
 		position: absolute;
-		right: 10%;
-		top: 4%;
+		right: 5%;
+		top: 1%;
 	}
 
 	.scaleName {
@@ -585,20 +590,17 @@
 		color: #000;
 		font-size: 20px;
 	}
-
-	._content {
+._content {
 		width: 55vw;
 		padding: 10px;
 		background-color: #fff;
-		height: 94vh;
+		height: 84vh;
 		overflow-y: auto;
+		margin-top: 25px;
 	}
 
 	.allContent {
-		width: 100%;
-		background-color: #aaa;
-		display: flex;
-		justify-content: center;
+		width: 100vw;
 		display: flex;
 		justify-content: center;
 	}

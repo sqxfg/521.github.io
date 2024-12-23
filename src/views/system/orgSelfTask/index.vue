@@ -1,8 +1,6 @@
 <template>
 	<div class="app-container">
-		<el-alert title="自主测评数据为单位人员通过小程序自主发起的测评活动，后台统计出了测评报告及测评数据，仅供参考。" type="success" show-icon />
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
-			label-width="68px">
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 			<el-form-item prop="searchValue">
 				<el-input v-model="queryParams.searchValue" placeholder="单位人员账号/姓名" class="_input" />
 			</el-form-item>
@@ -23,12 +21,17 @@
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
 		</el-form>
-		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+		<el-row :gutter="10" class="mb8">
 		</el-row>
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
 				border :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe>
+				<template #empty>
+					<div class="empty-box">
+						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+						<p class='noData'>暂无数据~</p>
+					</div>
+				</template>
 				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
@@ -67,8 +70,8 @@
 				</el-table-column>
 				<el-table-column label="操作" width="100">
 					<template #default="scope">
-						<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']"
- link @click="lookReport(scope.row)">
+						<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link
+							@click="lookReport(scope.row)">
 							查看报告
 						</el-button>
 					</template>
@@ -92,11 +95,13 @@
 	import {
 		getSelfTaskList,
 	} from "@/api/system/orgTesttask";
+	import {
+		getStorage,
+		getTenantName
+	} from "@/utils/auth"
 	export default {
 		data() {
-
 			return {
-				showSearch: true,
 				queryParams: {
 					searchValue: "",
 					pageNum: 1,
@@ -110,7 +115,7 @@
 				loading: true,
 				dateRange: [], //日期筛选
 				tyleList: [],
-				typeNameList:""
+				typeNameList: ""
 			};
 		},
 		components: {
@@ -161,7 +166,9 @@
 				}
 				getPersonneTypeList(data).then(res => {
 					this.typeNameList = res.rows
+					this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
 					this.queryParams.orgId = localStorage.getItem("orgId")
+					this.queryParams.tenantName=getTenantName()
 					getSelfTaskList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
 						this.tableData = res.rows
 						this.tableData.forEach(item => {
@@ -176,25 +183,25 @@
 								})
 							}
 						})
-						console.log(this.tableData,"this.tableData");
+						console.log(this.tableData, "this.tableData");
 						this.total = res.total
 						setTimeout(() => {
 							this.loading = false
 						}, 800)
 					})
 				})
-				
+
 			},
 		},
 		mounted() {
 			getData("self_submit_type").then(res => {
 				this.tyleList = res.data
 			})
-			
+
 			getData("org_nature").then(res => {
 				this.natureList = res.data;
 			})
-			
+
 			this.getList()
 		}
 	};
@@ -205,50 +212,5 @@
 
 </style>
 <style scoped>
-	.closeBtn {
-		width: 15px;
-		height: 15px;
-		line-height: 15px;
-		border: 1px solid #aaa;
-		border-radius: 50%;
-		margin-left: 8px;
-		cursor: pointer;
-		text-align: center;
-		font-size: 12px;
-	}
-
-	.numColor {
-		color: #eb6100;
-	}
-
-	.conditions {
-		width: 170px;
-		color: #AAAAAA;
-		margin-left: 20px;
-		height: 40px;
-		line-height: 40px;
-		display: flex;
-		align-items: center;
-		margin-top: 10px;
-	}
-
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
-
-	.btn_position {
-		position: absolute;
-		right: 4%;
-		margin-top: 10px;
-	}
-
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 10px;
-		align-items: center;
-	}
-
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
+	
 </style>

@@ -15,7 +15,7 @@
 					<el-icon v-if="user.hasMinLength=='0'" color="#00A854" class="iconM_R">
 						<CircleCheckFilled />
 					</el-icon>
-					<el-icon v-else-if="user.hasMinLength=='1'" color="#F04134"  class="iconM_R"> 
+					<el-icon v-else-if="user.hasMinLength=='1'" color="#F04134" class="iconM_R">
 						<CircleCloseFilled />
 					</el-icon>
 					<el-icon v-else color="#CCCCCC" class="iconM_R">
@@ -82,12 +82,14 @@
 	</el-dialog>
 </template>
 <style scoped lang="scss">
-	.iconM_R{
+	.iconM_R {
 		margin-right: 5px;
 	}
-	.green{
+
+	.green {
 		color: #333333 !important;
 	}
+
 	.red {
 		color: #F04134 !important;
 	}
@@ -117,7 +119,7 @@
 	const checkPWD = (val) => {
 		let reg = /^(?=.*[A-Z])/
 		let reg2 = /^(?=.*[a-z])/
-		let reg3 = /[!@#$%^&*()\-_=+\[\]{}|\\;:'",.<>/?]/
+		let reg3 = /[!@#$%^&*()\-_=+~\[\]{}|\\;:'",.<>/?]/
 
 		if (val.length > 18 || val.length < 8) {
 			user.hasMinLength = '1'
@@ -172,6 +174,11 @@
 		}
 	};
 	const rules = ref({
+		oldPassword: [{
+			required: true,
+			message: "旧密码不能为空",
+			trigger: "blur",
+		}],
 		newPassword: [{
 				required: true,
 				message: "新密码不能为空",
@@ -219,11 +226,11 @@
 				.hasLowerCase == '0'
 			) {
 				if (valid) {
-					
-					updateUserPwd(user.oldPassword, user.newPassword).then((response) => {
-						proxy.$modal
-							.confirm("重置密码后会退出系统,是否确定？")
-							.then(() => {
+					proxy.$modal
+						.confirm("重置密码后会退出系统,是否确定？")
+						.then(() => {
+							updateUserPwd(user.oldPassword, user.newPassword).then((response) => {
+								
 								useUserStore()
 									.logOut()
 									.then(() => {
@@ -234,11 +241,12 @@
 											location.href = "/index";
 										}, 1000);
 									});
-							})
-							.catch(() => {});
-					});
+
+							});
+						})
+						.catch(() => {});
 				}
-			}else{
+			} else {
 				proxy.$modal
 					.confirm("请根据提示正确填写密码！")
 			}

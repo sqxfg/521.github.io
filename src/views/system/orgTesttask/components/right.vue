@@ -1,7 +1,6 @@
 <template>
 	<div>
-		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" v-show="showSearch"
-			label-width="68px">
+		<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
 			<el-form-item prop="taskRange">
 				<el-input v-model="queryParams.taskRange" placeholder="请输入测评人员姓名" class="_input" />
 			</el-form-item>
@@ -36,12 +35,12 @@
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
 		</el-form>
-		<el-row :gutter="10" class="mb8" style="margin-top: 10px;">
+		<el-row :gutter="10" class="mb8">
 			<el-col :span="1.5" v-hasPermi="['testtask:testtask:add']">
 				<el-button class="_btn" plain type="primary" @click="addUser('')">创建测评数据</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-dropdown size="small">
+				<el-dropdown size="small" @command="exportView" trigger="click">
 					<el-button type="warning" plain>
 						更多操作<el-icon class="el-icon--right">
 							<arrow-down />
@@ -49,20 +48,36 @@
 					</el-button>
 					<template #dropdown>
 						<el-dropdown-menu>
-							<!-- <el-dropdown-item @click="exportView('0')">导出报告</el-dropdown-item> -->
-							<el-dropdown-item @click="exportView('1')">导出列表</el-dropdown-item>
-							<el-dropdown-item @click="exportView('2')">导出原始数据</el-dropdown-item>
-							<el-dropdown-item @click="exportView('3')">导出选项统计</el-dropdown-item>
+							
+						
+							<el-dropdown-item command="1">导出列表<el-icon v-if="showListIcon" color="red"
+									size="12px">
+									<StarFilled />
+								</el-icon></el-dropdown-item>
+							<el-dropdown-item command="2">导出原始数据<el-icon v-if="showOriginalIcon" color="red"
+									size="12px">
+									<StarFilled />
+								</el-icon></el-dropdown-item>
+								
+							<el-dropdown-item command="3">导出选项统计<el-icon v-if="showOptionIcon" color="red"
+									size="12px">
+									<StarFilled />
+								</el-icon></el-dropdown-item>
 						</el-dropdown-menu>
 					</template>
 				</el-dropdown>
 			</el-col>
 
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
 		<div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="taskId"
 				border stripe @select="selectVal" ref="TABLE" @select-all="getSelectAllVal">
+				<template #empty>
+					<div class="empty-box">
+						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+						<p class='noData'>暂无数据~</p>
+					</div>
+				</template>
 				<el-table-column type="selection" width="55" reserve-selection />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
@@ -144,17 +159,17 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-		<EvaluationInformation :EvaluationInformation="EvaluationInformation" :typeNameList="typeNameList"
-			:detailRow="detailRow" ref="EvaluationInformation">
-		</EvaluationInformation>
+
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 
 		<Extension :Extension="Extension" :taskId="taskId"></Extension>
+		<importDataView :showDialog="showDialog"  
+		@showListIconFun="changeShowList" @showOriginalIconFun="changeShowOriginal"  @showOptionIconFun="changeShowOption"
+			:importData="importData"></importDataView>
 	</div>
 </template>
 <script>
-	import EvaluationInformation from "./EvaluationInformation"
 	import Dialog from "./Dialog"
 	import Extension from "./Extension"
 	import {
@@ -165,19 +180,19 @@
 		changeStatus
 	} from "@/api/system/orgTesttask";
 	import {
-		getStorage
+		getStorage,
+		setStorage
 	} from "@/utils/auth"
 	export default {
 		data() {
 			return {
-				showSearch: true,
+				showDialog:false,
+				importData: {},
 				queryParams: {
 					taskType: "0",
 					taskRange: "",
 					pageNum: 1,
 					pageSize: 10,
-					orgNature: "",
-					contractPeriod: "",
 					status: "",
 					visType: "",
 					taskStatus: "",
@@ -188,30 +203,37 @@
 				total: 0, //列表条数
 				isNo: false,
 				dialogVisible: false,
-				drawer: false, //筛选是否弹出
 				tableData: [],
-				isShowCondition: "",
-				conditionNum: "",
 				dialogData: {}, //对话框内容
-				EvaluationInformation: false,
-				searchValue: "",
 				loading: true,
-				natureList: [],
 				taskId: "",
-				detailRow: "",
 				dateRange: [], //日期筛选
 				Extension: false,
 				typeNameList: "",
-				tableCheckedVal: []
+				tableCheckedVal: [],
+				showListIcon: false,
+				showOriginalIcon:false,
+				showOptionIcon:false
 			};
 		},
 		props: ["activeName"],
 		components: {
-			EvaluationInformation,
 			Dialog,
 			Extension
 		},
 		methods: {
+			changeShowOption(val) {
+				setStorage("showOptionIcon", val)
+				this.showOptionIcon = val
+			},
+			changeShowOriginal(val) {
+				setStorage("showOriginalIcon", val)
+				this.showOriginalIcon = val
+			},
+			changeShowList(val) {
+				setStorage("showListIcon", val)
+				this.showListIcon = val
+			},
 			//单选操作
 			selectVal(rows, row) {
 				let selected = rows.length && rows.indexOf(row) !== -1;
@@ -241,72 +263,53 @@
 				}
 			},
 			exportView(e) {
-				if (e == '0') {
-
-				} else if (e == '1') {
-					let d = new Date();
-					let str = "";
-					str += d.getFullYear() + "-"; //获取当前年份
-					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
-					str += d.getDate() + " ";
+				this.showDialog = true
+				
+				if (e == '1') {
 					let data = {
-						taskType: '0',
-						orgId: localStorage.getItem("orgId")
+						taskId: this.queryParams.taskId,
+						status: this.queryParams.status
 					}
-					this.download(
-						"testtask/testtask/export", {
-							...data
-						}, `个体测评列表${str}.xlsx`
-					).then(res => {
-						console.log(res, "res");
-					})
-				} else if (e == '2') {
-					let d = new Date();
-					let str = "";
-					str += d.getFullYear() + "-"; //获取当前年份
-					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
-					str += d.getDate() + " ";
-					if (this.tableCheckedVal.length == 0) {
-						this.$message.error("请选择一条数据后操作");
-						return false
-					} else if (this.tableCheckedVal.length > 1) {
-						this.$message.error("该操作只可选择一条数据");
-						return false
+					
+					this.importData = {
+						title: "导出列表",
+						content: `您是否要导出列表数据?`,
+						data: data,
+						url: "testtask/testtask/exportTaskTester",
+						fileName: `任务列表${this.getNowData()}.xlsx`,
+						importType: e,
+						showEnd:this.showListIcon
 					}
+				} else
+				if (e == '2') {
+			
+			
 					let data = {
-						taskId: this.tableCheckedVal.join(','),
+						taskId: this.queryParams.taskId,
 					}
-
-					this.download(
-						"testtask/testtask/exportRowData", {
-							...data
-						}, `原始数据列表${str}.xlsx`
-					).then(res => {
-						console.log(res, "res");
-					})
+					this.importData = {
+						title: "导出原始数据列表",
+						content: `您是否要导出原始数据列表?`,
+						data: data,
+						url: "testtask/testtask/exportRowData",
+						fileName: `原始数据列表${this.getNowData()}.xlsx`,
+						importType: e,
+						showEnd:this.showOriginalIcon
+						
+					}
 				} else if (e == '3') {
-					let d = new Date();
-					let str = "";
-					str += d.getFullYear() + "-"; //获取当前年份
-					str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
-					str += d.getDate() + " ";
-					if (this.tableCheckedVal.length == 0) {
-						this.$message.error("请选择一条数据后操作");
-						return false
-					} else if (this.tableCheckedVal.length > 1) {
-						this.$message.error("该操作只可选择一条数据");
-						return false
-					}
 					let data = {
-						taskId: this.tableCheckedVal.join(','),
+						taskId: this.queryParams.taskId,
 					}
-					this.download(
-						"testtask/testtask/exportTestResult", {
-							...data
-						}, `选项统计列表${str}.xlsx`
-					).then(res => {
-						console.log(res, "res");
-					})
+					this.importData = {
+						title: "导出选项统计列表",
+						content: `您是否要导出选项统计列表?`,
+						data: data,
+						url: "testtask/testtask/exportTestResult",
+						fileName: `选项统计列表${this.getNowData()}.xlsx`,
+						importType: e,
+						showEnd:this.showOptionIcon
+					}
 				}
 			},
 			end(row) {
@@ -318,7 +321,6 @@
 				str += d.getHours() + ":"
 				str += d.getMinutes() + ":"
 				str += d.getSeconds()
-				console.log(str);
 				let data = {
 					taskStatus: "4",
 					taskId: row.taskId,
@@ -391,8 +393,12 @@
 			},
 
 			goDetail(row) {
-				this.EvaluationInformation = true
-				this.detailRow = row
+				this.$router.push({
+					path: "EvaluationInformation",
+					query: {
+						detailRow: JSON.stringify(row),
+					},
+				});
 			},
 			NoUse(val) {
 				this.dialogVisible = true
@@ -429,9 +435,20 @@
 			}
 			getPersonneTypeList(data).then(res => {
 				this.typeNameList = res.rows
-
+				this.typeNameList = this.typeNameList.filter(item => item.typeValue != 18)
 			})
-
+			if (this.queryParams.taskId != getStorage("reportDetailTaskId")) {
+				this.showReportIcon = false
+				this.showListIcon = false
+				this.showOriginalIcon = false
+				this.showOptionIcon=false
+			} else {
+				this.showReportIcon = getStorage('showReportIcon') === 'false' ? false : true
+				this.showListIcon = getStorage('showListIcon') === 'false' ? false : true
+				this.showOriginalIcon = getStorage('showOriginalIcon') === 'false' ? false : true
+				this.showOptionIcon = getStorage('showOptionIcon') === 'false' ? false : true
+				
+			}
 		}
 	};
 </script>
@@ -440,55 +457,5 @@
 
 </style>
 <style scoped>
-	.ellipsis {
-		margin: 3px 0 0 12px;
 
-	}
-
-	.closeBtn {
-		width: 15px;
-		height: 15px;
-		line-height: 15px;
-		border: 1px solid #aaa;
-		border-radius: 50%;
-		margin-left: 8px;
-		cursor: pointer;
-		text-align: center;
-		font-size: 12px;
-	}
-
-	.numColor {
-		color: #eb6100;
-	}
-
-	.conditions {
-		width: 170px;
-		color: #AAAAAA;
-		margin-left: 20px;
-		height: 40px;
-		line-height: 40px;
-		display: flex;
-		align-items: center;
-		margin-top: 10px;
-	}
-
-	:deep(.el-drawer__header) {
-		margin-bottom: 0px !important;
-	}
-
-	.btn_position {
-		position: absolute;
-		right: 4%;
-		margin-top: 10px;
-	}
-
-	.el-form-item {
-		margin-bottom: 0px !important;
-		margin-top: 10px;
-		align-items: center;
-	}
-
-	:deep(.el-form-item__content) {
-		margin-left: 0px !important;
-	}
 </style>

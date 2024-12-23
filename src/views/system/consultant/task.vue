@@ -26,6 +26,12 @@
     </el-row>
     <div>
       <el-table :data="tableData" v-loading="loading" style="margin-bottom: 20px" row-key="taskId" border stripe>
+        <template #empty>
+      <div  class="empty-box">
+        <img  class="noDataImage" src="@/assets/images/noData.png" alt="">
+                <p class='noData'>暂无数据~</p>
+      </div>   
+    </template>
         <el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="60" />
         <el-table-column prop="visName" label="测评人" show-overflow-tooltip />
         <el-table-column prop="nickName" label="测评账号" show-overflow-tooltip width="200" />
@@ -35,7 +41,7 @@
         <el-table-column prop="dateEnd" label="测评结束时间" show-overflow-tooltip width="200" />
         <el-table-column prop="status" label="报告状态" show-overflow-tooltip>
           <template #default="scope">
-            <div v-if="scope.row.taskStatus!== '2'">
+            <div v-if="scope.row.status!== '1'">
               未完成
             </div>
             <div v-else>
@@ -200,9 +206,6 @@ export default {
   margin-top: 10px;
 }
 
-:deep(.el-drawer__header) {
-  margin-bottom: 0px !important;
-}
 
 .btn_position {
   position: absolute;

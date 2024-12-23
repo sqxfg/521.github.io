@@ -233,16 +233,7 @@
   
 
   }
-  const handleAll=()=>{
-    handMovement.value=false
-    if(ids.value.length){
 
-        open.value = true;
-    title.value = "批量指派咨询师";
-    }else{
-        proxy.$modal.msgError("请先选择用户");  
-    }
-  }
   /** 搜索按钮操作 */
   function handleQuery() {
     queryParams.value.pageNum = 1;

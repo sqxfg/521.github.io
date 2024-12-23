@@ -15,14 +15,14 @@
 	
 	._addTitle {
 		display: flex;
-		height: 25px;
-		line-height: 25px;
+		height: 20px;
+		line-height: 20px;
 		margin-bottom: 10px;
 	}
 	
 	._addIcon {
 		padding: 0;
-		width: 6px;
+		width: 4px;
 		margin-right: 10px;
 		height: 100%;
 		display: block;

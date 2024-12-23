@@ -5,7 +5,8 @@
     direction="rtl"
     :modal="true"
     @closed="beforeClose"
-    size="30%"
+    size="25%"
+    class="el-drawer-pr"
     @open="openDrawer"
   >
     <template #header>
@@ -13,9 +14,10 @@
         type == "0" || type == "2" ? "添加单位" : "编辑单位"
       }}</span>
     </template>
+
     <el-form
-      label-width="120px"
-      class="_addInputs"
+      label-width="160px"
+      class="el-form-height"
       :model="formVal"
       ref="formVal"
       :rules="rules"
@@ -23,7 +25,7 @@
       <UniversalTitle :Title="'账号信息'"></UniversalTitle>
       <el-form-item prop="userName" label="登录账号 : ">
         <el-input
-          class="_inputWidth"
+          class="el-drawer-input-width"
           v-model="formVal.userName"
           :disabled="isDisabled"
           placeholder="请输入登录账号"
@@ -33,45 +35,67 @@
 
       <el-form-item prop="nickName" label="使用人姓名 : ">
         <el-input
-          class="_inputWidth"
+          class="el-drawer-input-width"
           v-model="formVal.nickName"
           placeholder="请输入使用人姓名"
           maxlength="50"
         />
       </el-form-item>
+      <span style="color: #aaa; font-size: 12px; margin-left: 155px">
+        手机号可作为登录账号登录该系统
+      </span>
       <el-form-item prop="phonenumber" label="手机号 : ">
         <el-input
-          class="_inputWidth"
+          class="el-drawer-input-width"
           v-model="formVal.phonenumber"
           placeholder="请输入手机号"
         />
-        <div style="color: #aaa; font-size: 12px">
-          手机号可作为登录账号登录该系统
-        </div>
       </el-form-item>
-      <el-form-item prop="specification" label="人员账号生成规则 : " label-width="200px">
-        <el-select placeholder="请选择生成规则" v-model="formVal.specification" class="_inputWidth" @change="changeRule">
-          <el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of ruleList" :key="index" />
+
+      <el-form-item prop="specification" label="人员账号生成规则 : ">
+        <el-select
+          placeholder="请选择生成规则"
+          v-model="formVal.specification"
+          class="m-2 el-drawer-input-width"
+          @change="changeRule"
+        >
+          <el-option
+            :label="item.dictLabel"
+            :value="item.dictValue"
+            v-for="(item, index) of ruleList"
+            :key="index"
+          />
         </el-select>
       </el-form-item>
-      <el-form-item prop="namePrefix" label="人员账号前缀 : " v-if="showRuleInput">
-        <el-input class="_inputWidth" v-model="formVal.namePrefix" placeholder="请输入人员账号前缀" />
+      <el-form-item label="人员账号前缀 : " v-if="showRuleInput">
+        <el-input
+          class="el-drawer-input-width"
+          v-model="formVal.namePrefix"
+          placeholder="请输入人员账号前缀"
+        />
       </el-form-item>
       <UniversalTitle :Title="'单位信息'"></UniversalTitle>
       <el-form-item prop="ParentId" label="上级单位 : ">
         <el-cascader
+          class="m-2 el-drawer-input-width"
           :options="parentIdList"
           @change="onSelectPMenu"
-          :props="{ checkStrictly: true, value: 'orgId', label: 'orgName', emitPath: false }"
+          :props="{
+            checkStrictly: true,
+            value: 'orgId',
+            label: 'orgName',
+            emitPath: false,
+          }"
           clearable
           :disabled="isDisabled2"
           placeholder="请选择上级单位"
           v-model="formVal.ParentId"
-		  ref="cascader"
+          ref="cascader"
         ></el-cascader>
       </el-form-item>
       <el-form-item prop="orgNature" label="单位性质 : ">
         <el-select
+          class="m-2 el-drawer-input-width"
           placeholder="请选择单位性质"
           v-model="formVal.orgNature"
           @change="changeOrgNature"
@@ -85,8 +109,9 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item prop="stage" label="教育阶段 : " v-if="orgNatureVal">
+      <el-form-item label="教育阶段 : " v-if="orgNatureVal">
         <el-select
+          class="m-2 el-drawer-input-width"
           placeholder="请选择教育阶段"
           v-model="formVal.stage"
           :disabled="isDisabled"
@@ -100,8 +125,9 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item prop="educational" label="教育学制 : " v-if="stageVal">
+      <el-form-item label="教育学制 : " v-if="stageVal">
         <el-select
+          class="m-2 el-drawer-input-width"
           placeholder="请选择教育学制"
           v-model="formVal.educational"
           :disabled="isDisabled"
@@ -116,24 +142,24 @@
       </el-form-item>
       <el-form-item prop="orgName" label="单位名称 : ">
         <el-input
-          class="_inputWidth"
+          class="el-drawer-input-width"
           v-model="formVal.orgName"
           placeholder="请输入单位名称"
         />
       </el-form-item>
       <el-form-item prop="AreaCode" label="单位地址 : ">
         <el-cascader
+          class="m-2 el-drawer-input-width"
           placeholder="请选择单位地址"
           v-model="formVal.AreaCode"
           :options="options"
           @change="handleChange"
-		  
         >
         </el-cascader>
       </el-form-item>
       <el-form-item prop="areaAddress" label="详细地址 : ">
         <el-input
-          class="_inputWidth"
+          class="el-drawer-input-width"
           v-model="formVal.areaAddress"
           placeholder="请输入详细地址"
           type="textarea"
@@ -143,7 +169,7 @@
 
       <el-form-item prop="introduce" label="单位简介 : ">
         <el-input
-          class="_inputWidth"
+          class="el-drawer-input-width"
           v-model="formVal.introduce"
           placeholder="请大概描述您单位的简介"
           type="textarea"
@@ -153,6 +179,7 @@
       <el-form-item prop="ContracrDate" label="合同期限 : ">
         <div style="width: 250px">
           <el-date-picker
+            class="el-drawer-input-width"
             v-model="formVal.ContracrDate"
             type="daterange"
             range-separator="~"
@@ -176,7 +203,7 @@
         />
       </el-form-item>
     </el-form>
-    <div class="_btns">
+    <div slot="footer" class="el-drawer-btns">
       <el-button type="primary" @click="cancel('formVal')" class="cancel"
         >取消</el-button
       >
@@ -197,12 +224,17 @@ import {
   validateEducational,
   validateOrgName,
   validateAddress,
-  validateContracrDate, validateSelectRegular, validateInputRegular, validateNamePrefix, validateUserName,
+  validateContracrDate,
+  validateSelectRegular,
+  validateInputRegular,
+  validateNamePrefix,
+  validateUserName,
 } from "@/utils/reg.js";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 import city from "@/assets/city/code.json";
 import {
-  editOrgAnizational, getOrganizationalDetail,
+  editOrgAnizational,
+  getOrganizationalDetail,
   orgAnizational,
 } from "@/api/system/orgAnizational";
 
@@ -298,8 +330,8 @@ export default {
           {
             required: true,
             validator: validateUserName,
-            trigger: 'blur'
-          }
+            trigger: "blur",
+          },
         ],
         phonenumber: [
           {
@@ -335,13 +367,15 @@ export default {
         //   trigger: 'blur',
         //   regName: "生成规则"
         // }],
-        namePrefix: [{
-          required: true,
-          validator: validateNamePrefix,
-          trigger: 'blur',
-          regName: "账号前缀",
-          oldNamePrefix: ""
-        }],
+        namePrefix: [
+          {
+            required: true,
+            validator: validateNamePrefix,
+            trigger: "blur",
+            regName: "账号前缀",
+            oldNamePrefix: "",
+          },
+        ],
         educational: [
           {
             required: true,
@@ -387,21 +421,24 @@ export default {
   methods: {
     changeRule(e) {
       if (e == 1 || e == 0 || e == 5) {
-        this.showRuleInput = true
+        this.showRuleInput = true;
       } else {
-        this.showRuleInput = false
+        this.showRuleInput = false;
       }
     },
 
     onSelectPMenu(e) {
-		this.$refs.cascader.togglePopperVisible(false)
-      getOrganizationalDetail(e).then(res => {
-        if (this.subordinateLevel > 0 && res.data.level >= (this.subordinateLevel - 1)) {
+      this.$refs.cascader.togglePopperVisible(false);
+      getOrganizationalDetail(e).then((res) => {
+        if (
+          this.subordinateLevel > 0 &&
+          res.data.level >= this.subordinateLevel - 1
+        ) {
           this.disabledswitch = false;
         } else {
           this.disabledswitch = true;
         }
-      })
+      });
     },
     changeOrgNature(e) {
       let obj = this.changeVal(this.natureList, e);
@@ -487,6 +524,15 @@ export default {
     },
     // 添加/编辑框
     submitForm(formName) {
+      if (this.formVal.namePrefix) {
+        if (!/^[a-zA-Z]+$/.test(this.formVal.namePrefix)) {
+          this.$message({
+            message: "账号前缀必须纯字母",
+            type: "warning",
+          });
+          return false;
+        }
+      }
       this.$refs[formName].validate((valid) => {
         if (valid) {
           this.formVal.areaCode = this.formVal.AreaCode.join("-");
@@ -574,17 +620,24 @@ export default {
       this.$nextTick(() => {
         if (val && this.type == "1") {
           // 编辑时，当前单位是最低层级，编辑页面不显示是否开启附属单位
-          if (this.subordinateLevel > 0 && val.level > (this.subordinateLevel - 1)) {
+          if (
+            this.subordinateLevel > 0 &&
+            val.level > this.subordinateLevel - 1
+          ) {
             this.disabledswitch = false;
           } else {
             this.disabledswitch = true;
           }
 
           this.formVal = JSON.parse(JSON.stringify(val));
-          if (this.formVal.specification == '1' || this.formVal.specification == '0' || this.formVal.specification == '5') {
-            this.showRuleInput = true
+          if (
+            this.formVal.specification == "1" ||
+            this.formVal.specification == "0" ||
+            this.formVal.specification == "5"
+          ) {
+            this.showRuleInput = true;
           } else {
-            this.showRuleInput = false
+            this.showRuleInput = false;
           }
 
           this.formVal.AreaCode = this.formVal.areaCode.split("-");
@@ -608,7 +661,10 @@ export default {
           }
         } else if (val && this.type == "2") {
           // 添加下级时，当前单位是最低层级的上一级，添加页面不显示是否开启附属单位
-          if (this.subordinateLevel > 0 && val.level > (this.subordinateLevel - 2)) {
+          if (
+            this.subordinateLevel > 0 &&
+            val.level > this.subordinateLevel - 2
+          ) {
             this.disabledswitch = false;
           } else {
             this.disabledswitch = true;
@@ -630,9 +686,9 @@ export default {
       //
       // })
 
-      getData("num_rule").then(res => {
+      getData("num_rule").then((res) => {
         this.ruleList = res.data;
-      })
+      });
     },
   },
   watch: {
@@ -661,9 +717,9 @@ export default {
   /* height: 40px; */
 }
 
-:deep(.el-form-item__label) {
+/* :deep(.el-form-item__label) {
   width: 162px !important;
-}
+} */
 
 ._title {
   color: #000;
@@ -684,7 +740,7 @@ export default {
   justify-content: center;
 }
 
-:deep(.el-tooltip__trigger) {
+/* :deep(.el-tooltip__trigger) {
   width: 250px !important;
-}
+} */
 </style>
