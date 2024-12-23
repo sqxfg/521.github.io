@@ -218,6 +218,7 @@ import {
   getCounselorList,
   scheduling,
   getUserRoleList,
+  getModelDetail,
 } from "@/api/reservation/counselor.js";
 import { getModelList } from "@/api/reservation/roomManage.js";
 import {
@@ -381,6 +382,7 @@ const selectUser = (e) => {
   getUserRoleList(e).then((res) => {
     roleList.value = res.data;
   });
+  getModelDetail(e).then((res) => {});
 };
 const seeModel = () => {
   let modelId = data.value.modelId;
