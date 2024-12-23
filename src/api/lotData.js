@@ -152,5 +152,10 @@ data
 }
 
 
-
-
+export const pageList = (params) => {
+  return request({
+    url: '/hardware/heartMultidimensionalTrain/pageList',
+    method: 'get',
+    params
+  })
+}

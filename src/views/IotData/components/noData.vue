@@ -1,6 +1,10 @@
 <template>
   <div class="nodataBox">
-    <div class="title">
+
+    <div class="title  color666">
+      <div class="img">
+        <img src="@/assets/images/noBuy.png" alt="" />
+      </div>
       您的企业还未购买
       {{ name }} ；您可以联系您的销售经理或客服人员进行咨询和购买~
     </div>
@@ -24,5 +28,12 @@ const { name } = toRefs(props);
   display: flex;
   justify-content: center;
   align-items: center;
+  .img{
+    text-align: center;
+  }
+}
+.color666{
+  color: #666;
+
 }
 </style>
