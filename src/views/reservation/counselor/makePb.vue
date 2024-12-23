@@ -382,7 +382,18 @@ const selectUser = (e) => {
   getUserRoleList(e).then((res) => {
     roleList.value = res.data;
   });
-  getModelDetail(e).then((res) => {});
+  getModelDetail(e).then((res) => {
+    data.value.show = false;
+    // 展示
+    if (res.data.additionalConfiguration == 0) {
+      data.value.show = true;
+      data.value.counselorTitle = res.data.counselorTitle;
+      data.value.counselorProfile = res.data.counselorProfile;
+    } else {
+      // 不展示
+      data.value.show = false;
+    }
+  });
 };
 const seeModel = () => {
   let modelId = data.value.modelId;
