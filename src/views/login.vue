@@ -1,9 +1,9 @@
 <template>
   <div class="login">
-    <div class="leftIcon" @click="gomenhu">
+    <!-- <div class="leftIcon" @click="gomenhu">
       <img style="width: 20px" src="@/assets/icons/svg/loginLeftIcon.svg" />
       <div style="margin-left: 5px">前往官网</div>
-    </div>
+    </div> -->
     <div class="login-view left-view">
       <div class="left-view-list">
         <h3 class="title">心理生态云平台</h3>

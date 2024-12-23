@@ -169,7 +169,13 @@ export function getUserRoleList(userId) {
         method: 'get'
     })
 }
-
+// 排班时候查询附加配置信息
+export function getModelDetail(counselorId) {
+    return request({
+        url: `/system/scheduling/getCounselorSchedulingInfo?counselorId=${counselorId}`,
+        method: 'get'
+    })
+}
 //  获取游客人员列表 
 export function getOrgVisitor() {
     return request({

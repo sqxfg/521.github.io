@@ -104,6 +104,7 @@
 								<div v-if="p.scaleId=='8e781fccf8f74eb6a2786cf6bfa16b91'"  v-html="p.analysis "></div>
 								<div v-else  >
 									{{ p.analysis }}
+									
 								</div>
 							</div>
 						</div>

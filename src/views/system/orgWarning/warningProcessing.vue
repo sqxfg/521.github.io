@@ -229,6 +229,21 @@
 	};
 </script>
 <style scoped>
+	:deep(.el-step__icon) {
+	    width: 40px;
+	    height: 40px;
+	    font-size: 20px;
+	}
+	
+	:deep(.el-step__title) {
+	    font-weight: 100 !important;
+	}
+	
+	:deep(.el-step__line) {
+	    left: 60% !important;
+	    right: -40% !important;
+	    top: 20px !important;
+	}
 	.marginT30 {
 		margin-top: 55px;
 	}
