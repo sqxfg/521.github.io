@@ -1,101 +1,111 @@
 <!-- 物联数据--智能呐喊/击打宣泄仪 -->
 
 <template>
-    <div class="app-container">
-        <el-tabs v-model="data.titleChange" @tab-click="setData(data.titleChange)">
-      <el-tab-pane label="测评报告" name="0">
-       
-      </el-tab-pane>
-      <el-tab-pane label="检测报告" name="1">
-        </el-tab-pane>
-
+  <div class="app-container" v-if="isShow">
+    <el-tabs v-model="data.titleChange" @tab-click="setData(data.titleChange)">
+      <el-tab-pane label="量表测评报告" name="0"> </el-tab-pane>
+      <el-tab-pane label="生理检测报告" name="1"> </el-tab-pane>
     </el-tabs>
-        <component :is="data.type"  :dataType="data.dataList" :deviceType="data.deviceType" :testType="data.dataLists" :parentMethod="handleChildEvent" :parentMethods="handleChildEvents"  ></component>
-    
-    </div>
+    <component
+      :is="data.type"
+      :dataType="data.dataList"
+      :deviceType="data.deviceType"
+      :testType="data.dataLists"
+      :parentMethod="handleChildEvent"
+      :parentMethods="handleChildEvents"
+    ></component>
+  </div>
+  <div class="app-container" v-else>
+    <no-data :name="data.deviceType"></no-data>
+  </div>
 </template>
 <script setup name="Tourist">
-import { ref, reactive, toRefs, watch, onMounted,provide } from "vue";
-import evaluationReport from './components/evaluationReport'
-import testReport from './components/testReport'
-import {whoopReport  } from "@/api/lotData";
-import {ElMessage} from 'element-plus'
+import { ref, reactive, toRefs, watch, onMounted, provide } from "vue";
+import { getStorage } from "@/utils/auth.js";
+import noData from "./components/noData";
+import { getEquipmentInfo } from "@/api/system/getEquipmentInfo";
+import evaluationReport from "./components/evaluationReport";
+import testReport from "./components/testReport";
+import { whoopReport } from "@/api/lotData";
+import { ElMessage } from "element-plus";
+const isShow = ref(false);
 const data = reactive({
-    deviceType:'智能呐喊/击打宣泄仪',
-    type:testReport,
-    titleChange:'1',
-    dataList:{
-     addform:[],
-    total:0,
-    loading:true,
-    },
-    dataLists:{
-     addform:[],
-    total:0,
-    loading:true,
-    }
+  deviceType: "智能呐喊/击打宣泄仪",
+  type: testReport,
+  titleChange: "1",
+  dataList: {
+    addform: [],
+    total: 0,
+    loading: true,
+  },
+  dataLists: {
+    addform: [],
+    total: 0,
+    loading: true,
+  },
 
-    // 表单参数
+  // 表单参数
 
-    // 查询参数
+  // 查询参数
 });
-import useUserStore from '@/store/modules/user'
-	const userStore = useUserStore()
-onMounted(()=>{
+import useUserStore from "@/store/modules/user";
+const userStore = useUserStore();
+onMounted(() => {
+  let data = {
+    orgId: getStorage("orgId"),
+    softwarebrand: "15",
+  };
+  getEquipmentInfo(data).then((res) => {
+    isShow.value = res.data;
+  });
+});
 
-})
-
-const handleChildEvent=(item)=>{
-    data.dataList.loading = false;
-    ElMessage({
-					message: '暂无数据',
-					type: 'warning'
-				})
-
-}
-  const handleChildEvents=(item)=>{
-    whoopReport(item).then(res=>{
-        if(res.code==200){
-
-            data.dataLists.addform=res.data.records
-            data.dataLists.total = res.data.total;
-            data.dataLists.loading = false;
-        }
-    
-    })
-}
+const handleChildEvent = (item) => {
+  data.dataList.loading = false;
+  ElMessage({
+    message: "暂无数据",
+    type: "warning",
+  });
+};
+const handleChildEvents = (item) => {
+  whoopReport(item).then((res) => {
+    if (res.code == 200) {
+      data.dataLists.addform = res.data.records;
+      data.dataLists.total = res.data.total;
+      data.dataLists.loading = false;
+    }
+  });
+};
 // async function handleChildEvents(item){
 //       let b = await queryAllPage(item)
 //       console.log(b,'2')
 // }
-const setData=(item)=>{
-    console.log(item)
-    if(item==0){
-        data.type=testReport
-    }else{
-        data.type= evaluationReport
-    }
-       data.titleChange=item;
-}
+const setData = (item) => {
+  console.log(item);
+  if (item == 0) {
+    data.type = testReport;
+  } else {
+    data.type = evaluationReport;
+  }
+  data.titleChange = item;
+};
 </script>
-<style  lang="scss" scoped>
-.titChange{
-    display: flex;
-    margin-bottom: 2vh;
-    .tit{
-        width: 50%;
-        text-align: center;
-     
-        cursor: pointer;
-        height: 8vh;
-        line-height: 8vh;
-        border: 1px  solid #D7D7D7;
-        
-    }
-    
+<style lang="scss" scoped>
+.titChange {
+  display: flex;
+  margin-bottom: 2vh;
+  .tit {
+    width: 50%;
+    text-align: center;
+
+    cursor: pointer;
+    height: 8vh;
+    line-height: 8vh;
+    border: 1px solid #d7d7d7;
+  }
 }
-.enter{
-    background: #409EFF;
-    color: #fff;
+.enter {
+  background: #409eff;
+  color: #fff;
 }
 </style>

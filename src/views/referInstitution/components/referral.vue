@@ -157,7 +157,6 @@
 	}
 	const beforeClose = () => {
 		proxy.parentMethod(false)
-		cancel()
 	}
 	const submitForm = async (formEl) => {
 		proxy.$refs[formEl].validate(valid=>{

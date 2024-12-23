@@ -2,16 +2,18 @@
 
 <template>
   <div class="app-container">
-      <el-tabs v-model="data.titleChange" @tab-click="setData(data.titleChange)">
-    <el-tab-pane label="测评报告" name="0">
-     
-    </el-tab-pane>
-    <el-tab-pane label="检测报告" name="1">
-      </el-tab-pane>
-
-  </el-tabs>
-      <component :is="data.type"  :dataType="data.dataList" :deviceType="data.deviceType" :testType="data.dataLists" :parentMethod="handleChildEvent" :parentMethods="handleChildEvents"  ></component>
-  
+    <el-tabs v-model="data.titleChange" @tab-click="setData(data.titleChange)">
+      <el-tab-pane label="量表测评报告" name="0"> </el-tab-pane>
+      <el-tab-pane label="生理检测报告" name="1"> </el-tab-pane>
+    </el-tabs>
+    <component
+      :is="data.type"
+      :dataType="data.dataList"
+      :deviceType="data.deviceType"
+      :testType="data.dataLists"
+      :parentMethod="handleChildEvent"
+      :parentMethods="handleChildEvents"
+    ></component>
   </div>
 </template>
 <script setup name="Tourist">
@@ -23,7 +25,7 @@ import { ElMessage } from "element-plus";
 const data = reactive({
   deviceType: "心脑协调放松仪",
   type: evaluationReport,
-  titleChange: '0',
+  titleChange: "0",
   dataList: {
     addform: [],
     total: 0,
@@ -44,20 +46,19 @@ const userStore = useUserStore();
 onMounted(() => {});
 
 const handleChildEvent = (item) => {
-    item.flag='0'
-  
-    heartBqueryPage(item).then((res) => {
+  item.flag = "0";
+
+  heartBqueryPage(item).then((res) => {
     if (res.code == 200) {
       data.dataList.addform = res.data.records;
       data.dataList.total = res.data.total;
       data.dataList.loading = false;
     }
   });
-
 };
 const handleChildEvents = (item) => {
-  item.flag='1'
-    heartBqueryPage(item).then((res) => {
+  item.flag = "1";
+  heartBqueryPage(item).then((res) => {
     if (res.code == 200) {
       data.dataLists.addform = res.data.records;
       data.dataLists.total = res.data.total;
@@ -73,12 +74,12 @@ const setData = (item) => {
   if (item == 0) {
     data.type = testReport;
   } else {
-    data.type =evaluationReport ;
+    data.type = evaluationReport;
   }
   data.titleChange = item;
 };
 </script>
-<style  lang="scss" scoped>
+<style lang="scss" scoped>
 .titChange {
   display: flex;
   margin-bottom: 2vh;
