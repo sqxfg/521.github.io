@@ -8,22 +8,21 @@
     :modal="true"
     @closed="beforeClose"
     @open="openDrawer"
+    :title="headerTitle"
   >
-    <template #header>
-      <span class="_title">{{
-        type == 0 || type == "2" ? "添加组织" : "编辑"
-      }}</span>
-    </template>
+    <div class="el-drawer-line" style="margin-top: 20px"></div>
     <el-form
+      label-position="left"
+      style="margin-top: 20px"
       v-if="type == '3'"
-      label-width="155px"
+      label-width="100px"
       class="el-form-height"
       :model="formVal"
       ref="formVal"
     >
-      <el-form-item label="字段名称">组织类型</el-form-item>
-      <el-form-item label="字段类型">选项</el-form-item>
-      <el-form-item label="字段选项"> </el-form-item>
+      <el-form-item label="字段名称：">组织类型</el-form-item>
+      <el-form-item label="字段类型：">选项</el-form-item>
+      <el-form-item label="字段选项："> </el-form-item>
       <div
         v-for="(item, index) in formVal.EidtVal"
         :key="index"
@@ -42,6 +41,7 @@
           <el-button
             type="primary"
             v-if="item.increaseType != 0"
+            icon="Delete"
             @click="delecElement(item.typeId)"
             class="cancel"
             >删除
@@ -49,6 +49,7 @@
         </el-form-item>
       </div>
     </el-form>
+
     <el-form
       v-else
       label-width="155px"
@@ -60,6 +61,7 @@
       <el-form-item
         prop="SuperiorsId"
         label="上级组织 : "
+        style="margin-left: -70px"
         v-if="formVal.superiorsId != '0'"
       >
         <el-cascader
@@ -71,23 +73,38 @@
           class="m-2 el-drawer-input-width"
           placeholder="请选择上级组织"
           v-model="formVal.SuperiorsId"
+          style="width: 344px !important"
           ref="cascader"
         ></el-cascader>
       </el-form-item>
-      <el-form-item prop="strName" label="组织名称 : ">
+      <div class="text-right" style="margin-right: 30px">
+        目前仅支持单个组织批量添加；若在多组织下批量添加可尝试多次添加或者导入添加
+      </div>
+      <el-form-item
+        v-if="type != 4"
+        style="margin-left: -70px"
+        prop="strName"
+        label="组织名称 : "
+      >
         <el-input
           v-model="formVal.strName"
           placeholder="请输入组织名称"
           class="el-drawer-input-width"
+          style="width: 344px !important"
           :disabled="type === '1' && this.formVal.upgrade"
         />
       </el-form-item>
 
-      <el-form-item prop="strType" label="组织类型 : ">
+      <el-form-item
+        style="margin-left: -70px"
+        prop="strType"
+        label="组织类型 : "
+      >
         <el-select
           placeholder="请选择组织类型"
           v-model="formVal.strType"
           class="m-2 el-drawer-input-width"
+          style="width: 344px !important"
         >
           <el-option
             :label="item.typeName"
@@ -100,6 +117,7 @@
 
       <el-form-item
         prop="grade"
+        style="margin-left: -70px"
         label="年级信息 : "
         v-if="this.orgNature === '0' && type === '1'"
       >
@@ -107,15 +125,22 @@
           v-model="formVal.grade"
           placeholder="请输入年级信息"
           class="el-drawer-input-width"
+          style="width: 344px !important"
         />
       </el-form-item>
 
-      <el-form-item prop="headUser" label="组织负责人 : ">
+      <el-form-item
+        v-if="type != 4"
+        style="margin-left: -70px"
+        prop="headUser"
+        label="组织负责人 : "
+      >
         <el-select
           placeholder="请选择组织负责人"
           v-model="formVal.headUser"
           @change="changeHeadUser($event)"
           class="m-2 el-drawer-input-width"
+          style="width: 344px !important"
         >
           <el-option
             :label="item.nickName"
@@ -125,10 +150,24 @@
           />
         </el-select>
         <!-- <div>当前负责人未关联管理员角色，请及时关联对应账号角色</div> -->
-        <div style="color: #d88208">
-          负责人不存在的话，请在子管理员页面添加。
-        </div>
       </el-form-item>
+      <!-- <div style="color: #d88208; text-align: center; margin-bottom: 10px">
+        负责人不存在的话，请在子管理员页面添加。
+      </div> -->
+      <div class="lable-title" v-if="type == 4">输入您要添加的组织 :</div>
+      <el-form-item v-if="type == 4" prop="strName">
+        <el-input
+          type="textarea"
+          style="margin: 0"
+          :rows="6"
+          v-model="formVal.strName"
+          placeholder="输入您要添加的组织,用【Enter】键换行隔开"
+          clearable
+        />
+      </el-form-item>
+      <div class="text-right" v-if="type == 4">
+        批量添加组织时请用【Enter】键换行隔开，否则无法正确添加！
+      </div>
       <el-form-item
         prop="headUserRoleId"
         label="该负责人关联的角色 : "
@@ -147,22 +186,27 @@
           />
         </el-select>
       </el-form-item>
-	  <!-- 1不升级 0升级-->
+      <!-- 1不升级 0升级-->
       <!--			<el-form-item prop="upgrade" label="是否跟随平台进行升级 : " v-if="orgNature=='0'">-->
       <!--				<el-switch v-model="formVal.upgrade"-->
       <!--					style="&#45;&#45;el-switch-on-color: #13ce66; &#45;&#45;el-switch-off-color: #ff4949" />-->
       <!--			</el-form-item>-->
     </el-form>
 
-    <el-form-item>
-      <el-button type="primary" v-if="isAdd" @click="addElement" class=" "
+    <div slot="footer" class="el-drawer-btns">
+      <el-button icon="Plus" v-if="isAdd" @click="addElement" class=" "
         >添加</el-button
       >
-    </el-form-item>
-    <div slot="footer" class="el-drawer-btns">
-      <el-button type="primary" @click="cancel('formVal')" class="cancel"
-        >取消</el-button
+      <el-button
+        type="primary"
+        v-if="isAdd"
+        @click="cancel('formVal')"
+        class=" "
+        >完成</el-button
       >
+      <!-- <el-button type="primary" @click="cancel('formVal')" class="cancel"
+        >取消</el-button
+      > -->
       <el-button
         v-if="type != '3'"
         @click="submitForm('formVal', '0')"
@@ -186,6 +230,7 @@ import {
   editStructureType,
   delectStructureType,
   getStructure,
+  addStructureBatch,
 } from "@/api/system/structure";
 
 import {
@@ -195,6 +240,7 @@ import {
   validateOrganization,
 } from "@/utils/reg.js";
 import { getListUser } from "@/api/system/orgUser";
+// import { el } from "element-plus/lib/locale/index.js";
 export default {
   data() {
     return {
@@ -206,6 +252,7 @@ export default {
       isDisabled: false,
       userList: "",
       roleList: "",
+      headerTitle: "",
       formVal: {
         superiorsId: "",
         SuperiorsId: "",
@@ -236,7 +283,7 @@ export default {
         strName: [
           {
             required: true,
-            validator: validateOrgName,
+            message: "请输入组织名称",
             trigger: "blur",
           },
         ],
@@ -247,6 +294,13 @@ export default {
             trigger: "blur",
           },
         ],
+        // strNames: [
+        //   {
+        //     required: true,
+        //     message: "请输入您要添加的组织",
+        //     trigger: "blur",
+        //   },
+        // ],
       },
     };
   },
@@ -304,6 +358,13 @@ export default {
       });
     },
     openDrawer() {
+      if (this.type == "4") {
+        this.headerTitle = "批量添加组织";
+      } else if (this.type == 0 || this.type == "2") {
+        this.headerTitle = "添加组织";
+      } else {
+        this.headerTitle = "编辑组织";
+      }
       let data = {
         status: "0",
         orgId: getStorage("orgId"),
@@ -345,7 +406,7 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          if (this.formVal.upgrade ) {
+          if (this.formVal.upgrade) {
             this.formVal.upgrade = "0";
           } else {
             this.formVal.upgrade = "1";
@@ -356,6 +417,7 @@ export default {
           } else {
             this.formVal.superiorsId = this.formVal.SuperiorsId;
           }
+          console.log(this.formVal, this.type, "type");
           if (this.type == 0 || this.type == 2) {
             this.formVal.level = parseInt(parseInt(this.formVal.level) + 1);
             structure(this.formVal).then((res) => {
@@ -368,6 +430,21 @@ export default {
                 this.$parent.getList();
               }
             });
+          } else if (this.type == "4") {
+            // let strNames = this.formVal.strName.split("\n");
+            this.formVal.level = parseInt(parseInt(this.formVal.level) + 1);
+            addStructureBatch(this.formVal)
+              .then((res) => {
+                if (res.code == "200") {
+                  this.$message({
+                    message: "批量添加成功",
+                    type: "success",
+                  });
+                  this.$parent.rightDrawer = false;
+                  this.$parent.getList();
+                }
+              })
+              .catch((err) => {});
           } else if (this.type == "1") {
             editStructure(this.formVal).then((res) => {
               if (res.code == "200") {
@@ -508,7 +585,24 @@ export default {
 /* ._input {
   width: 250px;
 } */
-
+.text-right {
+  font-size: 12px;
+  color: #7a7b80;
+  margin-bottom: 20px;
+}
+.lable-title {
+  color: #606266;
+  font-size: 14px;
+}
+.lable-title::before {
+  content: "*";
+  color: #f56d6d;
+  display: inline-block;
+  width: 4px;
+  height: 10px;
+  line-height: 14px;
+  margin-right: 5px;
+}
 :deep(.asterisk-left) {
   margin-top: 10px !important;
   margin-right: 35px !important;
