@@ -406,7 +406,7 @@
 		height: 62vh;
 		overflow: auto;
 		margin-top: 38px;
-
+		padding-left: 245px;
 	}
 
 	.active1Style {
