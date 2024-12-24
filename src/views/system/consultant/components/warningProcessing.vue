@@ -199,7 +199,7 @@ export default {
       dataJson: "",
     };
   },
-  props: ["rightDrawer", "type", "tab", "row", "tableCheckedVal"],
+    props: ["rightDrawer", "type", "tab", "row", "tableCheckedVal"],
   methods: {
     openPersonList() {
       this.showPerson = !this.showPerson;
