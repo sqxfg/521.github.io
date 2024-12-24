@@ -378,7 +378,6 @@ const checkEvaluation = (e) => {
 
 // 选择人员
 const selectUser = (e) => {
-  console.log(e, 179);
   getUserRoleList(e).then((res) => {
     roleList.value = res.data;
   });
