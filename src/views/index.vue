@@ -357,7 +357,8 @@
 
 <script>
 import { driver } from "driver.js"; // 引入driver.js
-import "driver.js/dist/driver.css"; // 引入driver.js的样式
+// import "driver.js/dist/driver.css"; // 引入driver.js的样式
+import "../layout/driver.css";
 import {
   getOrganizationalDetail,
   saveOrganizational,
