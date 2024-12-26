@@ -92,9 +92,9 @@
           <el-button link type="primary" @click="handleUpdate(scope.row, '1')">
             查看</el-button
           >
-          <el-button link type="primary" @click="handleUpdate(scope.row, '2')">
+          <!-- <el-button link type="primary" @click="handleUpdate(scope.row, '2')">
             配置</el-button
-          >
+          > -->
         </template>
       </el-table-column>
     </el-table>

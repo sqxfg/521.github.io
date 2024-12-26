@@ -134,51 +134,7 @@
 			 />
 		</div>
 		<!-- 添加弹窗 -->
-		 <el-drawer :title="title" v-model="open" @close="handleClose"  size="92vw" modal-class="custom-drawer-modal">
-			 <el-form ref="addformRef" :model="addform">
-				 <el-form-item prop="labelId">
-				 	<el-select style="width:350px;" @change="handleSelectChange" @blur="handleSelectBlur" v-model="queryParams.labelId" :multiple="true"  placeholder="请选择标签">
-				 		<el-option v-for="item in labelList" :key="item.labelId" :label="item.name"
-				 			:value="item.labelId" />
-				 	</el-select>
-				 </el-form-item>
-			 </el-form>
-			 <div style="position: relative;">
-			 <el-table :data="addTableList" ref="addtableRef" style="width: 100%" @selection-change="handleSelectionChange" :row-key="getRowKeys">
-			 	 <el-table-column type="selection" width="50" align="center"  :reserve-selection="true"/>
-			 	 <el-table-column type="index" width="50" align="center" label="序号"/>
-			     <el-table-column prop="coverSrc" align="center" label="封面图片" >
-			 		<template #default="scope">
-			 			<div style="display: flex;align-items: center;height: 100%;justify-content: center;">
-			 				<img :src="scope.row.coverSrc" width="90" height="50" alt="封面图"/>
-			 			</div>
-			 		</template>
-			 	</el-table-column> 
-			 	<el-table-column prop="title" align="center" label="标题" />
-			 	<el-table-column prop="labelNames" align="center" label="标签">
-			 		<template #default="scope">
-			 			<div v-for="item in scope.row.labelNameArr">
-			 				{{item}}
-			 			</div>
-			 		</template>
-			 	</el-table-column>
-				<el-table-column prop="trainingExplain" align="center" label="训练说明" ></el-table-column>
-			    <el-table-column prop="quoteNumLabel" align="center" label="状态" >
-			    </el-table-column>  
-			  </el-table>
-			  <pagination
-			     v-show="addTotal > 0"
-			     :total="addTotal"
-			     v-model:page="addform.pageNum"
-			     v-model:limit="addform.pageSize"
-			     @pagination="getAddTableList"
-			  />
-			  </div>
-			  <view class="view-btn">
-			  	<el-button type="primary"   @click="handleAddData">添加</el-button>
-			  	<el-button   @click="handleCancel">取消</el-button>
-			  </view>
-		</el-drawer>
+
 		<!-- 详情 -->
 		<el-drawer title="训练详情" destroy-on-close v-model="openInfo" @close="handleInfoClose" :size="drawerOverWidth" modal-class="custom-drawer-modal custom-drawer-modal1">
 			<info v-model:RowId="tableRowId" v-model:Open="openInfo" v-model:videoCurrentTime="videoCurrentTime" ></info>
@@ -255,64 +211,20 @@
 		}
 		
 	}
-	const getRowKeys=(row)=>{
-		return row.id
-	}
-	const handleSelectChange=(e)=>{
-		
-		addform.value.labels=e.toString()
-		console.log(addform.value,"ererer")
-		getAddTableList()
-	}
-	const handleSelectBlur=(e)=>{
-		
-	}
+
 	//关闭详情
 	const handleInfoClose=()=>{
 		openInfo.value=true
 	}
-	const handleSelectionChange=(arr)=>{
-		console.log(arr,"123")
-		let checkArr=[];
-		arr.forEach((item,i)=>{
-			if(item.quoteNum=='1'){
-				console.log(proxy,"proxy")
-				proxy.$refs.addtableRef.toggleRowSelection(item,false);
-				proxy.$modal.msgError("已经引用的数据不能重复引用！");
-				return false;
-			}else{
-				checkArr.push(item)
-			}
-		})
-		console.log(arr,"arr")
-		console.log(checkArr,"arr")
-		checkedList.value=checkArr;
-	}
-	//添加数据确定事件
-	const handleAddData=()=>{
-		let data={
-			mentalTrainingIds:'',// 单位心理训练ID
-			orgId:getStorage("orgId"),// 单位ID
-		}
-		console.log(checkedList.value)
-		checkedList.value.forEach((item,i)=>{
-			data.mentalTrainingIds+=item.id+','
-		})
-		addData(data).then(res=>{
-			handleClose();
-			getListFun()
-		})
-	}
-	//添加弹窗的取消事件
-	const handleCancel=()=>{
-		checkedList.value=[];
-		open.value=false;
-		//proxy.$refs.addtableRef.clearSelection()//toggleRowSelection(addTableList.value,false);
-	}
 	//添加
 	const handleAddFun=()=>{
-		open.value=true;
-		getAddTableList()
+		proxy.$router.push({
+    path: "/popular/mentalTrainingOrg/edit",
+	query: { 
+		title: '添加训练',
+
+	},
+  });
 	}
 	
 	//添加训练内容弹窗关闭
@@ -339,9 +251,18 @@
 		queryParams.value.pageNum = 1;
 		getListFun();
 	}
-	const handleLook=(e)=>{
+			const handleLook=(e)=>{
 		tableRowId.value=e.mentalTrainingId
 		openInfo.value=true;
+		proxy.$router.push({
+    path: "/popular/mentalTrainingOrg/info",
+	query: { 
+		title: '心理训练查看',
+		Open: openInfo.value,
+		RowId: tableRowId.value,
+		videoCurrentTime: videoCurrentTime.value,
+	},
+		})
 	}
 	//置顶
 	const handleSetTop=(e)=>{

@@ -11,15 +11,13 @@ COPY ./dist /home/daotu/projects/daotu-ui/dist
 COPY ./pc-user /home/daotu/projects/daotu-ui/pc-user
 #复制服务站h5
 COPY ./dtuser /home/daotu/projects/dtuser
-#复制xyl服务站h5
-COPY ./xyluser /home/daotu/projects/xyluser
 #复制成长空间h5
 COPY ./dtgrowUp /home/daotu/projects/dtgrowUp
 #复制公众号h5
 COPY ./gzhuser /home/daotu/projects/gzhuser
 #COPY ./bbt525.cn.key /etc/nginx/
 #COPY ./bbt525.cn.pem /etc/nginx/
-COPY ./80k6HK40P6.txt /home/daotu/projects/daotu-ui
+#COPY ./BN9iQqSGGL.txt /home/daotu/projects/daotu-ui
 # 指定路径
 WORKDIR /home/daotu/projects/daotu-ui/
 # 复制conf文件到路径
