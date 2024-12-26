@@ -241,6 +241,7 @@
         </el-form-item>
         <!--				<div class="textStyle">账号生成规则为：【SDDT+年月日+序列】例如：SDDT202305071</div>-->
         <el-form-item
+          prop="namePrefix"
           label="人员账号前缀 : "
           v-if="showRuleInput && formVal.orgNature !== '5'"
         >
@@ -680,77 +681,77 @@ export default {
 
     // 添加/编辑框
     submitForm() {
-      if (this.formVal.namePrefix) {
-        if (!/^[a-zA-Z]+$/.test(this.formVal.namePrefix)) {
-          this.$message({
-            message: "账号前缀必须纯字母",
-            type: "warning",
-          });
-          return;
-        } else {
-          return true;
-        }
-      }
-      this.$refs["formVal"].validate((valid) => {
-        if (valid) {
-          this.$refs["formVal1"].validate((valid) => {
-            if (valid) {
-              console.log("123", this.formVal);
-              if (this.formVal.reportsLimitation) {
-                this.formVal.reportsLimitation = "0";
-              } else {
-                this.formVal.reportsLimitation = "1";
-              }
-              if (this.formVal.subordinateLimitation) {
-                this.formVal.subordinateLimitation = "0";
-              } else {
-                this.formVal.subordinateLimitation = "1";
-              }
-              if (this.formVal.AreaCode.length > 0) {
-                this.formVal.areaCode = this.formVal.AreaCode.join("-");
-              }
-              this.formVal.user.nickName = this.formVal.nickName;
-              this.formVal.user.userName = this.formVal.userName;
-              this.formVal.user.phonenumber = this.formVal.phonenumber;
-              let roleIds = [];
-              roleIds.push(this.formVal.roleIds);
-              this.formVal.user.roleIds = roleIds;
+      if (
+        this.formVal.namePrefix &&
+        !/^[a-zA-Z]+$/.test(this.formVal.namePrefix)
+      ) {
+        this.$message({
+          message: "账号前缀必须纯字母",
+          type: "warning",
+        });
+        return false;
+      } else {
+        this.$refs["formVal"].validate((valid) => {
+          if (valid) {
+            this.$refs["formVal1"].validate((valid) => {
+              if (valid) {
+                console.log("123", this.formVal);
+                if (this.formVal.reportsLimitation) {
+                  this.formVal.reportsLimitation = "0";
+                } else {
+                  this.formVal.reportsLimitation = "1";
+                }
+                if (this.formVal.subordinateLimitation) {
+                  this.formVal.subordinateLimitation = "0";
+                } else {
+                  this.formVal.subordinateLimitation = "1";
+                }
+                if (this.formVal.AreaCode.length > 0) {
+                  this.formVal.areaCode = this.formVal.AreaCode.join("-");
+                }
+                this.formVal.user.nickName = this.formVal.nickName;
+                this.formVal.user.userName = this.formVal.userName;
+                this.formVal.user.phonenumber = this.formVal.phonenumber;
+                let roleIds = [];
+                roleIds.push(this.formVal.roleIds);
+                this.formVal.user.roleIds = roleIds;
 
-              if (this.formVal.ContracrDate.length > 1) {
-                this.formVal.contractPeriod =
-                  this.formVal.ContracrDate[0] +
-                  "~" +
-                  this.formVal.ContracrDate[1];
+                if (this.formVal.ContracrDate.length > 1) {
+                  this.formVal.contractPeriod =
+                    this.formVal.ContracrDate[0] +
+                    "~" +
+                    this.formVal.ContracrDate[1];
+                }
+                console.log(this.formVal, "formVal");
+                addCustomer(this.formVal)
+                  .then((res) => {
+                    if (res.code == "200") {
+                      this.$message({
+                        message: "添加成功",
+                        type: "success",
+                      });
+                      setTimeout(() => {
+                        this.cancel();
+                      }, 500);
+                    }
+                  })
+                  .catch((error) => {
+                    if (this.formVal.reportsLimitation == 0) {
+                      this.formVal.reportsLimitation = true;
+                    } else {
+                      this.formVal.reportsLimitation = false;
+                    }
+                    if (this.formVal.subordinateLimitation == 0) {
+                      this.formVal.subordinateLimitation = true;
+                    } else {
+                      this.formVal.subordinateLimitation = false;
+                    }
+                  });
               }
-              console.log(this.formVal, "formVal");
-              addCustomer(this.formVal)
-                .then((res) => {
-                  if (res.code == "200") {
-                    this.$message({
-                      message: "添加成功",
-                      type: "success",
-                    });
-                    setTimeout(() => {
-                      this.cancel();
-                    }, 500);
-                  }
-                })
-                .catch((error) => {
-                  if (this.formVal.reportsLimitation == 0) {
-                    this.formVal.reportsLimitation = true;
-                  } else {
-                    this.formVal.reportsLimitation = false;
-                  }
-                  if (this.formVal.subordinateLimitation == 0) {
-                    this.formVal.subordinateLimitation = true;
-                  } else {
-                    this.formVal.subordinateLimitation = false;
-                  }
-                });
-            }
-          });
-        }
-      });
+            });
+          }
+        });
+      }
     },
 
     cancel() {
