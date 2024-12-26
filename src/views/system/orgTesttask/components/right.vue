@@ -83,7 +83,7 @@
 					width="100" />
 				<el-table-column prop="taskRange" label="测评人员" show-overflow-tooltip>
 					<template #default="scope">
-						<div>{{scope.row.taskRange.slice(0, -1)}}</div>
+						<div>{{scope.row.taskRange}}</div>
 					</template>
 				</el-table-column>
 				<el-table-column prop="visType" label="人员类型" show-overflow-tooltip>
