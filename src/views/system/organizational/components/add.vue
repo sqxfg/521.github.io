@@ -67,11 +67,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item
-        prop="namePrefix"
-        label="人员账号前缀 : "
-        v-if="showRuleInput"
-      >
+      <el-form-item label="人员账号前缀 : " v-if="showRuleInput">
         <el-input
           class="el-drawer-input-width"
           v-model="formVal.namePrefix"

@@ -32,7 +32,7 @@
               >-已排班</span
             >
           </div>
-          <el-image class="roomImg" :src="item.image" fit="contain"></el-image>
+          <el-image class="roomImg" :src="item.image"></el-image>
           <!-- <div class="roomImg"></div> -->
           <div class="msgBox">
             <div class="roomName">{{ item.consultingName }}</div>
