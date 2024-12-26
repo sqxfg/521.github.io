@@ -14,7 +14,7 @@
 			  placeholder="请输入设备名称"
 			/>
 		  </el-form-item>
-		  <el-form-item prop="openAirconditionFlag" label="是否启用空调 : ">
+		  <el-form-item prop="openAirconditionFlag"   v-if="list.softwarebrand==5"  label="是否启用空调 : ">
 			<el-switch
 		v-model="data.formVal.openAirconditionFlag"
 		size="large"

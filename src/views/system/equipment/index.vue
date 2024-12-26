@@ -97,7 +97,6 @@
             >解除绑定</el-button
           >
           <el-button
-          v-if="scope.row.softwarebrand==5"
             link
             type="primary"
             v-hasPermi="['system:orgEquipment:setAircondition']"
