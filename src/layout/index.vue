@@ -41,8 +41,7 @@
 <script setup>
 import { reactive, ref, onMounted, onUnmounted } from "vue";
 import { driver } from "driver.js"; // 引入driver.js
-// import "driver.js/dist/driver.css"; // 引入driver.js的样式
-import "./driver.css";
+import "driver.js/dist/driver.css"; // 引入driver.js的样式
 import { useWindowSize } from "@vueuse/core";
 import leaderMenus from "./components/Sidebar/LeaderMenu";
 import { AppMain, Navbar, Settings, TagsView } from "./components";

@@ -280,7 +280,7 @@ const addrules={
 			text:undefined,// 文章内容
 		}
 		proxy.resetForm("addformRef");
-		proxy.$router.go(-1);
+        proxy.$router.push("/popular/training");
 	}
 	const getVideoId=(val)=>{
 		console.log(val,"00000000000000",sys_file_type.value)

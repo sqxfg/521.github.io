@@ -236,11 +236,7 @@
         <div class="textStyle" v-if="formVal.orgNature !== '5'">
           账号生成规则为：【SDDT+年月日+序列】例如：SDDT202305071
         </div>
-        <el-form-item
-          prop="namePrefix"
-          label="人员账号前缀 : "
-          v-if="showRuleInput"
-        >
+        <el-form-item label="人员账号前缀 : " v-if="showRuleInput">
           <el-input
             class="_inputWidth"
             v-model="formVal.namePrefix"
@@ -640,8 +636,7 @@ export default {
       this.formVal.ContracrDate = this.formVal.contractPeriod.split("~");
       if (
         this.formVal.specification == "0" ||
-        this.formVal.specification == "1" ||
-        this.formVal.specification == "5"
+        this.formVal.specification == "1"
       ) {
         this.showRuleInput = true;
       } else {

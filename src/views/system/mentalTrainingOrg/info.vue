@@ -1,8 +1,5 @@
 <template>
-	<div class="backView" >
-		<backTop backTitle="科普详情"></backTop>
-		<div class="app-container backfroundNone" style="position: relative;padding-bottom: 5vw;">
-		<div class="infoTip">基本信息</div>
+	<div class="popularinfo" style="width:$base-leaderbar-width;">
 		<el-descriptions :column="1" :size="size" label-align='right' direction="horizontal" :style="blockMargin">
 			<el-descriptions-item label="标题:">{{info.title}}</el-descriptions-item>
 			<el-descriptions-item label="标签:">{{info.labelNames}}</el-descriptions-item>
@@ -89,7 +86,6 @@
 			      </div>
 			    </template>
 		  </el-dialog>
-		</div>
 	</div>
 </template>
 <script setup>
@@ -128,18 +124,18 @@
 	const echartY=ref([]);
 	const srcList = ref([])
 	const info = ref({})
-	const RowId = ref()
-	const Open = ref()
-	const videoCurrentTime = ref()
-	onMounted(()=>{
-		Open.value=proxy.$route.query.Open
-		RowId.value=proxy.$route.query.RowId
-		videoCurrentTime.value=proxy.$route.query.videoCurrentTime
-		getData()
+	const props = defineProps({
+		Open: Boolean,
+		RowId: String,
+		videoCurrentTime: Number
 	})
 	const timer = ref({})
 	const videoProcessTime = ref(0);
-
+	const {
+		RowId,
+		Open,
+		videoCurrentTime
+	} = toRefs(props)
 	const optionData=ref({
 		/* title:{
 			text:'青少年心理训练动态图'
@@ -239,6 +235,7 @@
 			echartY.value=res.data.data;
 		})
 	}
+	getData()
 	watchEffect(() => {
 		if (Open.value) {
 			getInfoFun()
