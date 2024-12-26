@@ -11,8 +11,7 @@
 									<div class="msgLeftViewTitle">{{p.noticeTitle}}</div>
 									<div class="leftTime">{{p.createTime}}</div>
 								</div>
-								<div class="msgLeftView">
-									{{p.noticeContent}}
+								<div class="msgLeftView" v-html="p.noticeContent">
 								</div>
 							</div>
 							<div>
@@ -32,8 +31,7 @@
 									<div class="msgLeftViewTitle">{{p.noticeTitle}}</div>
 									<div class="leftTime">{{p.createTime}}</div>
 								</div>
-								<div class="msgLeftView">
-									{{p.noticeContent}}
+								<div class="msgLeftView" v-html="p.noticeContent">
 								</div>
 							</div>
 							<div class="msgRight">
