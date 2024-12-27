@@ -21,7 +21,11 @@
         </el-form-item>
 
         <el-form-item label="请选择排班角色：" prop="roleId">
-          <el-select v-model="data.roleId" placeholder="请选择排班角色">
+          <el-select
+            v-model="data.roleId"
+            @change="selectRole"
+            placeholder="请选择排班角色"
+          >
             <el-option
               v-for="item in roleList"
               :label="item.roleName"
@@ -31,7 +35,7 @@
           </el-select>
         </el-form-item>
 
-        <el-form-item label="排班日期：" prop="date" class="rangeContent">
+        <!-- <el-form-item label="排班日期：" prop="date" class="rangeContent">
           <el-date-picker
             v-model="data.date"
             type="daterange"
@@ -42,19 +46,8 @@
             end-placeholder="结束日期"
             :disabled-date="disabledDate"
           />
-
-          <!-- <el-date-picker
-            v-model="dateList"
-            type="dates"
-            :shortcuts="shortcuts"
-            @change="changeDatelist"
-            format="YYYY/MM/DD"
-            value-format="YYYY-MM-DD"
-            :disabled-date="disabledDate"
-            placeholder="选择多个日期"
-          >
-          </el-date-picker> -->
-        </el-form-item>
+        </el-form-item> -->
+        <el-button type="primary" @click="pbfun()">选择排班日期</el-button>
         <el-form-item prop="type" label="排班时段 : ">
           <el-radio-group v-model="data.type" @input="checkEvaluation">
             <el-radio-button label="0">全天</el-radio-button>
@@ -183,20 +176,22 @@
     </div>
     <!-- 排班弹窗 -->
     <el-drawer
-      :title="排班"
+      title="人员排班"
       v-model="open"
       size="25%"
       modal-class="custom-drawer-modal"
       class="el-drawer-pr"
     >
+      <div class="el-drawer-line"></div>
       <el-table
-        :data="dataList"
+        :data="datetableList"
         ref="myTable"
         @selection-change="handleSelectionChange"
       >
         <el-table-column prop="date" label="预约日期"> </el-table-column>
         <el-table-column
           type="selection"
+          :selectable="selectable"
           width="55"
           align="center"
         ></el-table-column>
@@ -219,6 +214,7 @@ import {
   scheduling,
   getUserRoleList,
   getModelDetail,
+  getCounselorUnableTime,
 } from "@/api/reservation/counselor.js";
 import { getModelList } from "@/api/reservation/roomManage.js";
 import {
@@ -228,12 +224,15 @@ import {
 } from "@/utils/reg.js";
 const { proxy } = getCurrentInstance();
 const router = useRouter();
-const dateList = ref([]);
+// 角色id
+const counselorRoleId = ref("");
 const data = ref({
   counselorId: "",
   roleId: "",
-  startTime: "",
-  endTime: "",
+  //   startTime: "",
+  //   endTime: "",
+  // 选择的预约日期
+  dateList: "",
   modelId: "",
   date: "",
   show: false,
@@ -244,6 +243,7 @@ const data = ref({
   appointmentLocation: "",
 });
 const modelScenario = ref("");
+const datetableList = ref([]);
 const disabledDate = (time) => {
   return time.getTime() <= Date.now();
 };
@@ -352,6 +352,22 @@ const changeType = (state) => {
 
 const route = useRoute();
 onMounted(() => {
+  const date = new Date();
+  const month = date.getMonth() + 1;
+  const days = new Date(date.getFullYear(), month, 0).getDate();
+  const day = date.getDate() - 1;
+  const fordate = 90 - day;
+  console.log(day);
+  for (let i = 0; i < fordate; i++) {
+    const date = new Date();
+    date.setTime(date.getTime() + 3600 * 1000 * 24 * i);
+    let arr = {};
+    arr.date =
+      date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate();
+    arr.value = date.getFullYear() + "-" + date;
+    datetableList.value.push(arr);
+  }
+  datetableList.value = datetableList.value.slice(1);
   if (route.query.id) {
     data.value.counselorId = route.query.id;
     selectUser(data.value.counselorId);
@@ -359,9 +375,41 @@ onMounted(() => {
   getAllList();
   getModels();
 });
+// 不可预约日期数组
+const unableDateList = ref([]);
+const selectable = (row) => {
+  if (row.unable) {
+    return false;
+  } else {
+    return true;
+  }
+};
 const roleList = ref({});
 const dataList = ref([]);
 const open = ref(false);
+const pbfun = () => {
+  if (!data.value.counselorId) {
+    proxy.$message.warning("请选择排班人员");
+    return;
+  }
+  if (!data.value.roleId) {
+    proxy.$message.warning("请选择排班角色");
+    return;
+  }
+  open.value = true;
+  getCounselorUnableTime(data.value.counselorId, counselorRoleId.value).then(
+    (res) => {
+      unableDateList.value = res.data.cannotAppointmentDateList;
+      datetableList.value.forEach((item) => {
+        unableDateList.value.forEach((item2) => {
+          if (item.date == item2) {
+            item.unable = true;
+          }
+        });
+      });
+    }
+  );
+};
 const checkEvaluation = (e) => {
   modelScenario.value = e.target._value;
   temList.value = [];
@@ -375,7 +423,16 @@ const checkEvaluation = (e) => {
     modelData.value = res;
   });
 };
-
+// 选择角色
+const selectRole = (e) => {
+  counselorRoleId.value = e;
+};
+const submitForm = () => {
+  open.value = false;
+};
+const cancel = () => {
+  open.value = false;
+};
 // 选择人员
 const selectUser = (e) => {
   getUserRoleList(e).then((res) => {
@@ -416,22 +473,26 @@ watch(
   { deep: true }
 );
 
-watch(
-  () => data.value.date,
-  () => {
-    changeDate();
-  },
-  { deep: true }
-);
+// watch(
+//   () => data.value.date,
+//   () => {
+//     changeDate();
+//   },
+//   { deep: true }
+// );
+const handleSelectionChange = (val) => {
+  data.value.dateList = val;
+  console.log(data.value.dateList, 187);
+};
 const changeDatelist = (e) => {
   console.log(e, 193);
 };
 
 // 选择日期
-const changeDate = () => {
-  data.value.startTime = data.value.date[0];
-  data.value.endTime = data.value.date[1];
-};
+// const changeDate = () => {
+//   data.value.startTime = data.value.date[0];
+//   data.value.endTime = data.value.date[1];
+// };
 // 获取所有可排班人员
 const getAllList = () => {
   peopleList.value = [];
@@ -485,6 +546,16 @@ const addScheduling = () => {
   // delete data.value.date
   data.additionalConfiguration = data.show ? 0 : 1;
   // delete data.value.show
+
+  if (data.value.dateList.length == 0) {
+    proxy.$message.error("请选择排班日期");
+    return;
+  } else {
+    // 处理data.value.dateList 格式 只取每一项的date
+    data.value.dateList = data.value.dateList.map((item) => item.date);
+  }
+  console.log(data.value);
+
   formRef.value.validate((valid) => {
     if (valid) {
       if (
@@ -509,8 +580,8 @@ const addScheduling = () => {
 const cancle = () => {
   data.value = {
     counselorId: "",
-    startTime: "",
-    endTime: "",
+    // startTime: "",
+    // endTime: "",
     modelId: "",
     date: "",
     show: false,

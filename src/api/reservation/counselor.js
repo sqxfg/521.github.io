@@ -185,9 +185,9 @@ export function getOrgVisitor() {
 }
 
 //查询咨询师所有天数的排班列表
-export function getCounselorScheduleList(counselorId) {
+export function getCounselorScheduleList(counselorId, counselorRoleId) {
     return request({
-        url: `/system/scheduling/selectCounselorSchedulingAllList?counselorId=${counselorId}`,
+        url: `/system/scheduling/selectCounselorSchedulingAllList?counselorId=${counselorId}&counselorRoleId=${counselorRoleId}`,
         method: 'get'
     })
 }
@@ -207,5 +207,13 @@ export function recoverSchedule(data) {
         url: `/system/scheduling/cancelRecoveryScheduleByTime`,
         method: 'post',
         data: data
+    })
+}
+
+//根据咨询师id查询不可预约的时间
+export function getCounselorUnableTime(counselorId, counselorRoleId) {
+    return request({
+        url: `/system/scheduling/cannotAppointmentDate?counselorId=${counselorId}&counselorRoleId=${counselorRoleId}`,
+        method: 'get'
     })
 }

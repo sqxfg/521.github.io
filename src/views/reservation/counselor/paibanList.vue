@@ -242,6 +242,7 @@ const weeksList = ref([]);
 const showCancle = ref(false);
 // 取消参数
 const counselorId = ref("");
+const counselorRoleId = ref("");
 const cancleData = ref({
   counselorId: "", //咨询师id
   modelDetailId: "", //时间段id
@@ -359,10 +360,11 @@ const goPaiBan2 = (e) => {
   });
 };
 const submitForm = () => {
-  console.log(multipleSelection.value, "form.value.value");
   let data = {};
   data.dateTimes = multipleSelection.value;
   data.counselorId = counselorId.value;
+  data.counselorRoleId = counselorRoleId.value;
+  console.log(data, 222);
   batchCancelSchedule(data).then((res) => {
     if (res.code == 200) {
       proxy.$modal.msgSuccess(res.msg);
@@ -378,6 +380,7 @@ const cancelHF = (row, e) => {
   data.counselorId = row.counselorId;
   data.modelDetailId = row.id;
   data.dateTime = e.date;
+  data.schedulingId = e.schedulingId;
   proxy.$modal
     .confirm("您是否要恢复当前日期的排班记录？")
     .then(() => {
@@ -392,10 +395,12 @@ const cancelHF = (row, e) => {
 };
 // 点击取消
 const cancelPb = (row, e) => {
+  console.log(row, e, 222);
   cancleData.value.counselorId = row.counselorId;
   cancleData.value.modelDetailId = row.id;
   cancleData.value.week = e.dateWeek;
   cancleData.value.dateTime = e.date;
+  cancleData.value.schedulingId = e.schedulingId;
   checkAppointment({
     counselorId: row.counselorId,
     date: e.date,
@@ -422,11 +427,13 @@ function cancel() {
   multipleSelection.value = [];
 }
 const cancelfun = (e) => {
+  console.log(e, 259);
   counselorId.value = e.counselorId;
+  counselorRoleId.value = e.counselorRoleId;
   let counselorName = e.counselorName;
   open.value = true;
   dataList.value = [];
-  getCounselorScheduleList(e.counselorId).then((res) => {
+  getCounselorScheduleList(e.counselorId, e.counselorRoleId).then((res) => {
     let list = [];
     res.data.optTime.forEach((item) => {
       let week = getWeek(item);
@@ -460,6 +467,7 @@ const cancle = () => {
     week: "", //星期
     dateTime: "", //日期
     reason: "", //原因
+    schedulingId: "", //排班id
   };
 };
 // 取消确定
