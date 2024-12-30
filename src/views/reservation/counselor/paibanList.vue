@@ -255,7 +255,7 @@ const multipleSelection = ref([]);
 const handleSelectionChange = (val) => {
   let arr = [];
   val.forEach((item) => {
-    arr.push(item.date.substring(0, 10));
+    arr.push(item.date.slice(0, -6));
   });
   multipleSelection.value = arr;
 };

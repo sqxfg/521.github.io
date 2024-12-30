@@ -392,10 +392,10 @@ const pbfun = () => {
     proxy.$message.warning("请选择排班人员");
     return;
   }
-  if (!data.value.roleId) {
-    proxy.$message.warning("请选择排班角色");
-    return;
-  }
+  //   if (!data.value.roleId) {
+  //     proxy.$message.warning("请选择排班角色");
+  //     return;
+  //   }
   open.value = true;
   getCounselorUnableTime(data.value.counselorId, counselorRoleId.value).then(
     (res) => {
@@ -551,7 +551,6 @@ const addScheduling = () => {
     proxy.$message.error("请选择排班日期");
     return;
   } else {
-    // 处理data.value.dateList 格式 只取每一项的date
     data.value.dateList = data.value.dateList.map((item) => item.date);
   }
   console.log(data.value);
