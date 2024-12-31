@@ -92,23 +92,22 @@ const setData = (id) => {
   getDetailByIds(id).then((res) => {
     if (res.data) {
       data.dataDetail = res.data;
-      let avg=res.data.trainData.split(',')
-      if (avg.length) {
-        data.dataDetail.avg= (avg.reduce((sum, num) => Number(sum) + Number(num), 0) / avg.length).toFixed(2);
-      } else {
-        data.dataDetail.avg= 0;
-      }
+      let alllist=res.data.trainData.split(',')
       
       data.dataDetail.trainName=extractedContent(data.dataDetail.trainName)
-      let dataList=[]
-      for (let i = 0; i <= data.dataDetail.trainTime; i++) {
-      
-        dataList.push(i)
+      let dataList=[],dataLists=[]
+      for (let i = 0; i <alllist.length; i++) {
+        if(i%2==0){
+          dataList.push(alllist[i])
+        }else{
+          dataLists.push(alllist[i])
+        }
+     
       }
       let lists={
   
   listOne:{
-      data:avg,
+      data:dataLists,
       name:data.dataDetail.trainType==0? "kg(击打)" : "dB(呐喊)",
   },
 
@@ -118,6 +117,7 @@ const setData = (id) => {
   },
   color:data.dataDetail.trainType==0?'#22B8CF':'#F08312'
 }
+console.log(lists)
       drawLine(lists)
       data.Loading = false;
       // data.dataDetail.userSex=res.data.userSex
