@@ -7,7 +7,7 @@
 				<el-tab-pane label="量表介绍" name="scaleInfo">
 					<scale-info-tab :info="scaleInfo" />
 				</el-tab-pane>
-				<el-tab-pane label="量表题目管理" name="scaleSubject" v-if="addtag=='1'">
+				<el-tab-pane label="量表题目管理" name="scaleSubject" >
 					<scaleSubject :rowId="tableId" :isCreateTask="isCreateTask" :addtag="addtag"></scaleSubject>
 				</el-tab-pane>
 				<el-tab-pane label="量表因子管理" name="scaleFactor" v-if="addtag=='1'">
