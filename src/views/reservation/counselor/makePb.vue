@@ -411,6 +411,7 @@ const pbfun = () => {
   );
 };
 const checkEvaluation = (e) => {
+  data.value.modelId = "";
   modelScenario.value = e.target._value;
   temList.value = [];
   getModelList("0", modelScenario.value).then((res) => {
