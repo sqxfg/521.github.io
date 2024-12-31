@@ -1,7 +1,7 @@
 <!-- 物联数据--智能多维身心训练系统 -->
 
 <template>
-    <div class="app-container" v-if="!isShow">
+    <div class="app-container" v-if="isShow">
       <el-tabs v-model="data.titleChange" @tab-click="setData(data.titleChange)">
         <el-tab-pane label="测评报告" name="0"> </el-tab-pane>
         <el-tab-pane label="检测报告" name="1"> </el-tab-pane>
