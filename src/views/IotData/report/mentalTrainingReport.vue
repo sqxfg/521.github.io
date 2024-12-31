@@ -94,7 +94,7 @@ const setData = (id) => {
       data.dataDetail = res.data;
       let alllist=res.data.trainData.split(',')
       if (alllist.length) {
-        data.dataDetail.avg= (avg.reduce((sum, num) => Number(sum) + Number(num), 0) / avg.length).toFixed(2);
+        data.dataDetail.avg= (alllist.reduce((sum, num) => Number(sum) + Number(num), 0) / alllist.length).toFixed(2);
       } else {
         data.dataDetail.avg= 0;
       }
