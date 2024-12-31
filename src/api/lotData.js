@@ -159,3 +159,11 @@ export const pageList = (params) => {
     params
   })
 }
+
+export const getDetailByIds = (id) => {
+  return request({
+    url: '/hardware/heartMultidimensionalTrain/getDetailById?id='+id,
+    method: 'get',
+
+  })
+}

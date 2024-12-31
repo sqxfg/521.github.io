@@ -243,6 +243,13 @@ query:{
     reportId:row.id
 }
 })
+   }else if(props.deviceType=='智能多维身心训练系统'){
+    proxy.$router.push({
+path: '/IotData/report/mentalTrainingReport',
+query:{
+    reportId:row.id
+}
+})
    }
 
 
