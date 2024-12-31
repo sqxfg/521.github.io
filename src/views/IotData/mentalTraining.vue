@@ -58,7 +58,7 @@
   onMounted(() => {
     let data = {
       orgId: getStorage("orgId"),
-      softwarebrand: "1",
+      softwarebrand: "22",
     };
     getEquipmentInfo(data).then((res) => {
       isShow.value = res.data;

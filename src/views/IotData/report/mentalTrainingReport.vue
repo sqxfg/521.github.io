@@ -93,7 +93,11 @@ const setData = (id) => {
     if (res.data) {
       data.dataDetail = res.data;
       let alllist=res.data.trainData.split(',')
-      
+      if (alllist.length) {
+        data.dataDetail.avg= (avg.reduce((sum, num) => Number(sum) + Number(num), 0) / avg.length).toFixed(2);
+      } else {
+        data.dataDetail.avg= 0;
+      }
       data.dataDetail.trainName=extractedContent(data.dataDetail.trainName)
       let dataList=[],dataLists=[]
       for (let i = 0; i <alllist.length; i++) {
