@@ -129,23 +129,7 @@
             {{ formVal.orgName }}
           </el-form-item>
           <el-form-item prop="orgNature" label="单位性质 : ">
-            <span v-if="formVal.orgNature == 0">学校</span>
-            <span v-if="formVal.orgNature == 1">事业单位</span>
-            <span v-if="formVal.orgNature == 2">企业单位</span>
-            <span v-if="formVal.orgNature == 3">国家行政机关</span>
-            <span v-if="formVal.orgNature == 4">政府单位</span>
-            <span v-if="formVal.orgNature == 5">心理机构</span>
-            <span
-              v-if="
-                formVal.orgNature != 1 &&
-                formVal.orgNature != 2 &&
-                formVal.orgNature != 3 &&
-                formVal.orgNature != 4 &&
-                formVal.orgNature != 5 &&
-                formVal.orgNature != 0
-              "
-              >{{ formVal.orgNature }}</span
-            >
+            {{ formVal.orgNaturedomain }}
           </el-form-item>
           <el-form-item
             prop="stage"
@@ -647,8 +631,8 @@ export default {
   },
   mounted() {
     let that = this;
-    that.getList();
     that.getDetail();
+    that.getList();
     useUserStore()
       .getInfo()
       .then((res) => {
@@ -963,6 +947,13 @@ export default {
       let orgId = getStorage("orgId");
       getOrganizationalDetail(orgId).then((res) => {
         this.formVal = res.data;
+        getData("org_nature").then((res) => {
+          res.data.forEach((item) => {
+            if (item.dictValue == this.formVal.orgNature) {
+              this.formVal.orgNaturedomain = item.dictLabel;
+            }
+          });
+        });
         if (this.formVal.stage) {
           this.stage = true;
         }
@@ -1060,6 +1051,7 @@ export default {
       getData("org_stage").then((res) => {
         this.stageList = res.data;
       });
+
       if (this.orgNature !== "5") {
         let data = {
           pageNum: 1,
