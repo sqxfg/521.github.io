@@ -18,24 +18,7 @@
           {{ info.parentName }}
         </el-descriptions-item>
         <el-descriptions-item label="单位性质:">
-          <!-- {{ info.orgNature }} -->
-          <span v-if="info.orgNature == 0">学校</span>
-          <span v-if="info.orgNature == 1">事业单位</span>
-          <span v-if="info.orgNature == 2">企业单位</span>
-          <span v-if="info.orgNature == 3">国家行政机关</span>
-          <span v-if="info.orgNature == 4">政府单位</span>
-          <span v-if="info.orgNature == 5">心理机构</span>
-          <span
-            v-if="
-              info.orgNature != 1 &&
-              info.orgNature != 2 &&
-              info.orgNature != 3 &&
-              info.orgNature != 4 &&
-              info.orgNature != 5 &&
-              info.orgNature != 0
-            "
-            >{{ info.orgNature }}</span
-          >
+          {{ info.orgNaturedomain }}
         </el-descriptions-item>
         <el-descriptions-item
           label="教育阶段:"
@@ -170,23 +153,7 @@
             {{ info.orgName }}
           </el-form-item>
           <el-form-item prop="orgNature" label="单位性质 : ">
-            <span v-if="info.orgNature == 0">学校</span>
-            <span v-if="info.orgNature == 1">事业单位</span>
-            <span v-if="info.orgNature == 2">企业单位</span>
-            <span v-if="info.orgNature == 3">国家行政机关</span>
-            <span v-if="info.orgNature == 4">政府单位</span>
-            <span v-if="info.orgNature == 5">心理机构</span>
-            <span
-              v-if="
-                info.orgNature != 1 &&
-                info.orgNature != 2 &&
-                info.orgNature != 3 &&
-                info.orgNature != 4 &&
-                info.orgNature != 5 &&
-                info.orgNature != 0
-              "
-              >{{ info.orgNature }}</span
-            >
+            {{ info.orgNaturedomain }}
           </el-form-item>
           <el-form-item
             prop="stage"
@@ -622,11 +589,11 @@ function getDetail() {
     // })
     getData("org_nature").then((res) => {
       natureList.value = res.data;
-      //   natureList.value.forEach((item) => {
-      //     if (item.dictValue == info.value.orgNature) {
-      //       info.value.orgNature = item.dictLabel;
-      //     }
-      //   });
+      natureList.value.forEach((item) => {
+        if (item.dictValue == info.value.orgNature) {
+          info.value.orgNaturedomain = item.dictLabel;
+        }
+      });
     });
   });
 }
