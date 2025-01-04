@@ -183,19 +183,44 @@
       class="el-drawer-pr"
     >
       <div class="el-drawer-line"></div>
-      <el-table
-        :data="datetableList"
-        ref="myTable"
-        @selection-change="handleSelectionChange"
-      >
-        <el-table-column prop="date" label="预约日期"> </el-table-column>
-        <el-table-column
-          type="selection"
-          :selectable="selectable"
-          width="55"
-          align="center"
-        ></el-table-column>
-      </el-table>
+      <el-tabs v-model="activeName" @tab-click="handleClick">
+        <el-tab-pane :label="first" name="first">
+          <el-table
+            :data="monthDates"
+            ref="myTable"
+            @selection-change="handleSelectionChange1"
+          >
+            <el-table-column prop="date" label="预约日期"> </el-table-column>
+            <el-table-column
+              type="selection"
+              :selectable="selectable"
+              width="55"
+              align="center"
+            ></el-table-column>
+          </el-table>
+        </el-tab-pane>
+        <el-tab-pane :label="second" name="second">
+          <el-table
+            :data="nextMonthDates"
+            ref="myTable"
+            @selection-change="handleSelectionChange2"
+          >
+            <el-table-column prop="date" label="预约日期"> </el-table-column>
+            <el-table-column type="selection" :selectable="selectable" />
+          </el-table>
+        </el-tab-pane>
+        <el-tab-pane :label="third" name="third">
+          <el-table
+            :data="nextNextMonthDates"
+            ref="myTable"
+            @selection-change="handleSelectionChange3"
+          >
+            <el-table-column prop="date" label="预约日期"> </el-table-column>
+            <el-table-column type="selection" :selectable="selectable" />
+          </el-table>
+        </el-tab-pane>
+      </el-tabs>
+
       <template #footer>
         <div class="dialog-footer">
           <el-button type="primary" @click="submitForm">确 定</el-button>
@@ -222,6 +247,7 @@ import {
   validateTime,
   validateInputRegular,
 } from "@/utils/reg.js";
+import { set } from "nprogress";
 const { proxy } = getCurrentInstance();
 const router = useRouter();
 // 角色id
@@ -247,21 +273,6 @@ const datetableList = ref([]);
 const disabledDate = (time) => {
   return time.getTime() <= Date.now();
 };
-const shortcuts = [
-  //   {
-  //     text: "未来7天",
-  //     value: () => {
-  //       const date = new Date();
-  //       date.setTime(date.getTime() + 3600 * 1000 * 24);
-  //       const arr = [];
-  //       for (let i = 0; i < 7; i++) {
-  //         arr.push(date);
-  //         date.setTime(date.getTime() + 3600 * 1000 * 24);
-  //       }
-  //       return arr;
-  //     },
-  //   },
-];
 const isAllSelected = ref(false);
 // 可选排班人员
 const peopleList = ref([]);
@@ -345,29 +356,70 @@ const rules = ref({
     },
   ],
 });
-
+const activeName = ref("first");
 const changeType = (state) => {
   type.value = state;
 };
 
 const route = useRoute();
-onMounted(() => {
-  const date = new Date();
-  const month = date.getMonth() + 1;
-  const days = new Date(date.getFullYear(), month, 0).getDate();
-  const day = date.getDate() - 1;
-  const fordate = 90 - day;
-  console.log(day);
-  for (let i = 0; i < fordate; i++) {
-    const date = new Date();
-    date.setTime(date.getTime() + 3600 * 1000 * 24 * i);
-    let arr = {};
+
+const getMonthDates = (numArray, year, month) => {
+  const dates = [];
+  const lastDay = new Date(year, month + 1, 0).getDate();
+  for (let day = 1; day <= lastDay; day++) {
+    const arr = {};
+    const date = new Date(year, month, day);
     arr.date =
       date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate();
     arr.value = date.getFullYear() + "-" + date;
-    datetableList.value.push(arr);
+    dates.push(arr);
+    numArray = dates;
+    numArray = dates.filter((item) => {
+      const date = new Date(item.date);
+      const now = new Date();
+      return date > now;
+    });
   }
-  datetableList.value = datetableList.value.slice(1);
+  return numArray;
+};
+const handleClick = (e) => {
+  if (e.props.name == "first") {
+    monthDates.value.forEach((item) => {
+      unableDateList.value.forEach((item2) => {
+        if (item.date == item2) {
+          item.unable = true;
+        }
+      });
+    });
+  } else if (e.props.name == "second") {
+    nextMonthDates.value.forEach((item) => {
+      unableDateList.value.forEach((item2) => {
+        if (item.date == item2) {
+          item.unable = true;
+        }
+      });
+    });
+  } else if (e.props.name == "third") {
+    nextNextMonthDates.value.forEach((item) => {
+      unableDateList.value.forEach((item2) => {
+        if (item.date == item2) {
+          item.unable = true;
+        }
+      });
+    });
+  }
+};
+// 使用示例
+const year = new Date().getFullYear();
+const month = new Date().getMonth();
+// 当前月日期
+const monthDates = ref([]);
+// 次月日期
+const nextMonthDates = ref([]);
+// 次次月日期
+const nextNextMonthDates = ref([]);
+
+onMounted(() => {
   if (route.query.id) {
     data.value.counselorId = route.query.id;
     selectUser(data.value.counselorId);
@@ -384,31 +436,36 @@ const selectable = (row) => {
     return true;
   }
 };
+const first = new Date().getMonth() + 1 + "月份";
+const second = new Date().getMonth() + 2 + "月份";
+const third = new Date().getMonth() + 3 + "月份";
 const roleList = ref({});
 const dataList = ref([]);
 const open = ref(false);
+
 const pbfun = () => {
   if (!data.value.counselorId) {
     proxy.$message.warning("请选择排班人员");
     return;
   }
-  //   if (!data.value.roleId) {
-  //     proxy.$message.warning("请选择排班角色");
-  //     return;
-  //   }
   open.value = true;
+  monthDates.value = getMonthDates([], year, month);
+  nextMonthDates.value = getMonthDates([], year, month + 1);
+  nextNextMonthDates.value = getMonthDates([], year, month + 2);
   getCounselorUnableTime(data.value.counselorId, counselorRoleId.value).then(
     (res) => {
       unableDateList.value = res.data.cannotAppointmentDateList;
-      datetableList.value.forEach((item) => {
-        unableDateList.value.forEach((item2) => {
-          if (item.date == item2) {
-            item.unable = true;
-          }
-        });
-      });
     }
   );
+  setTimeout(() => {
+    monthDates.value.forEach((item) => {
+      unableDateList.value.forEach((item2) => {
+        if (item.date == item2) {
+          item.unable = true;
+        }
+      });
+    });
+  }, 300);
 };
 const checkEvaluation = (e) => {
   data.value.modelId = "";
@@ -481,9 +538,18 @@ watch(
 //   },
 //   { deep: true }
 // );
-const handleSelectionChange = (val) => {
-  data.value.dateList = val;
-  console.log(data.value.dateList, 187);
+// 当月选中日期
+const selectDate1 = ref([]);
+const selectDate2 = ref([]);
+const selectDate3 = ref([]);
+const handleSelectionChange1 = (val) => {
+  selectDate1.value = val;
+};
+const handleSelectionChange2 = (val) => {
+  selectDate2.value = val;
+};
+const handleSelectionChange3 = (val) => {
+  selectDate3.value = val;
 };
 const changeDatelist = (e) => {
   console.log(e, 193);
@@ -547,7 +613,11 @@ const addScheduling = () => {
   // delete data.value.date
   data.additionalConfiguration = data.show ? 0 : 1;
   // delete data.value.show
-
+  data.value.dateList = selectDate1.value.concat(
+    selectDate2.value,
+    selectDate3.value
+  );
+  console.log(data.value.dateList);
   if (data.value.dateList.length == 0) {
     proxy.$message.error("请选择排班日期");
     return;
