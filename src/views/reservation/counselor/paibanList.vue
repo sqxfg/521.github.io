@@ -93,7 +93,7 @@
                   )
                 "
                 class="curson seeModel"
-                @click="goPaiBan2(scope.row)"
+                @click="goPaiBan2(scope.row, scope.row.dateWeekVoList[j].date)"
               >
                 <view>未排班</view>
                 <view class="red">立即排班</view>
@@ -310,6 +310,7 @@ const init = (a) => {
 
       // })
     });
+
     if (a == 1) {
       tableData.value[Index.value] = res.data[0];
     } else {
@@ -351,11 +352,13 @@ const goPaiBan = () => {
   router.push("conselorAddRank");
 };
 // 立即排班
-const goPaiBan2 = (e) => {
+const goPaiBan2 = (e, time) => {
+  console.log(e, time, 209);
   router.push({
     path: "conselorAddRank",
     query: {
       id: e.counselorId,
+      time: time,
     },
   });
 };
