@@ -10,12 +10,12 @@
 					<el-step title="已解除"></el-step>
 				</el-steps>
 				<div v-if="active == 1">
-					<div class="_report">
+					<!-- <div class="_report">
 						<el-button size="small" type="primary" v-hasPermi="['system:report:individualReport']" link
 							@click="lookReport">
 							查看人员报告
 						</el-button>
-					</div>
+					</div> -->
 					<div class="title_btn">
 						<div>当前人员还未进行预警干预处理</div>
 						<el-button style="margin-top: 30px" type="primary" plain @click="warningRecord('1')">预警处理
@@ -135,7 +135,8 @@
 		getInterveneList
 	} from "@/api/system/orgWarning";
 	import {
-		getContactName
+		getContactName,
+		getWarningProcessingReportUrl
 	} from "@/api/system/orgTesttask";
 	import {
 		getTenantName
@@ -171,15 +172,23 @@
 			},
 			lookReport() {
 				let query = this.$route.query
-				this.$router.push({
-					path: "individualReport",
-					query: {
-						status: query.status,
-						visitorId: query.visId,
-						scaleId: query.scaleId,
-						id: query.id,
-					},
-				});
+				let data = {
+					reportId: query.id
+				}
+				getWarningProcessingReportUrl(data).then(res => {
+					let url=res.reportUrl
+					window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+				})
+				// let query = this.$route.query
+				// this.$router.push({
+				// 	path: "individualReport",
+				// 	query: {
+				// 		status: query.status,
+				// 		visitorId: query.visId,
+				// 		scaleId: query.scaleId,
+				// 		id: query.id,
+				// 	},
+				// });
 			},
 			getList() {
 				let data = {
@@ -230,20 +239,21 @@
 </script>
 <style scoped>
 	:deep(.el-step__icon) {
-	    width: 40px;
-	    height: 40px;
-	    font-size: 20px;
+		width: 40px;
+		height: 40px;
+		font-size: 20px;
 	}
-	
+
 	:deep(.el-step__title) {
-	    font-weight: 100 !important;
+		font-weight: 100 !important;
 	}
-	
+
 	:deep(.el-step__line) {
-	    left: 60% !important;
-	    right: -40% !important;
-	    top: 20px !important;
+		left: 60% !important;
+		right: -40% !important;
+		top: 20px !important;
 	}
+
 	.marginT30 {
 		margin-top: 55px;
 	}

@@ -166,6 +166,15 @@ export function getWebSeparateData(data) {
 		params: data
 	})
 }
+//干预处理查看报告
+export function getWarningProcessingReportUrl(data) {
+	return request({
+		url: '/testtask/taskReport/getReportUrl',
+		method: 'get',
+		params: data,
+	})
+}
+
 //团体报告
 export function getWebGroupData(data) {
 	return request({

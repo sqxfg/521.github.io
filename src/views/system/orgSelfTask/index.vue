@@ -123,15 +123,17 @@
 		},
 		methods: {
 			lookReport(row, index) {
-				this.$router.push({
-					path: "individualReport",
-					query: {
-						taskId: row.taskId,
-						visitorId: row.visId,
-						scaleId: row.scaleId,
-						id: row.id
-					}
-				})
+				let url=row.reportUrl
+				window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+				// this.$router.push({
+				// 	path: "individualReport",
+				// 	query: {
+				// 		taskId: row.taskId,
+				// 		visitorId: row.visId,
+				// 		scaleId: row.scaleId,
+				// 		id: row.id
+				// 	}
+				// })
 			},
 			search() {
 				if (this.createTime) {
@@ -153,9 +155,7 @@
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
-			goDetail() {
-				console.log("查看报告");
-			},
+			
 			getList() {
 				this.loading = true
 				let data = {

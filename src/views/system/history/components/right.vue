@@ -212,14 +212,16 @@
 			
 			
 			lookReport(row) {
-				this.$router.push({
-					path: "individualReport",
-					query: {
-						taskId: row.taskId,
-						visitorId: row.orgTaskTester[0].visId,
-						templateId:row.templateId
-					}
-				})
+				let url=row.reportUrl
+				window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+				// this.$router.push({
+				// 	path: "individualReport",
+				// 	query: {
+				// 		taskId: row.taskId,
+				// 		visitorId: row.orgTaskTester[0].visId,
+				// 		templateId:row.templateId
+				// 	}
+				// })
 			},
 			
 

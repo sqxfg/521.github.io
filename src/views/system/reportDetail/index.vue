@@ -385,16 +385,19 @@
 				}
 			},
 			lookReport(row, index) {
-				let scaleId = row.orgTaskReportList[index].scaleId
-				this.$router.push({
-					path: "individualReport",
-					query: {
-						taskId: row.taskId,
-						visitorId: row.visId,
-						scaleId: scaleId,
-						templateId: row.orgTesttask.templateId,
-					}
-				})
+				let url=row.orgTaskReportList[index].reportUrl
+				window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+				
+				// let scaleId = row.orgTaskReportList[index].scaleId
+				// this.$router.push({
+				// 	path: "individualReport",
+				// 	query: {
+				// 		taskId: row.taskId,
+				// 		visitorId: row.visId,
+				// 		scaleId: scaleId,
+				// 		templateId: row.orgTesttask.templateId,
+				// 	}
+				// })
 			},
 			clickTree(e, item, index) {
 				this.queryParams.strId = e.strId

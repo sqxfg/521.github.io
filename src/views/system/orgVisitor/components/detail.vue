@@ -256,26 +256,30 @@
 			},
 			userReport(row, type, index) {
 				if (type == '0') {
-					let scaleId = row.orgTaskReportList[index].scaleId
-					this.$router.push({
-						path: "/testTask/individualReport",
-						query: {
-							taskId: row.taskId,
-							visitorId: row.visId,
-							scaleId: scaleId,
-							templateId: row.orgTesttask.templateId,
-							id: row.id
-						},
-					});
+					let url=row.orgTaskReportList[index].reportUrl
+					window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+					// let scaleId = row.orgTaskReportList[index].scaleId
+					// this.$router.push({
+					// 	path: "/testTask/individualReport",
+					// 	query: {
+					// 		taskId: row.taskId,
+					// 		visitorId: row.visId,
+					// 		scaleId: scaleId,
+					// 		templateId: row.orgTesttask.templateId,
+					// 		id: row.id
+					// 	},
+					// });
 				} else {
-					this.$router.push({
-						path: "/testTask/individualReport",
-						query: {
-							visitorId: row.visId,
-							scaleId: row.scaleId,
-							id: row.id
-						},
-					});
+					let url=row.reportUrl
+					window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+					// this.$router.push({
+					// 	path: "/testTask/individualReport",
+					// 	query: {
+					// 		visitorId: row.visId,
+					// 		scaleId: row.scaleId,
+					// 		id: row.id
+					// 	},
+					// });
 				}
 
 			},

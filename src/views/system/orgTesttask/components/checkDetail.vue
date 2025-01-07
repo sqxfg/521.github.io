@@ -123,25 +123,30 @@
 			},
 
 			lookReport(index, row) {
+				
 				if (index == 0) {
-					this.$router.push({
-						path: "teamReport",
-						query: {
-							taskId: this.tableData[0].taskId,
-							taskName: this.tableData[0].taskName,
-							strId: this.tableData[0].strId
-						}
-					})
+					let url=this.tableData[0].reportUrl 
+					window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+					// this.$router.push({
+					// 	path: "teamReport",
+					// 	query: {
+					// 		taskId: this.tableData[0].taskId,
+					// 		taskName: this.tableData[0].taskName,
+					// 		strId: this.tableData[0].strId
+					// 	}
+					// })
 				} else {
-					this.$router.push({
-						path: "teamReport",
-						query: {
-							taskId: row.taskId,
-							taskName: row.taskName,
-							scaleId: row.scaleId,
-							strId: row.strId
-						}
-					})
+					let url=row.reportUrl
+					window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+					// this.$router.push({
+					// 	path: "teamReport",
+					// 	query: {
+					// 		taskId: row.taskId,
+					// 		taskName: row.taskName,
+					// 		scaleId: row.scaleId,
+					// 		strId: row.strId
+					// 	}
+					// })
 				}
 
 			},

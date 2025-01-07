@@ -158,15 +158,17 @@
 
 		methods: {
 			lookReport(row, status) {
-				this.$router.push({
-					path: "individualReport",
-					query: {
-						status: status,
-						visitorId: row.visId,
-						scaleId: row.scaleId,
-						id: row.sourceId,
-					},
-				});
+				let url=row.reportUrl
+				window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+				// this.$router.push({
+				// 	path: "individualReport",
+				// 	query: {
+				// 		status: status,
+				// 		visitorId: row.visId,
+				// 		scaleId: row.scaleId,
+				// 		id: row.sourceId,
+				// 	},
+				// });
 			},
 			goWarningProcessing(row, type, status) {
 				// type 0 预警处理 1查看记录

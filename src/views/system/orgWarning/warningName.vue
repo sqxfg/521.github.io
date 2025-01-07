@@ -208,16 +208,18 @@
 				this.$refs.TABLE.clearSelection();
 			},
 			lookReport(row, index) {
-				let scaleId = row.orgTaskReportList[index].scaleId;
-				this.$router.push({
-					path: "individualReport",
-					query: {
-						taskId: row.taskId,
-						visitorId: row.visId,
-						scaleId: "",
-						templateId: this.$route.query.templateId,
-					},
-				});
+				let url=row.orgTaskReportList[index].reportUrl
+				window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+				// let scaleId = row.orgTaskReportList[index].scaleId;
+				// this.$router.push({
+				// 	path: "individualReport",
+				// 	query: {
+				// 		taskId: row.taskId,
+				// 		visitorId: row.visId,
+				// 		scaleId: "",
+				// 		templateId: this.$route.query.templateId,
+				// 	},
+				// });
 			},
 			indexMethod(index) {
 				return (

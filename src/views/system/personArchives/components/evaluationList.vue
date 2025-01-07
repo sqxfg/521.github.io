@@ -126,17 +126,19 @@
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
-			lookReport(e,index) {
-				let scaleId=e.orgTaskReportList[index].scaleId
-				this.$router.push({
-					path: "/testTask/individualReport",
-					query: {
-						taskId: e.taskId,
-						visitorId: e.visId,
-						scaleId:scaleId,
-						templateId:e.orgTesttask.templateId
-					}
-				})
+			lookReport(row,index) {
+				let url=row.orgTaskReportList[index].reportUrl
+				window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+				// let scaleId=e.orgTaskReportList[index].scaleId
+				// this.$router.push({
+				// 	path: "/testTask/individualReport",
+				// 	query: {
+				// 		taskId: e.taskId,
+				// 		visitorId: e.visId,
+				// 		scaleId:scaleId,
+				// 		templateId:e.orgTesttask.templateId
+				// 	}
+				// })
 				// 查看报告
 			},
 			getList() {
