@@ -2,6 +2,13 @@ import request from '@/utils/request'
 
 
 
+// 引用/批量引用
+export function changeTeachingPlanStatus(id) {
+  return request({
+    url: '/popular/teachingPlan/yinyong/' + id,
+    method: 'DELETE'
+  })
+}
 // 查询教案管理列表
 export function listTeachingPlan(query) {
   return request({
@@ -10,6 +17,7 @@ export function listTeachingPlan(query) {
     params: query
   })
 }
+
 // 撤销
 export function cancelTeachingPlan(id) {
   return request({

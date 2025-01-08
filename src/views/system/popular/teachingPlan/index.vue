@@ -61,9 +61,8 @@
 					
 					<el-button link type="primary" size="small" v-hasPermi="['system:popular:teachingPlan:detail']" @click="handleDetail(scope.row)">查看</el-button>
 					<el-button link type="primary" size="small" v-if="scope.row.addType!='原创'" @click="handleCancel(scope.row)">撤销</el-button>
-					<!-- v-if="scope.row.addType=='原创'" -->
-						<el-button link type="primary"  size="small" @click="handleUpdate(scope.row)"
-							v-hasPermi="['system:popular:teachingPlan:add']">编辑</el-button>
+						<el-button link type="primary" v-if="scope.row.addType=='原创'"  size="small" @click="handleUpdate(scope.row)"
+							v-hasPermi="['system:popular:teachingPlan:edit']">编辑</el-button>
 						<el-button link type="primary" v-if="scope.row.addType=='原创'" size="small" @click="handleDelete(scope.row)"
 							v-hasPermi="['system:popular:teachingPlan:remove']">删除</el-button>
 				</template>
@@ -113,15 +112,17 @@
 			this.getList();
 		},
 		methods: {
-			handleDetail(){
+			handleDetail(row){
 				this.$router.push({
 					path: "teachingPlanDetail",
-					
+					query:{
+						id:row.id
+					}
 				});
 			},
 			handleCancel(row) {
 				this.$modal.confirm('是否确认撤销该教案?').then(function() {
-					return delDept(row.id);
+					return cancelTeachingPlan(row.id);
 				}).then(() => {
 					
 					this.$modal.msgSuccess("撤销成功");
@@ -186,9 +187,9 @@
 			/** 修改按钮操作 */
 			handleUpdate(row) {
 				this.$router.push({
-					path: "addTeachingPlan",
+					path: "editTeachingPlan",
 					query:{
-						type:"1"
+						id:row.id
 					}
 				});
 			},

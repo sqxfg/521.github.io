@@ -1,0 +1,143 @@
+<template>
+	<div class="backView">
+		<backTop backTitle="查看心理教案"></backTop>
+		<div class="app-container backfroundNone">
+			<el-descriptions class="el-descriptions-style" border :column="3">
+
+				<el-descriptions-item :label="item.key" v-for="item of tableData">
+					{{item.val}}
+				</el-descriptions-item>
+			</el-descriptions>
+			<!-- <div>教案内容</div> -->
+			<el-collapse v-model="activeName" accordion v-if="detail.teachingForm=='1'">
+				<el-collapse-item :title="pp.groupName" :name="index" v-for="(pp,index) of subject">
+					<div v-for="ii of pp.teachingFiles" class="everyCourse">
+						<div class="courseName">
+							{{ii.fileName}}
+						</div>
+						<div>
+							{{detail.createBy}}
+						</div>
+						<el-button size="small" type="primary" link @click="lookCourse(ii)">
+							查看教案
+						</el-button>
+					</div>
+
+				</el-collapse-item>
+			</el-collapse>
+			<div v-for="(pp,index) of subject" v-else>
+				<div v-for="ii of pp.teachingFiles" class="everyCourse noGroupName">
+					<div class="courseName">
+						{{ii.fileName}}
+					</div>
+					<div>
+						{{detail.createBy}}
+					</div>
+					<el-button size="small" type="primary" link @click="lookCourse(ii)">
+						查看教案
+					</el-button>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</template>
+
+<script>
+	import {
+		getData
+	} from "@/api/dictionaryTable";
+	import {
+		getTeachingPlan
+	} from "@/api/system/teachingPlan";
+	export default {
+		data() {
+			return {
+				tableData: [],
+				activeName: 0,
+				subject: [],
+				detail: ""
+			};
+		},
+
+		methods: {
+			lookCourse(e) {
+				window.open(e.fileUrl)
+			},
+		},
+
+		mounted() {
+			//教育阶段
+			let id = this.$route.query.id
+			getTeachingPlan(id).then(res => {
+				let detail = res.data
+				this.detail = res.data
+				let arr = [{
+					key: "教案名称 :",
+					val: detail.teachingPlanName
+				}, {
+					key: "教案描述 :",
+					val: detail.description
+				}, {
+					key: "单位性质 :",
+					val: detail.orgNatureName
+				}, {
+					key: "教育阶段 :",
+					val: detail.educationStageName
+				}, {
+					key: "教案形式 :",
+					val: detail.teachingForm == '1' ? '层级上传' : '单个上传'
+				}, {
+					key: "添加类型 :",
+					val: detail.addType
+				}, {
+					key: "添加单位 :",
+					val: detail.orgName
+				}, {
+					key: "添加人 :",
+					val: detail.createBy
+				}, {
+					key: "添加时间 :",
+					val: detail.createTime
+				}]
+				this.tableData = arr
+
+
+				this.subject = detail.groupNames
+				getData("org_stage").then(res => {
+					this.stageList = res.data
+					getData("org_nature").then(res => {
+						this.natureList = res.data
+					})
+				})
+			})
+
+		},
+	};
+</script>
+<style scoped>
+	:deep(.el-collapse-item__header) {
+		font-size: 25px;
+	}
+
+	.courseName {
+		width: 500px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.noGroupName {
+		width: 100% !important;
+	}
+
+	.everyCourse {
+		display: flex;
+		width: 90%;
+		margin: 0 auto;
+		justify-content: space-between;
+		padding: 10px;
+		font-size: 14px;
+		color: #303133;
+	}
+</style>
