@@ -11,6 +11,7 @@
             v-model="data.counselorId"
             placeholder="请选择排班人员"
             @change="selectUser"
+            :disabled="typePb ? true : false"
           >
             <el-option
               v-for="item in peopleList"
@@ -33,6 +34,7 @@
         </div>
         <el-form-item label="请选择排班角色：" prop="roleId">
           <el-select
+            :disabled="typePb ? true : false"
             style="width: 285px !important"
             v-model="data.roleId"
             @change="selectRole"
@@ -242,7 +244,11 @@
             :row-key="getRowKey"
             @selection-change="handleSelectionChange1"
           >
-            <el-table-column prop="date" label="预约日期"> </el-table-column>
+            <el-table-column prop="date" label="预约日期">
+              <template #default="scope">
+                <div>{{ scope.row.date }} ( {{ scope.row.week }} )</div>
+              </template>
+            </el-table-column>
             <el-table-column
               type="selection"
               :selectable="selectable"
@@ -257,7 +263,11 @@
             ref="multipleTable2"
             @selection-change="handleSelectionChange2"
           >
-            <el-table-column prop="date" label="预约日期"> </el-table-column>
+            <el-table-column prop="date" label="预约日期">
+              <template #default="scope">
+                <div>{{ scope.row.date }} ( {{ scope.row.week }} )</div>
+              </template>
+            </el-table-column>
             <el-table-column type="selection" :selectable="selectable" />
           </el-table>
         </el-tab-pane>
@@ -267,7 +277,11 @@
             ref="multipleTable3"
             @selection-change="handleSelectionChange3"
           >
-            <el-table-column prop="date" label="预约日期"> </el-table-column>
+            <el-table-column prop="date" label="预约日期">
+              <template #default="scope">
+                <div>{{ scope.row.date }} ( {{ scope.row.week }} )</div>
+              </template>
+            </el-table-column>
             <el-table-column type="selection" :selectable="selectable" />
           </el-table>
         </el-tab-pane>
@@ -332,7 +346,7 @@ const isAllSelected = ref(false);
 const peopleList = ref([]);
 // 类型0咨询师 1咨询室
 const type = ref(0);
-
+const typePb = ref(false);
 // 上午table
 const amTable = ref([]);
 // 下午table
@@ -433,6 +447,20 @@ const route = useRoute();
 const getRowKey = (row) => {
   return row.date;
 };
+// 获取星期方法
+const getWeek = (date) => {
+  const week = new Date(date).getDay();
+  const weeks = [
+    "星期天",
+    "星期一",
+    "星期二",
+    "星期三",
+    "星期四",
+    "星期五",
+    "星期六",
+  ];
+  return weeks[week];
+};
 const getMonthDates = (numArray, year, month) => {
   const dates = [];
   const lastDay = new Date(year, month + 1, 0).getDate();
@@ -448,6 +476,9 @@ const getMonthDates = (numArray, year, month) => {
       const date = new Date(item.date);
       const now = new Date();
       return date > now;
+    });
+    numArray.forEach((item) => {
+      item.week = getWeek(item.date);
     });
   }
   return numArray;
@@ -491,8 +522,15 @@ const nextNextMonthDates = ref([]);
 
 onMounted(() => {
   if (route.query.id) {
+    typePb.value = true;
     data.value.counselorId = route.query.id;
+    counselorRoleId.value = route.query.counselorRoleId;
+    if (counselorRoleId.value) {
+      data.value.roleId = counselorRoleId.value;
+    }
     selectUser(data.value.counselorId);
+  } else {
+    typePb.value = false;
   }
   if (route.query.time) {
     pbtime.value = route.query.time;
@@ -530,6 +568,7 @@ const pbfun = () => {
   open.value = true;
 
   monthDates.value = getMonthDates([], year, month);
+  console.log(monthDates.value, "monthDates.value");
   nextMonthDates.value = getMonthDates([], year, month + 1);
   nextNextMonthDates.value = getMonthDates([], year, month + 2);
   getCounselorUnableTime(data.value.counselorId, counselorRoleId.value).then(

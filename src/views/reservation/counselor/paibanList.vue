@@ -358,6 +358,7 @@ const goPaiBan2 = (e, time) => {
     path: "conselorAddRank",
     query: {
       id: e.counselorId,
+      counselorRoleId: e.counselorRoleId,
       time: time,
     },
   });
