@@ -127,18 +127,31 @@
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
 			lookReport(row,index) {
-				let url=row.orgTaskReportList[index].reportUrl
-				window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
-				// let scaleId=e.orgTaskReportList[index].scaleId
-				// this.$router.push({
-				// 	path: "/testTask/individualReport",
-				// 	query: {
-				// 		taskId: e.taskId,
-				// 		visitorId: e.visId,
-				// 		scaleId:scaleId,
-				// 		templateId:e.orgTesttask.templateId
-				// 	}
-				// })
+				if (getStorage('reportsLimitation') == '0') {
+					let scaleId=e.orgTaskReportList[index].scaleId
+					this.$router.push({
+						path: "/testTask/individualReport",
+						query: {
+							taskId: e.taskId,
+							visitorId: e.visId,
+							scaleId:scaleId,
+							templateId:e.orgTesttask.templateId
+						}
+					})
+				} else if (getStorage('reportsLimitation') == '1') {
+						let url=row.orgTaskReportList[index].reportUrl
+					if (url) {
+						window.open(`https://view.officeapps.live.com/op/view.aspx?src=${url}`)
+					} else {
+						this.
+						this.$message({
+							message: "报告为次日生成，暂时无法查看",
+							type: "warning",
+						});
+					}
+				}
+				
+			
 				// 查看报告
 			},
 			getList() {

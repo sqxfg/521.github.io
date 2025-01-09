@@ -256,30 +256,56 @@
 			},
 			userReport(row, type, index) {
 				if (type == '0') {
-					let url=row.orgTaskReportList[index].reportUrl
-					window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
-					// let scaleId = row.orgTaskReportList[index].scaleId
-					// this.$router.push({
-					// 	path: "/testTask/individualReport",
-					// 	query: {
-					// 		taskId: row.taskId,
-					// 		visitorId: row.visId,
-					// 		scaleId: scaleId,
-					// 		templateId: row.orgTesttask.templateId,
-					// 		id: row.id
-					// 	},
-					// });
+					if (getStorage('reportsLimitation') == '0') {
+						let scaleId = row.orgTaskReportList[index].scaleId
+						this.$router.push({
+							path: "/testTask/individualReport",
+							query: {
+								taskId: row.taskId,
+								visitorId: row.visId,
+								scaleId: scaleId,
+								templateId: row.orgTesttask.templateId,
+								id: row.id
+							},
+						});
+					} else if (getStorage('reportsLimitation') == '1') {
+						let url = row.orgTaskReportList[index].reportUrl
+						if (url) {
+							window.open(`https://view.officeapps.live.com/op/view.aspx?src=${url}`)
+						} else {
+							this.
+							this.$message({
+								message: "报告为次日生成，暂时无法查看",
+								type: "warning",
+							});
+						}
+					}
+
+
 				} else {
-					let url=row.reportUrl
-					window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
-					// this.$router.push({
-					// 	path: "/testTask/individualReport",
-					// 	query: {
-					// 		visitorId: row.visId,
-					// 		scaleId: row.scaleId,
-					// 		id: row.id
-					// 	},
-					// });
+					if (getStorage('reportsLimitation') == '0') {
+						this.$router.push({
+							path: "/testTask/individualReport",
+							query: {
+								visitorId: row.visId,
+								scaleId: row.scaleId,
+								id: row.id
+							},
+						});
+					} else if (getStorage('reportsLimitation') == '1') {
+						let url = row.reportUrl
+						if (url) {
+							window.open(`https://view.officeapps.live.com/op/view.aspx?src=${url}`)
+						} else {
+							this.
+							this.$message({
+								message: "报告为次日生成，暂时无法查看",
+								type: "warning",
+							});
+						}
+					}
+
+
 				}
 
 			},
@@ -305,7 +331,7 @@
 					data.pageSize = this.queryParams.pageSize;
 					data.visId = this.detail.visitorId;
 					data.warnLevel = this.queryParams.warnLevel;
-					data.tenantName=getTenantName()
+					data.tenantName = getTenantName()
 					this.loading = true;
 					getSelfTaskList(
 						this.addDateRange(data, this.queryParams.dateRange)
@@ -414,7 +440,7 @@
 				];
 				this.labelList = arr;
 			},
-			
+
 		},
 		mounted() {
 			this.detail = JSON.parse(this.$route.query.detail);
@@ -429,7 +455,7 @@
 			};
 			getPersonneTypeList(data2).then((res) => {
 				this.typeNameList = res.rows;
-				this.typeNameList =this.typeNameList.filter(item=>item.typeValue!=18)
+				this.typeNameList = this.typeNameList.filter(item => item.typeValue != 18)
 				this.getInfo(this.detail);
 			});
 			//民族
@@ -442,7 +468,6 @@
 </script>
 
 <style scoped>
-	
 	.spanRowView {
 		width: 100%;
 		white-space: nowrap;
@@ -450,8 +475,4 @@
 		text-overflow: ellipsis;
 		padding: 10px 0;
 	}
-
-	
-
-	
 </style>

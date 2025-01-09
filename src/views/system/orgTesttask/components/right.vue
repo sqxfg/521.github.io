@@ -48,19 +48,17 @@
 					</el-button>
 					<template #dropdown>
 						<el-dropdown-menu>
-							
-						
-							<el-dropdown-item command="1">导出列表<el-icon v-if="showListIcon" color="red"
-									size="12px">
+
+
+							<el-dropdown-item command="1">导出列表<el-icon v-if="showListIcon" color="red" size="12px">
 									<StarFilled />
 								</el-icon></el-dropdown-item>
 							<el-dropdown-item command="2">导出原始数据<el-icon v-if="showOriginalIcon" color="red"
 									size="12px">
 									<StarFilled />
 								</el-icon></el-dropdown-item>
-								
-							<el-dropdown-item command="3">导出选项统计<el-icon v-if="showOptionIcon" color="red"
-									size="12px">
+
+							<el-dropdown-item command="3">导出选项统计<el-icon v-if="showOptionIcon" color="red" size="12px">
 									<StarFilled />
 								</el-icon></el-dropdown-item>
 						</el-dropdown-menu>
@@ -164,9 +162,9 @@
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 
 		<Extension :Extension="Extension" :taskId="taskId"></Extension>
-		<importDataView :showDialog="showDialog"  
-		@showListIconFun="changeShowList" @showOriginalIconFun="changeShowOriginal"  @showOptionIconFun="changeShowOption"
-			:importData="importData"></importDataView>
+		<importDataView :showDialog="showDialog" @showListIconFun="changeShowList"
+			@showOriginalIconFun="changeShowOriginal" @showOptionIconFun="changeShowOption" :importData="importData">
+		</importDataView>
 	</div>
 </template>
 <script>
@@ -186,7 +184,7 @@
 	export default {
 		data() {
 			return {
-				showDialog:false,
+				showDialog: false,
 				importData: {},
 				queryParams: {
 					taskType: "0",
@@ -212,8 +210,8 @@
 				typeNameList: "",
 				tableCheckedVal: [],
 				showListIcon: false,
-				showOriginalIcon:false,
-				showOptionIcon:false
+				showOriginalIcon: false,
+				showOptionIcon: false
 			};
 		},
 		props: ["activeName"],
@@ -264,13 +262,13 @@
 			},
 			exportView(e) {
 				this.showDialog = true
-				
+
 				if (e == '1') {
 					let data = {
 						taskId: this.queryParams.taskId,
 						status: this.queryParams.status
 					}
-					
+
 					this.importData = {
 						title: "导出列表",
 						content: `您是否要导出列表数据?`,
@@ -278,12 +276,12 @@
 						url: "testtask/testtask/exportTaskTester",
 						fileName: `任务列表${this.getNowData()}.xlsx`,
 						importType: e,
-						showEnd:this.showListIcon
+						showEnd: this.showListIcon
 					}
 				} else
 				if (e == '2') {
-			
-			
+
+
 					let data = {
 						taskId: this.queryParams.taskId,
 					}
@@ -294,8 +292,8 @@
 						url: "testtask/testtask/exportRowData",
 						fileName: `原始数据列表${this.getNowData()}.xlsx`,
 						importType: e,
-						showEnd:this.showOriginalIcon
-						
+						showEnd: this.showOriginalIcon
+
 					}
 				} else if (e == '3') {
 					let data = {
@@ -308,7 +306,7 @@
 						url: "testtask/testtask/exportTestResult",
 						fileName: `选项统计列表${this.getNowData()}.xlsx`,
 						importType: e,
-						showEnd:this.showOptionIcon
+						showEnd: this.showOptionIcon
 					}
 				}
 			},
@@ -372,17 +370,31 @@
 				this.Extension = true
 			},
 			lookReport(row) {
-				let url=row.reportUrl
-				window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
-				// this.$router.push({
-				// 	path: "individualReport",
-				// 	query: {
-				// 		taskId: row.taskId,
-				// 		visitorId: row.orgTaskTester[0].visId,
-				// 		templateId: row.templateId,
-				// 		scaleIds: row.scaleId
-				// 	}
-				// })
+				if (getStorage('reportsLimitation') == '0') {
+
+					this.$router.push({
+						path: "individualReport",
+						query: {
+							taskId: row.taskId,
+							visitorId: row.orgTaskTester[0].visId,
+							templateId: row.templateId,
+							scaleIds: row.scaleId
+						}
+					})
+				} else if (getStorage('reportsLimitation') == '1') {
+					let url = row.reportUrl
+					if (url) {
+						window.open(`https://view.officeapps.live.com/op/view.aspx?src=${url}`)
+					} else {
+						this.
+						this.$message({
+							message: "报告为次日生成，暂时无法查看",
+							type: "warning",
+						});
+					}
+				}
+
+
 			},
 			addUser(row) {
 				this.$router.push({
@@ -443,13 +455,13 @@
 				this.showReportIcon = false
 				this.showListIcon = false
 				this.showOriginalIcon = false
-				this.showOptionIcon=false
+				this.showOptionIcon = false
 			} else {
 				this.showReportIcon = getStorage('showReportIcon') === 'false' ? false : true
 				this.showListIcon = getStorage('showListIcon') === 'false' ? false : true
 				this.showOriginalIcon = getStorage('showOriginalIcon') === 'false' ? false : true
 				this.showOptionIcon = getStorage('showOptionIcon') === 'false' ? false : true
-				
+
 			}
 		}
 	};

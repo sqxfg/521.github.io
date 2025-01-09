@@ -158,17 +158,30 @@
 
 		methods: {
 			lookReport(row, status) {
-				let url=row.reportUrl
-				window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
-				// this.$router.push({
-				// 	path: "individualReport",
-				// 	query: {
-				// 		status: status,
-				// 		visitorId: row.visId,
-				// 		scaleId: row.scaleId,
-				// 		id: row.sourceId,
-				// 	},
-				// });
+				if (getStorage('reportsLimitation') == '0') {
+					
+					this.$router.push({
+						path: "individualReport",
+						query: {
+							status: status,
+							visitorId: row.visId,
+							scaleId: row.scaleId,
+							id: row.sourceId,
+						},
+					});
+				} else if (getStorage('reportsLimitation') == '1') {
+					let url = row.reportUrl
+					if (url) {
+						window.open(`https://view.officeapps.live.com/op/view.aspx?src=${url}`)
+					} else {
+						this.
+						this.$message({
+							message: "报告为次日生成，暂时无法查看",
+							type: "warning",
+						});
+					}
+				}
+				
 			},
 			goWarningProcessing(row, type, status) {
 				// type 0 预警处理 1查看记录

@@ -208,18 +208,31 @@
 				this.$refs.TABLE.clearSelection();
 			},
 			lookReport(row, index) {
-				let url=row.orgTaskReportList[index].reportUrl
-				window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
-				// let scaleId = row.orgTaskReportList[index].scaleId;
-				// this.$router.push({
-				// 	path: "individualReport",
-				// 	query: {
-				// 		taskId: row.taskId,
-				// 		visitorId: row.visId,
-				// 		scaleId: "",
-				// 		templateId: this.$route.query.templateId,
-				// 	},
-				// });
+				if (getStorage('reportsLimitation') == '0') {
+					let scaleId = row.orgTaskReportList[index].scaleId;
+					this.$router.push({
+						path: "individualReport",
+						query: {
+							taskId: row.taskId,
+							visitorId: row.visId,
+							scaleId: "",
+							templateId: this.$route.query.templateId,
+						},
+					});
+				} else if (getStorage('reportsLimitation') == '1') {
+						let url=row.orgTaskReportList[index].reportUrl
+					if (url) {
+						window.open(`https://view.officeapps.live.com/op/view.aspx?src=${url}`)
+					} else {
+						this.
+						this.$message({
+							message: "报告为次日生成，暂时无法查看",
+							type: "warning",
+						});
+					}
+				}
+				
+				
 			},
 			indexMethod(index) {
 				return (

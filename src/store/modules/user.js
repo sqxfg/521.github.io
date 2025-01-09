@@ -78,6 +78,8 @@ const useUserStore = defineStore(
                     setStorage("touristTask", user.org.touristTask)
 					// 查询当前机构层级0最顶级
                     setStorage("level", user.org.level)
+					// 是否开启次日生成报告0开1关
+                    setStorage("reportsLimitation", user.org.reportsLimitation)
 					
                     setStorage("stage", stage)
                     // 功能权限
