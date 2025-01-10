@@ -286,6 +286,7 @@
 				}, 1000);
 			});
 		} else {
+			
 			if (!loginFormMobile.value.phonenumber) {
 				ElMessage({
 					message: "请输入手机号",
