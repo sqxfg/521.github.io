@@ -366,6 +366,7 @@ import {
 } from "@/api/system/callRecord";
 import useAppStore from "@/store/modules/app";
 import useUserStore from "@/store/modules/user";
+import { validateNamePrefix } from "@/utils/reg.js";
 import usePermissionStore from "@/store/modules/permission";
 import { setStorage, getStorage, removeStorage } from "@/utils/auth";
 import { getData, getDatabase } from "@/api/dictionaryTable";
@@ -517,8 +518,9 @@ export default {
         namePrefix: [
           {
             required: true,
-            message: "请输入自定义前缀",
+            validator: validateNamePrefix,
             trigger: "blur",
+            regName: "账号前缀",
           },
         ],
         areaRegion: [

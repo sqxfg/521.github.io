@@ -227,6 +227,7 @@ import {
   recoverSchedule,
   getCounselorScheduleList,
   batchCancelSchedule,
+  getCounselorUnableTime,
 } from "@/api/reservation/counselor.js";
 const { proxy } = getCurrentInstance();
 const dataList = ref([]);
@@ -354,21 +355,39 @@ const goPaiBan = () => {
 // 立即排班
 const goPaiBan2 = (e, time) => {
   console.log(e, time, 209);
-  router.push({
-    path: "conselorAddRank",
-    query: {
-      id: e.counselorId,
-      counselorRoleId: e.counselorRoleId,
-      time: time,
-    },
-  });
+  const unableDateList = ref([]);
+  getCounselorUnableTime(e.counselorId, e.counselorRoleId)
+    .then((res) => {
+      unableDateList.value = res.data.cannotAppointmentDateList;
+      const isUnableTime = unableDateList.value.some((item) => {
+        if (item === time) {
+          proxy.$modal.msgError("该时间段不可预约");
+          return true; // 终止循环
+        }
+        return false;
+      });
+
+      if (!isUnableTime) {
+        router.push({
+          path: "conselorAddRank",
+          query: {
+            id: e.counselorId,
+            counselorRoleId: e.counselorRoleId,
+            time: time,
+          },
+        });
+      }
+    })
+    .catch((error) => {
+      console.error("获取不可预约时间失败", error);
+      proxy.$modal.msgError("获取不可预约时间失败，请稍后再试");
+    });
 };
 const submitForm = () => {
   let data = {};
   data.dateTimes = multipleSelection.value;
   data.counselorId = counselorId.value;
   data.counselorRoleId = counselorRoleId.value;
-  console.log(data, 222);
   batchCancelSchedule(data).then((res) => {
     if (res.code == 200) {
       proxy.$modal.msgSuccess(res.msg);

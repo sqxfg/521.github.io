@@ -326,6 +326,7 @@ const educationalList8 = ref([
   { value: "五四三制", label: "五四三制" },
 ]);
 import useUserStore from "@/store/modules/user";
+import { validateNamePrefix } from "@/utils/reg.js";
 const router = useRouter();
 import {
   getOrganizationalDetail,
@@ -380,7 +381,12 @@ const formrules = {
     },
   ],
   namePrefix: [
-    { required: true, message: "请输入自定义前缀", trigger: "blur" },
+    {
+      required: true,
+      validator: validateNamePrefix,
+      trigger: "blur",
+      regName: "账号前缀",
+    },
   ],
   areaRegion: [{ required: true, message: "请选择单位地址", trigger: "blur" }],
   areaAddress: [{ required: true, message: "请输入详细地址", trigger: "blur" }],

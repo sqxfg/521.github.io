@@ -160,16 +160,17 @@ export function validateNickNameOther(rule, value, callback) {
 }
 // 人员账号前缀
 export function validateNamePrefix(rule, value, callback) {
+    console.log(value)
     if (value === null || value === undefined || value === '') {
         return callback(new Error('人员账号前缀不能为空'));
     }
-    if (value.length > 50) {
-        return callback(new Error('已超出最大长度'));
+    if (value.length > 50 || value.length < 4) {
+        return callback(new Error('人员账号前缀不可超出50位数或者小于4位数'));
     }
+
     if (rule.oldNamePrefix !== '' && value === rule.oldNamePrefix) {
         return callback();
     }
-
     // let reg = /^(?![0-9]+$)[0-9A-Za-z]{4,}$/
     // if (!reg.test(value)) {
     // 	return callback(new Error('人员账号前缀必须包含字母且大于4位数'));
