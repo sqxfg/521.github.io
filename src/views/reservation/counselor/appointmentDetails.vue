@@ -115,10 +115,10 @@
         <el-col :span="4">
           <div>咨询时间：{{ msg.consultationPeriod }}</div>
         </el-col>
-        <el-col :span="4">
+        <el-col :span="6">
           <div>咨询维度：{{ msg.counselingDimension }}</div>
         </el-col>
-        <el-col :span="8">
+        <el-col :span="6">
           <!-- <div>咨询内容：{{ msg.counselingContent }}</div> -->
           <div style="display: flex">
             咨询内容：<textarea
@@ -293,20 +293,20 @@ const getDetails = (date, counselorId, modelDetailId) => {
   // 获取预约详情
   appointmentDetail(date, counselorId, modelDetailId).then((res) => {
     msg.value = res.data;
-    msg.value.counselingDimension = msg.value.counselingDimension.replace(
-      "#",
-      ","
-    );
-    msg.value.counselingDimension = msg.value.counselingDimension.split(",");
-    const a = [];
-    msg.value.counselingDimension.forEach((item2) => {
-      dataList.value.forEach((item) => {
-        if (item.id == item2) {
-          a.push(item.name);
-        }
-      });
-      msg.value.counselingDimension = a.join(",");
-    });
+    // msg.value.counselingDimension = msg.value.counselingDimension.replace(
+    //   "#",
+    //   ","
+    // );
+    // msg.value.counselingDimension = msg.value.counselingDimension.split(",");
+    // const a = [];
+    // msg.value.counselingDimension.forEach((item2) => {
+    //   dataList.value.forEach((item) => {
+    //     if (item.id == item2) {
+    //       a.push(item.name);
+    //     }
+    //   });
+    //   msg.value.counselingDimension = a.join(",");
+    // });
     getHistoryConsultationRecord(data.value.counselorId, res.data.userId).then(
       (res) => {
         history.value = res.data;

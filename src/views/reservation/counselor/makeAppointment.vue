@@ -40,7 +40,7 @@
               v-for="item in dataList"
               :key="item.id"
               :label="item.name"
-              :value="item.id"
+              :value="item.name"
             />
           </el-select>
         </el-form-item>
@@ -324,7 +324,6 @@ const submitForm = () => {
           return;
         }
       }
-
       appointments(appoint.value).then((res) => {
         if (res.code == 200) {
           proxy.$modal.msgSuccess("预约成功！");

@@ -271,6 +271,7 @@ export default {
     return {
       sexList: [],
       treeList: [],
+      valtype: "",
       rules: {
         userName: [
           { required: true, message: "充值账号不能为空", trigger: "blur" },
@@ -323,6 +324,11 @@ export default {
     };
   },
   created() {
+    if (useUserStore().userDetail.userType == "00") {
+      this.valtype = "3";
+    } else if (useUserStore().userDetail.userType == "02") {
+      this.valtype = "2";
+    }
     this.adminStatus = computed(() => useUserStore().adminStatus).value;
     if (!this.adminStatus) {
       this.queryParams.orgId = getStorage("orgId");
@@ -406,6 +412,7 @@ export default {
       let that = this;
       that.loading = true;
       console.log(that.queryParams, "that.queryParams");
+      that.queryParams.type = that.valtype;
       personList(that.queryParams).then((response) => {
         console.log(response.data, "response.data");
       });
