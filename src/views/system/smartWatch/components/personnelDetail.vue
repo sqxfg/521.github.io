@@ -1,0 +1,377 @@
+<template>
+  <div class="app-container">
+    <backTop backTitle="查看"></backTop>
+    <div style="padding: 15px">
+      <div>
+        <el-descriptions class="el-descriptions-style" border column="2">
+          <div v-for="item of labelList">
+            <el-descriptions-item :label="item.label + '：'" v-if="item.value">
+              {{ item.value }}
+            </el-descriptions-item>
+          </div>
+        </el-descriptions>
+      </div>
+      <div class="top-box">
+        <el-tabs v-model="activeName" @tab-click="handleClick">
+          <el-tab-pane label="基本情况" name="first">
+            <el-form
+              :model="queryParams"
+              ref="queryForm"
+              :inline="true"
+              v-show="showSearch"
+              label-width="68px"
+            >
+              <el-form-item label="账号" prop="keyWord ">
+                <el-input
+                  v-model="queryParams.keyWord"
+                  placeholder="请输入单位名称/单位账号"
+                  clearable
+                  @keyup.enter.native="handleQuery"
+                />
+              </el-form-item>
+              <el-form-item>
+                <el-button type="primary" icon="Search" @click="handleQuery"
+                  >查询</el-button
+                >
+                <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              </el-form-item>
+            </el-form>
+            <el-row :gutter="48" style="padding: 0 20px">
+              <el-col :span="8">
+                <div class="top-item">
+                  <div>心率</div>
+                  <div
+                    class="chartsItem"
+                    ref="mycharts"
+                    id="popularSciencId"
+                    style="width: 80%; height: 200px"
+                  ></div>
+                </div>
+              </el-col>
+            </el-row>
+          </el-tab-pane>
+          <el-tab-pane label="健康评估" name="second">
+            <el-table
+              v-loading="loading"
+              :data="callRecordList"
+              @selection-change="handleSelectionChange"
+            >
+              <el-table-column type="selection" width="55" align="center" />
+              <el-table-column
+                type="index"
+                width="50"
+                align="center"
+                label="序号"
+              />
+              <el-table-column label="更新时间" align="center" prop="orgName" />
+              <el-table-column
+                label="体重 (kg)"
+                align="center"
+                prop="userName"
+              />
+              <el-table-column
+                label="体脂率"
+                align="center"
+                prop="softwareBrandLabel"
+              />
+              <el-table-column label="BMI" align="center" prop="createTime" />
+              <el-table-column
+                label="平均心率（次/分钟）"
+                align="center"
+                prop="rechargeMinutes"
+              />
+              <el-table-column
+                label="平均血氧"
+                align="center"
+                prop="rechargeTypeLabel"
+              />
+              <el-table-column
+                label="平均运动"
+                align="center"
+                prop="userName"
+              />
+              <el-table-column
+                label="平均睡眠"
+                align="center"
+                prop="rechargeAmount"
+              />
+              <el-table-column
+                label="评估结果"
+                align="center"
+                prop="rechargePersonal"
+              />
+            </el-table>
+
+            <pagination
+              v-show="total > 0"
+              :total="total"
+              v-model:page.sync="queryParams.pageNum"
+              v-model:limit.sync="queryParams.pageSize"
+              @pagination="getList"
+            />
+          </el-tab-pane>
+        </el-tabs>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import { personDetail, personHealth } from "@/api/system/smartWatch";
+import useUserStore from "@/store/modules/user";
+import { getData } from "@/api/dictionaryTable";
+import { setStorage, getStorage } from "@/utils/auth";
+import * as echarts from "echarts";
+export default {
+  name: "orgEquipmentCallRecord",
+  data() {
+    return {
+      labelList: "",
+      adminStatus: "",
+      // 显示搜索条件
+      showSearch: true,
+      // 总条数
+      total: 0,
+      callRecordList: [],
+      activeName: "first",
+      // 查询参数
+      queryParams: {
+        pageNum: 1,
+        pageSize: 10,
+        keyWord: "",
+        // orgId: getStorage("orgId"),
+        params: { beginTime: undefined, endTime: undefined }, //{beginTime:发布开始时间，endTime：发布结束时间}
+      },
+      // 表单参数
+      form: {},
+      // 表单校验
+      rules: {},
+      formVal: {},
+    };
+  },
+  mounted() {
+    this.formVal = JSON.parse(this.$route.query.detail);
+    let arr = [
+      {
+        label: "账号",
+        value: this.formVal.nickName,
+      },
+      {
+        label: "姓名",
+        value: this.formVal.userName,
+      },
+      {
+        label: "生日",
+        value: this.formVal.birthday,
+      },
+      {
+        label: "民族",
+        value: "",
+      },
+      {
+        label: "所属组织",
+        value: this.formVal.strName,
+      },
+      {
+        label: "人员类别",
+        value: this.formVal.visTypeName,
+      },
+      {
+        label: "紧急联系人",
+        value: this.formVal.contactPerson,
+      },
+      {
+        label: "联系人电话",
+        value: this.formVal.contactPhone,
+      },
+      {
+        label: "体重",
+        value: this.formVal.weight,
+      },
+      {
+        label: "身高",
+        value: this.formVal.height,
+      },
+      {
+        label: "腰围",
+        value: this.formVal.waistline,
+      },
+      {
+        label: "血型",
+        value: this.formVal.bloodType,
+      },
+    ];
+    this.labelList = arr;
+    this.adminStatus = computed(() => useUserStore().adminStatus).value;
+    this.getList();
+    this.drawLine();
+  },
+  methods: {
+    drawLine() {
+      let myChart = echarts.init(document.getElementById("popularSciencId"));
+      // 直方图
+      myChart.setOption(
+        {
+          //                 title: {
+          //     text: '科普类型浏览量分析统计表', // 主标题文本
+          //     left: 'left',  // 将标题放置在容器的左侧
+          //     top: 'top',     // 将标题放置在容器的顶部
+          //     textStyle: { // 主标题样式
+          //         color: '#C8DAFF',
+          //         fontSize: 12 // 设置标题文字大小
+          //     }
+          // },
+          tooltip: {
+            // 触发类型，默认数据触发，可选为：'item' | 'axis'
+            trigger: "axis",
+          },
+          grid: {
+            bottom: "5%", // 距离底部的距离
+            containLabel: true, // 包含坐标轴的标签
+          },
+          legend: {
+            top: "10%",
+          },
+
+          xAxis: {
+            type: "category",
+            data: ["文章", "视频", "音频"],
+
+            axisLabel: {
+              show: true, // 确保标签显示
+            },
+          },
+          tooltip: {
+            trigger: "item",
+            formatter: "{c}" + "个",
+          },
+          yAxis: {
+            axisLine: {
+              show: true,
+              lineStyle: {
+                color: "#6E7079",
+              },
+            },
+
+            // 设置最小整数尺寸，保证轴的标签始终为整数
+            minInterval: 1,
+            type: "value",
+            splitLine: {
+              show: true,
+              lineStyle: {
+                color: "#274463", // 网格线颜色
+                type: "dashed", // 线的类型，可以是 'solid', 'dashed', 或 'dotted'
+              },
+            },
+          },
+          series: [
+            {
+              data: [20, 12, 10],
+              type: "bar",
+              barWidth: 15,
+              itemStyle: {
+                // 定义一个渐变色
+                color: function (params) {
+                  var colorList = [
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#23902E", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#3575C5", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#D48912", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    // ... 更多渐变色
+                  ];
+                  return colorList[params.dataIndex % colorList.length];
+                },
+              },
+            },
+          ],
+        },
+        true
+      );
+    },
+    getList() {
+      let data = {
+        id: JSON.parse(this.$route.query.detail).id,
+      };
+      personHealth(data).then((res) => {
+        console.log(res, 147);
+      });
+    },
+
+    /** 搜索按钮操作 */
+    handleQuery() {
+      this.queryParams.pageNum = 1;
+      this.queryParams.pageSize = 10;
+      this.getList();
+    },
+    /** 重置按钮操作 */
+    resetQuery() {
+      this.queryParams = {
+        keyWord: "",
+        params: { beginTime: undefined, endTime: undefined },
+      };
+      this.queryParams.pageNum = 1;
+      this.queryParams.pageSize = 10;
+      this.getList();
+    },
+    // 多选框选中数据
+    handleSelectionChange(selection) {
+      //   this.ids = selection.map((item) => item.id);
+      //   this.single = selection.length !== 1;
+      //   this.multiple = !selection.length;
+    },
+  },
+};
+</script>
+<style scoped>
+.app-container {
+  padding: 0;
+}
+.top-box {
+  min-height: 200px;
+  /* padding: 40px; */
+}
+.top-item {
+  background: linear-gradient(to bottom, #e3f0ff, #fdfeff);
+  border: 1px solid #3794fe;
+  border-radius: 10px;
+  min-height: 200px;
+  position: relative;
+  padding: 20px;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.date-box {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+</style>

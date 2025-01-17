@@ -3,7 +3,7 @@
     <el-row :gutter="20" style="margin-bottom: 20px">
       <el-col :span="18"></el-col>
       <el-col :span="6">
-        <el-button type="primary" icon="plus" @click="handleAdd"
+        <el-button type="primary" icon="plus" @click="handleAdd('', '0')"
           >绑定设备</el-button
         >
         <el-button type="primary" icon="plus" @click="handleAdd"
@@ -94,6 +94,46 @@
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" width="50" align="center" label="序号" />
       <el-table-column label="型号" align="center" prop="type" />
+      <el-table-column label="IMEI" align="center" prop="imei" />
+      <el-table-column label="ICCID" align="center" prop="iccid" />
+      <el-table-column label="所属组织" align="center" prop="strName" />
+      <el-table-column label="绑定人员" align="center" prop="userName" />
+      <el-table-column label="添加时间" align="center" prop="createTime" />
+      <el-table-column label="激活状态" align="center" prop="activationStatus">
+        <template #default="scope">
+          <el-tag v-if="scope.row.activationStatus == 0" type="success"
+            >已激活</el-tag
+          >
+          <el-tag v-if="scope.row.activationStatus == 1" type="danger"
+            >未激活</el-tag
+          >
+        </template>
+      </el-table-column>
+      <el-table-column label="激活时间" align="center" prop="activationTime" />
+      <el-table-column label="操作" align="center" width="150">
+        <template #default="scope">
+          <el-button type="text" size="small" @click="handleUpdate(scope.row)"
+            >查看</el-button
+          >
+          <el-button type="text" size="small" @click="handleAdd(scope.row, '1')"
+            >编辑</el-button
+          >
+          <el-button
+            v-if="scope.row.bindingStatus == 1"
+            type="text"
+            size="small"
+            @click="handlejb(scope.row)"
+            >解绑</el-button
+          >
+          <el-button
+            v-if="scope.row.bindingStatus == 0"
+            type="text"
+            size="small"
+            @click="handleDelete(scope.row)"
+            >删除</el-button
+          >
+        </template>
+      </el-table-column>
     </el-table>
 
     <pagination
@@ -119,11 +159,12 @@
         label-width="155px"
         @submit.native.prevent
       >
-        <el-form-item label="人员名称：" prop="userId">
+        <el-form-item label="人员姓名：" prop="userId">
           <el-select
+            :disabled="addtype == '1'"
             v-model="addform.userId"
             class="el-drawer-input-width"
-            placeholder="请选择人员名称"
+            placeholder="请选择人员姓名"
             @change="changeVisitor"
           >
             <el-option
@@ -136,21 +177,23 @@
         </el-form-item>
         <el-form-item label="登录账号：" prop="usernumber">
           <el-input
+            :disabled="addtype == '1'"
             v-model="addform.usernumber"
             placeholder="请输入人员账号"
             clearable
             class="el-drawer-input-width"
           />
         </el-form-item>
-        <el-form-item label="设备IMEI：" prop="imel">
+        <el-form-item label="设备IMEI：" prop="imei">
           <el-input
-            v-model="addform.imel"
+            :disabled="addtype == '1'"
+            v-model="addform.imei"
             placeholder="请输入设备IMEI"
             clearable
             class="el-drawer-input-width"
           />
         </el-form-item>
-        <el-form-item label="紧急联系人：" prop="contactPerson">
+        <el-form-item label="紧急联系人：">
           <el-input
             v-model="addform.contactPerson"
             placeholder="请输入紧急联系人"
@@ -176,10 +219,17 @@
 </template>
 
 <script>
-import { deviceList, binding } from "@/api/system/smartWatch";
+import {
+  deviceList,
+  binding,
+  editlist,
+  dellist,
+  unbinding,
+  deviceDetail,
+} from "@/api/system/smartWatch";
 import { getOrgVisitor } from "@/api/system/orgVisitor";
 import useUserStore from "@/store/modules/user";
-import { getStructure, getStructureTree } from "@/api/system/structure";
+import { getStructure } from "@/api/system/structure";
 import { getData } from "@/api/dictionaryTable";
 import { setStorage, getStorage } from "@/utils/auth";
 export default {
@@ -187,6 +237,7 @@ export default {
   data() {
     return {
       sexList: [],
+      addtype: "",
       treeList: [],
       visList: [],
       valtype: "",
@@ -197,14 +248,18 @@ export default {
         usernumber: [
           { required: true, message: "人员账号不能为空", trigger: "blur" },
         ],
-        imel: [
+        imei: [
           { required: true, message: "设备IMEI不能为空", trigger: "blur" },
         ],
         contactPerson: [
           { required: true, message: "紧急联系人不能为空", trigger: "blur" },
         ],
         contactPhone: [
-          { required: true, message: "联系人电话不能为空", trigger: "blur" },
+          {
+            pattern: /^1[34578]\d{9}$/,
+            message: "请输入正确的手机号码",
+            trigger: "blur",
+          },
         ],
       },
       adminStatus: "",
@@ -246,6 +301,11 @@ export default {
     this.getVistorList();
     this.getList();
   },
+  watch: {
+    "addform.userId": function (newVal, oldVal) {
+      this.changeVisitor(newVal);
+    },
+  },
   methods: {
     changeVisitor(e) {
       console.log(e);
@@ -267,27 +327,99 @@ export default {
         this.visList = response.rows;
       });
     },
-    handleAdd() {
-      this.open1 = true;
+    handlejb(row) {
+      this.$confirm(
+        "你是否要解除该设备与 " + row.userName + " 的绑定关系？?",
+        "提示",
+        {
+          confirmButtonText: "确定",
+          cancelButtonText: "取消",
+          type: "warning",
+        }
+      ).then(() => {
+        let data = {
+          id: row.id,
+        };
+        unbinding(data).then((response) => {
+          this.$message({
+            message: response.msg || "解绑成功",
+          });
+          this.getList();
+        });
+      });
     },
+    handleAdd(row, type) {
+      this.open1 = true;
+      this.addtype = type;
+      if (type == "0") {
+        // 添加
+        this.addform = {};
+      } else if (type == "1") {
+        // 编辑
+        this.addform = row;
+      }
+    },
+
     showvalue(e) {
       getauthInfo(this.addform.userName).then((response) => {
         this.addform.orgName = response.data.orgInfo.orgName;
         this.orgId = response.data.orgInfo.orgId;
       });
     },
+    handleDelete(row) {
+      let data = {
+        ids: [row.id],
+      };
+      this.$confirm("是否删除该条数据?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          dellist(data).then((response) => {
+            this.$message({
+              message: response.msg || "删除成功",
+              type: "success",
+            });
+            this.getList();
+          });
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消删除",
+          });
+        });
+    },
     submitForm() {
       this.$refs.addformRef.validate((valid) => {
         if (valid) {
-          binding(this.addform).then((response) => {
-            this.$message({
-              message: response.msg || "保存成功",
-              type: "success",
+          if (this.addtype == "0") {
+            binding(this.addform).then((response) => {
+              this.$message({
+                message: response.msg || "保存成功",
+                type: "success",
+              });
+              this.addform = {};
+              this.open1 = false;
+              this.getList();
             });
-            this.addform = {};
-            this.open1 = false;
-            this.getList();
-          });
+          } else if (this.addtype == "1") {
+            let data = {
+              id: this.addform.id,
+              contactPerson: this.addform.contactPerson,
+              contactPhone: this.addform.contactPhone,
+            };
+            editlist(this.addform).then((response) => {
+              this.$message({
+                message: response.msg || "编辑成功",
+                type: "success",
+              });
+              this.addform = {};
+              this.open1 = false;
+              this.getList();
+            });
+          }
         } else {
           return false;
         }
@@ -323,28 +455,26 @@ export default {
       that.queryParams.type = that.valtype;
       deviceList(that.queryParams).then((response) => {
         this.callRecordList = response.data.records;
+        this.total = response.data.total;
+        this.loading = false;
         console.log(this.callRecordList, "this.callRecordList");
       });
     },
 
-    handleUpdate(row, type) {
-      if (type == 1) {
+    handleUpdate(row) {
+      let obj = {
+        id: row.id,
+      };
+      let data = {};
+      deviceDetail(obj).then((response) => {
+        data = response.data;
         this.$router.push({
-          path: "orgEquimentCallconfigurationDetail",
+          path: "equipmentDetail",
           query: {
-            type: type,
-            detail: JSON.stringify(row),
+            detail: JSON.stringify(data),
           },
         });
-      } else {
-        this.$router.push({
-          path: "orgEquimentCallconfigurationSet",
-          query: {
-            type: type,
-            detail: JSON.stringify(row),
-          },
-        });
-      }
+      });
     },
     /** 搜索按钮操作 */
     handleQuery() {

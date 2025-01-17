@@ -326,13 +326,13 @@ const init = (a) => {
 
 // 时间模版不符
 const changeModel = (e, index, j) => {
-  console.log(e, 194);
   const query = {
     counselorId: e.counselorId,
     date: e.dateWeekVoList[0].date,
     modelId: e.dateWeekVoList[j].modelId,
     offSet: data.value.offset,
     counselorRoleId: e.counselorRoleId,
+    type: e.dateWeekVoList[0].type,
   };
   scheduledListByModelId(query).then((res) => {
     // res.data.forEach((item,i) => {

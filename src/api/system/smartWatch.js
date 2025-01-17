@@ -26,3 +26,56 @@ export function binding(data) {
         data
     })
 }
+
+// 编辑通用
+export function editlist(data) {
+    return request({
+        url: '/hardware/hardwareSmartWatch/updateById',
+        method: 'post',
+        data
+    })
+}
+
+// 删除，批量删除统一使用这个接口
+export function dellist(data) {
+    return request({
+        url: '/hardware/hardwareSmartWatch/deleteById',
+        method: 'post',
+        data
+    })
+}
+
+// 解绑 
+export function unbinding(data) {
+    return request({
+        url: '/hardware/hardwareSmartWatch/unbindById',
+        method: 'post',
+        data
+    })
+}
+// 设备情况根据id查看详情
+export function deviceDetail(query) {
+    return request({
+        url: '/hardware/hardwareSmartWatch/getDetailById',
+        method: 'get',
+        params: query
+    })
+}
+
+// 人员情况根据id查看详情
+export function personDetail(query) {
+    return request({
+        url: '/hardware/hardwareSmartWatch/getUserDetailById',
+        method: 'get',
+        params: query
+    })
+}
+
+// 人员情况根据id查询健康数据：查询的人员详情的血压，心率等
+export function personHealth(query) {
+    return request({
+        url: '/hardware/hardwareSmartWatch/getUserHealthDataById',
+        method: 'get',
+        params: query
+    })
+}

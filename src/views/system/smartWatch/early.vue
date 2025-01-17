@@ -1,62 +1,5 @@
 <template>
   <div class="app-container">
-    <div class="top-box">
-      <el-row :gutter="24" v-if="adminStatus">
-        <el-col :span="12">
-          <div class="top-item">
-            <div class="text">
-              <div>本月通话分钟数</div>
-              <div class="text-num">{{ monthDuration }}</div>
-            </div>
-            <div class="date-box">
-              <el-date-picker
-                v-model="yearMonth"
-                type="month"
-                placeholder="选择年月"
-                format="YYYY-MM"
-                value-format="YYYY-MM"
-                @change="changedate"
-              >
-              </el-date-picker>
-            </div>
-          </div>
-        </el-col>
-        <el-col :span="12">
-          <div class="top-item">
-            <div class="text">
-              <div>累计收入金额</div>
-              <div class="text-num">{{ rechargeAmount }}</div>
-            </div>
-          </div>
-        </el-col>
-      </el-row>
-      <el-row :gutter="24" v-if="!adminStatus">
-        <el-col :span="8">
-          <div class="top-item">
-            <div class="text">
-              <div>总通话分钟数</div>
-              <div class="text-num">{{ totalTime }}</div>
-            </div>
-          </div>
-        </el-col>
-        <el-col :span="8">
-          <div class="top-item">
-            <div class="text">
-              <div>已用通话分钟数</div>
-              <div class="text-num">{{ usedTime }}</div>
-            </div>
-          </div>
-        </el-col>
-        <el-col :span="8">
-          <div class="top-item">
-            <div class="text">
-              <div>未用通话分钟数</div>
-              <div class="text-num">{{ timeBalance }}</div>
-            </div>
-          </div>
-        </el-col>
-      </el-row>
-    </div>
     <el-form
       :model="queryParams"
       ref="queryForm"
@@ -64,29 +7,53 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="账号" prop="keyWord ">
+      <el-form-item label="姓名" prop="userName">
         <el-input
-          v-model="queryParams.keyWord"
-          placeholder="请输入单位名称/单位账号"
+          v-model="queryParams.userName"
+          placeholder="请输入用户姓名/账号"
           clearable
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
-      <el-form-item prop="pickerVal">
+      <el-form-item label="生日" prop="birthday">
         <el-date-picker
-          @change="pickerChange"
-          v-model="pickerVal"
-          type="daterange"
+          v-model="queryParams.birthday"
+          type="date"
+          placeholder="选择日期"
           value-format="YYYY-MM-DD"
-          start-placeholder="开始时间"
-          end-placeholder="结束时间"
-        />
+          clearable
+        ></el-date-picker>
+      </el-form-item>
+      <el-form-item prop="sex" label="性别 : ">
+        <el-select placeholder="请选择性别" v-model="queryParams.sex">
+          <el-option
+            :label="item.dictLabel"
+            :value="item.dictValue"
+            v-for="(item, index) of sexList"
+            :key="index"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="所属组织 :" prop="strId">
+        <el-cascader
+          :options="treeList"
+          :props="{ checkStrictly: true, value: 'strId', label: 'strName' }"
+          clearable
+          placeholder="请选择所属组织"
+          v-model="queryParams.strId"
+          @change="changeStr"
+        ></el-cascader>
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery"
           >查询</el-button
         >
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+      </el-form-item>
+      <el-form-item style="float: right">
+        <el-button type="primary" v-if="adminStatus" plain @click="openRecharge"
+          >充值</el-button
+        >
       </el-form-item>
     </el-form>
 
@@ -97,194 +64,283 @@
     >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" width="50" align="center" label="序号" />
-      <el-table-column label="单位名称" align="center" prop="orgName" />
-      <el-table-column label="单位账号" align="center" prop="userName" />
+      <el-table-column label="账号" align="center" prop="nickName" />
+      <el-table-column label="姓名" align="center" prop="userName" />
+
+      <el-table-column label="手机号" align="center" prop="contactPhone" />
+      <el-table-column label="性别" align="center" prop="sex">
+        <template #default="scope">
+          <el-tag
+            :type="scope.row.sex == 0 ? 'success' : 'danger'"
+            disable-transitions
+          >
+            {{ scope.row.sex == 0 ? "男" : "女" }}
+          </el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column label="生日" align="center" prop="birthday">
+      </el-table-column>
+      <el-table-column label="所属组织" align="center" prop="strName" />
+      <el-table-column label="佩戴设备" align="center" prop="name" />
+      <el-table-column label="激活时间" align="center" prop="activationTime" />
       <el-table-column
-        label="设备名称"
+        label="操作"
         align="center"
-        prop="softwareBrandLabel"
-      />
-      <el-table-column label="充值时间" align="center" prop="createTime" />
-      <el-table-column
-        label="充值分钟数"
-        align="center"
-        prop="rechargeMinutes"
-      />
-      <el-table-column
-        v-if="adminStatus"
-        label="充值类型"
-        align="center"
-        prop="rechargeTypeLabel"
-      />
-      <el-table-column
-        v-if="adminStatus"
-        label="操作账号"
-        align="center"
-        prop="userName"
-      />
-      <el-table-column
-        v-if="adminStatus"
-        label="充值金额(元)"
-        align="center"
-        prop="rechargeAmount"
-      />
-      <el-table-column
-        v-if="adminStatus"
-        label="充值人"
-        align="center"
-        prop="rechargePersonal"
-      />
-      <el-table-column
-        v-if="adminStatus"
-        label="备注"
-        align="center"
-        prop="note"
-      />
+        class-name="small-padding fixed-width"
+      >
+        <template #default="scope">
+          <el-button link type="primary" @click="handleUpdate(scope.row)">
+            查看</el-button
+          >
+          <el-button link type="primary" @click="handleEdit(scope.row)">
+            编辑</el-button
+          >
+        </template>
+      </el-table-column>
     </el-table>
 
     <pagination
       v-show="total > 0"
       :total="total"
-      v-model:page.sync="queryParams.pageNum"
-      v-model:limit.sync="queryParams.pageSize"
+      v-model:page.sync="queryParams.current"
+      v-model:limit.sync="queryParams.Size"
       @pagination="getList"
     />
+
+    <el-drawer
+      :title="title1"
+      v-model="open1"
+      @close="handleClose"
+      size="25%"
+      modal-class="custom-drawer-modal"
+      class="el-drawer-pr"
+    >
+      <el-form
+        ref="addformRef"
+        :inline="true"
+        :rules="rules"
+        :model="addform"
+        class="el-form-height"
+        label-width="155px"
+        @submit.native.prevent
+      >
+        <div style="color: #999; font-size: 14px; margin-bottom: 20px">
+          当前你只可对健康档案信息进行编辑，如需修改个人基本信息请前往人员名册进行修改！
+        </div>
+        <el-form-item label="体重（kg）：" prop="weight">
+          <el-input
+            v-model="addform.weight"
+            placeholder="请输入您的体重"
+            clearable
+            class="el-drawer-input-width"
+          />
+        </el-form-item>
+        <el-form-item label="身高（cm）：" prop="height">
+          <el-input
+            v-model="addform.height"
+            placeholder="请输入您的身高"
+            clearable
+            class="el-drawer-input-width"
+          />
+        </el-form-item>
+        <el-form-item label="腰围（cm）：" prop="waistline">
+          <el-input
+            v-model="addform.waistline"
+            placeholder="请输入您的腰围"
+            clearable
+            class="el-drawer-input-width"
+          />
+        </el-form-item>
+        <el-form-item label="请选择您的血型：" prop="bloodType">
+          <el-select
+            v-model="addform.bloodType"
+            placeholder="请选择您的血型"
+            class="m-2 el-drawer-input-width"
+            clearable
+          >
+            <el-option label="A" value="A"></el-option>
+            <el-option label="B" value="B"></el-option>
+            <el-option label="AB" value="AB"></el-option>
+            <el-option label="O" value="O"></el-option>
+          </el-select>
+        </el-form-item>
+      </el-form>
+      <div slot="footer" class="el-drawer-btns">
+        <el-button @click="cancel">取 消</el-button>
+        <el-button type="primary" @click="submitForm">保 存</el-button>
+      </div>
+    </el-drawer>
   </div>
 </template>
 
 <script>
-import {
-  getAllDuration,
-  getCallRechargeList,
-  getCallRechargeListTob,
-  getOrgEquimentCallUseByOrgId,
-} from "@/api/system/callRecord";
+import { personList, personDetail, editlist } from "@/api/system/smartWatch";
 import useUserStore from "@/store/modules/user";
+import { getStructure, getStructureTree } from "@/api/system/structure";
 import { getData } from "@/api/dictionaryTable";
 import { setStorage, getStorage } from "@/utils/auth";
 export default {
-  name: "smartWatchEarly",
+  name: "smartWatchPersonnel",
   data() {
     return {
+      sexList: [],
+      treeList: [],
+      valtype: "",
+      rules: {},
       adminStatus: "",
+      addform: {},
+      title1: "信息编辑",
+      open1: false,
+      rechargeList: [],
       // 显示搜索条件
       showSearch: true,
       // 总条数
       total: 0,
-      // 本月通话分钟数
-      monthDuration: "",
-      // 累计收入金额
-      rechargeAmount: "",
+      equPopupList: [],
       callRecordList: [],
       pickerVal: "",
-      yearMonth: "",
-      timeBalance: "",
-      usedTime: "",
-      totalTime: "",
       // 查询参数
       queryParams: {
-        pageNum: 1,
-        pageSize: 10,
-        keyWord: "",
+        userName: "",
+        birthday: "",
+        sex: "",
+        strId: "",
+        current: 1,
+        Size: 10,
         // orgId: getStorage("orgId"),
-        params: { beginTime: undefined, endTime: undefined }, //{beginTime:发布开始时间，endTime：发布结束时间}
       },
-      // 表单参数
-      form: {},
-      // 表单校验
-      rules: {},
+      orgId: "",
     };
   },
-  mounted() {
+  created() {
+    if (useUserStore().userDetail.userType == "00") {
+      this.valtype = "3";
+    } else if (useUserStore().userDetail.userType == "02") {
+      this.valtype = "2";
+    }
     this.adminStatus = computed(() => useUserStore().adminStatus).value;
-    this.getAllDuration();
+    if (!this.adminStatus) {
+      this.queryParams.orgId = getStorage("orgId");
+    }
     this.getList();
-    this.getOrgEquimentCallUseByOrgId();
   },
   methods: {
-    getOrgEquimentCallUseByOrgId() {
-      const orgId = getStorage("orgId");
-      getOrgEquimentCallUseByOrgId(orgId).then((response) => {
-        console.log(response.data, "response");
-        this.timeBalance = response.data.orgEquimentCallUse.timeBalance;
-        this.usedTime = response.data.orgEquimentCallUse.usedTime;
-        this.totalTime = response.data.orgEquimentCallUse.totalTime;
-      });
+    handleEdit(row) {
+      this.open1 = true;
+      this.addform = row;
     },
-    getList() {
-      let that = this;
-      if (that.adminStatus) {
-        getCallRechargeList(that.queryParams).then((response) => {
-          that.callRecordList = response.rows;
-          that.total = response.total;
-          that.loading = false;
-        });
-      } else {
-        that.queryParams.orgId = getStorage("orgId");
-        getCallRechargeListTob(that.queryParams).then((response) => {
-          that.callRecordList = response.rows;
-          that.total = response.total;
-          that.loading = false;
-        });
-      }
-    },
-    getAllDuration() {
-      let that = this;
-      let params = {
-        yearMonth: that.yearMonth,
+
+    submitForm() {
+      let query = {
+        id: this.addform.id,
+        weight: this.addform.weight,
+        height: this.addform.height,
+        waistline: this.addform.waistline,
+        bloodType: this.addform.bloodType,
       };
-      getAllDuration(params).then((response) => {
-        that.rechargeAmount = response.data.rechargeAmount;
-        that.monthDuration = response.data.monthDuration;
+      this.$refs.addformRef.validate((valid) => {
+        if (valid) {
+          editlist(query).then((response) => {
+            this.$message({
+              message: response.msg || "保存成功",
+              type: "success",
+            });
+            this.addform = {};
+            this.open1 = false;
+            this.getList();
+          });
+        } else {
+          return false;
+        }
       });
     },
-    pickerChange(val) {
-      if (val) {
-        this.queryParams.params = {
-          beginTime: val[0],
-          endTime: val[1],
-        };
-      } else {
-        this.queryParams.params = {
-          beginTime: undefined,
-          endTime: undefined,
-        };
-      }
+    cancel() {
+      this.open1 = false;
     },
-    changedate(val) {
-      console.log(val, "val");
-      if (val == null) {
-        this.yearMonth = "";
-      } else {
-        this.yearMonth = val + "-01";
-      }
-      this.getAllDuration();
+    openRecharge() {
+      this.open1 = true;
     },
-    handleUpdate(row, type) {
-      console.log(row, type);
-      this.$router.push({
-        path: "orgEquimentCallconfigurationDetail",
-        query: {
-          type: type,
-          detail: JSON.stringify(row),
-        },
+    Equipment(row) {
+      let data = {
+        orgId: row.orgId,
+      };
+      if (this.adminStatus) {
+        getequPopupList(row.orgId).then((response) => {
+          this.equPopupList = response.rows;
+        });
+      } else {
+        getequPopupListTob(row.orgId).then((response) => {
+          this.equPopupList = response.rows;
+        });
+      }
+
+      //   打开弹窗
+      this.open = true;
+    },
+
+    getList() {
+      let data = {};
+      data.orgId = getStorage("orgId");
+      if ("02" === getStorage("userType")) {
+        data.userId = getStorage("userId");
+        data.roleId = getStorage("roleId");
+      }
+      getStructure(data).then((res) => {
+        this.treeList = res.data;
+      });
+      getData("recharge_type").then((res) => {
+        this.rechargeList = res.data;
+      });
+      //性别
+      getData("sys_user_sex").then((res) => {
+        this.sexList = res.data;
+      });
+      let that = this;
+      that.loading = true;
+      console.log(that.queryParams, "that.queryParams");
+      that.queryParams.type = that.valtype;
+      personList(that.queryParams).then((response) => {
+        that.callRecordList = response.data.records;
+        that.loading = false;
+        that.total = response.total;
+      });
+    },
+
+    handleUpdate(row) {
+      let obj = {
+        id: row.id,
+      };
+      let data = {};
+      personDetail(obj).then((response) => {
+        data = response.data;
+        this.$router.push({
+          path: "personnelDetail",
+          query: {
+            detail: JSON.stringify(data),
+          },
+        });
       });
     },
     /** 搜索按钮操作 */
     handleQuery() {
-      this.queryParams.pageNum = 1;
-      this.queryParams.pageSize = 10;
+      this.queryParams.current = 1;
+      this.queryParams.Size = 10;
       this.getList();
     },
     /** 重置按钮操作 */
     resetQuery() {
       this.queryParams = {
-        keyWord: "",
-        params: { beginTime: undefined, endTime: undefined },
+        userName: "",
+        birthday: "",
+        sex: "",
+        strId: "",
       };
+      if (!this.adminStatus) {
+        this.queryParams.orgId = getStorage("orgId");
+      }
       this.pickerVal = "";
-      this.queryParams.pageNum = 1;
-      this.queryParams.pageSize = 10;
+      this.queryParams.current = 1;
+      this.queryParams.Size = 10;
       this.getList();
     },
     // 多选框选中数据
@@ -296,34 +352,3 @@ export default {
   },
 };
 </script>
-<style scoped>
-.top-box {
-  min-height: 200px;
-  padding: 40px;
-}
-.top-item {
-  background: linear-gradient(to bottom, #e3f0ff, #fdfeff);
-  border: 1px solid #3794fe;
-  border-radius: 10px;
-  min-height: 200px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  .text-num {
-    font-weight: bold;
-    font-size: 24px;
-    color: #3794fe;
-  }
-}
-.text {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.date-box {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-}
-</style>
