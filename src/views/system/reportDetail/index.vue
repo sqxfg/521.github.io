@@ -368,7 +368,8 @@
 					let data = {
 						taskId: this.queryParams.taskId,
 						tenantName: getTenantName(),
-						exportType: "0"
+						exportType: "0",
+						orgId:getStorage("orgId")
 					}
 					this.importData = {
 						title: "导出报告",
