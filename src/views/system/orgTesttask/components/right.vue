@@ -261,52 +261,74 @@
 				}
 			},
 			exportView(e) {
-				this.showDialog = true
+
 
 				if (e == '1') {
-					let data = {
-						taskId: this.queryParams.taskId,
-						status: this.queryParams.status
-					}
+					if (this.tableCheckedVal.length == 0) {
+						this.$message.error('请选中测评后再导出列表数据!');
+						return false
+					} else {
+						this.showDialog = true
+						let data = {
+							taskId: this.queryParams.taskId,
+						}
 
-					this.importData = {
-						title: "导出列表",
-						content: `您是否要导出列表数据?`,
-						data: data,
-						url: "testtask/testtask/exportTaskTester",
-						fileName: `任务列表${this.getNowData()}.xlsx`,
-						importType: e,
-						showEnd: this.showListIcon
+						this.importData = {
+							title: "导出列表",
+							content: `您是否要导出列表数据?`,
+							data: data,
+							url: "testtask/testtask/exportTaskTester",
+							fileName: `任务列表${this.getNowData()}.xlsx`,
+							importType: e,
+							showEnd: this.showListIcon
+						}
 					}
 				} else
 				if (e == '2') {
+					if (this.tableCheckedVal.length == 0) {
+						this.$message.error('请选中测评后再导出原始数据列表!');
+						return false
+					} else if (this.tableCheckedVal.length > 1) {
+						this.$message.error('只可导出一条原始数据!');
+						return false
+					} else {
+						this.showDialog = true
+						let data = {
+							taskId: this.tableCheckedVal[0],
+						}
+						this.importData = {
+							title: "导出原始数据列表",
+							content: `您是否要导出原始数据列表?`,
+							data: data,
+							url: "testtask/testtask/exportRowData",
+							fileName: `原始数据列表${this.getNowData()}.xlsx`,
+							importType: e,
+							showEnd: this.showOriginalIcon
 
-
-					let data = {
-						taskId: this.queryParams.taskId,
+						}
 					}
-					this.importData = {
-						title: "导出原始数据列表",
-						content: `您是否要导出原始数据列表?`,
-						data: data,
-						url: "testtask/testtask/exportRowData",
-						fileName: `原始数据列表${this.getNowData()}.xlsx`,
-						importType: e,
-						showEnd: this.showOriginalIcon
 
-					}
 				} else if (e == '3') {
-					let data = {
-						taskId: this.queryParams.taskId,
-					}
-					this.importData = {
-						title: "导出选项统计列表",
-						content: `您是否要导出选项统计列表?`,
-						data: data,
-						url: "testtask/testtask/exportTestResult",
-						fileName: `选项统计列表${this.getNowData()}.xlsx`,
-						importType: e,
-						showEnd: this.showOptionIcon
+					if (this.tableCheckedVal.length == 0) {
+						this.$message.error('请选中测评后再导出导出选项统计列表!');
+						return false
+					} else if (this.tableCheckedVal.length > 1) {
+						this.$message.error('只可导出一条选项统计!');
+						return false
+					} else {
+						this.showDialog = true
+						let data = {
+							taskId: this.tableCheckedVal[0],
+						}
+						this.importData = {
+							title: "导出选项统计列表",
+							content: `您是否要导出选项统计列表?`,
+							data: data,
+							url: "testtask/testtask/exportTestResult",
+							fileName: `选项统计列表${this.getNowData()}.xlsx`,
+							importType: e,
+							showEnd: this.showOptionIcon
+						}
 					}
 				}
 			},
