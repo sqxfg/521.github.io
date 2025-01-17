@@ -403,7 +403,6 @@
 					if(url){
 						window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
 					}else{
-						this.
 						this.$message({
 						  message: "报告为次日生成，暂时无法查看",
 						  type: "warning",
