@@ -32,7 +32,7 @@
 							</div>
 						</template>
 						<el-table-column type="selection" width="55" />
-						<el-table-column label="序号" type="index" prop="num" index="index" show-overflow-tooltip
+						<el-table-column label="序号" type="index" prop="num"  show-overflow-tooltip
 							width="100" />
 						<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
 						<el-table-column prop="contactName" label="咨询师" show-overflow-tooltip />
