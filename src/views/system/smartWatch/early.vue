@@ -7,42 +7,22 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="姓名" prop="userName">
-        <el-input
-          v-model="queryParams.userName"
-          placeholder="请输入用户姓名/账号"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="生日" prop="birthday">
+      <el-form-item label="报警时间 :" prop="time">
         <el-date-picker
-          v-model="queryParams.birthday"
+          v-model="queryParams.time"
           type="date"
           placeholder="选择日期"
           value-format="YYYY-MM-DD"
           clearable
         ></el-date-picker>
       </el-form-item>
-      <el-form-item prop="sex" label="性别 : ">
-        <el-select placeholder="请选择性别" v-model="queryParams.sex">
-          <el-option
-            :label="item.dictLabel"
-            :value="item.dictValue"
-            v-for="(item, index) of sexList"
-            :key="index"
-          />
+      <el-form-item prop="watchType" label="报警类型 : ">
+        <el-select placeholder="请选择报警类型" v-model="queryParams.watchType">
+          <el-option label="睡眠质量欠佳" value="(1 << 4) + 1"></el-option>
+          <el-option label="电子围栏" value="(1 << 7) + 1"></el-option>
+          <el-option label="跌倒报警" value="1 << 10"></el-option>
+          <el-option label="运动不良" value="(1 << 22) + 1"></el-option>
         </el-select>
-      </el-form-item>
-      <el-form-item label="所属组织 :" prop="strId">
-        <el-cascader
-          :options="treeList"
-          :props="{ checkStrictly: true, value: 'strId', label: 'strName' }"
-          clearable
-          placeholder="请选择所属组织"
-          v-model="queryParams.strId"
-          @change="changeStr"
-        ></el-cascader>
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery"
@@ -64,25 +44,17 @@
     >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" width="50" align="center" label="序号" />
-      <el-table-column label="账号" align="center" prop="nickName" />
+      <el-table-column label="报警时间" align="center" prop="time" />
       <el-table-column label="姓名" align="center" prop="userName" />
 
       <el-table-column label="手机号" align="center" prop="contactPhone" />
-      <el-table-column label="性别" align="center" prop="sex">
-        <template #default="scope">
-          <el-tag
-            :type="scope.row.sex == 0 ? 'success' : 'danger'"
-            disable-transitions
-          >
-            {{ scope.row.sex == 0 ? "男" : "女" }}
-          </el-tag>
-        </template>
+      <el-table-column label="帐号" align="center" prop="nickName">
       </el-table-column>
-      <el-table-column label="生日" align="center" prop="birthday">
+      <el-table-column label="报警类型" align="center" prop="watchType">
       </el-table-column>
-      <el-table-column label="所属组织" align="center" prop="strName" />
-      <el-table-column label="佩戴设备" align="center" prop="name" />
-      <el-table-column label="激活时间" align="center" prop="activationTime" />
+      <el-table-column label="状态" align="center" prop="strName" />
+      <el-table-column label="处理备注" align="center" prop="name" />
+      <el-table-column label="处理人员" align="center" prop="activationTime" />
       <el-table-column
         label="操作"
         align="center"
@@ -174,7 +146,7 @@
 </template>
 
 <script>
-import { personList, personDetail, editlist } from "@/api/system/smartWatch";
+import { warningList } from "@/api/system/smartWatch";
 import useUserStore from "@/store/modules/user";
 import { getStructure, getStructureTree } from "@/api/system/structure";
 import { getData } from "@/api/dictionaryTable";
@@ -299,7 +271,7 @@ export default {
       that.loading = true;
       console.log(that.queryParams, "that.queryParams");
       that.queryParams.type = that.valtype;
-      personList(that.queryParams).then((response) => {
+      warningList(that.queryParams).then((response) => {
         that.callRecordList = response.data.records;
         that.loading = false;
         that.total = response.total;
