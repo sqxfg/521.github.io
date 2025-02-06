@@ -392,29 +392,38 @@
 				this.Extension = true
 			},
 			lookReport(row) {
-				if (getStorage('reportsLimitation') == '0') {
-
-					this.$router.push({
-						path: "individualReport",
-						query: {
-							taskId: row.taskId,
-							visitorId: row.orgTaskTester[0].visId,
-							templateId: row.templateId,
-							scaleIds: row.scaleId
-						}
-					})
-				} else if (getStorage('reportsLimitation') == '1') {
-					let url = row.reportUrl
-					if (url) {
-						window.open(`https://view.officeapps.live.com/op/view.aspx?src=${url}`)
-					} else {
-						this.
-						this.$message({
-							message: "报告为次日生成，暂时无法查看",
-							type: "warning",
-						});
+				this.$router.push({
+					path: "individualReport",
+					query: {
+						taskId: row.taskId,
+						visitorId: row.orgTaskTester[0].visId,
+						templateId: row.templateId,
+						scaleIds: row.scaleId
 					}
-				}
+				})
+				// if (getStorage('reportsLimitation') == '0') {
+
+				// 	this.$router.push({
+				// 		path: "individualReport",
+				// 		query: {
+				// 			taskId: row.taskId,
+				// 			visitorId: row.orgTaskTester[0].visId,
+				// 			templateId: row.templateId,
+				// 			scaleIds: row.scaleId
+				// 		}
+				// 	})
+				// } else if (getStorage('reportsLimitation') == '1') {
+				// 	let url = row.reportUrl
+				// 	if (url) {
+				// 		window.open(`https://view.officeapps.live.com/op/view.aspx?src=${url}`)
+				// 	} else {
+				// 		this.
+				// 		this.$message({
+				// 			message: "报告为次日生成，暂时无法查看",
+				// 			type: "warning",
+				// 		});
+				// 	}
+				// }
 
 
 			},
