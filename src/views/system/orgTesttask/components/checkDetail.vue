@@ -125,50 +125,67 @@
 			lookReport(index, row) {
 				
 				if (index == 0) {
-					if(getStorage('reportsLimitation')=='0'){
-						this.$router.push({
-							path: "teamReport",
-							query: {
-								taskId: this.tableData[0].taskId,
-								taskName: this.tableData[0].taskName,
-								strId: this.tableData[0].strId
-							}
-						})
-					}else if(getStorage('reportsLimitation')=='1'){
-						let url=this.tableData[0].reportUrl 
-						if(url){
-							window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
-						}else{
-							this.
-							this.$message({
-							  message: "报告为次日生成，暂时无法查看",
-							  type: "warning",
-							});
+					this.$router.push({
+						path: "teamReport",
+						query: {
+							taskId: this.tableData[0].taskId,
+							taskName: this.tableData[0].taskName,
+							strId: this.tableData[0].strId
 						}
-					}
+					})
+					// if(getStorage('reportsLimitation')=='0'){
+					// 	this.$router.push({
+					// 		path: "teamReport",
+					// 		query: {
+					// 			taskId: this.tableData[0].taskId,
+					// 			taskName: this.tableData[0].taskName,
+					// 			strId: this.tableData[0].strId
+					// 		}
+					// 	})
+					// }else if(getStorage('reportsLimitation')=='1'){
+					// 	let url=this.tableData[0].reportUrl 
+					// 	if(url){
+					// 		window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+					// 	}else{
+					// 		this.
+					// 		this.$message({
+					// 		  message: "报告为次日生成，暂时无法查看",
+					// 		  type: "warning",
+					// 		});
+					// 	}
+					// }
 				} else {
-					if(getStorage('reportsLimitation')=='0'){
-						this.$router.push({
-							path: "teamReport",
-							query: {
-								taskId: row.taskId,
-								taskName: row.taskName,
-								scaleId: row.scaleId,
-								strId: row.strId
-							}
-						})
-					}else if(getStorage('reportsLimitation')=='1'){
-						let url=row.reportUrl
-						if(url){
-							window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
-						}else{
-							this.
-							this.$message({
-							  message: "报告为次日生成，暂时无法查看",
-							  type: "warning",
-							});
+					this.$router.push({
+						path: "teamReport",
+						query: {
+							taskId: row.taskId,
+							taskName: row.taskName,
+							scaleId: row.scaleId,
+							strId: row.strId
 						}
-					}
+					})
+					// if(getStorage('reportsLimitation')=='0'){
+					// 	this.$router.push({
+					// 		path: "teamReport",
+					// 		query: {
+					// 			taskId: row.taskId,
+					// 			taskName: row.taskName,
+					// 			scaleId: row.scaleId,
+					// 			strId: row.strId
+					// 		}
+					// 	})
+					// }else if(getStorage('reportsLimitation')=='1'){
+					// 	let url=row.reportUrl
+					// 	if(url){
+					// 		window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+					// 	}else{
+					// 		this.
+					// 		this.$message({
+					// 		  message: "报告为次日生成，暂时无法查看",
+					// 		  type: "warning",
+					// 		});
+					// 	}
+					// }
 					
 				}
 
