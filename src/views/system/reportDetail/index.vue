@@ -398,6 +398,7 @@
 							templateId: row.orgTesttask.templateId,
 						}
 					})
+					
 				}else if(getStorage('reportsLimitation')=='1'){
 					let url=row.orgTaskReportList[index].reportUrl
 					if(url){
