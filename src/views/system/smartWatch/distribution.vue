@@ -4,7 +4,22 @@
       <div class="top-box-left">
         <div id="container" style="width: 100%; height: 100%"></div>
       </div>
-      <div class="top-box-right">2</div>
+      <div class="top-box-right">
+        <el-input
+          v-model="queryParams.keyWord"
+          placeholder="请输入设备IMEI或者用户"
+          class="filter-item"
+          @keyup.enter.native="handleQuery"
+        />
+        <div class="main-box">
+          <div style="margin-bottom: 10px">定位设备数：</div>
+          <div>
+            <span>在线设备：</span>
+            <span>离线设备：</span>
+          </div>
+        </div>
+        <div class="mel-box"></div>
+      </div>
     </div>
   </div>
 </template>
@@ -57,11 +72,21 @@ export default {
         .then((AMap) => {
           this.map = new AMap.Map("container", {
             //设置地图容器id
-            viewMode: "3D", //是否为3D地图模式
+            viewMode: "2D", //是否为3D地图模式
             zooms: [4, 18], //初始化地图级别范围
-            zoom: 6,
-            center: [117.031767, 35.592788], //初始化地图中心点位置
+            zoom: 16,
+            center: [117.136335, 36.675855], //初始化地图中心点位置
           });
+          //创建一个 Marker 实例：
+          var marker = new AMap.Marker({
+            position: [117.136335, 36.675855], //设置标记点位置
+            title: "marker",
+            offset: new AMap.Pixel(-13, -30),
+            draggable: true,
+            cursor: "move",
+            content: "<div class='marker-content' style='color:red;'>❤</div> ", //定位图标
+          });
+          this.map.add(marker);
           //   var weixing = new AMap.TileLayer.Satellite({
           //     //定位卫星图层
           //     zIndex: 10,
@@ -114,12 +139,26 @@ export default {
   justify-content: space-between;
   align-items: center;
   .top-box-left {
-    width: 70%;
+    width: 75%;
     height: 100%;
   }
   .top-box-right {
-    width: 30%;
+    width: 25%;
     height: 100%;
+    padding: 10px 20px;
+    .main-box {
+      margin-top: 20px;
+      width: 100%;
+      border: 1px solid #dde0e7;
+      background-color: #f5f7fa;
+      padding: 20px;
+    }
+    .mel-box {
+      width: 100%;
+      border: 1px solid #dde0e7;
+      background-color: #f5f7fa;
+      padding: 20px;
+    }
   }
 }
 </style>
