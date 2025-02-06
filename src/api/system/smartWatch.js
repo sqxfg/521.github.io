@@ -79,3 +79,38 @@ export function personHealth(query) {
         params: query
     })
 }
+
+// 预警查询列表
+export function warningList(query) {
+    return request({
+        url: '/hardware/hardwareSmartWatchWarn/pageList',
+        method: 'get',
+        params: query
+    })
+}
+
+// 批量绑定设备
+export function batchBinding(data) {
+    return request({
+        url: '/hardware/hardwareSmartWatch/importData',
+        method: 'post',
+        data
+    })
+}
+// 批量绑定设备错误数据下载
+export function batchBindingError(data) {
+    return request({
+        url: '/hardware/hardwareSmartWatch/exportDataError',
+        method: 'post',
+        data
+    })
+}
+
+// 查询设备分布
+export function deviceDistribution(query) {
+    return request({
+        url: '/hardware/hardwareSmartWatch/watchDistribution',
+        method: 'get',
+        params: query
+    })
+}

@@ -6,7 +6,7 @@
         <el-button type="primary" icon="plus" @click="handleAdd('', '0')"
           >绑定设备</el-button
         >
-        <el-button type="primary" icon="plus" @click="handleAdd"
+        <el-button type="primary" icon="plus" @click="handleAll()"
           >批量绑定设备</el-button
         >
         <el-button type="primary" @click="deleteEquipment">批量删除</el-button>
@@ -266,6 +266,8 @@ export default {
       addform: {},
       title1: "绑定设备",
       open1: false,
+      //   批量删除数组
+      delList: [],
       rechargeList: [],
       // 显示搜索条件
       showSearch: true,
@@ -307,6 +309,56 @@ export default {
     },
   },
   methods: {
+    deleteEquipment() {
+      if (this.delList.length === 0) {
+        this.$message({
+          message: "请选择要删除的设备",
+          type: "warning",
+        });
+        return;
+      }
+
+      const unboundDevices = this.delList.filter(
+        (item) => item.bindingStatus === 0
+      );
+      if (unboundDevices.length > 0) {
+        this.$message({
+          message: "请先解绑未绑定的设备",
+          type: "warning",
+        });
+        return;
+      }
+      const ids = this.delList.map((item) => item.id);
+      let data = {
+        ids: ids,
+      };
+      dellist(data)
+        .then((response) => {
+          if (response.code === 200) {
+            this.$message({
+              message: "删除成功",
+              type: "success",
+            });
+            this.getList();
+          } else {
+            this.$message({
+              message: response.msg,
+              type: "error",
+            });
+          }
+        })
+        .catch((error) => {
+          this.$message({
+            message: "删除设备时发生错误，请稍后再试",
+            type: "error",
+          });
+        });
+    },
+    handleAll() {
+      this.$router.push({
+        path: "bindDevice",
+      });
+    },
     changeVisitor(e) {
       console.log(e);
       this.visList.forEach((item) => {
@@ -501,6 +553,7 @@ export default {
     },
     // 多选框选中数据
     handleSelectionChange(selection) {
+      this.delList = selection;
       //   this.ids = selection.map((item) => item.id);
       //   this.single = selection.length !== 1;
       //   this.multiple = !selection.length;
