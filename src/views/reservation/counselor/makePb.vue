@@ -568,7 +568,7 @@ const pbfun = () => {
   open.value = true;
 
   monthDates.value = getMonthDates([], year, month);
-  console.log(monthDates.value, "monthDates.value");
+  //   console.log(monthDates.value, "monthDates.value");
   nextMonthDates.value = getMonthDates([], year, month + 1);
   nextNextMonthDates.value = getMonthDates([], year, month + 2);
   getCounselorUnableTime(data.value.counselorId, counselorRoleId.value).then(
