@@ -11,6 +11,8 @@ COPY ./dist /home/daotu/projects/daotu-ui/dist
 COPY ./pc-user /home/daotu/projects/daotu-ui/pc-user
 #复制服务站h5
 COPY ./dtuser /home/daotu/projects/dtuser
+#复制服务站h5
+COPY ./xyluser /home/daotu/projects/xyluser
 #复制成长空间h5
 COPY ./dtgrowUp /home/daotu/projects/dtgrowUp
 #复制公众号h5
