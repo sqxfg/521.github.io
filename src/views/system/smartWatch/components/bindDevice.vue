@@ -80,21 +80,10 @@
             show-overflow-tooltip
           />
         </el-table>
-        <!-- <div v-if="tableData.length == 0" class="nodataStyle">
-          <img
-            v-if="correct == 1"
-            src="../../../../assets/images/result-icon.png"
-            alt=""
-          />
-          <img
-            v-if="correct == 2"
-            src="../../../../assets/images/error-icon.png"
-            alt=""
-          />
-          <div style="margin-top: 20px">
-            {{ msg }}
-          </div>
-        </div> -->
+        <div v-if="tableData.length == 0" class="nodataStyle">
+          <img src="../../../../assets/images/result-icon.png" alt="" />
+          <div style="margin-top: 20px">已成功导入{{ Num }}条数据</div>
+        </div>
         <!-- 到了第三步存取错误数据 存取步骤 active的值 如果点了第三步的按钮 那么删除 -->
       </div>
 
@@ -128,13 +117,13 @@
       <div class="btnBox" v-if="active == 3">
         <!-- <el-button type="primary" @click="backTop">导入完成</el-button> -->
         <el-button
-          v-if="tableData.length == 0 && correct == '1'"
+          v-if="tableData.length == 0"
           type="primary"
           @click="delTissueError('1')"
           >导入完成</el-button
         >
         <el-button
-          v-if="tableData.length > 0 || correct == '2'"
+          v-if="tableData.length > 0"
           type="primary"
           @click="delTissueError('2')"
           class="margin_f_100"
@@ -192,6 +181,7 @@ export default {
       sexList: [],
       total: "",
       successNum: "",
+      Num: "",
       errorNum: "",
       specification: "",
       nationList: "",
@@ -218,9 +208,9 @@ export default {
       this.healthList = res.data;
     });
 
-    if (getStorage("visMsg")) {
-      this.msg = getStorage("visMsg");
-    }
+    // if (getStorage("visMsg")) {
+    //   this.msg = getStorage("visMsg");
+    // }
   },
   methods: {
     indexMethod(index) {
@@ -252,17 +242,15 @@ export default {
     handleFileSuccess(response, file, fileList) {
       console.log(response, "response");
       if (response.code == 200) {
-        this.correct = "1";
-      } else {
-        this.correct = "2";
+        this.Num = response.data;
       }
-      this.$message({
-        message: response.msg,
-        type: "success",
-      });
+      //   this.$message({
+      //     message: response.msg,
+      //     type: "success",
+      //   });
       if (response.data) {
         let data = response.data.importDataErrorDataVoList;
-        //   this.msg = response.msg;
+
         //   setStorage("visMsg", this.msg);
         this.successNum = response.data.successNum;
         this.total = response.data.total;
@@ -276,7 +264,7 @@ export default {
             //   setStorage("visImportData", JSON.stringify(this.tableData));
 
             // 保存接口返回的错误数据+active
-          }, 5000);
+          }, 1000);
         } else {
           setTimeout((res) => {
             this.active = 3;
