@@ -310,24 +310,24 @@ export default {
   },
   methods: {
     deleteEquipment() {
-      if (this.delList.length === 0) {
-        this.$message({
-          message: "请选择要删除的设备",
-          type: "warning",
-        });
-        return;
-      }
-
       const unboundDevices = this.delList.filter(
-        (item) => item.bindingStatus === 0
+        (item) => item.bindingStatus == 0
       );
-      if (unboundDevices.length > 0) {
+      console.log(this.delList, unboundDevices, "unboundDevices");
+      if (this.delList.length === 0 || unboundDevices.length == 0) {
         this.$message({
-          message: "请先解绑未绑定的设备",
+          message: "请选择要删除的设备,并先将设备解绑",
           type: "warning",
         });
         return;
       }
+      //   if (unboundDevices.length > 0) {
+      //     this.$message({
+      //       message: "请先解绑未绑定的设备",
+      //       type: "warning",
+      //     });
+      //     return false;
+      //   }
       const ids = this.delList.map((item) => item.id);
       let data = {
         ids: ids,
