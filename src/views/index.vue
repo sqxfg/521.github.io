@@ -958,6 +958,7 @@ export default {
         });
         if (this.formVal.stage) {
           this.stage = true;
+          this.changeStage(this.formVal.stage);
         }
         if (this.formVal.educational) {
           this.educational = true;

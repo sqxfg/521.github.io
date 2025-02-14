@@ -48,6 +48,28 @@
                   ></div>
                 </div>
               </el-col>
+              <el-col :span="8">
+                <div class="top-item">
+                  <div>血氧</div>
+                  <div
+                    class="chartsItem"
+                    ref="mycharts"
+                    id="popularSciencId1"
+                    style="width: 80%; height: 200px"
+                  ></div>
+                </div>
+              </el-col>
+              <el-col :span="8">
+                <div class="top-item">
+                  <div>血压</div>
+                  <div
+                    class="chartsItem"
+                    ref="mycharts"
+                    id="popularSciencId2"
+                    style="width: 80%; height: 200px"
+                  ></div>
+                </div>
+              </el-col>
             </el-row>
           </el-tab-pane>
           <el-tab-pane label="健康评估" name="second">
@@ -204,23 +226,13 @@ export default {
     this.labelList = arr;
     this.adminStatus = computed(() => useUserStore().adminStatus).value;
     this.getList();
-    this.drawLine();
   },
   methods: {
-    drawLine() {
+    drawLine(data, xAxis) {
       let myChart = echarts.init(document.getElementById("popularSciencId"));
       // 直方图
       myChart.setOption(
         {
-          //                 title: {
-          //     text: '科普类型浏览量分析统计表', // 主标题文本
-          //     left: 'left',  // 将标题放置在容器的左侧
-          //     top: 'top',     // 将标题放置在容器的顶部
-          //     textStyle: { // 主标题样式
-          //         color: '#C8DAFF',
-          //         fontSize: 12 // 设置标题文字大小
-          //     }
-          // },
           tooltip: {
             // 触发类型，默认数据触发，可选为：'item' | 'axis'
             trigger: "axis",
@@ -235,7 +247,7 @@ export default {
 
           xAxis: {
             type: "category",
-            data: ["文章", "视频", "音频"],
+            data: xAxis,
 
             axisLabel: {
               show: true, // 确保标签显示
@@ -243,7 +255,7 @@ export default {
           },
           tooltip: {
             trigger: "item",
-            formatter: "{c}" + "个",
+            formatter: "{c}" + "次/分钟",
           },
           yAxis: {
             axisLine: {
@@ -266,7 +278,203 @@ export default {
           },
           series: [
             {
-              data: [20, 12, 10],
+              data: data,
+              type: "bar",
+              barWidth: 15,
+              itemStyle: {
+                // 定义一个渐变色
+                color: function (params) {
+                  var colorList = [
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#23902E", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#3575C5", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#D48912", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    // ... 更多渐变色
+                  ];
+                  return colorList[params.dataIndex % colorList.length];
+                },
+              },
+            },
+          ],
+        },
+        true
+      );
+    },
+    drawLine1(data, xAxis) {
+      let myChart = echarts.init(document.getElementById("popularSciencId1"));
+      // 直方图
+      myChart.setOption(
+        {
+          tooltip: {
+            // 触发类型，默认数据触发，可选为：'item' | 'axis'
+            trigger: "axis",
+          },
+          grid: {
+            bottom: "5%", // 距离底部的距离
+            containLabel: true, // 包含坐标轴的标签
+          },
+          legend: {
+            top: "10%",
+          },
+
+          xAxis: {
+            type: "category",
+            data: xAxis,
+
+            axisLabel: {
+              show: true, // 确保标签显示
+            },
+          },
+          tooltip: {
+            trigger: "item",
+            formatter: "{c}" + "次/分钟",
+          },
+          yAxis: {
+            axisLine: {
+              show: true,
+              lineStyle: {
+                color: "#6E7079",
+              },
+            },
+
+            // 设置最小整数尺寸，保证轴的标签始终为整数
+            minInterval: 1,
+            type: "value",
+            splitLine: {
+              show: true,
+              lineStyle: {
+                color: "#274463", // 网格线颜色
+                type: "dashed", // 线的类型，可以是 'solid', 'dashed', 或 'dotted'
+              },
+            },
+          },
+          series: [
+            {
+              data: data,
+              type: "bar",
+              barWidth: 15,
+              itemStyle: {
+                // 定义一个渐变色
+                color: function (params) {
+                  var colorList = [
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#23902E", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#3575C5", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#D48912", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    // ... 更多渐变色
+                  ];
+                  return colorList[params.dataIndex % colorList.length];
+                },
+              },
+            },
+          ],
+        },
+        true
+      );
+    },
+    drawLine2(data, xAxis) {
+      let myChart = echarts.init(document.getElementById("popularSciencId2"));
+      // 直方图
+      myChart.setOption(
+        {
+          tooltip: {
+            // 触发类型，默认数据触发，可选为：'item' | 'axis'
+            trigger: "axis",
+          },
+          grid: {
+            bottom: "5%", // 距离底部的距离
+            containLabel: true, // 包含坐标轴的标签
+          },
+          legend: {
+            top: "10%",
+          },
+
+          xAxis: {
+            type: "category",
+            data: xAxis,
+
+            axisLabel: {
+              show: true, // 确保标签显示
+            },
+          },
+          tooltip: {
+            trigger: "item",
+            formatter: "{c}" + "次/分钟",
+          },
+          yAxis: {
+            axisLine: {
+              show: true,
+              lineStyle: {
+                color: "#6E7079",
+              },
+            },
+
+            // 设置最小整数尺寸，保证轴的标签始终为整数
+            minInterval: 1,
+            type: "value",
+            splitLine: {
+              show: true,
+              lineStyle: {
+                color: "#274463", // 网格线颜色
+                type: "dashed", // 线的类型，可以是 'solid', 'dashed', 或 'dotted'
+              },
+            },
+          },
+          series: [
+            {
+              data: data,
               type: "bar",
               barWidth: 15,
               itemStyle: {
@@ -320,6 +528,27 @@ export default {
       };
       personHealth(data).then((res) => {
         console.log(res, 147);
+        let heartRate = res.data.heartRate;
+        let xAxis = [];
+        heartRate.forEach((item) => {
+          xAxis.push(item.time.substring(0, 5));
+        });
+        this.drawLine(heartRate, xAxis);
+        let bloodOxygen = res.data.bloodOxygen;
+        let xAxis1 = [];
+        let yAxis1 = [];
+        bloodOxygen.forEach((item) => {
+          xAxis1.push(item.time.substring(0, 5));
+          item.value = parseInt(item.value);
+          yAxis1.push(item.value);
+        });
+        this.drawLine1(yAxis1, xAxis1);
+        let bloodPressure = res.data.bloodPressure;
+        let xAxis2 = [];
+        bloodPressure.forEach((item) => {
+          xAxis2.push(item.time.substring(0, 5));
+        });
+        this.drawLine2(bloodPressure, xAxis2);
       });
     },
 
