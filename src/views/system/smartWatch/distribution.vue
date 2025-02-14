@@ -15,7 +15,7 @@
           <div style="margin-bottom: 10px">定位设备数：{{ positionNum }}</div>
           <div>
             <span>在线设备：{{ inlineNum }}</span>
-            <span>离线设备：{{ offlineNum }}</span>
+            <span style="margin-left: 25px">离线设备：{{ offlineNum }}</span>
           </div>
         </div>
         <div class="mel-box" v-if="searchData.imei">
@@ -90,19 +90,6 @@ export default {
             // center: [117.136335, 36.675855], //初始化地图中心点位置
             center: [104.065735, 35.000074], //初始化地图中心点位置
           });
-          // 加载各省份边界
-          this.loadProvinceBoundaries();
-          //创建一个 Marker 实例：
-          //   var marker = new AMap.Marker({
-          //     position: [117.136335, 36.675855], //设置标记点位置
-          //     title: "marker",
-          //     offset: new AMap.Pixel(-13, -30),
-          //     draggable: true,
-          //     cursor: "move",
-          //     content:
-          //       "<div class='marker-content' style='color:red;'>❤❤❤❤❤</div> ", //定位图标
-          //   });
-          //   this.map.add(marker);
           //   var weixing = new AMap.TileLayer.Satellite({
           //     //定位卫星图层
           //     zIndex: 10,

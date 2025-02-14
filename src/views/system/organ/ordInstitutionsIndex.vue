@@ -539,6 +539,7 @@ function getDetail() {
     // dataList.value = res.data;
     if (info.value.stage) {
       stage.value = true;
+      changeStage(info.value.stage);
     }
     if (info.value.educational) {
       educational.value = true;
