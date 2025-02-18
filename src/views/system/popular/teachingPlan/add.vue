@@ -2,7 +2,7 @@
 	<div class="backView">
 		<backTop backTitle="添加心理教案"></backTop>
 		<div class="app-container backfroundNone">
-			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form el-form-height" :rules="rules">
+			<el-form :model="queryParams"  label-width="120px" label-position="right" ref="queryForm" :inline="true" class="_form el-form-height" :rules="rules">
 				<el-form-item label="教案名称 :" prop="teachingPlanName">
 					<el-input v-model="queryParams.teachingPlanName" class="el-drawer-input-width _textarea"
 						placeholder="请输入教案名称" type="text" />
@@ -33,7 +33,7 @@
 						<el-radio-button label="1">层级上传</el-radio-button>
 					</el-radio-group>
 				</el-form-item>
-				<el-form-item prop="everyForms" label="课程内容 : " v-if="queryParams.teachingForm=='0'">
+				<el-form-item prop="everyForms" label="教案内容 : " v-if="queryParams.teachingForm=='0'">
 					<div class="">
 
 						<el-form :model="everyForms[index]" v-for="(item,index) of everyForms" :ref="'everyForms'+index"
@@ -43,8 +43,7 @@
 									class="el-drawer-input-width" />
 							</el-form-item>
 							<el-form-item prop="sampleName" label="内容 :">
-								<el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
-									:before-upload="handleUploadImgBefore" class="avatar-uploader" :headers="headers"
+								<el-upload :action="uploadUrl" :accept="accept" class="avatar-uploader" :headers="headers"
 									:limit="1" :on-success="handleUploadSuccess" :on-exceed="on_exceed"
 									:on-remove="handleRemove">
 									<el-button size="default" @click="clickBtn(index)">点击上传</el-button>
@@ -83,9 +82,7 @@
 											class="el-drawer-input-width" />
 									</el-form-item>
 									<el-form-item prop="sampleName" label="内容 :">
-										<el-upload :action="uploadUrl"
-											accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
-											:before-upload="handleUploadImgBefore" class="avatar-uploader"
+										<el-upload :action="uploadUrl" :accept="accept" class="avatar-uploader"
 											:headers="headers" :limit="1" :on-success="handleUploadSuccess"
 											:on-exceed="on_exceed" :on-remove="handleRemove">
 											<el-button size="default" @click="clickBtn(index)">点击上传</el-button>
@@ -153,6 +150,7 @@
 	export default {
 		data() {
 			return {
+				accept:".pdf,.ppt,.docx,.doc,.xlsx,.MP4,.MP3,.jpg,.jpge,.png",
 				queryParams: {
 					teachingPlanName: "",
 					description: "",
@@ -192,18 +190,8 @@
 						trigger: "blur",
 						regName: "教案名称",
 					}, ],
-					description: [{
-						required: true,
-						validator: validateInputRegular,
-						trigger: "blur",
-						regName: "教案描述",
-					}, ],
-					orgNature: [{
-						required: true,
-						validator: validateMultipleRegular,
-						trigger: "blur",
-						regName: "单位性质",
-					}, ],
+
+
 					educationStage: [{
 						required: true,
 						validator: validateMultipleRegular,
@@ -246,29 +234,23 @@
 			handleUploadSuccess(res, file) {
 				if (res.code === 200) {
 					this.fileList.splice(this.btnIndex, 0, res.data);
-					console.log(this.fileList,"成功");
 				}
 			},
 			on_exceed() {
 				this.$message.error("附件最多可上传1个!");
 			},
 
-			//文件上传前
-			handleUploadImgBefore(file) {
-				const is10M = file.size / 1024 / 1024 < 10;
-				if (!is10M) {
-					this.$message.error("上传附件大小不能超过 10MB!");
-					return false;
-				}
-			},
-			changeRadio(){
-				this.fileList=[]
+
+			changeRadio() {
+				this.fileList = []
 			},
 			delSample(index, type, iindex) {
+
 				if (type) {
+					this.fileList.splice(index, 1)
 					this.planGroup[iindex].everyForms.splice(index, 1)
 				} else {
-
+					this.fileList.splice(index, 1)
 					this.everyForms.splice(index, 1)
 				}
 			},
@@ -297,7 +279,8 @@
 				this.$refs[queryForm].validate((val) => {
 
 					if (val) {
-						if(this.queryParams.teachingForm=='0'){
+						if (this.queryParams.teachingForm == '0') {
+
 							if (this.everyForms.length != this.fileList.length) {
 								this.$message({
 									message: "请上传对应的内容",
@@ -306,23 +289,20 @@
 								return false
 							}
 							this.everyForms.forEach((pp, index) => {
-								pp.fileName = this.fileList[index].name
 								pp.fileUrl = this.fileList[index].url
 							})
 							this.queryParams.teachingFiles = this.everyForms
-							
-						}else{
-							let arr=[]
-							this.planGroup.forEach((item,indexx)=>{
-								item.everyForms.forEach((pp,index)=>{
-									pp.groupNameId=indexx
-									pp.groupName=item.groupName
+
+						} else {
+							let arr = []
+							this.planGroup.forEach((item, indexx) => {
+								item.everyForms.forEach((pp, index) => {
+									pp.groupNameId = indexx
+									pp.groupName = item.groupName
 									arr.push(pp)
 								})
 							})
-							arr.forEach((item,index)=>{
-								item.fileUrl = this.fileList[index].url
-							})
+
 							this.queryParams.teachingFiles = arr
 							if (arr.length != this.fileList.length) {
 								this.$message({
@@ -331,9 +311,14 @@
 								})
 								return false
 							}
+							arr.forEach((item, index) => {
+								item.fileUrl = this.fileList[index].url
+							})
 						}
 						this.queryParams.educationStage = this.queryParams.educationStage.join(",")
-						this.queryParams.orgNature = this.queryParams.orgNature.join(",")
+						if (this.queryParams.orgNature) {
+							this.queryParams.orgNature = this.queryParams.orgNature.join(",")
+						}
 						addTeachingPlan(this.queryParams).then((res) => {
 							if (res.code == "200") {
 								this.$message({

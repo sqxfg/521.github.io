@@ -41,11 +41,13 @@
 
 				<el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="200px">
 					<template #default="scope">
-<!-- isYinyong 0 没引用 -->
+						<!-- isYinyong 0 没引用 -->
 						<el-button link type="primary" size="small" v-hasPermi="['system:popular:teachingPlan:detail']"
 							@click="handleDetail(scope.row)">查看</el-button>
-						<el-button link type="primary" size="small" v-if="scope.row.isYinyong=='0'" @click="handleUse(scope.row)">引用</el-button>
-						<el-button link type="primary" v-else size="small" @click="handleNoUse(scope.row)">撤销</el-button>
+						<el-button link type="primary" size="small" v-if="scope.row.isYinyong=='0'"
+							@click="handleUse(scope.row)">引用</el-button>
+						<el-button link type="primary" v-else size="small"
+							@click="handleNoUse(scope.row)">撤销</el-button>
 					</template>
 				</el-table-column>
 			</el-table>
@@ -87,28 +89,29 @@
 					educationStage: null,
 				},
 				createTime: "",
-				ids:[]
+				ids: []
 			};
 		},
 		created() {
 			this.getList();
 		},
 		methods: {
-			
-			handleDetail() {
+			handleDetail(row) {
 				this.$router.push({
 					path: "teachingPlanDetail",
-
+					query: {
+						id: row.id
+					}
 				});
 			},
 
-			selectAllVal(e){
-				this.ids=[]
-				e.forEach(item=>{
+			selectAllVal(e) {
+				this.ids = []
+				e.forEach(item => {
 					this.ids.push(item.id)
 				})
 			},
-			handleNoUse(row){
+			handleNoUse(row) {
 				this.$modal.confirm('是否确认撤销该教案?').then(function() {
 					return cancelTeachingPlan(row.id);
 				}).then(() => {
@@ -117,19 +120,19 @@
 				}).catch(() => {});
 			},
 			handleUse(row) {
-				if(row){
+				if (row) {
 					this.$modal.confirm('是否确认引用该教案?').then(function() {
 						return changeTeachingPlanStatus(row.id);
 					}).then(() => {
 						this.$modal.msgSuccess("引用成功");
 						this.getList();
 					}).catch(() => {});
-				}else{
-					if(this.ids.length<1){
+				} else {
+					if (this.ids.length < 1) {
 						this.$modal.error("请先选中数据！");
-					}else{
-						let ids=this.ids.join(",")
-						console.log(this.ids,this.ids.join(","),"this.ids");
+					} else {
+						let ids = this.ids.join(",")
+						console.log(this.ids, this.ids.join(","), "this.ids");
 						this.$modal.confirm('是否确认引用所选中的教案?').then(function() {
 							return changeTeachingPlanStatus(ids);
 						}).then(() => {
@@ -138,7 +141,7 @@
 						}).catch(() => {});
 					}
 				}
-				
+
 			},
 			/** 查询教案列表 */
 			getList() {

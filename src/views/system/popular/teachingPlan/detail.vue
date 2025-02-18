@@ -11,13 +11,15 @@
 			<!-- <div>教案内容</div> -->
 			<el-collapse v-model="activeName" accordion v-if="detail.teachingForm=='1'">
 				<el-collapse-item :title="pp.groupName" :name="index" v-for="(pp,index) of subject">
-					<div v-for="ii of pp.teachingFiles" class="everyCourse">
+
+					<div v-for="(ii,indexx) of pp.teachingFiles" class="everyCourse">
 						<div class="courseName">
 							{{ii.fileName}}
 						</div>
 						<div>
 							{{detail.createBy}}
 						</div>
+						<video width="300" autoplay ref="myvideo" :ref="'myvideo'+indexx" id="myvideo" :src="ii.fileUrl" controls></video>
 						<el-button size="small" type="primary" link @click="lookCourse(ii)">
 							查看教案
 						</el-button>
@@ -26,14 +28,16 @@
 				</el-collapse-item>
 			</el-collapse>
 			<div v-for="(pp,index) of subject" v-else>
-				<div v-for="ii of pp.teachingFiles" class="everyCourse noGroupName">
+				<div v-for="(ii,indexx) of pp.teachingFiles" class="everyCourse noGroupName">
 					<div class="courseName">
 						{{ii.fileName}}
 					</div>
 					<div>
 						{{detail.createBy}}
 					</div>
-					<el-button size="small" type="primary" link @click="lookCourse(ii)">
+					<video width="300" :ref="'myvideo'+indexx" style="display: none;" :src="ii.fileUrl"
+						controls></video>
+					<el-button size="small" type="primary" link @click="lookCourse(ii,indexx)">
 						查看教案
 					</el-button>
 				</div>
@@ -61,8 +65,30 @@
 		},
 
 		methods: {
-			lookCourse(e) {
-				window.open(e.fileUrl)
+			lookCourse(e, indexx) {
+				let fileUrlName = e.fileUrlName.substr(-4)
+				if(fileUrlName==".mp3"||fileUrlName=="MP3"||fileUrlName=="MP4"||fileUrlName=="mp4"){
+					const video = this.$refs['myvideo' + indexx][0];
+					this.$refs['myvideo' + `${indexx}`][0].style.display = this.$refs['myvideo' + `${indexx}`][0].style
+						.display === 'none' ? 'block' : 'none';
+					if (this.$refs['myvideo' + `${indexx}`][0].style.display == 'none') {
+						video.pause();
+					} else {
+						if (video.requestFullscreen) {
+							video.requestFullscreen();
+						} else if (video.webkitRequestFullscreen) { // Safari
+							video.webkitRequestFullscreen();
+						} else if (video.msRequestFullscreen) { // IE11
+							video.msRequestFullscreen();
+						}
+						video.play();
+					}
+				}else{
+					window.open(e.fileUrl)
+				}
+				
+
+				
 			},
 		},
 

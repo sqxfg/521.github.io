@@ -2,7 +2,8 @@
 	<div class="backView">
 		<backTop backTitle="编辑心理教案"></backTop>
 		<div class="app-container backfroundNone">
-			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form el-form-height" :rules="rules">
+			<el-form :model="queryParams" label-width="120px" label-position="right" ref="queryForm" :inline="true"
+				class="_form el-form-height" :rules="rules">
 				<el-form-item label="教案名称 :" prop="teachingPlanName">
 					<el-input v-model="queryParams.teachingPlanName" class="el-drawer-input-width _textarea"
 						placeholder="请输入教案名称" type="text" />
@@ -193,18 +194,7 @@
 						trigger: "blur",
 						regName: "教案名称",
 					}, ],
-					description: [{
-						required: true,
-						validator: validateInputRegular,
-						trigger: "blur",
-						regName: "教案描述",
-					}, ],
-					orgNature: [{
-						required: true,
-						validator: validateMultipleRegular,
-						trigger: "blur",
-						regName: "单位性质",
-					}, ],
+
 					educationStage: [{
 						required: true,
 						validator: validateMultipleRegular,
@@ -273,9 +263,10 @@
 			},
 			delSample(index, type, iindex) {
 				if (type) {
+					this.fileList.splice(index, 1)
 					this.planGroup[iindex].everyForms.splice(index, 1)
 				} else {
-
+					this.fileList.splice(index, 1)
 					this.everyForms.splice(index, 1)
 				}
 			},
@@ -304,7 +295,6 @@
 				this.$refs[queryForm].validate((val) => {
 
 					if (val) {
-						console.log(this.everyForms, "this.queryParams");
 						if (this.queryParams.teachingForm == '0') {
 							if (this.everyForms.length != this.fileList.length) {
 								this.$message({
@@ -314,7 +304,6 @@
 								return false
 							}
 							this.everyForms.forEach((pp, index) => {
-								pp.fileName = this.fileList[index].name
 								pp.fileUrl = this.fileList[index].url
 							})
 							this.queryParams.teachingFiles = this.everyForms
@@ -328,9 +317,7 @@
 									arr.push(pp)
 								})
 							})
-							arr.forEach((item, index) => {
-								item.fileUrl = this.fileList[index].url
-							})
+
 							this.queryParams.teachingFiles = arr
 							if (arr.length != this.fileList.length) {
 								this.$message({
@@ -339,11 +326,16 @@
 								})
 								return false
 							}
+							arr.forEach((item, index) => {
+								item.fileUrl = this.fileList[index].url
+							})
 						}
 						if (this.queryParams.educationStage) {
 							this.queryParams.educationStage = this.queryParams.educationStage.join(",")
 						}
-						this.queryParams.orgNature = this.queryParams.orgNature.join(",")
+						if (this.queryParams.orgNature) {
+							this.queryParams.orgNature = this.queryParams.orgNature.join(",")
+						}
 						updateTeachingPlan(this.queryParams).then((res) => {
 							if (res.code == "200") {
 								this.$message({
@@ -375,24 +367,20 @@
 					// everyForms
 					this.everyForms = []
 					let fileList = []
-					data.groupNames.forEach(item=>{
-						item.teachingFiles.forEach(pp=>{
-							let data = [{
-								name: pp.fileUrlName,
-								url: pp.fileUrl,
-							}]
-							pp.fileData = data
-							let obj = {
-								name: pp.fileUrlName,
-								url: pp.fileUrl,
-							}
-							fileList.push(obj)
-							this.everyForms.push(pp)
-						})
+					data.teachingFiles.forEach(pp => {
+						let data = [{
+							name: pp.fileUrlName,
+							url: pp.fileUrl,
+						}]
+						pp.fileData = data
+						let obj = {
+							name: pp.fileUrlName,
+							url: pp.fileUrl,
+						}
+						fileList.push(obj)
+						this.everyForms.push(pp)
 					})
 					this.fileList = fileList
-					console.log(this.everyForms, fileList,"this.queryParams");
-
 				} else {
 					//planGroup
 					this.planGroup = data.groupNames
