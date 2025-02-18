@@ -25,8 +25,8 @@
 			</el-row>
 
 
-			<el-table v-loading="loading" :data="teachingPlanList" @select="selectAllVal">
-				<el-table-column type="selection" width="55" align="center" />
+			<el-table v-loading="loading" :data="teachingPlanList" :row-style="getRowStyle" @select="selectAllVal">
+				<el-table-column type="selection" :selectable="checkSelectable" width="55" align="center" />
 				<el-table-column label="教案名称" align="center" prop="teachingPlanName" />
 				<el-table-column label="教案描述" align="center" prop="description" />
 				<el-table-column label="教育阶段" align="center" prop="educationStageName" />
@@ -38,22 +38,21 @@
 						<span>{{ parseTime(scope.row.uploadTime) }}</span>
 					</template>
 				</el-table-column>
-
 				<el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="200px">
 					<template #default="scope">
 						<!-- isYinyong 0 没引用 -->
-						<el-button link type="primary" size="small" v-hasPermi="['system:popular:teachingPlan:detail']"
+						<el-button link type="primary" size="small" v-if="scope.row.isYinyong=='0'"
+							v-hasPermi="['system:popular:teachingPlan:detail']"
 							@click="handleDetail(scope.row)">查看</el-button>
 						<el-button link type="primary" size="small" v-if="scope.row.isYinyong=='0'"
 							@click="handleUse(scope.row)">引用</el-button>
-						<el-button link type="primary" v-else size="small"
-							@click="handleNoUse(scope.row)">撤销</el-button>
+						<el-button link type="primary" v-else size="small" disabled>已引用</el-button>
 					</template>
 				</el-table-column>
 			</el-table>
 
-			<pagination v-show="total>0" :total="total" :page.sync="queryParams.pageNum"
-				:limit.sync="queryParams.pageSize" @pagination="getList" />
+			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+				@pagination="getList" />
 
 		</div>
 	</div>
@@ -96,6 +95,22 @@
 			this.getList();
 		},
 		methods: {
+
+			checkSelectable(row,rowIndex) {
+				return row.isYinyong == 0;
+			},
+			getRowStyle({
+				row,
+				rowIndex
+			}) {
+				// 判断条件：当年龄大于 25 时，为该行添加背景色
+				if (row.isYinyong != 0) {
+					return {
+						'color': '#A8A8A8'
+					};
+				}
+				return {};
+			},
 			handleDetail(row) {
 				this.$router.push({
 					path: "teachingPlanDetail",

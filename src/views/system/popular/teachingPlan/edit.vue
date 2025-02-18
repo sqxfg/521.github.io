@@ -44,7 +44,7 @@
 									class="el-drawer-input-width" />
 							</el-form-item>
 							<el-form-item prop="sampleName" label="内容 :">
-								<el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
+								<el-upload :action="uploadUrl" :accept="accept"
 									:before-upload="handleUploadImgBefore" class="avatar-uploader" :headers="headers"
 									:limit="1" :on-success="handleUploadSuccess" :on-exceed="on_exceed"
 									:on-remove="handleRemove" :file-list="everyForms[index].fileData">
@@ -85,7 +85,7 @@
 									</el-form-item>
 									<el-form-item prop="sampleName" label="内容 :">
 										<el-upload :action="uploadUrl"
-											accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
+											:accept="accept"
 											:before-upload="handleUploadImgBefore" class="avatar-uploader"
 											:headers="headers" :limit="1" :on-success="handleUploadSuccess"
 											:on-exceed="on_exceed" :on-remove="handleRemove"
@@ -155,6 +155,7 @@
 	export default {
 		data() {
 			return {
+				accept:".pdf,.ppt,.docx,.doc,.xlsx,.MP4,.MP3,.jpg,.jpge,.png",
 				queryParams: {
 					teachingPlanName: "",
 					description: "",

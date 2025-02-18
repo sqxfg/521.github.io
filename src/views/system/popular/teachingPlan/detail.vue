@@ -11,7 +11,6 @@
 			<!-- <div>教案内容</div> -->
 			<el-collapse v-model="activeName" accordion v-if="detail.teachingForm=='1'">
 				<el-collapse-item :title="pp.groupName" :name="index" v-for="(pp,index) of subject">
-
 					<div v-for="(ii,indexx) of pp.teachingFiles" class="everyCourse">
 						<div class="courseName">
 							{{ii.fileName}}
@@ -19,8 +18,8 @@
 						<div>
 							{{detail.createBy}}
 						</div>
-						<video width="300" autoplay ref="myvideo" :ref="'myvideo'+indexx" id="myvideo" :src="ii.fileUrl" controls></video>
-						<el-button size="small" type="primary" link @click="lookCourse(ii)">
+						<video width="300" autoplay  :ref="'GroupMyvideo'+indexx" style="display: none;" id="myvideo" :src="ii.fileUrl" controls></video>
+						<el-button size="small" type="primary" link @click="lookCourse(ii,indexx)">
 							查看教案
 						</el-button>
 					</div>
@@ -67,11 +66,16 @@
 		methods: {
 			lookCourse(e, indexx) {
 				let fileUrlName = e.fileUrlName.substr(-4)
-				if(fileUrlName==".mp3"||fileUrlName=="MP3"||fileUrlName=="MP4"||fileUrlName=="mp4"){
-					const video = this.$refs['myvideo' + indexx][0];
-					this.$refs['myvideo' + `${indexx}`][0].style.display = this.$refs['myvideo' + `${indexx}`][0].style
+				if(fileUrlName==".mp3"||fileUrlName==".MP3"||fileUrlName==".MP4"||fileUrlName==".mp4"){
+					let video=""
+					if(this.detail.teachingForm=='1'){
+						 video= this.$refs['GroupMyvideo' + indexx][0];
+					}else{
+						 video = this.$refs['myvideo' + indexx][0];
+					}
+					video.style.display = video.style
 						.display === 'none' ? 'block' : 'none';
-					if (this.$refs['myvideo' + `${indexx}`][0].style.display == 'none') {
+					if (video.style.display == 'none') {
 						video.pause();
 					} else {
 						if (video.requestFullscreen) {
