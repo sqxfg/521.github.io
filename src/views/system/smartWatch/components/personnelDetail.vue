@@ -61,6 +61,22 @@
               </el-col>
               <el-col :span="8">
                 <div class="top-item">
+                  <div>体温</div>
+                  <div class="yuan-box">
+                    <div style="margin-top: 170px">
+                      体温 {{ temperature.value }}（℃）
+                    </div>
+                  </div>
+                  <div class="title-box">
+                    <div>数值展示最近一次测量数值</div>
+                    <div style="margin-top: 5px">
+                      {{ temperature.createTime }}
+                    </div>
+                  </div>
+                </div>
+              </el-col>
+              <el-col :span="8" style="margin-top: 40px">
+                <div class="top-item">
                   <div>血压</div>
                   <div
                     class="chartsItem"
@@ -68,6 +84,24 @@
                     id="popularSciencId2"
                     style="width: 80%; height: 200px"
                   ></div>
+                </div>
+              </el-col>
+              <el-col :span="8" style="margin-top: 40px">
+                <div class="top-item">
+                  <div>呼吸率</div>
+                  <div class="yuan-box">
+                    <div>{{ respiratoryRate.value }}</div>
+                    <div>RPM</div>
+                  </div>
+                  <div
+                    class="title-box"
+                    style="position: absolute; left: 100px"
+                  >
+                    <div>数值展示最近一次测量数值</div>
+                    <div style="margin-top: 5px">
+                      {{ respiratoryRate.createTime }}
+                    </div>
+                  </div>
                 </div>
               </el-col>
             </el-row>
@@ -164,6 +198,8 @@ export default {
         // orgId: getStorage("orgId"),
         params: { beginTime: undefined, endTime: undefined }, //{beginTime:发布开始时间，endTime：发布结束时间}
       },
+      temperature: {},
+      respiratoryRate: {},
       // 表单参数
       form: {},
       // 表单校验
@@ -549,6 +585,8 @@ export default {
           xAxis2.push(item.time.substring(0, 5));
         });
         this.drawLine2(bloodPressure, xAxis2);
+        this.temperature = res.data.temperature;
+        this.respiratoryRate = res.data.respiratoryRate;
       });
     },
 
@@ -589,9 +627,32 @@ export default {
   background: linear-gradient(to bottom, #e3f0ff, #fdfeff);
   border: 1px solid #3794fe;
   border-radius: 10px;
-  min-height: 200px;
+  min-height: 280px;
   position: relative;
   padding: 20px;
+}
+.yuan-box {
+  width: 120px;
+  height: 120px;
+  text-align: center;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  color: #494b4d;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.title-box {
+  position: absolute;
+  top: 15px;
+  left: 80px;
+  color: #48494b;
+  font-size: 12px;
 }
 .text {
   display: flex;
