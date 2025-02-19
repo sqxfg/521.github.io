@@ -64,12 +64,11 @@
 						<el-button link type="primary" v-if="scope.row.addType=='原创'"  size="small" @click="handleUpdate(scope.row)"
 							v-hasPermi="['system:popular:teachingPlan:edit']">编辑</el-button>
 						<el-button link type="primary" v-if="scope.row.addType=='原创'" size="small" @click="handleDelete(scope.row)"
-							v-hasPermi="['system:popular:teachingPlan:remove']">删除</el-button>
+							v-hasPermi="['popular:teachingPlan:remove']">删除</el-button>
 				</template>
 			</el-table-column>
 		</el-table>
-
-		<pagination v-show="total>0" :total="total" :page.sync="queryParams.pageNum" :limit.sync="queryParams.pageSize"
+		<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 			@pagination="getList" />
 
 	</div>

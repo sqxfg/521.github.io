@@ -2,7 +2,8 @@
 	<div class="backView">
 		<backTop backTitle="添加心理教案"></backTop>
 		<div class="app-container backfroundNone">
-			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form el-form-height" :rules="rules">
+			<el-form :model="queryParams" label-width="120px" label-position="right" ref="queryForm" :inline="true"
+				class="_form el-form-height" style="height: auto;" :rules="rules">
 				<el-form-item label="教案名称 :" prop="teachingPlanName">
 					<el-input v-model="queryParams.teachingPlanName" class="el-drawer-input-width _textarea"
 						placeholder="请输入教案名称" type="text" />
@@ -33,20 +34,22 @@
 						<el-radio-button label="1">层级上传</el-radio-button>
 					</el-radio-group>
 				</el-form-item>
-				<el-form-item prop="everyForms" label="课程内容 : " v-if="queryParams.teachingForm=='0'">
-					<div class="">
 
-						<el-form :model="everyForms[index]" v-for="(item,index) of everyForms" :ref="'everyForms'+index"
-							class="everyForms">
-							<el-form-item prop="fileName" label="名称 :">
+			</el-form>
+			<el-form label-width="120px" label-position="right" :inline="true" class="_form el-form-height"
+				style="height: 50%; margin: 0;padding: 0;">
+				<el-form-item prop="everyForms" label="教案内容 : " required v-if="queryParams.teachingForm=='0'">
+					<div class="">
+						<el-form :model="everyForms[index]" v-for="(item,index) of everyForms" :rules="dataRules"
+							:ref="'everyForms'+index" class="everyForms">
+							<el-form-item prop="fileName" label="名称 :" required>
 								<el-input v-model="everyForms[index].fileName" placeholder="请输入名称"
 									class="el-drawer-input-width" />
 							</el-form-item>
-							<el-form-item prop="sampleName" label="内容 :">
-								<el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
-									:before-upload="handleUploadImgBefore" class="avatar-uploader" :headers="headers"
-									:limit="1" :on-success="handleUploadSuccess" :on-exceed="on_exceed"
-									:on-remove="handleRemove">
+							<el-form-item prop="fileUrl" label="内容 :" required>
+								<el-upload :action="uploadUrl" :accept="accept" class="avatar-uploader"
+									:headers="headers" :limit="1" :on-success="handleUploadSuccess"
+									:on-exceed="on_exceed" :on-remove="handleRemove">
 									<el-button size="default" @click="clickBtn(index)">点击上传</el-button>
 								</el-upload>
 							</el-form-item>
@@ -66,26 +69,26 @@
 
 					</div>
 				</el-form-item>
-				<el-form-item prop="perception" label="教案内容 : " v-else>
+
+				<el-form-item prop="planGroup" label="教案内容 : " required v-else>
 					<div class="planGroup">
 						<div v-for=" (pp,iindex) of planGroup">
 							<div class="formView">
-								<el-form style="margin-bottom: 15px;">
-									<el-form-item prop="groupName" label="组名 :">
+								<el-form style="margin-bottom: 15px;" :model="pp" :ref="'planGroup'+iindex"
+									:rules="dataRules">
+									<el-form-item prop="groupName" label="组名 :" required>
 										<el-input v-model="pp.groupName" placeholder="请输入组名"
 											class="el-drawer-input-width" />
 									</el-form-item>
 								</el-form>
-								<el-form v-for="(item,index) of pp.everyForms" :ref="'everyForms'+index"
-									:model="pp.everyForms[index]" class="everyForms">
-									<el-form-item prop="fileName" label="名称 :">
+								<el-form v-for="(item,index) of pp.everyForms" :ref="'everyForms'+iindex+index"
+									:model="pp.everyForms[index]" class="everyForms" :rules="dataRules">
+									<el-form-item prop="fileName" label="名称 :" required>
 										<el-input v-model="pp.everyForms[index].fileName" placeholder="请输入名称"
 											class="el-drawer-input-width" />
 									</el-form-item>
-									<el-form-item prop="sampleName" label="内容 :">
-										<el-upload :action="uploadUrl"
-											accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
-											:before-upload="handleUploadImgBefore" class="avatar-uploader"
+									<el-form-item prop="fileUrl" label="内容 :" required>
+										<el-upload :action="uploadUrl" :accept="accept" class="avatar-uploader"
 											:headers="headers" :limit="1" :on-success="handleUploadSuccess"
 											:on-exceed="on_exceed" :on-remove="handleRemove">
 											<el-button size="default" @click="clickBtn(index)">点击上传</el-button>
@@ -150,9 +153,13 @@
 		addTeachingPlan,
 		updateTeachingPlan
 	} from "@/api/system/teachingPlan";
+	import {
+		cloneFnJSON
+	} from "@vueuse/core";
 	export default {
 		data() {
 			return {
+				accept: ".pdf,.ppt,.docx,.doc,.xlsx,.MP4,.MP3,.jpg,.jpge,.png,.ppt,.pptx",
 				queryParams: {
 					teachingPlanName: "",
 					description: "",
@@ -192,18 +199,8 @@
 						trigger: "blur",
 						regName: "教案名称",
 					}, ],
-					description: [{
-						required: true,
-						validator: validateInputRegular,
-						trigger: "blur",
-						regName: "教案描述",
-					}, ],
-					orgNature: [{
-						required: true,
-						validator: validateMultipleRegular,
-						trigger: "blur",
-						regName: "单位性质",
-					}, ],
+
+
 					educationStage: [{
 						required: true,
 						validator: validateMultipleRegular,
@@ -212,12 +209,33 @@
 					}, ],
 
 				},
+				dataRules: {
+					groupName: [{
+						required: true,
+						validator: validateInputRegular,
+						trigger: "blur",
+						regName: "组名",
+					}, ],
+					fileName: [{
+						required: true,
+						validator: validateInputRegular,
+						trigger: "blur",
+						regName: "名称",
+					}, ],
+					fileUrl: [{
+						required: true,
+						message: '请上传内容',
+						trigger: "change",
+					}, ],
+
+				}
 			};
 		},
 
 		methods: {
 			delGroup(iindex) {
 				this.planGroup.splice(iindex, 1)
+				this.fileList.splice(iindex, 1)
 			},
 			addGroup() {
 				let data = {
@@ -230,7 +248,6 @@
 					}]
 				}
 				this.planGroup.push(data)
-
 			},
 			clickBtn(index) {
 				this.btnIndex = index
@@ -246,29 +263,57 @@
 			handleUploadSuccess(res, file) {
 				if (res.code === 200) {
 					this.fileList.splice(this.btnIndex, 0, res.data);
-					console.log(this.fileList,"成功");
+					if (this.queryParams.teachingForm == '0') {
+						if (this.fileList.length > 0) {
+							this.everyForms.forEach((pp, index) => {
+								if (this.fileList[index]) {
+									pp.fileUrl = this.fileList[index].url
+									let refs = 'everyForms' + index
+									this.$refs[refs][0].clearValidate('fileUrl');
+								}
+
+							})
+							this.queryParams.teachingFiles = this.everyForms
+						}
+					} else {
+						let arr = []
+						this.planGroup.forEach((item, indexx) => {
+							item.everyForms.forEach((pp, index) => {
+								pp.groupNameId = indexx
+								pp.groupName = item.groupName
+								pp.everyFormsId = index
+								arr.push(pp)
+							})
+						})
+						arr.forEach((item, index) => {
+							if (this.fileList[index]) {
+								item.fileUrl = this.fileList[index].url
+							}
+							if (item.fileUrl) {
+								let refs = 'everyForms' + item.groupNameId + item.everyFormsId
+								this.$refs[refs][0].clearValidate('fileUrl');
+							}
+						})
+						this.queryParams.teachingFiles = arr
+
+					}
 				}
 			},
 			on_exceed() {
 				this.$message.error("附件最多可上传1个!");
 			},
 
-			//文件上传前
-			handleUploadImgBefore(file) {
-				const is10M = file.size / 1024 / 1024 < 10;
-				if (!is10M) {
-					this.$message.error("上传附件大小不能超过 10MB!");
-					return false;
-				}
-			},
-			changeRadio(){
-				this.fileList=[]
+
+			changeRadio() {
+				this.fileList = []
 			},
 			delSample(index, type, iindex) {
+
 				if (type) {
+					this.fileList.splice(index, 1)
 					this.planGroup[iindex].everyForms.splice(index, 1)
 				} else {
-
+					this.fileList.splice(index, 1)
 					this.everyForms.splice(index, 1)
 				}
 			},
@@ -295,54 +340,90 @@
 			},
 			submitForm(queryForm) {
 				this.$refs[queryForm].validate((val) => {
-
 					if (val) {
-						if(this.queryParams.teachingForm=='0'){
-							if (this.everyForms.length != this.fileList.length) {
-								this.$message({
-									message: "请上传对应的内容",
-									type: "error",
-								})
-								return false
-							}
-							this.everyForms.forEach((pp, index) => {
-								pp.fileName = this.fileList[index].name
-								pp.fileUrl = this.fileList[index].url
-							})
-							this.queryParams.teachingFiles = this.everyForms
-							
-						}else{
-							let arr=[]
-							this.planGroup.forEach((item,indexx)=>{
-								item.everyForms.forEach((pp,index)=>{
-									pp.groupNameId=indexx
-									pp.groupName=item.groupName
-									arr.push(pp)
-								})
-							})
-							arr.forEach((item,index)=>{
-								item.fileUrl = this.fileList[index].url
-							})
-							this.queryParams.teachingFiles = arr
-							if (arr.length != this.fileList.length) {
-								this.$message({
-									message: "请上传对应的内容",
-									type: "error",
-								})
-								return false
-							}
-						}
-						this.queryParams.educationStage = this.queryParams.educationStage.join(",")
-						this.queryParams.orgNature = this.queryParams.orgNature.join(",")
-						addTeachingPlan(this.queryParams).then((res) => {
-							if (res.code == "200") {
-								this.$message({
-									message: "添加成功",
-									type: "success",
+						
+						if (this.queryParams.teachingForm == '0') {
+							const everyFormsPromises = this.everyForms.map((item, index) => {
+								const formRef = this.$refs['everyForms' +  index][0];
+								return new Promise((resolve) => {
+									formRef.validate((valid) => {
+										resolve(valid);
+									});
 								});
-								this.cancel();
-							}
+							
+							});
+							Promise.all(everyFormsPromises).then((results) => {
+								setTimeout(res => {
+									const allValid = results.every((valid) => valid);
+									if (allValid) {
+										this.submitFormData()
+										console.log('所有表单都验证通过，执行下一步操作');
+									}
+								})
+							
+							})
+						} else {
+							const planGroupPromises = this.planGroup.map((_, index) => {
+
+								const formRef = this.$refs['planGroup' + index][0];
+								return new Promise((resolve) => {
+									formRef.validate((valid) => {
+										resolve(valid);
+									});
+								});
+							});
+							Promise.all(planGroupPromises).then((results) => {
+								const allValid = results.every((valid) => valid);
+								if (allValid) {
+									const everyFormsPromises = this.planGroup.flatMap((item, index) => {
+
+										return item.everyForms.map((itemm, indexx) => {
+											const formRef = this.$refs['everyForms' +
+												index + indexx][0];
+											return new Promise((resolve) => {
+												formRef.validate((valid) => {
+													resolve(valid);
+												});
+											});
+										})
+
+									});
+									Promise.all(everyFormsPromises).then((results) => {
+										setTimeout(res => {
+											const allValid = results.every((valid) =>
+												valid);
+											if (allValid) {
+												this.submitFormData()
+												console.log('所有表单都验证通过，执行下一步操作');
+											}
+										})
+
+									})
+								} else {
+									console.log('存在表单验证失败');
+								}
+							});
+
+
+
+						}
+					}
+				})
+			},
+			submitFormData() {
+				this.queryParams.educationStage = this.queryParams
+					.educationStage.join(",")
+				if (this.queryParams.orgNature) {
+					this.queryParams.orgNature = this.queryParams.orgNature
+						.join(",")
+				}
+				addTeachingPlan(this.queryParams).then((res) => {
+					if (res.code == "200") {
+						this.$message({
+							message: "添加成功",
+							type: "success",
 						});
+						this.cancel();
 					}
 				});
 			},
@@ -378,7 +459,7 @@
 	}
 
 	.everyForms {
-		margin-bottom: 10px;
+		/* margin-bottom: 25px; */
 	}
 
 	:deep(.el-upload-list) {
@@ -414,5 +495,6 @@
 	._text_btns {
 		display: flex;
 		justify-content: end;
+		margin-top:20px ;
 	}
 </style>
