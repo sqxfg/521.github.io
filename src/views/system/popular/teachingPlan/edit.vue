@@ -90,7 +90,7 @@
 									<el-form-item prop="fileUrl" label="内容 :" required>
 										<el-upload :action="uploadUrl" :accept="accept" class="avatar-uploader"
 											:headers="headers" :limit="1" :on-success="handleUploadSuccess"
-											:on-exceed="on_exceed" :on-remove="handleRemove" :file-list="everyForms[index].fileData">
+											:on-exceed="on_exceed" :on-remove="handleRemove" :file-list="pp.everyForms[index].fileData">
 											<el-button size="default" @click="clickBtn(index)">点击上传</el-button>
 										</el-upload>
 									</el-form-item>
@@ -332,7 +332,7 @@
 					fileName: "",
 					fileUrl: "",
 					groupName: "",
-					groupNameId: ""
+					groupNameId: "",
 				}
 				if (type) {
 					this.planGroup[iindex].everyForms.push(data)
@@ -526,9 +526,7 @@
 		width: 500px;
 	}
 
-	.everyForms {
-		margin-bottom: 10px;
-	}
+
 
 	:deep(.el-upload-list) {
 		margin: 0 !important;
@@ -563,5 +561,6 @@
 	._text_btns {
 		display: flex;
 		justify-content: end;
+		margin-top:20px ;
 	}
 </style>
