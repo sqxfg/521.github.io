@@ -34,16 +34,16 @@
 						<el-radio-button label="1">层级上传</el-radio-button>
 					</el-radio-group>
 				</el-form-item>
-				<el-form-item prop="everyForms" label="课程内容 : " v-if="queryParams.teachingForm=='0'">
+				<el-form-item prop="everyForms" label="课程内容 : " required v-if="queryParams.teachingForm=='0'">
 					<div class="">
 
 						<el-form :model="everyForms[index]" v-for="(item,index) of everyForms" :ref="'everyForms'+index"
 							class="everyForms">
-							<el-form-item prop="fileName" label="名称 :">
+							<el-form-item prop="fileName" label="名称 :" required>
 								<el-input v-model="everyForms[index].fileName" placeholder="请输入名称"
 									class="el-drawer-input-width" />
 							</el-form-item>
-							<el-form-item prop="sampleName" label="内容 :">
+							<el-form-item prop="sampleName" label="内容 :" required>
 								<el-upload :action="uploadUrl" :accept="accept"
 									:before-upload="handleUploadImgBefore" class="avatar-uploader" :headers="headers"
 									:limit="1" :on-success="handleUploadSuccess" :on-exceed="on_exceed"
@@ -67,23 +67,23 @@
 
 					</div>
 				</el-form-item>
-				<el-form-item prop="perception" label="教案内容 : " v-else>
+				<el-form-item prop="perception" label="教案内容 : " v-else required>
 					<div class="planGroup">
 						<div v-for=" (pp,iindex) of planGroup">
 							<div class="formView">
-								<el-form style="margin-bottom: 15px;">
-									<el-form-item prop="groupName" label="组名 :">
+								<el-form style="margin-bottom: 15px;" :model="pp">
+									<el-form-item prop="groupName" label="组名 :" required>
 										<el-input v-model="pp.groupName" placeholder="请输入组名"
 											class="el-drawer-input-width" />
 									</el-form-item>
 								</el-form>
 								<el-form v-for="(item,index) of pp.everyForms" :ref="'everyForms'+index"
 									:model="pp.everyForms[index]" class="everyForms">
-									<el-form-item prop="fileName" label="名称 :">
+									<el-form-item prop="fileName" label="名称 :" required>
 										<el-input v-model="pp.everyForms[index].fileName" placeholder="请输入名称"
 											class="el-drawer-input-width" />
 									</el-form-item>
-									<el-form-item prop="sampleName" label="内容 :">
+									<el-form-item prop="sampleName" label="内容 :" required>
 										<el-upload :action="uploadUrl"
 											:accept="accept"
 											:before-upload="handleUploadImgBefore" class="avatar-uploader"
@@ -368,18 +368,20 @@
 					// everyForms
 					this.everyForms = []
 					let fileList = []
-					data.teachingFiles.forEach(pp => {
-						let data = [{
-							name: pp.fileUrlName,
-							url: pp.fileUrl,
-						}]
-						pp.fileData = data
-						let obj = {
-							name: pp.fileUrlName,
-							url: pp.fileUrl,
-						}
-						fileList.push(obj)
-						this.everyForms.push(pp)
+					data.groupNames.forEach(item=>{
+						item.teachingFiles.forEach(pp=>{
+							let data = [{
+								name: pp.fileUrlName,
+								url: pp.fileUrl,
+							}]
+							pp.fileData = data
+							let obj = {
+								name: pp.fileUrlName,
+								url: pp.fileUrl,
+							}
+							fileList.push(obj)
+							this.everyForms.push(pp)
+						})
 					})
 					this.fileList = fileList
 				} else {

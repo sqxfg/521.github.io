@@ -25,7 +25,7 @@
 			</el-row>
 
 
-			<el-table v-loading="loading" :data="teachingPlanList" :row-style="getRowStyle" @select="selectAllVal">
+			<el-table v-loading="loading" :data="teachingPlanList" :row-style="getRowStyle" @selection-change="selectAllVal">
 				<el-table-column type="selection" :selectable="checkSelectable" width="55" align="center" />
 				<el-table-column label="教案名称" align="center" prop="teachingPlanName" />
 				<el-table-column label="教案描述" align="center" prop="description" />
@@ -122,6 +122,7 @@
 
 			selectAllVal(e) {
 				this.ids = []
+				console.log(e,"??");
 				e.forEach(item => {
 					this.ids.push(item.id)
 				})
@@ -144,7 +145,7 @@
 					}).catch(() => {});
 				} else {
 					if (this.ids.length < 1) {
-						this.$modal.error("请先选中数据！");
+						this.$modal.msgError("请先选中数据！");
 					} else {
 						let ids = this.ids.join(",")
 						console.log(this.ids, this.ids.join(","), "this.ids");
