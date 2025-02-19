@@ -70,7 +70,7 @@
 					</div>
 				</el-form-item>
 
-				<el-form-item prop="planGroup" label="教案内容 : " v-else>
+				<el-form-item prop="planGroup" label="教案内容 : " required v-else>
 					<div class="planGroup">
 						<div v-for=" (pp,iindex) of planGroup">
 							<div class="formView">
@@ -459,7 +459,7 @@
 	}
 
 	.everyForms {
-		margin-bottom: 10px;
+		/* margin-bottom: 25px; */
 	}
 
 	:deep(.el-upload-list) {
@@ -495,5 +495,6 @@
 	._text_btns {
 		display: flex;
 		justify-content: end;
+		margin-top:20px ;
 	}
 </style>

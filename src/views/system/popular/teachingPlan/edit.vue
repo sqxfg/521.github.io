@@ -352,65 +352,66 @@
 		},
 
 		mounted() {
-			let id = this.$route.query.id
-			getTeachingPlan(id).then(res => {
-				let data = res.data
-				this.queryParams = {
-					...data
-				}
-				if (this.queryParams.orgNature) {
-					this.queryParams.orgNature = [this.queryParams.orgNature]
-				}
-				if (this.queryParams.educationStage) {
-					this.queryParams.educationStage = [this.queryParams.educationStage]
-				}
-				if (this.queryParams.teachingForm == '0') {
-					// everyForms
-					this.everyForms = []
-					let fileList = []
-					data.groupNames.forEach(item=>{
-						item.teachingFiles.forEach(pp=>{
-							let data = [{
-								name: pp.fileUrlName,
-								url: pp.fileUrl,
-							}]
-							pp.fileData = data
-							let obj = {
-								name: pp.fileUrlName,
-								url: pp.fileUrl,
-							}
-							fileList.push(obj)
-							this.everyForms.push(pp)
-						})
-					})
-					this.fileList = fileList
-				} else {
-					//planGroup
-					this.planGroup = data.groupNames
-					let fileList = []
-					this.planGroup.forEach((item, index) => {
-						item.everyForms = data.groupNames[index].teachingFiles
-						item.everyForms.forEach(pp => {
-							let data = [{
-								name: pp.fileUrlName,
-								url: pp.fileUrl,
-							}]
-							pp.fileData = data
-							let obj = {
-								name: pp.fileUrlName,
-								url: pp.fileUrl,
-							}
-							fileList.push(obj)
-						})
-					})
-					this.fileList = fileList
-					console.log(this.planGroup, fileList, "this.planGroup");
-				}
+			
 				//教育阶段
 				getData("org_stage").then(res => {
 					this.stageList = res.data
 					getData("org_nature").then(res => {
 						this.natureList = res.data
+						let id = this.$route.query.id
+						getTeachingPlan(id).then(res => {
+							let data = res.data
+							this.queryParams = {
+								...data
+							}
+							if (this.queryParams.orgNature) {
+								this.queryParams.orgNature = this.queryParams.orgNature.split(",")
+							}
+							if (this.queryParams.educationStage) {
+								this.queryParams.educationStage = [this.queryParams.educationStage]
+							}
+							if (this.queryParams.teachingForm == '0') {
+								// everyForms
+								this.everyForms = []
+								let fileList = []
+								data.groupNames.forEach(item=>{
+									item.teachingFiles.forEach(pp=>{
+										let data = [{
+											name: pp.fileUrlName,
+											url: pp.fileUrl,
+										}]
+										pp.fileData = data
+										let obj = {
+											name: pp.fileUrlName,
+											url: pp.fileUrl,
+										}
+										fileList.push(obj)
+										this.everyForms.push(pp)
+									})
+								})
+								this.fileList = fileList
+							} else {
+								//planGroup
+								this.planGroup = data.groupNames
+								let fileList = []
+								this.planGroup.forEach((item, index) => {
+									item.everyForms = data.groupNames[index].teachingFiles
+									item.everyForms.forEach(pp => {
+										let data = [{
+											name: pp.fileUrlName,
+											url: pp.fileUrl,
+										}]
+										pp.fileData = data
+										let obj = {
+											name: pp.fileUrlName,
+											url: pp.fileUrl,
+										}
+										fileList.push(obj)
+									})
+								})
+								this.fileList = fileList
+								console.log(this.planGroup, fileList, "this.planGroup");
+							}
 					})
 				})
 			})
