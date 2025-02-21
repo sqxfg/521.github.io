@@ -17,13 +17,7 @@
           </div>
         </div>
       </div>
-      <div v-if="active == 2" class="stepView">
-        <div class="textView" v-if="showProgress">
-          <div>{{ fileName }}</div>
-          <!-- <el-progress :percentage="progress"></el-progress> -->
-          <div>正在为您导入请您稍等片刻~</div>
-        </div>
-      </div>
+
       <div
         v-if="active == 3"
         class="stepView"
@@ -94,25 +88,48 @@
           >下一步</el-button
         >
       </div>
-      <div class="btnBox" v-if="active == 2">
-        <el-button v-if="showProgress" type="primary" @click="backTop('1')"
-          >后台导入</el-button
-        >
-
+      <div
+        class="stepView"
+        style="text-align: center; padding-top: 300px"
+        v-if="active == 2"
+      >
         <el-upload
           v-if="!showProgress"
           ref="uploadRef"
-          :show-file-list="false"
           class="upload-demo"
+          v-model:file-list="fileList"
           :headers="uploadData.headers"
           :action="uploadData.url"
           :disabled="uploadData.isUploading"
           :on-progress="handleFileUploadProgress"
           :on-success="handleFileSuccess"
+          :on-change="handleChange"
+          :auto-upload="false"
           :limit="1"
         >
-          <el-button type="primary">上传导入数据</el-button>
+          <el-button
+            style="margin-top: 30px"
+            v-if="fileList.length == 0"
+            type="primary"
+            >上传导入数据</el-button
+          >
         </el-upload>
+        <el-button
+          style="margin-top: 30px"
+          v-if="fileList.length > 0 && !showProgress"
+          type="primary"
+          @click="handleSubmit"
+          >导入数据</el-button
+        >
+
+        <div v-if="showProgress">
+          <!-- <div>{{ fileName }}</div> -->
+          <el-progress :percentage="progress"></el-progress>
+          <div style="margin: 30px 0">正在为您导入请您稍等片刻~</div>
+          <el-button style="width: 150px" type="primary" @click="backTop('1')"
+            >后台导入</el-button
+          >
+        </div>
       </div>
       <div class="btnBox" v-if="active == 3">
         <!-- <el-button type="primary" @click="backTop">导入完成</el-button> -->
@@ -150,11 +167,13 @@ import {
 } from "@/api/system/structure";
 import { getData } from "@/api/dictionaryTable";
 import { get } from "@vueuse/core";
+import { set } from "nprogress";
 export default {
   data() {
     return {
+      fileList: [],
       active: 1,
-      //   progress: 0,
+      progress: 0,
       fileName: "",
       correct: "",
       showProgress: false,
@@ -213,6 +232,9 @@ export default {
     // }
   },
   methods: {
+    handleChange(file, fileList) {
+      this.fileList = fileList;
+    },
     indexMethod(index) {
       return (1 - 1) * 1 + index + 1;
     },
@@ -241,6 +263,23 @@ export default {
         console.log(res, "res");
       });
     },
+    handleSubmit() {
+      this.$refs.uploadRef.submit();
+      this.showProgress = true;
+      setTimeout(() => {
+        this.progress = 50;
+        setTimeout((res) => {
+          this.progress = 100;
+          this.$message({
+            message: `设备数据导入完成`,
+            type: "success",
+          });
+          setTimeout(() => {
+            this.active = 3;
+          }, 500);
+        }, 3000);
+      }, 1000);
+    },
     /** 文件上传成功处理 */
     handleFileSuccess(response, file, fileList) {
       console.log(response, "response");
@@ -263,9 +302,8 @@ export default {
             this.tableData.push(item);
           });
           setTimeout((res) => {
-            this.active = 3;
+            // this.active = 3;
             //   setStorage("visImportData", JSON.stringify(this.tableData));
-
             // 保存接口返回的错误数据+active
           }, 1000);
         } else {

@@ -50,7 +50,7 @@
       <el-table-column label="手机号" align="center" prop="phonenumber" />
       <el-table-column label="帐号" align="center" prop="nickName">
       </el-table-column>
-      <el-table-column label="报警类型" align="center" prop="type">
+      <el-table-column label="报警类型" align="center" prop="title">
       </el-table-column>
       <el-table-column label="预警内容" align="center" prop="content" />
 

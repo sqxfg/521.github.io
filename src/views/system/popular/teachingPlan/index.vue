@@ -44,7 +44,7 @@
 		<el-table v-loading="loading" :data="teachingPlanList" >
 			<el-table-column type="selection" width="55" align="center" />
 			<el-table-column label="教案名称" align="center" prop="teachingPlanName" />
-			<el-table-column label="教案描述" align="center" prop="description" />
+			<el-table-column label="教案描述" align="center" prop="description" width="300" show-overflow-tooltip/>
 			<el-table-column label="教育阶段" align="center" prop="educationStageName" />
 
 			<el-table-column label="添加单位" align="center" prop="orgName" />
