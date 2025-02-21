@@ -10,7 +10,7 @@
       <div v-if="active == 1" class="stepView">
         <div class="textView">
           <div>
-            1、请先下载导入模板，根据模板中的参数进行。请勿擅自修改导入模板。
+            1、请先下载导入模板，根据模板中的参数进行导入。请勿擅自修改导入模板。
           </div>
           <div>
             2、导入时请确保分配设备与人员精准匹配；避免绑定错误导致数据不准确等问题。
@@ -18,11 +18,11 @@
         </div>
       </div>
       <div v-if="active == 2" class="stepView">
-        <!-- <div class="textView" v-if="showProgress">
+        <div class="textView" v-if="showProgress">
           <div>{{ fileName }}</div>
-          <el-progress :percentage="progress"></el-progress>
+          <!-- <el-progress :percentage="progress"></el-progress> -->
           <div>正在为您导入请您稍等片刻~</div>
-        </div> -->
+        </div>
       </div>
       <div
         v-if="active == 3"
@@ -217,7 +217,10 @@ export default {
       return (1 - 1) * 1 + index + 1;
     },
     /**文件上传中处理 */
-    handleFileUploadProgress(event, file, fileList) {},
+    handleFileUploadProgress(event, file, fileList) {
+      this.fileName = file.name;
+      this.showProgress = true;
+    },
     // 导出错误数据
     userDetail() {
       let d = new Date();

@@ -225,6 +225,9 @@ export default {
     this.getList();
   },
   methods: {
+    changeStr(str) {
+      this.queryParams.strId = str.join(",");
+    },
     handleEdit(row) {
       this.open1 = true;
       this.addform = row;
@@ -302,7 +305,7 @@ export default {
       personList(that.queryParams).then((response) => {
         that.callRecordList = response.data.records;
         that.loading = false;
-        that.total = response.total;
+        that.total = response.data.total;
       });
     },
 
