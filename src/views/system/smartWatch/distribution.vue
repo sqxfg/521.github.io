@@ -109,26 +109,36 @@ export default {
     },
     /** 搜索按钮操作 */
     handleQuery() {
+      this.searchData = {};
       deviceDistribution(this.queryParams).then((res) => {
         this.inlineNum = res.data.inlineNum;
         this.offlineNum = res.data.offlineNum;
         this.positionNum = res.data.positionNum;
-        this.searchData = res.data.hardwareSmartWatchVoList[0];
-        this.searchData.latitude =
-          this.searchData.position.split(",")[0] +
-          "," +
-          this.searchData.position.split(",")[1];
-        this.searchData.address = this.searchData.position.split(",")[2];
-        this.searchData.onOff =
-          this.searchData.onOff == 1
-            ? "在线"
-            : this.searchData.onOff == 0
-            ? "离线"
-            : "无状态";
+        if (res.data.hardwareSmartWatchVoList.length > 0) {
+          this.searchData = res.data.hardwareSmartWatchVoList[0];
+          this.searchData.latitude =
+            this.searchData.position.split(",")[0] +
+            "," +
+            this.searchData.position.split(",")[1];
+          this.searchData.address = this.searchData.position.split(",")[2];
+          this.searchData.onOff =
+            this.searchData.onOff == 1
+              ? "在线"
+              : this.searchData.onOff == 0
+              ? "离线"
+              : "无状态";
+          setTimeout(() => {
+            this.handleSearch();
+          }, 500);
+        } else {
+          this.$message.error("未查询到相关设备");
+          if (this.marker) {
+            this.marker.setMap(null);
+          }
+          this.map.setCenter(new AMap.LngLat(104.065735, 35.000074));
+          this.map.setZoom(5);
+        }
       });
-      setTimeout(() => {
-        this.handleSearch();
-      }, 500);
     },
     handleSearch() {
       // 清除旧标记

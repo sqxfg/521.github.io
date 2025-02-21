@@ -47,7 +47,7 @@
       </el-form-item>
       <el-form-item label="设备型号" prop="watchType">
         <el-select
-          v-model="addform.watchType"
+          v-model="queryParams.watchType"
           placeholder="请选择设备型号"
           clearable
         >
