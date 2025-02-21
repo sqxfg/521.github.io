@@ -29,7 +29,7 @@
       </el-form-item>
       <el-form-item label="IMEI" prop="Birthday">
         <el-input
-          v-model="queryParams.Imel"
+          v-model="queryParams.imei"
           placeholder="请输入IMEI"
           clearable
           @keyup.enter.native="handleQuery"
@@ -51,12 +51,10 @@
           placeholder="请选择设备型号"
           clearable
         >
-          <el-option
-            v-for="dict in softwareBrandList"
-            :key="dict.dictValue"
-            :label="dict.dictLabel"
-            :value="dict.dictValue"
-          />
+          <el-option label="T3" value="T3"></el-option>
+          <el-option label="T6" value="T6"></el-option>
+          <el-option label="H6" value="H6"></el-option>
+          <el-option label="H8" value="H8"></el-option>
         </el-select>
       </el-form-item>
       <el-form-item label="状态" prop="activationStatus">
@@ -65,12 +63,8 @@
           placeholder="请选择状态"
           clearable
         >
-          <el-option
-            v-for="dict in statusOptions"
-            :key="dict.dictValue"
-            :label="dict.dictLabel"
-            :value="dict.dictValue"
-          />
+          <el-option label="未激活" value="0"></el-option>
+          <el-option label="已激活" value="1"></el-option>
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -98,14 +92,15 @@
       <el-table-column label="ICCID" align="center" prop="iccid" />
       <el-table-column label="所属组织" align="center" prop="strName" />
       <el-table-column label="绑定人员" align="center" prop="userName" />
+      <el-table-column label="绑定账号" align="center" prop="nickName" />
       <el-table-column label="添加时间" align="center" prop="createTime" />
       <el-table-column label="激活状态" align="center" prop="activationStatus">
         <template #default="scope">
           <el-tag v-if="scope.row.activationStatus == 0" type="success"
-            >已激活</el-tag
+            >未激活</el-tag
           >
           <el-tag v-if="scope.row.activationStatus == 1" type="danger"
-            >未激活</el-tag
+            >已激活</el-tag
           >
         </template>
       </el-table-column>
@@ -177,7 +172,7 @@
         </el-form-item>
         <el-form-item label="登录账号：" prop="usernumber">
           <el-input
-            :disabled="addtype == '1'"
+            disabled
             v-model="addform.usernumber"
             placeholder="请输入人员账号"
             clearable
@@ -309,6 +304,9 @@ export default {
     },
   },
   methods: {
+    changeStr(str) {
+      this.queryParams.strId = str.join(",");
+    },
     deleteEquipment() {
       const unboundDevices = this.delList.filter(
         (item) => item.bindingStatus == 0
@@ -394,6 +392,7 @@ export default {
         };
         unbinding(data).then((response) => {
           this.$message({
+            type: "success",
             message: response.msg || "解绑成功",
           });
           this.getList();
@@ -409,6 +408,7 @@ export default {
       } else if (type == "1") {
         // 编辑
         this.addform = row;
+        this.$refs.addformRef.clearValidate();
       }
     },
 

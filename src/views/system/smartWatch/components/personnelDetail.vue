@@ -14,7 +14,7 @@
       <div class="top-box">
         <el-tabs v-model="activeName" @tab-click="handleClick">
           <el-tab-pane label="基本情况" name="first">
-            <el-form
+            <!-- <el-form
               :model="queryParams"
               ref="queryForm"
               :inline="true"
@@ -35,7 +35,7 @@
                 >
                 <el-button icon="Refresh" @click="resetQuery">重置</el-button>
               </el-form-item>
-            </el-form>
+            </el-form> -->
             <el-row :gutter="48" style="padding: 0 20px">
               <el-col :span="8">
                 <div class="top-item">
@@ -460,7 +460,7 @@ export default {
         true
       );
     },
-    drawLine2(data, xAxis) {
+    drawLine2(data1, data2, xAxis) {
       let myChart = echarts.init(document.getElementById("popularSciencId2"));
       // 直方图
       myChart.setOption(
@@ -487,7 +487,10 @@ export default {
           },
           tooltip: {
             trigger: "item",
-            formatter: "{c}" + "次/分钟",
+            // formatter: "{c}" + "次/分钟",
+            formatter: function (params) {
+              return params.name + "<br/>" + params.value + "/mmHg";
+            },
           },
           yAxis: {
             axisLine: {
@@ -510,8 +513,25 @@ export default {
           },
           series: [
             {
-              data: data,
+              data: data1,
               type: "bar",
+              stack: "Total",
+              barWidth: 15,
+              itemStyle: {
+                borderColor: "transparent",
+                color: "transparent",
+              },
+              emphasis: {
+                itemStyle: {
+                  borderColor: "transparent",
+                  color: "transparent",
+                },
+              },
+            },
+            {
+              data: data2,
+              type: "bar",
+              stack: "Total",
               barWidth: 15,
               itemStyle: {
                 // 定义一个渐变色
@@ -581,10 +601,15 @@ export default {
         this.drawLine1(yAxis1, xAxis1);
         let bloodPressure = res.data.bloodPressure;
         let xAxis2 = [];
+        let yAxis2 = [];
+        let yAxis3 = [];
         bloodPressure.forEach((item) => {
           xAxis2.push(item.time.substring(0, 5));
+          item.value = item.value.split(",");
+          yAxis2.push(item.value[0]);
+          yAxis3.push(item.value[1]);
         });
-        this.drawLine2(bloodPressure, xAxis2);
+        this.drawLine2(yAxis2, yAxis3, xAxis2);
         this.temperature = res.data.temperature;
         this.respiratoryRate = res.data.respiratoryRate;
       });
