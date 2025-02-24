@@ -250,15 +250,11 @@ export default {
       str += d.getFullYear() + "-"; //获取当前年份
       str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
       str += d.getDate() + " ";
-      let data = {
-        arry: JSON.stringify(this.tableData),
-      };
       this.download(
         "/hardware/hardwareSmartWatch/exportDataError",
-        {
-          ...data,
-        },
-        `${"错误数据"} ${str}.xlsx`
+        this.tableData,
+        `${"错误数据"} ${str}.xlsx`,
+        "1"
       ).then((res) => {
         console.log(res, "res");
       });
