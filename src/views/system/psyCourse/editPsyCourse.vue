@@ -507,6 +507,7 @@
 					this.natureList = res.data
 					let data = {
 						orgId: getStorage("orgId"),
+						labelType:"1"
 					};
 					getLabelListAll(data).then((res) => {
 						this.labelList = res.rows;
