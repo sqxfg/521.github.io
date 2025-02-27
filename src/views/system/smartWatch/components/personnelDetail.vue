@@ -12,9 +12,7 @@
         </el-descriptions>
       </div>
       <div class="top-box">
-        <el-tabs v-model="activeName" @tab-click="handleClick">
-          <el-tab-pane label="基本情况" name="first">
-            <!-- <el-form
+        <!-- <el-form
               :model="queryParams"
               ref="queryForm"
               :inline="true"
@@ -36,137 +34,72 @@
                 <el-button icon="Refresh" @click="resetQuery">重置</el-button>
               </el-form-item>
             </el-form> -->
-            <el-row :gutter="48" style="padding: 0 20px">
-              <el-col :span="8">
-                <div class="top-item">
-                  <div>心率</div>
-                  <div
-                    class="chartsItem"
-                    ref="mycharts"
-                    id="popularSciencId"
-                    style="width: 80%; height: 200px"
-                  ></div>
+        <el-row :gutter="48" style="padding: 0 20px">
+          <el-col :span="8">
+            <div class="top-item">
+              <div>心率</div>
+              <div
+                class="chartsItem"
+                ref="mycharts"
+                id="popularSciencId"
+                style="width: 80%; height: 200px"
+              ></div>
+            </div>
+          </el-col>
+          <el-col :span="8">
+            <div class="top-item">
+              <div>血氧</div>
+              <div
+                class="chartsItem"
+                ref="mycharts"
+                id="popularSciencId1"
+                style="width: 80%; height: 200px"
+              ></div>
+            </div>
+          </el-col>
+          <el-col :span="8">
+            <div class="top-item">
+              <div>体温</div>
+              <div class="yuan-box">
+                <div style="margin-top: 170px">
+                  体温 {{ temperature.value }}（℃）
                 </div>
-              </el-col>
-              <el-col :span="8">
-                <div class="top-item">
-                  <div>血氧</div>
-                  <div
-                    class="chartsItem"
-                    ref="mycharts"
-                    id="popularSciencId1"
-                    style="width: 80%; height: 200px"
-                  ></div>
+              </div>
+              <div class="title-box">
+                <div>数值展示最近一次测量数值</div>
+                <div style="margin-top: 5px">
+                  {{ temperature.createTime }}
                 </div>
-              </el-col>
-              <el-col :span="8">
-                <div class="top-item">
-                  <div>体温</div>
-                  <div class="yuan-box">
-                    <div style="margin-top: 170px">
-                      体温 {{ temperature.value }}（℃）
-                    </div>
-                  </div>
-                  <div class="title-box">
-                    <div>数值展示最近一次测量数值</div>
-                    <div style="margin-top: 5px">
-                      {{ temperature.createTime }}
-                    </div>
-                  </div>
+              </div>
+            </div>
+          </el-col>
+          <el-col :span="8" style="margin-top: 40px">
+            <div class="top-item">
+              <div>血压</div>
+              <div
+                class="chartsItem"
+                ref="mycharts"
+                id="popularSciencId2"
+                style="width: 80%; height: 200px"
+              ></div>
+            </div>
+          </el-col>
+          <el-col :span="8" style="margin-top: 40px">
+            <div class="top-item">
+              <div>呼吸率</div>
+              <div class="yuan-box">
+                <div>{{ respiratoryRate.value }}</div>
+                <div>RPM</div>
+              </div>
+              <div class="title-box" style="position: absolute; left: 100px">
+                <div>数值展示最近一次测量数值</div>
+                <div style="margin-top: 5px">
+                  {{ respiratoryRate.createTime }}
                 </div>
-              </el-col>
-              <el-col :span="8" style="margin-top: 40px">
-                <div class="top-item">
-                  <div>血压</div>
-                  <div
-                    class="chartsItem"
-                    ref="mycharts"
-                    id="popularSciencId2"
-                    style="width: 80%; height: 200px"
-                  ></div>
-                </div>
-              </el-col>
-              <el-col :span="8" style="margin-top: 40px">
-                <div class="top-item">
-                  <div>呼吸率</div>
-                  <div class="yuan-box">
-                    <div>{{ respiratoryRate.value }}</div>
-                    <div>RPM</div>
-                  </div>
-                  <div
-                    class="title-box"
-                    style="position: absolute; left: 100px"
-                  >
-                    <div>数值展示最近一次测量数值</div>
-                    <div style="margin-top: 5px">
-                      {{ respiratoryRate.createTime }}
-                    </div>
-                  </div>
-                </div>
-              </el-col>
-            </el-row>
-          </el-tab-pane>
-          <el-tab-pane label="健康评估" name="second">
-            <el-table
-              v-loading="loading"
-              :data="callRecordList"
-              @selection-change="handleSelectionChange"
-            >
-              <el-table-column type="selection" width="55" align="center" />
-              <el-table-column
-                type="index"
-                width="50"
-                align="center"
-                label="序号"
-              />
-              <el-table-column label="更新时间" align="center" prop="orgName" />
-              <el-table-column
-                label="体重 (kg)"
-                align="center"
-                prop="userName"
-              />
-              <el-table-column
-                label="体脂率"
-                align="center"
-                prop="softwareBrandLabel"
-              />
-              <el-table-column label="BMI" align="center" prop="createTime" />
-              <el-table-column
-                label="平均心率（次/分钟）"
-                align="center"
-                prop="rechargeMinutes"
-              />
-              <el-table-column
-                label="平均血氧"
-                align="center"
-                prop="rechargeTypeLabel"
-              />
-              <el-table-column
-                label="平均运动"
-                align="center"
-                prop="userName"
-              />
-              <el-table-column
-                label="平均睡眠"
-                align="center"
-                prop="rechargeAmount"
-              />
-              <el-table-column
-                label="评估结果"
-                align="center"
-                prop="rechargePersonal"
-              />
-            </el-table>
-
-            <pagination
-              v-show="total > 0"
-              :total="total"
-              v-model:page.sync="queryParams.pageNum"
-              v-model:limit.sync="queryParams.pageSize"
-              @pagination="getList"
-            />
-          </el-tab-pane>
-        </el-tabs>
+              </div>
+            </div>
+          </el-col>
+        </el-row>
       </div>
     </div>
   </div>
