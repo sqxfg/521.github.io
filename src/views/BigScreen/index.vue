@@ -1,201 +1,229 @@
 <template>
-  <div class="container"  >
-<div class="overAuto"   @scroll="handleScroll"  :style="{backgroundPositionX: data.scrollLeft,backgroundPositionY: data.scrollTop}">
-  <div class="sidebar left" >
-      <div class="topNumList">
-        <div
-          class="disflex"
-          v-for="(item, index) in data.leftNumList"
-          :key="index"
-        >
-          <div class="label">{{ item.label }}：</div>
-          <div class="value">{{ item.value }}</div>
-        </div>
-      </div>
-      <div class="everyEchars">
-        <div class="titbg"><div class="echarsTit">人员状况统计分析</div></div>
-        <personnelStatus :list="data.sexList"  ></personnelStatus>
-      </div>
-      <div class="everyEchars">
-        <div class="titbg">
-          <div class="echarsTit">近一年测评活动趋势图</div>
-        </div>
-        <doubleFoldLineEchars
-          :ids="'trendsAssActivitiesId'"
-          :list="data.trendsAssActivitiesList"
-        ></doubleFoldLineEchars>
-      </div>
-      <div class="everyEchars h31">
-        <div class="titbg">
-          <div class="echarsTit">近一年预警人员统计分析</div>
-        </div>
-        <warningPersonnel :list="data.warningList" ></warningPersonnel>
-      </div>
-    </div>
-    <div class="main"  >
-      <div class="allTit tit" :style="{ fontSize: data.rem }">
-        {{ data.screenName }}
-      </div>
-      <div class="centerTit">
-        <div class="tit">注册人数：{{ data.peopleNum }}人</div>
-      </div>
-      <div class="map">
-        <bigScreenMap :subordinateLimitation="data.subordinateLimitation"></bigScreenMap>
-      </div>
-      <div class="bottom" v-if="data.equipment!=0">
-        <div class="titbg">
-          <div class="echarsTit">物联设备使用统计分析</div>
-        </div>
-        <div class="fwz wlsb" style="margin-bottom: 1vh">
+  <div class="container">
+    <div
+      class="overAuto"
+      @scroll="handleScroll"
+      :style="{
+        backgroundPositionX: data.scrollLeft,
+        backgroundPositionY: data.scrollTop,
+      }"
+    >
+      <div class="sidebar left">
+        <div class="topNumList">
           <div
-            class="items"
-            v-for="(item, index) in data.fwzList"
+            class="disflex"
+            v-for="(item, index) in data.leftNumList"
             :key="index"
-            @click="setData(index,item.code)"
-            :class="data.fwzItem == index ? 'active' : 'noActive'"
           >
-
-       
-            <span>{{ item.name }}</span>
+            <div class="label">{{ item.label }}：</div>
+            <div class="value">{{ item.value }}</div>
           </div>
         </div>
-        <div class="fwz">
-          <div class="leftNum">
+        <div class="everyEchars">
+          <div class="titbg"><div class="echarsTit">人员状况统计分析</div></div>
+          <personnelStatus :list="data.sexList"></personnelStatus>
+        </div>
+        <div class="everyEchars">
+          <div class="titbg">
+            <div class="echarsTit">近一年测评活动趋势图</div>
+          </div>
+          <doubleFoldLineEchars
+            :ids="'trendsAssActivitiesId'"
+            :list="data.trendsAssActivitiesList"
+          ></doubleFoldLineEchars>
+        </div>
+        <div class="everyEchars h31">
+          <div class="titbg">
+            <div class="echarsTit">近一年预警人员统计分析</div>
+          </div>
+          <warningPersonnel :list="data.warningList"></warningPersonnel>
+        </div>
+      </div>
+      <div class="main">
+        <div class="allTit tit" :style="{ fontSize: data.rem }">
+          {{ data.screenName }}
+        </div>
+        <div class="centerTit">
+          <div class="tit">注册人数：{{ data.peopleNum }}人</div>
+        </div>
+        <div class="map">
+          <bigScreenMap
+            :subordinateLimitation="data.subordinateLimitation"
+          ></bigScreenMap>
+        </div>
+        <div class="bottom" v-if="data.equipment != 0">
+          <div class="titbg">
+            <div class="echarsTit">物联设备使用统计分析</div>
+          </div>
+          <div class="fwz wlsb" style="margin-bottom: 1vh">
             <div
-              class="everyNum"
-              v-for="(item, index) in data.statisList"
+              class="items"
+              v-for="(item, index) in data.fwzList"
               :key="index"
+              @click="setData(index, item.code)"
+              :class="data.fwzItem == index ? 'active' : 'noActive'"
             >
-              <div><img :src="item.bgImage" alt="" /></div>
-              <div>
-                <div class="num">{{ item.name }}</div>
-                <div class="num">{{ item.num }}</div>
+              <span>{{ item.name }}</span>
+            </div>
+          </div>
+          <div class="fwz">
+            <div class="leftNum">
+              <div
+                class="everyNum"
+                v-for="(item, index) in data.statisList"
+                :key="index"
+                v-if="!data.shoubiao"
+              >
+                <div><img :src="item.bgImage" alt="" /></div>
+                <div>
+                  <div class="num">{{ item.name }}</div>
+                  <div class="num">{{ item.num }}</div>
+                </div>
+              </div>
+              <div
+                class="everyNum"
+                v-else
+                v-for="(item, index) in data.statisListsl"
+              >
+                <div><img :src="item.bgImage" alt="" /></div>
+                <div>
+                  <div class="num">{{ item.name }}</div>
+                  <div class="num">{{ item.num }}</div>
+                </div>
+              </div>
+            </div>
+            <div class="rightRate">
+              <equipmentStatus :list="data.trendChartList"></equipmentStatus>
+            </div>
+          </div>
+        </div>
+        <div class="bottom" v-else-if="data.subordinateLimitation != 1">
+          <div class="titbg">
+            <div class="echarsTit">附属单位预警人数分析</div>
+          </div>
+          <div>
+            <div class="rightBottom">
+              <div class="every">单位名称</div>
+              <div class="every">总人数</div>
+              <div class="every">预警人数</div>
+              <div class="every">预警占比</div>
+            </div>
+            <div class="bottomss">
+              <div
+                v-for="(item, index) in data.detachmentList"
+                :key="index"
+                class="rightBottom"
+              >
+                <el-tooltip
+                  class="box-item"
+                  effect="dark"
+                  v-if="item.deptName.length > 6"
+                  :content="item.deptName"
+                  placement="top-start"
+                >
+                  <div class="every two">{{ item.deptName }}</div>
+                </el-tooltip>
+                <div class="every two" v-else>{{ item.deptName }}</div>
+
+                <div class="every">{{ item.peopleTotal }}</div>
+                <div class="every">{{ item.peopleWarning }}</div>
+                <div class="every">{{ item.peopleWarningRate }}</div>
               </div>
             </div>
           </div>
-          <div class="rightRate">
-            <equipmentStatus :list="data.trendChartList"></equipmentStatus>
+        </div>
+        <div class="bottom" v-else>
+          <div class="titbg">
+            <div class="echarsTit">各组织人员分布情况图</div>
           </div>
+          <organizations
+            :list="data.tissueList"
+            :ids="'organId'"
+          ></organizations>
         </div>
       </div>
-      <div class="bottom" v-else-if="data.subordinateLimitation!=1">
-        <div class="titbg">
-          <div class="echarsTit">附属单位预警人数分析</div>
-        </div>
-        <div>
-          <div class="rightBottom">
-            <div class="every">单位名称</div>
-            <div class="every">总人数</div>
-            <div class="every">预警人数</div>
-            <div class="every">预警占比</div>
-          </div>
-          <div class="bottomss">
-            <div
-            v-for="(item, index) in data.detachmentList"
+      <div class="sidebar right">
+        <div class="topNumList">
+          <div
+            class="disflex"
+            v-for="(item, index) in data.rightNumList"
             :key="index"
-            class="rightBottom "
           >
-          <el-tooltip
-        class="box-item"
-        effect="dark"
-        v-if="item.deptName.length>6"
-        :content=" item.deptName "
-        placement="top-start"
-      >
-      <div class="every two">{{ item.deptName }}</div>
-      </el-tooltip>
-      <div class="every two" v-else>{{ item.deptName }}</div>
-
-            <div class="every">{{ item.peopleTotal }}</div>
-            <div class="every">{{ item.peopleWarning }}</div>
-            <div class="every">{{ item.peopleWarningRate }}</div>
+            <div class="label">{{ item.label }}：</div>
+            <div class="value">{{ item.value }}</div>
           </div>
+        </div>
+        <div class="everyEchars">
+          <div class="titbg">
+            <div class="echarsTit">科普浏览量分析统计</div>
           </div>
-     
+          <popularScience :list="data.popularList"></popularScience>
         </div>
-
-      </div>
-      <div class="bottom" v-else>
-        <div class="titbg">
-          <div class="echarsTit">各组织人员分布情况图</div>
+        <div class="everyEchars">
+          <div class="titbg">
+            <div class="echarsTit">近一年预约人统计图</div>
+          </div>
+          <trendsAssessAct
+            :ids="'threndId'"
+            :list="data.assessActList"
+          ></trendsAssessAct>
         </div>
-        <organizations    :list="data.tissueList"  :ids="'organId'"></organizations>
-      </div>
-    </div>  
-    <div class="sidebar right" >
-      <div class="topNumList" >
         <div
-          class="disflex"
-          v-for="(item, index) in data.rightNumList"
-          :key="index"
+          class="everyEchars h31"
+          v-if="data.equipment != 0 && data.subordinateLimitation != 1"
         >
-          <div class="label">{{ item.label }}：</div>
-          <div class="value">{{ item.value }}</div>
-        </div>
-      </div>
-      <div class="everyEchars">
-        <div class="titbg"><div class="echarsTit">科普浏览量分析统计</div></div>
-        <popularScience :list="data.popularList"></popularScience>
-      </div>
-      <div class="everyEchars">
-        <div class="titbg">
-          <div class="echarsTit">近一年预约人统计图</div>
-        </div>
-        <trendsAssessAct
-          :ids="'threndId'"
-          :list="data.assessActList"
-        ></trendsAssessAct>
-      </div>
-      <div class="everyEchars h31" v-if="data.equipment!=0&&data.subordinateLimitation!=1">
-        <div class="titbg">
-          <div class="echarsTit">附属单位预警人数分析</div>
-        </div>
-        <div>
-          <div class="rightBottom">
-            <div class="every two">单位名称</div>
-            <div class="every">总人数</div>
-            <div class="every">预警人数</div>
-            <div class="every">预警占比</div>
+          <div class="titbg">
+            <div class="echarsTit">附属单位预警人数分析</div>
           </div>
-          <div class="bottomss">
-            <div
-            v-for="(item, index) in data.detachmentList"
-            :key="index"
-            class="rightBottom "
-          >
-          <el-tooltip
-        class="box-item"
-        effect="dark"
-        v-if="item.deptName.length>6"
-        :content=" item.deptName "
-        placement="top-start"
-      >
-      <div class="every two">{{ item.deptName }}</div>
-      </el-tooltip>
-      <div class="every two" v-else>{{ item.deptName }}</div>
+          <div>
+            <div class="rightBottom">
+              <div class="every two">单位名称</div>
+              <div class="every">总人数</div>
+              <div class="every">预警人数</div>
+              <div class="every">预警占比</div>
+            </div>
+            <div class="bottomss">
+              <div
+                v-for="(item, index) in data.detachmentList"
+                :key="index"
+                class="rightBottom"
+              >
+                <el-tooltip
+                  class="box-item"
+                  effect="dark"
+                  v-if="item.deptName.length > 6"
+                  :content="item.deptName"
+                  placement="top-start"
+                >
+                  <div class="every two">{{ item.deptName }}</div>
+                </el-tooltip>
+                <div class="every two" v-else>{{ item.deptName }}</div>
 
-            <div class="every">{{ item.peopleTotal }}</div>
-            <div class="every">{{ item.peopleWarning }}</div>
-            <div class="every">{{ item.peopleWarningRate }}</div>
-          </div>
-  
+                <div class="every">{{ item.peopleTotal }}</div>
+                <div class="every">{{ item.peopleWarning }}</div>
+                <div class="every">{{ item.peopleWarningRate }}</div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="everyEchars h31" v-else>
-        <div class="titbg">
-          <div class="echarsTit">心理健康与行为问题监控</div>
+        <div class="everyEchars h31" v-else>
+          <div class="titbg">
+            <div class="echarsTit">心理健康与行为问题监控</div>
+          </div>
+          <mentalHealth :list="data.factorList"></mentalHealth>
         </div>
-        <mentalHealth :list="data.factorList"></mentalHealth>
       </div>
     </div>
-</div>
   </div>
 </template>
-  
-  <script setup>
+
+<script setup>
 import { onMounted, reactive, ref, watch } from "vue";
-import { selectLargeScreen,selectLargeScreenEquipment  } from "@/api/dataAnalysis";
+import {
+  selectLargeScreen,
+  selectLargeScreenEquipment,
+  selectLargeScreenWatch,
+} from "@/api/dataAnalysis";
 import personnelStatus from "./components/personnelStatus.vue";
 import doubleFoldLineEchars from "./components/doubleFoldLineEchars.vue";
 import warningPersonnel from "./components/warningPersonnel.vue";
@@ -205,21 +233,20 @@ import mentalHealth from "./components/mentalHealth.vue";
 import organizations from "./components/organization.vue";
 import bigScreenMap from "./components/map.vue";
 import equipmentStatus from "./components/equipmentStatus.vue";
-import {
-		getStorage
-	} from "@/utils/auth";
+import { getStorage } from "@/utils/auth";
 import { now } from "@vueuse/core";
 const data = reactive({
-  scrollTop:0,
-  screenLeft:0,
-  screenName:'心理健康大数据中心',//大屏标题
-  trendChartList:{},
+  scrollTop: 0,
+  screenLeft: 0,
+  shoubiao: false,
+  screenName: "心理健康大数据中心", //大屏标题
+  trendChartList: {},
   equipment: 0,
   subordinateLimitation: null,
   jsonData: {},
   sexList: {},
   rem: "2rem",
-  tissueList:null,
+  tissueList: null,
   popularList: {},
   leftNumList: [
     { label: "附属单位", value: "0" },
@@ -241,6 +268,7 @@ const data = reactive({
       num: "889台",
       bgImage: new URL("@/assets/bigScreen/sbsl.png", import.meta.url),
     },
+
     {
       name: "持有单位数量",
       num: "889台",
@@ -257,7 +285,24 @@ const data = reactive({
       bgImage: new URL("@/assets/bigScreen/ljsycs.png", import.meta.url),
     },
   ],
-  largeScreenEquipmentList:[],
+  statisListsl: [
+    {
+      name: "激活设备",
+      num: "889台",
+      bgImage: new URL("@/assets/bigScreen/sbsl.png", import.meta.url),
+    },
+    {
+      name: "持有单位数量",
+      num: "889台",
+      bgImage: new URL("@/assets/bigScreen/cydw.png", import.meta.url),
+    },
+    {
+      name: "绑定个数",
+      num: "889台",
+      bgImage: new URL("@/assets/bigScreen/sbsl.png", import.meta.url),
+    },
+  ],
+  largeScreenEquipmentList: [],
   fwzList: [
     {
       name: "智慧心理服务站",
@@ -277,35 +322,38 @@ const data = reactive({
   personList: {},
   warningList: {},
   assessActList: {},
-  detachmentList: [
-
-  ],
+  detachmentList: [],
 });
 
-const setData = (index,code) => {
+const setData = (index, code) => {
   data.fwzItem = index;
-  if(code=='-1'){
-
-    return
+  if (code == "-1") {
+    return;
   }
-
-  setEquipment(code)
+  console.log(code);
+  if (code == "23") {
+    data.shoubiao = true;
+    selectLargeScreenW();
+  } else {
+    setEquipment(code);
+    data.shoubiao = false;
+  }
 };
-const timers=ref('')
+const timers = ref("");
 onMounted(() => {
-timers.value=Date.now()
-console.log(timers.value)
+  timers.value = Date.now();
+  console.log(timers.value);
 
-setTimeout(() => {
-  console.log(timers.value)
-}, 5000);
-  data.screenName=getStorage('orgName')+'心理健康大数据中心'
+  setTimeout(() => {
+    console.log(timers.value);
+  }, 5000);
+  data.screenName = getStorage("orgName") + "心理健康大数据中心";
   let length = data.screenName.length;
   setTitlelength(length);
   getEvery();
 });
 const timer = ref(false);
- 
+
 // 视口宽度
 const vieWidth = ref(
   document.documentElement.clientHeight || document.body.clientHeight
@@ -318,52 +366,58 @@ const setTitlelength = (length) => {
     data.rem = "34px";
   }
 };
-const handleScroll=(event)=>{
-  data.scrollLeft= - event.target.scrollLeft+'px'
- data.scrollTop=- event.target.scrollTop+'px'
-console.log(event.target.scrollTop,event.target.scrollLeft,'滚动条移动了')
-}
+const handleScroll = (event) => {
+  data.scrollLeft = -event.target.scrollLeft + "px";
+  data.scrollTop = -event.target.scrollTop + "px";
+  console.log(event.target.scrollTop, event.target.scrollLeft, "滚动条移动了");
+};
 const getEvery = () => {
   selectLargeScreen()
     .then((res) => {
       if (res.data) {
         let largeList = JSON.parse(res.data.jsonData);
-        console.log(largeList)
+        console.log(largeList);
         data.subordinateLimitation = largeList.subordinateLimitation;
-        data.equipment = largeList.equipment;    
-        data.largeScreenEquipmentList=largeList.largeScreenEquipmentList
-        data.fwzList=largeList.largeScreenEquipmentList
-        if(data.fwzList.length){
-          setData(0,data.fwzList[0].code)
+        data.equipment = largeList.equipment;
+        data.largeScreenEquipmentList = largeList.largeScreenEquipmentList;
+        data.fwzList = largeList.largeScreenEquipmentList;
+        if (data.fwzList.length) {
+          setData(0, data.fwzList[0].code);
         }
-  if(data.subordinateLimitation==1){
-    data.leftNumList = [
-          {
-            label: "管理员人数",
-            value: largeList.largeScreenUp.adminNum,
-          },
-          { label: "咨询师数量", value: largeList.largeScreenUp.counselorNum },
-          { label: "档案数量", value: largeList.largeScreenUp.fileNum },
-          {
-            label: "咨询师配比",
-            value: largeList.largeScreenUp.counselorRatio,
-          },
-        ]
-  }else{
-    data.leftNumList = [
-          {
-            label: "附属单位",
-            value: largeList.largeScreenUp.subsidiaryUnit,
-          },
-          { label: "咨询师数量", value: largeList.largeScreenUp.counselorNum },
-          { label: "档案数量", value: largeList.largeScreenUp.fileNum },
-          {
-            label: "咨询师配比",
-            value: largeList.largeScreenUp.counselorRatio,
-          },
-        ]
-  }
-          data.peopleNum = largeList.largeScreenUp.totalNum;
+        if (data.subordinateLimitation == 1) {
+          data.leftNumList = [
+            {
+              label: "管理员人数",
+              value: largeList.largeScreenUp.adminNum,
+            },
+            {
+              label: "咨询师数量",
+              value: largeList.largeScreenUp.counselorNum,
+            },
+            { label: "档案数量", value: largeList.largeScreenUp.fileNum },
+            {
+              label: "咨询师配比",
+              value: largeList.largeScreenUp.counselorRatio,
+            },
+          ];
+        } else {
+          data.leftNumList = [
+            {
+              label: "附属单位",
+              value: largeList.largeScreenUp.subsidiaryUnit,
+            },
+            {
+              label: "咨询师数量",
+              value: largeList.largeScreenUp.counselorNum,
+            },
+            { label: "档案数量", value: largeList.largeScreenUp.fileNum },
+            {
+              label: "咨询师配比",
+              value: largeList.largeScreenUp.counselorRatio,
+            },
+          ];
+        }
+        data.peopleNum = largeList.largeScreenUp.totalNum;
         data.rightNumList = [
           {
             label: "测评活动",
@@ -375,8 +429,8 @@ const getEvery = () => {
           },
           { label: "报告数量", value: largeList.largeScreenUp.reportNum },
           { label: "预警人数", value: largeList.largeScreenUp.warningNum },
-        ]
-          data.sexList = largeList.largeScreenSex
+        ];
+        data.sexList = largeList.largeScreenSex;
         data.trendsAssActivitiesList = largeList.largeScreenEvaluationList;
         data.warningList = largeList.largeScreenWarningAnalysis;
         data.popularList = largeList.languagePopular;
@@ -387,21 +441,30 @@ const getEvery = () => {
       }
     })
     .catch((err) => {
-    console.log(err)
+      console.log(err);
     });
-}
-const setEquipment =(code)=>{
-  selectLargeScreenEquipment(code).then(res=>{
-    data.statisList[0].num=res.data.equipmentNum+'台'
-    data.statisList[1].num=res.data.orgNum+'个'
-    data.statisList[2].num=res.data.useNum+'人'
-    data.statisList[3].num=res.data.useCount+'次'
-    data.trendChartList=res.data.trendChartList
-  })
-}
+};
+
+const setEquipment = (code) => {
+  selectLargeScreenEquipment(code).then((res) => {
+    data.statisList[0].num = res.data.equipmentNum + "台";
+    data.statisList[1].num = res.data.orgNum + "个";
+    data.statisList[2].num = res.data.useNum + "人";
+    data.statisList[3].num = res.data.useCount + "次";
+    data.trendChartList = res.data.trendChartList;
+  });
+};
+const selectLargeScreenW = () => {
+  selectLargeScreenWatch().then((res) => {
+    data.statisListsl[0].num = res.data.activationNum + "台";
+    data.statisListsl[1].num = res.data.orgNum + "个";
+    data.statisListsl[2].num = res.data.bindingNum + "个";
+    data.trendChartList = res.data.trendChartList;
+  });
+};
 </script>
-  
-  <style lang="scss" scoped>
+
+<style lang="scss" scoped>
 .container {
   display: flex; /* 启用Flexbox布局 */
   width: 100vw;
@@ -412,7 +475,7 @@ const setEquipment =(code)=>{
   flex: 1; /* 侧边栏占据剩余空间 */
   // border:1px solid #f4f4f4; /* 侧边栏背景颜色 */
   min-width: 445px;
-  margin:52px 0 28px; /* 内边距 */
+  margin: 52px 0 28px; /* 内边距 */
   .topNumList {
     width: 100%;
     height: 10%;
@@ -434,7 +497,7 @@ const setEquipment =(code)=>{
     .value {
       font-family: YouSheBiaoTiHei;
       font-weight: 400;
-      font-size:30px;
+      font-size: 30px;
       color: #0effff;
       opacity: 0.8;
     }
@@ -468,14 +531,14 @@ const setEquipment =(code)=>{
 .main {
   flex: 2; /* 中间区域占据较大空间 */
   // border:1px solid #ddd; /* 中间区域背景颜色 */
-  min-width:890px;
+  min-width: 890px;
   padding: 0.5vw; /* 内边距 */
   margin-bottom: 3vh;
   .tit {
     font-size: 30px;
     font-family: YouSheBiaoTiHei;
     font-weight: 400;
-  
+
     width: 100%;
     background: linear-gradient(#91ebff 30%, #fff 62%);
     -webkit-background-clip: text;
@@ -486,13 +549,12 @@ const setEquipment =(code)=>{
     text-align: center;
     width: 100%;
     line-height: 1.5;
-
   }
   .centerTit {
     height: 11vh;
-    height:104px;
- display: flex;
- align-items: center;
+    height: 104px;
+    display: flex;
+    align-items: center;
     text-align: center;
     width: 100%;
     background: url("@/assets/bigScreen/cenTit.png") no-repeat;
@@ -515,14 +577,14 @@ const setEquipment =(code)=>{
   display: flex;
   justify-content: space-between;
   padding: 12px 0;
-  border-bottom: 1px dashed #152B4B;
+  border-bottom: 1px dashed #152b4b;
 
   .every {
     width: 25%;
     font-family: Alibaba PuHuiTi 2;
     font-weight: normal;
     font-size: 14px;
-    color: #C8DAFF;
+    color: #c8daff;
     line-height: 15px;
     font-style: italic;
     text-align: center;
@@ -536,7 +598,7 @@ const setEquipment =(code)=>{
 .bottom {
   width: 100%;
 
-  margin-top:12px;
+  margin-top: 12px;
   .titbg {
     width: 100%;
     min-height: 50px;
@@ -556,7 +618,6 @@ const setEquipment =(code)=>{
     }
   }
 
-
   .fwz {
     overflow-x: auto;
     display: flex;
@@ -566,11 +627,11 @@ const setEquipment =(code)=>{
       line-height: 2;
       text-align: center;
       margin: 0.5vw 0.5vw 0 0.5vw;
-    padding: 0 1.1vw;
+      padding: 0 1.1vw;
       cursor: pointer;
     }
     .leftNum {
-      width: 40%; 
+      width: 40%;
       height: 17vh;
       display: flex;
       flex-wrap: wrap;
@@ -611,29 +672,29 @@ const setEquipment =(code)=>{
   background: url("@/assets/bigScreen/noActive.png") no-repeat;
   background-size: 100% 100%;
 }
-:deep(.el-dropdown .el-dropdown-link){
+:deep(.el-dropdown .el-dropdown-link) {
   font-size: 16px;
-    color: #fff !important;
-    line-height: 2;
-      text-align: center;
+  color: #fff !important;
+  line-height: 2;
+  text-align: center;
 
-      cursor: pointer;
-  }
-  .two{
-	white-space: nowrap;
+  cursor: pointer;
+}
+.two {
+  white-space: nowrap;
 
-	-webkit-box-orient:vertical;
-	overflow: hidden;         
-	text-overflow: ellipsis;    
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.bottomss{
-height: 20vh;
+.bottomss {
+  height: 20vh;
   overflow-y: auto;
 }
-.wlsb{
+.wlsb {
   width: 46vw;
-  white-space: nowrap;   /* 保证内容在一行显示，不换行 */
+  white-space: nowrap; /* 保证内容在一行显示，不换行 */
   text-overflow: ellipsis; /* 当内容超出容器宽度时显示省略号 */
   overflow: auto;
 }
@@ -645,15 +706,15 @@ height: 20vh;
   width: 3px; /* 设置滚动条的宽度 */
   height: 3px; /* 设置滚动条的高度 */
 }
- 
+
 /* 可选：为滚动条轨道设置颜色 */
 ::-webkit-scrollbar-track {
-  background: #0E1E32; /* 设置轨道的背景颜色 */
+  background: #0e1e32; /* 设置轨道的背景颜色 */
 }
- 
+
 /* 主要的滚动条设置 */
 ::-webkit-scrollbar-thumb {
-  background: #0E1E32; /* 设置滚动条的颜色 */
+  background: #0e1e32; /* 设置滚动条的颜色 */
 }
 
 /* 当鼠标悬停在滚动条上时 */
@@ -666,17 +727,14 @@ height: 20vh;
   padding-bottom: 4vh;
   overflow-y: auto;
 } */
-.overAuto{
- 
+.overAuto {
   overflow: auto;
   display: flex;
-  background: url("@/assets/bigScreen/bgImage.png") ;
+  background: url("@/assets/bigScreen/bgImage.png");
   width: 100vw;
   height: 100vh;
   background-repeat: no-repeat;
   background-attachment: fixed;
-background-size: 1920px 1080px;
-
+  background-size: 1920px 1080px;
 }
-
 </style>
