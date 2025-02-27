@@ -45,7 +45,7 @@
 							<el-button size="default" v-if="queryParams.coverSrcList.length==0">点击上传</el-button>
 						</el-upload>
 					</el-form-item>
-					<el-form-item prop="teachingForm" label="教案形式 : " required>
+					<el-form-item prop="teachingForm" label="课程形式 : " required>
 
 						<el-radio-group v-model="queryParams.teachingForm" @change="changeRadio">
 							<el-radio-button label="0">单个上传</el-radio-button>
@@ -56,7 +56,7 @@
 				</el-form>
 				<el-form label-width="120px" label-position="right" :inline="true" class="_form el-form-height"
 					style="height: 340px; margin: 0;padding: 0;">
-					<el-form-item prop="everyForms" label="教案内容 : " required v-if="queryParams.teachingForm=='0'">
+					<el-form-item prop="everyForms" label="课程内容 : " required v-if="queryParams.teachingForm=='0'">
 						<div class="">
 							<el-form :model="everyForms[index]" v-for="(item,index) of everyForms" :rules="dataRules"
 								:ref="'everyForms'+index" class="everyForms">
@@ -93,7 +93,7 @@
 						</div>
 					</el-form-item>
 
-					<el-form-item prop="planGroup" label="教案内容 : " required v-else>
+					<el-form-item prop="planGroup" label="课程内容 : " required v-else>
 						<div class="planGroup">
 							<div v-for=" (pp,iindex) of planGroup">
 								<div class="formView">
@@ -187,7 +187,7 @@
 	export default {
 		data() {
 			return {
-				accept: ".pdf,.ppt,.docx,.doc,.xlsx,.MP4,.MP3,.jpg,.jpge,.png,.ppt,.pptx",
+				accept: ".pdf,.ppt,.docx,.doc,.MP4,.MP3,.jpg,.jpge,.png,.ppt,.pptx",
 				queryParams: {
 					teachingPlanName: "",
 					author: "",
