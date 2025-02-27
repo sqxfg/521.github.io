@@ -248,6 +248,7 @@
 					}]
 				}
 				this.planGroup.push(data)
+				
 			},
 			clickBtn(index) {
 				this.btnIndex = index
@@ -262,7 +263,9 @@
 
 			handleUploadSuccess(res, file) {
 				if (res.code === 200) {
-					this.fileList.splice(this.btnIndex, 0, res.data);
+					
+					this.fileList[this.btnIndex]=res.data;
+					console.log(this.fileList,this.btnIndex,"this.fileList");
 					if (this.queryParams.teachingForm == '0') {
 						if (this.fileList.length > 0) {
 							this.everyForms.forEach((pp, index) => {
@@ -327,10 +330,10 @@
 				if (type) {
 					this.planGroup[iindex].everyForms.push(data)
 				} else {
-
+					
 					this.everyForms.push(data)
+					
 				}
-
 			},
 			changeNature(e) {
 				this.showStage = e.some(item => item == '0')

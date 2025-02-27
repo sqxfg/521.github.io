@@ -266,7 +266,7 @@
 
 			handleUploadSuccess(res, file) {
 				if (res.code === 200) {
-					this.fileList.splice(this.btnIndex, 0, res.data);
+					this.fileList[this.btnIndex]=res.data;
 					if (this.queryParams.teachingForm == '0') {
 						if (this.fileList.length > 0) {
 							this.everyForms.forEach((pp, index) => {
@@ -455,10 +455,14 @@
 						}
 						if (this.queryParams.orgNature) {
 							this.queryParams.orgNature = this.queryParams.orgNature.split(",")
+								this.showStage=this.queryParams.orgNature.some(res=>res=='0')
+								this.queryParams.educationStage = this.queryParams.educationStage.split(",")
 						}
-						if (this.queryParams.educationStage) {
-							this.queryParams.educationStage = [this.queryParams.educationStage]
+						if (this.queryParams.labelId) {
+							this.queryParams.labelId = this.queryParams.labelId.split(
+								",")
 						}
+					
 						if (this.queryParams.teachingForm == '0') {
 							// everyForms
 							this.everyForms = []

@@ -325,7 +325,7 @@
 
 			handleUploadSuccess(res, file) {
 				if (res.code === 200) {
-					this.fileList.splice(this.btnIndex, 0, res.data);
+					this.fileList[this.btnIndex]=res.data;
 					if (this.queryParams.teachingForm == '0') {
 						if (this.fileList.length > 0) {
 							this.everyForms.forEach((pp, index) => {
