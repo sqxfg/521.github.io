@@ -13,7 +13,7 @@
 
 					<el-form-item prop="description" label="课程简介 : ">
 						<el-input v-model="queryParams.description" class="el-drawer-input-width _textarea"
-							placeholder="请输入课程简介" maxlength="20000" type="textarea" />
+							placeholder="请输入课程简介" maxlength="2000" type="textarea" />
 					</el-form-item>
 					<el-form-item label="主讲师 :" prop="author">
 						<el-input v-model="queryParams.author" class="el-drawer-input-width _textarea"

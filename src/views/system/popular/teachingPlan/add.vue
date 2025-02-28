@@ -11,7 +11,7 @@
 
 				<el-form-item prop="description" label="教案描述 : ">
 					<el-input v-model="queryParams.description" class="el-drawer-input-width _textarea"
-						placeholder="请输入教案描述" maxlength="20000" type="textarea" />
+						placeholder="请输入教案描述" maxlength="2000" type="textarea" />
 				</el-form-item>
 				<el-form-item prop="orgNature" label="单位性质 : ">
 					<el-select v-model="queryParams.orgNature" @change="changeNature" multiple
