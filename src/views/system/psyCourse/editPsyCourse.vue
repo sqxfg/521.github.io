@@ -121,7 +121,7 @@
 												:headers="headers" :limit="1" :on-success="handleUploadSuccess"
 												:on-exceed="on_exceed" :on-remove="handleRemove"
 												:file-list="pp.everyForms[index].fileData">
-												<el-button size="default" @click="clickBtn(index)">点击上传</el-button>
+												<el-button size="default" @click="clickBtn(index,iindex)">点击上传</el-button>
 											</el-upload>
 										</el-form-item>
 
@@ -231,6 +231,7 @@
 					}]
 				}],
 				btnIndex: "",
+				groupIndex:"",
 				rules: {
 					teachingPlanName: [{
 						required: true,
@@ -311,6 +312,7 @@
 			},
 			clickBtn(index) {
 				this.btnIndex = index
+				this.groupIndex=iindex
 			},
 			handleUploadImgSuccess(res, file) {
 				if (res.code === 200) {
@@ -328,8 +330,8 @@
 
 			handleUploadSuccess(res, file) {
 				if (res.code === 200) {
-					this.fileList[this.btnIndex]=res.data;
 					if (this.queryParams.teachingForm == '0') {
+						this.fileList[this.btnIndex] = res.data;
 						if (this.fileList.length > 0) {
 							this.everyForms.forEach((pp, index) => {
 								if (this.fileList[index]) {
@@ -344,6 +346,9 @@
 					} else {
 						let arr = []
 						this.planGroup.forEach((item, indexx) => {
+							if(indexx==this.groupIndex){
+								item.everyForms[this.btnIndex].fileUrl=res.data.url
+							}
 							item.everyForms.forEach((pp, index) => {
 								pp.groupNameId = indexx
 								pp.groupName = item.groupName
@@ -411,6 +416,7 @@
 					if (val) {
 
 						if (this.queryParams.teachingForm == '0') {
+
 							const everyFormsPromises = this.everyForms.map((item, index) => {
 								const formRef = this.$refs['everyForms' + index][0];
 								return new Promise((resolve) => {
@@ -424,12 +430,14 @@
 								setTimeout(res => {
 									const allValid = results.every((valid) => valid);
 									if (allValid) {
+										this.queryParams.teachingFiles = this.everyForms
 										this.submitFormData()
 										console.log('所有表单都验证通过，执行下一步操作');
 									}
 								})
 
 							})
+
 						} else {
 							const planGroupPromises = this.planGroup.map((_, index) => {
 
@@ -461,6 +469,26 @@
 											const allValid = results.every((valid) =>
 												valid);
 											if (allValid) {
+												let arr = []
+												this.planGroup.forEach((item, indexx) => {
+													item.everyForms.forEach((pp,
+														index) => {
+														pp.groupNameId =
+															indexx
+														pp.groupName = item
+															.groupName
+														pp.everyFormsId =
+															index
+														arr.push(pp)
+													})
+												})
+												arr.forEach((item, index) => {
+													if (this.fileList[index]) {
+														item.fileUrl = this
+															.fileList[index].url
+													}
+												})
+												this.queryParams.teachingFiles = arr
 												this.submitFormData()
 												console.log('所有表单都验证通过，执行下一步操作');
 											}
@@ -479,7 +507,7 @@
 				})
 			},
 			submitFormData() {
-				if(this.queryParams.educationStage){
+				if (this.queryParams.educationStage) {
 					this.queryParams.educationStage = this.queryParams
 						.educationStage.join(",")
 				}
@@ -509,7 +537,7 @@
 					this.natureList = res.data
 					let data = {
 						orgId: getStorage("orgId"),
-						labelType:"1"
+						labelType: "1"
 					};
 					getLabelListAll(data).then((res) => {
 						this.labelList = res.rows;
@@ -529,34 +557,35 @@
 								this.queryParams.coverSrcList.push(imgData)
 							})
 							if (this.queryParams.orgNature) {
-								this.queryParams.orgNature = this.queryParams.orgNature.split(",")
-									this.showStage=this.queryParams.orgNature.some(res=>res=='0')
-									this.queryParams.educationStage = this.queryParams.educationStage.split(",")
+								this.queryParams.orgNature = this.queryParams.orgNature
+									.split(",")
+								this.showStage = this.queryParams.orgNature.some(res =>
+									res == '0')
+								this.queryParams.educationStage = this.queryParams
+									.educationStage.split(",")
 							}
 							if (this.queryParams.labelId) {
 								this.queryParams.labelId = this.queryParams.labelId.split(
 									",")
 							}
 
-							
+
 							if (this.queryParams.teachingForm == '0') {
 								// everyForms
 								this.everyForms = []
 								let fileList = []
-								data.groupNames.forEach(item => {
-									item.teachingFiles.forEach(pp => {
-										let data = [{
-											name: pp.fileUrlName,
-											url: pp.fileUrl,
-										}]
-										pp.fileData = data
-										let obj = {
-											name: pp.fileUrlName,
-											url: pp.fileUrl,
-										}
-										fileList.push(obj)
-										this.everyForms.push(pp)
-									})
+								data.teachingFiles.forEach(pp => {
+									let data = [{
+										name: pp.fileUrlName,
+										url: pp.fileUrl,
+									}]
+									pp.fileData = data
+									let obj = {
+										name: pp.fileUrlName,
+										url: pp.fileUrl,
+									}
+									fileList.push(obj)
+									this.everyForms.push(pp)
 								})
 								this.fileList = fileList
 								console.log(this.fileList, "this.fileList");
@@ -591,10 +620,11 @@
 	};
 </script>
 <style scoped>
-.formViewStyle {
+	.formViewStyle {
 		height: 80vh;
 		overflow-y: auto;
 	}
+
 	.avatar {
 		width: 120px;
 		height: 120px;

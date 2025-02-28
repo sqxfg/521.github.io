@@ -49,7 +49,8 @@
 							<el-form-item prop="fileUrl" label="内容 :" required>
 								<el-upload :action="uploadUrl" :accept="accept" class="avatar-uploader"
 									:headers="headers" :limit="1" :on-success="handleUploadSuccess"
-									:on-exceed="on_exceed" :on-remove="handleRemove" :file-list="everyForms[index].fileData">
+									:on-exceed="on_exceed" :on-remove="handleRemove"
+									:file-list="everyForms[index].fileData">
 									<el-button size="default" @click="clickBtn(index)">点击上传</el-button>
 								</el-upload>
 							</el-form-item>
@@ -90,8 +91,9 @@
 									<el-form-item prop="fileUrl" label="内容 :" required>
 										<el-upload :action="uploadUrl" :accept="accept" class="avatar-uploader"
 											:headers="headers" :limit="1" :on-success="handleUploadSuccess"
-											:on-exceed="on_exceed" :on-remove="handleRemove" :file-list="pp.everyForms[index].fileData">
-											<el-button size="default" @click="clickBtn(index)">点击上传</el-button>
+											:on-exceed="on_exceed" :on-remove="handleRemove"
+											:file-list="pp.everyForms[index].fileData">
+											<el-button size="default" @click="clickBtn(index,iindex)">点击上传</el-button>
 										</el-upload>
 									</el-form-item>
 									<div class="_text_btns">
@@ -179,6 +181,7 @@
 					groupNameId: ""
 				}],
 				fileList: [],
+				groupIndex: "",
 				planGroup: [{
 					groupName: "",
 					everyForms: [{
@@ -189,6 +192,7 @@
 					}]
 				}],
 				btnIndex: "",
+				planGroupArr: "",
 				rules: {
 					teachingPlanName: [{
 						required: true,
@@ -223,7 +227,7 @@
 						message: '请上传内容',
 						trigger: "change",
 					}, ],
-				
+
 				}
 			};
 		},
@@ -248,6 +252,7 @@
 			},
 			clickBtn(index) {
 				this.btnIndex = index
+				this.groupIndex = iindex
 			},
 			handleRemove(file, fileList) {
 				this.fileList.forEach((item, index) => {
@@ -266,8 +271,8 @@
 
 			handleUploadSuccess(res, file) {
 				if (res.code === 200) {
-					this.fileList[this.btnIndex]=res.data;
 					if (this.queryParams.teachingForm == '0') {
+						this.fileList[this.btnIndex] = res.data;
 						if (this.fileList.length > 0) {
 							this.everyForms.forEach((pp, index) => {
 								if (this.fileList[index]) {
@@ -275,13 +280,16 @@
 									let refs = 'everyForms' + index
 									this.$refs[refs][0].clearValidate('fileUrl');
 								}
-					
+
 							})
 							this.queryParams.teachingFiles = this.everyForms
 						}
 					} else {
 						let arr = []
 						this.planGroup.forEach((item, indexx) => {
+							if (indexx == this.groupIndex) {
+								item.everyForms[this.btnIndex].fileUrl = res.data.url
+							}
 							item.everyForms.forEach((pp, index) => {
 								pp.groupNameId = indexx
 								pp.groupName = item.groupName
@@ -299,7 +307,6 @@
 							}
 						})
 						this.queryParams.teachingFiles = arr
-					
 					}
 				}
 			},
@@ -351,30 +358,31 @@
 			submitForm(queryForm) {
 				this.$refs[queryForm].validate((val) => {
 					if (val) {
-						
+
 						if (this.queryParams.teachingForm == '0') {
 							const everyFormsPromises = this.everyForms.map((item, index) => {
-								const formRef = this.$refs['everyForms' +  index][0];
+								const formRef = this.$refs['everyForms' + index][0];
 								return new Promise((resolve) => {
 									formRef.validate((valid) => {
 										resolve(valid);
 									});
 								});
-							
+
 							});
 							Promise.all(everyFormsPromises).then((results) => {
 								setTimeout(res => {
 									const allValid = results.every((valid) => valid);
 									if (allValid) {
+										this.queryParams.teachingFiles = this.everyForms
+
 										this.submitFormData()
-										console.log('所有表单都验证通过，执行下一步操作');
 									}
 								})
-							
+
 							})
 						} else {
 							const planGroupPromises = this.planGroup.map((_, index) => {
-			
+
 								const formRef = this.$refs['planGroup' + index][0];
 								return new Promise((resolve) => {
 									formRef.validate((valid) => {
@@ -386,7 +394,7 @@
 								const allValid = results.every((valid) => valid);
 								if (allValid) {
 									const everyFormsPromises = this.planGroup.flatMap((item, index) => {
-			
+
 										return item.everyForms.map((itemm, indexx) => {
 											const formRef = this.$refs['everyForms' +
 												index + indexx][0];
@@ -396,36 +404,62 @@
 												});
 											});
 										})
-			
+
 									});
 									Promise.all(everyFormsPromises).then((results) => {
 										setTimeout(res => {
 											const allValid = results.every((valid) =>
 												valid);
 											if (allValid) {
+												let arr = []
+												this.planGroup.forEach((item, indexx) => {
+													item.everyForms.forEach((pp,
+														index) => {
+														pp.groupNameId =
+															indexx
+														pp.groupName = item
+															.groupName
+														pp.everyFormsId =
+															index
+														arr.push(pp)
+													})
+												})
+												arr.forEach((item, index) => {
+													if (this.fileList[index]) {
+														item.fileUrl = this
+															.fileList[index].url
+													}
+												})
+												this.queryParams.teachingFiles = arr
+												console.log(this.queryParams.teachingFiles,
+													"this.queryParams.teachingFiles");
+
 												this.submitFormData()
 												console.log('所有表单都验证通过，执行下一步操作');
 											}
 										})
-			
+
 									})
 								} else {
 									console.log('存在表单验证失败');
 								}
 							});
-			
-			
-			
+
+
+
 						}
 					}
 				})
 			},
 			submitFormData() {
-				this.queryParams.educationStage = this.queryParams
-					.educationStage.join(",")
+				if (this.queryParams.educationStage) {
+					this.queryParams.educationStage = this.queryParams
+						.educationStage.join(",")
+				}
 				if (this.queryParams.orgNature) {
 					this.queryParams.orgNature = this.queryParams.orgNature
 						.join(",")
+
 				}
 				updateTeachingPlan(this.queryParams).then((res) => {
 					if (res.code == "200") {
@@ -437,7 +471,7 @@
 					}
 				});
 			},
-			
+
 		},
 
 		mounted() {
@@ -455,32 +489,31 @@
 						}
 						if (this.queryParams.orgNature) {
 							this.queryParams.orgNature = this.queryParams.orgNature.split(",")
-								this.showStage=this.queryParams.orgNature.some(res=>res=='0')
-								this.queryParams.educationStage = this.queryParams.educationStage.split(",")
+							this.showStage = this.queryParams.orgNature.some(res => res == '0')
+							this.queryParams.educationStage = this.queryParams.educationStage
+								.split(",")
 						}
 						if (this.queryParams.labelId) {
 							this.queryParams.labelId = this.queryParams.labelId.split(
 								",")
 						}
-					
+
 						if (this.queryParams.teachingForm == '0') {
 							// everyForms
 							this.everyForms = []
 							let fileList = []
-							data.groupNames.forEach(item => {
-								item.teachingFiles.forEach(pp => {
-									let data = [{
-										name: pp.fileUrlName,
-										url: pp.fileUrl,
-									}]
-									pp.fileData = data
-									let obj = {
-										name: pp.fileUrlName,
-										url: pp.fileUrl,
-									}
-									fileList.push(obj)
-									this.everyForms.push(pp)
-								})
+							data.teachingFiles.forEach(pp => {
+								let data = [{
+									name: pp.fileUrlName,
+									url: pp.fileUrl,
+								}]
+								pp.fileData = data
+								let obj = {
+									name: pp.fileUrlName,
+									url: pp.fileUrl,
+								}
+								fileList.push(obj)
+								this.everyForms.push(pp)
 							})
 							this.fileList = fileList
 						} else {
@@ -565,6 +598,6 @@
 	._text_btns {
 		display: flex;
 		justify-content: end;
-		margin-top:20px ;
+		margin-top: 20px;
 	}
 </style>

@@ -118,7 +118,7 @@
 											<el-upload :action="uploadUrl" :accept="accept" class="avatar-uploader"
 												:headers="headers" :limit="1" :on-success="handleUploadSuccess"
 												:on-exceed="on_exceed" :on-remove="handleRemove">
-												<el-button size="default" @click="clickBtn(index)">点击上传</el-button>
+												<el-button size="default" @click="clickBtn(index,iindex)">点击上传</el-button>
 											</el-upload>
 										</el-form-item>
 
@@ -227,6 +227,7 @@
 					}]
 				}],
 				btnIndex: "",
+				groupIndex:"",
 				rules: {
 					teachingPlanName: [{
 						required: true,
@@ -307,6 +308,7 @@
 			},
 			clickBtn(index) {
 				this.btnIndex = index
+				this.groupIndex=iindex
 			},
 			handleUploadImgSuccess(res, file) {
 
@@ -325,8 +327,9 @@
 
 			handleUploadSuccess(res, file) {
 				if (res.code === 200) {
-					this.fileList[this.btnIndex]=res.data;
+					
 					if (this.queryParams.teachingForm == '0') {
+						this.fileList[this.btnIndex] = res.data;
 						if (this.fileList.length > 0) {
 							this.everyForms.forEach((pp, index) => {
 								if (this.fileList[index]) {
@@ -341,6 +344,9 @@
 					} else {
 						let arr = []
 						this.planGroup.forEach((item, indexx) => {
+							if(indexx==this.groupIndex){
+								item.everyForms[this.btnIndex].fileUrl=res.data.url
+							}
 							item.everyForms.forEach((pp, index) => {
 								pp.groupNameId = indexx
 								pp.groupName = item.groupName
@@ -357,6 +363,7 @@
 								this.$refs[refs][0].clearValidate('fileUrl');
 							}
 						})
+						console.log(arr,this.btnIndex,this.fileList,"arr");
 						this.queryParams.teachingFiles = arr
 
 					}
@@ -440,11 +447,13 @@
 							Promise.all(planGroupPromises).then((results) => {
 								const allValid = results.every((valid) => valid);
 								if (allValid) {
+									
 									const everyFormsPromises = this.planGroup.flatMap((item, index) => {
 
 										return item.everyForms.map((itemm, indexx) => {
 											const formRef = this.$refs['everyForms' +
 												index + indexx][0];
+												console.log(formRef,"formRef");
 											return new Promise((resolve) => {
 												formRef.validate((valid) => {
 													resolve(valid);
@@ -458,7 +467,8 @@
 											const allValid = results.every((valid) =>
 												valid);
 											if (allValid) {
-												this.submitFormData()
+												// 	this.submitFormData()
+											
 												console.log('所有表单都验证通过，执行下一步操作');
 											}
 										})
