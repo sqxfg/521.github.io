@@ -310,7 +310,7 @@
 				}
 				this.planGroup.push(data)
 			},
-			clickBtn(index) {
+			clickBtn(index,iindex) {
 				this.btnIndex = index
 				this.groupIndex=iindex
 			},

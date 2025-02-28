@@ -306,7 +306,7 @@
 				}
 				this.planGroup.push(data)
 			},
-			clickBtn(index) {
+			clickBtn(index,iindex) {
 				this.btnIndex = index
 				this.groupIndex=iindex
 			},
@@ -467,7 +467,7 @@
 											const allValid = results.every((valid) =>
 												valid);
 											if (allValid) {
-												// 	this.submitFormData()
+													this.submitFormData()
 											
 												console.log('所有表单都验证通过，执行下一步操作');
 											}
