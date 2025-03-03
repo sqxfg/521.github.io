@@ -158,7 +158,7 @@
 	export default {
 		data() {
 			return {
-				accept: ".pdf,.ppt,.docx,.doc,.xlsx,.MP4,.MP3,.jpg,.jpge,.png",
+				accept: ".pdf,.ppt,.pptx,.docx,.doc,.xlsx,.MP4,.MP3,.jpg,.jpge,.png",
 				queryParams: {
 					teachingPlanName: "",
 					description: "",
