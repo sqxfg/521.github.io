@@ -20,9 +20,9 @@ COPY ./dtgrowUp /home/daotu/projects/dtgrowUp
 COPY ./gzhuser /home/daotu/projects/gzhuser
 
 #道图小程序认证txt
-#COPY ./BN9iQqSGGL.txt /home/daotu/projects/daotu-ui
+COPY ./BN9iQqSGGL.txt /home/daotu/projects/daotu-ui
 #心悦灵小程序认证txt
-#COPY ./80k6HK40P6.txt /home/daotu/projects/daotu-ui
+COPY ./80k6HK40P6.txt /home/daotu/projects/daotu-ui
 # 指定路径
 WORKDIR /home/daotu/projects/daotu-ui/
 # 复制nginx.conf文件到路径
