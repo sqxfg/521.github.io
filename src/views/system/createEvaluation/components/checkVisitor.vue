@@ -1,16 +1,15 @@
 <template>
 	<el-dialog v-model="isShow" title="人员选择" width="50%" @closed="beforeClose" @open="beforeOpen">
-		
+
 		<div class="orgVisitor">
 			<div class="left">
-				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	" >
-					<el-tab-pane label="按组织选择" name="left" v-if="taskType=='1'"  v-loading="loadding">
+				<el-tabs v-model="activeName" stretch type="card" @tab-click="tab_click	">
+					<el-tab-pane label="按组织选择" name="left" v-if="taskType=='1'" v-loading="loadding">
 						<el-input v-model="queryParams.strName" placeholder="请输入组织名称" @input="searchVal('0')" clearable
 							style="width: 100%;" />
 						<div class="_personListLeft">
 							<el-tree :data="orgList" show-checkbox node-key="strId" :props="defaultProps"
-								:default-checked-keys="keysArr" @check-change="checkBoxClick" @check="checkBox"
-								ref="tree" />
+								:default-checked-keys="keysArr" ref="tree" />
 						</div>
 					</el-tab-pane>
 					<el-tab-pane label="按人员选择" name="right" v-loading="loadding">
@@ -20,7 +19,8 @@
 							<el-radio-group v-model="queryParams.resource" class="_checkBox" style="align-items: normal"
 								@input="changeInputGroup">
 								<el-radio :label="item.visitorId+'-'+item.visitorName"
-									v-for="(item,index) of tableData">{{item.visitorName}} （{{item.nickName}}）</el-radio>
+									v-for="(item,index) of tableData">{{item.visitorName}}
+									（{{item.nickName}}）</el-radio>
 							</el-radio-group>
 						</div>
 						<div class="_personList" v-else>
@@ -37,7 +37,7 @@
 		</div>
 		<template #footer>
 			<span class="dialog-footer">
-				<el-button  @click="cancel()" >取消</el-button>
+				<el-button @click="cancel()">取消</el-button>
 				<el-button type="primary" @click="submit" class="">确定</el-button>
 			</span>
 		</template>
@@ -78,7 +78,7 @@
 					visitorName: ""
 				},
 				tableData: [],
-				loadding:true
+				loadding: true
 			}
 		},
 		props: ["checkVisitor", "taskType"],
@@ -93,17 +93,16 @@
 				this.checkboxListPerson = personLable
 			},
 			tab_click(e) {
-				
+
 				this.checkboxListOrg = []
 				this.checkboxListPerson = []
 				if (this.taskType == '1') {
 					this.$refs.tree.setCheckedNodes([])
 				}
 				this.checkList = []
-				if(e=='0'){
+				if (e == '0') {
 					this.getOrgList()
-				}else
-				{
+				} else {
 					this.getList()
 				}
 			},
@@ -114,51 +113,11 @@
 					this.activeName = "right"
 					this.getList()
 				}
-				
+
 				this.getOrgList()
 			},
 
-			checkBox(e, info) {
-				if (e.remark == '1') {
-					if (!this.checkboxListPerson.find(item => item.strId === e.strId)) {
-						this.checkboxListPerson.push(e)
-					}
-				} else { //组织
-					if (!this.checkboxListOrg.find(item => item.strId === e.strId)) {
-						this.checkboxListOrg.push(e)
-					}
-				}
-				if (this.keysArr.indexOf(e.strId) == -1) {
-					this.keysArr.push(e.strId)
-				}
-			},
-			checkBoxClick(e, isCheck) {
-				if (!isCheck) {
-					this.keysArr.forEach((ITEM, INDEX) => {
-						if (ITEM == e.strId) {
-							this.keysArr.splice(INDEX, 1)
-						}
-					})
-					if (e.remark == '1') {
-						this.checkboxListPerson.forEach((item, index) => {
-							if (item.strId == e.strId) {
-								this.checkboxListPerson.splice(index, 1)
-							}
-						})
-					} else { //组织
-						setTimeout(res => {
-							this.checkboxListOrg.forEach((item, index) => {
-								if (item.strId == e.strId) {
-									this.checkboxListOrg.splice(index, 1)
 
-								}
-							})
-						}, 200)
-					}
-
-				}
-
-			},
 			searchVal(type) {
 				if (type == 0) {
 					this.getOrgList()
@@ -166,25 +125,7 @@
 					this.getList()
 				}
 			},
-			delectPerson(id, type) {
-				this.checkboxListOrg.forEach((item, index) => {
-					if (item.strId == id) {
-						this.checkboxListOrg.splice(index, 1)
-					}
-				})
-				this.checkboxListPerson.forEach((item, index) => {
-					if (item.strId == id) {
-						this.checkboxListPerson.splice(index, 1)
-					}
-				})
-				this.keysArr.forEach((item, index) => {
-					if (item == id) {
-						this.keysArr.splice(index, 1)
-					}
-				})
-				this.$refs.tree.setCheckedKeys(this.keysArr)
 
-			},
 			changeGroup(e) {
 				let personLable = []
 				e.forEach(item => {
@@ -221,41 +162,36 @@
 			},
 			// *****************
 			submit() {
-
-				let PersonArr = []
-				let OrgArr = []
-				let arr = []
-				this.checkboxListOrg.forEach(item => {
-					arr.push(item.strName)
-					OrgArr.push(item.strId)
-				})
-				this.checkboxListPerson.forEach(item => {
-					if (this.activeName == 'left') {
-						arr.push(item.strName)
-						PersonArr.push(item.strId)
+				let personArr = []
+				let orgArr = []
+				let strArr = []
+				let arr = this.$refs.tree.getCheckedNodes()
+				arr.forEach(item => {
+					if (item.remark == '1') {
+						personArr.push(item.strId)
 					} else {
-						arr.push(item.label)
-						PersonArr.push(item.id)
+						orgArr.push(item.strId)
 					}
-
+					strArr.push(item.strName)
 				})
+				console.log(arr,"arr");
 				// 父组件显示文本
-				this.$parent.checkboxListPersonStr = arr
+				this.$parent.checkboxListPersonStr = strArr
 				// 选中人和组织的id集合
-				this.$parent.formVal.visitorIds = PersonArr
-				this.$parent.formVal.strIds = OrgArr
+				this.$parent.formVal.visitorIds = personArr
+				this.$parent.formVal.strIds = orgArr
 				this.$parent.checkVisitor = false
 			},
 
 			getList() {
-				this.loadding=true
+				this.loadding = true
 				this.queryParams.orgId = getStorage("orgId");
 				this.queryParams.status = "0";
 				getOrgVisitorSimple(this.queryParams).then(res => {
 					this.tableData = res.rows
-					setTimeout(res=>{
-						this.loadding=false
-					},500)
+					setTimeout(res => {
+						this.loadding = false
+					}, 500)
 				})
 			},
 
@@ -270,12 +206,12 @@
 					"userId": userId,
 					"strName": this.queryParams.strName
 				}
-				this.loadding=true
+				this.loadding = true
 				getStructureVisitorList(data).then(res => {
 					this.orgList = res.data
-					setTimeout(res=>{
-						this.loadding=false
-					},500)
+					setTimeout(res => {
+						this.loadding = false
+					}, 500)
 				})
 			},
 			// ***************
