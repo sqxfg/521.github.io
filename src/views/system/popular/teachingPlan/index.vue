@@ -44,7 +44,7 @@
 		<el-table v-loading="loading" :data="teachingPlanList" >
 			<el-table-column type="selection" width="55" align="center" />
 			<el-table-column label="教案名称" align="center" prop="teachingPlanName" />
-			<el-table-column label="教案描述" align="center" prop="description" />
+			<el-table-column label="教案描述" align="center" prop="description" width="300" show-overflow-tooltip/>
 			<el-table-column label="教育阶段" align="center" prop="educationStageName" />
 
 			<el-table-column label="添加单位" align="center" prop="orgName" />
@@ -64,12 +64,11 @@
 						<el-button link type="primary" v-if="scope.row.addType=='原创'"  size="small" @click="handleUpdate(scope.row)"
 							v-hasPermi="['system:popular:teachingPlan:edit']">编辑</el-button>
 						<el-button link type="primary" v-if="scope.row.addType=='原创'" size="small" @click="handleDelete(scope.row)"
-							v-hasPermi="['system:popular:teachingPlan:remove']">删除</el-button>
+							v-hasPermi="['popular:teachingPlan:remove']">删除</el-button>
 				</template>
 			</el-table-column>
 		</el-table>
-
-		<pagination v-show="total>0" :total="total" :page.sync="queryParams.pageNum" :limit.sync="queryParams.pageSize"
+		<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 			@pagination="getList" />
 
 	</div>
