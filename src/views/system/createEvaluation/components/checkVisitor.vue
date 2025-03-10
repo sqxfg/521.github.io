@@ -165,16 +165,32 @@
 				let personArr = []
 				let orgArr = []
 				let strArr = []
-				let arr = this.$refs.tree.getCheckedNodes()
-				arr.forEach(item => {
-					if (item.remark == '1') {
-						personArr.push(item.strId)
-					} else {
-						orgArr.push(item.strId)
+				let arr = []
+				if(this.taskType=='0'){
+					this.checkboxListPerson.forEach(item=>{
+						personArr.push(item.id)
+						strArr.push(item.label)
+					})
+				}else{
+					
+					if(this.activeName == "right"){
+						this.checkboxListPerson.forEach(item=>{
+							personArr.push(item.id)
+							strArr.push(item.label)
+						})
+					}else{
+						arr=this.$refs.tree.getCheckedNodes()
+						arr.forEach(item => {
+							if (item.remark == '1') {
+								personArr.push(item.strId)
+							} else {
+								orgArr.push(item.strId)
+							}
+							strArr.push(item.strName)
+						})
 					}
-					strArr.push(item.strName)
-				})
-				console.log(arr,"arr");
+				}
+				
 				// 父组件显示文本
 				this.$parent.checkboxListPersonStr = strArr
 				// 选中人和组织的id集合
