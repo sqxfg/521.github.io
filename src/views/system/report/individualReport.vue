@@ -186,11 +186,20 @@
 				</div>
 			</div>
 			<div class="_btns">
-				<el-button class="_btn"  type="primary" @click="goExports()">导出报告</el-button>
-			</div> 
+				<el-button class="_btn" type="primary" @click="goExports()">导出报告</el-button>
+			</div>
 			<el-dialog v-model="showDialog" title="导出" width="500" @closed="dialogClosed()">
-				<span>请选择报告类型</span>
+				
+				<span>请选择要导出的报告</span>
 				<div>
+					<el-radio-group v-model="exportScaleId">
+						<el-radio :label="pp.scaleId" v-for="pp of scaleData">{{pp.scaleName}}</el-radio>
+					</el-radio-group>
+				</div>
+				<span>请选择报告类型</span>
+				
+				<div>
+					
 					<el-radio-group v-model="exportType">
 						<el-radio label="0">普通版</el-radio>
 						<el-radio label="1">简易版</el-radio>
@@ -248,6 +257,7 @@
 				formVal: "",
 				recommendList: [],
 				RecommendList: [],
+				exportScaleId: ""
 			};
 		},
 		methods: {
@@ -295,22 +305,29 @@
 				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
 				str += d.getDate() + " ";
 				if (this.taskId != null) {
-					// exportType 0 全部 1简易
-					let data = {
-						taskId: this.taskId,
-						visitorId: this.$route.query.visitorId,
-						scaleId: this.$route.query.scaleId,
-						tenantName: getTenantName(),
-						exportType: this.exportType,
-					};
-					this.download(
-						"testtask/taskReport/exportSingle", {
-							...data,
-						},
-						`${this.templates.visitorName}个体报告${str}.docx`
-					).then((res) => {
-						this.dialogClosed();
-					});
+					if (this.exportScaleId) {
+						// exportType 0 全部 1简易
+						let data = {
+							taskId: this.taskId,
+							visitorId: this.$route.query.visitorId,
+							scaleId: this.exportScaleId,
+							tenantName: getTenantName(),
+							exportType: this.exportType,
+						};
+						this.download(
+							"testtask/taskReport/exportSingle", {
+								...data,
+							},
+							`${this.templates.visitorName}个体报告${str}.docx`
+						).then((res) => {
+							this.dialogClosed();
+						});
+					}else{
+						this.$message({
+							message: "请选择要导出的量表",
+							type: "error",
+						});
+					}
 				} else {
 					// exportType 0 全部 1简易
 					let data = {

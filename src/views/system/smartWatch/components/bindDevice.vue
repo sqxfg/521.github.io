@@ -75,8 +75,21 @@
           />
         </el-table>
         <div v-if="tableData.length == 0" class="nodataStyle">
-          <img src="../../../../assets/images/result-icon.png" alt="" />
-          <div style="margin-top: 20px">已成功导入{{ Num }}条数据</div>
+          <!-- <img src="../../../../assets/images/result-icon.png" alt="" />
+          <div style="margin-top: 20px">已成功导入{{ Num }}条数据</div> -->
+          <img
+            v-if="correct == 1"
+            src="../../../../assets/images/result-icon.png"
+            alt=""
+          />
+          <img
+            v-if="correct == 2"
+            src="../../../../assets/images/error-icon.png"
+            alt=""
+          />
+          <div style="margin-top: 20px">
+            {{ msg }}
+          </div>
         </div>
         <!-- 到了第三步存取错误数据 存取步骤 active的值 如果点了第三步的按钮 那么删除 -->
       </div>
@@ -106,6 +119,7 @@
           :on-change="handleChange"
           :auto-upload="false"
           :limit="1"
+          accept=".xlsx"
         >
           <el-button
             style="margin-top: 30px"
@@ -211,8 +225,8 @@ export default {
     this.processNum = new Date().getTime();
     this.uploadData.url =
       import.meta.env.VITE_APP_BASE_API +
-      "hardware/hardwareSmartWatch/importData";
-    this.getErrorData();
+      "/hardware/hardwareSmartWatch/importData";
+    // this.getErrorData()
     this.specification = getStorage("specification");
     //性别
     getData("sys_user_sex").then((res) => {
@@ -226,10 +240,20 @@ export default {
     getData("sys_health").then((res) => {
       this.healthList = res.data;
     });
-
-    // if (getStorage("visMsg")) {
-    //   this.msg = getStorage("visMsg");
-    // }
+    if (getStorage("visValue")) {
+      this.active = 3;
+      this.Num = getStorage("Num");
+      this.successNum = getStorage("successNum");
+      this.errorNum = getStorage("errorNum");
+      this.total = getStorage("total");
+      this.correct = getStorage("correct");
+      if (getStorage("visMsg")) {
+        this.msg = getStorage("visMsg");
+      }
+      if (getStorage("tableData")) {
+        this.tableData = JSON.parse(getStorage("tableData"));
+      }
+    }
   },
   methods: {
     handleChange(file, fileList) {
@@ -281,7 +305,14 @@ export default {
       console.log(response, "response");
       if (response.code == 200) {
         this.Num = response.data;
+        this.correct = "1";
+        setStorage("Num", this.Num);
+      } else {
+        this.correct = "2";
       }
+      this.msg = response.msg;
+      setStorage("visMsg", this.msg);
+      setStorage("correct", this.correct);
       //   this.$message({
       //     message: response.msg,
       //     type: "success",
@@ -293,10 +324,14 @@ export default {
         this.successNum = response.data.successNum;
         this.total = response.data.total;
         this.errorNum = this.total - this.successNum;
+        setStorage("successNum", this.successNum);
+        setStorage("errorNum", this.errorNum);
+        setStorage("total", this.total);
         if (data) {
           data.forEach((item) => {
             this.tableData.push(item);
           });
+          setStorage("tableData", JSON.stringify(this.tableData));
           setTimeout((res) => {
             // this.active = 3;
             //   setStorage("visImportData", JSON.stringify(this.tableData));
@@ -306,29 +341,10 @@ export default {
           setTimeout((res) => {
             this.active = 3;
             //   setStorage("visActive", 3);
-            this.getErrorData();
+            // this.getErrorData();
           }, 5000);
         }
       }
-    },
-    getErrorData() {
-      getImportErrorData().then((res) => {
-        res.data.forEach((item) => {
-          let arry = [];
-
-          if (item.errorCauseList.length > 0) {
-            item.errorCauseList.forEach((item) => {
-              arry.push(item.errorCause);
-            });
-          }
-          item.errorCause = arry.join("");
-        });
-        this.tableData = res.data;
-        if (this.tableData.length > 0) {
-          this.active = 3;
-        }
-        // setStorage("visImportData", JSON.stringify(this.tableData));
-      });
     },
     next() {
       this.active = 2;
@@ -345,9 +361,15 @@ export default {
     },
 
     delTissueError(type) {
-      removeStorage("visImportData");
-      removeStorage("visMsg");
       removeStorage("visActive");
+      removeStorage("visValue");
+      removeStorage("successNum");
+      removeStorage("errorNum");
+      removeStorage("total");
+      removeStorage("tableData");
+      removeStorage("Num");
+      removeStorage("visMsg");
+      removeStorage("correct");
       deleteImportErrorData().then((res) => {
         if (type == "1") {
           this.$router.go(-1);
@@ -359,10 +381,9 @@ export default {
     },
     backTop(index) {
       if (index != "1") {
-        removeStorage("visImportData");
-        removeStorage("visMsg");
         removeStorage("visActive");
       }
+      setStorage("visValue", 1);
       // 删除存储数据和active
       this.$router.go(-1);
     },

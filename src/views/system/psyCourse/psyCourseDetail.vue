@@ -34,16 +34,16 @@
 				</el-collapse-item>
 			</el-collapse>
 			<div v-for="(pp,index) of subject" v-else>
-				<div v-for="(ii,indexx) of pp.teachingFiles" class="everyCourse noGroupName">
+				<div  class="everyCourse noGroupName">
 					<div class="courseName">
-						{{ii.fileName}}
+						{{pp.fileName}}
 					</div>
 					<div>
 						{{detail.createBy}}
 					</div>
-					<video width="300" :ref="'myvideo'+indexx" style="display: none;" :src="ii.fileUrl"
+					<video width="300" :ref="'myvideo'+indexx" style="display: none;" :src="pp.fileUrl"
 						controls></video>
-					<el-button size="small" type="primary" link @click="lookCourse(ii,indexx)">
+					<el-button size="small" type="primary" link @click="lookCourse(pp,indexx)">
 						查看教案
 					</el-button>
 				</div>
@@ -152,7 +152,11 @@
 				this.tableData = arr
 
 
-				this.subject = detail.groupNames
+				if(detail.teachingForm=='1'){
+					this.subject = detail.groupNames
+				}else{
+					this.subject = detail.teachingFiles
+				}
 				getData("org_stage").then(res => {
 					this.stageList = res.data
 					getData("org_nature").then(res => {

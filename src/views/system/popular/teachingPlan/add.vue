@@ -11,7 +11,7 @@
 
 				<el-form-item prop="description" label="教案描述 : ">
 					<el-input v-model="queryParams.description" class="el-drawer-input-width _textarea"
-						placeholder="请输入教案描述" maxlength="20000" type="textarea" />
+						placeholder="请输入教案描述" maxlength="2000" type="textarea" />
 				</el-form-item>
 				<el-form-item prop="orgNature" label="单位性质 : ">
 					<el-select v-model="queryParams.orgNature" @change="changeNature" multiple
@@ -91,7 +91,7 @@
 										<el-upload :action="uploadUrl" :accept="accept" class="avatar-uploader"
 											:headers="headers" :limit="1" :on-success="handleUploadSuccess"
 											:on-exceed="on_exceed" :on-remove="handleRemove">
-											<el-button size="default" @click="clickBtn(index)">点击上传</el-button>
+											<el-button size="default" @click="clickBtn(index,iindex)">点击上传</el-button>
 										</el-upload>
 									</el-form-item>
 									<div class="_text_btns">
@@ -159,7 +159,7 @@
 	export default {
 		data() {
 			return {
-				accept: ".pdf,.ppt,.docx,.doc,.xlsx,.MP4,.MP3,.jpg,.jpge,.png,.ppt,.pptx",
+				accept: ".pdf,.ppt,.docx,.doc,.MP4,.MP3,.jpg,.jpge,.png,.ppt,.pptx",
 				queryParams: {
 					teachingPlanName: "",
 					description: "",
@@ -192,6 +192,7 @@
 					}]
 				}],
 				btnIndex: "",
+				groupIndex:"",
 				rules: {
 					teachingPlanName: [{
 						required: true,
@@ -248,9 +249,11 @@
 					}]
 				}
 				this.planGroup.push(data)
+				
 			},
-			clickBtn(index) {
+			clickBtn(index,iindex) {
 				this.btnIndex = index
+				this.groupIndex=iindex
 			},
 			handleRemove(file, fileList) {
 				this.fileList.forEach((item, index) => {
@@ -262,8 +265,8 @@
 
 			handleUploadSuccess(res, file) {
 				if (res.code === 200) {
-					this.fileList.splice(this.btnIndex, 0, res.data);
 					if (this.queryParams.teachingForm == '0') {
+						this.fileList[this.btnIndex] = res.data;
 						if (this.fileList.length > 0) {
 							this.everyForms.forEach((pp, index) => {
 								if (this.fileList[index]) {
@@ -278,6 +281,9 @@
 					} else {
 						let arr = []
 						this.planGroup.forEach((item, indexx) => {
+							if(indexx==this.groupIndex){
+								item.everyForms[this.btnIndex].fileUrl=res.data.url
+							}
 							item.everyForms.forEach((pp, index) => {
 								pp.groupNameId = indexx
 								pp.groupName = item.groupName
@@ -286,16 +292,12 @@
 							})
 						})
 						arr.forEach((item, index) => {
-							if (this.fileList[index]) {
-								item.fileUrl = this.fileList[index].url
-							}
 							if (item.fileUrl) {
 								let refs = 'everyForms' + item.groupNameId + item.everyFormsId
 								this.$refs[refs][0].clearValidate('fileUrl');
 							}
 						})
 						this.queryParams.teachingFiles = arr
-
 					}
 				}
 			},
@@ -327,10 +329,10 @@
 				if (type) {
 					this.planGroup[iindex].everyForms.push(data)
 				} else {
-
+					
 					this.everyForms.push(data)
+					
 				}
-
 			},
 			changeNature(e) {
 				this.showStage = e.some(item => item == '0')

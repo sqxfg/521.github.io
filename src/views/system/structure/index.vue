@@ -86,6 +86,9 @@
         style="width: 100%; margin-bottom: 20px"
         border
         stripe
+        ref="table"
+        :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+        :expand-row-keys="expandRowKeys"
       >
         <el-table-column
           prop="strName"
@@ -119,11 +122,11 @@
           v-if="this.orgNature === '0'"
           show-overflow-tooltip
         />
-        <el-table-column
+        <!-- <el-table-column
           prop="visitorNum"
           label="人员数量"
           show-overflow-tooltip
-        />
+        /> -->
         <el-table-column prop="headUser" label="负责人" show-overflow-tooltip>
           <template #default="scope">
             <div v-if="scope.row.headUser != null">
@@ -211,6 +214,7 @@ import importDialog from "@/components/importDialog.vue";
 export default {
   data() {
     return {
+      expandRowKeys: [],
       showSearch: true,
       dialogVisible: false,
       tableData: [],
@@ -267,6 +271,12 @@ export default {
     Dialog,
   },
   methods: {
+    getFirstNodeKeys(data) {
+      let keys = [];
+      keys.push(data[0].strId);
+      return keys;
+    },
+
     search() {
       this.getList();
     },
@@ -352,6 +362,7 @@ export default {
       }
       getStructure(this.queryParams).then((res) => {
         this.tableData = res.data;
+        this.expandRowKeys = this.getFirstNodeKeys(this.tableData);
         setTimeout(() => {
           this.loading = false;
         }, 800);
@@ -369,6 +380,7 @@ export default {
       });
     },
   },
+
   mounted() {
     this.visActive = getStorage("visActive") || "";
     this.getArchitecture();
