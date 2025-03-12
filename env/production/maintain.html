@@ -7,7 +7,10 @@
 			body {
 				font-family: Arial, sans-serif;
 				text-align: center;
-				padding: 50px;
+				margin: 0;
+				position: relative;
+				width: 100%;
+				height: 99vh;
 			}
 
 			h1 {
@@ -16,7 +19,6 @@
 			}
 
 			p {
-				font-size: 24px;
 				margin-bottom: 20px;
 			}
 
@@ -24,12 +26,22 @@
 				font-size: 48px;
 				margin-bottom: 20px;
 			}
+			.textView{
+				position: absolute;
+				bottom: -2%;
+				left: 50%;
+				transform: translate(-50%,-50%);
+				width: 100%;
+				color: #fff;
+			}
 		</style>
 	</head>
-	<body style="background-color: #ffffff;">
-		<img style="width: 300px;" src="https://dtxl.oss-cn-qingdao.aliyuncs.com/image/maintainIcon.png" alt="">
-		<h1>系统升级中...</h1>
+	<body >
+		<img style="width: 100%;height: 100%;" src="https://dtxl.oss-cn-qingdao.aliyuncs.com/image/maintainIcon.png" alt="">
 
-		<p> 感谢您一路的支持与信任！应广大用户朋友的反馈与建议，为更好的提升产品体验，研发中心于2025/03/10日22:00至2025/03/11日06：00期间，对心理生态云平台进行网络升级，升级期间服务暂停使用，给您带来不便敬请谅解。</p>
+		<div class="textView">
+			<p> 感谢您一路的支持与信任！应广大用户朋友的反馈与建议，为更好的提升产品体验，研发中心于2025/03/10日22:00至2025/03/11日06：00期间，</p>
+			<p>对心理生态云平台进行网络升级，升级期间服务暂停使用，给您带来不便敬请谅解。</p>
+		</div>
 	</body>
 </html>
