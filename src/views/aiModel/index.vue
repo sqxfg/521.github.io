@@ -66,7 +66,6 @@
         />
         <el-table-column prop="maxkbName" label="大模型" />
         <el-table-column prop="aiName" label="AI名称" />
-        <el-table-column prop="introduce" label="简介" />
 
 
 
@@ -76,7 +75,7 @@
               size="small"
               type="primary"
               link
-              @click="goDetail(scope.row)"
+              @click="addUser(scope.row,0)"
             >
               查看
             </el-button>
@@ -89,7 +88,7 @@
             >
               编辑
             </el-button>
-
+<!-- 
             <el-button
               size="small"
               type="primary"
@@ -99,7 +98,7 @@
               @click="delect(scope.row)"
             >
               删除
-            </el-button>
+            </el-button> -->
 
           </template>
         </el-table-column>

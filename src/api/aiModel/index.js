@@ -18,6 +18,15 @@ export function createApp(data) {
         data
 	})
 }
+//修改大模型
+
+export function updateApp(data) {
+	return request({
+		url: '/maxkb/ai/app/updateApp',
+		method: 'post',
+        data
+	})
+}
 
 //大模型分页
 export function getMaxKbAppBindPage(data) {
