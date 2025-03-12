@@ -28,7 +28,8 @@ COPY ./80k6HK40P6.txt /home/daotu/projects/daotu-ui
 WORKDIR /home/daotu/projects/daotu-ui/
 # 复制nginx.conf文件到路径
 COPY ./nginx.conf /etc/nginx/nginx.conf
-
+# 复制nginx_maintenance.conf维护文件到路径,维护的时候,将nginx_maintenance.conf改名为为上面的nginx.config
+COPY ./nginx_maintenance.conf /etc/nginx/nginx_maintenance.conf
 
 
 
