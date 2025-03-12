@@ -1,27 +1,37 @@
 # 基础镜像
 FROM registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/psyoa:nginx
+#ssl证书部署-命令在linux执行
 #kubectl -n default create secret tls tls-https  --key ./bbt525.cn.key  --cert ./bbt525.cn.pem
 
 # 创建目录
 RUN mkdir -p /home/daotu/projects/daotu-ui/dist
 RUN mkdir -p /home/daotu/projects/daotu-ui/user
-#复制打包完成的文件
+#复制打包完成的前端文件
 COPY ./dist /home/daotu/projects/daotu-ui/dist
 #复制PC端h5
 COPY ./pc-user /home/daotu/projects/daotu-ui/pc-user
-#复制服务站h5
+#复制道图服务站h5
 COPY ./dtuser /home/daotu/projects/dtuser
-#复制成长空间h5
+#复制心悦灵服务站h5
+COPY ./xyluser /home/daotu/projects/xyluser
+#复制道图成长空间h5
 COPY ./dtgrowUp /home/daotu/projects/dtgrowUp
-#复制公众号h5
+#复制道图公众号h5
 COPY ./gzhuser /home/daotu/projects/gzhuser
-#COPY ./bbt525.cn.key /etc/nginx/
-#COPY ./bbt525.cn.pem /etc/nginx/
-#COPY ./BN9iQqSGGL.txt /home/daotu/projects/daotu-ui
+#系统维护页面内
+COPY ./maintain.html /home/daotu/projects/daotu-ui
+#道图小程序认证txt
+COPY ./BN9iQqSGGL.txt /home/daotu/projects/daotu-ui
+#心悦灵小程序认证txt
+COPY ./80k6HK40P6.txt /home/daotu/projects/daotu-ui
 # 指定路径
 WORKDIR /home/daotu/projects/daotu-ui/
-# 复制conf文件到路径
+# 复制nginx.conf文件到路径
 COPY ./nginx.conf /etc/nginx/nginx.conf
+
+
+
+
 
 
 

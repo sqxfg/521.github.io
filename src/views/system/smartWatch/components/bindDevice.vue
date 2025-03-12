@@ -10,20 +10,14 @@
       <div v-if="active == 1" class="stepView">
         <div class="textView">
           <div>
-            1、请先下载导入模板，根据模板中的参数进行。请勿擅自修改导入模板。
+            1、请先下载导入模板，根据模板中的参数进行导入。请勿擅自修改导入模板。
           </div>
           <div>
             2、导入时请确保分配设备与人员精准匹配；避免绑定错误导致数据不准确等问题。
           </div>
         </div>
       </div>
-      <div v-if="active == 2" class="stepView">
-        <!-- <div class="textView" v-if="showProgress">
-          <div>{{ fileName }}</div>
-          <el-progress :percentage="progress"></el-progress>
-          <div>正在为您导入请您稍等片刻~</div>
-        </div> -->
-      </div>
+
       <div
         v-if="active == 3"
         class="stepView"
@@ -80,7 +74,9 @@
             show-overflow-tooltip
           />
         </el-table>
-        <!-- <div v-if="tableData.length == 0" class="nodataStyle">
+        <div v-if="tableData.length == 0" class="nodataStyle">
+          <!-- <img src="../../../../assets/images/result-icon.png" alt="" />
+          <div style="margin-top: 20px">已成功导入{{ Num }}条数据</div> -->
           <img
             v-if="correct == 1"
             src="../../../../assets/images/result-icon.png"
@@ -94,7 +90,7 @@
           <div style="margin-top: 20px">
             {{ msg }}
           </div>
-        </div> -->
+        </div>
         <!-- 到了第三步存取错误数据 存取步骤 active的值 如果点了第三步的按钮 那么删除 -->
       </div>
 
@@ -105,36 +101,60 @@
           >下一步</el-button
         >
       </div>
-      <div class="btnBox" v-if="active == 2">
-        <el-button v-if="showProgress" type="primary" @click="backTop('1')"
-          >后台导入</el-button
-        >
-
+      <div
+        class="stepView"
+        style="text-align: center; padding-top: 300px"
+        v-if="active == 2"
+      >
         <el-upload
           v-if="!showProgress"
           ref="uploadRef"
-          :show-file-list="false"
           class="upload-demo"
+          v-model:file-list="fileList"
           :headers="uploadData.headers"
           :action="uploadData.url"
           :disabled="uploadData.isUploading"
           :on-progress="handleFileUploadProgress"
           :on-success="handleFileSuccess"
+          :on-change="handleChange"
+          :auto-upload="false"
           :limit="1"
+          accept=".xlsx"
         >
-          <el-button type="primary">上传导入数据</el-button>
+          <el-button
+            style="margin-top: 30px"
+            v-if="fileList.length == 0"
+            type="primary"
+            >上传导入数据</el-button
+          >
         </el-upload>
+        <el-button
+          style="margin-top: 30px"
+          v-if="fileList.length > 0 && !showProgress"
+          type="primary"
+          @click="handleSubmit"
+          >导入数据</el-button
+        >
+
+        <div v-if="showProgress">
+          <!-- <div>{{ fileName }}</div> -->
+          <el-progress :percentage="progress"></el-progress>
+          <div style="margin: 30px 0">正在为您导入请您稍等片刻~</div>
+          <el-button style="width: 150px" type="primary" @click="backTop('1')"
+            >后台导入</el-button
+          >
+        </div>
       </div>
       <div class="btnBox" v-if="active == 3">
         <!-- <el-button type="primary" @click="backTop">导入完成</el-button> -->
         <el-button
-          v-if="tableData.length == 0 && correct == '1'"
+          v-if="tableData.length == 0"
           type="primary"
           @click="delTissueError('1')"
           >导入完成</el-button
         >
         <el-button
-          v-if="tableData.length > 0 || correct == '2'"
+          v-if="tableData.length > 0"
           type="primary"
           @click="delTissueError('2')"
           class="margin_f_100"
@@ -161,11 +181,13 @@ import {
 } from "@/api/system/structure";
 import { getData } from "@/api/dictionaryTable";
 import { get } from "@vueuse/core";
+import { set } from "nprogress";
 export default {
   data() {
     return {
+      fileList: [],
       active: 1,
-      //   progress: 0,
+      progress: 0,
       fileName: "",
       correct: "",
       showProgress: false,
@@ -192,6 +214,7 @@ export default {
       sexList: [],
       total: "",
       successNum: "",
+      Num: "",
       errorNum: "",
       specification: "",
       nationList: "",
@@ -202,8 +225,8 @@ export default {
     this.processNum = new Date().getTime();
     this.uploadData.url =
       import.meta.env.VITE_APP_BASE_API +
-      "hardware/hardwareSmartWatch/importData";
-    this.getErrorData();
+      "/hardware/hardwareSmartWatch/importData";
+    // this.getErrorData()
     this.specification = getStorage("specification");
     //性别
     getData("sys_user_sex").then((res) => {
@@ -217,17 +240,33 @@ export default {
     getData("sys_health").then((res) => {
       this.healthList = res.data;
     });
-
-    if (getStorage("visMsg")) {
-      this.msg = getStorage("visMsg");
+    if (getStorage("visValue")) {
+      this.active = 3;
+      this.Num = getStorage("Num");
+      this.successNum = getStorage("successNum");
+      this.errorNum = getStorage("errorNum");
+      this.total = getStorage("total");
+      this.correct = getStorage("correct");
+      if (getStorage("visMsg")) {
+        this.msg = getStorage("visMsg");
+      }
+      if (getStorage("tableData")) {
+        this.tableData = JSON.parse(getStorage("tableData"));
+      }
     }
   },
   methods: {
+    handleChange(file, fileList) {
+      this.fileList = fileList;
+    },
     indexMethod(index) {
       return (1 - 1) * 1 + index + 1;
     },
     /**文件上传中处理 */
-    handleFileUploadProgress(event, file, fileList) {},
+    handleFileUploadProgress(event, file, fileList) {
+      this.fileName = file.name;
+      this.showProgress = true;
+    },
     // 导出错误数据
     userDetail() {
       let d = new Date();
@@ -235,75 +274,77 @@ export default {
       str += d.getFullYear() + "-"; //获取当前年份
       str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
       str += d.getDate() + " ";
-      let data = {
-        arry: JSON.stringify(this.tableData),
-      };
       this.download(
         "/hardware/hardwareSmartWatch/exportDataError",
-        {
-          ...data,
-        },
-        `${"错误数据"} ${str}.xlsx`
+        this.tableData,
+        `${"错误数据"} ${str}.xlsx`,
+        "1"
       ).then((res) => {
         console.log(res, "res");
       });
+    },
+    handleSubmit() {
+      this.$refs.uploadRef.submit();
+      this.showProgress = true;
+      setTimeout(() => {
+        this.progress = 50;
+        setTimeout((res) => {
+          this.progress = 100;
+          this.$message({
+            message: `设备数据导入完成`,
+            type: "success",
+          });
+          setTimeout(() => {
+            this.active = 3;
+          }, 500);
+        }, 3000);
+      }, 1000);
     },
     /** 文件上传成功处理 */
     handleFileSuccess(response, file, fileList) {
       console.log(response, "response");
       if (response.code == 200) {
+        this.Num = response.data;
         this.correct = "1";
+        setStorage("Num", this.Num);
       } else {
         this.correct = "2";
       }
-      this.$message({
-        message: response.msg,
-        type: "success",
-      });
+      this.msg = response.msg;
+      setStorage("visMsg", this.msg);
+      setStorage("correct", this.correct);
+      //   this.$message({
+      //     message: response.msg,
+      //     type: "success",
+      //   });
       if (response.data) {
         let data = response.data.importDataErrorDataVoList;
-        //   this.msg = response.msg;
+
         //   setStorage("visMsg", this.msg);
         this.successNum = response.data.successNum;
         this.total = response.data.total;
         this.errorNum = this.total - this.successNum;
+        setStorage("successNum", this.successNum);
+        setStorage("errorNum", this.errorNum);
+        setStorage("total", this.total);
         if (data) {
           data.forEach((item) => {
             this.tableData.push(item);
           });
+          setStorage("tableData", JSON.stringify(this.tableData));
           setTimeout((res) => {
-            this.active = 3;
+            // this.active = 3;
             //   setStorage("visImportData", JSON.stringify(this.tableData));
-
             // 保存接口返回的错误数据+active
-          }, 5000);
+          }, 1000);
         } else {
           setTimeout((res) => {
             this.active = 3;
             //   setStorage("visActive", 3);
-            this.getErrorData();
+            // this.getErrorData();
           }, 5000);
         }
       }
-    },
-    getErrorData() {
-      getImportErrorData().then((res) => {
-        res.data.forEach((item) => {
-          let arry = [];
-
-          if (item.errorCauseList.length > 0) {
-            item.errorCauseList.forEach((item) => {
-              arry.push(item.errorCause);
-            });
-          }
-          item.errorCause = arry.join("");
-        });
-        this.tableData = res.data;
-        if (this.tableData.length > 0) {
-          this.active = 3;
-        }
-        // setStorage("visImportData", JSON.stringify(this.tableData));
-      });
     },
     next() {
       this.active = 2;
@@ -320,9 +361,15 @@ export default {
     },
 
     delTissueError(type) {
-      removeStorage("visImportData");
-      removeStorage("visMsg");
       removeStorage("visActive");
+      removeStorage("visValue");
+      removeStorage("successNum");
+      removeStorage("errorNum");
+      removeStorage("total");
+      removeStorage("tableData");
+      removeStorage("Num");
+      removeStorage("visMsg");
+      removeStorage("correct");
       deleteImportErrorData().then((res) => {
         if (type == "1") {
           this.$router.go(-1);
@@ -334,10 +381,9 @@ export default {
     },
     backTop(index) {
       if (index != "1") {
-        removeStorage("visImportData");
-        removeStorage("visMsg");
         removeStorage("visActive");
       }
+      setStorage("visValue", 1);
       // 删除存储数据和active
       this.$router.go(-1);
     },

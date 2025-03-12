@@ -332,7 +332,7 @@ const changeModel = (e, index, j) => {
     modelId: e.dateWeekVoList[j].modelId,
     offSet: data.value.offset,
     counselorRoleId: e.counselorRoleId,
-    type: e.dateWeekVoList[0].type,
+    type: e.dateWeekVoList[j].type,
   };
   scheduledListByModelId(query).then((res) => {
     // res.data.forEach((item,i) => {

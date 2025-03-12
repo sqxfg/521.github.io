@@ -18,10 +18,10 @@
       </el-form-item>
       <el-form-item prop="watchType" label="报警类型 : ">
         <el-select placeholder="请选择报警类型" v-model="queryParams.watchType">
-          <el-option label="睡眠质量欠佳" value="(1 << 4) + 1"></el-option>
-          <el-option label="电子围栏" value="(1 << 7) + 1"></el-option>
-          <el-option label="跌倒报警" value="1 << 10"></el-option>
-          <el-option label="运动不良" value="(1 << 22) + 1"></el-option>
+          <el-option label="睡眠质量欠佳" value="4"></el-option>
+          <el-option label="电子围栏" value="7"></el-option>
+          <el-option label="跌倒报警" value="10"></el-option>
+          <el-option label="运动不良" value="22"></el-option>
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -44,18 +44,17 @@
     >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column type="index" width="50" align="center" label="序号" />
-      <el-table-column label="报警时间" align="center" prop="time" />
+      <el-table-column label="报警时间" align="center" prop="createTime" />
       <el-table-column label="姓名" align="center" prop="userName" />
 
-      <el-table-column label="手机号" align="center" prop="contactPhone" />
+      <el-table-column label="手机号" align="center" prop="phonenumber" />
       <el-table-column label="帐号" align="center" prop="nickName">
       </el-table-column>
-      <el-table-column label="报警类型" align="center" prop="watchType">
+      <el-table-column label="报警类型" align="center" prop="title">
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="strName" />
-      <el-table-column label="处理备注" align="center" prop="name" />
-      <el-table-column label="处理人员" align="center" prop="activationTime" />
-      <el-table-column
+      <el-table-column label="预警内容" align="center" prop="content" />
+
+      <!-- <el-table-column
         label="操作"
         align="center"
         class-name="small-padding fixed-width"
@@ -68,7 +67,7 @@
             编辑</el-button
           >
         </template>
-      </el-table-column>
+      </el-table-column> -->
     </el-table>
 
     <pagination
@@ -274,7 +273,7 @@ export default {
       warningList(that.queryParams).then((response) => {
         that.callRecordList = response.data.records;
         that.loading = false;
-        that.total = response.total;
+        that.total = response.data.total;
       });
     },
 

@@ -12,9 +12,7 @@
         </el-descriptions>
       </div>
       <div class="top-box">
-        <el-tabs v-model="activeName" @tab-click="handleClick">
-          <el-tab-pane label="基本情况" name="first">
-            <el-form
+        <!-- <el-form
               :model="queryParams"
               ref="queryForm"
               :inline="true"
@@ -35,82 +33,73 @@
                 >
                 <el-button icon="Refresh" @click="resetQuery">重置</el-button>
               </el-form-item>
-            </el-form>
-            <el-row :gutter="48" style="padding: 0 20px">
-              <el-col :span="8">
-                <div class="top-item">
-                  <div>心率</div>
-                  <div
-                    class="chartsItem"
-                    ref="mycharts"
-                    id="popularSciencId"
-                    style="width: 80%; height: 200px"
-                  ></div>
+            </el-form> -->
+        <el-row :gutter="48" style="padding: 0 20px">
+          <el-col :span="8">
+            <div class="top-item">
+              <div>心率</div>
+              <div
+                class="chartsItem"
+                ref="mycharts"
+                id="popularSciencId"
+                style="width: 80%; height: 200px"
+              ></div>
+            </div>
+          </el-col>
+          <el-col :span="8">
+            <div class="top-item">
+              <div>血氧</div>
+              <div
+                class="chartsItem"
+                ref="mycharts"
+                id="popularSciencId1"
+                style="width: 80%; height: 200px"
+              ></div>
+            </div>
+          </el-col>
+          <el-col :span="8">
+            <div class="top-item">
+              <div>体温</div>
+              <div class="yuan-box">
+                <div style="margin-top: 170px">
+                  体温 {{ temperature.value }}（℃）
                 </div>
-              </el-col>
-            </el-row>
-          </el-tab-pane>
-          <el-tab-pane label="健康评估" name="second">
-            <el-table
-              v-loading="loading"
-              :data="callRecordList"
-              @selection-change="handleSelectionChange"
-            >
-              <el-table-column type="selection" width="55" align="center" />
-              <el-table-column
-                type="index"
-                width="50"
-                align="center"
-                label="序号"
-              />
-              <el-table-column label="更新时间" align="center" prop="orgName" />
-              <el-table-column
-                label="体重 (kg)"
-                align="center"
-                prop="userName"
-              />
-              <el-table-column
-                label="体脂率"
-                align="center"
-                prop="softwareBrandLabel"
-              />
-              <el-table-column label="BMI" align="center" prop="createTime" />
-              <el-table-column
-                label="平均心率（次/分钟）"
-                align="center"
-                prop="rechargeMinutes"
-              />
-              <el-table-column
-                label="平均血氧"
-                align="center"
-                prop="rechargeTypeLabel"
-              />
-              <el-table-column
-                label="平均运动"
-                align="center"
-                prop="userName"
-              />
-              <el-table-column
-                label="平均睡眠"
-                align="center"
-                prop="rechargeAmount"
-              />
-              <el-table-column
-                label="评估结果"
-                align="center"
-                prop="rechargePersonal"
-              />
-            </el-table>
-
-            <pagination
-              v-show="total > 0"
-              :total="total"
-              v-model:page.sync="queryParams.pageNum"
-              v-model:limit.sync="queryParams.pageSize"
-              @pagination="getList"
-            />
-          </el-tab-pane>
-        </el-tabs>
+              </div>
+              <div class="title-box">
+                <div>数值展示最近一次测量数值</div>
+                <div style="margin-top: 5px">
+                  {{ temperature.createTime }}
+                </div>
+              </div>
+            </div>
+          </el-col>
+          <el-col :span="8" style="margin-top: 40px">
+            <div class="top-item">
+              <div>血压</div>
+              <div
+                class="chartsItem"
+                ref="mycharts"
+                id="popularSciencId2"
+                style="width: 80%; height: 200px"
+              ></div>
+            </div>
+          </el-col>
+          <el-col :span="8" style="margin-top: 40px">
+            <div class="top-item">
+              <div>呼吸率</div>
+              <div class="yuan-box">
+                <div>{{ respiratoryRate.value }}</div>
+                <div>RPM</div>
+              </div>
+              <div class="title-box" style="position: absolute; left: 100px">
+                <div>数值展示最近一次测量数值</div>
+                <div style="margin-top: 5px">
+                  {{ respiratoryRate.createTime }}
+                </div>
+              </div>
+            </div>
+          </el-col>
+        </el-row>
       </div>
     </div>
   </div>
@@ -142,6 +131,8 @@ export default {
         // orgId: getStorage("orgId"),
         params: { beginTime: undefined, endTime: undefined }, //{beginTime:发布开始时间，endTime：发布结束时间}
       },
+      temperature: {},
+      respiratoryRate: {},
       // 表单参数
       form: {},
       // 表单校验
@@ -204,23 +195,13 @@ export default {
     this.labelList = arr;
     this.adminStatus = computed(() => useUserStore().adminStatus).value;
     this.getList();
-    this.drawLine();
   },
   methods: {
-    drawLine() {
+    drawLine(data, xAxis) {
       let myChart = echarts.init(document.getElementById("popularSciencId"));
       // 直方图
       myChart.setOption(
         {
-          //                 title: {
-          //     text: '科普类型浏览量分析统计表', // 主标题文本
-          //     left: 'left',  // 将标题放置在容器的左侧
-          //     top: 'top',     // 将标题放置在容器的顶部
-          //     textStyle: { // 主标题样式
-          //         color: '#C8DAFF',
-          //         fontSize: 12 // 设置标题文字大小
-          //     }
-          // },
           tooltip: {
             // 触发类型，默认数据触发，可选为：'item' | 'axis'
             trigger: "axis",
@@ -235,7 +216,7 @@ export default {
 
           xAxis: {
             type: "category",
-            data: ["文章", "视频", "音频"],
+            data: xAxis,
 
             axisLabel: {
               show: true, // 确保标签显示
@@ -243,7 +224,7 @@ export default {
           },
           tooltip: {
             trigger: "item",
-            formatter: "{c}" + "个",
+            formatter: "{c}" + "次/分钟",
           },
           yAxis: {
             axisLine: {
@@ -266,8 +247,224 @@ export default {
           },
           series: [
             {
-              data: [20, 12, 10],
+              data: data,
               type: "bar",
+              barWidth: 15,
+              itemStyle: {
+                // 定义一个渐变色
+                color: function (params) {
+                  var colorList = [
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#23902E", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#3575C5", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#D48912", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    // ... 更多渐变色
+                  ];
+                  return colorList[params.dataIndex % colorList.length];
+                },
+              },
+            },
+          ],
+        },
+        true
+      );
+    },
+    drawLine1(data, xAxis) {
+      let myChart = echarts.init(document.getElementById("popularSciencId1"));
+      // 直方图
+      myChart.setOption(
+        {
+          tooltip: {
+            // 触发类型，默认数据触发，可选为：'item' | 'axis'
+            trigger: "axis",
+          },
+          grid: {
+            bottom: "5%", // 距离底部的距离
+            containLabel: true, // 包含坐标轴的标签
+          },
+          legend: {
+            top: "10%",
+          },
+
+          xAxis: {
+            type: "category",
+            data: xAxis,
+
+            axisLabel: {
+              show: true, // 确保标签显示
+            },
+          },
+          tooltip: {
+            trigger: "item",
+            formatter: "{c}" + "次/分钟",
+          },
+          yAxis: {
+            axisLine: {
+              show: true,
+              lineStyle: {
+                color: "#6E7079",
+              },
+            },
+
+            // 设置最小整数尺寸，保证轴的标签始终为整数
+            minInterval: 1,
+            type: "value",
+            splitLine: {
+              show: true,
+              lineStyle: {
+                color: "#274463", // 网格线颜色
+                type: "dashed", // 线的类型，可以是 'solid', 'dashed', 或 'dotted'
+              },
+            },
+          },
+          series: [
+            {
+              data: data,
+              type: "bar",
+              barWidth: 15,
+              itemStyle: {
+                // 定义一个渐变色
+                color: function (params) {
+                  var colorList = [
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#23902E", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#3575C5", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#D48912", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    // ... 更多渐变色
+                  ];
+                  return colorList[params.dataIndex % colorList.length];
+                },
+              },
+            },
+          ],
+        },
+        true
+      );
+    },
+    drawLine2(data1, data2, xAxis) {
+      let myChart = echarts.init(document.getElementById("popularSciencId2"));
+      // 直方图
+      myChart.setOption(
+        {
+          tooltip: {
+            // 触发类型，默认数据触发，可选为：'item' | 'axis'
+            trigger: "axis",
+          },
+          grid: {
+            bottom: "5%", // 距离底部的距离
+            containLabel: true, // 包含坐标轴的标签
+          },
+          legend: {
+            top: "10%",
+          },
+
+          xAxis: {
+            type: "category",
+            data: xAxis,
+
+            axisLabel: {
+              show: true, // 确保标签显示
+            },
+          },
+          tooltip: {
+            trigger: "item",
+            // formatter: "{c}" + "次/分钟",
+            formatter: function (params) {
+              return params.name + "<br/>" + params.value + "/mmHg";
+            },
+          },
+          yAxis: {
+            axisLine: {
+              show: true,
+              lineStyle: {
+                color: "#6E7079",
+              },
+            },
+
+            // 设置最小整数尺寸，保证轴的标签始终为整数
+            minInterval: 1,
+            type: "value",
+            splitLine: {
+              show: true,
+              lineStyle: {
+                color: "#274463", // 网格线颜色
+                type: "dashed", // 线的类型，可以是 'solid', 'dashed', 或 'dotted'
+              },
+            },
+          },
+          series: [
+            {
+              data: data1,
+              type: "bar",
+              stack: "Total",
+              barWidth: 15,
+              itemStyle: {
+                borderColor: "transparent",
+                color: "transparent",
+              },
+              emphasis: {
+                itemStyle: {
+                  borderColor: "transparent",
+                  color: "transparent",
+                },
+              },
+            },
+            {
+              data: data2,
+              type: "bar",
+              stack: "Total",
               barWidth: 15,
               itemStyle: {
                 // 定义一个渐变色
@@ -320,6 +517,34 @@ export default {
       };
       personHealth(data).then((res) => {
         console.log(res, 147);
+        let heartRate = res.data.heartRate;
+        let xAxis = [];
+        heartRate.forEach((item) => {
+          xAxis.push(item.time.substring(0, 5));
+        });
+        this.drawLine(heartRate, xAxis);
+        let bloodOxygen = res.data.bloodOxygen;
+        let xAxis1 = [];
+        let yAxis1 = [];
+        bloodOxygen.forEach((item) => {
+          xAxis1.push(item.time.substring(0, 5));
+          item.value = parseInt(item.value);
+          yAxis1.push(item.value);
+        });
+        this.drawLine1(yAxis1, xAxis1);
+        let bloodPressure = res.data.bloodPressure;
+        let xAxis2 = [];
+        let yAxis2 = [];
+        let yAxis3 = [];
+        bloodPressure.forEach((item) => {
+          xAxis2.push(item.time.substring(0, 5));
+          item.value = item.value.split(",");
+          yAxis2.push(item.value[0]);
+          yAxis3.push(item.value[1]);
+        });
+        this.drawLine2(yAxis2, yAxis3, xAxis2);
+        this.temperature = res.data.temperature;
+        this.respiratoryRate = res.data.respiratoryRate;
       });
     },
 
@@ -360,9 +585,32 @@ export default {
   background: linear-gradient(to bottom, #e3f0ff, #fdfeff);
   border: 1px solid #3794fe;
   border-radius: 10px;
-  min-height: 200px;
+  min-height: 280px;
   position: relative;
   padding: 20px;
+}
+.yuan-box {
+  width: 120px;
+  height: 120px;
+  text-align: center;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  color: #494b4d;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.title-box {
+  position: absolute;
+  top: 15px;
+  left: 80px;
+  color: #48494b;
+  font-size: 12px;
 }
 .text {
   display: flex;

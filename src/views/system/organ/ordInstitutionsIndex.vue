@@ -20,16 +20,10 @@
         <el-descriptions-item label="单位性质:">
           {{ info.orgNaturedomain }}
         </el-descriptions-item>
-        <el-descriptions-item
-          label="教育阶段:"
-          v-if="info.orgNature === '学校'"
-        >
-          {{ info.stage }}
+        <el-descriptions-item label="教育阶段:" v-if="info.orgNature == '0'">
+          {{ info.stageHy }}
         </el-descriptions-item>
-        <el-descriptions-item
-          label="教育学制:"
-          v-if="info.orgNature === '学校'"
-        >
+        <el-descriptions-item label="教育学制:" v-if="info.orgNature == '0'">
           {{ info.educational }}
         </el-descriptions-item>
         <el-descriptions-item label="人员账号生成规则:">
@@ -534,11 +528,26 @@ function canceledit() {
 }
 function getDetail() {
   let orgId = getStorage("orgId");
+  //教育阶段
+  getData("org_stage").then((res) => {
+    stageList.value = res.data;
+    //   stageList.value.forEach((item) => {
+    //     if (item.dictValue == info.value.stage) {
+    //       info.value.stage = item.dictLabel;
+    //     }
+    //   });
+  });
   getOrganizationalDetail(orgId).then((res) => {
     info.value = res.data;
     // dataList.value = res.data;
     if (info.value.stage) {
       stage.value = true;
+      stageList.value.forEach((item) => {
+        if (item.dictValue == info.value.stage) {
+          info.value.stageHy = item.dictLabel;
+        }
+      });
+      changeStage(info.value.stage);
     }
     if (info.value.educational) {
       educational.value = true;
@@ -574,15 +583,6 @@ function getDetail() {
       ruleList.value = res.data;
     });
 
-    //教育阶段
-    getData("org_stage").then((res) => {
-      stageList.value = res.data;
-      //   stageList.value.forEach((item) => {
-      //     if (item.dictValue == info.value.stage) {
-      //       info.value.stage = item.dictLabel;
-      //     }
-      //   });
-    });
     // //学制
     // getData("org_educational").then(res => {
     // 	educationalList.value = res.data
