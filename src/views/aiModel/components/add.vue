@@ -27,7 +27,7 @@
           </el-select>
         </el-form-item>
         <el-form-item prop="aiName" label="AI名称 : ">
-            <el-select placeholder="请选择AI名称"  :disabled="this.type==1"   v-model="formVal.dtAiId">
+            <el-select placeholder="请选择AI名称"  :disabled="this.type"   v-model="formVal.dtAiId">
             <el-option
                 :label="item.aiName"
                 :value="item.id"
@@ -97,12 +97,14 @@ maxkbAppId: "",
       openDrawer() {
         if(this.row){
           if (this.type!=1) {
-            this.disabled=true;
+         
             this.getRow(this.row);
+            this.disabled=true;
 } else {
-  this.disabled=false;
+
 this.getRow(this.row);
 console.log(this.row)
+this.disabled=false;
 }
         }else{
           this.disabled=false; 
@@ -148,8 +150,9 @@ const url =this.formVal.id?updateApp:createApp
   
       getRow(val) {
         this.$nextTick(() => {
-          if (val && this.type == "1") {
+          if (val && this.type) {
             this.formVal = JSON.parse(JSON.stringify(val));
+
             console.log(this.formVal)
           }
         });

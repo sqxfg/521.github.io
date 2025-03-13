@@ -75,7 +75,7 @@
               size="small"
               type="primary"
               link
-              @click="addUser(scope.row,0)"
+              @click="addUser(scope.row,2)"
             >
               查看
             </el-button>
@@ -88,17 +88,7 @@
             >
               编辑
             </el-button>
-<!-- 
-            <el-button
-              size="small"
-              type="primary"
-              v-hasPermi="['system:consultant:remove']"
-              v-if="scope.row.status == 1"
-              link
-              @click="delect(scope.row)"
-            >
-              删除
-            </el-button> -->
+
 
           </template>
         </el-table-column>
