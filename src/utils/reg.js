@@ -151,7 +151,7 @@ export function validateNickName(rule, value, callback) {
 export function validateNickNameOther(rule, value, callback) {
     if (value === null || value === undefined || value === '') {
         callback(new Error('账号不能为空'));
-    } else if ((value + rule.specificationVal).length > 20) {
+    } else if ((value + rule.specificationVal).length > 30) {
         callback(new Error('已超出账号最大长度'));
     } else if ((value + rule.specificationVal).length < 6) {
         callback(new Error('账号必须大于6位数'));
@@ -160,12 +160,12 @@ export function validateNickNameOther(rule, value, callback) {
 }
 // 人员账号前缀
 export function validateNamePrefix(rule, value, callback) {
-    console.log(value)
+    
     if (value === null || value === undefined || value === '') {
         return callback(new Error('人员账号前缀不能为空'));
     }
-    if (value.length > 50 || value.length < 4) {
-        return callback(new Error('人员账号前缀不可超出50位数或者小于4位数'));
+    if (value.length > 6 || value.length < 4) {
+        return callback(new Error('人员账号前缀不可超出6位数或者小于4位数'));
     }
 
     if (rule.oldNamePrefix !== '' && value === rule.oldNamePrefix) {
