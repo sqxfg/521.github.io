@@ -16,7 +16,7 @@
           <div class="el-drawer-line"></div>
       <el-form label-width="120px"    style="max-width: 600px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
         <el-form-item prop="maxkbAppId" label="大模型 : ">
-          <el-select placeholder="请选择大模型"   v-model="formVal.maxkbAppId">
+          <el-select placeholder="请选择大模型" :disabled="disabled"  v-model="formVal.maxkbAppId">
             <el-option
                 :label="item.name"
                 :value="item.id"
@@ -27,7 +27,7 @@
           </el-select>
         </el-form-item>
         <el-form-item prop="aiName" label="AI名称 : ">
-            <el-select placeholder="请选择AI名称"   v-model="formVal.dtAiId">
+            <el-select placeholder="请选择AI名称"  :disabled="this.type"   v-model="formVal.dtAiId">
             <el-option
                 :label="item.aiName"
                 :value="item.id"
@@ -37,35 +37,11 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item prop="introduce" label="简介 : ">
-          <el-input
-            class="_inputWidth"
-            v-model="formVal.introduce"
-            placeholder="请大概描述您的简介"
-            type="textarea"
-            maxlength="5000"
-          />
-        </el-form-item>
-        <!-- <el-form-item
-          prop="subordinateLimitation"
-          label="是否流式输出 : "
-          label-width="200px"
-
-        >
-          <el-switch
-            v-model="formVal.subordinateLimitation"
-            @change="changeSwitch"
-            style="
-              --el-switch-on-color: #13ce66;
-              --el-switch-off-color: #ff4949;
-            "
-          />
-        </el-form-item> -->
 
       </el-form>
       <div class="_btns">
-        <el-button type="primary" @click="cancel('formVal')" class="cancel">取消</el-button>
-        <el-button type="primary" @click="submitForm('formVal')">保存</el-button>
+        <el-button type="primary"             @click="cancel('formVal')" class="cancel">取消</el-button>
+        <el-button type="primary"             :disabled="disabled" @click="submitForm('formVal')">保存</el-button>
       </div>
     </el-drawer>
   </template>
@@ -73,19 +49,19 @@
   <script>
 
 
-import { createApp,getMaxKbDtAiList } from "@/api/aiModel/index";
+import { createApp,getMaxKbDtAiList,updateApp } from "@/api/aiModel/index";
   export default {
     data() {
       return {
         props: {
           multiple: true,
         },
+        disabled:false,
         tableData:[],
         isShow: false, //添加是否弹出
         isShowInterView: true,
         formVal: {
             dtAiId: "",
-introduce: "",
 maxkbAppId: "",
         },
         rules: {
@@ -105,13 +81,7 @@ maxkbAppId: "",
                 message: "AI名称不能为空",
                 },
             ],
-            introduce : [
-                {
-                required: true,
-                trigger: "blur",
-                message: "简介不能为空",
-                },
-            ],
+
             
         },
       };
@@ -125,25 +95,34 @@ maxkbAppId: "",
       },
   
       openDrawer() {
-        if (this.type!=1) {
-          this.formVal= {
-            dtAiId: "",
-introduce: "",
+        if(this.row){
+          if (this.type!=1) {
+         
+            this.getRow(this.row);
+            this.disabled=true;
+} else {
+
+this.getRow(this.row);
+console.log(this.row)
+this.disabled=false;
+}
+        }else{
+          this.disabled=false; 
+this.formVal= {
+  dtAiId: "",
 maxkbAppId: "",
-          }
-    
-        } else {
-          this.getRow(this.row);
-          console.log(this.row)
+}
+
         }
+ 
       },
   
       // 添加/编辑框
       submitForm(formName) {
         this.$refs[formName].validate((val) => {
-
+const url =this.formVal.id?updateApp:createApp
           if (val) {
-            createApp(this.formVal).then(res=>{
+            url(this.formVal).then(res=>{
                 if(res.data){
                     this.$message({
                         message: "操作成功",
@@ -171,8 +150,9 @@ maxkbAppId: "",
   
       getRow(val) {
         this.$nextTick(() => {
-          if (val && this.type == "1") {
+          if (val && this.type) {
             this.formVal = JSON.parse(JSON.stringify(val));
+
             console.log(this.formVal)
           }
         });
@@ -262,6 +242,9 @@ maxkbAppId: "",
       height: 38px;
   
   }
+      }
+      ._inputs{
+        width: 93%;
       }
   </style>
   
