@@ -229,6 +229,7 @@ export default {
       if (this.dialogData.isDelect) {
         let visitorId = "";
         let ids = [];
+        console.log(this.dialogData.visitorId);
         if (this.dialogData.isBatch) {
           visitorId = this.dialogData.visitorId.join(",");
           ids = visitorId.split(",");
