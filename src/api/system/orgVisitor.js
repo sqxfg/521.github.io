@@ -149,7 +149,7 @@ export function resetPwd(data) {
 //删除用户
 export function delectorgVisitor(data) {
     return request({
-        url: '/system/orgVisitor/batchDel/',
+        url: '/system/orgVisitor/batchDel',
         method: 'delete',
         data: data
     })
