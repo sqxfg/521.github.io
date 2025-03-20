@@ -134,7 +134,7 @@
 
 
               pageNum: 1,
-          pageSize: 1,
+          pageSize: 10,
           aiName: "",
         }, //列表接口数据
         row: "", //编辑回显对象

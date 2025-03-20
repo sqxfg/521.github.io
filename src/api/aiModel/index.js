@@ -29,11 +29,11 @@ export function updateApp(data) {
 }
 
 //大模型分页
-export function getMaxKbAppBindPage(data) {
+export function getMaxKbAppBindPage(params) {
 	return request({
 		url: '/maxkb/ai/app/getMaxKbAppBindPage',
-		method: 'post',
-        data
+		method: 'get',
+        params
 	})
 }
 
@@ -47,11 +47,11 @@ export function createAi(data) {
 }
 
 //分页  Ai名称
-export function getMaxKbDtAiList(data) {
+export function getMaxKbDtAiList(params) {
 	return request({
 		url: '/maxkb/dt/ai/getMaxKbDtAiList',
-		method: 'post',
-        data
+		method: 'get',
+        params
 	})
 }
 
@@ -66,4 +66,56 @@ export function deleteDtAi(id) {
 
 
 
+//添加关键词
+export function saveKeyword(data) {
+	return request({
+		url: '/maxkb/keyword/saveKeyword',
+		method: 'post',
+        data
+	})
+}
+//分页关键词
+export function getKeywordPage(params) {
+	return request({
+		url: '/maxkb/keyword/getKeywordPage',
+		method: 'get',
+		params
+	})
+}
+
+
+//分页用户数据
+export function getMaxKbWarningUserList(params) {
+	return request({
+		url: 'maxkb/keyword/getMaxKbWarningUserList',
+		method: 'get',
+		params
+	})
+}
+
+//查询用户详情
+export function getWarningUserVo(id) {
+	return request({
+		url: 'maxkb/keyword/getWarningUserVo?id='+id,
+		method: 'get',
+		
+	})
+}
+//历史记录
+
+export function getChatRecordList(data) {
+	return request({
+		url: '/maxkb/maxkb/getChatRecordList',
+		method: 'post',
+        data
+	})
+}
+//搜索聊天记录
+export function getChatRecordSearch(data) {
+	return request({
+		url: '/maxkb/maxkb/getChatRecordSearch',
+		method: 'post',
+        data
+	})
+}
 
