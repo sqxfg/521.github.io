@@ -369,7 +369,8 @@
 						taskId: this.queryParams.taskId,
 						tenantName: getTenantName(),
 						exportType: "0",
-						orgId:getStorage("orgId")
+						orgId:getStorage("orgId"),
+						strId:this.queryParams.strId
 					}
 					this.importData = {
 						title: "导出报告",
