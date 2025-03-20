@@ -6,7 +6,7 @@
 pod_name="nginx"
 namespace="default"
 #yml文件路径
-yml_dir="/root/qatest/daotu-${pod_name}.yml"
+yml_dir="/root/production/daotu-ui/${pod_name}.yml"
 
 running=`kubectl get pods -n ${namespace}|grep ${pod_name}|awk '{print $3}'`> /dev/null 2>&1
 if [ "$running" == "Running" ]; then

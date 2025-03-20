@@ -228,12 +228,18 @@ export default {
     submit() {
       if (this.dialogData.isDelect) {
         let visitorId = "";
+        let ids = [];
+        console.log(this.dialogData.visitorId);
         if (this.dialogData.isBatch) {
           visitorId = this.dialogData.visitorId.join(",");
+          ids = visitorId.split(",");
         } else {
-          visitorId = this.dialogData.visitorId;
+          ids.push(this.dialogData.visitorId);
         }
-        delectorgVisitor(visitorId).then((res) => {
+        let data = {
+          ids: ids,
+        };
+        delectorgVisitor(data).then((res) => {
           if (res.code == "200") {
             this.$message({
               message: `${this.dialogData.btnContent}成功`,

@@ -773,10 +773,11 @@ const handleLook = (e) => {
     }
     proxy.$router.push({
       path: "/popular/popularInfo",
-      query: {
-        info: JSON.stringify(res.data),
-        source: InfoSource.value,
-      },
+     query: {
+     	id: e.id,
+     	source: InfoSource.value,
+		type:res.data.type
+     }
     });
   });
 };
