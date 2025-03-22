@@ -22,6 +22,13 @@ spec:
         - name: nginx
           image: registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/nginx:pro-<BUILD_TAG>
           imagePullPolicy: Always
+          resources:
+            requests:
+              cpu: "0.8"
+              memory: "400Mi"
+            limits:
+              cpu: "1.2"
+              memory: "1000Mi"
           livenessProbe:
             httpGet:
               path: /index.html
