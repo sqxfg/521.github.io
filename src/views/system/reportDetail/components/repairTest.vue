@@ -103,6 +103,7 @@
 				data.taskId = this.taskId
 			
 				supplementTaskList(data).then(res => {
+					console.log(res,"res");
 					let taskTesterListData = []
 					taskTesterListData=res.list
 					
