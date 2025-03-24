@@ -1,7 +1,11 @@
 <template>
 	<router-view :key="key" />
 </template>
-
+<!-- <script
+async
+defer
+src="">
+</script> -->
 <script setup>
 	import useSettingsStore from '@/store/modules/settings'
 	import {
@@ -12,12 +16,16 @@
 		return route.path + Math.random();
 	});
 	onMounted(() => {
+  const script = document.createElement('script');
+  script.src = 'http://120.27.18.198:8080/api/application/embed?protocol=http&host=120.27.18.198:8080&token=cafb361cba2a3175';
+  document.body.appendChild(script);
 		nextTick(() => {
-			// ³õÊ¼»¯Ö÷ÌâÑùÊ½
+			// ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê½
 			handleThemeStyle(useSettingsStore().theme)
 		})
 	})
 </script>
+
 <style>
 	body,
 	html,
@@ -97,7 +105,7 @@
 		top: 20vh;
 	}
 
-	/* É¸Ñ¡ÏÂÀ­³éÌë¾àÀë¶¥²¿¸ß¶È */
+	/* É¸Ñ¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ë¶¥ï¿½ï¿½ï¿½ß¶ï¿½ */
 	._drawer {
 		position: absolute !important;
 		top: 10% !important;
@@ -108,7 +116,7 @@
 	}
 </style>
 <style lang="scss">
-	/* ¸ü¶à°´Å¥ÑùÊ½ */
+	/* ï¿½ï¿½ï¿½à°´Å¥ï¿½ï¿½Ê½ */
 	.custom-btn-more {
 		font-size: 22px !important;
 		letter-spacing: 2px;

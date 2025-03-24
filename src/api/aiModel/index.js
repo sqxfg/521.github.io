@@ -118,4 +118,15 @@ export function getChatRecordSearch(data) {
         data
 	})
 }
+//删除关键词
+export function batchDelKeyword(data) {
+	return request({
+		url: '/maxkb/keyword/batchDelKeyword',
+		method: 'delete',
+        data
+	})
+}
+
+
+
 

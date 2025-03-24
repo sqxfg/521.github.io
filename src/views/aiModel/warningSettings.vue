@@ -53,7 +53,7 @@
             class="_btn"
             type="primary"
             plain
-            v-hasPermi="['system:consultant:add']"
+            v-hasPermi="['system:warningSettings:add']"
             @click="addUser('')"
           >
             添加关键词
@@ -106,7 +106,7 @@
             <el-button
               size="small"
               type="primary"
-              v-hasPermi="['system:consultant:edit']"
+
               link
               @click="addUser(scope.row, '1')"
             >
@@ -117,6 +117,7 @@
               size="small"
               type="primary"
               link
+              v-hasPermi="['system:warningSettings:delete']"
               @click="deleteKeyWord(scope.row,2)"
             >
               删除
@@ -150,9 +151,8 @@
   <script>
   import addKeyword from "./components/addKeyword";
   import { getData } from "@/api/dictionaryTable";
-  import { listConsultant} from "@/api/system/consultant";
   import {getCounselorOrg} from '@/api/cooperate/index'
-  import { getMaxKbApiList,getMaxKbAppBindPage,getKeywordPage} from "@/api/aiModel/index";
+  import { getMaxKbApiList,batchDelKeyword,getKeywordPage} from "@/api/aiModel/index";
   export default {
     data() {
       return {
@@ -235,7 +235,7 @@ pageNum: 1,
         type: "warning",
       })
         .then(() => {
-          dellist([row.id]).then((response) => {
+          batchDelKeyword([row.id]).then((response) => {
             this.$message({
               message: response.msg || "删除成功",
               type: "success",

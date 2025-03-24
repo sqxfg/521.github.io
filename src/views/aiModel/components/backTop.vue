@@ -27,8 +27,11 @@ const props = defineProps({
 const	back=()=> {
 				proxy.$router.go(-1)
 			}
+			const emits = defineEmits()
 const newimge=()=>{
-	proxy.export()
+	console.log(122223)
+	 proxy.export()
+
 }
 </script>
 

@@ -26,7 +26,7 @@
             class="_btn"
             type="primary"
             plain
-            v-hasPermi="['system:consultant:add']"
+            v-hasPermi="['system:aiName:add']"
             @click="addAiName('')"
           >
             添加AI分类
@@ -75,7 +75,7 @@
             <el-button
               size="small"
               type="primary"
-              v-hasPermi="['system:consultant:remove']"
+              v-hasPermi="['system:aiName:delete']"
 
               @click="delect(scope.row)"
             >

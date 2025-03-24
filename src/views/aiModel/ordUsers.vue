@@ -58,7 +58,7 @@
 
       </el-form>
       <el-row :gutter="10" class="mb8 mt18">
-        <el-col :span="1.5">
+        <!-- <el-col :span="1.5">
           <el-button
             class="_btn"
             type="primary"
@@ -68,13 +68,13 @@
           >
             批量删除
           </el-button>
-        </el-col>
+        </el-col> -->
         <el-col :span="1.5">
           <el-button
             class="_btn"
             type="primary"
             plain
-            v-hasPermi="['system:consultant:add']"
+            v-hasPermi="['system:ordUsers:export']"
             @click="handleExport('')"
           >
             导出数据

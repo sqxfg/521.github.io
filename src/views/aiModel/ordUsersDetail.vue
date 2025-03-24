@@ -1,6 +1,6 @@
 <template>
     <div  class="container">
-        <backTop :routeName="'历史记录'" :export="exportFile"></backTop>
+        <backTop :routeName="'历史记录'" :export="exportss"></backTop>
         <div  class="bodyContent">
             <div class="leftContent">
                 <!-- <div class="title"> 标题：心理压力咨询</div> -->
@@ -35,17 +35,20 @@
                         定位到聊天记录
                     </div> -->
                 </div>
-                <div class="disflex spbetn"  v-if="data.userInfos.mildStatus">
-                    <div class="every">触发预警词：<span v-for="item of data.userInfos.mildStatus" :key="item">{{ item }}，</span>  【轻度】</div>
+                <!-- data.userInfos.mildNum=compressString(res.data.mildStatus)
+            data.userInfos.moderNum=compressString(res.data.moderateStatus)
+            data.userInfos.severeNum=compressString(res.data.severeStatus) -->
+                <div class="disflex spbetn"  v-if="data.userInfos.mildNum">
+                    <div class="every">触发预警词：<span >{{  data.userInfos.mildNum }}</span>  【轻度】</div>
                     
                 </div>
 
-                <div class="disflex spbetn" v-if="data.userInfos.moderateStatus">
-                    <div class="every">触发预警词：<span v-for="item of data.userInfos.moderateStatus" :key="item">{{ item }}，</span>  【中度】</div>
+                <div class="disflex spbetn" v-if="data.userInfos.moderNum">
+                    <div class="every">触发预警词：<span >{{  data.userInfos.moderNum }}</span>  【中度】</div>
                     
                 </div>
-                <div class="disflex spbetn"   v-if="data.userInfos.severeStatus">
-                    <div class="every">触发预警词：<span v-for="item of data.userInfos.severeStatus" :key="item">{{ item }}，</span>  【重度】</div>
+                <div class="disflex spbetn"   v-if="data.userInfos.severeNum">
+                    <div class="every">触发预警词：<span>{{  data.userInfos.severeNum }}</span>  【重度】</div>
                     
                 </div>
                    <!-- <div class="salTitle">
@@ -109,6 +112,8 @@
 									<div>
 
                                         <div>{{ message.answerText }}</div>
+                                        <img :src="maxkbUrl+matchKh(message.answerText)"
+											v-if='matchKh(message.answerText)' alt="">
 									</div>
 
 
@@ -137,7 +142,8 @@
 import backTop from './components/backTop.vue';
 import { getCurrentInstance, reactive, ref, ref as defineRef  } from 'vue';
 import { getWarningUserVo,getChatRecordList,getChatRecordSearch} from "@/api/aiModel/index";
-
+import { Document, Packer, Paragraph, TextRun,HeadingLevel } from "docx";
+import saveAs from "file-saver";
 const data=reactive({
     messsageType:0,  //0为聊天记录 1为搜索记录
     search:'',
@@ -148,7 +154,10 @@ const data=reactive({
     chatId:'',
     appId:'',
     loading:false,
+    children:[],
+    messageData:[],
     oldList:[],
+    maxkbUrl: 'http://120.27.18.198:8080',
 })
 
 const scrollContainer = defineRef(null); // 引用滚动容器
@@ -175,15 +184,116 @@ function highlightText(text) {
   const regex = new RegExp(`(${searchQuery.value})`, 'gi'); // 使用正则表达式进行匹配，并且使用括号进行分组以便替换时使用捕获组
   return text.replace(regex, '<span style="color: #3794FE;">$1</span>'); // 将匹配的文本包裹在span标签中，并设置背景颜色为黄色以高亮显示
 }
+
+
+
+
+
+
 const getUserVo=(id)=>{
     getWarningUserVo(id).then(res=>{
         if(res.data){
-            data.userInfos=res.data
-            data.userInfos.num=res.data.mildStatus?res.data.mildStatus.length:0+res.data.moderateStatus?res.data.moderateStatus.length:0+res.data.severeStatus?res.data.severeStatus.length:0
+            data.userInfos=res.data  
+            data.userInfos.num=(res.data.mildStatus?res.data.mildStatus.length:0)+(res.data.moderateStatus?res.data.moderateStatus.length:0)+(res.data.severeStatus?res.data.severeStatus.length:0)
+        
+            data.userInfos.mildNum=compressString(res.data.mildStatus)
+            data.userInfos.moderNum=compressString(res.data.moderateStatus)
+            data.userInfos.severeNum=compressString(res.data.severeStatus)
         }
 
     })
 }
+const  exportss=()=>{
+    console.log(1233)
+   // 创建一个新的 Word 文档
+   getChatRecordList(
+    {
+        chatId: data.chatId,
+        appId: data.appId,
+        currentPage: 1,
+	pageSize:999
+    }
+   ).then(res=>{
+    data.messageData=res.data
+
+ 
+
+    data.messageData.forEach((item) => {
+       
+            data.children.push(
+                new Paragraph({
+              children: [
+                new TextRun({
+                    text: item.problemText,
+              heading: HeadingLevel.Title,
+                  bold: true, // 设置加粗
+                  size: 24,  // 字体大小为 24 磅（相当于 12 磅的字号）
+                }),
+              ],
+            }),
+            //     new Paragraph({
+            //   text: item.problemText,
+            //   heading: HeadingLevel.Title,
+              
+            // }),
+            new Paragraph({
+              text: item.answerText,
+              size: 24,  // 字体大小为 24 磅（相当于 12 磅的字号）
+            }),
+) 
+   
+  
+      });
+
+
+   const doc = new Document({
+        creator: "Your Name",
+        title: "Document Title",
+        description: "Document Description",
+        sections: [
+          {
+            properties: {},
+            children: data.children
+          },
+        ],
+      });
+
+
+      
+      // 检查 sections 是否正确初始化
+      console.log(doc.sections);
+
+      Packer.toBlob(doc).then((blob) => {
+        saveAs(blob, data.userInfos.username+"的会话记录.docx");
+      });
+    })
+    }
+
+
+
+const matchKh=(str, i)=>{
+		const parts = str.split(/[\(\)]/);
+
+				if (parts) { //有图片
+					if (i) {
+						let left=parts[0]?parts[0]:''
+						let right=parts[2]?parts[2]:''
+						return left+right
+		
+					} else {
+						let center=parts[1]?parts[1]:''
+					return center
+
+					}
+
+				} else if (i) { //无图片是文字
+
+					return str.trim().replace(/\\n/g, '<br>')
+
+				} else { //无图片的图片（不显示image标签）
+					return false;
+				}
+			}
 const handleScroll = (event) => {
     const dialog = event.target;
       if (dialog.scrollTop+dialog.clientHeight+1==dialog.scrollHeight&&data.loading) {
@@ -263,6 +373,32 @@ const getHistoryList=(item)=>{
        data.loading=false
       }
     })
+}
+const compressString=(words)=>{
+  // 使用正则表达式匹配重复的单词
+//   const words = input.split(/，/); // 按照中文逗号分隔
+  const wordCount = {};
+
+  // 统计每个单词的出现次数
+  words.forEach((word) => {
+    if (word) { // 忽略空字符串
+      wordCount[word] = (wordCount[word] || 0) + 1;
+    }
+  });
+
+  // 构造结果字符串
+  let result = "";
+  for (const word in wordCount) {
+    if (wordCount[word] > 1) {
+      result += `${word}（${wordCount[word]}）`;
+    } else {
+      result += word;
+    }
+    result += "，"; // 添加中文逗号
+  }
+
+  // 去掉最后一个多余的逗号
+  return result.slice(0, -1);
 }
 
 
