@@ -49,9 +49,8 @@
 					</el-form>
 					<el-row :gutter="10" class="mb8">
 
-						<el-col :span="1.5">
-							<el-button type="primary" :disabled="isDisabled" plain
-								@click="goRepairTest('')">补测</el-button>
+						<el-col :span="1.5" v-if="disabledBtn">
+							<el-button type="primary" plain @click="goRepairTest('')">补测</el-button>
 						</el-col>
 						<!-- <el-col :span="1.5">
 					<el-button type="warning" plain >批量转介</el-button>
@@ -79,7 +78,7 @@
 												size="12px">
 												<StarFilled />
 											</el-icon></el-dropdown-item>
-											
+
 										<el-dropdown-item command="3">导出选项统计<el-icon v-if="showOptionIcon" color="red"
 												size="12px">
 												<StarFilled />
@@ -233,9 +232,9 @@
 				<repairTest :showRepairTest="showRepairTest" :taskId="queryParams.taskId"></repairTest>
 			</div>
 		</div>
-		<importDataView :showDialog="showDialog"  @showReportIconFun="changeShowReport"
-		@showListIconFun="changeShowList" @showOriginalIconFun="changeShowOriginal"  @showOptionIconFun="changeShowOption"
-			:importData="importData"></importDataView>
+		<importDataView :showDialog="showDialog" @showReportIconFun="changeShowReport" @showListIconFun="changeShowList"
+			@showOriginalIconFun="changeShowOriginal" @showOptionIconFun="changeShowOption" :importData="importData">
+		</importDataView>
 	</div>
 </template>
 
@@ -286,15 +285,16 @@
 				isDisabled: true,
 				showReportIcon: false,
 				showListIcon: false,
-				showOriginalIcon:false,
-				showOptionIcon:false
+				showOriginalIcon: false,
+				showOptionIcon: false,
+				disabledBtn: false
 			}
 		},
 		components: {
 			repairTest,
 		},
 		methods: {
-			
+
 			changeShowOption(val) {
 				setStorage("showOptionIcon", val)
 				this.showOptionIcon = val
@@ -313,13 +313,23 @@
 			},
 			exportView(e) {
 				this.showDialog = true
-				
+
 				if (e == '1') {
-					let data = {
-						taskId: this.queryParams.taskId,
-						status: this.queryParams.status
+					let data = {}
+					if (!this.disabledBtn) {
+						data = {
+							taskId: this.queryParams.taskId,
+							status: this.queryParams.status,
+							orgId: getStorage("orgId")
+						}
+					} else {
+						data = {
+							taskId: this.queryParams.taskId,
+							status: this.queryParams.status,
+						}
 					}
-					
+
+
 					this.importData = {
 						title: "导出列表",
 						content: `您是否要导出列表数据?`,
@@ -327,15 +337,23 @@
 						url: "testtask/testtask/exportTaskTester",
 						fileName: `任务列表${this.getNowData()}.xlsx`,
 						importType: e,
-						showEnd:this.showListIcon
+						showEnd: this.showListIcon
 					}
 				} else
 				if (e == '2') {
+					let data = {}
+					if (!this.disabledBtn) {
+						data = {
+							taskId: this.queryParams.taskId,
+							orgId: getStorage("orgId")
+						}
+					} else {
 
-
-					let data = {
-						taskId: this.queryParams.taskId,
+						data = {
+							taskId: this.queryParams.taskId,
+						}
 					}
+
 					this.importData = {
 						title: "导出原始数据列表",
 						content: `您是否要导出原始数据列表?`,
@@ -343,12 +361,21 @@
 						url: "testtask/testtask/exportRowData",
 						fileName: `原始数据列表${this.getNowData()}.xlsx`,
 						importType: e,
-						showEnd:this.showOriginalIcon
-						
+						showEnd: this.showOriginalIcon
+
 					}
 				} else if (e == '3') {
-					let data = {
-						taskId: this.queryParams.taskId,
+					let data = {}
+					if (!this.disabledBtn) {
+						data = {
+							taskId: this.queryParams.taskId,
+							orgId: getStorage("orgId")
+						}
+					} else {
+
+						data = {
+							taskId: this.queryParams.taskId,
+						}
 					}
 					this.importData = {
 						title: "导出选项统计列表",
@@ -357,21 +384,31 @@
 						url: "testtask/testtask/exportTestResult",
 						fileName: `选项统计列表${this.getNowData()}.xlsx`,
 						importType: e,
-						showEnd:this.showOptionIcon
+						showEnd: this.showOptionIcon
 					}
 				} else {
-
+					let data = {}
 					let reportNum = 0
 					this.tableCheckedVal.forEach(item => {
 						reportNum += Number(item.reportData.length)
 					})
-					let data = {
-						taskId: this.queryParams.taskId,
-						tenantName: getTenantName(),
-						exportType: "0",
-						orgId:getStorage("orgId"),
-						strId:this.queryParams.strId
+					if (!this.disabledBtn) {
+						data = {
+							taskId: this.queryParams.taskId,
+							tenantName: getTenantName(),
+							exportType: "0",
+							orgId: getStorage("orgId"),
+							strId: this.queryParams.strId
+						}
+					} else {
+						data = {
+							taskId: this.queryParams.taskId,
+							tenantName: getTenantName(),
+							exportType: "0",
+							strId: this.queryParams.strId
+						}
 					}
+
 					this.importData = {
 						title: "导出报告",
 						content: `你已选中${this.tableCheckedVal.length}个人，共计${reportNum}份报告。您是否要导出这些人员数据报告?`,
@@ -379,7 +416,7 @@
 						url: "testtask/taskReport/exportAllSingle",
 						fileName: `个体报告${this.getNowData()}.zip`,
 						importType: e,
-						showEnd:this.showReportIcon
+						showEnd: this.showReportIcon
 					}
 					if (this.tableCheckedVal.length == 0) {
 						this.importData.content = "您是否要导出所有人员数据报告?"
@@ -398,7 +435,7 @@
 					}
 				})
 				// if(getStorage('reportsLimitation')=='0'){
-					
+
 				// 	let scaleId = row.orgTaskReportList[index].scaleId
 				// 	this.$router.push({
 				// 		path: "individualReport",
@@ -409,7 +446,7 @@
 				// 			templateId: row.orgTesttask.templateId,
 				// 		}
 				// 	})
-					
+
 				// }else if(getStorage('reportsLimitation')=='1'){
 				// 	let url=row.orgTaskReportList[index].reportUrl
 				// 	if(url){
@@ -421,9 +458,9 @@
 				// 		});
 				// 	}
 				// }
-				
-				
-				
+
+
+
 			},
 			clickTree(e, item, index) {
 				this.queryParams.strId = e.strId
@@ -547,19 +584,29 @@
 			getData("sys_user_sex").then(res => {
 				this.sexList = res.data
 			})
-			
+			let orgId = this.$route.query.orgId
+			// 说明这个任务是当前单位发起
+			if (orgId == getStorage("orgId")) {
+				this.disabledBtn = true
+			} else {
+				this.disabledBtn = false
+			}
 			if (this.queryParams.taskId != getStorage("reportDetailTaskId")) {
 				this.showReportIcon = false
 				this.showListIcon = false
 				this.showOriginalIcon = false
-				this.showOptionIcon=false
+				this.showOptionIcon = false
 			} else {
-				
-				this.showReportIcon =(getStorage('showReportIcon')==null||getStorage('showReportIcon') === 'false') ? false : true
-				this.showListIcon = (getStorage('showListIcon')==null||getStorage('showListIcon') === 'false') ? false : true
-				this.showOriginalIcon = (getStorage('showOriginalIcon')==null||getStorage('showOriginalIcon') === 'false') ? false : true
-				this.showOptionIcon = (getStorage('showOptionIcon')==null||getStorage('showOptionIcon') === 'false') ? false : true
-				
+
+				this.showReportIcon = (getStorage('showReportIcon') == null || getStorage('showReportIcon') === 'false') ?
+					false : true
+				this.showListIcon = (getStorage('showListIcon') == null || getStorage('showListIcon') === 'false') ?
+					false : true
+				this.showOriginalIcon = (getStorage('showOriginalIcon') == null || getStorage('showOriginalIcon') ===
+					'false') ? false : true
+				this.showOptionIcon = (getStorage('showOptionIcon') == null || getStorage('showOptionIcon') === 'false') ?
+					false : true
+
 			}
 		}
 	}
