@@ -287,7 +287,8 @@
 				showListIcon: false,
 				showOriginalIcon: false,
 				showOptionIcon: false,
-				disabledBtn: false
+				disabledBtn: false,
+				
 			}
 		},
 		components: {
