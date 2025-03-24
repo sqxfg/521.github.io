@@ -50,7 +50,7 @@
 					<el-row :gutter="10" class="mb8">
 
 						<el-col :span="1.5" v-if="disabledBtn">
-							<el-button type="primary" plain @click="goRepairTest('')">补测</el-button>
+							<el-button type="primary" :disabled="isDisabled" plain @click="goRepairTest('')">补测</el-button>
 						</el-col>
 						<!-- <el-col :span="1.5">
 					<el-button type="warning" plain >批量转介</el-button>
@@ -287,7 +287,8 @@
 				showListIcon: false,
 				showOriginalIcon: false,
 				showOptionIcon: false,
-				disabledBtn: false
+				disabledBtn: false,
+				
 			}
 		},
 		components: {
