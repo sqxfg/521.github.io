@@ -161,8 +161,9 @@
       <el-form-item v-if="type == 4" prop="strName">
         <el-input
           type="textarea"
-          style="margin: 0"
           :rows="6"
+          style="margin: 0"
+          @keyup.enter="handleEnter"
           v-model="formVal.strName"
           placeholder="输入您要添加的组织,用【Enter】键换行隔开"
           clearable
@@ -309,6 +310,9 @@ export default {
   },
   props: ["rightDrawer", "type", "row"],
   methods: {
+    handleEnter() {
+      console.log("回车键被按下");
+    },
     changeStr(e) {
       // 获取选中的对象数据
       this.formVal.level = this.findSelectedData(this.treeList, e).level;

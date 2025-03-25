@@ -22,12 +22,12 @@
 						:src="info.coverSrc" fit="cover">
 					</el-image>
 				</el-descriptions-item>
-				<template v-if="info.type=='0'">
+				<template v-if="type=='0'">
 					<el-descriptions-item label="正文:" width="600px" labelClassName="labelClassName">
 						<div class="intriduce" v-html="info.text" style="width: 550px;"></div>
 					</el-descriptions-item>
 				</template>
-				<template v-if="info.type=='2'">
+				<template v-if="type=='2'">
 					<el-descriptions-item label="视频:" labelClassName="labelClassName">
 						<video width="300" v-if="source=='content'" autoplay ref="myvideo" id="myvideo"
 							:src="info.playUrl" controls></video>
@@ -38,7 +38,7 @@
 					</el-descriptions-item>
 				</template>
 
-				<template v-if="info.type=='1'">
+				<template v-if="type=='1'">
 					<el-descriptions-item label="音频:" labelClassName="labelClassName">
 						<video v-if="source=='content'" :src="info.playUrl" width="300" autoplay ref="myvideo"
 							id="myvideo" :poster="info.coverSrc" controls>
@@ -62,6 +62,10 @@
 
 <script setup>
 	import {
+		getPopularInfo,
+		getHandpickInfo
+	} from "@/api/system/popularScience";
+	import {
 		toRefs
 	} from '@vueuse/core';
 
@@ -70,9 +74,57 @@
 	} = getCurrentInstance();
 
 	const source = ref([])
+	const id = ref({})
 	const info = ref({})
+	
 	source.value = proxy.$route.query.source
-	info.value = JSON.parse(proxy.$route.query.info)
+	const type = ref({})
+	type.value = proxy.$route.query.type
+	id.value = proxy.$route.query.id
+	const getDetail = () => {
+		if(source.value=='content'){
+			getPopularInfo(id.value).then((res) => {
+				if (res.data.text) {
+					if (res.data.text.indexOf("img") > -1) {
+						res.data.text = res.data.text.replace(
+							/<img/gi,
+							'<img style="width:100%"'
+						);
+						res.data.text = res.data.text.replace(/#image/gi, "data:image");
+						if (res.data.text.indexOf("!wm") > -1) {
+							res.data.text = res.data.text.replace(/!wm/gi, "");
+						}
+						
+					}
+					
+				}
+				info.value=res.data;
+			});
+		}else{
+			getHandpickInfo(id.value).then((res) => {
+				if (res.data.text) {
+					if (res.data.text.indexOf("img") > -1) {
+						res.data.text = res.data.text.replace(
+							/<img/gi,
+							'<img style="width:100%"'
+						);
+						res.data.text = res.data.text.replace(/#image/gi, "data:image");
+						if (res.data.text.indexOf("!wm") > -1) {
+							res.data.text = res.data.text.replace(/!wm/gi, "");
+						}
+						
+					}
+					
+				}
+				info.value=res.data;
+			});
+		}
+		
+		
+	}
+	getDetail()
+	
+
 </script>
 
 <style lang="scss" scoped>
