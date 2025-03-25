@@ -86,16 +86,30 @@
           width="80"
         />
         <el-table-column prop="keyword" label="关键词" />
-        <el-table-column prop="type" label="类别" />
+        <el-table-column prop="type" label="类别" >
+          <template #default="scope">
+            <span>{{getLabelById(scope.row.type,1)}}</span>
+            </template>
+        </el-table-column>
         <el-table-column prop="warning" label="对应预警程度" >
             <template #default="scope">
             <span>{{scope.row.warning==0?'轻度':scope.row.warning==1?'中度':'重度'}}</span>
             </template>
 
         </el-table-column>
-        <el-table-column prop="orgNature" label="单位性质" />
+        <el-table-column prop="orgNature" label="单位性质" >
+          <template #default="scope">
+            <span>{{getLabelById(scope.row.orgNature,2)}}</span>
+            </template>
+        </el-table-column>
 
-        <el-table-column prop="keyword" label="添加时间" />
+        <el-table-column prop="createTime" label="添加时间" >
+
+
+          <template #default="scope">
+            <span>{{getTime(scope.row.createTime)}}</span>
+            </template>
+        </el-table-column>
         <el-table-column prop="类别" label="是否推送通知" />
 
         
@@ -195,6 +209,9 @@ pageNum: 1,
     },
 
     methods: {
+       
+
+ 
         getKeyList(){
             getData("sys_user_sex").then((res) => {
         this.sexList = res.data;
@@ -209,6 +226,24 @@ pageNum: 1,
       
 
         },
+        getTime(time){
+          const date = new Date(time);
+      const year = date.getFullYear();
+      const month = ('0' + (date.getMonth() + 1)).slice(-2); // 月份是从0开始的
+      const day = ('0' + date.getDate()).slice(-2);
+      return `${year}-${month}-${day}`; // 输出格式为 YYYY-MM-DD
+ 
+        },
+        getLabelById(id,type){
+          if(type=='1'){
+            const item = this.keywordTypeList.find(item => item.dictCode === id);
+  return item ? item.dictLabel : null; // 如果找到，返回label；否则返回null
+          }else{
+            const item = this.orgNatureList .find(item => item.dictCode === id);
+  return item ? item.dictLabel : null; // 如果找到，返回label；否则返回null    
+          }
+
+},
         getMaxKbApiList(){
             getMaxKbApiList().then(res=>{
          this.maxKbList=res.data

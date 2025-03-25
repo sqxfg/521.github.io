@@ -11,7 +11,7 @@
     >
   
           <template #header>
-        <div class="_title">{{type=='1' ? "添加大模型" : "编辑大模型" }}</div>
+        <div class="_title">{{type=='1' ? "添加关键词" : "编辑关键词" }}</div>
           </template>
           <div class="el-drawer-line"></div>
       <el-form label-width="120px"    style="max-width: 600px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
