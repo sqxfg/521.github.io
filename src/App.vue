@@ -20,7 +20,6 @@ src="">
   script.src = 'http://120.27.18.198:8080/api/application/embed?protocol=http&host=120.27.18.198:8080&token=cafb361cba2a3175';
   document.body.appendChild(script);
 		nextTick(() => {
-			// ��ʼ��������ʽ
 			handleThemeStyle(useSettingsStore().theme)
 		})
 	})
