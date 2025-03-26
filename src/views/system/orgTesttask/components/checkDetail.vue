@@ -215,6 +215,10 @@
 	}
 </script>
 <style scoped>
+	._table{
+		height: 72vh;
+		overflow-y: auto;
+	}
 	._btn_flex {
 		display: flex;
 		justify-content: end;
