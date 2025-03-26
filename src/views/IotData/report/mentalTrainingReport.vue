@@ -98,7 +98,6 @@ const setData = (id) => {
       } else {
         data.dataDetail.avg= 0;
       }
-      data.dataDetail.trainName=data.dataDetail.trainName
       let dataList=[],dataLists=[]
       for (let i = 0; i <alllist.length; i++) {
         if(i%2==0){
