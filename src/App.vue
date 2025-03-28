@@ -1,25 +1,59 @@
 <template>
 	<router-view :key="key" />
 </template>
-<!-- <script
+<script
 async
 defer
 src="">
-</script> -->
+</script>
 <script setup>
 	import useSettingsStore from '@/store/modules/settings'
 	import {
 		handleThemeStyle
 	} from '@/utils/theme'
+import { computed } from 'vue';
 	const route = useRoute();
+
 	const key = computed(() => {
+		if (route.path!= '/login' ) {
+		const script = document.createElement('script');
+script.src = 'http://120.27.18.198:8080/api/application/embed?protocol=http&host=120.27.18.198:8080&token=807dbdde8a31dd15';
+document.body.appendChild(script);
+const style = document.createElement('style');
+document.head.appendChild(style);
+
+// 定义动态样式
+const dynamicStyle = `
+.maxkb-chat-button{
+ display:block;
+}
+`;
+
+// 将样式插入到 <style> 标签中
+style.sheet.insertRule(dynamicStyle, style.sheet.cssRules.length);
+
+}else if(route.path=='/login'){
+	const style = document.createElement('style');
+document.head.appendChild(style);
+
+// 定义动态样式
+const dynamicStyle = `
+.maxkb-chat-button{
+ display:none;
+}
+`;
+
+// 将样式插入到 <style> 标签中
+style.sheet.insertRule(dynamicStyle, style.sheet.cssRules.length);
+}
+
 		return route.path + Math.random();
 	});
+
 	onMounted(() => {
-  const script = document.createElement('script');
-  script.src = 'http://120.27.18.198:8080/api/application/embed?protocol=http&host=120.27.18.198:8080&token=cafb361cba2a3175';
-  document.body.appendChild(script);
+
 		nextTick(() => {
+			// ��ʼ��������ʽ
 			handleThemeStyle(useSettingsStore().theme)
 		})
 	})

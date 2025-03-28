@@ -635,7 +635,8 @@
 		padding-left: 12px;
 	}
 </style>
-<style>
+<style lang="scss"  scoped>
+
 	.phone-view {
 		.el-select {
 			.el-input__wrapper {
@@ -655,3 +656,4 @@
 		}
 	}
 </style>
+
