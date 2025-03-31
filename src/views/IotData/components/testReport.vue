@@ -45,10 +45,6 @@
             </el-table-column>
             <el-table-column label="检测账号" align="center" prop="nickName"  >
             </el-table-column>
-            <el-table-column label="关卡名称" align="center" prop="trainName"  v-if="props.deviceType=='智能多维身心训练系统'" >
-            </el-table-column>
-
-            
             <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
                 <template #default="scope">
                     <el-button  type="primary"   text @click="handleUpdate(scope.row)" >查看报告</el-button>

@@ -1,11 +1,7 @@
 <template>
 	<router-view :key="key" />
 </template>
-<!-- <script
-async
-defer
-src="">
-</script> -->
+
 <script setup>
 	import useSettingsStore from '@/store/modules/settings'
 	import {
@@ -16,16 +12,12 @@ src="">
 		return route.path + Math.random();
 	});
 	onMounted(() => {
-  const script = document.createElement('script');
-  script.src = 'http://120.27.18.198:8080/api/application/embed?protocol=http&host=120.27.18.198:8080&token=cafb361cba2a3175';
-  document.body.appendChild(script);
 		nextTick(() => {
-			// ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê½
+			// ³õÊ¼»¯Ö÷ÌâÑùÊ½
 			handleThemeStyle(useSettingsStore().theme)
 		})
 	})
 </script>
-
 <style>
 	body,
 	html,
@@ -105,7 +97,7 @@ src="">
 		top: 20vh;
 	}
 
-	/* É¸Ñ¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ë¶¥ï¿½ï¿½ï¿½ß¶ï¿½ */
+	/* É¸Ñ¡ÏÂÀ­³éÌë¾àÀë¶¥²¿¸ß¶È */
 	._drawer {
 		position: absolute !important;
 		top: 10% !important;
@@ -116,7 +108,7 @@ src="">
 	}
 </style>
 <style lang="scss">
-	/* ï¿½ï¿½ï¿½à°´Å¥ï¿½ï¿½Ê½ */
+	/* ¸ü¶à°´Å¥ÑùÊ½ */
 	.custom-btn-more {
 		font-size: 22px !important;
 		letter-spacing: 2px;

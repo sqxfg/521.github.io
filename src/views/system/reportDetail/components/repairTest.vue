@@ -70,7 +70,6 @@
 				this.$refs.formVal.resetFields();
 			},
 
-
 			// 添加/编辑框
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
