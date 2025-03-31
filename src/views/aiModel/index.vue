@@ -26,15 +26,21 @@
             class="_btn"
             type="primary"
             plain
-            v-hasPermi="['system:modelIndex:binding']"
+            v-hasPermi="['system:consultant:add']"
             @click="addUser('')"
           >
             绑定
           </el-button>
         </el-col>
+
+
+        <!-- <right-toolbar
+          v-model:showSearch="showSearch"
+          @queryTable="getList"
+        ></right-toolbar> -->
       </el-row>
       <!-- 点击导出 -->
-
+      <!-- <Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog> -->
   
       <el-table
         :data="tableData"
@@ -76,7 +82,7 @@
             <el-button
               size="small"
               type="primary"
-              v-hasPermi="['system:modelIndex:update']"
+              v-hasPermi="['system:consultant:edit']"
               link
               @click="addUser(scope.row, '1')"
             >
@@ -136,7 +142,7 @@
 
 
               pageNum: 1,
-          pageSize: 10,
+          pageSize: 1,
           aiName: "",
         }, //列表接口数据
         row: "", //编辑回显对象

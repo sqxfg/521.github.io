@@ -290,9 +290,8 @@ const handleLook = (e) => {
     proxy.$router.push({
       path: "/popular/popularInfo",
       query: {
-        id: e.id,
+        info: JSON.stringify(res.data),
         source: InfoSource.value,
-        type:res.data.type
       },
     });
   });
