@@ -218,7 +218,11 @@
       },
   
       reset() {
-        this.$refs.queryForm.resetFields();
+      this.queryParams={
+          pageNum: 1,
+          pageSize: 10,
+          aiName: "",
+      }
         this.getList();
       },
   

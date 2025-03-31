@@ -194,6 +194,7 @@
         type: "",
         sexList: "",
         cooperativeUnitList: "", // 合格单位
+        time:[],
         queryParams: {
           newWarning:'',
           sourceType:'',
@@ -222,6 +223,7 @@ handleExport(){
     , `聊天预警记录_${new Date().getTime()}.xlsx`);
 },
       changeDate(e){
+
         this.queryParams.startTime=e[0]
         this.queryParams.endTime=e[1]
       },
@@ -241,7 +243,17 @@ handleExport(){
       },
   
       reset() {
-        this.$refs.queryForm.resetFields();
+        this.time=[]
+        this.queryParams={
+               newWarning:'',
+          sourceType:'',
+          orgNameOrUsername:'',
+          startTime:'',
+          endTime:'',
+              pageNum: 1,
+          pageSize: 10,
+client: "",
+        }
         this.getList();
       },
   

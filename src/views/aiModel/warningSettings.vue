@@ -218,6 +218,7 @@ pageNum: 1,
       });
   
             getData("keyword_type").then((res) => {
+          
         this.keywordTypeList = res.data;
       });
       getData("org_nature").then((res) => {
@@ -260,7 +261,13 @@ pageNum: 1,
       },
   
       reset() {
-        this.$refs.queryForm.resetFields();
+this.queryParams={
+      keyword:"",
+      type:"",
+      orgNature:"",
+      pageNum: 1,
+      pageSize: 10,
+    }
         this.getList();
       },
       deleteKeyWord(row){

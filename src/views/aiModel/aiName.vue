@@ -164,7 +164,8 @@
       },
   
       reset() {
-        this.$refs.queryForm.resetFields();
+
+        this.queryParams.aiName = "";
         this.getList();
       },
   
