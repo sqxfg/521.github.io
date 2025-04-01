@@ -54,8 +54,7 @@
   <script>
 
 
-import { createDeepSeekApp
- } from "@/api/aiModel/index";
+import { createDeepSeekApp} from "@/api/aiModel/index";
   export default {
     data() {
       return {
