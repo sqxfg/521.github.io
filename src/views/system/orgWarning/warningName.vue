@@ -12,6 +12,9 @@
 					<el-button class="" type="warning" plain @click="exportWarningName()">导出预警名单</el-button>
 				</el-col>
 				<el-col :span="1.5">
+					<el-button class="" type="warning" plain @click="exportWarningReport()">导出报告</el-button>
+				</el-col>
+				<el-col :span="1.5">
 					<el-button class="" type="warning" plain @click="goWarningProcessing('isBatch')">批量处理</el-button>
 				</el-col>
 				<el-col :span="1.5">
@@ -146,6 +149,8 @@
 			</referral>
 			<warningRecord :showWarning="showWarning" ref="addUser" :type="type" :tableCheckedVal="tableCheckedVal">
 			</warningRecord>
+			<importDataView :showDialog="showDialog"  :importData="importData">
+			</importDataView>
 		</div>
 	</div>
 </template>
@@ -169,12 +174,10 @@
 	import referral from "./components/referral";
 
 
-
-
-
 	export default {
 		data() {
 			return {
+				showDialog: false,
 				showSearch: true,
 				queryParams: {
 					searchValue: "",
@@ -197,6 +200,7 @@
 				taskParent: "", //再测id
 				isDisabled: false,
 				visType: '',
+				importData:{}
 			};
 		},
 		components: {
@@ -220,7 +224,7 @@
 						},
 					});
 				} else if (getStorage('reportsLimitation') == '1') {
-						let url=row.orgTaskReportList[index].reportUrl
+					let url = row.orgTaskReportList[index].reportUrl
 					if (url) {
 						window.open(`https://view.officeapps.live.com/op/view.aspx?src=${url}`)
 					} else {
@@ -231,8 +235,8 @@
 						});
 					}
 				}
-				
-				
+
+
 			},
 			indexMethod(index) {
 				return (
@@ -383,7 +387,7 @@
 			getList() {
 				this.loading = true;
 				this.queryParams.taskId = this.$route.query.taskId;
-				this.queryParams.tenantName=getTenantName()
+				this.queryParams.tenantName = getTenantName()
 				getWarnVisitorList(this.queryParams).then((res) => {
 					this.tableData = res.rows;
 					this.total = res.total;
@@ -392,7 +396,24 @@
 					}, 800);
 				});
 			},
+			exportWarningReport() {
+				let data = {}
 
+				// data = {
+				// 	taskId: this.queryParams.taskId,
+				// 	status: this.queryParams.status,
+				// 	orgId: getStorage("orgId")
+				// }
+				// this.importData = {
+				// 	title: "导出预警名单报告",
+				// 	content: `您是否要导出报告数据?`,
+				// 	data: data,
+				// 	url: "testtask/testtask/exportTaskTester",
+				// 	fileName: `预警名单报告${this.getNowData()}.xlsx`,
+				// 	importType: e,
+				// 	showEnd: this.showListIcon
+				// }
+			},
 			exportWarningName() {
 				let d = new Date();
 				let str = "";
