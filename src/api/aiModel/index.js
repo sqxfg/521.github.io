@@ -84,7 +84,7 @@ export function getKeywordPage(params) {
 }
 
 
-//分页用户数据
+//分页用户数据 超级管理员用
 export function getMaxKbWarningUserList(params) {
 	return request({
 		url: 'maxkb/keyword/getMaxKbWarningUserList',
@@ -92,6 +92,16 @@ export function getMaxKbWarningUserList(params) {
 		params
 	})
 }
+//用户管理员用
+export function getWarningDeptUserList(params) {
+	return request({
+		url: 'maxkb/keyword/getWarningDeptUserList',
+		method: 'get',
+		params
+	})
+}
+
+
 
 //查询用户详情
 export function getWarningUserVo(id) {
@@ -127,6 +137,54 @@ export function batchDelKeyword(data) {
 	})
 }
 
+
+
+//添加提示词
+export function createDeepSeekApp(data) {
+	return request({
+		url: '/maxkb/deepSeek/createDeepSeekApp',
+		method: 'post',
+        data
+	})
+}
+
+
+
+//分页提示词
+export function getDeepSeekAppList(params) {
+	return request({
+		url:'/maxkb/deepSeek/getDeepSeekAppList',
+		method: 'get',
+        params
+	})
+}
+
+
+
+//删除提示词
+export function delDeepSeekApp(data) {
+	return request({
+		url: '/maxkb/deepSeek/delDeepSeekApp',
+		method: 'delete',
+        data
+	})
+}
+
+//解除预警
+export function updateUserWarning(data) {
+	return request({
+		url: '/maxkb/keyword/updateUserWarning',
+		method: 'post',
+        data
+	})
+}
+//操作记录
+export function getWarningRecordList(id) {
+	return request({
+		url: '/maxkb/keyword/getWarningRecordList?warningUserId='+id,
+		method: 'get',
+	})
+}
 
 
 
