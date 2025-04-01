@@ -1,25 +1,6 @@
 <template>
     <div class="app-container">
-      <el-form
-        :model="queryParams"
-        ref="queryForm"
-        :inline="true"
-        class="_form"
-        v-show="showSearch"
-        label-width="68px"
-      >
-        <el-form-item prop="searchValue">
-          <el-input
-            v-model="queryParams.aiName"
-            placeholder="请输入姓名"
-            class="_input"
-          />
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" icon="Search" @click="search">搜索</el-button>
-          <el-button icon="refresh" @click="reset">重置</el-button>
-        </el-form-item>
-      </el-form>
+    
       <el-row :gutter="10" class="mb8 mt18">
         <el-col :span="1.5">
           <el-button

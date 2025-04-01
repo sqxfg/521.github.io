@@ -110,7 +110,7 @@
             <span>{{getTime(scope.row.createTime)}}</span>
             </template>
         </el-table-column>
-        <el-table-column prop="类别" label="是否推送通知" />
+        <!-- <el-table-column prop="类别" label="是否推送通知" /> -->
 
         
 
