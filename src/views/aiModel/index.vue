@@ -11,7 +11,7 @@
         <el-form-item prop="searchValue">
           <el-input
             v-model="queryParams.aiName"
-            placeholder="请输入姓名"
+            placeholder="请输入名称"
             class="_input"
           />
         </el-form-item>
@@ -166,7 +166,7 @@
       },
   
       reset() {
-        this.$refs.queryForm.resetFields();
+        this.queryParams.aiName=''
         this.getList();
       },
   
