@@ -126,7 +126,7 @@
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
-			lookReport(row,index) {
+			lookReport(e,index) {
 				let scaleId=e.orgTaskReportList[index].scaleId
 				this.$router.push({
 					path: "/testTask/individualReport",
