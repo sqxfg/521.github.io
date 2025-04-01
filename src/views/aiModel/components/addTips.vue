@@ -15,23 +15,26 @@
           <div class="el-drawer-line"></div>
       <el-form label-width="120px"    style="max-width: 600px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
         <el-form-item prop="aiName" label="AI应用 : ">
-            <el-select placeholder="请选择AI应用"     v-model="formVal.aiName">
-            <el-option
-                :label="item.aiName"
-                :value="item.id"
-                v-for="(item, index) of aiList"
-                :key="index"
-               
-            />
-          </el-select>
+          <el-input
+            class="input"
+            v-model="formVal.aiName"
+        
+          />
+
         </el-form-item>
+        <el-form-item prop="temperature" label="采样温度 : ">
+          <el-input-number      v-model="formVal.temperature" :precision="1" :step="0.1" :max="2" :min="0" />
+    
+
+        </el-form-item>
+        <div class="_inputTit">采样温度：介于 0 和 2 之间。更高的值，如 0.8，使输出更随机，而更低的值，如 0.2，会使其更加集中和确定。</div>
         <div  class="inputTitle">&nbsp;&nbsp;提示词：</div>
         <el-form-item prop="tips" >
           <el-input
             class="_input"
             v-model="formVal.tips"
             placeholder="请输入提示词"
-            :autosize="{ minRows: 30, maxRows: 54 }"
+            :autosize="{ minRows: 25, maxRows: 44 }"
             type="textarea"
           />
         </el-form-item>
@@ -51,7 +54,8 @@
   <script>
 
 
-import { createAi } from "@/api/aiModel/index";
+import { createDeepSeekApp
+ } from "@/api/aiModel/index";
   export default {
     data() {
       return {
@@ -79,6 +83,13 @@ import { createAi } from "@/api/aiModel/index";
                 required: true,
                 trigger: "change",
                 message: "提示词不能为空",
+                },
+            ],
+            temperature:[
+                {
+                required: true,
+                trigger: "blur",
+                message: "采样温度不能为空",
                 },
             ],
         },
@@ -110,7 +121,7 @@ import { createAi } from "@/api/aiModel/index";
         this.$refs[formName].validate((val) => {
 
           if (val) {
-            createAi(this.formVal).then(res=>{
+            createDeepSeekApp(this.formVal).then(res=>{
                 if(res.data){
                     this.$message({
                         message: "操作成功",
@@ -179,6 +190,9 @@ import { createAi } from "@/api/aiModel/index";
     color: rgb(96, 98, 102);
     padding-left: 11%;
   }
+  .input{
+    width: 94%;
+  }
   ._input {
     padding-left: 12%;
     width: 95%;
@@ -236,6 +250,12 @@ import { createAi } from "@/api/aiModel/index";
     color: #F56C6C;
     font-size: 14px;
     content: "*";
+}
+._inputTit{
+    padding-left: 12%;
+    color: #999;
+    font-size: 12px;
+    margin: 10px 0;
 }
   </style>
   

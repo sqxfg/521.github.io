@@ -62,7 +62,8 @@
         <el-table-column prop="aiName" label="AI名称" />
 
         <el-table-column prop="tips" label="提示词" />
-
+        <el-table-column prop="temperature" label="采样温度" />
+        
 
 
 
@@ -116,7 +117,7 @@
   import { getData } from "@/api/dictionaryTable";
   import { listConsultant} from "@/api/system/consultant";
   import {getCounselorOrg} from '@/api/cooperate/index'
-  import { getMaxKbApiList,getMaxKbDtAiList,deleteDtAi} from "@/api/aiModel/index";
+  import { getMaxKbApiList,getMaxKbDtAiList,delDeepSeekApp,getDeepSeekAppList} from "@/api/aiModel/index";
   export default {
     data() {
       return {
@@ -141,7 +142,7 @@
 
               pageNum: 1,
           pageSize: 10,
-          aiName: "",
+
         }, //列表接口数据
         row: "", //编辑回显对象
         loading: true,
@@ -190,7 +191,7 @@
         type: "warning",
       })
         .then(() => {
-            deleteDtAi(val.id).then((response) => {
+          delDeepSeekApp([val.id]).then((response) => {
             this.$message({
               message: response.msg || "删除成功",
               type: "success",
@@ -221,13 +222,8 @@
   
       getList() {
         this.loading = true;
-        getMaxKbDtAiList({
-          
-            pageNum: 1,
-          pageSize: 999,
-        }).then((res) => {
+        getDeepSeekAppList(this.queryParams).then((res) => {
           this.tableData = res.rows;
-          this.aiList = res.rows;
           this.total = res.total;
   
           setTimeout(() => {

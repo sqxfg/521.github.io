@@ -21,7 +21,7 @@
                 </div>
                 <div  class="disflex spbetn">
                     <div class="every">最新时间：{{ data.userInfos.updateTime }}</div>
-                    <div class="every">数据来源：{{ data.userInfos.sourceType }}</div>
+                    <div class="every">数据来源：{{ data.userInfos.sourceType==0?'抱抱兔家园':data.userInfos.sourceType==1?'百灵家园':data.userInfos.sourceType==2?'心理智慧服务站':'' }}</div>
                 </div>
                 <div class="salTitle">
                     <UniversalTitle :Title="'预警数据'"></UniversalTitle>
@@ -51,15 +51,15 @@
                     <div class="every">触发预警词：<span>{{  data.userInfos.severeNum }}</span>  【重度】</div>
                     
                 </div>
-                   <!-- <div class="salTitle">
+                   <div class="salTitle">
                     <UniversalTitle :Title="'状态变更记录'"></UniversalTitle>
                 </div>
-                <div class="disflex spbetn">
+                <div class="disflex spbetn" v-for="item in  data.recordList"  :key="item.id">
                 
-                    <div class="every">2023-09-29 22:12</div>
-                    <div class="every">管理员%张老师（13437263432)%</div>
-                    <div class="every">将预警状态【轻度】修改为了【正常】</div>
-                </div> -->
+                    <div class="every">{{getTime(item.createTime)}}</div>
+                    <div class="every">{{ item.record }}</div>
+                
+                </div>
 
             </div>
             <div class="rightContent">
@@ -68,7 +68,7 @@
                         <div class="back" @click="data.messsageType=0">  <el-icon><ArrowLeftBold /></el-icon>   </div>
                      
                             <div class="title">
-                                <div  class="bigtit">{{data.userInfos==0?'道图心理':'心悦灵'}}</div>
+                                <div  class="bigtit">{{data.userInfos.client}}</div>
                                 <div>您身边的AI助手</div>
                             </div>
                             <div class="back">    </div>
@@ -111,8 +111,8 @@
 
 									<div>
 
-                                        <div>{{ message.answerText }}</div>
-                                        <img :src="maxkbUrl+matchKh(message.answerText)"
+                                        <div>{{ matchKh(message.answerText,1) }}</div>
+                                        <img :src="data.maxkbUrl+matchKh(message.answerText)"  style="width: 200px;height: auto;"
 											v-if='matchKh(message.answerText)' alt="">
 									</div>
 
@@ -141,10 +141,11 @@
 <script setup>
 import backTop from './components/backTop.vue';
 import { getCurrentInstance, reactive, ref, ref as defineRef  } from 'vue';
-import { getWarningUserVo,getChatRecordList,getChatRecordSearch} from "@/api/aiModel/index";
+import { getWarningUserVo,getChatRecordList,getChatRecordSearch,getWarningRecordList} from "@/api/aiModel/index";
 import { Document, Packer, Paragraph, TextRun,HeadingLevel } from "docx";
 import saveAs from "file-saver";
 const data=reactive({
+  recordList:[],
     messsageType:0,  //0为聊天记录 1为搜索记录
     search:'',
     message:[],
@@ -189,10 +190,10 @@ function highlightText(text) {
 
 
 
-
 const getUserVo=(id)=>{
     getWarningUserVo(id).then(res=>{
         if(res.data){
+   
             data.userInfos=res.data  
             data.userInfos.num=(res.data.mildStatus?res.data.mildStatus.length:0)+(res.data.moderateStatus?res.data.moderateStatus.length:0)+(res.data.severeStatus?res.data.severeStatus.length:0)
         
@@ -202,7 +203,40 @@ const getUserVo=(id)=>{
         }
 
     })
+
+    getWarningRecordList(id).then(res=>{
+      if(res.data){
+       data.recordList=res.data
+      }
+    })
 }
+const matchKh=(str, i)=>{
+     const regex = /!\[.*?\]\((.*?)\)/g; // 匹配 Markdown 图片格式 ![alt](path)
+      let match;
+      if ((match = regex.exec(str)) !== null) {
+		if (i) {
+	// 去掉 Markdown 图片格式和 <url> 标签及其内容
+	  let left = str.replace(/!.*$/s, '');
+			return left 
+		
+		} else {
+			let center = match[1] ?  match[1] : ''
+      console.log(center)
+			return center
+		
+		}
+		
+		     
+
+      } else if (i) {//无图片是文字
+					console.log(str.trim().replace(/\\n/g, '&nbsp;')) 
+				
+					return str.trim().replace(/\\n/g, '&nbsp;')
+
+				} else { //无图片的图片（不显示image标签）
+					return false;
+				}
+			}
 const  exportss=()=>{
     console.log(1233)
    // 创建一个新的 Word 文档
@@ -271,29 +305,6 @@ const  exportss=()=>{
 
 
 
-const matchKh=(str, i)=>{
-		const parts = str.split(/[\(\)]/);
-
-				if (parts) { //有图片
-					if (i) {
-						let left=parts[0]?parts[0]:''
-						let right=parts[2]?parts[2]:''
-						return left+right
-		
-					} else {
-						let center=parts[1]?parts[1]:''
-					return center
-
-					}
-
-				} else if (i) { //无图片是文字
-
-					return str.trim().replace(/\\n/g, '<br>')
-
-				} else { //无图片的图片（不显示image标签）
-					return false;
-				}
-			}
 const handleScroll = (event) => {
     const dialog = event.target;
       if (dialog.scrollTop+dialog.clientHeight+1==dialog.scrollHeight&&data.loading) {
@@ -307,6 +318,16 @@ const handleScroll = (event) => {
 
 
 }; 
+const getTime=(dateString)=>{
+  const date = new Date(dateString);
+    const year = date.getFullYear();
+    const month = ('0' + (date.getMonth() + 1)).slice(-2); // 月份是从0开始的
+    const day = ('0' + date.getDate()).slice(-2);
+    const hours = ('0' + date.getHours()).slice(-2);
+    const minutes = ('0' + date.getMinutes()).slice(-2);
+    const seconds = ('0' + date.getSeconds()).slice(-2);
+    return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+}
 const setupObserver=()=> {
     const observer = new IntersectionObserver(entries => {
         console.log(entries[0].isIntersecting)
@@ -507,7 +528,7 @@ border-radius: 15px !important;
     color: #FFFFFF;
     font-size: 14px;
     border-radius: 14px 0px 14px 14px;
-    margin-bottom: 5px;
+    margin: 5px 0;
     
 }
 .thinking{
