@@ -125,13 +125,14 @@
 			lookReport(index, row) {
 				
 				if (index == 0) {
+					let orgId=this.$route.query.orgId==getStorage('orgId')?'':getStorage('orgId')
 					this.$router.push({
 						path: "teamReport",
 						query: {
 							taskId: this.tableData[0].taskId,
 							taskName: this.tableData[0].taskName,
-							strId: this.tableData[0].strId,
-							reportType:'0'
+							reportType:'0',
+							orgId:orgId
 						}
 					})
 					// if(getStorage('reportsLimitation')=='0'){

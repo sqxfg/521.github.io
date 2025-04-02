@@ -467,7 +467,9 @@
 					taskId: this.taskId,
 					tenantName: getTenantName(),
 					strId: this.strId,
-					reportType:this.$route.query.reportType
+					reportType:this.$route.query.reportType,
+					orgId:this.$route.query.orgId
+					
 				}
 				getWebGroupData(data).then(res => {
 					setTimeout(() => {

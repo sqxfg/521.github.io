@@ -317,6 +317,7 @@
 						path: "testtaskCheckDetail",
 						query: {
 							taskId: row.taskId,
+							orgId:row.orgId
 						}
 					});
 				}
