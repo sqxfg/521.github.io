@@ -130,7 +130,8 @@
 						query: {
 							taskId: this.tableData[0].taskId,
 							taskName: this.tableData[0].taskName,
-							strId: this.tableData[0].strId
+							strId: this.tableData[0].strId,
+							reportType:'0'
 						}
 					})
 					// if(getStorage('reportsLimitation')=='0'){
@@ -161,7 +162,8 @@
 							taskId: row.taskId,
 							taskName: row.taskName,
 							scaleId: row.scaleId,
-							strId: row.strId
+							strId: row.strId,
+							
 						}
 					})
 					// if(getStorage('reportsLimitation')=='0'){

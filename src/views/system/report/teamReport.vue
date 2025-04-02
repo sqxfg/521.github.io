@@ -466,7 +466,8 @@
 				let data = {
 					taskId: this.taskId,
 					tenantName: getTenantName(),
-					strId: this.strId
+					strId: this.strId,
+					reportType:this.$route.query.reportType
 				}
 				getWebGroupData(data).then(res => {
 					setTimeout(() => {
