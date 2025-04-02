@@ -285,6 +285,7 @@
 									type: 'success'
 								});
 								this.$refs.TABLE.clearSelection();
+								this.tableCheckedVal=[]
 								this.isShow = false
 								this.getList()
 							}
