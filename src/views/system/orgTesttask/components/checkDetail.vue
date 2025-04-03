@@ -16,7 +16,7 @@
 					<el-button class="_btn" plain type="primary" @click="lookReport('0')">团体报告</el-button>
 				</el-col>
 				<el-col :span="1.5">
-					<el-button class="_btn" plain type="warning" @click="exportList">导出选项统计</el-button>
+					<!-- <el-button class="_btn" plain type="warning" @click="exportList">导出选项统计</el-button> -->
 				</el-col>
 
 				<!-- <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar> -->
@@ -125,12 +125,14 @@
 			lookReport(index, row) {
 				
 				if (index == 0) {
+					let orgId=this.$route.query.orgId==getStorage('orgId')?'':getStorage('orgId')
 					this.$router.push({
 						path: "teamReport",
 						query: {
 							taskId: this.tableData[0].taskId,
 							taskName: this.tableData[0].taskName,
-							strId: this.tableData[0].strId
+							reportType:'0',
+							orgId:orgId
 						}
 					})
 					// if(getStorage('reportsLimitation')=='0'){
@@ -161,7 +163,8 @@
 							taskId: row.taskId,
 							taskName: row.taskName,
 							scaleId: row.scaleId,
-							strId: row.strId
+							strId: row.strId,
+							
 						}
 					})
 					// if(getStorage('reportsLimitation')=='0'){
@@ -215,6 +218,10 @@
 	}
 </script>
 <style scoped>
+	._table{
+		height: 72vh;
+		overflow-y: auto;
+	}
 	._btn_flex {
 		display: flex;
 		justify-content: end;

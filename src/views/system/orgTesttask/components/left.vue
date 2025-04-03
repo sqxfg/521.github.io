@@ -13,6 +13,7 @@
 					<el-option label="已停用" value="3" />
 					<el-option label="已结束" value="4" />
 				</el-select>
+				
 			</el-form-item>
 			<el-form-item prop="visType">
 				<el-select placeholder="请选择人员类型" v-model="queryParams.visType">
@@ -316,6 +317,7 @@
 						path: "testtaskCheckDetail",
 						query: {
 							taskId: row.taskId,
+							orgId:row.orgId
 						}
 					});
 				}
