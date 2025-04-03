@@ -248,7 +248,7 @@
 				let arr = []
 
 				if (e.target._value == 0) {
-						this.groupList = this.groupList.filter(item => item.dictValue == 1)
+						this.groupList = this.groupList.filter(item => item.dictValue == 0)
 				} else {
 					this.getTask_group()
 				}
@@ -400,7 +400,7 @@
 					}
 					// 个体没有附属单位
 					if (this.formVal.taskType == '0') {
-						this.groupList = this.groupList.filter(item => item.dictValue == 1)
+						this.groupList = this.groupList.filter(item => item.dictValue == 0)
 					}
 				})
 			},
