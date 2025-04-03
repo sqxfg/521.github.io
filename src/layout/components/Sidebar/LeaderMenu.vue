@@ -263,7 +263,7 @@ moduleList.value = [
 
   {
     title: "预约咨询",
-    router: "popular/content",
+    router: "reservation/counselor",
     src: "../assets/images/bgImage/indexIocn5.png",
   },
 ];
@@ -331,10 +331,10 @@ function goIndex() {
 }
 
 function toRouter(index) {
-  if (index == "4") {
-    proxy.$modal.msgWarning("暂未上线，敬请期待！");
-    return false;
-  }
+  //   if (index == "4") {
+  //     proxy.$modal.msgWarning("暂未上线，敬请期待！");
+  //     return false;
+  //   }
   let url = moduleList.value[index].router;
   let menuId = moduleList.value[index].menuId;
   let routers = usePermissionStore().routes;
