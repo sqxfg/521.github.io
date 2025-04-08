@@ -4,7 +4,7 @@
 		<div class="app-container backfroundNone">
 			<el-row :gutter="10" class="mb8" style="margin-top: 25px">
 
-				<el-col :span="1.5">
+				<el-col :span="1.5" v-if="disabledBtn">
 					<el-button class="" :disabled="isDisabled" v-hasPermi="['system:orgWarning:againTest']"
 						type="primary" plain @click="AgainTest()">再次测评</el-button>
 				</el-col>
@@ -197,6 +197,7 @@
 				taskParent: "", //再测id
 				isDisabled: false,
 				visType: '',
+				disabledBtn:false,
 			};
 		},
 		components: {
@@ -423,6 +424,13 @@
 			},
 		},
 		mounted() {
+			let orgId = this.$route.query.orgId
+			// 说明这个任务是当前单位发起
+			if (orgId == getStorage("orgId")) {
+				this.disabledBtn = true
+			} else {
+				this.disabledBtn = false
+			}
 			this.visType = this.$route.query.visType
 			this.taskParent = this.$route.query.taskParent;
 			this.taskStatus = this.$route.query.taskStatus;
