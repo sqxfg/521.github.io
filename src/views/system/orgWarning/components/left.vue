@@ -155,7 +155,8 @@
 						taskParent: row.taskParent,
 						taskType: row.taskType,
 						templateId: row.templateId,
-						visType:row.visType  
+						visType:row.visType  ,
+						orgId:row.orgId
 					}
 				});
 			},
