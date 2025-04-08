@@ -94,9 +94,47 @@
               <div class="title-box" style="position: absolute; left: 100px">
                 <div>数值展示最近一次测量数值</div>
                 <div style="margin-top: 5px">
-                  {{ respiratoryRate.createTime }}
+                  {{ hrv.createTime }}
                 </div>
               </div>
+            </div>
+          </el-col>
+          <el-col :span="8" style="margin-top: 40px">
+            <div class="top-item">
+              <div>HRV</div>
+              <div class="yuan-box">
+                <div>{{ hrv.value }}</div>
+                <div>ms</div>
+              </div>
+              <div class="title-box" style="position: absolute; left: 100px">
+                <div>数值展示最近一次测量数值</div>
+                <div style="margin: 5px">
+                  {{ hrv.createTime }}
+                </div>
+                <div>基准 : 20-60ms</div>
+              </div>
+            </div>
+          </el-col>
+          <el-col :span="8" style="margin-top: 40px">
+            <div class="top-item">
+              <div>疲劳度</div>
+              <div
+                class="chartsItem"
+                ref="mycharts"
+                id="popularSciencId3"
+                style="width: 80%; height: 200px"
+              ></div>
+            </div>
+          </el-col>
+          <el-col :span="8" style="margin-top: 40px">
+            <div class="top-item">
+              <div>压力</div>
+              <div
+                class="chartsItem"
+                ref="mycharts"
+                id="popularSciencId4"
+                style="width: 80%; height: 200px"
+              ></div>
             </div>
           </el-col>
         </el-row>
@@ -133,6 +171,7 @@ export default {
       },
       temperature: {},
       respiratoryRate: {},
+      hrv: {},
       // 表单参数
       form: {},
       // 表单校验
@@ -511,6 +550,202 @@ export default {
         true
       );
     },
+    drawLine3(data, xAxis) {
+      let myChart = echarts.init(document.getElementById("popularSciencId3"));
+      // 直方图
+      myChart.setOption(
+        {
+          tooltip: {
+            // 触发类型，默认数据触发，可选为：'item' | 'axis'
+            trigger: "axis",
+          },
+          grid: {
+            bottom: "5%", // 距离底部的距离
+            containLabel: true, // 包含坐标轴的标签
+          },
+          legend: {
+            top: "10%",
+          },
+
+          xAxis: {
+            type: "category",
+            data: xAxis,
+
+            axisLabel: {
+              show: true, // 确保标签显示
+            },
+          },
+          tooltip: {
+            trigger: "item",
+            formatter: "{c}",
+          },
+          yAxis: {
+            axisLine: {
+              show: true,
+              lineStyle: {
+                color: "#6E7079",
+              },
+            },
+
+            // 设置最小整数尺寸，保证轴的标签始终为整数
+            minInterval: 1,
+            type: "value",
+            splitLine: {
+              show: true,
+              lineStyle: {
+                color: "#274463", // 网格线颜色
+                type: "dashed", // 线的类型，可以是 'solid', 'dashed', 或 'dotted'
+              },
+            },
+          },
+          series: [
+            {
+              data: data,
+              type: "bar",
+              barWidth: 15,
+              itemStyle: {
+                // 定义一个渐变色
+                color: function (params) {
+                  var colorList = [
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#23902E", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#3575C5", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#D48912", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    // ... 更多渐变色
+                  ];
+                  return colorList[params.dataIndex % colorList.length];
+                },
+              },
+            },
+          ],
+        },
+        true
+      );
+    },
+    drawLine4(data, xAxis) {
+      let myChart = echarts.init(document.getElementById("popularSciencId4"));
+      // 直方图
+      myChart.setOption(
+        {
+          tooltip: {
+            // 触发类型，默认数据触发，可选为：'item' | 'axis'
+            trigger: "axis",
+          },
+          grid: {
+            bottom: "5%", // 距离底部的距离
+            containLabel: true, // 包含坐标轴的标签
+          },
+          legend: {
+            top: "10%",
+          },
+
+          xAxis: {
+            type: "category",
+            data: xAxis,
+
+            axisLabel: {
+              show: true, // 确保标签显示
+            },
+          },
+          tooltip: {
+            trigger: "item",
+            formatter: "{c}",
+          },
+          yAxis: {
+            axisLine: {
+              show: true,
+              lineStyle: {
+                color: "#6E7079",
+              },
+            },
+
+            // 设置最小整数尺寸，保证轴的标签始终为整数
+            minInterval: 1,
+            type: "value",
+            splitLine: {
+              show: true,
+              lineStyle: {
+                color: "#274463", // 网格线颜色
+                type: "dashed", // 线的类型，可以是 'solid', 'dashed', 或 'dotted'
+              },
+            },
+          },
+          series: [
+            {
+              data: data,
+              type: "bar",
+              barWidth: 15,
+              itemStyle: {
+                // 定义一个渐变色
+                color: function (params) {
+                  var colorList = [
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#23902E", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#3575C5", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      {
+                        offset: 0,
+                        color: "#D48912", // 柱图顶部颜色
+                      },
+                      {
+                        offset: 1,
+                        color: "transparent", // 柱图底部颜色
+                      },
+                    ]),
+                    // ... 更多渐变色
+                  ];
+                  return colorList[params.dataIndex % colorList.length];
+                },
+              },
+            },
+          ],
+        },
+        true
+      );
+    },
     getList() {
       let data = {
         id: JSON.parse(this.$route.query.detail).id,
@@ -545,6 +780,23 @@ export default {
         this.drawLine2(yAxis2, yAxis3, xAxis2);
         this.temperature = res.data.temperature;
         this.respiratoryRate = res.data.respiratoryRate;
+        this.hrv = res.data.hrv;
+        let fatigueValue = res.data.fatigueValue;
+        let xAxis4 = [];
+        let yAxis4 = [];
+        fatigueValue.forEach((item) => {
+          xAxis4.push(item.time.substring(0, 5));
+          yAxis4.push(item.value);
+        });
+        this.drawLine3(yAxis4, xAxis4);
+        let pressure = res.data.pressure;
+        let xAxis5 = [];
+        let yAxis5 = [];
+        pressure.forEach((item) => {
+          xAxis5.push(item.time.substring(0, 5));
+          yAxis5.push(item.value);
+        });
+        this.drawLine4(yAxis5, xAxis5);
       });
     },
 
