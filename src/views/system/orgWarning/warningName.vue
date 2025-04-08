@@ -4,15 +4,12 @@
 		<div class="app-container backfroundNone">
 			<el-row :gutter="10" class="mb8" style="margin-top: 25px">
 
-				<el-col :span="1.5">
+				<el-col :span="1.5" v-if="disabledBtn">
 					<el-button class="" :disabled="isDisabled" v-hasPermi="['system:orgWarning:againTest']"
 						type="primary" plain @click="AgainTest()">再次测评</el-button>
 				</el-col>
 				<el-col :span="1.5">
 					<el-button class="" type="warning" plain @click="exportWarningName()">导出预警名单</el-button>
-				</el-col>
-				<el-col :span="1.5">
-					<el-button class="" type="warning" plain @click="exportWarningReport()">导出报告</el-button>
 				</el-col>
 				<el-col :span="1.5">
 					<el-button class="" type="warning" plain @click="goWarningProcessing('isBatch')">批量处理</el-button>
@@ -149,8 +146,6 @@
 			</referral>
 			<warningRecord :showWarning="showWarning" ref="addUser" :type="type" :tableCheckedVal="tableCheckedVal">
 			</warningRecord>
-			<importDataView :showDialog="showDialog"  :importData="importData">
-			</importDataView>
 		</div>
 	</div>
 </template>
@@ -174,10 +169,12 @@
 	import referral from "./components/referral";
 
 
+
+
+
 	export default {
 		data() {
 			return {
-				showDialog: false,
 				showSearch: true,
 				queryParams: {
 					searchValue: "",
@@ -200,7 +197,7 @@
 				taskParent: "", //再测id
 				isDisabled: false,
 				visType: '',
-				importData:{}
+				disabledBtn:false,
 			};
 		},
 		components: {
@@ -212,31 +209,41 @@
 				this.$refs.TABLE.clearSelection();
 			},
 			lookReport(row, index) {
-				if (getStorage('reportsLimitation') == '0') {
-					let scaleId = row.orgTaskReportList[index].scaleId;
-					this.$router.push({
-						path: "individualReport",
-						query: {
-							taskId: row.taskId,
-							visitorId: row.visId,
-							scaleId: "",
-							templateId: this.$route.query.templateId,
-						},
-					});
-				} else if (getStorage('reportsLimitation') == '1') {
-					let url = row.orgTaskReportList[index].reportUrl
-					if (url) {
-						window.open(`https://view.officeapps.live.com/op/view.aspx?src=${url}`)
-					} else {
-						this.
-						this.$message({
-							message: "报告为次日生成，暂时无法查看",
-							type: "warning",
-						});
-					}
-				}
-
-
+				let scaleId = row.orgTaskReportList[index].scaleId;
+				this.$router.push({
+					path: "individualReport",
+					query: {
+						taskId: row.taskId,
+						visitorId: row.visId,
+						scaleId: "",
+						templateId: this.$route.query.templateId,
+					},
+				});
+				// if (getStorage('reportsLimitation') == '0') {
+				// 	let scaleId = row.orgTaskReportList[index].scaleId;
+				// 	this.$router.push({
+				// 		path: "individualReport",
+				// 		query: {
+				// 			taskId: row.taskId,
+				// 			visitorId: row.visId,
+				// 			scaleId: "",
+				// 			templateId: this.$route.query.templateId,
+				// 		},
+				// 	});
+				// } else if (getStorage('reportsLimitation') == '1') {
+				// 		let url=row.orgTaskReportList[index].reportUrl
+				// 	if (url) {
+				// 		window.open(`https://view.officeapps.live.com/op/view.aspx?src=${url}`)
+				// 	} else {
+				// 		this.
+				// 		this.$message({
+				// 			message: "报告为次日生成，暂时无法查看",
+				// 			type: "warning",
+				// 		});
+				// 	}
+				// }
+				
+				
 			},
 			indexMethod(index) {
 				return (
@@ -387,7 +394,7 @@
 			getList() {
 				this.loading = true;
 				this.queryParams.taskId = this.$route.query.taskId;
-				this.queryParams.tenantName = getTenantName()
+				this.queryParams.tenantName=getTenantName()
 				getWarnVisitorList(this.queryParams).then((res) => {
 					this.tableData = res.rows;
 					this.total = res.total;
@@ -396,24 +403,7 @@
 					}, 800);
 				});
 			},
-			exportWarningReport() {
-				let data = {}
 
-				// data = {
-				// 	taskId: this.queryParams.taskId,
-				// 	status: this.queryParams.status,
-				// 	orgId: getStorage("orgId")
-				// }
-				// this.importData = {
-				// 	title: "导出预警名单报告",
-				// 	content: `您是否要导出报告数据?`,
-				// 	data: data,
-				// 	url: "testtask/testtask/exportTaskTester",
-				// 	fileName: `预警名单报告${this.getNowData()}.xlsx`,
-				// 	importType: e,
-				// 	showEnd: this.showListIcon
-				// }
-			},
 			exportWarningName() {
 				let d = new Date();
 				let str = "";
@@ -434,6 +424,13 @@
 			},
 		},
 		mounted() {
+			let orgId = this.$route.query.orgId
+			// 说明这个任务是当前单位发起
+			if (orgId == getStorage("orgId")) {
+				this.disabledBtn = true
+			} else {
+				this.disabledBtn = false
+			}
 			this.visType = this.$route.query.visType
 			this.taskParent = this.$route.query.taskParent;
 			this.taskStatus = this.$route.query.taskStatus;
