@@ -110,15 +110,6 @@ const setData = (id) => {
       } else {
         data.dataDetail.avg = 0;
       }
-<<<<<<< HEAD
-      data.dataDetail.trainName=extractedContent(data.dataDetail.trainName)
-      let dataList=[],dataLists=[]
-      for (let i = 0; i <alllist.length; i++) {
-        if(i%2==0){
-          dataList.push(alllist[i])
-        }else{
-          dataLists.push(alllist[i])
-=======
       let dataList = [],
         dataLists = [];
       for (let i = 0; i < alllist.length; i++) {
@@ -126,7 +117,6 @@ const setData = (id) => {
           dataList.push(alllist[i]);
         } else {
           dataLists.push(alllist[i]);
->>>>>>> test
         }
       }
       let lists = {
