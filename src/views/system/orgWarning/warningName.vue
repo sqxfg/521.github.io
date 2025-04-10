@@ -21,7 +21,7 @@
 				</el-col>
 			</el-row>
 			<div>
-				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
+				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id"
 					border :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" stripe @select="selectVal"
 					@select-all="getSelectAllVal" ref="TABLE">
 					<template #empty>
