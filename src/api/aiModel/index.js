@@ -66,8 +66,6 @@ export function deleteDtAi(id) {
 
 
 
-<<<<<<< HEAD
-=======
 //添加关键词
 export function saveKeyword(data) {
 	return request({
@@ -189,5 +187,4 @@ export function getWarningRecordList(id) {
 }
 
 
->>>>>>> test
 
