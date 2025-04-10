@@ -10,7 +10,7 @@
       
     >
           <template #header>
-        <div class="_title">{{ row? "添加提示词":'编辑提示词'  }}</div>
+        <div class="_title">{{ !row? "添加提示词":'编辑提示词'  }}</div>
           </template>
           <div class="el-drawer-line"></div>
       <el-form label-width="120px"    style="max-width: 600px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
@@ -28,6 +28,17 @@
 
         </el-form-item>
         <div class="_inputTit">采样温度：介于 0 和 2 之间。更高的值，如 0.8，使输出更随机，而更低的值，如 0.2，会使其更加集中和确定。</div>
+
+        <el-form-item prop="code" label="code : ">
+          <el-input
+            class="input"
+            :disabled="type"
+            v-model="formVal.code"
+        
+          />
+
+        </el-form-item>
+
         <div  class="inputTitle">&nbsp;&nbsp;提示词：</div>
         <el-form-item prop="tips" >
           <el-input
@@ -60,6 +71,7 @@ import { createDeepSeekApp} from "@/api/aiModel/index";
       return {
         props: {
           multiple: true,
+        
         },
         isShow: false, //添加是否弹出
         isShowInterView: true,
@@ -67,10 +79,18 @@ import { createDeepSeekApp} from "@/api/aiModel/index";
         formVal: {
             aiName: "",
             tips:'',
+            code:'',
         },
         rules: {
    
             aiName: [
+                {
+                required: true,
+                trigger: "blur",
+                message: "AI应用不能为空",
+                },
+            ],
+            code: [
                 {
                 required: true,
                 trigger: "blur",
@@ -103,14 +123,18 @@ import { createDeepSeekApp} from "@/api/aiModel/index";
       },
   
       openDrawer() {
+        console.log(this.type)
       if(this.row){
         this.getRow(this.row);
       }else{
-
+        this.formVal = {
+          aiName: "",
+          tips:'',
+          code:'',
+        }
+      
       }
-          this.formVal= {
-            aiName: "",
-          }
+   
     
        
       },

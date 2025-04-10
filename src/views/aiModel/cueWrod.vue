@@ -62,6 +62,7 @@
         <el-table-column prop="aiName" label="AI名称" />
 
         <el-table-column prop="tips" label="提示词" />
+        <el-table-column prop="code" label="code" />
         <el-table-column prop="temperature" label="采样温度" />
         
 
@@ -74,7 +75,7 @@
               type="primary"
               v-hasPermi="['system:aiName:delete']"
 
-              @click="addTips(scope.row)"
+              @click="addTips(scope.row,'1')"
             >
               编辑
             </el-button>
@@ -208,9 +209,10 @@
 
       },
   
-      addTips(row) {
+      addTips(row,type) {
         this.rightDrawer = true;
         this.row = row;
+        this.type=type
         console.log(row)
       },
       goDetail(row) {
