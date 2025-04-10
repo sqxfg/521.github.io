@@ -1,19 +1,58 @@
 <template>
 	<router-view :key="key" />
 </template>
-
+<script
+async
+defer
+src="">
+</script>
 <script setup>
 	import useSettingsStore from '@/store/modules/settings'
 	import {
 		handleThemeStyle
 	} from '@/utils/theme'
+import { computed } from 'vue';
 	const route = useRoute();
+
 	const key = computed(() => {
+		if (route.path!= '/login' ) {
+		const script = document.createElement('script');
+script.src = 'http://120.27.18.198:8080/api/application/embed?protocol=http&host=120.27.18.198:8080&token=807dbdde8a31dd15';
+document.body.appendChild(script);
+const style = document.createElement('style');
+document.head.appendChild(style);
+
+// å®šä¹‰åŠ¨æ€æ ·å¼
+const dynamicStyle = `
+.maxkb-chat-button{
+ display:block;
+}
+`;
+
+// å°†æ ·å¼æ’å…¥åˆ° <style> æ ‡ç­¾ä¸­
+style.sheet.insertRule(dynamicStyle, style.sheet.cssRules.length);
+
+}else if(route.path=='/login'){
+	const style = document.createElement('style');
+document.head.appendChild(style);
+
+// å®šä¹‰åŠ¨æ€æ ·å¼
+const dynamicStyle = `
+.maxkb-chat-button{
+ display:none;
+}
+`;
+
+// å°†æ ·å¼æ’å…¥åˆ° <style> æ ‡ç­¾ä¸­
+style.sheet.insertRule(dynamicStyle, style.sheet.cssRules.length);
+}
+
 		return route.path + Math.random();
 	});
+
 	onMounted(() => {
 		nextTick(() => {
-			// ³õÊ¼»¯Ö÷ÌâÑùÊ½
+			// ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê½
 			handleThemeStyle(useSettingsStore().theme)
 		})
 	})
@@ -97,7 +136,7 @@
 		top: 20vh;
 	}
 
-	/* É¸Ñ¡ÏÂÀ­³éÌë¾àÀë¶¥²¿¸ß¶È */
+	/* É¸Ñ¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ë¶¥ï¿½ï¿½ï¿½ß¶ï¿½ */
 	._drawer {
 		position: absolute !important;
 		top: 10% !important;
@@ -108,7 +147,7 @@
 	}
 </style>
 <style lang="scss">
-	/* ¸ü¶à°´Å¥ÑùÊ½ */
+	/* ï¿½ï¿½ï¿½à°´Å¥ï¿½ï¿½Ê½ */
 	.custom-btn-more {
 		font-size: 22px !important;
 		letter-spacing: 2px;

@@ -1,6 +1,6 @@
 <!--  -->
 <template>
-  <div class="container"  v-loading="data.Loading">
+  <div class="container" v-loading="data.Loading">
     <backTop
       :routeName="'智能多维身心训练系统检测报告'"
       :export="exportFile"
@@ -15,9 +15,7 @@
                 <div class="w40">用户名：{{ data.dataDetail.userName }}</div>
               </div>
               <div class="scaleTit">
-                <div class="">
-                  关卡名称：{{ data.dataDetail.trainName }}
-                </div>
+                <div class="">关卡名称：{{ data.dataDetail.trainName }}</div>
               </div>
               <div class="scaleTit">
                 <div>训练时长：{{ data.dataDetail.trainTime }}</div>
@@ -27,32 +25,43 @@
           <div class="_body">
             <div class="intriduce border">
               <div class="topIcon">基础数据</div>
-              <div class="everyBg" :class="[data.dataDetail.trainType==0 ? 'strikeBg' : 'shoutBg']">
-                <div class="everyTit">{{ data.dataDetail.trainType==0 ? "击打数据" : "呐喊数据" }}</div>
+              <div
+                class="everyBg"
+                :class="[
+                  data.dataDetail.trainType == 0 ? 'strikeBg' : 'shoutBg',
+                ]"
+              >
+                <div class="everyTit">
+                  {{ data.dataDetail.trainType == 0 ? "击打数据" : "呐喊数据" }}
+                </div>
                 <div class="flex">
                   <div><img src="@/assets/images/shoutImg.png" alt="" /></div>
                   <div>
                     <div class="lin6">平均值</div>
-                    <div class="number">{{data.dataDetail.avg}}</div>
+                    <div class="number">{{ data.dataDetail.avg }}</div>
                   </div>
                   <div>
                     <div class="lin6">最高值</div>
-                    <div class="number">{{data.dataDetail.trainDataMax}}</div>
+                    <div class="number">{{ data.dataDetail.trainDataMax }}</div>
                   </div>
                   <div>
                     <div class="lin6">最低值</div>
-                    <div class="number">{{data.dataDetail.trainDataMin}}</div>
+                    <div class="number">{{ data.dataDetail.trainDataMin }}</div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="intriduce border" style="min-height: 400px">
-                <div class="topIcon">数据图展示</div>
-                <div class="titBg">
-                    {{ data.dataDetail.trainType==0? "击打" : "呐喊" }}
-                </div>
-                <div class="chartsItem" ref="mycharts" id="trainId" style="width:100%;height:100%;"></div>
-
+              <div class="topIcon">数据图展示</div>
+              <div class="titBg">
+                {{ data.dataDetail.trainType == 0 ? "击打" : "呐喊" }}
+              </div>
+              <div
+                class="chartsItem"
+                ref="mycharts"
+                id="trainId"
+                style="width: 100%; height: 100%"
+              ></div>
             </div>
           </div>
         </div>
@@ -65,9 +74,9 @@
 import backTop from "../components/backTop.vue";
 import html2canvas from "html2canvas";
 import { ElMessage } from "element-plus";
-import { getCurrentInstance, reactive } from "vue";;
-import * as echarts from 'echarts';
-let mychartss=echarts
+import { getCurrentInstance, reactive } from "vue";
+import * as echarts from "echarts";
+let mychartss = echarts;
 import { getDetailByIds, reportPdfExport } from "@/api/lotData";
 const encycontent =
   "心率是指每分钟心搏次数，正常人在安静、清醒的情况下心率范围为60-100次/分。心动过缓可见于健康青年人、运动员及睡眠状态。其他原因心动过缓包括颅内疾患、严重缺氧、低温、甲状腺功能减退以及某些减低心率的药物等。心动过速也可分为生理性、病理性两种。生理性的心动过速可见于健康人吸烟、饮茶、饮酒，体力劳动及情绪激动时。病理性心动过速可见发热、甲状腺功能亢进、贫血、疼痛、心衰、休克、某些药物应用等。无症状的心动过速或心动过缓一般无需治疗，但若有心慌、胸闷、气短等不适症状者，建议及时就诊。";
@@ -80,24 +89,28 @@ onMounted(() => {
   let id = proxy.$route.query.reportId;
   setData(id);
 });
-onBeforeUnmount(()=>{
-    mychartss.dispose
-})
-const extractedContent=(list)=>{
-      const startIndex = list.indexOf('《') + 1;
-      const endIndex = list.indexOf('》');
-      return list.substring(startIndex, endIndex);
-    }
+onBeforeUnmount(() => {
+  mychartss.dispose;
+});
+const extractedContent = (list) => {
+  const startIndex = list.indexOf("《") + 1;
+  const endIndex = list.indexOf("》");
+  return list.substring(startIndex, endIndex);
+};
 const setData = (id) => {
   getDetailByIds(id).then((res) => {
     if (res.data) {
       data.dataDetail = res.data;
-      let alllist=res.data.trainData.split(',')
+      let alllist = res.data.trainData.split(",");
       if (alllist.length) {
-        data.dataDetail.avg= (alllist.reduce((sum, num) => Number(sum) + Number(num), 0) / alllist.length).toFixed(2);
+        data.dataDetail.avg = (
+          alllist.reduce((sum, num) => Number(sum) + Number(num), 0) /
+          alllist.length
+        ).toFixed(2);
       } else {
-        data.dataDetail.avg= 0;
+        data.dataDetail.avg = 0;
       }
+<<<<<<< HEAD
       data.dataDetail.trainName=extractedContent(data.dataDetail.trainName)
       let dataList=[],dataLists=[]
       for (let i = 0; i <alllist.length; i++) {
@@ -105,106 +118,112 @@ const setData = (id) => {
           dataList.push(alllist[i])
         }else{
           dataLists.push(alllist[i])
+=======
+      let dataList = [],
+        dataLists = [];
+      for (let i = 0; i < alllist.length; i++) {
+        if (i % 2 == 0) {
+          dataList.push(alllist[i]);
+        } else {
+          dataLists.push(alllist[i]);
+>>>>>>> test
         }
-     
       }
-      let lists={
-  
-  listOne:{
-      data:dataLists,
-      name:data.dataDetail.trainType==0? "kg(击打)" : "dB(呐喊)",
-  },
+      let lists = {
+        listOne: {
+          data: dataLists,
+          name: data.dataDetail.trainType == 0 ? "kg(击打)" : "dB(呐喊)",
+        },
 
-  listThree:{
-      data:dataList,
-      name:'s/秒'
-  },
-  color:data.dataDetail.trainType==0?'#22B8CF':'#F08312'
-}
-console.log(lists)
-      drawLine(lists)
+        listThree: {
+          data: dataList,
+          name: "s/秒",
+        },
+        color: data.dataDetail.trainType == 0 ? "#22B8CF" : "#F08312",
+      };
+      console.log(lists);
+      drawLine(lists);
       data.Loading = false;
       // data.dataDetail.userSex=res.data.userSex
     }
   });
 };
-const  drawLine=(list)=>{
-                let myChart = echarts.init(document.getElementById('trainId'))
-                // 直方图
-                myChart.setOption({
-                    grid: {
-     
-        bottom: '20%',  // 距离底部的距离
-        top:'15%',
-        left:'3%',
-        right:'7%',
-    },
- 
-                    tooltip: {
+const drawLine = (list) => {
+  let myChart = echarts.init(document.getElementById("trainId"));
+  // 直方图
+  myChart.setOption(
+    {
+      grid: {
+        bottom: "20%", // 距离底部的距离
+        top: "15%",
+        left: "3%",
+        right: "7%",
+      },
+
+      tooltip: {
         // 触发类型，默认数据触发，可选为：'item' | 'axis'
-        trigger: 'axis'
-    },
-    xAxis: {
-
-     name: list.listThree.name,
-      type: 'category',
-      data: list.listThree.data,
-      axisLabel:{
-            show: true, // 确保标签显示
-          
-        
-
+        trigger: "axis",
+      },
+      xAxis: {
+        name: list.listThree.name,
+        type: "category",
+        data: list.listThree.data,
+        axisLabel: {
+          show: true, // 确保标签显示
         },
-    },
+      },
 
-    legend: {
-      icon: 'circle', // 设置图例为矩形形状
-top:'3%',
-left:'2%',
+      legend: {
+        icon: "circle", // 设置图例为矩形形状
+        top: "3%",
+        left: "2%",
 
-textStyle: {
-        color: '#B5C5D4' // 修改图例文字颜色为红色
-      }
-},
-    yAxis: {
-      axisLine: {
-              show: true,
-              lineStyle: {
-                color: "#6E7079",
-              },
-            },
-      splitLine: {
-            show: true,
-            lineStyle: {
-                color: '#274463', // 网格线颜色
-                type: 'dashed' // 线的类型，可以是 'solid', 'dashed', 或 'dotted'
-            }
+        textStyle: {
+          color: "#B5C5D4", // 修改图例文字颜色为红色
         },
-         
+      },
+      yAxis: {
+        axisLine: {
+          show: true,
+          lineStyle: {
+            color: "#6E7079",
+          },
+        },
+        splitLine: {
+          show: true,
+          lineStyle: {
+            color: "#274463", // 网格线颜色
+            type: "dashed", // 线的类型，可以是 'solid', 'dashed', 或 'dotted'
+          },
+        },
+
         // 设置最小整数尺寸，保证轴的标签始终为整数
         minInterval: 1,
-      type: 'value'
-    },
-    series: [
-      {
-        smooth: true,
-        name: list.listOne.name,
-        data:list.listOne.data,
-        itemStyle: {
-          color: list.color // 这里设置折线颜色
+        type: "value",
+      },
+      series: [
+        {
+          smooth: true,
+          name: list.listOne.name,
+          data: list.listOne.data,
+          itemStyle: {
+            color: list.color, // 这里设置折线颜色
+          },
+
+          lineStyle: {
+            //设置线条颜色
+            normal: {
+              color: list.color, // 折线线条颜色 偏蓝色
+            },
+          },
+
+          type: "line",
         },
-
-        lineStyle: {//设置线条颜色
-		                	  normal: {
-		                	    color: list.color,// 折线线条颜色 偏蓝色
-		                	  }
-                            },
-
-        type: 'line'
-      },  
-    ]
-  },true)
-            }
+      ],
+    },
+    true
+  );
+};
 const newimgeOne = () => {
   return new Promise((resolve) => {
     setTimeout(() => {
@@ -642,18 +661,18 @@ const downloadPDF = async (base64Images) => {
     }
   }
 }
-.titBg{
+.titBg {
   width: 100%;
   height: 50px;
   line-height: 50px;
- font-size: 24px;
+  font-size: 24px;
   color: #333;
   padding-left: 8%;
   background: url("@/assets/images/iconBg.png");
   background-size: 100% 100%;
   margin-bottom: 1vh;
 }
-.chartsItem{
-  min-height: 350px
-  }
+.chartsItem {
+  min-height: 350px;
+}
 </style>
