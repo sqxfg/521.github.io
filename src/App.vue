@@ -51,12 +51,14 @@ style.sheet.insertRule(dynamicStyle, style.sheet.cssRules.length);
 	});
 
 	onMounted(() => {
+
 		nextTick(() => {
 			// ��ʼ��������ʽ
 			handleThemeStyle(useSettingsStore().theme)
 		})
 	})
 </script>
+
 <style>
 	body,
 	html,
