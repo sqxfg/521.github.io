@@ -227,7 +227,7 @@ const renderChart = (mapName, mapData,state) => {
       symbol: 'image://'+ icon,
       showDelay: 100,
       formatter: (params) => {
-        if (params.data) {
+        if (params.data.peopleNum) {
           if(props.subordinateLimitation=='0'){
 
             let html = `

@@ -229,8 +229,7 @@ export default {
     },
     getList(searchVal) {
       let Data = {
-        pageNum: 1,
-        pageSize: 30,
+  
         userId: getStorage("userId"),
         orgId: getStorage("orgId"),
         roleId: getStorage("roleId"),

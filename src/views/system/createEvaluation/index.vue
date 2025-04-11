@@ -30,8 +30,7 @@
 				<el-form-item label="补充信息 : " required>
 
 					<el-radio-group v-model="formVal.templateType">
-						<el-radio-button label="0" 
-							@click="checkTemplate('0')">简易信息模板</el-radio-button>
+						<el-radio-button label="0" @click="checkTemplate('0')">简易信息模板</el-radio-button>
 						<el-radio-button label="1" @click="checkTemplate('1')">自定义信息模板</el-radio-button>
 					</el-radio-group>
 				</el-form-item>
@@ -48,17 +47,17 @@
 
 				<el-form-item label="量表介绍 : " required>
 					<el-radio-group v-model="formVal.scaleIntroduce">
-						<el-radio-button label="0" >开启</el-radio-button>
+						<el-radio-button label="0">开启</el-radio-button>
 						<el-radio-button label="1">关闭</el-radio-button>
 					</el-radio-group>
 
 				</el-form-item>
 				<el-form-item label="测评报告 : " required>
 					<el-radio-group v-model="formVal.reportDisplay">
-						<el-radio-button label="0" >显示</el-radio-button>
+						<el-radio-button label="0">显示</el-radio-button>
 						<el-radio-button label="1">不显示</el-radio-button>
 					</el-radio-group>
-				
+
 				</el-form-item>
 				<el-form-item prop="contactName" label="负责人 : ">
 					<el-select placeholder="请选择负责人" v-model="formVal.contactName">
@@ -154,9 +153,9 @@
 					OrgIds: "",
 					templateType: "", //模板类型 简单 /自定义
 					supplement: 0, //是否开启模板
-					scaleIntroduce:"1",
+					scaleIntroduce: "1",
 					persionType: '1', //区分是测评完善信息还是档案完善
-					reportDisplay:"0"
+					reportDisplay: "0"
 				},
 				groupList: [],
 				contactNameList: [], //负责人列表
@@ -249,7 +248,7 @@
 				let arr = []
 
 				if (e.target._value == 0) {
-					this.groupList = this.groupList.filter(item => item.dictValue != 1)
+						this.groupList = this.groupList.filter(item => item.dictValue == 0)
 				} else {
 					this.getTask_group()
 				}
@@ -392,14 +391,16 @@
 							this.groupList = groupList.filter(item => item.dictValue == 0)
 						}
 					} else {
-
-
 						if (getStorage('subordinateLimitation') ==
 							'1') {
 							this.groupList = groupList.filter(item => item.dictValue != 1)
 						} else {
 							this.groupList = groupList
 						}
+					}
+					// 个体没有附属单位
+					if (this.formVal.taskType == '0') {
+						this.groupList = this.groupList.filter(item => item.dictValue == 0)
 					}
 				})
 			},
@@ -421,7 +422,7 @@
 		},
 
 		mounted() {
-			this.formVal.scaleIntroduce=JSON.parse(getStorage("userObj")).scaleIntroduce
+			this.formVal.scaleIntroduce = JSON.parse(getStorage("userObj")).scaleIntroduce
 			let Data = {
 				ancestors: localStorage.getItem("orgId")
 			}
