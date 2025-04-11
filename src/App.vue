@@ -17,7 +17,9 @@ import { computed } from 'vue';
 	const key = computed(() => {
 		if (route.path!= '/login' ) {
 		const script = document.createElement('script');
-script.src = 'http://120.27.18.198:8080/api/application/embed?protocol=http&host=120.27.18.198:8080&token=807dbdde8a31dd15';
+		
+		script.src = 'https://ai.psyoa.cn/api/application/embed?protocol=https&host=ai.psyoa.cn&token=807dbdde8a31dd15';
+// script.src = 'http://120.27.18.198:8080/api/application/embed?protocol=http&host=120.27.18.198:8080&token=807dbdde8a31dd15';
 document.body.appendChild(script);
 const style = document.createElement('style');
 document.head.appendChild(style);
