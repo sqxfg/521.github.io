@@ -169,14 +169,23 @@ renderChart(currentMapName.value,mapLists)
   let everyXflist=[]
 const foundRegionDeep = findRegionRecursively(data.screenList,initAdCode.value)
 if(foundRegionDeep){
-
-
-foundRegionDeep.juniorList.forEach(el => {
+let cityList=['北京市','上海市','天津市','重庆市','香港','澳门']
+if (cityList.includes(foundRegionDeep.name)) {
+  foundRegionDeep.juniorList[0].juniorList.forEach(el => {
   everyXflist.push(dataList.find(obj => obj.code ==el.code)) 
-
+  console.log(everyXflist)
 });
+}else{
+  foundRegionDeep.juniorList.forEach(el => {
+    everyXflist.push(dataList.find(obj => obj.code ==el.code)) 
+    console.log(foundRegionDeep,dataList)
+  });
+}
+
 data.xFlist = everyXflist.map(itemA => {
+
   const itemB = foundRegionDeep.juniorList.find(item => item.code == itemA.code);
+
   return { ...itemA, ...itemB };
 });
 renderChart(currentMapName.value,mapLists)
