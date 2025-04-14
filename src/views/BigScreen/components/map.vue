@@ -170,22 +170,20 @@ renderChart(currentMapName.value,mapLists)
 const foundRegionDeep = findRegionRecursively(data.screenList,initAdCode.value)
 if(foundRegionDeep){
 let cityList=['北京市','上海市','天津市','重庆市','香港','澳门']
+let  zdyJuniorList=foundRegionDeep.juniorList
 if (cityList.includes(foundRegionDeep.name)) {
-  foundRegionDeep.juniorList[0].juniorList.forEach(el => {
-  everyXflist.push(dataList.find(obj => obj.code ==el.code)) 
-  console.log(everyXflist)
-});
+  zdyJuniorList=foundRegionDeep.juniorList[0].juniorList
 }else{
-  foundRegionDeep.juniorList.forEach(el => {
+ 
+}
+zdyJuniorList.forEach(el => {
     everyXflist.push(dataList.find(obj => obj.code ==el.code)) 
     console.log(foundRegionDeep,dataList)
   });
-}
-
 data.xFlist = everyXflist.map(itemA => {
 
-  const itemB = foundRegionDeep.juniorList.find(item => item.code == itemA.code);
-
+  const itemB = zdyJuniorList.find(item => item.code == itemA.code);
+  console.log(itemB)
   return { ...itemA, ...itemB };
 });
 renderChart(currentMapName.value,mapLists)
@@ -236,7 +234,7 @@ const renderChart = (mapName, mapData,state) => {
       symbol: 'image://'+ icon,
       showDelay: 100,
       formatter: (params) => {
-        if (params.data.peopleNum) {
+        if (params.data&&params.data.peopleNum) {
           if(props.subordinateLimitation=='0'){
 
             let html = `
