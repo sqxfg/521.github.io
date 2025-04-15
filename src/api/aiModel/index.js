@@ -29,11 +29,11 @@ export function updateApp(data) {
 }
 
 //大模型分页
-export function getMaxKbAppBindPage(data) {
+export function getMaxKbAppBindPage(params) {
 	return request({
 		url: '/maxkb/ai/app/getMaxKbAppBindPage',
-		method: 'post',
-        data
+		method: 'get',
+        params
 	})
 }
 
@@ -47,11 +47,11 @@ export function createAi(data) {
 }
 
 //分页  Ai名称
-export function getMaxKbDtAiList(data) {
+export function getMaxKbDtAiList(params) {
 	return request({
 		url: '/maxkb/dt/ai/getMaxKbDtAiList',
-		method: 'post',
-        data
+		method: 'get',
+        params
 	})
 }
 
