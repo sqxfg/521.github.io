@@ -443,7 +443,9 @@
 				let data = {
 					taskId: this.$route.query.taskId,
 					strId: this.$route.query.strId,
-					tenantName: getTenantName()
+					tenantName: getTenantName(),
+					reportType:this.$route.query.reportType,
+					orgId:this.$route.query.orgId
 				}
 				this.download(
 					"testtask/taskReport/exportGroup", {
