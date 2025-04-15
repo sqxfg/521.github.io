@@ -1,7 +1,6 @@
 <template>
   <div class="app-container">
     <el-row :gutter="20" style="margin-bottom: 20px">
-      <el-col :span="18"></el-col>
       <el-col :span="6">
         <el-button type="primary" icon="plus" @click="handleAdd('', '0')"
           >绑定设备</el-button
@@ -11,6 +10,7 @@
         >
         <el-button type="primary" @click="deleteEquipment">批量删除</el-button>
       </el-col>
+      <el-col :span="18"></el-col>
     </el-row>
     <el-form
       :model="queryParams"
@@ -67,7 +67,7 @@
           <el-option label="已激活" value="1"></el-option>
         </el-select>
       </el-form-item>
-      <el-form-item>
+      <el-form-item style="float: right">
         <el-button type="primary" icon="Search" @click="handleQuery"
           >查询</el-button
         >

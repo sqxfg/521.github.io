@@ -77,7 +77,7 @@
           ref="cascader"
         ></el-cascader>
       </el-form-item>
-      <div class="text-right" style="margin-right: 30px">
+      <div class="text-right" style="margin-right: 30px" v-if="type == '4'">
         目前仅支持单个组织批量添加；若在多组织下批量添加可尝试多次添加或者导入添加
       </div>
       <el-form-item
@@ -207,9 +207,13 @@
         class=" "
         >完成</el-button
       >
-      <!-- <el-button type="primary" @click="cancel('formVal')" class="cancel"
+      <el-button
+        v-if="type == '0' || type == '4'"
+        type="primary"
+        @click="cancel('formVal')"
+        class="cancel"
         >取消</el-button
-      > -->
+      >
       <el-button
         v-if="type != '3'"
         @click="submitForm('formVal', '0')"
