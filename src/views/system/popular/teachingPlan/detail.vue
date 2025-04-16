@@ -18,7 +18,8 @@
 						<div>
 							{{detail.createBy}}
 						</div>
-						<video width="300" autoplay  :ref="'GroupMyvideo'+indexx" style="display: none;" id="myvideo" :src="ii.fileUrl" controls></video>
+						<video width="300" autoplay :ref="'GroupMyvideo'+indexx" style="display: none;" id="myvideo"
+							:src="ii.fileUrl" controls></video>
 						<el-button size="small" type="primary" link @click="lookCourse(ii,indexx)">
 							查看教案
 						</el-button>
@@ -27,21 +28,21 @@
 				</el-collapse-item>
 			</el-collapse>
 			<div v-for="(pp,index) of subject" v-else>
-				<div  class="everyCourse noGroupName">
+				<div class="everyCourse noGroupName">
 					<div class="courseName">
 						{{pp.fileName}}
 					</div>
 					<div>
 						{{detail.createBy}}
 					</div>
-					<video width="300" :ref="'myvideo'+indexx" style="display: none;" :src="pp.fileUrl"
-						controls></video>
-					<el-button size="small" type="primary" link @click="lookCourse(pp,indexx)">
+					<video width="300" :ref="'myvideo'+index" style="display: none;" :src="pp.fileUrl" controls></video>
+					<el-button size="small" type="primary" link @click="lookCourse(pp,index)">
 						查看教案
 					</el-button>
 				</div>
 
 			</div>
+
 		</div>
 	</div>
 </template>
@@ -66,12 +67,12 @@
 		methods: {
 			lookCourse(e, indexx) {
 				let fileUrlName = e.fileUrlName.substr(-4)
-				if(fileUrlName==".mp3"||fileUrlName==".MP3"||fileUrlName==".MP4"||fileUrlName==".mp4"){
-					let video=""
-					if(this.detail.teachingForm=='1'){
-						 video= this.$refs['GroupMyvideo' + indexx][0];
-					}else{
-						 video = this.$refs['myvideo' + indexx][0];
+				if (fileUrlName == ".mp3" || fileUrlName == ".MP3" || fileUrlName == ".MP4" || fileUrlName == ".mp4") {
+					let video = ""
+					if (this.detail.teachingForm == '1') {
+						video = this.$refs['GroupMyvideo' + indexx][0];
+					} else {
+						video = this.$refs['myvideo' + indexx][0];
 					}
 					video.style.display = video.style
 						.display === 'none' ? 'block' : 'none';
@@ -87,12 +88,19 @@
 						}
 						video.play();
 					}
-				}else{
-					window.open(e.fileUrl)
+				} else if (fileUrlName == ".ppt" || fileUrlName == "pptx" || fileUrlName == "docx" || fileUrlName ==
+					".doc") {
+					window.open(
+						"http://view.officeapps.live.com/op/view.aspx?src=" + e.fileUrl
+					);
+				} else if (fileUrlName == ".pdf") {
+					window.open(
+						e.fileUrl
+					);
 				}
-				
 
-				
+
+
 			},
 		},
 
@@ -133,12 +141,12 @@
 				this.tableData = arr
 
 
-				if(detail.teachingForm=='1'){
+				if (detail.teachingForm == '1') {
 					this.subject = detail.groupNames
-				}else{
+				} else {
 					this.subject = detail.teachingFiles
 				}
-				
+
 				getData("org_stage").then(res => {
 					this.stageList = res.data
 					getData("org_nature").then(res => {
