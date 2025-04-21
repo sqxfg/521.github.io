@@ -612,14 +612,14 @@ export default {
           menuId: "47af1701f58d442bbf8db1ba1eb1fdd6",
         },
         {
-          title: "添加人员",
-          router: "visitor/orgVisitor",
+          title: "人员档案",
+          router: "visitor/personArchives",
           menuId: "e79f0415148d4698841d3be4ed37a037",
         },
         {
-          title: "添加组织",
-          router: "orgAuthority/structure",
-          menuId: "e1b4f171ec8648ad827a23777d36d094",
+          title: "心理工作",
+          router: "testTask/PsychologicalWork/communicatePerson",
+          menuId: "47af1701f58d442bbf8db1ba1eb1fdd6",
         },
 
         {
