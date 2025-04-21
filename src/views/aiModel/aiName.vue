@@ -46,12 +46,23 @@
      
         <el-table-column prop="aiName" label="AI名称" />
 
-
+        <el-table-column prop="maxkbName" label="大模型名称" />
+        <el-table-column prop="code" label="code" />
+        
 
 
         <el-table-column label="操作" width="300">
           <template #default="scope">
 
+            <el-button
+              size="small"
+              type="primary"
+   
+
+              @click="addAiName(scope.row,'1')"
+            >
+              编辑
+            </el-button>
 
             <el-button
               size="small"

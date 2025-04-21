@@ -10,22 +10,39 @@
       
     >
           <template #header>
-        <div class="_title">{{  "添加AI分类"  }}</div>
+            <div class="_title">{{type=='1' ? "编辑大模型" : "添加大模型" }}</div>
           </template>
           <div class="el-drawer-line"></div>
-      <el-form label-width="120px"    style="max-width: 600px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
 
+          <el-form label-width="120px"    style="max-width: 600px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules">
+        <el-form-item prop="maxkbAppId" label="大模型 : ">
+          <el-select placeholder="请选择大模型" :disabled="disabled"  v-model="formVal.maxkbAppId">
+            <el-option
+                :label="item.name"
+                :value="item.id"
+                v-for="(item, index) of maxKbList"
+                :key="index"
+               
+            />
+          </el-select>
+        </el-form-item>
         <el-form-item prop="aiName" label="AI名称 : ">
-          <el-input
+              <el-input
             class="_input"
-            :disabled="type ? true : false"
             v-model="formVal.aiName"
-            placeholder="请输入名称"
+            placeholder="请输入AI名称"
         
           />
         </el-form-item>
-
-
+        <el-form-item prop="code" label="code : ">
+          <el-input
+            class="_input"
+            :disabled="type ? true : false"
+            v-model="formVal.code"
+            placeholder="请输入code"
+        
+          />
+        </el-form-item>
       </el-form>
       <div class="_btns">
         <el-button type="primary" @click="cancel('formVal')" class="cancel">取消</el-button>
@@ -47,16 +64,30 @@ import { createAi } from "@/api/aiModel/index";
         isShow: false, //添加是否弹出
         isShowInterView: true,
         formVal: {
+            maxkbAppId: "",
             aiName: "",
-
+            code: "",
         },
         rules: {
-   
+          maxkbAppId: [
+                {
+                required: true,
+                trigger: "change",
+                message: "AI名称不能为空",
+                },
+            ],
             aiName: [
                 {
                 required: true,
                 trigger: "blur",
                 message: "AI名称不能为空",
+                },
+            ],
+            code: [
+                {
+                required: true,
+                trigger: "blur",
+                message: "code不能为空",
                 },
             ],
             
@@ -72,12 +103,32 @@ import { createAi } from "@/api/aiModel/index";
       },
   
       openDrawer() {
-      
-          this.formVal= {
+        if(this.row){
+          if (this.type==1) {
+
+
+this.getRow(this.row);
+console.log(this.row)
+this.disabled=false;
+
+        }else{
+          this.disabled=false; 
+this.formVal= {
+  maxkbAppId: "",
             aiName: "",
-          }
-    
-       
+            code: "",
+}
+
+        }
+ 
+      }else{
+        this.formVal= {
+          maxkbAppId: "",
+            aiName: "",
+            code: "",
+}
+
+      }
       },
   
       // 添加/编辑框
@@ -114,7 +165,9 @@ import { createAi } from "@/api/aiModel/index";
       getRow(val) {
         this.$nextTick(() => {
           if (val && this.type == "1") {
+            
             this.formVal = JSON.parse(JSON.stringify(val));
+
             console.log(this.formVal)
           }
         });
