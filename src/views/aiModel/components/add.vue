@@ -27,17 +27,23 @@
           </el-select>
         </el-form-item>
         <el-form-item prop="aiName" label="AI名称 : ">
-            <el-select placeholder="请选择AI名称"  :disabled="this.type"   v-model="formVal.dtAiId">
-            <el-option
-                :label="item.aiName"
-                :value="item.id"
-                v-for="(item, index) of tableData"
-                :key="index"
-               
-            />
-          </el-select>
+              <el-input
+            class="_input"
+            :disabled="type ? true : false"
+            v-model="formVal.aiName"
+            placeholder="请输入AI名称"
+        
+          />
         </el-form-item>
-
+        <el-form-item prop="code" label="code : ">
+          <el-input
+            class="_input"
+            :disabled="type ? true : false"
+            v-model="formVal.code"
+            placeholder="请输入code"
+        
+          />
+        </el-form-item>
       </el-form>
       <div class="_btns">
         <el-button type="primary"             @click="cancel('formVal')" class="cancel">取消</el-button>

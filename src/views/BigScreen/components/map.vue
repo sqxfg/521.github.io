@@ -185,6 +185,21 @@ if (cityList.includes(foundRegionDeep.name)) {
 data.xFlist = everyXflist.map(itemA => {
 
   const itemB = foundRegionDeep.juniorList.find(item => item.code == itemA.code);
+let cityList=['北京市','上海市','天津市','重庆市','香港','澳门']
+let  zdyJuniorList=foundRegionDeep.juniorList
+if (cityList.includes(foundRegionDeep.name)) {
+  zdyJuniorList=foundRegionDeep.juniorList[0].juniorList
+}else{
+ 
+}
+zdyJuniorList.forEach(el => {
+    everyXflist.push(dataList.find(obj => obj.code ==el.code)) 
+    console.log(foundRegionDeep,dataList)
+  });
+data.xFlist = everyXflist.map(itemA => {
+
+  const itemB = zdyJuniorList.find(item => item.code == itemA.code);
+  console.log(itemB)
 
   return { ...itemA, ...itemB };
 });
@@ -236,7 +251,7 @@ const renderChart = (mapName, mapData,state) => {
       symbol: 'image://'+ icon,
       showDelay: 100,
       formatter: (params) => {
-        if (params.data.peopleNum) {
+        if (params.data&&params.data.peopleNum) {
           if(props.subordinateLimitation=='0'){
 
             let html = `
