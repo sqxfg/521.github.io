@@ -22,8 +22,11 @@
         <el-select
           placeholder="请选择人员"
           v-model="formVal.visId"
-          filterable
           class="el-drawer-input-width"
+		  filterable
+		  @input="serchVal"
+		  @clear="open"
+		  clearable
         >
           <el-option
             :label="item.visitorName"
@@ -121,6 +124,9 @@ export default {
   },
   props: ["rightDrawer", "type", "rowId"],
   methods: {
+	  serchVal(e) {
+	    this.getList(e.target.value);
+	  },
     open() {
       this.getList();
     },
@@ -167,12 +173,13 @@ export default {
       this.$refs[formName].resetFields();
       this.$parent.rightDrawer = false;
     },
-    getList() {
+    getList(searchVal) {
       let data = {
         
         orgId: getStorage("orgId"),
         userId: getStorage("userId"),
         roleId: getStorage("roleId"),
+		searchValue: searchVal,
       };
       getOrgVisitor(data).then((res) => {
         this.visitorList = res.rows;
