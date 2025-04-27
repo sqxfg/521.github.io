@@ -225,7 +225,7 @@
 			this.warnType = this.$route.query.warnType;
 			this.taskObj.visId = this.$route.query.visId;
 			this.taskObj.taskId = this.$route.query.taskId;
-			this.getList();
+			
 			let data = {
 				pageNum: 1,
 				pageSize: 1000,
@@ -233,6 +233,7 @@
 			};
 			getContactName(data).then((res) => {
 				this.contactNameList = res.rows;
+				this.getList();
 			});
 		},
 	};
