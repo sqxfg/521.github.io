@@ -64,9 +64,15 @@
         <el-table-column prop="tips" label="提示词" />
         <el-table-column prop="code" label="code" />
         <el-table-column prop="temperature" label="采样温度" />
+        <el-table-column prop="model" label="推理模型" >
+          <template #default="scope">
+            <span>{{ firlter(scope.row.model) }}</span>
+
+            </template>
+        </el-table-column>
         
 
-
+        
 
         <el-table-column label="操作" width="300">
           <template #default="scope">
@@ -102,6 +108,7 @@
       />
   
       <addTips
+      :deepseekModelList="deepseekModelList"
         :rightDrawer="rightDrawer"
         :row="row"
         :maxKbList="maxKbList"
@@ -122,6 +129,7 @@
   export default {
     data() {
       return {
+        deepseekModelList:[],
         maxKbList:[],
         showSearch: true,
         isShowMore: false,
@@ -156,7 +164,9 @@
     },
 
     methods: {
-
+      firlter(e){
+        return this.deepseekModelList.filter(item=>item.dictValue==e)[0].dictLabel
+      },
         getMaxKbApiList(){
             getMaxKbApiList().then(res=>{
          this.maxKbList=res.data
@@ -235,6 +245,10 @@
       },
     },
     mounted() {
+      getData("deepseek_model").then((res) => {
+          
+          this.deepseekModelList= res.data;
+        });
       //性别
       getData("sys_user_sex").then((res) => {
         this.sexList = res.data;

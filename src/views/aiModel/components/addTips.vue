@@ -24,11 +24,21 @@
         </el-form-item>
         <el-form-item prop="temperature" label="采样温度 : ">
           <el-input-number      v-model="formVal.temperature" :precision="1" :step="0.1" :max="2" :min="0" />
-    
+        </el-form-item>
+   
+        <div class="_inputTit">采样温度：介于 0 和 2 之间。更高的值，如 0.8，使输出更随机，而更低的值，如 0.2，会使其更加集中和确定。</div>
+        <el-form-item prop="model" label="推理模型 : ">
+          <el-select placeholder="请选择推理模型" :disabled="disabled"  v-model="formVal.model">
+            <el-option
+            :label="item.dictLabel"
+                :value="item.dictValue"
+                v-for="(item, index) of deepseekModelList"
+                :key="index"
+               
+            />
+          </el-select>
 
         </el-form-item>
-        <div class="_inputTit">采样温度：介于 0 和 2 之间。更高的值，如 0.8，使输出更随机，而更低的值，如 0.2，会使其更加集中和确定。</div>
-
         <el-form-item prop="code" label="code : ">
           <el-input
             class="input"
@@ -45,7 +55,7 @@
             class="_input"
             v-model="formVal.tips"
             placeholder="请输入提示词"
-            :autosize="{ minRows: 25, maxRows: 44 }"
+            :autosize="{ minRows: 25, maxRows: 33 }"
             type="textarea"
           />
         </el-form-item>
@@ -64,7 +74,7 @@
   
   <script>
 
-
+import { getData } from "@/api/dictionaryTable";
 import { createDeepSeekApp} from "@/api/aiModel/index";
   export default {
     data() {
@@ -80,9 +90,16 @@ import { createDeepSeekApp} from "@/api/aiModel/index";
             aiName: "",
             tips:'',
             code:'',
+            module:'',
         },
         rules: {
-   
+          model: [
+                {
+                required: true,
+                trigger: "blur",
+                message: "推理模型不能为空",
+                },
+            ],
             aiName: [
                 {
                 required: true,
@@ -114,8 +131,9 @@ import { createDeepSeekApp} from "@/api/aiModel/index";
         },
       };
     },
-    props: ["rightDrawer", "type", "row", "sexList", "maxKbList","aiList"],
+    props: ["rightDrawer",'deepseekModelList',"type", "row", "sexList", "maxKbList","aiList"],
 
+    
     methods: {     
       beforeClose() {
         this.$parent.rightDrawer = false;
@@ -185,8 +203,6 @@ import { createDeepSeekApp} from "@/api/aiModel/index";
         this.isShow = val;
         this.openDrawer()
       },
-    },
-    mounted() {
     },
   };
   </script>
