@@ -172,19 +172,19 @@ if(foundRegionDeep){
 let cityList=['北京市','上海市','天津市','重庆市','香港','澳门']
 let  zdyJuniorList=foundRegionDeep.juniorList
 if (cityList.includes(foundRegionDeep.name)) {
-zdyJuniorList=foundRegionDeep.juniorList[0].juniorList
+  zdyJuniorList=foundRegionDeep.juniorList[0].juniorList
 }else{
-
+ 
 }
 zdyJuniorList.forEach(el => {
-  everyXflist.push(dataList.find(obj => obj.code ==el.code)) 
-  console.log(foundRegionDeep,dataList)
-});
+    everyXflist.push(dataList.find(obj => obj.code ==el.code)) 
+    console.log(foundRegionDeep,dataList)
+  });
 data.xFlist = everyXflist.map(itemA => {
 
-const itemB = zdyJuniorList.find(item => item.code == itemA.code);
-console.log(itemB)
-return { ...itemA, ...itemB };
+  const itemB = zdyJuniorList.find(item => item.code == itemA.code);
+  console.log(itemB)
+  return { ...itemA, ...itemB };
 });
 renderChart(currentMapName.value,mapLists)
 }else{
@@ -204,38 +204,38 @@ tsShow.value=true
 
 // 渲染地图
 const renderChart = (mapName, mapData,state) => {
-if(currentMapName.value=='西藏'){
-      zoom.value=1.0
-    }else{
-      zoom.value=1.2
-    }
-// 获取地图 JSON 数据
-// 注册: registerMap('地图名称', 地图数据）, 地图名称须和option里面的map一致
-echarts.registerMap(mapName, mapData);
-// let  mapJson = echarts.getOption().series[0].map;
-// 地图配置项
-const option = {
-  dragZoom: true,
-  // 提示浮窗样式
-  tooltip: {
-    show: true,
-    trigger: "item",
-    alwaysShowContent: false,
-    borderWidth: 0,
-    extraCssText: 'box-shadow: 0 0 3px rgba(0, 0, 0, 0);',
-    backgroundColor: "rgba(4,24,51,0)",
-      borderColor: 'rgba(99, 173, 222,0)',
-    hideDelay: 100,
-    triggerOn: "mousemove",
-    enterable: true,
-    textStyle: {
-      color: "transparent",
-    },
-    symbol: 'image://'+ icon,
-    showDelay: 100,
-    formatter: (params) => {
-      if (params.data&&params.data.peopleNum) {
-        if(props.subordinateLimitation=='0'){
+  if(currentMapName.value=='西藏'){
+        zoom.value=1.0
+      }else{
+        zoom.value=1.2
+      }
+  // 获取地图 JSON 数据
+  // 注册: registerMap('地图名称', 地图数据）, 地图名称须和option里面的map一致
+  echarts.registerMap(mapName, mapData);
+  // let  mapJson = echarts.getOption().series[0].map;
+  // 地图配置项
+  const option = {
+    dragZoom: true,
+    // 提示浮窗样式
+    tooltip: {
+      show: true,
+      trigger: "item",
+      alwaysShowContent: false,
+      borderWidth: 0,
+      extraCssText: 'box-shadow: 0 0 3px rgba(0, 0, 0, 0);',
+      backgroundColor: "rgba(4,24,51,0)",
+        borderColor: 'rgba(99, 173, 222,0)',
+      hideDelay: 100,
+      triggerOn: "mousemove",
+      enterable: true,
+      textStyle: {
+        color: "transparent",
+      },
+      symbol: 'image://'+ icon,
+      showDelay: 100,
+      formatter: (params) => {
+        if (params.data&&params.data.peopleNum) {
+          if(props.subordinateLimitation=='0'){
 
           let html = `
 
