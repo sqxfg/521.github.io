@@ -37,7 +37,7 @@
         <el-form-item prop="code" label="code : ">
           <el-input
             class="_input"
-            :disabled="type ? true : false"
+    
             v-model="formVal.code"
             placeholder="请输入code"
         
