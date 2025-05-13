@@ -238,6 +238,7 @@ const addrules={
 					editData(addform.value).then(res=>{
 						proxy.$modal.msgSuccess("修改成功");
 						open.value = false;
+						proxy.$router.go(-1);
 						getListFun();
 					})
 					
@@ -245,6 +246,7 @@ const addrules={
 					addData(addform.value).then(res=>{
 						proxy.$modal.msgSuccess("添加成功");
 						open.value = false;
+						proxy.$router.go(-1);
 						getListFun();
 					}).catch(res=>{
 						console.log( addform.value.labelIds,"9999")
@@ -316,7 +318,9 @@ const addrules={
 	}
 </script>
 <style lang="scss" scoped>
-
+.avatar{
+	width: 200px;
+}
 .btnBoxs{
     height: 60px;
     line-height: 60px;

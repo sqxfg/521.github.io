@@ -60,7 +60,7 @@
 				<el-table-column prop="title" align="center" label="标题" />
 				<el-table-column prop="labelNames" align="center" label="标签">
 					<template #default="scope">
-						<div v-for="item in scope.row.labelNameArr">
+						<div v-for="item in scope.row.labelNameArr" :key="item">
 							{{item}}
 						</div>
 					</template>
@@ -70,7 +70,7 @@
 				</el-table-column>
 				<el-table-column prop="top" align="center" label="置顶">
 					<template #default="scope">
-						<p v-for="(item,index) in popular_science_top">{{item.value==scope.row.top?item.label:''}}</p>
+						<p v-for="(item,index) in popular_science_top"  :key="index">{{item.value==scope.row.top?item.label:''}}</p>
 					</template>
 				</el-table-column>
 				<el-table-column prop="statusLabel" align="center" label="状态">
