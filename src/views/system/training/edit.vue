@@ -174,7 +174,27 @@ const addrules={
     onMounted(()=>{
         getLabelLists()
         title.value=proxy.$route.query.title
-        addform.value= proxy.$route.query.addform?JSON.parse(decodeURIComponent( proxy.$route.query.addform)):''
+		if( proxy.$route.query.addform){
+			addform.value= proxy.$route.query.addform?JSON.parse(decodeURIComponent(proxy.$route.query.addform)):{
+		id:undefined,
+		title:undefined, //标题
+		trainingRequire:undefined,// 训练要求
+		trainingExplain:undefined,// 训练说明
+		labelIds_:undefined,// 标签ID多个用，分隔
+		type:'0',// 类型 0 内容型训练、1流程性训练
+		uploadWay:undefined,// 上传方式 0 文章、1音频、2视频
+		coverSrc:undefined,// 封面图片
+		softwareBrands:undefined,// 终端类型，多个以，分隔
+		orgNatures:undefined,// 单位性质
+		stages:undefined,// 教育阶段
+		moodRecord:undefined,// 心情记录 0开启1关闭
+		feelRecord:undefined,// 感受记录 0开启1关闭
+		url:null,// 音视频路径
+		text:undefined,// 文章内容
+		fileName:undefined,//文件名（只有音视频上传时才有）
+	}
+		}
+      
 	})
     const handleUploadSuccess=(res, file)=>{
 		if (res.code === 200) {
