@@ -17,11 +17,15 @@ spec:
       labels:
         app: nginx
     spec:
-      terminationGracePeriodSeconds: 15
+      terminationGracePeriodSeconds: 30
       containers:
         - name: nginx
           image: registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/nginx:pro-<BUILD_TAG>
           imagePullPolicy: Always
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sh", "-c", "sleep 15; nginx -s quit"]
           resources:
             requests:
               cpu: "0.8"
