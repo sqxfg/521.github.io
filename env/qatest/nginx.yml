@@ -17,12 +17,17 @@ spec:
       labels:
         app: nginx
     spec:
+      terminationGracePeriodSeconds: 30
       nodeSelector:
         nginx: nginx
       containers:
         - name: nginx
           image: registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/nginx:dev-<BUILD_TAG>
           imagePullPolicy: Always
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sh", "-c", "sleep 15; nginx -s quit"]
           livenessProbe:
             httpGet:
               path: /index.html
