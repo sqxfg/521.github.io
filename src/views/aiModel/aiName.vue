@@ -58,7 +58,7 @@
               size="small"
               type="primary"
    
-
+              v-hasPermi="['system:aiName:update']"
               @click="addAiName(scope.row,'1')"
             >
               编辑

@@ -157,18 +157,7 @@ const  drawLine=(data)=>{
                 let myChart = echarts.init(document.getElementById('yjPerson'))
                 // 直方图
                 myChart.setOption({
-   //                   title: {
-  // 图形标题(如果想要换行则使用ES6 `` 模板字符串)
-  // 例如： `示例
-  //   这里的文字会变为第二行(因为会保留格式)
-//   text:  `近一年干预处置情况分析`,  
-//   left: 'left',  // 将标题放置在容器的左侧
-//         top: 'top',     // 将标题放置在容器的顶部
-//         textStyle: { // 主标题样式
-//             color: '#C8DAFF',
-//             fontSize: 12 // 设置标题文字大小
-//         }
-// },
+
 legend: {
         left: 'center', // 水平居中
         bottom: '0%', // 放在底部
