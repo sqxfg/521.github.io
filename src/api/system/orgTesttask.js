@@ -215,10 +215,18 @@ export function supplementTaskList(data) {
 		params: data
 	})
 }
-//报告明细
+//报告明细 
 export function taskTesterList(data) {
 	return request({
 		url: '/testtask/testtask/taskTesterList',
+		method: 'get',
+		params: data
+	})
+}
+//获取当前报告状态
+export function getreportState(data) {
+	return request({
+		url: '/testtask/taskReport/getReportStatus',
 		method: 'get',
 		params: data
 	})
