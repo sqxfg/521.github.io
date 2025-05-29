@@ -434,19 +434,14 @@
 						}
 						getreportState(data).then(res => {
 							console.log(res,res);
-							if(res.reportStatus == '0'){
+							if(res.reportStatus == '1'){
 								this.showDialog = true
-							} else if(res.reportStatus == '1'){
-								this.$alert('报告未生成，请明天再试', '提示', {
+							} else if(res.reportStatus == '0'){
+								this.$alert('当前没有可导出的数据', '提示', {
 									confirmButtonText: '确定',
 									callback: action => {}
 								});
-							} else if(res.reportStatus == '2'){
-								this.$alert('暂无报告导出', '提示', {
-									confirmButtonText: '确定',
-									callback: action => {}
-								});
-							}
+							} 
 						})
 					}
 					
