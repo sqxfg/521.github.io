@@ -61,7 +61,7 @@
               :value="item.clientOrgId"
               v-for="(item, index) of cooperativeUnitList"
               :key="index"
-             
+
           />
         </el-select>
       </el-form-item>
@@ -88,6 +88,7 @@ export default {
       props: {
         multiple: true,
       },
+      oldClientOrgId:[],
       isShow: false, //添加是否弹出
       isShowInterView: true,
       formVal: {
@@ -134,8 +135,8 @@ export default {
   props: ["rightDrawer", "type", "row", "sexList", "cooperativeUnitList"],
   methods: {   
      getValue(val) {
-    
-if(this.oldServiceOrgIds.length>this.formVal.serviceOrgIds.length){return}
+    console.log(this.oldClientOrgId,val)
+ if(this.oldClientOrgId&&this.oldClientOrgId.includes(val[val.length-1])){return}
         let list=this.cooperativeUnitList.filter(el=>el.bindingStatus==1)
   list.forEach(el => {
     if(val.length&&el.clientOrgId==val[val.length-1]){
@@ -213,6 +214,7 @@ if(this.oldServiceOrgIds.length>this.formVal.serviceOrgIds.length){return}
       this.$nextTick(() => {
         if (val && this.type == "1") {
           this.formVal = JSON.parse(JSON.stringify(val));
+          this.oldClientOrgId= this.formVal.serviceOrgIds
           console.log(this.formVal)
         }
       });
