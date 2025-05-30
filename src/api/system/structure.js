@@ -115,8 +115,18 @@ export function deleteImportErrorData() {
 }
 export function getImportProcess(processNum) {
     return request({
-        url: '/system/structure/importProcess?processNum=' + processNum,
+        url: '/system/structure/importProcess?taskId=' + processNum,
         method: 'get',
         // params: data
+    })
+}
+
+
+
+export function importData(orgId,data) {
+    return request({
+        url: '/system/structure/importData/' + orgId,
+        method: 'post',
+         data
     })
 }
