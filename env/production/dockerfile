@@ -18,6 +18,8 @@ COPY ./xyluser /home/daotu/projects/xyluser
 COPY ./dtgrowUp /home/daotu/projects/dtgrowUp
 #复制道图公众号h5
 COPY ./gzhuser /home/daotu/projects/gzhuser
+#复制道图自助仪h5
+COPY ./shduser /home/daotu/projects/shduser
 #系统维护页面内
 COPY ./maintain.html /home/daotu/projects/daotu-ui
 #道图小程序认证txt
