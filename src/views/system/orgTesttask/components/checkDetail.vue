@@ -46,6 +46,19 @@
 								</div>
 							</template>
 						</el-table-column>
+            <el-table-column prop="strStatus" label="组织状态" show-overflow-tooltip >
+              <template #default="scope">
+                <div v-if="scope.row.strStatus==0">
+                  启用
+                </div>
+                <div v-else-if="scope.row.strStatus==1">
+                  停用
+                </div>
+                <div v-else-if="scope.row.strStatus==2">
+                  已毕业
+                </div>
+              </template>
+            </el-table-column>
 						<el-table-column prop="warnProportion" label="预警比例" show-overflow-tooltip>
 							<template #default="scope">
 								{{scope.row.warnProportion}}%
