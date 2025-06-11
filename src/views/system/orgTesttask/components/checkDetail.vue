@@ -156,7 +156,7 @@
           // 			taskName: this.tableData[0].taskName,
           // 			strId: this.tableData[0].strId,
           // 			reportType:'0',
-          // 			orgId:orgId
+          // 			orgId:orgId,
           // 		}
           // 	})
           // }else if(getStorage('reportsLimitation')=='1'){
