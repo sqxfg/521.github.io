@@ -188,13 +188,13 @@ data.xFlist = everyXflist.map(itemA => {
 });
 renderChart(currentMapName.value,mapLists)
 }else{
-data.tooltips='当前区域暂无数据'
-tsShow.value=true
-  setTimeout(() => {
-    tsShow.value=false
-    loading.value=false
-  }, 2000);
-}
+  data.tooltips='当前区域暂无数据'
+  tsShow.value=true
+    setTimeout(() => {
+      tsShow.value=false
+      loading.value=false
+    }, 2000);
+  }
 }
 }
 
