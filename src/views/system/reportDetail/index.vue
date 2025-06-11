@@ -428,6 +428,7 @@
 					if(getStorage('reportsLimitation')=='0'){
 						this.showDialog = true
 					} else if(getStorage('reportsLimitation')=='1'){
+						this.importData.url = "testtask/taskReport/exportAllResource"
 						let data = {
 							orgId:this.$route.query.orgId,
 							taskId:this.$route.query.taskId,
