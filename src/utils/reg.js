@@ -30,6 +30,11 @@ export function validateTaskName(rule, value, callback) {
     if (!value) {
         callback(new Error('请输入测评名称'));
     }
+    // 检查是否包含 !@#$%^&* 等特殊符号
+    const forbiddenChars = /[!@#$%^&*]/;
+    if (forbiddenChars.test(value)) {
+        return callback(new Error('任务名称不能包含特殊符号（!@#$%^&*）'));
+    }
     return callback();
 };
 // 各种时间
