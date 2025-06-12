@@ -57,8 +57,8 @@
 					<div class="detailTitle">{{detailVal.noticeTitle}}</div>
 					<el-button link type="primary" @click="back()">返回</el-button>
 				</div>
-				<div class="detailText">
-					{{detailVal.noticeContent}}
+				<div class="detailText"  v-html="detailVal.noticeContent">
+			
 				</div>
 
 				<div class="footView">
