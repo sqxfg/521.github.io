@@ -12,23 +12,44 @@
 						<el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form">
 							<el-form-item prop="username">
 								<el-input v-model="loginForm.username" type="text" size="large" auto-complete="off"
-									placeholder="请输入您的用户名或手机号">
+										  placeholder="请输入您的用户名或手机号">
 									<template #prefix><svg-icon icon-class="user"
-											class="el-input__icon input-icon" /></template>
+																class="el-input__icon input-icon" /></template>
 								</el-input>
 							</el-form-item>
-							<el-form-item prop="password">
-								<el-input v-model="loginForm.password" :type="inputType" size="large" auto-complete="off"
-									placeholder="密码" @keyup.enter="handleLogin">
-									<template #prefix><svg-icon icon-class="password"
-											class="el-input__icon input-icon" /></template>
-									<template #suffix>
-									        <div @click="changeEye">
-												<el-icon v-if="inputType=='password'"><Hide /></el-icon>
-												<el-icon v-else><View /></el-icon>
-											</div>
-									      </template>
-								</el-input>
+							<el-form-item prop="password" class="password-form-item">
+								<div class="password-input-wrapper">
+									<el-tooltip
+											v-model:visible="shouldShowTip"
+											effect="light"
+											content="大写锁定已开启"
+											placement="left"
+											:show-after="0"
+											:popper-class="'caps-lock-tooltip'"
+											:trigger="'manual'"
+									>
+										<el-input
+												v-model="loginForm.password"
+												:type="inputType"
+												size="large"
+												auto-complete="off"
+												placeholder="密码，输入法请切换为英文输入"
+												@keyup.enter="handleLogin"
+												@focus="handleFocus"
+												@blur="handleBlur"
+												@keydown="handleKeyDown"
+												ref="passwordInput"
+										>
+											<template #prefix><svg-icon icon-class="password" class="el-input__icon input-icon" /></template>
+											<template #suffix>
+												<div @click="changeEye">
+													<el-icon v-if="inputType=='password'"><Hide /></el-icon>
+													<el-icon v-else><View /></el-icon>
+												</div>
+											</template>
+										</el-input>
+									</el-tooltip>
+								</div>
 							</el-form-item>
 							<el-form-item>
 								<slider-vfc @statu="slide" :width="sliderWidth" />
@@ -36,7 +57,7 @@
 
 							<el-form-item style="width: 100%">
 								<el-button :loading="loading" size="large" type="primary" style="width: 100%"
-									@click.prevent="handleLogin">
+										   @click.prevent="handleLogin">
 									<span v-if="!loading">马 上 登 录</span>
 									<span v-else>登 录 中...</span>
 								</el-button>
@@ -48,17 +69,17 @@
 					</el-tab-pane>
 					<el-tab-pane label="手机验证码登录" name="second">
 						<el-form ref="loginRefMobile" :rules="loginRulesMobile" :model="loginFormMobile"
-							class="login-form">
+								 class="login-form">
 							<el-form-item prop="phonenumber" class="phone-view">
 								<el-select v-model="phoneCodeVal" class="m-2" placeholder="Select" size="large"
-									style="width: 80px">
+										   style="width: 80px">
 									<el-option :value="+86" />
 								</el-select>
 								<el-input class="phone-ipt" v-model="loginFormMobile.phonenumber" type="text"
-									size="large" style="width: calc(100% - 80px)" auto-complete="off"
-									placeholder="请输入手机号">
+										  size="large" style="width: calc(100% - 80px)" auto-complete="off"
+										  placeholder="请输入手机号">
 									<template #prefix><svg-icon icon-class="phone"
-											class="el-input__icon input-icon" /></template>
+																class="el-input__icon input-icon" /></template>
 								</el-input>
 							</el-form-item>
 							<el-form-item>
@@ -66,15 +87,15 @@
 							</el-form-item>
 							<el-form-item>
 								<el-input class="phone-ipt" v-model="loginFormMobile.code" type="text" size="large"
-									style="width: calc(100% - 100px)" auto-complete="off" placeholder="请输入验证码">
+										  style="width: calc(100% - 100px)" auto-complete="off" placeholder="请输入验证码">
 								</el-input>
 								<el-button @click="getCodeFun" class="codeBtn"
-									:disabled="disabledBtn">{{ btnCodeText }}</el-button>
+										   :disabled="disabledBtn">{{ btnCodeText }}</el-button>
 							</el-form-item>
 
 							<el-form-item style="width: 100%">
 								<el-button :loading="loading" size="large" type="primary" style="width: 100%"
-									@click.prevent="mobileLogin">
+										   @click.prevent="mobileLogin">
 									<span v-if="!loading">马 上 登 录</span>
 									<span v-else>登 录 中...</span>
 								</el-button>
@@ -87,7 +108,7 @@
 			<div class="dowanLoadDiv">
 				<a href="https://www.google.cn/chrome/" target="_blank">
 					<el-image style="width: 22px; height: 22px; margin: 0 15px; opacity: 1" class="googleLogo"
-						:src="google" />
+							  :src="google" />
 				</a>
 				<div class="dowanLoadDivTop">
 					<span>推荐使用谷歌浏览器点击上面图标下载</span>
@@ -164,6 +185,8 @@
 	import Frame2 from "@/assets/logo/Frame2.png";
 	import Frame3 from "@/assets/logo/Frame3.png";
 	import Frame4 from "@/assets/logo/Frame4.png";
+	import { Warning, InfoFilled } from '@element-plus/icons-vue'
+	import { onMounted, onUnmounted } from 'vue';
 	const {
 		proxy
 	} = getCurrentInstance();
@@ -173,7 +196,7 @@
 	const sliderWidth = ref(450);
 	const activeName = ref("first");
 	const inputType = ref("password");
-	
+
 	const checked0 = ref(true);
 	const showDialog = ref(false); //模态框显示状态
 	//验证状态
@@ -243,12 +266,12 @@
 
 	const slide = (vfcStatu, slideInfo) => {
 		/**
-		这里可以做一些自定义验证  
-		- vfcStatu.statu有2状态，必须赋值状态
-		- success 验证成功状态
-		- tail 验证失败状态
-		- 可配合后端验证
-		*/
+		 这里可以做一些自定义验证
+		 - vfcStatu.statu有2状态，必须赋值状态
+		 - success 验证成功状态
+		 - tail 验证失败状态
+		 - 可配合后端验证
+		 */
 		const statu = vfcStatu.statu;
 		if (statu == "servertest") {
 			sliderVfcFun(JSON.stringify(slideInfo)).then((res) => {
@@ -286,7 +309,7 @@
 				}, 1000);
 			});
 		} else {
-			
+
 			if (!loginFormMobile.value.phonenumber) {
 				ElMessage({
 					message: "请输入手机号",
@@ -362,27 +385,27 @@
 
 	function login(formVAlue) {
 		userStore
-			.login(formVAlue)
-			.then(() => {
-				removeMenuRoute("menuRoute");
-				removeMenuStatus("MenuStatus");
-				router.push({
-					path: redirect.value || "/",
+				.login(formVAlue)
+				.then(() => {
+					removeMenuRoute("menuRoute");
+					removeMenuStatus("MenuStatus");
+					router.push({
+						path: redirect.value || "/",
+					});
+				})
+				.catch(() => {
+					loading.value = false;
+					// 重新获取验证码
+					if (captchaEnabled.value) {
+						getCode();
+					}
 				});
-			})
-			.catch(() => {
-				loading.value = false;
-				// 重新获取验证码
-				if (captchaEnabled.value) {
-					getCode();
-				}
-			});
 	}
 
 	function getCode() {
 		getCodeImg().then((res) => {
 			captchaEnabled.value =
-				res.captchaEnabled === undefined ? true : res.captchaEnabled;
+					res.captchaEnabled === undefined ? true : res.captchaEnabled;
 			if (captchaEnabled.value) {
 				codeUrl.value = "data:image/gif;base64," + res.img;
 				loginForm.value.uuid = res.uuid;
@@ -408,6 +431,104 @@
 		removeStorage("menuId");
 	}
 	console.log(getStorage("menuId"), "menuIdmenuIdmenuId");
+
+	// 大写锁定状态
+	const isCapsLockOn = ref(false);
+	// 输入框焦点状态
+	const isFocused = ref(false);
+
+	// 计算是否应该显示提示
+	const shouldShowTip = computed(() => {
+		const show = isCapsLockOn.value && isFocused.value;
+		//console.log('计算是否显示提示:', {
+		//	isCapsLockOn: isCapsLockOn.value,
+		//	isFocused: isFocused.value,
+		//	shouldShow: show
+		//});
+		return show;
+	});
+
+	// 检测大写锁定状态
+	const checkCapsLock = (e) => {
+		// 检查CapsLock键的状态
+		const capsLockState = e.getModifierState('CapsLock');
+		// console.log('CapsLock状态检查:', {
+		// 	event: e.type,
+		// 	key: e.key,
+		// 	capsLockState,
+		// 	currentState: isCapsLockOn.value,
+		// 	isFocused: isFocused.value,
+		// 	timestamp: new Date().toISOString()
+		// });
+
+		// 只有当状态发生变化时才更新
+		if (capsLockState !== isCapsLockOn.value) {
+			isCapsLockOn.value = capsLockState;
+			// console.log('状态已更新为:', {
+			// 	isCapsLockOn: isCapsLockOn.value,
+			// 	isFocused: isFocused.value,
+			// 	shouldShowTip: shouldShowTip.value
+			// });
+		}
+	};
+
+	// 处理输入框获得焦点
+	const handleFocus = () => {
+		// console.log('输入框获得焦点 - 开始');
+		// 设置焦点状态
+		isFocused.value = true;
+		// console.log('焦点状态已设置为:', isFocused.value);
+
+		// 添加全局键盘事件监听
+		window.addEventListener('keydown', handleKeyDown);
+		// 初始检查大写锁定状态
+		const event = new KeyboardEvent('keydown', { key: 'a' });
+		checkCapsLock(event);
+	};
+
+	// 处理输入框失去焦点
+	const handleBlur = () => {
+		// console.log('输入框失去焦点 - 开始');
+		// 移除焦点状态
+		isFocused.value = false;
+		// console.log('焦点状态已设置为:', isFocused.value);
+
+		// 移除全局键盘事件监听
+		window.removeEventListener('keydown', handleKeyDown);
+		// 重置状态
+		isCapsLockOn.value = false;
+		isFocused.value = false;
+	};
+
+	// 处理键盘按下事件
+	const handleKeyDown = (e) => {
+		// 检查是否是字母键
+		if (e.key.length === 1 && /[a-zA-Z]/.test(e.key)) {
+			// console.log('检测到字母键:', e.key);
+			checkCapsLock(e);
+		} else if (e.key === 'CapsLock') {
+			// console.log('检测到CapsLock键');
+			// 直接处理CapsLock键
+			checkCapsLock(e);
+		}
+	};
+
+	// 组件卸载时清理事件监听
+	onUnmounted(() => {
+		// console.log('组件卸载，清理事件监听器');
+		window.removeEventListener('keydown', handleKeyDown);
+	});
+
+	// 组件挂载时添加全局事件监听
+	onMounted(() => {
+		// console.log('组件已挂载，添加全局事件监听');
+		// 添加全局键盘事件监听
+		window.addEventListener('keydown', handleKeyDown);
+
+		// 初始检查大写锁定状态
+		const event = new KeyboardEvent('keydown', { key: 'a' });
+		checkCapsLock(event);
+	});
 </script>
 
 <style lang="scss">
@@ -475,7 +596,12 @@
 				.el-tabs__item {
 					font-size: 16px;
 
-					.login-form {}
+					.login-form {
+						/* 添加你需要的样式 */
+						.el-form-item {
+							margin-bottom: 20px;
+						}
+					}
 				}
 			}
 		}
@@ -597,6 +723,44 @@
 			width: 14px;
 			margin-left: 0px;
 		}
+
+		.password-form-item {
+			position: relative;
+			margin-bottom: 20px;
+
+			.password-input-wrapper {
+				position: relative;
+				width: 100%;
+				display: flex;
+				align-items: center;
+			}
+
+			:deep(.caps-lock-tooltip) {
+				background-color: #fff !important;
+				border: 1px solid #dcdfe6 !important;
+				box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1) !important;
+				padding: 6px 12px !important;
+				border-radius: 4px !important;
+				color: #333 !important;
+				font-size: 13px !important;
+				line-height: 1.4 !important;
+				z-index: 9999 !important;
+				left: -140px !important;
+				transform: translateY(-50%) !important;
+				top: 50% !important;
+
+				.el-popper__arrow {
+					display: none !important;
+				}
+
+				.el-popper__content {
+					color: #333 !important;
+					font-size: 13px !important;
+					line-height: 1.4 !important;
+					padding: 0 !important;
+				}
+			}
+		}
 	}
 
 	/* #pane-first */
@@ -657,3 +821,16 @@
 	}
 </style>
 
+<style lang="scss">
+	// 添加过渡动画
+	.fade-enter-active,
+	.fade-leave-active {
+		transition: all 0.3s ease;
+	}
+
+	.fade-enter-from,
+	.fade-leave-to {
+		opacity: 0;
+		transform: translate(-10px, -50%);
+	}
+</style>
