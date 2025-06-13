@@ -33,7 +33,7 @@
 											:type="inputType" 
 											size="large" 
 											auto-complete="off"
-											placeholder="密码" 
+											placeholder="密码，输入法请切换为英文输入" 
 											@keyup.enter="handleLogin" 
 											@focus="handleFocus"
 											@blur="handleBlur"
