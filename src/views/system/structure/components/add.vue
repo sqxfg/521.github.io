@@ -119,14 +119,25 @@
         prop="grade"
         style="margin-left: -60px"
         label="年级信息 : "
-        v-if="this.orgNature === '0' && type === '1'"
+        v-if="orgNature==0&&formVal.strType==0"
       >
-        <el-input
+      <el-select
+          placeholder="请选择年级信息"
           v-model="formVal.grade"
-          placeholder="请输入年级信息"
-          class="el-drawer-input-width"
+
+          class="m-2 el-drawer-input-width"
           style="width: 344px !important"
-        />
+        >
+          <el-option
+            :label="item"
+            :value="item"
+            v-for="(item, index) of gradeList"
+            :key="index"
+          />
+        </el-select>
+
+
+
       </el-form-item>
 
       <el-form-item
@@ -257,6 +268,7 @@ export default {
       userList: "",
       roleList: "",
       headerTitle: "",
+      gradeList:[],
       formVal: {
         superiorsId: "",
         SuperiorsId: "",
@@ -274,6 +286,13 @@ export default {
           {
             required: true,
             validator: validateOrganization,
+            trigger: "blur",
+          },
+        ],
+        grade: [
+          {
+            required: true,
+            message: "请选择年级信息",
             trigger: "blur",
           },
         ],
@@ -473,7 +492,17 @@ export default {
         }, 500);
       });
     },
+    setgradeList(){
+      // 获取当前年份
+const currentYear = new Date().getFullYear();
 
+
+
+// 从当前年份往前推10年，并将年份依次push到数组中
+for (let i = 0; i < 10; i++) {
+    this.gradeList.push(`${currentYear - i}级`);
+}
+    },
     cancel(formName) {
       this.$refs[formName].resetFields();
       this.$parent.rightDrawer = false;
@@ -564,6 +593,7 @@ export default {
     },
   },
   mounted() {
+    this.setgradeList()
     this.orgNature = getStorage("orgNature");
   },
 };

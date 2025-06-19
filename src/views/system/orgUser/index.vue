@@ -54,7 +54,16 @@
           >添加用户</el-button
         >
       </el-col>
-
+      <el-col :span="1.5">
+        <el-button
+          class="_btn"
+          type="primary"
+          plain
+          v-hasPermi="['system:orgUser:ImportSubadmin']"
+          @click="importSubadmin()"
+          >导入</el-button
+        >
+      </el-col>
       <right-toolbar
         v-model:showSearch="showSearch"
         @queryTable="getList"
@@ -219,6 +228,12 @@ export default {
   },
 
   methods: {
+    importSubadmin() { 
+      this.$router.push({
+        path: "/orgAuthority/ImportSubadmin",
+  
+      });
+    },
     addUserfun(row, type) {
       this.$router.push({
         path: "orgUserAdd",

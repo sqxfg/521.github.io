@@ -224,14 +224,14 @@ export default {
   },
   mounted() {
 
-    if(localStorage.getItem('taskId')){
+    if(sessionStorage.getItem('taskId')){
       this.active=2 
       this.showProgress=true
-      this.uploadData.taskId = localStorage.getItem('taskId');
+      this.uploadData.taskId = sessionStorage.getItem('taskId');
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
           this.active=3
-          localStorage.removeItem('taskId')
+          sessionStorage.removeItem('taskId')
          this.showProgress = false;
         this.handleFileSuccess();
           clearInterval(this.timer);
@@ -299,7 +299,7 @@ export default {
         // 向后端索要任务ID
     importData(getStorage("orgId"),formData).then(res=>{
       this.uploadData.taskId = res.msg;
-      localStorage.setItem('taskId', res.msg); // 存储任务ID到localStorage
+      sessionStorage.setItem('taskId', res.msg); // 存储任务ID到sessionStorage
             
       this.uploadData.isUploading = true;
       this.showProgress = true;
@@ -307,7 +307,7 @@ export default {
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
           this.getErrorData();
-          localStorage.removeItem('taskId')
+          sessionStorage.removeItem('taskId')
          this.showProgress = false;
          this.active=3
         this.handleFileSuccess();
@@ -335,7 +335,7 @@ export default {
     },
     setProgress() {
       getImportProcess(this.uploadData.taskId).then(res=>{
-          if(res.data){
+          if(res.data&&res.code==200){
             this.correct=1
            this.progress = res.data.percent.slice(0, -1);
            this.msg = res.data.msg;
@@ -343,11 +343,11 @@ export default {
           }else{
             this.correct=2
             this.msg = res.data.msg;
-            localStorage.removeItem('taskId')
+            sessionStorage.removeItem('taskId')
             this.showProgress = false;
             clearInterval(this.timer);
           this.uploadData.isUploading = false;
-          this.$message.error('上传失败: ' + error.message);
+          this.$message.error('上传失败: ' + msg);
           return;
           }
         })
@@ -439,7 +439,9 @@ export default {
     //   }
     // },
     getErrorData() {
-      getImportErrorData().then((res) => {
+      //组织0
+      
+      getImportErrorData('0').then((res) => {
         res.data.forEach((item) => {
           let arry = [];
 
@@ -471,7 +473,7 @@ export default {
       removeStorage("visImportData");
       removeStorage("visMsg");
       removeStorage("visActive");
-      deleteImportErrorData().then((res) => {
+      deleteImportErrorData('0').then((res) => {
         if (type == "1") {
           this.$router.go(-1);
         } else {

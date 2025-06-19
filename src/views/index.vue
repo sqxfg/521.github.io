@@ -278,6 +278,23 @@
         <span style="cursor: pointer" @click="toCallrecord">前往设置</span>
       </div>
     </el-dialog>
+    <!-- 升级弹窗 -->
+    <!-- 通话配置绑定指引 -->
+
+     <div v-show='open3'    class="bgBody" >
+    <div class="top">
+      年度升级升班通知
+    </div>
+    <div class="center">
+      <div class="centerTit">尊敬的客户你好</div>
+      系统检测到你的单位性质为【{{formVal.orgNaturedomain}}】;教育阶段为【{{setFilterStage(formVal.stage)}}】，符合每年的年级升级升班的需求，请您前往组织架构选择【年度升级】完成您学校的升级升班操作。
+    </div>
+    <div class="bottom">
+      <el-button size="large" @click="cancelGrade">取消</el-button>
+      <el-button size="large"  type="primary" @click="updataGrade" >前往升班升级</el-button>
+    </div>
+     </div>
+
     <!-- 引导开始遮罩层 -->
     <div class="guide-mask" v-if="isShowGuide">
       <div class="guide-content">
@@ -371,6 +388,9 @@ import usePermissionStore from "@/store/modules/permission";
 import { setStorage, getStorage, removeStorage } from "@/utils/auth";
 import { getData, getDatabase } from "@/api/dictionaryTable";
 import city from "@/assets/city/code.json";
+import { editByUpgradeFlag } from "@/api/system/structure";
+
+
 // 小学 教育学制
 const educationalList0 = ref([
   {
@@ -473,10 +493,12 @@ const educationalList8 = ref([
 export default {
   data() {
     return {
+      turn:false,
       options: city,
       title: "通话配置绑定指引",
       title1: "系统基础设置",
       callbind: false,
+      open3:false,
       open2: false,
       open1: false,
       stage: false,
@@ -667,6 +689,19 @@ export default {
         } else {
           // showTips();
         }
+        console.log(roleId,'roleId')
+        if(roleId=='118'){
+          let stageValList=[0,1,2,6,7,8]   //小学 初中 高中 小学+初中，初中+高中  小学+初中+高中
+          let stage=  Number(res.user.org.stage) //教育阶段
+          console.log(stageValList.includes(stage),new Date().getFullYear()!=res.user.org.upgradeFlag)
+          if(stageValList.includes(stage)&&new Date().getFullYear()!=res.user.org.upgradeFlag){
+            console.log(12)
+            this.open3=true
+        }
+      }
+
+
+
       });
     that.adminStatus = computed(() => useUserStore().adminStatus).value;
     if (!that.adminStatus) {
@@ -676,6 +711,27 @@ export default {
     }
   },
   methods: {
+    cancelGrade(){
+      editByUpgradeFlag({orgId:getStorage("orgId")}).then(res=>{
+        this.open3=false
+
+      }) 
+    },
+    updataGrade(){
+      this.cancelGrade()
+        this.$router.push({
+              path: "/orgAuthority/updataGrade",
+            });
+    },
+    setFilterStage(e){
+      if ( this.stageList.length==0) {
+        return
+      } 
+
+      const normalObject = JSON.parse(JSON.stringify(this.stageList.filter(el=>el.dictValue == e)[0]));
+      console.log( normalObject.dictLabel,'222')
+    return normalObject.dictLabel
+    },
     bindingDirective() {
       let orgId = getStorage("orgId");
       bindingDirective(orgId).then((response) => {
@@ -947,8 +1003,15 @@ export default {
     },
     getDetail() {
       let orgId = getStorage("orgId");
-      getOrganizationalDetail(orgId).then((res) => {
-        this.formVal = res.data;
+      getOrganizationalDetail(orgId).then((r) => {
+        if(r.data){
+          this.formVal = r.data;
+          console.log(this.formVal,'fam')
+          setTimeout(() => {
+            this.turn=true
+          }, 500);
+        }
+
         getData("org_nature").then((res) => {
           res.data.forEach((item) => {
             if (item.dictValue == this.formVal.orgNature) {
@@ -1002,6 +1065,9 @@ export default {
       this.formVal.tenantName = getStorage("tenantName");
     },
     changeStage(e) {
+      if(this.turn){
+
+    
       if (e === "0") {
         this.stageVal = true;
         this.educationalList = educationalList0.value;
@@ -1032,7 +1098,8 @@ export default {
       } else {
         this.stageVal = false;
       }
-      this.formVal.educational = "";
+      this.formVal.stage = '';
+    }
     },
     getData() {
       getMindStatistic().then((res) => {
@@ -1053,6 +1120,7 @@ export default {
       //教育阶段
       getData("org_stage").then((res) => {
         this.stageList = res.data;
+        console.log(this.stageList, "stageList");
       });
 
       if (this.orgNature !== "5") {
@@ -1529,4 +1597,45 @@ export default {
   display: flex;
   justify-content: center;
 }
+.bgBody{
+  width: 800px;
+  position: absolute;
+  left: calc(50% - 400px);
+  top: calc(50% - 230px);
+  height: 462px;
+  background: url("@/assets/images/bgbody.png");
+  background-size: 100% 100%;
+  padding: 10px 1%;
+.top{
+  height: 25%;
+  width: 100%;
+  line-height: 5;
+  color: #0058BC;
+  font-family: Alibaba PuHuiTi 2.0;
+font-weight: 500;
+font-size: 20px;
+
+}
+
+.center{
+  height: 60%;
+  padding: 20px 5%;
+  color: #595959;
+
+}
+.centerTit{
+  font-family: Alibaba PuHuiTi 2.0;
+font-weight: 400;
+font-size: 16px;
+line-height: 28px;
+letter-spacing: 0px;
+color: #333;
+
+}
+.bottom{
+display: flex;
+justify-content: flex-end;
+}
+}
+
 </style>

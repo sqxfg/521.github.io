@@ -62,6 +62,7 @@
           >编辑组织类型</el-button
         >
       </el-col>
+
       <el-col :span="1.5">
         <el-button
           class=" "
@@ -71,6 +72,28 @@
           @click="add('', '4')"
           >批量添加组织</el-button
         >
+      </el-col>
+      <el-col      v-if="stage==3||stage==4||stage==5"  :span="1.5">
+        <el-button
+          class=" "
+     
+          v-hasPermi="['system:structure:graduate']"
+          type="primary"
+          plain
+          @click="graduate(0)"
+          >毕业</el-button
+        >
+      </el-col>
+      <el-col           v-else :span="1.5">
+        <el-button
+          class=" "
+
+          v-hasPermi="['system:structure:upgrade']"
+          type="primary"
+          plain
+          @click="upgrade(1)"
+          >年度升级</el-button
+        > 
       </el-col>
       <right-toolbar
         v-model:showSearch="showSearch"
@@ -102,7 +125,7 @@
             </div>
             <div
               v-if="scope.row.superiorsId !== '0'"
-              v-for="(item, index) in architectureList"
+              v-for="(item, index) in architectureList"  
             >
               <div v-if="item.typeValue == scope.row.strType">
                 {{ item.typeName }}
@@ -214,6 +237,7 @@ import importDialog from "@/components/importDialog.vue";
 export default {
   data() {
     return {
+      stage:'',
       expandRowKeys: [],
       showSearch: true,
       dialogVisible: false,
@@ -284,6 +308,35 @@ export default {
       this.$refs.queryForm.resetFields();
 
       this.getList();
+    },
+
+    upgrade(type){
+      const today = new Date();
+      const month = today.getMonth() + 1; // 获取当前月份，+1 是因为 getMonth() 返回的月份是从 0 开始的
+      if (month >= 8 && month <= 12) {
+    if(type==1){
+
+      this.$router.push({
+              path: "/orgAuthority/updataGrade",
+            });
+
+    }else{
+      this.$router.push({
+              path: "/orgAuthority/graduate",
+            });
+
+    }
+    
+      }else{
+        const typeGrade=type==1?'年度升级':'毕业';
+
+        this.$alert('当前不在年度升级时间范围内，请于8月01号至12月31号期间进行'+typeGrade+'操作', '提示', {
+          confirmButtonText: '确定',
+          callback: action => {
+            return
+          }
+        });
+      }
     },
     // 导入
     importVal() {
@@ -382,6 +435,7 @@ export default {
   },
 
   mounted() {
+   this.stage = getStorage("stage") ? getStorage("stage") : "";
     this.visActive = getStorage("visActive") || "";
     this.getArchitecture();
     this.getList();
@@ -487,4 +541,5 @@ export default {
   vertical-align: middle;
   margin-left: 10px;
 }
+
 </style>
