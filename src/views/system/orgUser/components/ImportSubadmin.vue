@@ -480,7 +480,7 @@
       },
       downLoadFun() {
         window.open(
-          "https://dtxl.oss-cn-qingdao.aliyuncs.com/templates/%E5%AF%BC%E5%85%A5%E7%AE%A1%E7%90%86%E5%91%98%E6%A8%A1%E7%89%88%20.xlsx",
+          "https://dtxl.oss-cn-qingdao.aliyuncs.com/templates/%E5%AF%BC%E5%85%A5%E7%AE%A1%E7%90%86%E5%91%98%E6%A8%A1%E7%89%88.xlsx",
           "_self"
         );
       },
