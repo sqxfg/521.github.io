@@ -53,8 +53,11 @@
           :class="visActive == '3' ? 'tagbtn' : ''"
           type="primary"
           plain
+          class="progress-button"
           @click="importVal"
-          >导入组织</el-button
+          >导入组织
+          <span v-if="showRedDot" class="red-dot"></span>
+          </el-button
         >
       </el-col>
       <el-col :span="1.5">
@@ -80,11 +83,11 @@
           v-hasPermi="['system:structure:graduate']"
           type="primary"
           plain
-          @click="graduate(0)"
+          @click="upgrade(0)"
           >毕业</el-button
         >
       </el-col>
-      <el-col           v-else :span="1.5">
+      <el-col            v-if="stage==1||stage==2||stage==6||stage==7||stage==8" :span="1.5">
         <el-button
           class=" "
 
@@ -227,8 +230,10 @@
 </template>
 
 <script>
+import { selectUpgradeStructureList, upgrade } from "@/api/system/structure";
+
 import { getStorage, getTenantName, getToken } from "@/utils/auth";
-import { getStructure, structureType } from "@/api/system/structure";
+import { getStructure, structureType,getImportProcess } from "@/api/system/structure";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 import addOrg from "./components/add";
 import Dialog from "./components/Dialog";
@@ -237,6 +242,9 @@ import importDialog from "@/components/importDialog.vue";
 export default {
   data() {
     return {
+      showRedDot: false, // 是否显示红点
+      timer:null,
+      taskId: null,
       stage:'',
       expandRowKeys: [],
       showSearch: true,
@@ -294,7 +302,32 @@ export default {
     addOrg,
     Dialog,
   },
+
   methods: {
+    getProgress() {
+      getImportProcess(this.taskId).then(res=>{
+        if (res.code === 200) {
+          const progress = res.data.progress;
+          console.log(`Task progress: ${progress}%`);
+          if (progress >= 100) {
+            this.showRedDot = true; 
+            clearInterval(this.timer);
+            this.timer = null;
+            console.log('Task completed');
+          }
+        } else {
+          this.showRedDot = true; 
+          clearInterval(this.timer);
+          this.timer = null;
+          console.error('Failed to get task progress:', res.message);
+        }
+      }).catch(error => {
+        this.showRedDot = true; 
+        clearInterval(this.timer);
+        this.timer = null;
+        console.error('Error fetching task progress:', error);
+      });
+    },
     getFirstNodeKeys(data) {
       let keys = [];
       keys.push(data[0].strId);
@@ -311,21 +344,36 @@ export default {
     },
 
     upgrade(type){
-      const today = new Date();
+  
+      
+
+            const today = new Date();
       const month = today.getMonth() + 1; // 获取当前月份，+1 是因为 getMonth() 返回的月份是从 0 开始的
       if (month >= 8 && month <= 12) {
-    if(type==1){
+        selectUpgradeStructureList().then(res=>{
+        if (res.code === 200) {
+          if(type==1){
 
-      this.$router.push({
-              path: "/orgAuthority/updataGrade",
-            });
+this.$router.push({
+        path: "/orgAuthority/updataGrade",
+      });
 
-    }else{
-      this.$router.push({
-              path: "/orgAuthority/graduate",
-            });
+}else{
+this.$router.push({
+        path: "/orgAuthority/graduate",
+      });
 
-    }
+}
+        }else{
+          this.$message({
+            type: "error",
+            message: res.message,
+          });
+        }
+      }).catch(error => {
+        console.error('Error fetching upgrade structure list:', error);
+      })
+
     
       }else{
         const typeGrade=type==1?'年度升级':'毕业';
@@ -337,6 +385,7 @@ export default {
           }
         });
       }
+   
     },
     // 导入
     importVal() {
@@ -439,6 +488,20 @@ export default {
     this.visActive = getStorage("visActive") || "";
     this.getArchitecture();
     this.getList();
+
+    const taskId = sessionStorage.getItem('taskId');
+    if (taskId) {
+      this.taskId = taskId;
+      this.timer = setInterval(this.getProgress, 3000);
+    }
+    
+
+  },
+  beforeDestroy() {
+    // 组件卸载时清除定时器
+    if (this.timer) {
+      clearInterval(this.timer);
+    }
   },
 };
 </script>
@@ -541,5 +604,17 @@ export default {
   vertical-align: middle;
   margin-left: 10px;
 }
+.progress-button {
+  position: relative;
+}
 
+.red-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  background-color: #ff0000;
+  border-radius: 50%;
+}
 </style>

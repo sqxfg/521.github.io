@@ -383,16 +383,16 @@
       },
       removeFile(index) {
         this.customFileList.splice(index, 1);
-        this.selectedFile = null; // 清空选中的文件
+        this.selectedFile = []; // 清空选中的文件
       },
       updateCustomFileList(file) {
         const found = this.customFileList.some(f => f.name === file.name);
         if (!found) {
-          this.customFileList.push({
-            name: file.name,
-            size: file.size
-          });
-        }
+        this.customFileList=[{
+          name: file.name,
+          size: file.size
+        }];
+      }
       },
       indexMethod(index) {
         return (1 - 1) * 1 + index + 1;

@@ -124,7 +124,7 @@
       <el-select
           placeholder="请选择年级信息"
           v-model="formVal.grade"
-
+          :disabled="isDisabled"
           class="m-2 el-drawer-input-width"
           style="width: 344px !important"
         >
@@ -259,6 +259,7 @@ import { getListUser } from "@/api/system/orgUser";
 export default {
   data() {
     return {
+      selectName:'',//目前
       isShow: false, //添加是否弹出
       isAdd: true, //是否添加
       isSchool: false, //是否显示升级按钮
@@ -333,6 +334,7 @@ export default {
       console.log("回车键被按下");
     },
     changeStr(e) {
+  this.selectName=this.findSelectedData(this.treeList, e).strName
       // 获取选中的对象数据
       this.formVal.level = this.findSelectedData(this.treeList, e).level;
       this.$refs.cascader.togglePopperVisible(false);
@@ -351,6 +353,7 @@ export default {
       return null;
     },
     addElement() {
+
       setTimeout(() => {
         let data = {
           typeName: "",
@@ -430,6 +433,14 @@ export default {
     },
     // 添加/编辑框
     submitForm(formName) {
+      console.log(this.formVal.strName, this.selectName, "this.formVal.strName");
+      if(this.formVal.strName==this.selectName){
+        this.$message({
+          message: "不能与上级组织同名",
+          type: "warning",
+        });
+        return;
+      }
       this.$refs[formName].validate((valid) => {
         if (valid) {
           if (this.formVal.upgrade) {

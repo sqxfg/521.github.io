@@ -281,19 +281,7 @@
     <!-- 升级弹窗 -->
     <!-- 通话配置绑定指引 -->
 
-     <div v-show='open3'    class="bgBody" >
-    <div class="top">
-      年度升级升班通知
-    </div>
-    <div class="center">
-      <div class="centerTit">尊敬的客户你好</div>
-      系统检测到你的单位性质为【{{formVal.orgNaturedomain}}】;教育阶段为【{{setFilterStage(formVal.stage)}}】，符合每年的年级升级升班的需求，请您前往组织架构选择【年度升级】完成您学校的升级升班操作。
-    </div>
-    <div class="bottom">
-      <el-button size="large" @click="cancelGrade">取消</el-button>
-      <el-button size="large"  type="primary" @click="updataGrade" >前往升班升级</el-button>
-    </div>
-     </div>
+ 
 
     <!-- 引导开始遮罩层 -->
     <div class="guide-mask" v-if="isShowGuide">
@@ -309,6 +297,22 @@
         <div class="guide-text-end" @click="endguide">扬帆起航</div>
       </div>
     </div>
+
+    <div v-if='open3'    class="bgBody" >
+    <div class="top">
+      年度升级升班通知
+    </div>
+    <div class="center">
+      <div class="centerTit">尊敬的客户你好</div>
+      系统检测到你的单位性质为【{{formVal.orgNaturedomain}}】;教育阶段为【{{setFilterStage(formVal.stage)}}】，符合每年的年级升级升班的需求，请您前往组织架构选择【年度升级】完成您学校的升级升班操作。
+    </div>
+    <div class="bottom">
+      <el-button size="large" @click="cancelGrade">取消</el-button>
+      <el-button size="large"  type="primary" @click="updataGrade" >前往升班升级</el-button>
+    </div>
+     </div>
+
+
   </div>
   <!-- 机构端首页 -->
   <div class="app-container homes" v-else>

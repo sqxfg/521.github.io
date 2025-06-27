@@ -216,7 +216,7 @@ const setBtns = () => {
     if(!disabled.value) {
         type.value = 1; // 设置为升级界面
     }else{
-        proxy.$message.error('请重新登录后再试！'); 
+
     }
 
    
@@ -230,20 +230,21 @@ const getLoad = () => {
             let dataList = res.data
             // 获取第一项
             const firstItem = dataList.afterUpgrade[0];
-
+       
             // 从第二项开始的所有项
-            const otherItems = dataList.afterUpgrade.slice(1);
-
+            const otherItems = dataList.afterUpgrade.slice(1).filter(item => item.level ==0||item.level==1); 
+            console.log(otherItems)
             // 将其他项移动到第一项的 children 属性中
             firstItem.children = otherItems;
 
             // 更新数组，只保留第一项
             afterData.value = [firstItem];
+         
 
             const firstItemBefore = dataList.beforeUpgrade[0];
             firstItemBefore.upgrade = 1
             // 从第二项开始的所有项
-            const otherItemsBefore = dataList.beforeUpgrade.slice(1);
+            const otherItemsBefore = dataList.beforeUpgrade.slice(1).filter(item => item.level ==0||item.level==1); ;
 
             // 将其他项移动到第一项的 children 属性中
             firstItemBefore.children = otherItemsBefore;

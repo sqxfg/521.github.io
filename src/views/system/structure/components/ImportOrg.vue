@@ -354,6 +354,7 @@ export default {
     },
     handleFileChange(file, fileList) {
     this.selectedFile = file.raw;
+    console.log(file)
       this.updateCustomFileList(file);
     },
     handleFileSuccess(response) {
@@ -366,15 +367,16 @@ export default {
     },
     removeFile(index) {
       this.customFileList.splice(index, 1);
-      this.selectedFile = null; // 清空选中的文件
+      this.selectedFile = []; // 清空选中的文件
     },
     updateCustomFileList(file) {
       const found = this.customFileList.some(f => f.name === file.name);
+      console.log(found)
       if (!found) {
-        this.customFileList.push({
+        this.customFileList=[{
           name: file.name,
           size: file.size
-        });
+        }];
       }
     },
     indexMethod(index) {
