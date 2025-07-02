@@ -114,6 +114,16 @@ export function selectAdministratorErrorList(status) {
     })
 }
 
+// 获取导入用户错误数据
+export function selectVisitorErrorDataList() {
+    return request({
+        url: '/system/orgVisitor/selectVisitorErrorDataList',
+        method: 'get',
+
+    })
+}
+
+
 
 
 
@@ -149,6 +159,22 @@ export function importAdministrator(orgId,data) {
     })
 }
 
+export function importDatas(orgId,data) {
+    return request({
+        url: '/system/orgVisitor/importData/' + orgId,
+        method: 'post',
+         data
+    })
+}
+
+
+
+export function deleteVisitorErrorData(status) {
+    return request({
+        url: '/system/orgVisitor/deleteVisitorErrorData?status='+status,
+        method: 'delete',
+    })
+}
 
 
 

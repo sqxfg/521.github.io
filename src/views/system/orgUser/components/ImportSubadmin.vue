@@ -120,13 +120,7 @@
           <el-button v-if="showProgress" type="primary" @click="backTop('1')"
             >后台导入</el-button
           >
-          <el-button
-          v-if="showProgress"
-            type="primary"
-            @click="delTissueError('2')"
-            class="margin_f_100"
-            >重新导入</el-button
-          >
+    
           <el-upload
           v-if="!showProgress"
           ref="uploadRef"
