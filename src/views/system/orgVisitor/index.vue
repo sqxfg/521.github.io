@@ -52,7 +52,8 @@
             <el-dropdown-menu>
               <el-dropdown-item @click="delect('', true)">批量删除</el-dropdown-item>
               <el-dropdown-item @click="moveUser('', true)">批量人员转移</el-dropdown-item>
-              <el-dropdown-item @click="NoUse('', true)">批量停用</el-dropdown-item>
+              <el-dropdown-item @click="NoUse('', true,1)">批量停用</el-dropdown-item>
+              <el-dropdown-item @click="NoUse('', true,0)">批量启用</el-dropdown-item>
               <el-dropdown-item @click="changePassWord('', true)">批量重置密码</el-dropdown-item>
             </el-dropdown-menu>
           </template>
@@ -417,14 +418,15 @@ export default {
         this.row = row;
       }
     },
-    NoUse(val, isBatch) {
+    NoUse(val, isBatch,status) {
       // isBatch 是否批量
       if (isBatch) {
         if (this.tableCheckedVal.length == 0) {
           this.$message.error("请选择数据后再进行批量操作");
           return false;
         }
-        let isHasnum = 0;
+        if(status==1){
+          let isHasnum = 0;
         this.tableCheckedVal.forEach((item) => {
           this.tableData.forEach((p) => {
             if (item == p.visitorId) {
@@ -452,6 +454,37 @@ export default {
             isNo: true,
           };
         }
+        }else{
+          let isHasnum = 0;
+        this.tableCheckedVal.forEach((item) => {
+          this.tableData.forEach((p) => {
+            if (item == p.visitorId) {
+              if (p.status == 1) {
+                isHasnum++;
+              }
+            }
+          });
+        });
+
+        if (isHasnum == 0) {
+          this.$message.error(
+            "你选择的均为启用状态数据，请选择停用状态的数据操作"
+          );
+          return false;
+        } else {
+          this.dialogVisible = true;
+          this.dialogData = {
+            dialogTitle: "启用账号",
+            dialogContent: `你已选择${isHasnum}个启用状态的账号，是否要启用这些人员的账号数据？启用后将可再次登录该系统   `,
+            btnContent: "启用",
+            visitorId: this.tableCheckedVal,
+            status: 0,
+            isBatch: isBatch,
+            isNo: true,
+          };
+        }
+        }
+    
       } else {
         this.dialogVisible = true;
         if (val.status == 0) {

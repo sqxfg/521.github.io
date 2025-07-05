@@ -113,7 +113,7 @@
             <el-button size="large"  v-if="type=='1'" @click="cancel()" class="cancel">取消</el-button>
           
             <el-button type="primary" v-if="type=='1'" size="large"   :disabled="disabled" @click="submitForm()">升级</el-button>
-            <el-button type="primary" v-if="type=='2'" @click="cancel()" size="large" :disabled="disabled" >返回列表</el-button>
+            <el-button type="primary" v-if="type=='2'" @click="cancel()" size="large" >返回列表</el-button>
         </div>
     </div>
 </template>
@@ -178,6 +178,7 @@ onMounted(() => {
     getLoad();
 });
 const submitForm = () => {
+    disabled.value = true; // 禁用按钮，防止重复提交
     ElMessageBox.confirm(
         '你是否要进行升级操作？该操作不可逆，请您谨慎操作！',
         '提示',
@@ -198,13 +199,16 @@ const submitForm = () => {
                     type.value = 1; // 升级失败，仍然显示升级界面
                     proxy.$message.error(res.msg);
                 }
+                disabled.value = false; // 
             }).catch(err => {
+                disabled.value = false; // 
                 type.value = 1; // 升级失败，仍然显示升级界面
                 proxy.$message.error('升级失败，请稍后再试');
             });
 
         })
         .catch(() => {
+            disabled.value = false; // 取消操作，重新启用按钮
             ElMessage({
                 type: 'info',
                 message: 'Delete canceled',

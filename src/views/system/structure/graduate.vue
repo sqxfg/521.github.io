@@ -41,7 +41,8 @@ onMounted(() => {
   });
   const setCheckedNodes= () => {
     const checkedNodes = tree.value.getCheckedNodes().map(item => toRaw(item));
-    const result = checkedNodes.filter(item => item.strType == 3).map(item => item.strId);
+    console.log(checkedNodes,1)
+    const result = checkedNodes.filter(item => item.strType ==0).map(item => item.strId);
     if (result.length == 0) {
       ElMessage({
         type: 'warning',

@@ -10,7 +10,13 @@
 				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
 					clearable placeholder="请选择所属组织" v-model="queryParams.commissioner"></el-cascader>
 			</el-form-item>
-
+			<el-form-item prop="status">
+        <el-select placeholder="请选择状态" v-model="queryParams.status" style="width: 120px">
+          <el-option label="启用" value="0" />
+          <el-option label="停用" value="1" />
+          <el-option label="已毕业" value="2" />
+        </el-select>
+      </el-form-item>
 			<el-form-item prop="perfectType">
 				<el-select placeholder="请选择是否完善" v-model="queryParams.perfectType">
 					<el-option label="未完善" value="0"  />
@@ -191,6 +197,7 @@
 					}],
 				},
 				queryParams: {
+					status:'',
 					searchValue: "",
 					pageNum: 1,
 					pageSize: 10,
