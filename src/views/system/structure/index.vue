@@ -87,7 +87,7 @@
           >毕业</el-button
         >
       </el-col>
-      <el-col            v-if="stage==0||stage==1||stage==2||stage==6||stage==7||stage==8" :span="1.5">
+      <el-col            v-if="stage==0||stage==1||stage==2||stage==6||stage==7||stage==8"  :span="1.5">
         <el-button
           class=" "
 
@@ -244,7 +244,7 @@ export default {
     return {
       showRedDot: false, // 是否显示红点
       timer:null,
-      taskId: null,
+      taskIds: null,
       stage:'',
       expandRowKeys: [],
       showSearch: true,
@@ -305,11 +305,12 @@ export default {
 
   methods: {
     getProgress() {
-      getImportProcess(this.taskId).then(res=>{
+      getImportProcess(this.taskIds).then(res=>{
         if (res.code === 200) {
-          const progress = res.data.progress;
+          const progress = res.data.percent;
           console.log(`Task progress: ${progress}%`);
-          if (progress >= 100) {
+          if (   parseInt(progress.replace('%', ''), 10)>= 100) {
+            sessionStorage.setItem('processComplete', 'true'); // 标记任务完成
             this.showRedDot = true; 
             clearInterval(this.timer);
             this.timer = null;
@@ -330,6 +331,9 @@ export default {
     },
     getFirstNodeKeys(data) {
       let keys = [];
+      if (!data || data.length == 0) {
+        return keys;
+      }
       keys.push(data[0].strId);
       return keys;
     },
@@ -406,6 +410,7 @@ this.$router.push({
           })
           .catch();
       } else {
+       sessionStorage.removeItem('taskIds');
         this.$router.push({
           path: "ImportOrg",
         });
@@ -463,11 +468,12 @@ this.$router.push({
         this.queryParams.roleId = getStorage("roleId");
       }
       getStructure(this.queryParams).then((res) => {
-        this.tableData = res.data;
-        this.expandRowKeys = this.getFirstNodeKeys(this.tableData);
+        this.tableData = res.data?res.data:[];
         setTimeout(() => {
           this.loading = false;
         }, 800);
+        this.expandRowKeys = this.getFirstNodeKeys(this.tableData);
+
       });
     },
     getArchitecture() {
@@ -484,14 +490,15 @@ this.$router.push({
   },
 
   mounted() {
-   this.stage = getStorage("stage") ? getStorage("stage") : "";
+   this.stage = getStorage("stage")!='' ? getStorage("stage") : "-1";
+   console.log(this.stage==0)
     this.visActive = getStorage("visActive") || "";
     this.getArchitecture();
     this.getList();
 
-    const taskId = sessionStorage.getItem('taskId');
-    if (taskId) {
-      this.taskId = taskId;
+    const taskIds = sessionStorage.getItem('taskIds');
+    if (taskIds) {
+      this.taskIds = taskIds;
       this.timer = setInterval(this.getProgress, 3000);
     }
     

@@ -235,24 +235,29 @@
     },
     mounted() {
   
+
       if(sessionStorage.getItem('taskId')){
-        this.active=2 
-        this.showProgress=true
+      if(sessionStorage.getItem('processComplete')=='true'){
         this.uploadData.taskId = sessionStorage.getItem('taskId');
-        this.timer = setInterval(() => { 
-          if (this.progress>=100) {
-            this.active=3
-            sessionStorage.removeItem('taskId')
-           this.showProgress = false;
-          this.handleFileSuccess();
-            clearInterval(this.timer);
-            
-          }else{
-            this.setProgress()
-          }
-       
-          }, 1000);
-      }
+      this.timer = setInterval(() => { 
+        if (this.progress>=100) {
+          this.active=3
+          sessionStorage.removeItem('taskId')
+         this.showProgress = false;
+        this.handleFileSuccess();
+          clearInterval(this.timer);
+          
+        }else{
+          this.setProgress()
+        }
+     
+        }, 1000);
+      }else
+      this.active=2 
+      this.showProgress=true
+   
+        console.log(this.active, "active2");
+    }
   
       this.processNum = new Date().getTime();
       this.uploadData.url =
@@ -297,10 +302,10 @@
     },
     methods: {
       async submitUpload() {
-        if (!this.selectedFile) {
-          this.$message.error('请先选择文件');
-          return;
-        }
+        if (!this.selectedFile||this.selectedFile.length == 0) {
+        this.$message.error('请先选择文件');
+        return;
+      }
   
         try {
           

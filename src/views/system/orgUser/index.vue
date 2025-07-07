@@ -202,7 +202,7 @@ export default {
     return {
       showRedDot: false, // 是否显示红点
       timer:null,
-      taskId: null,
+      taskIds: null,
       showSearch: true,
       isShowMore: false,
       educatioNName: "",
@@ -236,11 +236,12 @@ export default {
 
   methods: {
     getProgress() {
-      getImportProcess(this.taskId).then(res=>{
+      getImportProcess(this.taskIds).then(res=>{
         if (res.code === 200) {
-          const progress = res.data.progress;
+          const progress = res.data.percent;
           console.log(`Task progress: ${progress}%`);
-          if (progress >= 100) {
+          if (   parseInt(progress.replace('%', ''), 10)>= 100) {
+            sessionStorage.setItem('processComplete', 'true'); // 标记任务完成
             this.showRedDot = true; 
             clearInterval(this.timer);
             this.timer = null;
@@ -259,7 +260,9 @@ export default {
         console.error('Error fetching task progress:', error);
       });
     },
+   
     importSubadmin() { 
+      sessionStorage.removeItem('taskIds');
       this.$router.push({
         path: "/orgAuthority/ImportSubadmin",
   
@@ -399,9 +402,9 @@ export default {
       }
     };
     this.getList();
-    const taskId = sessionStorage.getItem('taskId');
-    if (taskId) {
-      this.taskId = taskId;
+    const taskIds = sessionStorage.getItem('taskIds');
+    if (taskIds) {
+      this.taskIds = taskIds;
       this.timer = setInterval(this.getProgress, 3000);
     }
     

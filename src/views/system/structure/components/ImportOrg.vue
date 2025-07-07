@@ -80,6 +80,23 @@
             label="上级组织"
             show-overflow-tooltip
           />
+          <el-table-column
+            prop="gradeInfo"
+            label="年级信息"
+            show-overflow-tooltip
+          />
+
+          <el-table-column
+            prop="strLeader"
+            label="组织负责人"
+            show-overflow-tooltip
+          />
+          <el-table-column
+            prop="strLeaderRole"
+            label="组织负责人的角色"
+            show-overflow-tooltip
+          />
+
         </el-table>
         <div v-if="tableData.length == 0" class="nodataStyle">
           <img
@@ -225,9 +242,8 @@ export default {
   mounted() {
 
     if(sessionStorage.getItem('taskId')){
-      this.active=2 
-      this.showProgress=true
-      this.uploadData.taskId = sessionStorage.getItem('taskId');
+      if(sessionStorage.getItem('processComplete')=='true'){
+        this.uploadData.taskId = sessionStorage.getItem('taskId');
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
           this.active=3
@@ -241,6 +257,11 @@ export default {
         }
      
         }, 1000);
+      }else
+      this.active=2 
+      this.showProgress=true
+   
+        console.log(this.active, "active2");
     }
 
     this.processNum = new Date().getTime();
@@ -286,7 +307,8 @@ export default {
   },
   methods: {
     async submitUpload() {
-      if (!this.selectedFile) {
+      console.log(this.selectedFile)
+      if (!this.selectedFile||this.selectedFile.length == 0) {
         this.$message.error('请先选择文件');
         return;
       }
@@ -300,14 +322,14 @@ export default {
     importData(getStorage("orgId"),formData).then(res=>{
       this.uploadData.taskId = res.msg;
       sessionStorage.setItem('taskId', res.msg); // 存储任务ID到sessionStorage
-            
+      sessionStorage.setItem('taskIds', res.msg); // 存储任务ID到sessionStorage
       this.uploadData.isUploading = true;
       this.showProgress = true;
         this.progress = 0;
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
           this.getErrorData();
-          sessionStorage.removeItem('taskId')
+        
          this.showProgress = false;
          this.active=3
         this.handleFileSuccess();
@@ -343,7 +365,6 @@ export default {
           }else{
             this.correct=2
             this.msg = res.data.msg;
-            sessionStorage.removeItem('taskId')
             this.showProgress = false;
             clearInterval(this.timer);
           this.uploadData.isUploading = false;
@@ -366,7 +387,7 @@ export default {
       this.$message.error('上传失败: ' + error.message);
     },
     removeFile(index) {
-      this.customFileList.splice(index, 1);
+      this.customFileList=[];
       this.selectedFile = []; // 清空选中的文件
     },
     updateCustomFileList(file) {
@@ -475,6 +496,7 @@ export default {
       removeStorage("visImportData");
       removeStorage("visMsg");
       removeStorage("visActive");
+      sessionStorage.removeItem('taskId');
       deleteImportErrorData('0').then((res) => {
         if (type == "1") {
           this.$router.go(-1);

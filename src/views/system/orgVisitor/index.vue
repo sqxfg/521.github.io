@@ -37,7 +37,7 @@
         <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
           @click="addUser('', '0')">添加人员</el-button>
         <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
-          @click="importVal(1)">人员导入</el-button>
+          @click="importVal(1)">人员导入  <span v-if="showRedDot" class="red-dot"></span></el-button>
         <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
           @click="importVal(0)">人员导出</el-button>
       </el-col>
@@ -161,6 +161,8 @@ import { ElMessageBox } from "element-plus";
 export default {
   data() {
     return {
+      showRedDot: false, // 是否显示红点
+      taskIds: "", // 导入任务ID
       queryParams: {
         dateRange: [],
         searchValue: "",
@@ -199,6 +201,31 @@ export default {
     importDialog,
   },
   methods: {
+    getProgress() {
+      getImportProcess(this.taskIds).then(res=>{
+        if (res.code === 200) {
+          const progress = res.data.percent;
+          console.log(`Task progress: ${progress}%`);
+          if (   parseInt(progress.replace('%', ''), 10)>= 100) {
+            sessionStorage.setItem('processComplete', 'true'); // 标记任务完成
+            this.showRedDot = true; 
+            clearInterval(this.timer);
+            this.timer = null;
+            console.log('Task completed');
+          }
+        } else {
+          this.showRedDot = true; 
+          clearInterval(this.timer);
+          this.timer = null;
+          console.error('Failed to get task progress:', res.message);
+        }
+      }).catch(error => {
+        this.showRedDot = true; 
+        clearInterval(this.timer);
+        this.timer = null;
+        console.error('Error fetching task progress:', error);
+      });
+    },
     changeStr(e) {
       this.$refs.cascader.togglePopperVisible(false);
     },
@@ -224,6 +251,7 @@ export default {
             }
           )
             .then(() => {
+              sessionStorage.removeItem('taskIds');
               this.$router.push({
                 path: "/orginfo/orginfo",
               });
@@ -580,8 +608,23 @@ export default {
   mounted() {
     this.getList();
     this.getTree();
+    const taskIds = sessionStorage.getItem('taskIds');
+    if (taskIds) {
+      this.taskIds = taskIds;
+      this.timer = setInterval(this.getProgress, 3000);
+    }
   },
 };
 </script>
 <style></style>
-<style scoped></style>
+<style scoped>
+.red-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  background-color: #ff0000;
+  border-radius: 50%;
+}
+</style>
