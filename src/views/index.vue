@@ -1010,10 +1010,9 @@ export default {
       getOrganizationalDetail(orgId).then((r) => {
         if(r.data){
           this.formVal = r.data;
+          this.formVal.stage = '';
           console.log(this.formVal,'fam')
-          setTimeout(() => {
-            this.turn=true
-          }, 500);
+ 
         }
 
         getData("org_nature").then((res) => {
@@ -1026,6 +1025,7 @@ export default {
         if (this.formVal.stage) {
           this.stage = true;
           this.changeStage(this.formVal.stage);
+          this.turn=false
         }
         if (this.formVal.educational) {
           this.educational = true;
@@ -1069,7 +1069,7 @@ export default {
       this.formVal.tenantName = getStorage("tenantName");
     },
     changeStage(e) {
-      if(this.turn){
+
 
     
       if (e === "0") {
@@ -1102,8 +1102,8 @@ export default {
       } else {
         this.stageVal = false;
       }
-      this.formVal.stage = '';
-    }
+
+
     },
     getData() {
       getMindStatistic().then((res) => {

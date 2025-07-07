@@ -98,9 +98,9 @@ export function resetPwdAll(data) {
     })
 }
 //批量密码人员类型
-export function changeStatusAll(data) {
+export function changeStatusAll(data,status) {
     return request({
-        url: '/system/orgVisitor/changeStatusAll/',
+        url: '/system/orgVisitor/changeStatusAll/'+status,
         method: 'put',
         data: data
     })
