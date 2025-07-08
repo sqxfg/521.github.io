@@ -610,8 +610,6 @@ this.$router.push({
   vertical-align: middle;
   margin-left: 10px;
 }
-<<<<<<< HEAD
-=======
 .progress-button {
   position: relative;
 }
@@ -625,5 +623,4 @@ this.$router.push({
   background-color: #ff0000;
   border-radius: 50%;
 }
->>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
 </style>
