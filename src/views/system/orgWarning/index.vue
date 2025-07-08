@@ -1,16 +1,30 @@
 <template>
-  <div class="app-container" style="position: relative">
-    <el-tabs v-model="activeName" @tab-click="handleClick">
+  <div class="app-container" style="position: relative;height: calc(100vh - 48px)">
+    <el-tabs v-model="activeName" @tab-click="handleClick" v-if="showAll">
       <el-tab-pane label="团体测评预警" name="0">
         <team></team>
       </el-tab-pane>
       <el-tab-pane label="个体测评预警" name="1">
         <middle></middle>
       </el-tab-pane>
-      <el-tab-pane label="综合预警" name="2">
+      <!-- <el-tab-pane label="综合预警" name="2">
         <right></right>
-      </el-tab-pane>
+      </el-tab-pane> -->
     </el-tabs>
+    <div v-if="!showAll">
+      <personViews></personViews>
+    </div>
+    <div class="iconBox">
+      <el-tooltip
+        class="box-item"
+        effect="dark"
+        content="点击后切换至预警人员列表视图；再次点击可切换至当前视图"
+        placement="left-start"
+      >
+        <el-icon><QuestionFilled /></el-icon>
+      </el-tooltip>
+      <el-icon @click="clickViews" :size="35"><Refresh /></el-icon>
+    </div>
   </div>
 </template>
 
@@ -18,6 +32,7 @@
 import team from "./components/left";
 import middle from "./components/middle";
 import right from "./components/right";
+import personViews from './personViews.vue'
 import {
   setStorage,
   getStorage,
@@ -28,12 +43,14 @@ export default {
   data() {
     return {
       activeName: "0",
+      showAll:true
     };
   },
   components: {
     team,
     middle,
     right,
+    personViews
   },
   mounted() {
     if (getStorage("menuStatus")) {
@@ -48,8 +65,17 @@ export default {
     handleClick(tab, event) {
       setStorage("menuStatus", tab.props.name);
     },
+    clickViews(){
+      this.showAll = !this.showAll
+    }
   },
 };
 </script>
 <style></style>
-<style scoped></style>
+<style scoped>
+  .iconBox{
+    position: absolute;
+    right: 100px;
+    top:90px;
+  }
+</style>

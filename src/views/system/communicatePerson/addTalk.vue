@@ -3,7 +3,6 @@
     <backTop backTitle="添加谈话"></backTop>
     <div class="app-container backfroundNone">
       <div style="width: 72%">
-        <UniversalTitle :Title="'基本信息'"></UniversalTitle>
         <el-form
           label-width="120px"
           class="queryForm"
@@ -11,7 +10,7 @@
           ref="formVal"
           :rules="rules"
         >
-          <el-form-item prop="StrId" label="所属组织 : ">
+          <!-- <el-form-item prop="StrId" label="所属组织 : ">
             <el-cascader
               :options="treeList"
               :props="{
@@ -25,25 +24,37 @@
               v-model="queryParams.StrId"
               @change="changeStr"
             ></el-cascader>
-          </el-form-item>
+          </el-form-item> -->
           <el-form-item prop="visId" label="姓名 :">
             <el-select
               class="_inputWidth"
               placeholder="请选择姓名"
               v-model="queryParams.visId"
               filterable
-              @change="changeName"
             >
               <el-option
-                :label="item.label"
-                :value="item.value"
+                :label="item.visitorName"
+                :value="item.visitorId"
                 v-for="(item, index) of personList"
                 :key="index"
               />
             </el-select>
           </el-form-item>
-
-          <el-form-item prop="sex" label="性别 :">
+          <el-form-item prop="mentalityStatus" label="危机等级 : ">
+              <div class="typeBtnBox">
+                  <div @click="clickBtn('0')" :class="['typeBtn', 'normal',degreeType == 0 && 'selectDegreeBtn' ]">正常  
+                  </div>
+                  <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                  </div>
+                  <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                  </div>
+                  <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                  </div>
+                  <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                  </div>
+              </div>
+          </el-form-item>
+          <!-- <el-form-item prop="sex" label="性别 :">
             <el-select
               placeholder="请选择性别"
               v-model="queryParams.sex"
@@ -57,13 +68,14 @@
                 :key="index"
               />
             </el-select>
-          </el-form-item>
+          </el-form-item> -->
+          <UniversalTitle :Title="'谈话内容'"></UniversalTitle>
           <el-form-item prop="place" label="谈话地点 :">
-            <el-input
-              v-model="queryParams.place"
-              placeholder="请输入谈话地点"
-              class="_inputWidth"
-            />
+          <el-input
+            v-model="queryParams.place"
+            placeholder="请输入谈话地点"
+            class="_inputWidth"
+          />
           </el-form-item>
           <el-form-item prop="reason" label="谈话原因 :">
             <el-input
@@ -83,7 +95,7 @@
             >
             </el-date-picker>
           </el-form-item>
-          <el-form-item prop="mentalityStatus" label="心理状况处理 : ">
+          <!-- <el-form-item prop="mentalityStatus" label="心理状况处理 : ">
             <el-radio-group
               v-model="queryParams.mentalityStatus"
               @change="changeStatus"
@@ -101,7 +113,7 @@
               <el-radio-button label="2">中度</el-radio-button>
               <el-radio-button label="3">重度</el-radio-button>
             </el-radio-group>
-          </div>
+          </div> -->
           <el-form-item prop="privacyStatus" label="隐私设置 : ">
             <el-radio-group
               v-model="queryParams.privacyStatus"
@@ -112,7 +124,6 @@
             </el-radio-group>
           </el-form-item>
           <el-form-item prop="communicateText" label="谈话内容 : ">
-            <!-- <editor v-model="queryParams.communicateText" :min-height="192" /> -->
             <editor v-model="queryParams.communicateText" :min-height="192" />
           </el-form-item>
         </el-form>
@@ -184,15 +195,16 @@ export default {
     text += "<span><br /></span></p><p><span><br /></span></p>";
     text += "<p><span>&nbsp; &nbsp;补充说明:</span></p><p><span></span></p>";
     return {
+      degreeType:'1',
       isShow: false,
       headers: {
         Authorization: "Bearer " + getToken(),
       },
       queryParams: {
         visId: "",
-        strId: "",
-        StrId: "",
-        sex: "",
+        // strId: "",
+        // StrId: "",
+        // sex: "",
         place: "",
         reason: "",
         communicateDate: "",
@@ -220,14 +232,14 @@ export default {
             regName: "姓名",
           },
         ],
-        StrId: [
-          {
-            required: true,
-            validator: validateSelectRegular,
-            trigger: "change",
-            regName: "组织",
-          },
-        ],
+        // StrId: [
+        //   {
+        //     required: true,
+        //     validator: validateSelectRegular,
+        //     trigger: "change",
+        //     regName: "组织",
+        //   },
+        // ],
         place: [
           {
             required: true,
@@ -275,7 +287,7 @@ export default {
         if (valid) {
           this.queryParams.personnelType = "0";
           this.queryParams.tenantName = getTenantName();
-          this.queryParams.strId = this.queryParams.StrId.join(",");
+          // this.queryParams.strId = this.queryParams.StrId.join(",");
           let talkContent = this.queryParams.communicateText
             .replace(/<[^>]*>/g, "") //去标签
             .replace(/&nbsp;/gi, "") //去nbsp
@@ -296,8 +308,10 @@ export default {
           this.queryParams.uploadFile = arr.join("#");
           this.queryParams.orgId = getStorage("orgId");
           this.queryParams.uploadName = uploadName.join("#");
+          this.queryParams.mentalityStatus = this.degreeType
           addCommunicate(this.queryParams).then((res) => {
             this.beforeClose();
+            this.$message.success('操作成功')
           });
         }
       });
@@ -314,6 +328,7 @@ export default {
     },
     handleUploadError(res, file) {},
     handleUploadSuccess(res, file) {
+      console.log(res);
       let data = {
         url: res.data.url,
         uid: file.uid,
@@ -358,23 +373,23 @@ export default {
         this.sexList = res.data;
       });
     },
-    changeName(e) {
-      this.queryParams.sex = "";
-      this.visitorList.forEach((item) => {
-        if (item.visitorId == e) {
-          this.queryParams.sex = item.sex;
-        }
-      });
-    },
-    changeStr(e) {
-      let id = e.join(",");
-      this.queryParams.visId = "";
-      this.queryParams.sex = "";
-      this.getPerson(id);
-    },
+    // changeName(e) {
+    //   this.queryParams.sex = "";
+    //   this.visitorList.forEach((item) => {
+    //     if (item.visitorId == e) {
+    //       this.queryParams.sex = item.sex;
+    //     }
+    //   });
+    // },
+    // changeStr(e) {
+    //   let id = e.join(",");
+    //   this.queryParams.visId = "";
+    //   this.queryParams.sex = "";
+    //   this.getPerson(id);
+    // },
     getPerson(strId) {
       let visData = {
-        strId: strId,
+        // strId: strId,
         pageNum: 1,
         pageSize: 100000,
         userId: getStorage("userId"),
@@ -384,15 +399,15 @@ export default {
       getOrgVisitor(visData).then((res) => {
         this.visitorList = res.rows;
         let arr = [];
-        res.rows.forEach((item) => {
-          let data = {};
+        // res.rows.forEach((item) => {
+        //   let data = {};
 
-          data.value = item.visitorId;
-          data.label = item.visitorName;
+        //   data.value = item.visitorId;
+        //   data.label = item.visitorName;
 
-          arr.push(data);
-        });
-        this.personList = arr;
+        //   arr.push(data);
+        // });
+        this.personList = res.rows;
       });
     },
 
@@ -405,6 +420,9 @@ export default {
           this.settreeData(item.children);
         }
       });
+    },
+    clickBtn(type){
+      this.degreeType = type
     },
   },
 
@@ -424,6 +442,7 @@ export default {
     getOrgTree(localStorage.getItem("orgId")).then((res) => {
       this.orgTree = res.data;
     });
+    this.getPerson()
   },
 };
 </script>
@@ -448,12 +467,51 @@ export default {
 }
 
 .queryForm {
-  display: flex;
+  /* display: flex; */
 
   flex-wrap: wrap;
 }
 
 ._bodyContent {
   padding: 30px;
+}
+.typeBtnBox{
+    display: flex;
+    font-size: 14px;
+    color: #606266;
+}
+.typeBtn{
+    padding: 0 12px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 12px;
+    margin: 0 10px;
+    cursor: pointer;
+    cursor: pointer;
+}
+.baccGreen{
+    background-color: rgb(25, 179, 11);
+    border: 2px solid rgb(25, 179, 11);
+
+}
+.baccyellow{
+    background-color: rgb(212, 202, 9);
+    border: 2px solid rgb(212, 202, 9);
+}
+.baccOrgin{
+    background-color: rgb(234, 143, 7);
+    border: 2px solid rgb(234, 143, 7);
+}
+.baccRed{
+    background-color: rgb(156, 9, 9);
+    border: 2px solid rgb(156, 9, 9);
+}
+.normal{
+    background-color: rgb(14, 195, 223);
+    border: 2px solid rgb(14, 195, 223)
+}
+.selectDegreeBtn{
+    border-color: rgb(45, 80, 183);
+    /* color: rgb(45, 80, 183); */
 }
 </style>

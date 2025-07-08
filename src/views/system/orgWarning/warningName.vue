@@ -2,8 +2,42 @@
 	<div class="backView">
 		<backTop backTitle="预警名单"></backTop>
 		<div class="app-container backfroundNone">
+			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" 
+			label-width="68px">
+				<el-form-item prop="searchValue">
+					<el-input v-model="queryParams.searchValue" placeholder="请输入人员名称/账号/量表名称" class="_input" />
+				</el-form-item>
+				<el-form-item prop="sex">
+					<el-select placeholder="请选择性别" v-model="queryParams.sex">
+						<el-option label="女" value="0" />
+						<el-option label="男" value="1" />
+					</el-select>
+				</el-form-item>
+				<el-form-item prop="interveneStatus">
+					<el-select placeholder="请选择处理状态" v-model="queryParams.interveneStatus">
+						<el-option label="未处理" value="0" />
+						<el-option label="已入库" value="1" />
+						<el-option label="已解除" value="2" />
+					</el-select>
+				</el-form-item>
+				<el-form-item prop="strId">
+					<el-cascader :options="treeList" ref="cascader" @change="changeStr"
+					:props="{ checkStrictly: true, value: 'strId', label: 'strName' }" clearable placeholder="请选择所属组织"
+					v-model="queryParams.strId"></el-cascader>
+				</el-form-item>
+				<el-form-item prop="warnStatus">
+					<el-select placeholder="请选择预警状态" v-model="queryParams.warnStatus">
+						<el-option label="轻度" value="1" />
+						<el-option label="中度" value="2" />
+						<el-option label="重度" value="3" />
+					</el-select>
+				</el-form-item>
+				<el-form-item>
+					<el-button type="primary" icon="Search" @click="search">搜索</el-button>
+					<el-button icon="refresh" @click="reset">重置</el-button>
+				</el-form-item>
+			</el-form>
 			<el-row :gutter="10" class="mb8" style="margin-top: 25px">
-
 				<el-col :span="1.5" v-if="disabledBtn">
 					<el-button class="" :disabled="isDisabled" v-hasPermi="['system:orgWarning:againTest']"
 						type="primary" plain @click="AgainTest()">再次测评</el-button>
@@ -12,10 +46,12 @@
 					<el-button class="" type="warning" plain @click="exportWarningName()">导出预警名单</el-button>
 				</el-col>
 				<el-col :span="1.5">
-					<el-button class="" type="warning" plain @click="goWarningProcessing('isBatch')">批量处理</el-button>
+					<el-button class="" type="warning" plain @click="handleClick('1')">批量处理</el-button>
 				</el-col>
 				<el-col :span="1.5">
-
+					<el-button class="" type="warning" plain @click="handleClick('1')">转入危机库</el-button>
+				</el-col>
+				<el-col :span="1.5">
 					<el-button class="" type="primary" v-if="visType!='18'" plain
 						@click="AgainReferral('1')">转介</el-button>
 				</el-col>
@@ -46,9 +82,9 @@
 					</el-table-column>
 					<el-table-column prop="interveneStatus" label="干预状态" show-overflow-tooltip>
 						<template #default="scope">
-							<!-- 0未处理，1干预中，2已解除） -->
+							<!-- 0未处理，1已入库，2已解除） -->
 							<div v-if="scope.row.interveneStatus == 0">未处理</div>
-							<div v-else-if="scope.row.interveneStatus == 1">干预中</div>
+							<div v-else-if="scope.row.interveneStatus == 1">已入库</div>
 							<div v-else-if="scope.row.interveneStatus == 2">已解除</div>
 						</template>
 					</el-table-column>
@@ -92,8 +128,8 @@
 								</div>
 								<div v-else></div>
 							</div>
-							<div class=" spanRowView" v-for="item of scope.row.scaleName.split(',').length -
-              scope.row.orgTaskReportList.length"></div>
+							<div class=" spanRowView" 
+							v-for="item of scope.row.scaleName.split(',').length - scope.row.orgTaskReportList.length"></div>
 						</template>
 					</el-table-column>
 					<el-table-column prop="warnStatus" label="重度预警" show-overflow-tooltip>
@@ -106,18 +142,18 @@
 								</div>
 								<div v-else></div>
 							</div>
-							<div class=" spanRowView" v-for="item of scope.row.scaleName.split(',').length -
-              scope.row.orgTaskReportList.length"></div>
+							<div class=" spanRowView" 
+							v-for="item of scope.row.scaleName.split(',').length - scope.row.orgTaskReportList.length"></div>
 						</template>
 					</el-table-column>
 					<el-table-column label="操作" width="230">
 						<template #default="scope">
 							<div style="display: flex">
 								<div style="
-                  display: flex;
-                  flex-direction: column;
-                  margin-right: 12px;
-                ">
+								display: flex;
+								flex-direction: column;
+								margin-right: 12px;
+								">
 									<div class=" spanRowView" v-for="(item, index) of scope.row.orgTaskReportList">
 										<el-button size="small" type="primary"
 											v-hasPermi="['system:report:individualReport']" link
@@ -128,12 +164,16 @@
 								</div>
 								<el-button size="small" type="primary" v-if="scope.row.referStatus==0"
 									v-hasPermi="['system:orgWarning:warningProcessing']" link
-									@click="goWarningProcessing('0', scope.row)">
+									@click="handleClick('2',scope.row)">
 									预警处理
 								</el-button>
-								<el-button size="small" type="primary" link @click="goWarningProcessing('1', scope.row)"
+								<!-- <el-button size="small" type="primary" link @click="goWarningProcessing('1', scope.row)"
 									v-if="scope.row.referStatus == 1">
 									查看干预记录
+								</el-button> -->
+								<el-button size="small" type="primary" link @click="lookRecoed(scope.row)"
+									v-if="scope.row.interveneStatus == 1 || scope.row.interveneStatus == 2">
+									{{ scope.row.interveneStatus == 1 ? '入库记录' : '解除记录'}}
 								</el-button>
 							</div>
 						</template>
@@ -144,9 +184,118 @@
 			</div>
 			<referral :rightDrawer="rightDrawer" :type="AgainReferralType" :id="personId" ref="addUser">
 			</referral>
-			<warningRecord :showWarning="showWarning" ref="addUser" :type="type" :tableCheckedVal="tableCheckedVal">
-			</warningRecord>
+			<!-- <warningRecord :showWarning="showWarning"  ref="addUser" :type="type" :tableCheckedVal="tableCheckedVal">
+			</warningRecord> -->
 		</div>
+		<el-drawer
+        :title="title"
+        v-model="open"
+        size="25%"
+		@close="close"
+        modal-class="custom-drawer-modal"
+        class="el-drawer-pr"
+        >
+            <div class="el-drawer-line"></div>
+            <div class="contentBox" v-if="showRecord">
+                <div class="textCCC numBox" v-if="isPl">你已选择<span class="textRed">{{this.selecteds.length}}个人</span>，请继续完善一下信息</div>
+                <div class="textCCC" style="padding-bottom: 10px;">请选择你要处理的方式</div>
+                <div style="margin-bottom:10px ;">
+                    <el-radio-group v-model="form.interveneType" class="ml-4">
+                        <el-radio-button label="2">解除预警</el-radio-button>
+                        <el-radio-button label="1">转入危机库</el-radio-button>
+                    </el-radio-group>
+                </div>
+                <div style="margin: 15px 0;" v-if="form.interveneType == 1">
+                    <div class="typeBtnBox">
+                        危险等级：
+                        <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                        </div>
+                        <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                        </div>
+                        <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                        </div>
+                        <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                        </div>
+                    </div>
+                </div>
+                <el-form
+                :model="form"
+                ref="queryForm"
+                label-position="top"
+                :rules="addformRules"
+                >
+                    <el-form-item v-if="form.interveneType == 2" label="解除原因：" prop="interveneContent" required label-position="top">
+                        <el-input
+                            v-model="form.interveneContent"
+                            type="textarea"
+                            :rows="10"
+                            maxlength="2000"
+                            placeholder="请输入解除原因"
+                            input-style="width:400px;"
+                            class="el-drawer-input-width"
+                        />
+                    </el-form-item>
+					<el-form-item v-else label="入库原因：" prop="interveneContent" required label-position="top">
+                        <el-input
+                            v-model="form.interveneContent"
+                            type="textarea"
+                            :rows="10"
+                            maxlength="2000"
+                            placeholder="请输入入库原因"
+                            input-style="width:400px;"
+                            class="el-drawer-input-width"
+                        />
+                    </el-form-item>
+                </el-form>
+                <div class="selectTeBox">
+                    点击以下文字可直接进行选择:
+                    <div class="selectTeItem" @click="selectText('1')">根据人员测评时长判定人员作答不合理，建议重新测评</div>
+                    <div class="selectTeItem" @click="selectText('2')">测评人的测评数据存在前后矛盾问题，建议重新测评</div>
+                    <div class="selectTeItem" @click="selectText('3')">测评人员数据存在严重的虚假/不认真测评，数据无效</div>
+                    <div class="selectTeItem" @click="selectText('4')">经线下沟通，该学生各项心理状态正常，解除预警</div>
+                    <div class="selectTeItem" @click="selectText('5')">其他问题解除</div>
+                </div>
+            </div>
+            <div v-if="showRecord" slot="footer" class="el-drawer-btns">
+                <el-button @click="cancel('queryForm')">取 消</el-button>
+                <el-button type="primary" @click="submitForm('queryForm')">确 定</el-button>
+            </div>
+			<div v-else>
+				<div class="recordBox">
+					<div v-if="title == '解除记录'">
+						<div class="recorditem">
+							解除原因：{{ recordDetail.interveneContent }}
+						</div>
+						<div class="recorditem">
+							解除时间：{{ recordDetail.interveneDate }}
+						</div>
+						<div class="recorditem">
+							操作人：{{ recordDetail.createBy }}
+						</div>
+						<div class="recorditem">
+							操作账号：{{ recordDetail.userName }}
+						</div>
+					</div>
+					<div v-if="title == '入库记录'">
+						<div class="recorditem">
+							入库等级：{{ recordDetail.gradeLevelName }}
+						</div>
+						<div class="recorditem">
+							入库原因：{{ recordDetail.interveneContent }}
+						</div>
+						<div class="recorditem">
+							入库时间：{{ recordDetail.interveneDate }}
+						</div>
+						<div class="recorditem">
+							操作人：{{ recordDetail.createBy }}
+						</div>
+						<div class="recorditem">
+							操作账号：{{ recordDetail.userName }}
+						</div>
+					</div>
+				</div>
+			</div>
+        </el-drawer>
 	</div>
 </template>
 
@@ -167,19 +316,23 @@
 	} from "@/api/system/orgWarning";
 	import warningRecord from "./components/warningRecord";
 	import referral from "./components/referral";
-
-
-
-
+	import { addRecord,getRecordList } from "@/api/system/orgWarning";
+	import {getStructure} from '@/api/system/structure'
 
 	export default {
 		data() {
 			return {
+				treeList:[],
 				showSearch: true,
 				queryParams: {
 					searchValue: "",
 					pageNum: 1,
 					pageSize: 10,
+					sex:'',
+					interveneStatus:'',
+					strId:'',
+					warnStatus:'',
+
 				}, //列表接口数据
 				total: 0, //列表条数
 				sexList: "",
@@ -198,6 +351,32 @@
 				isDisabled: false,
 				visType: '',
 				disabledBtn:false,
+				//
+				title:'',
+				open:false,
+				isPl:false,
+				form:{
+					interveneType:1,
+					interveneContent:'',
+					warnType:'0',
+					dataJson:[],
+					userId:JSON.parse(getStorage('userObj')).userId,
+					interveneWay:1
+				},
+				addformRules: {
+					interveneContent: [
+						{
+							required: true,
+							message: "解除内容不能为空",
+							trigger: "blur",
+						},
+					],
+				},
+				degreeType:'1',
+				selectOne:{},
+				clicktype:'',
+				showRecord:true,
+				recordDetail:{}
 			};
 		},
 		components: {
@@ -205,6 +384,76 @@
 			warningRecord,
 		},
 		methods: {
+			search(){
+                this.getList()
+            },
+            reset(){
+                this.queryParams = {
+                    strId:'',
+					searchValue: "",
+                    sex:'',
+                    warnStatus:'',
+                    interveneStatus:'',
+					pageNum: 1,
+					pageSize: 10,
+				}
+                this.getList()
+            },
+			getTree(){
+				let data = {};
+				data.orgId = getStorage("orgId");
+				if ("02" === getStorage("userType")) {
+					data.userId = getStorage("userId");
+					data.roleId = getStorage("roleId");
+				}
+				// 过滤掉已毕业、停用的组织
+				data.status = "0";
+				getStructure(data).then((res) => {
+					this.treeList = res.data;
+				});
+			},
+            changeStr(e) {
+				this.$refs.cascader.togglePopperVisible(false);
+			},
+			lookRecoed(row){
+				this.showRecord = false
+				if(row.interveneStatus == 1){
+					this.title = '入库记录'
+				} else {
+					this.title = '解除记录'
+				}
+				let data= {
+					taskId:row.orgTaskReportList[0].taskId
+				}
+				getRecordList(data).then(res => {
+					this.recordDetail = res.data
+					this.open = true
+				})
+			},
+			close(){
+				this.form = {
+					interveneType:1,
+					interveneContent:''
+				}
+				this.selectOne = {}
+			},
+			handleClick(type,row){
+				this.clicktype = type
+				this.showRecord = true
+				if(type == '1'){
+					if(this.selecteds.length == 0){
+						this.$message.error('请选择需要处理的人员！')
+						return
+					}
+					this.isPl = true
+					this.title = '批量处理'
+				} else {
+					this.isPl = false
+					this.title = '预警处理'
+					this.selectOne = row
+				}
+				this.open = true
+			},
 			clearSelection() {
 				this.$refs.TABLE.clearSelection();
 			},
@@ -254,66 +503,10 @@
 			//单选操作
 			selectVal(rows, row) {
 				this.selecteds = rows;
-				let selected = rows.length && rows.indexOf(row) !== -1;
-				if (selected == true) {
-					// 如果没有row的ID就添加
-					if (
-						this.tableCheckedVal.indexOf(
-							row.id +
-							"-" +
-							row.visId +
-							"&" +
-							row.visName +
-							"&" +
-							row.interveneStatus
-						) < 0
-					) {
-						this.tableCheckedVal.push(
-							row.id +
-							"-" +
-							row.visId +
-							"&" +
-							row.visName +
-							"&" +
-							row.interveneStatus
-						);
-					}
-				} else {
-					this.tableCheckedVal.forEach((item, index) => {
-						if (
-							item ==
-							row.id +
-							"-" +
-							row.visId +
-							"&" +
-							row.visName +
-							"&" +
-							row.interveneStatus
-						) {
-							this.tableCheckedVal.splice(index, 1);
-						}
-					});
-					// 如果有row的ID就删除
-				}
 			},
 			//全选
 			getSelectAllVal(val) {
 				this.selecteds = val
-				if (val.length == 0) {
-					this.tableCheckedVal = [];
-				} else {
-					val.forEach((item) => {
-						this.tableCheckedVal.push(
-							item.id +
-							"-" +
-							item.visId +
-							"&" +
-							item.visName +
-							"&" +
-							item.interveneStatus
-						);
-					});
-				}
 			},
 			goWarningProcessing(type, row) {
 				if (type == "isBatch") {
@@ -333,6 +526,18 @@
 						}
 						this.showWarning = true;
 					}
+				} else if(type == 0) {
+					// type 0 预警处理 1查看记录
+					this.$router.push({
+						path: "warningProcessing",
+						query: {
+							type: type,
+							interveneStatus: row.interveneStatus,
+							visId: row.visId,
+							taskId: row.id,
+							templateId: this.$route.query.templateId,
+						},
+					});
 				} else {
 					// type 0 预警处理 1查看记录
 					this.$router.push({
@@ -422,6 +627,62 @@
 					this.$refs.TABLE.clearSelection();
 				});
 			},
+			// 添加/编辑框
+			submitForm(formName) {
+				this.$refs[formName].validate((valid) => {
+					if (valid) {
+						let arr = []
+						let arr1 = []
+						if(this.clicktype == 1){
+							this.selecteds.forEach( item => {
+								arr.push(item.visId)
+								arr1.push(item.id + '-' + item.visId)
+							})
+						} else {
+							arr.push(this.selectOne.visId)
+							arr1.push(this.selectOne.id + '-' + this.selectOne.visId)
+						}
+						this.form.visList = arr
+						this.form.dataJson = arr1
+						if(this.form.interveneType == 1){
+							this.form.grade = this.degreeType
+						} else {
+							this.form.grade = 0
+						}
+						addRecord(this.form).then((res) => {
+							if (res.code == "200") {
+							this.$message({
+								message: "添加成功",
+								type: "success",
+							});
+
+							this.open = false;
+							this.getList();
+							}
+						});
+					}
+				});
+			},
+			cancel(formName) {
+				this.open = false;
+				this.$refs[formName].resetFields();
+			},
+			clickBtn(type){
+			this.degreeType = type
+			},
+			selectText(type) {
+			if(type == '1'){
+				this.form.content = '根据人员测评时长判定人员作答不合理，建议重新测评'
+			} else if(type == '2'){
+				this.form.content = '测评人的测评数据存在前后矛盾问题，建议重新测评'
+			} else if(type == '3'){
+				this.form.content = '测评人员数据存在严重的虚假/不认真测评，数据无效'
+			} else if(type == '4'){
+				this.form.content = '经线下沟通，该学生各项心理状态正常，解除预警'
+			} else if(type == '5'){
+				this.form.content = '其他问题解除'
+			}
+			},
 		},
 		mounted() {
 			let orgId = this.$route.query.orgId
@@ -463,6 +724,12 @@
 </script>
 
 <style scoped>
+	.recorditem{
+		padding-bottom: 20px;
+	}
+	.recordBox{
+		padding: 20px 30px;
+	}
 	.spanRowView {
 		width: 100%;
 		height: 40px;
@@ -471,4 +738,59 @@
 		text-overflow: ellipsis;
 		padding: 10px 0;
 	}
+	.textRed{
+    color: red;
+}
+.textCCC{
+    color: #999;
+}
+.numBox{
+    padding: 20px 0;
+}
+.selectTeBox{
+    color: #999;
+    font-size: 14px;
+}
+.selectTeItem{
+    margin: 10px 0;
+    cursor: pointer;
+}
+.contentBox{
+    height: 92%;
+    overflow-y: auto;
+}
+.typeBtnBox{
+    display: flex;
+    font-size: 14px;
+    color: #606266;
+}
+.typeBtn{
+    padding: 5px 12px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 12px;
+    margin: 0 10px;
+	cursor: pointer;
+}
+.baccGreen{
+    background-color: rgb(25, 179, 11);
+    border: 2px solid rgb(25, 179, 11);
+
+}
+.baccyellow{
+    background-color: rgb(212, 202, 9);
+    border: 2px solid rgb(212, 202, 9);
+}
+.baccOrgin{
+    background-color: rgb(234, 143, 7);
+    border: 2px solid rgb(234, 143, 7);
+}
+.baccRed{
+    background-color: rgb(156, 9, 9);
+    border: 2px solid rgb(156, 9, 9);
+}
+.selectDegreeBtn{
+    border-color: rgb(45, 80, 183);
+    /* color: rgb(45, 80, 183); */
+}
 </style>

@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
 	<div class="backView">
 		<backTop backTitle="谈心谈话详情"></backTop>
 		<div class="app-container backfroundNone" style="position: relative">
@@ -101,4 +101,188 @@
 	._talkContent {
 		margin: 20px 0 20px 30px;
 	}
+</style> -->
+
+<template>
+	    <div class="contentBox">
+        <div class="topBox1">
+            <div class="topBox">
+                <div class="topBoxItem" style="margin-bottom: 20px;"> 
+                    <div class="item-margin-left">姓名：{{ detailRow.visName }}</div>
+                    <div class="item-margin-left">账号：{{detailRow.nickName}}</div>
+                </div>
+                <div class="topBoxItem1">
+                    <div class="item-margin-left">所属组织：<span>{{detailRow.strName}}</span></div>
+                    <div class="item-margin-left">性别：<span>{{sexName}}</span></div>
+                    <div class="item-margin-left">人员类型：<span>{{detailRow.strName}}</span></div>
+                    <div class="item-margin-left">危险等级：<span>{{detailRow.grade == 1 ? '关注' : detailRow.grade == 2 ? "风险": detailRow.grade == 3 ? '高危' :'管控'}}</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="heightBox">
+            <div style="padding: 30px;">
+                <div class="tabBox">
+                    <div class="tabBoxLeft">
+                        <div class="lineBox"></div>
+                        <div class="titleBox">谈话内容信息</div>
+                    </div>
+                </div>
+                <div class="infoBox infoItem1">
+                    <div class="infoItem">谈话时间：<span>{{detailRow.communicateDate}}</span></div>
+                    <div class="infoItem">谈话地点：<span>{{detailRow.place}}</span></div>
+                    <div class="infoItem">谈话原因：<span>{{detailRow.reason}}</span></div>
+                    <div class="infoItem">谈话内容：<span>{{detailRow.communicateText}}</span></div>
+                    <!-- <div class="infoItem">隐私设置：<span>{{detailRow.differentPlacesFlag == 1 ? '是' :'否'}}</span></div> -->
+                    <div class="infoItem">
+						附件 :
+						<div v-if="detailRow.uploadName" style="display: flex;flex-direction: column;align-items: self-start; ">
+							<el-button 
+							size="small" 
+							type="primary" 
+							style="margin: 0;"
+							v-for="(item,index) of detailRow.uploadName.split('#')" 
+							:key="index" link
+							@click="downLoad(index)">{{item}}</el-button>
+						</div>
+						<span v-else>暂无</span>
+					</div>
+                </div>
+            </div>
+        </div>
+        <div class="btnBox" style="bottom: 0;">
+            <el-button type="primary" @click="goBack">返回</el-button>
+            <el-button type="primary" @click="addTalk">添加记录</el-button>
+        </div>
+    </div>
+</template>
+
+<script>
+	import {getTalkDetail} from '@/api/crisis'
+	import { getData } from "@/api/dictionaryTable";
+	export default {
+		data() {
+			return {
+				sexList: [],
+				detailRow: "",
+				sexName:''
+			}
+		},
+
+		methods: {
+			addTalk(){
+				this.$router.push({
+					path: "addTalk",
+					name: "",
+				});
+			},
+			downLoad(index) {
+				window.open(this.detailRow.uploadFile.split("#")[index], '_self')
+			},
+			goBack(){
+            	this.$router.back()
+        	},
+			open() {
+				//性别
+				let data = {
+					id:this.$route.query.id
+				}
+				getTalkDetail(data).then(res => {
+					console.log(res);
+					this.detailRow = res.data
+					if (this.detailRow.enclosureName) {
+						this.detailRow.enclosureName = this.detailRow.enclosureName.split(",");
+						this.detailRow.enclosure = this.detailRow.enclosure.split(",");
+					}
+					getData("sys_user_sex").then(res => {
+						this.sexList = res.data
+						this.sexList.forEach(item => {
+							if(item.dictValue == this.detailRow.sex){
+								this.sexName = item.dictLabel
+							}
+						})
+					})
+				})
+				
+			},
+		},
+		mounted() {
+			this.open()
+		}
+	}
+</script>
+<style scoped>
+	._textarea {
+		width: 500px;
+	}
+
+	._form {
+		display: flex;
+		flex-direction: column;
+		align-items: baseline;
+	}
+
+	._bodyContent {
+		padding: 30px;
+
+	}
+	.heightBox{
+    height: 76%;
+    overflow-y: auto;
+}
+.item-margin-left{
+    width: 20%;
+	padding-right: 30px;
+}
+.topBox{
+    width: 98%;
+    background-color: rgb(252, 210, 159);
+    margin: 0 auto;
+    padding: 30px 80px;
+    border-radius: 0 0 10px 10px;
+}
+.topBoxItem{
+    display: flex;
+}
+.topBoxItem1{
+    display: flex;
+}
+.contentBox{
+    height:calc(100vh - 50px);
+    overflow-y: auto;
+    width: 100%;
+    background-color: #fff;
+    position: relative;
+}
+.infoItem{
+    min-width:25%;
+    padding: 30px 0 0 0;
+}
+.infoBox{
+    width: 100%;
+    padding: 0 30px ;
+    color: #999;
+    font-size: 14px;
+    flex-wrap: wrap;
+}
+.infoItem1{
+    display: flex;
+}
+.tabBox{
+    padding: 10px;
+}
+.lineBox{
+    width: 4px;
+    height:20px;
+    background-color: #3794FE;
+    margin-right: 3px;
+    border-radius: 3px;
+}
+.tabBoxLeft{
+    display: flex;
+    align-items: center;
+}
+.titleBox{
+    color: #999;
+    font-weight: 600;
+}
 </style>

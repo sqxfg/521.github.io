@@ -42,8 +42,8 @@
 
 				<el-table-column prop="warnNum" label="预警人数" show-overflow-tooltip />
 				<el-table-column prop="resolvedNum" label="解除预警" show-overflow-tooltip />
-				<el-table-column prop="processingNum" label="干预中" show-overflow-tooltip />
-				<el-table-column prop="untreatedNum" label="未处理" show-overflow-tooltip />
+				<el-table-column prop="processingNum" label="已入库" show-overflow-tooltip />
+				<el-table-column prop="crisisNum" label="未处理" show-overflow-tooltip />
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
 						<el-button size="small" v-hasPermi="['system:orgWarning:warningName']" type="primary" link @click="goWarningName(scope.row)">
@@ -85,7 +85,10 @@
 					pageSize: 10,
 					status: "",
 					searchValue: "",
-					orgId: getStorage("orgId")
+					orgId: getStorage("orgId"),
+					taskStatus:'',
+					beginTime:'',
+					endTime:''
 				}, //列表接口数据
 				createTime: "",
 				total: 0, //列表条数
@@ -124,10 +127,14 @@
 			},
 			search() {
 				if (this.createTime) {
-					this.dateRange[0] = this.createTime[0]
-					this.dateRange[1] = this.createTime[1]
+					this.queryParams.beginTime = this.createTime[0]
+					this.queryParams.endTime = this.createTime[1]
+					// this.dateRange[0] = this.createTime[0]
+					// this.dateRange[1] = this.createTime[1]
 				} else {
-					this.dateRange = []
+					this.queryParams.beginTime = ''
+					this.queryParams.endTime = ''
+					// this.dateRange = []
 				}
 				this.getList()
 			},
@@ -210,7 +217,7 @@
 				this.loading = true
 				this.queryParams.taskType = 1
 				this.queryParams.tenantName=getTenantName()
-				getWarnList(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
+				getWarnList(this.queryParams).then(res => {
 					this.tableData = res.rows
 					this.total = res.total
 					setTimeout(() => {

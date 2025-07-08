@@ -100,10 +100,10 @@
 							<div>
 								附件 :
 								<div style="
-                  display: flex;
-                  flex-direction: column;
-                  align-items: self-start;
-                ">
+									display: flex;
+									flex-direction: column;
+									align-items: self-start;
+									">
 									<el-button size="small" type="primary" style="margin: 0"
 										v-for="(item, index) of activity.enclosureName" :key="index" link
 										@click="downLoad(item, index)">{{ item }}</el-button>

@@ -84,3 +84,21 @@ export function getConsultantInterveneList(data) {
 		params: data
 	})
 }
+
+//解除、入库记录
+export function getRecordList(data) {
+	return request({
+		url: '/testtask/taskWarning/selectByteskId',
+		method: 'get',
+		params: data
+	})
+}
+
+//人员视角列表
+export function getwarnVisitorAllList(data) {
+	return request({
+		url: '/testtask/taskWarning/warnVisitorAllList',
+		method: 'get',
+		params: data
+	})
+}

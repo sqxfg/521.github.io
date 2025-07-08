@@ -341,8 +341,7 @@
 						importType: e,
 						showEnd: this.showListIcon
 					}
-				} else
-				if (e == '2') {
+				} else if (e == '2') {
 					let data = {}
 					if (!this.disabledBtn) {
 						data = {

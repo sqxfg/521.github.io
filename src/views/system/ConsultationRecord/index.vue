@@ -58,7 +58,7 @@
 				</el-table-column>
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="goDetail(scope.row.visId)">
+						<el-button size="small" type="primary" link @click="goDetail(scope.row)">
 							查看
 						</el-button>
 						<el-button size="small" type="primary" link @click="addRecord(scope.row.visId,'1')">
@@ -147,7 +147,8 @@
 					path: "/testTask/consult_talk_detail",
 					query: {
 						detailType: "0",
-						visId: id
+						visId: id.visId,
+						id:id.id
 					}
 				});
 			},

@@ -283,7 +283,6 @@ export default {
           this.formVal.enclosure = enclosure.join(",");
           this.formVal.enclosureName = enclosureName.join(",");
           this.formVal.orgId = localStorage.getItem("orgId");
-
           addRecord(this.formVal).then((res) => {
             if (res.code == "200") {
               this.$message({

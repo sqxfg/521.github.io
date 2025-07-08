@@ -14,6 +14,7 @@ import {
     removeStorage,
     getStorage,
 } from '@/utils/auth'
+import { setConfig } from '@/api/crisis'
 import defAva from '@/assets/images/profile.png'
 
 const useUserStore = defineStore(

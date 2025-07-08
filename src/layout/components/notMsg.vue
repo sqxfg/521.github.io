@@ -58,7 +58,13 @@
 					<el-button link type="primary" @click="back()">返回</el-button>
 				</div>
 				<div class="detailText">
-					{{detailVal.noticeContent}}
+					<div class="studentBox" v-if="detailVal.noticeType == 8">
+						危机学生：{{ detailVal.crisisStudent }}
+					</div>
+					<div>{{detailVal.noticeContent}}</div>
+					<div style="padding-top: 50px;" v-if="detailVal.noticeType == 8">
+						抄送人员：{{ detailVal.carbonCopy }}
+					</div>
 				</div>
 
 				<div class="footView">
@@ -179,8 +185,11 @@
 </script>
 
 <style scoped lang="scss">
-	
-	.msgContent {
+	.studentBox{
+		color: red;
+		padding-bottom: 20px;
+	}
+	.msgContent {	
 		width: 500px;
 		height: 500px;
 		background-color: #fff;

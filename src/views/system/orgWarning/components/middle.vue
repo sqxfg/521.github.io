@@ -27,17 +27,36 @@
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
 		</el-form>
-		<el-row :gutter="10" class="mb8" >
-		</el-row>
+		<el-row :gutter="10" class="mb8" style="margin-top: 25px">
+				<el-col :span="1.5">
+					<el-button class="" type="warning" plain @click="exportWarningName()">导出预警名单</el-button>
+				</el-col>
+				<el-col :span="1.5">
+					<el-button class="" type="warning" plain @click="handleClick('1')">批量处理</el-button>
+				</el-col>
+				<el-col :span="1.5">
+					<el-button class="" type="warning" plain @click="handleClick('1')">转入危机库</el-button>
+				</el-col>
+				<el-col :span="1.5">
+
+					<el-button class="" type="primary" plain
+						@click="AgainReferral('1')">转介</el-button>
+				</el-col>
+			</el-row>
 		<div>
-			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="orgId"
-				border :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" stripe>
+			<el-table :data="tableData" v-loading="loading" 
+			style="width: 100%; margin-bottom: 20px" row-key="orgId"
+				border :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" 
+				stripe
+				@select="selectVal"
+				@select-all="getSelectAllVal" ref="TABLE">
 				<template #empty>
 					<div class="empty-box">
 						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
 						<p class='noData'>暂无数据~</p>
 					</div>
 				</template>
+				<el-table-column type="selection" width="55" />
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 					width="100" />
 				<el-table-column prop="userName" label="人员账号" show-overflow-tooltip>
@@ -103,7 +122,7 @@
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
 						<el-button size="small" type="primary" v-hasPermi="['system:orgWarning:warningProcessing']" link
-							@click="goWarningProcessing('0', scope.row)">
+							@click="handleClick('2',scope.row)">
 							预警处理
 						</el-button>
 						<el-button size="small" v-if="scope.row.orgTaskTester[0].interveneStatus == 2" type="primary"
@@ -118,7 +137,69 @@
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 		</div>
-
+		<el-drawer
+        :title="title"
+        v-model="open"
+        size="25%"
+		@close="close"
+        modal-class="custom-drawer-modal"
+        class="el-drawer-pr"
+        >
+            <div class="el-drawer-line"></div>
+            <div class="contentBox">
+                <div class="textCCC numBox" v-if="isPl">你已选择<span class="textRed">{{this.selecteds.length}}个人</span>，请继续完善一下信息</div>
+                <div class="textCCC" style="padding-bottom: 10px;">请选择你要处理的方式</div>
+                <div style="margin-bottom:10px ;">
+                    <el-radio-group v-model="form.interveneType" class="ml-4">
+                        <el-radio-button label="2">解除预警</el-radio-button>
+                        <el-radio-button label="1">转入危机库</el-radio-button>
+                    </el-radio-group>
+                </div>
+                <div style="margin: 15px 0;" v-if="form.interveneType == 1">
+                    <div class="typeBtnBox">
+                        危险等级：
+                        <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                        </div>
+                        <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                        </div>
+                        <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                        </div>
+                        <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                        </div>
+                    </div>
+                </div>
+                <el-form
+                :model="form"
+                ref="queryForm"
+                label-position="top"
+                :rules="addformRules"
+                >
+                    <el-form-item label="解除原因：" prop="interveneContent" required label-position="top">
+                        <el-input
+                            v-model="form.interveneContent"
+                            type="textarea"
+                            :rows="10"
+                            maxlength="2000"
+                            placeholder="请输入解除原因"
+                            input-style="width:400px;"
+                            class="el-drawer-input-width"
+                        />
+                    </el-form-item>
+                </el-form>
+                <div class="selectTeBox">
+                    点击以下文字可直接进行选择:
+                    <div class="selectTeItem" @click="selectText('1')">根据人员测评时长判定人员作答不合理，建议重新测评</div>
+                    <div class="selectTeItem" @click="selectText('2')">测评人的测评数据存在前后矛盾问题，建议重新测评</div>
+                    <div class="selectTeItem" @click="selectText('3')">测评人员数据存在严重的虚假/不认真测评，数据无效</div>
+                    <div class="selectTeItem" @click="selectText('4')">经线下沟通，该学生各项心理状态正常，解除预警</div>
+                    <div class="selectTeItem" @click="selectText('5')">其他问题解除</div>
+                </div>
+            </div>
+            <div slot="footer" class="el-drawer-btns">
+                <el-button @click="cancel('queryForm')">取 消</el-button>
+                <el-button type="primary" @click="submitForm('queryForm')">确 定</el-button>
+            </div>
+        </el-drawer>
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
 		<Extension :Extension="Extension"></Extension>
@@ -140,7 +221,7 @@
 	import {
 		getWarnList
 	} from "@/api/system/orgWarning";
-
+	import { addRecord } from "@/api/system/orgWarning";
 	export default {
 		data() {
 			return {
@@ -161,8 +242,33 @@
 				dialogData: {}, //对话框内容
 				loading: true,
 				detailRow: "",
-
 				Extension: false,
+				//
+				title:'',
+				open:false,
+				isPl:false,
+				form:{
+					interveneType:1,
+					interveneContent:'',
+					warnType:'0',
+					dataJson:[],
+					userId:JSON.parse(getStorage('userObj')).userId,
+					interveneWay:0,
+					orgId:getStorage('orgId')
+				},
+				addformRules: {
+					interveneContent: [
+						{
+							required: true,
+							message: "解除内容不能为空",
+							trigger: "blur",
+						},
+					],
+				},
+				degreeType:'1',
+				selectOne:{},
+				clicktype:'',
+				selecteds:[]
 			};
 		},
 		components: {
@@ -170,6 +276,108 @@
 			Extension,
 		},
 		methods: {
+			exportWarningName() {
+				let d = new Date();
+				let str = "";
+				str += d.getFullYear() + "-"; //获取当前年份
+				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
+				str += d.getDate() + " ";
+				let data = {
+					taskId: this.$route.query.taskId,
+				};
+				this.download(
+					"testtask/taskWarning/export", {
+						...data,
+					},
+					`预警名单${str}.xlsx`
+				).then((res) => {
+					this.$refs.TABLE.clearSelection();
+				});
+			},
+			close(){
+				this.form = {
+					interveneType:1,
+					remark:''
+				}
+				this.selectOne = {}
+			},
+			handleClick(type,row){
+				this.clicktype = type
+				if(type == '1'){
+					if(this.selecteds.length == 0){
+						this.$message.error('请选择需要处理的人员！')
+						return
+					}
+					this.isPl = true
+					this.title = '批量处理'
+				} else {
+					this.isPl = false
+					this.title = '预警处理'
+					this.selectOne = row
+				}
+				this.open = true
+			},
+			selectVal(rows, row) {
+				this.selecteds = rows;
+			},
+			getSelectAllVal(val) {
+				this.selecteds = val
+			},
+			submitForm(formName) {
+				this.$refs[formName].validate((valid) => {
+					if (valid) {
+						let arr = []
+						let arr1 = []
+						if(this.clicktype == 1){
+							this.selecteds.forEach( item => {
+								arr.push(item.orgTaskTester[0].visId)
+								arr1.push(item.orgTaskTester[0].id + '-' + item.orgTaskTester[0].visId)
+							})
+						} else {
+							arr.push(this.selectOne.orgTaskTester[0].visId)
+							arr1.push(this.selectOne.orgTaskTester[0].id + '-' + this.selectOne.orgTaskTester[0].visId)
+						}
+						this.form.visList = arr
+						this.form.dataJson = arr1
+						if(this.form.interveneType == 1){
+							this.form.grade = this.degreeType
+						} else {
+							this.form.grade = 0
+						}
+						addRecord(this.form).then((res) => {
+							if (res.code == "200") {
+							this.$message({
+								message: "添加成功",
+								type: "success",
+							});
+
+							this.open = false;
+							this.getList();
+							}
+						});
+					}
+				});
+			},
+			cancel(formName) {
+				this.open = false;
+				this.$refs[formName].resetFields();
+			},
+			clickBtn(type){
+				this.degreeType = type
+			},
+			selectText(type) {
+				if(type == '1'){
+					this.form.content = '根据人员测评时长判定人员作答不合理，建议重新测评'
+				} else if(type == '2'){
+					this.form.content = '测评人的测评数据存在前后矛盾问题，建议重新测评'
+				} else if(type == '3'){
+					this.form.content = '测评人员数据存在严重的虚假/不认真测评，数据无效'
+				} else if(type == '4'){
+					this.form.content = '经线下沟通，该学生各项心理状态正常，解除预警'
+				} else if(type == '5'){
+					this.form.content = '其他问题解除'
+				}
+			},
 			// 表格序号
 			indexMethod(index) {
 				return (
@@ -213,7 +421,6 @@
 					if (url) {
 						window.open(`https://view.officeapps.live.com/op/view.aspx?src=${url}`)
 					} else {
-						this.
 						this.$message({
 							message: "报告为次日生成，暂时无法查看",
 							type: "warning",
@@ -253,5 +460,61 @@
 		},
 	};
 </script>
-<style></style>
+<style scoped>
+.textRed{
+    color: red;
+}
+.textCCC{
+    color: #999;
+}
+.numBox{
+    padding: 20px 0;
+}
+.selectTeBox{
+    color: #999;
+    font-size: 14px;
+}
+.selectTeItem{
+    margin: 10px 0;
+    cursor: pointer;
+}
+.contentBox{
+    height: 92%;
+    overflow-y: auto;
+}
+.typeBtnBox{
+    display: flex;
+    font-size: 14px;
+    color: #606266;
+}
+.typeBtn{
+    padding: 5px 12px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 12px;
+    margin: 0 10px;
+	cursor: pointer;
+}
+.baccGreen{
+    background-color: rgb(25, 179, 11);
+    border: 2px solid rgb(25, 179, 11);
+
+}
+.baccyellow{
+    background-color: rgb(212, 202, 9);
+    border: 2px solid rgb(212, 202, 9);
+}
+.baccOrgin{
+    background-color: rgb(234, 143, 7);
+    border: 2px solid rgb(234, 143, 7);
+}
+.baccRed{
+    background-color: rgb(156, 9, 9);
+    border: 2px solid rgb(156, 9, 9);
+}
+.selectDegreeBtn{
+    border-color: rgb(45, 80, 183);
+    /* color: rgb(45, 80, 183); */
+}
+</style>
 

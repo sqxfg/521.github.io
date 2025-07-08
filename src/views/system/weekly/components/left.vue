@@ -154,7 +154,7 @@
 				this.$router.push({
 					path: "weekMonthDetail",
 					query:{
-						detailRow:JSON.stringify(row),
+						id:row.id,
 						isWeek:"1"
 					}
 				});

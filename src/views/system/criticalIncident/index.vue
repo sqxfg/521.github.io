@@ -5,9 +5,9 @@
 			<el-form-item prop="visName">
 				<el-input v-model="queryParams.visName" placeholder="请输入事件人员" class="_input" />
 			</el-form-item>
-			<el-form-item prop="createBy">
+			<!-- <el-form-item prop="createBy">
 				<el-input v-model="queryParams.createBy" placeholder="请输入提交人" class="_input" />
-			</el-form-item>
+			</el-form-item> -->
 			<el-form-item prop="dateRange" style="margin-left: 30px;">
 				<el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
 					range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
@@ -72,7 +72,7 @@
 					visName:"",
 					pageNum: 1,
 					pageSize: 10,
-					createBy:"",
+					// createBy:"",
 					dateRange:[]
 				}, //列表接口数据
 				total: 0, //列表条数
@@ -106,7 +106,7 @@
 				this.$router.push({
 					path: "eventDetail",
 					query:{
-						detailRow:JSON.stringify(rows)
+						id:rows.id
 					}
 				});
 				

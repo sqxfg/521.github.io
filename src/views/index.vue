@@ -371,6 +371,7 @@ import usePermissionStore from "@/store/modules/permission";
 import { setStorage, getStorage, removeStorage } from "@/utils/auth";
 import { getData, getDatabase } from "@/api/dictionaryTable";
 import city from "@/assets/city/code.json";
+import { setConfig } from "@/api/crisis";
 // 小学 教育学制
 const educationalList0 = ref([
   {
@@ -635,8 +636,8 @@ export default {
     let that = this;
     that.getDetail();
     that.getList();
-    useUserStore()
-      .getInfo()
+    that.setConfig()
+    useUserStore().getInfo()
       .then((res) => {
         let roleId = res.user.roleId;
         //引导
@@ -676,6 +677,13 @@ export default {
     }
   },
   methods: {
+    setConfig(){
+      let userData = JSON.parse(getStorage('userObj'))
+      if(userData.roles.length > 0 && userData.roles[0].admin !== true){
+        setConfig().then(res => {}).catch(err => {})
+      }
+      
+    },
     bindingDirective() {
       let orgId = getStorage("orgId");
       bindingDirective(orgId).then((response) => {

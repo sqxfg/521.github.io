@@ -231,6 +231,16 @@ export function getreportState(data) {
 		params: data
 	})
 }
+
+//获取人员视图当前报告状态
+export function getPersonReportState(data) {
+	return request({
+		url: '/testtask/taskWarning/getWarningReportStatus',
+		method: 'get',
+		params: data
+	})
+}
+
 //获取负责人
 export function getContactName(data) {
 	return request({
