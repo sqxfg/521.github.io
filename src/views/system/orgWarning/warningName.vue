@@ -46,19 +46,12 @@
 					<el-button class="" type="warning" plain @click="exportWarningName()">导出预警名单</el-button>
 				</el-col>
 				<el-col :span="1.5">
-<<<<<<< HEAD
 					<el-button class="" type="warning" plain @click="handleClick('1')">批量处理</el-button>
 				</el-col>
 				<el-col :span="1.5">
 					<el-button class="" type="warning" plain @click="handleClick('1')">转入危机库</el-button>
 				</el-col>
 				<el-col :span="1.5">
-=======
-					<el-button class="" type="warning" plain @click="goWarningProcessing('isBatch')">批量处理</el-button>
-				</el-col>
-				<el-col :span="1.5">
-
->>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
 					<el-button class="" type="primary" v-if="visType!='18'" plain
 						@click="AgainReferral('1')">转介</el-button>
 				</el-col>

@@ -160,11 +160,7 @@
     <!-- 分割线 -->
     <div class="waterLine"></div>
     <!-- 历史咨询信息 -->
-<<<<<<< HEAD
-    <!-- <div class="historyMsg">
-=======
     <div class="historyMsg">
->>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
       <el-timeline>
         <el-timeline-item
           v-for="(item, index) in history"

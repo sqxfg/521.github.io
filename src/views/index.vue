@@ -278,14 +278,11 @@
         <span style="cursor: pointer" @click="toCallrecord">前往设置</span>
       </div>
     </el-dialog>
-<<<<<<< HEAD
-=======
     <!-- 升级弹窗 -->
     <!-- 通话配置绑定指引 -->
 
  
 
->>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
     <!-- 引导开始遮罩层 -->
     <div class="guide-mask" v-if="isShowGuide">
       <div class="guide-content">
@@ -300,8 +297,6 @@
         <div class="guide-text-end" @click="endguide">扬帆起航</div>
       </div>
     </div>
-<<<<<<< HEAD
-=======
 
     <div v-if='open3'    class="bgBody" >
     <div class="top">
@@ -318,7 +313,6 @@
      </div>
 
 
->>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
   </div>
   <!-- 机构端首页 -->
   <div class="app-container homes" v-else>

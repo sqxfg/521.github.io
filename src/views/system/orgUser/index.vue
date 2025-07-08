@@ -54,9 +54,6 @@
           >添加用户</el-button
         >
       </el-col>
-<<<<<<< HEAD
-
-=======
       <el-col :span="1.5">
         <el-button
           class="progress-button"
@@ -70,7 +67,6 @@
           </el-button
         >
       </el-col>
->>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
       <right-toolbar
         v-model:showSearch="showSearch"
         @queryTable="getList"
@@ -197,22 +193,16 @@
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 // import addUser from "./components/add";
 import Dialog from "./components/Dialog";
-<<<<<<< HEAD
-=======
 import { getImportProcess} from "@/api/system/structure";
->>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
 import { getListUser, getRoletUser } from "@/api/system/orgUser";
 import { getOrgRole } from "@/api/system/orgRole";
 
 export default {
   data() {
     return {
-<<<<<<< HEAD
-=======
       showRedDot: false, // 是否显示红点
       timer:null,
       taskIds: null,
->>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
       showSearch: true,
       isShowMore: false,
       educatioNName: "",
@@ -245,8 +235,6 @@ export default {
   },
 
   methods: {
-<<<<<<< HEAD
-=======
     getProgress() {
       getImportProcess(this.taskIds).then(res=>{
         if (res.code === 200) {
@@ -280,7 +268,6 @@ export default {
   
       });
     },
->>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
     addUserfun(row, type) {
       this.$router.push({
         path: "orgUserAdd",
@@ -415,8 +402,6 @@ export default {
       }
     };
     this.getList();
-<<<<<<< HEAD
-=======
     const taskIds = sessionStorage.getItem('taskIds');
     if (taskIds) {
       this.taskIds = taskIds;
@@ -430,7 +415,6 @@ export default {
     if (this.timer) {
       clearInterval(this.timer);
     }
->>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
   },
 };
 </script>
@@ -515,8 +499,6 @@ export default {
 ._pointer {
   cursor: pointer;
 }
-<<<<<<< HEAD
-=======
 .progress-button {
   position: relative;
 }
@@ -530,5 +512,4 @@ export default {
   background-color: #ff0000;
   border-radius: 50%;
 }
->>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
 </style>

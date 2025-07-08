@@ -59,7 +59,7 @@
                         <div class="tabBox" v-if="queryParams.vitalSignsStatus != 2">
                             <div class="tabBoxLeft">
                                 <div class="lineBox"></div>
-                                <div class="titleBox">基本信息</div>
+                                <div class="titleBox">家庭信息</div>
                             </div>
                         </div> 
                         <div class="flexBox" v-if="queryParams.vitalSignsStatus != 2">

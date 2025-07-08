@@ -80,8 +80,6 @@
             label="上级组织"
             show-overflow-tooltip
           />
-<<<<<<< HEAD
-=======
           <el-table-column
             prop="gradeInfo"
             label="年级信息"
@@ -99,7 +97,6 @@
             show-overflow-tooltip
           />
 
->>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
         </el-table>
         <div v-if="tableData.length == 0" class="nodataStyle">
           <img
