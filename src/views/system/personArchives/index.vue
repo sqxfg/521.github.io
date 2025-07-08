@@ -10,7 +10,6 @@
 				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
 					clearable placeholder="请选择所属组织" v-model="queryParams.commissioner"></el-cascader>
 			</el-form-item>
-
 			<el-form-item prop="perfectType">
 				<el-select placeholder="请选择是否完善" v-model="queryParams.perfectType">
 					<el-option label="未完善" value="0"  />

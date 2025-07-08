@@ -122,6 +122,7 @@
           >保存</el-button
         >
       </div>
+<<<<<<< HEAD
       <el-dialog
         title="选择人员"
         v-model="dialogVisible"
@@ -152,6 +153,8 @@
           </div>
        </template>
       </el-dialog>
+=======
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
     </div>
   </div>
 </template>

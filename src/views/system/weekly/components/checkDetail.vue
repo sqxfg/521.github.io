@@ -85,6 +85,7 @@
 							{{detailRow.followStudent}}&nbsp;
 						</el-tooltip>
 					</el-form-item>
+<<<<<<< HEAD
 					<el-form-item prop="educational" label="危机人员 : " v-if="detailRow.nickNames">
 						<el-tooltip class="item" effect="dark" :content="detailRow.nickNames" placement="top-start">
 							{{detailRow.nickNames}}&nbsp;
@@ -104,6 +105,8 @@
 							</div>
 						</div>
 					</el-form-item>
+=======
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
 					<el-form-item prop="remark" label="※本班级学生心理动向 : ">
 						<el-input v-model="detailRow.studentTrends" placeholder="请输入..." class="_textarea"
 							maxlength="200" readonly type="textarea" />

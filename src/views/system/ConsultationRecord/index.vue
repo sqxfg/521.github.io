@@ -147,8 +147,12 @@
 					path: "/testTask/consult_talk_detail",
 					query: {
 						detailType: "0",
+<<<<<<< HEAD
 						visId: id.visId,
 						id:id.id
+=======
+						visId: id
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
 					}
 				});
 			},

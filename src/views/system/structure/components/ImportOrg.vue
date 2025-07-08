@@ -80,6 +80,26 @@
             label="上级组织"
             show-overflow-tooltip
           />
+<<<<<<< HEAD
+=======
+          <el-table-column
+            prop="gradeInfo"
+            label="年级信息"
+            show-overflow-tooltip
+          />
+
+          <el-table-column
+            prop="strLeader"
+            label="组织负责人"
+            show-overflow-tooltip
+          />
+          <el-table-column
+            prop="strLeaderRole"
+            label="组织负责人的角色"
+            show-overflow-tooltip
+          />
+
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
         </el-table>
         <div v-if="tableData.length == 0" class="nodataStyle">
           <img
@@ -224,14 +244,13 @@ export default {
   },
   mounted() {
 
-    if(localStorage.getItem('taskId')){
-      this.active=2 
-      this.showProgress=true
-      this.uploadData.taskId = localStorage.getItem('taskId');
+    if(sessionStorage.getItem('taskId')){
+      if(sessionStorage.getItem('processComplete')=='true'){
+        this.uploadData.taskId = sessionStorage.getItem('taskId');
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
           this.active=3
-          localStorage.removeItem('taskId')
+          sessionStorage.removeItem('taskId')
          this.showProgress = false;
         this.handleFileSuccess();
           clearInterval(this.timer);
@@ -241,6 +260,11 @@ export default {
         }
      
         }, 1000);
+      }else
+      this.active=2 
+      this.showProgress=true
+   
+        console.log(this.active, "active2");
     }
 
     this.processNum = new Date().getTime();
@@ -286,7 +310,8 @@ export default {
   },
   methods: {
     async submitUpload() {
-      if (!this.selectedFile) {
+      console.log(this.selectedFile)
+      if (!this.selectedFile||this.selectedFile.length == 0) {
         this.$message.error('请先选择文件');
         return;
       }
@@ -299,15 +324,15 @@ export default {
         // 向后端索要任务ID
     importData(getStorage("orgId"),formData).then(res=>{
       this.uploadData.taskId = res.msg;
-      localStorage.setItem('taskId', res.msg); // 存储任务ID到localStorage
-            
+      sessionStorage.setItem('taskId', res.msg); // 存储任务ID到sessionStorage
+      sessionStorage.setItem('taskIds', res.msg); // 存储任务ID到sessionStorage
       this.uploadData.isUploading = true;
       this.showProgress = true;
         this.progress = 0;
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
           this.getErrorData();
-          localStorage.removeItem('taskId')
+        
          this.showProgress = false;
          this.active=3
         this.handleFileSuccess();
@@ -335,7 +360,7 @@ export default {
     },
     setProgress() {
       getImportProcess(this.uploadData.taskId).then(res=>{
-          if(res.data){
+          if(res.data&&res.code==200){
             this.correct=1
            this.progress = res.data.percent.slice(0, -1);
            this.msg = res.data.msg;
@@ -343,17 +368,17 @@ export default {
           }else{
             this.correct=2
             this.msg = res.data.msg;
-            localStorage.removeItem('taskId')
             this.showProgress = false;
             clearInterval(this.timer);
           this.uploadData.isUploading = false;
-          this.$message.error('上传失败: ' + error.message);
+          this.$message.error('上传失败: ' + msg);
           return;
           }
         })
     },
     handleFileChange(file, fileList) {
     this.selectedFile = file.raw;
+    console.log(file)
       this.updateCustomFileList(file);
     },
     handleFileSuccess(response) {
@@ -365,16 +390,17 @@ export default {
       this.$message.error('上传失败: ' + error.message);
     },
     removeFile(index) {
-      this.customFileList.splice(index, 1);
-      this.selectedFile = null; // 清空选中的文件
+      this.customFileList=[];
+      this.selectedFile = []; // 清空选中的文件
     },
     updateCustomFileList(file) {
       const found = this.customFileList.some(f => f.name === file.name);
+      console.log(found)
       if (!found) {
-        this.customFileList.push({
+        this.customFileList=[{
           name: file.name,
           size: file.size
-        });
+        }];
       }
     },
     indexMethod(index) {
@@ -439,7 +465,9 @@ export default {
     //   }
     // },
     getErrorData() {
-      getImportErrorData().then((res) => {
+      //组织0
+      
+      getImportErrorData('0').then((res) => {
         res.data.forEach((item) => {
           let arry = [];
 
@@ -471,7 +499,8 @@ export default {
       removeStorage("visImportData");
       removeStorage("visMsg");
       removeStorage("visActive");
-      deleteImportErrorData().then((res) => {
+      sessionStorage.removeItem('taskId');
+      deleteImportErrorData('0').then((res) => {
         if (type == "1") {
           this.$router.go(-1);
         } else {

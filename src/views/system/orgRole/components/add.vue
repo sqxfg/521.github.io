@@ -103,6 +103,17 @@ export default {
       this.$parent.rightDrawer = false;
       this.$refs.formVal.resetFields();
     },
+<<<<<<< HEAD
+=======
+    getMenuAllCheckedKeys() {
+  // 目前被选中的菜单节点
+  let checkedKeys =this.$refs.tree.getCheckedKeys();
+  // 半选中的菜单节点
+  let halfCheckedKeys =this.$refs.tree.getHalfCheckedKeys();
+  checkedKeys.unshift.apply(checkedKeys, halfCheckedKeys);
+  return checkedKeys;
+},
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
     // 添加/编辑框
     submitForm(formName) {
       this.$refs[formName].validate((val) => {
@@ -116,7 +127,12 @@ export default {
             });
             return false;
           }
+<<<<<<< HEAD
           this.formVal.menuIds = checkedKeys;
+=======
+          // this.formVal.menuIds = checkedKeys;
+          this.formVal.menuIds=this.getMenuAllCheckedKeys();
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
           this.formVal.orgId = localStorage.getItem("orgId");
           this.formVal.tenantName = getTenantName();
 

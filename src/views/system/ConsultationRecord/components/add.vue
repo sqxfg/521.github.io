@@ -66,6 +66,27 @@
           />
         </el-select>
       </el-form-item>
+<<<<<<< HEAD
+=======
+      <el-form-item label="心理状况处理 : ">
+        <el-radio-group v-model="formVal.handleStatus" @input="checkSituation">
+          <el-radio-button label="0">正常</el-radio-button>
+          <el-radio-button label="1">干预</el-radio-button>
+        </el-radio-group>
+      </el-form-item>
+      <el-form-item prop="warnStatus" label="预警程度 : " v-if="showWarning">
+        <el-select
+          placeholder="请选择预警程度"
+          v-model="formVal.warnStatus"
+          class="el-drawer-input-width"
+        >
+          <el-option label="轻度" value="1" />
+          <el-option label="中度" value="2" />
+          <el-option label="重度" value="3" />
+        </el-select>
+      </el-form-item>
+
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
       <el-form-item prop="handleSource" label="数据来源 : ">
         <el-select
           placeholder="请选择数据来源"
@@ -89,6 +110,7 @@
           type="textarea"
         />
       </el-form-item>
+<<<<<<< HEAD
       <el-form-item label="隐私设置 : ">
          <el-tooltip
               class="box-item"
@@ -103,6 +125,8 @@
           <el-radio-button label="1">公开</el-radio-button>
         </el-radio-group>
       </el-form-item>
+=======
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
       <el-form-item label="添加附件 : ">
         <el-upload
           :action="uploadUrl"

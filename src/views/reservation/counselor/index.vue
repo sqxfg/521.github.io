@@ -406,8 +406,6 @@ const closeAppointBox = () => {
   getList(0);
 };
 function appointmentDetails(data) {
-  console.log(data);
-  
   if (data.currentReservationNum == 0) {
     proxy.$modal.msgError("该时间段无预约人员！");
     return;
@@ -422,7 +420,6 @@ function appointmentDetails(data) {
       modelDetailId: data.id,
       otherFlag: data.otherFlag,
       status: data.status,
-      id:data.id
     },
   });
 }

@@ -53,8 +53,11 @@
           :class="visActive == '3' ? 'tagbtn' : ''"
           type="primary"
           plain
+          class="progress-button"
           @click="importVal"
-          >导入组织</el-button
+          >导入组织
+          <span v-if="showRedDot" class="red-dot"></span>
+          </el-button
         >
       </el-col>
       <el-col :span="1.5">
@@ -71,6 +74,28 @@
           @click="add('', '4')"
           >批量添加组织</el-button
         >
+      </el-col>
+      <el-col      v-if="stage==3||stage==4||stage==5"  :span="1.5">
+        <el-button
+          class=" "
+     
+          v-hasPermi="['system:structure:graduate']"
+          type="primary"
+          plain
+          @click="upgrade(0)"
+          >毕业</el-button
+        >
+      </el-col>
+      <el-col            v-if="stage==0||stage==1||stage==2||stage==6||stage==7||stage==8"  :span="1.5">
+        <el-button
+          class=" "
+
+          v-hasPermi="['system:structure:upgrade']"
+          type="primary"
+          plain
+          @click="upgrade(1)"
+          >年度升级</el-button
+        > 
       </el-col>
       <right-toolbar
         v-model:showSearch="showSearch"
@@ -102,7 +127,7 @@
             </div>
             <div
               v-if="scope.row.superiorsId !== '0'"
-              v-for="(item, index) in architectureList"
+              v-for="(item, index) in architectureList"  
             >
               <div v-if="item.typeValue == scope.row.strType">
                 {{ item.typeName }}
@@ -204,8 +229,10 @@
 </template>
 
 <script>
+import { selectUpgradeStructureList, upgrade } from "@/api/system/structure";
+
 import { getStorage, getTenantName, getToken } from "@/utils/auth";
-import { getStructure, structureType } from "@/api/system/structure";
+import { getStructure, structureType,getImportProcess } from "@/api/system/structure";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 import addOrg from "./components/add";
 import Dialog from "./components/Dialog";
@@ -214,6 +241,10 @@ import importDialog from "@/components/importDialog.vue";
 export default {
   data() {
     return {
+      showRedDot: false, // 是否显示红点
+      timer:null,
+      taskIds: null,
+      stage:'',
       expandRowKeys: [],
       showSearch: true,
       dialogVisible: false,
@@ -270,9 +301,38 @@ export default {
     addOrg,
     Dialog,
   },
+
   methods: {
+    getProgress() {
+      getImportProcess(this.taskIds).then(res=>{
+        if (res.code === 200) {
+          const progress = res.data.percent;
+          console.log(`Task progress: ${progress}%`);
+          if (   parseInt(progress.replace('%', ''), 10)>= 100) {
+            sessionStorage.setItem('processComplete', 'true'); // 标记任务完成
+            this.showRedDot = true; 
+            clearInterval(this.timer);
+            this.timer = null;
+            console.log('Task completed');
+          }
+        } else {
+          this.showRedDot = true; 
+          clearInterval(this.timer);
+          this.timer = null;
+          console.error('Failed to get task progress:', res.message);
+        }
+      }).catch(error => {
+        this.showRedDot = true; 
+        clearInterval(this.timer);
+        this.timer = null;
+        console.error('Error fetching task progress:', error);
+      });
+    },
     getFirstNodeKeys(data) {
       let keys = [];
+      if (!data || data.length == 0) {
+        return keys;
+      }
       keys.push(data[0].strId);
       return keys;
     },
@@ -284,6 +344,51 @@ export default {
       this.$refs.queryForm.resetFields();
 
       this.getList();
+    },
+
+    upgrade(type){
+  
+      
+
+            const today = new Date();
+      const month = today.getMonth() + 1; // 获取当前月份，+1 是因为 getMonth() 返回的月份是从 0 开始的
+      if (month >= 8 && month <= 12) {
+        selectUpgradeStructureList().then(res=>{
+        if (res.code === 200) {
+          if(type==1){
+
+this.$router.push({
+        path: "/orgAuthority/updataGrade",
+      });
+
+}else{
+this.$router.push({
+        path: "/orgAuthority/graduate",
+      });
+
+}
+        }else{
+          this.$message({
+            type: "error",
+            message: res.message,
+          });
+        }
+      }).catch(error => {
+        console.error('Error fetching upgrade structure list:', error);
+      })
+
+    
+      }else{
+        const typeGrade=type==1?'年度升级':'毕业';
+
+        this.$alert('当前不在年度升级时间范围内，请于8月01号至12月31号期间进行'+typeGrade+'操作', '提示', {
+          confirmButtonText: '确定',
+          callback: action => {
+            return
+          }
+        });
+      }
+   
     },
     // 导入
     importVal() {
@@ -304,6 +409,7 @@ export default {
           })
           .catch();
       } else {
+       sessionStorage.removeItem('taskIds');
         this.$router.push({
           path: "ImportOrg",
         });
@@ -361,11 +467,12 @@ export default {
         this.queryParams.roleId = getStorage("roleId");
       }
       getStructure(this.queryParams).then((res) => {
-        this.tableData = res.data;
-        this.expandRowKeys = this.getFirstNodeKeys(this.tableData);
+        this.tableData = res.data?res.data:[];
         setTimeout(() => {
           this.loading = false;
         }, 800);
+        this.expandRowKeys = this.getFirstNodeKeys(this.tableData);
+
       });
     },
     getArchitecture() {
@@ -382,9 +489,25 @@ export default {
   },
 
   mounted() {
+   this.stage = getStorage("stage")!='' ? getStorage("stage") : "-1";
+   console.log(this.stage==0)
     this.visActive = getStorage("visActive") || "";
     this.getArchitecture();
     this.getList();
+
+    const taskIds = sessionStorage.getItem('taskIds');
+    if (taskIds) {
+      this.taskIds = taskIds;
+      this.timer = setInterval(this.getProgress, 3000);
+    }
+    
+
+  },
+  beforeDestroy() {
+    // 组件卸载时清除定时器
+    if (this.timer) {
+      clearInterval(this.timer);
+    }
   },
 };
 </script>
@@ -487,4 +610,20 @@ export default {
   vertical-align: middle;
   margin-left: 10px;
 }
+<<<<<<< HEAD
+=======
+.progress-button {
+  position: relative;
+}
+
+.red-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  background-color: #ff0000;
+  border-radius: 50%;
+}
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
 </style>

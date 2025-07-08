@@ -254,7 +254,6 @@
         this.sexList = res.data;
       });
       this.getMaxKbApiList()
-     this.setCounselorOrgList()
       // 获取合作单位
   
       this.getList();

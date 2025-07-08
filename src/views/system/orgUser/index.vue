@@ -54,7 +54,23 @@
           >添加用户</el-button
         >
       </el-col>
+<<<<<<< HEAD
 
+=======
+      <el-col :span="1.5">
+        <el-button
+          class="progress-button"
+          type="primary"
+          plain
+          
+          v-hasPermi="['system:orgUser:ImportSubadmin']"
+          @click="importSubadmin()"
+          >导入
+          <span v-if="showRedDot" class="red-dot"></span>
+          </el-button
+        >
+      </el-col>
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
       <right-toolbar
         v-model:showSearch="showSearch"
         @queryTable="getList"
@@ -181,12 +197,22 @@
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 // import addUser from "./components/add";
 import Dialog from "./components/Dialog";
+<<<<<<< HEAD
+=======
+import { getImportProcess} from "@/api/system/structure";
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
 import { getListUser, getRoletUser } from "@/api/system/orgUser";
 import { getOrgRole } from "@/api/system/orgRole";
 
 export default {
   data() {
     return {
+<<<<<<< HEAD
+=======
+      showRedDot: false, // 是否显示红点
+      timer:null,
+      taskIds: null,
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
       showSearch: true,
       isShowMore: false,
       educatioNName: "",
@@ -219,6 +245,42 @@ export default {
   },
 
   methods: {
+<<<<<<< HEAD
+=======
+    getProgress() {
+      getImportProcess(this.taskIds).then(res=>{
+        if (res.code === 200) {
+          const progress = res.data.percent;
+          console.log(`Task progress: ${progress}%`);
+          if (   parseInt(progress.replace('%', ''), 10)>= 100) {
+            sessionStorage.setItem('processComplete', 'true'); // 标记任务完成
+            this.showRedDot = true; 
+            clearInterval(this.timer);
+            this.timer = null;
+            console.log('Task completed');
+          }
+        } else {
+          this.showRedDot = true; 
+          clearInterval(this.timer);
+          this.timer = null;
+          console.error('Failed to get task progress:', res.message);
+        }
+      }).catch(error => {
+        this.showRedDot = true; 
+        clearInterval(this.timer);
+        this.timer = null;
+        console.error('Error fetching task progress:', error);
+      });
+    },
+   
+    importSubadmin() { 
+      sessionStorage.removeItem('taskIds');
+      this.$router.push({
+        path: "/orgAuthority/ImportSubadmin",
+  
+      });
+    },
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
     addUserfun(row, type) {
       this.$router.push({
         path: "orgUserAdd",
@@ -353,6 +415,22 @@ export default {
       }
     };
     this.getList();
+<<<<<<< HEAD
+=======
+    const taskIds = sessionStorage.getItem('taskIds');
+    if (taskIds) {
+      this.taskIds = taskIds;
+      this.timer = setInterval(this.getProgress, 3000);
+    }
+    
+
+  },
+  beforeDestroy() {
+    // 组件卸载时清除定时器
+    if (this.timer) {
+      clearInterval(this.timer);
+    }
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
   },
 };
 </script>
@@ -437,4 +515,20 @@ export default {
 ._pointer {
   cursor: pointer;
 }
+<<<<<<< HEAD
+=======
+.progress-button {
+  position: relative;
+}
+
+.red-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  background-color: #ff0000;
+  border-radius: 50%;
+}
+>>>>>>> 1418464eb7f74f7e64f0be5ac084405ca4602221
 </style>

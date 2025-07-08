@@ -3,7 +3,7 @@
       modal-class="custom-drawer-modal"
       v-model="isShow"
       direction="rtl"
-      class="" size="25%"
+      class="el-drawer-pr" size="25%"
       :modal="true"
       @closed="beforeClose"
           @open="beforeOpen"

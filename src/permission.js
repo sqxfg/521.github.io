@@ -64,6 +64,7 @@ router.beforeEach((to, from, next) => {
                     setStorage("userId", res.user.userId)
                     setStorage("userType", res.user.userType)
                     setStorage("roleId", roleId)
+                    setStorage("stage", res.user.org.stage)
                     roleData.value = {
                         orgId: getStorage("orgId"),
                         roleId: getStorage("roleId")

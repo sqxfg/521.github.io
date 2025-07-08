@@ -98,18 +98,39 @@ export function getStructureByStrId(strId) {
 }
 
 // 获取导入组织错误数据
-export function getImportErrorData(data) {
+export function getImportErrorData(status) {
     return request({
-        url: '/system/structure/selectTissueErrorDataList',
+        url: '/system/structure/selectTissueErrorDataList?status='+status,
         method: 'get',
-        params: data
+
+    })
+}
+// 获取导入用户错误数据
+export function selectAdministratorErrorList(status) {
+    return request({
+        url: '/system/user/selectAdministratorErrorList?status='+status,
+        method: 'get',
+
     })
 }
 
-// 重新导入调用删除接口 无参
-export function deleteImportErrorData() {
+// 获取导入用户错误数据
+export function selectVisitorErrorDataList() {
     return request({
-        url: '/system/structure/delTissueError',
+        url: '/system/orgVisitor/selectVisitorErrorDataList',
+        method: 'get',
+
+    })
+}
+
+
+
+
+
+// 重新导入调用删除接口 无参
+export function deleteImportErrorData(status) {
+    return request({
+        url: '/system/structure/delTissueError?status='+status,
         method: 'delete',
     })
 }
@@ -130,3 +151,65 @@ export function importData(orgId,data) {
          data
     })
 }
+export function importAdministrator(orgId,data) {
+    return request({
+        url: '/system/user/importAdministrator/' + orgId,
+        method: 'post',
+         data
+    })
+}
+
+export function importDatas(orgId,data) {
+    return request({
+        url: '/system/orgVisitor/importData/' + orgId,
+        method: 'post',
+         data
+    })
+}
+
+
+
+export function deleteVisitorErrorData(status) {
+    return request({
+        url: '/system/orgVisitor/deleteVisitorErrorData?status='+status,
+        method: 'delete',
+    })
+}
+
+
+
+export function selectUpgradeStructureList() {
+    return request({
+        url: '/system/structure/selectUpgradeStructureList' ,
+        method: 'get',
+    })
+}
+//升级
+export function upgrade() {
+    return request({
+        url: '/system/structure/upgrade' ,
+        method: 'get',
+    })
+}
+
+export function graduationGrade(data) {
+    return request({
+        url: '/system/structure/graduationGrade' ,
+        method: 'post',
+        data
+    })
+}
+
+export function editByUpgradeFlag(data) {
+    return request({
+        url: '/system/customer/editByUpgradeFlag' ,
+        method: 'post',
+        data
+    })
+}
+
+
+
+
+
+

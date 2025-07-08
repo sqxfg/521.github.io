@@ -17,7 +17,6 @@ export const getRoutersParam = (query) => {
     })
 }
 
-// 引导传参
 export const guideParams = (data) => {
     return request({
         url: '/system/customer/editByGuideFlag',
@@ -25,3 +24,5 @@ export const guideParams = (data) => {
         data: data
     })
 }
+
+

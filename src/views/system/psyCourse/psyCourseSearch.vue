@@ -63,6 +63,9 @@
 	import {
 		getData
 	} from "@/api/dictionaryTable";
+  import {
+    getStorage,
+  } from '@/utils/auth'
 
 	export default {
 		data() {
@@ -81,10 +84,16 @@
 					teachingPlanName: null,
 				},
 				createTime: "",
-				ids:[]
+				ids:[],
+        stage:""
 			};
 		},
 		created() {
+      this.stage = getStorage("stage")
+      if (this.stage != null && this.stage != "" && this.stage != undefined) {
+        this.queryParams.educationStage = this.stage
+      }
+      console.log(this.stage)
 			this.getList();
 		},
 		methods: {
@@ -154,7 +163,6 @@
 			/** 查询课程列表 */
 			getList() {
 				this.loading = true;
-
 				//教育阶段
 				getData("org_stage").then(res => {
 					this.stageList = res.data

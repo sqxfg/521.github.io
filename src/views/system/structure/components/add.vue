@@ -119,14 +119,25 @@
         prop="grade"
         style="margin-left: -60px"
         label="年级信息 : "
-        v-if="this.orgNature === '0' && type === '1'"
+        v-if="orgNature==0&&formVal.strType==0"
       >
-        <el-input
+      <el-select
+          placeholder="请选择年级信息"
           v-model="formVal.grade"
-          placeholder="请输入年级信息"
-          class="el-drawer-input-width"
+          :disabled="isDisabled"
+          class="m-2 el-drawer-input-width"
           style="width: 344px !important"
-        />
+        >
+          <el-option
+            :label="item"
+            :value="item"
+            v-for="(item, index) of gradeList"
+            :key="index"
+          />
+        </el-select>
+
+
+
       </el-form-item>
 
       <el-form-item
@@ -248,6 +259,7 @@ import { getListUser } from "@/api/system/orgUser";
 export default {
   data() {
     return {
+      selectName:'',//目前
       isShow: false, //添加是否弹出
       isAdd: true, //是否添加
       isSchool: false, //是否显示升级按钮
@@ -257,6 +269,7 @@ export default {
       userList: "",
       roleList: "",
       headerTitle: "",
+      gradeList:[],
       formVal: {
         superiorsId: "",
         SuperiorsId: "",
@@ -274,6 +287,13 @@ export default {
           {
             required: true,
             validator: validateOrganization,
+            trigger: "blur",
+          },
+        ],
+        grade: [
+          {
+            required: true,
+            message: "请选择年级信息",
             trigger: "blur",
           },
         ],
@@ -314,6 +334,7 @@ export default {
       console.log("回车键被按下");
     },
     changeStr(e) {
+  this.selectName=this.findSelectedData(this.treeList, e).strName
       // 获取选中的对象数据
       this.formVal.level = this.findSelectedData(this.treeList, e).level;
       this.$refs.cascader.togglePopperVisible(false);
@@ -411,6 +432,14 @@ export default {
     },
     // 添加/编辑框
     submitForm(formName) {
+      console.log(this.formVal.strName, this.selectName, "this.formVal.strName");
+      if(this.formVal.strName==this.selectName){
+        this.$message({
+          message: "不能与上级组织同名",
+          type: "warning",
+        });
+        return;
+      }
       this.$refs[formName].validate((valid) => {
         if (valid) {
           if (this.formVal.upgrade) {
@@ -473,7 +502,17 @@ export default {
         }, 500);
       });
     },
+    setgradeList(){
+      // 获取当前年份
+const currentYear = new Date().getFullYear();
 
+
+
+// 从当前年份往前推10年，并将年份依次push到数组中
+for (let i = 0; i < 10; i++) {
+    this.gradeList.push(`${currentYear - i}级`);
+}
+    },
     cancel(formName) {
       this.$refs[formName].resetFields();
       this.$parent.rightDrawer = false;
@@ -564,6 +603,7 @@ export default {
     },
   },
   mounted() {
+    this.setgradeList()
     this.orgNature = getStorage("orgNature");
   },
 };
