@@ -49,7 +49,7 @@
 					<el-button class="" type="warning" plain @click="handleClick('1')">批量处理</el-button>
 				</el-col>
 				<el-col :span="1.5">
-					<el-button class="" type="warning" plain @click="handleClick('1')">转入危机库</el-button>
+					<el-button class="" :disabled="isJoincrisis" type="warning" plain @click="handleClick('1')">转入危机库</el-button>
 				</el-col>
 				<el-col :span="1.5">
 					<el-button class="" type="primary" v-if="visType!='18'" plain
@@ -162,7 +162,7 @@
 										</el-button>
 									</div>
 								</div>
-								<el-button size="small" type="primary" v-if="scope.row.referStatus==0"
+								<el-button size="small" type="primary" v-if="scope.row.interveneStatus==0"
 									v-hasPermi="['system:orgWarning:warningProcessing']" link
 									@click="handleClick('2',scope.row)">
 									预警处理
@@ -376,7 +376,8 @@
 				selectOne:{},
 				clicktype:'',
 				showRecord:true,
-				recordDetail:{}
+				recordDetail:{},
+				isJoincrisis:false
 			};
 		},
 		components: {
@@ -503,10 +504,33 @@
 			//单选操作
 			selectVal(rows, row) {
 				this.selecteds = rows;
+				if(this.selecteds.length == 0){
+					return this.isJoincrisis = false
+				}
+				this.selecteds.forEach(item => {
+					if(item.interveneStatus != 0){
+						return this.isJoincrisis = true
+					}else {
+						return this.isJoincrisis = false
+					}
+				})
+				console.log(this.isJoincrisis);
 			},
 			//全选
 			getSelectAllVal(val) {
 				this.selecteds = val
+				if(this.selecteds.length == 0){
+					return this.isJoincrisis = false
+				}
+				this.selecteds.forEach(item => {
+					if(item.interveneStatus != 0){
+						return this.isJoincrisis = true
+					}else {
+						return this.isJoincrisis = false
+					}
+				})
+				console.log(this.isJoincrisis);
+				
 			},
 			goWarningProcessing(type, row) {
 				if (type == "isBatch") {

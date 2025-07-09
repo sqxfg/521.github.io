@@ -15,7 +15,7 @@
                 </el-tab-pane>
             </el-tabs>
             <div class="btnBox1">
-                <el-button >取 消</el-button>
+                <el-button @click="cancel">取 消</el-button>
                 <el-button type="danger" @click="refuse">审核不通过</el-button>
                 <el-button type="primary" @click="agree">审核通过</el-button>
             </div>
@@ -82,6 +82,9 @@ export default {
                 }).catch(() => {       
                 });
         },
+        cancel(){
+            this.$router.go(-1)
+        }
     }
 }
 </script>

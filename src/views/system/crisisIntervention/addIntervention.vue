@@ -13,7 +13,7 @@
             :rules="rules"
             >   
                 <el-form-item prop="status" label="危机等级 : ">
-                     <div class="typeBtnBox" v-if="!isEdit">
+                    <div class="typeBtnBox" v-if="isEdit == true ? true : isEdit == null ? true : false">
                         <div @click="clickBtn('0')" :class="['typeBtn', 'baccBlue',degreeType == 0 && 'selectDegreeBtn' ]">正常  
                         </div>
                         <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
@@ -40,6 +40,7 @@
                 </el-form-item>
                 <el-form-item prop="type" label="干预方式 : " v-if="degreeType !== '0'">
                     <el-select
+                    :disabled="!isEdit && isEdit != null"
                     placeholder="请选择干预方式"
                     v-model="form.type"
                     filterable
@@ -56,6 +57,7 @@
                 </el-form-item>
                 <el-form-item prop="crisisProcess" label="危机事件经过 : " v-if="degreeType !== '0'">
                     <el-input
+                    :disabled="!isEdit && isEdit != null"
                     v-model="form.crisisProcess"
                     placeholder="请输入危机事件经过"
                     class="el-drawer-input-width"
@@ -67,6 +69,7 @@
                 </el-form-item>
                 <el-form-item prop="interventionProcess" label="危机干预过程 : " v-if="degreeType !== '0'">
                     <el-input
+                    :disabled="!isEdit && isEdit != null"
                     v-model="form.interventionProcess"
                     placeholder="请输入危机干预过程"
                     class="el-drawer-input-width"
@@ -78,6 +81,7 @@
                 </el-form-item>
                 <el-form-item prop="subsequentProcess" label="后续处理方案 : " v-if="degreeType !== '0'">
                     <el-input
+                    :disabled="!isEdit && isEdit != null"
                     v-model="form.subsequentProcess"
                     placeholder="请输入后续处理方案"
                     class="el-drawer-input-width"
@@ -89,6 +93,7 @@
                 </el-form-item>
                 <el-form-item prop="remark" label="出库备注 : " v-if="degreeType === '0'">
                     <el-input
+                    :disabled="!isEdit && isEdit != null && isEdit != null"
                     v-model="form.remark"
                     placeholder="请输入出库备注"
                     class="el-drawer-input-width"
@@ -112,7 +117,7 @@
                     :show-file-list="true"
                     :file-list="fileList"
                     >
-                    <el-button size="default">点击上传</el-button>
+                    <el-button :disabled="!isEdit && isEdit != null" size="default">点击上传</el-button>
                     <template #tip>
                         <div class="el-upload__tip">
                         支持上传jpg/jpeg/png/pdf/xlsx/xls/doc上传文件大小不能超过10M
@@ -129,7 +134,7 @@
                     >
                         <el-icon class="tipsBox"><QuestionFilled /></el-icon>
                     </el-tooltip>
-                   <el-radio-group v-model="form.privacyStatus" class="ml-4">
+                   <el-radio-group :disabled="!isEdit && isEdit != null" v-model="form.privacyStatus" class="ml-4">
                         <el-radio-button label="0">隐私</el-radio-button>
                         <el-radio-button label="1">公开</el-radio-button>
                     </el-radio-group>
@@ -137,7 +142,7 @@
             </el-form>
             <div class="btnBox">
                 <el-button @click="cancel('form')">取 消</el-button>
-                <el-button type="primary" @click="submitForm('form')">确 定</el-button>
+                <el-button type="primary" @click="submitForm('form')" v-if="isEdit">确 定</el-button>
             </div>
          </div>
     </div>
@@ -256,8 +261,9 @@ export default {
                 this.backTitle = '危机干预'
                 console.log(JSON.parse(getStorage('interVenData')));
                 let editObj = JSON.parse(getStorage('interVenData')) 
-                if(queryObj.isEdit){
-                    this.isEdit = queryObj.isEdit
+                this.isEdit = queryObj.isEdit == 'true' ? true :queryObj.isEdit == 'false' ? false : null
+                console.log(this.isEdit,queryObj.isEdit);
+                if(this.isEdit != null){                    
                     this.form.id = editObj.id
                     this.degreeType = editObj.status
                     this.form.type = Number(editObj.type)

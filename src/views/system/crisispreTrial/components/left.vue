@@ -114,7 +114,7 @@
                         </div>
                     </div>
                     <div class="typeBtn">
-                        <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6" link >查看详情</el-button>
+                        <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6" @click="goDetail(item)" link >查看详情</el-button>
                         <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
                     </div>
                 </div>
@@ -248,7 +248,7 @@
 
 <script>
 import {getDEtailPro} from '@/api/crisis'
-import {getStorage,} from "@/utils/auth";
+import {setStorage,getStorage,} from "@/utils/auth";
 export default {
     data(){
         return{
@@ -273,6 +273,61 @@ export default {
         expandBottomRemove(index1){
             let index = this.indexList.indexOf(index1)
             this.indexList.splice(index,1)
+        },
+        goDetail(item){
+            //（0：心理记录，1：谈心谈话，2：心理周报，3：心理月报，4：心理预约，5：个体测评，6：团体测评，7：危机事件，8 ：危机库添加，9:干预记录）
+            if(item.source == '1'){
+                this.$router.push({
+                    path:'/testTask/PsychologicalWork/talkDetail',
+                    query:{
+                        id:item.sourceId
+                    }
+                })
+            } else if(item.source == '2'){
+                this.$router.push({
+					path: "/testTask/PsychologicalWork/weekMonthDetail",
+					query:{
+						id:item.sourceId,
+						isWeek:"1"
+					}
+				});
+            } else if(item.source == '3'){
+                this.$router.push({
+                    path:'/testTask/PsychologicalWork/weekMonthDetail',
+                    query:{
+						id:item.sourceId,
+					}
+                })
+            } else if(item.source == '4'){
+                getyyDetail({id:item.sourceId}).then( res => {
+                    this.$router.push({
+                        path:'/reservation/appointmentDetails',
+                        query:{
+                            date:res.data.appointmentDate,
+                            counselorId:res.data.counselorId,
+                            modelDetailId:res.data.modelDetailId,
+                        }
+                    })
+                })
+
+            } else if(item.source == '7'){
+                this.$router.push({
+                    path:'/testTask/PsychologicalWork/eventDetail',
+                    query:{
+						id:item.sourceId,
+					}
+                })
+            } else if(item.source == '0'){
+            } else if(item.source == '9'){
+                setStorage('interVenData',JSON.stringify(item))
+                this.$router.push({
+                    path:'/intervene/addIntervention',
+                    query:{
+                        handleType:'noBatch',
+                        isEdit:false
+                    }
+                })
+            }
         },
         lookReport(row) {
 			if (getStorage('reportsLimitation') == '0') {

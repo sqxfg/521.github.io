@@ -381,6 +381,15 @@ export default {
 					}
                 })
             } else if(item.source == '0'){
+            } else if(item.source == '9'){
+                setStorage('interVenData',JSON.stringify(item))
+                this.$router.push({
+                    path:'/intervene/addIntervention',
+                    query:{
+                        handleType:'noBatch',
+                        isEdit:false
+                    }
+                })
             }
         },
         agree(){
