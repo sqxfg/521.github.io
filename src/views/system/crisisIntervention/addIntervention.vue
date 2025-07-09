@@ -266,10 +266,8 @@ export default {
                     this.form.subsequentProcess = editObj.subsequentProcess
                     this.form.remark = editObj.remark
                    if(editObj.attachment != ''){
-                        editObj.attachment.split(',')
-                        editObj.attachmentName.split(',')
-                        editObj.attachment.forEach((item,index) => {
-                            this.fileList.push({fileName:editObj.attachmentName[index],url:item})
+                        editObj.attachment.split(',').forEach((item,index) => {
+                            this.fileList.push({url:item,fileName:editObj.attachmentName.split(',')[index]})
                         })
                    }
                     this.form.privacyStatus = editObj.privacyStatus

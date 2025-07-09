@@ -1,7 +1,7 @@
 <template>
     <div class="backView" style="height: 100%;">
          <backTop backTitle="危机档案"></backTop>
-         <div class="app-container backfroundNone">
+         <div class="app-container1 backfroundNone">
              <el-tabs v-model="activeName">
                 <el-tab-pane label="干预流程" name="first">
                     <div>
@@ -14,7 +14,7 @@
                     </div>
                 </el-tab-pane>
             </el-tabs>
-            <div class="btnBox">
+            <div class="btnBox1">
                 <el-button >取 消</el-button>
                 <el-button type="danger" @click="refuse">审核不通过</el-button>
                 <el-button type="primary" @click="agree">审核通过</el-button>
@@ -86,4 +86,30 @@ export default {
 }
 </script>
 
-<style></style>
+<style>
+.app-container1 {
+  padding: 15px;
+  width: 100%;
+  height: calc(100vh - 50px) ;
+  overflow-y: auto;
+  position: relative;
+  background-color: #fff;
+}
+.btnBox1 {
+		height: 60px;
+		line-height: 60px;
+		/* padding: 0 10px; */
+		box-shadow: -1.33px -5.33px 13.33px 0px rgba(0, 0, 0, 0.05);
+
+		display: flex;
+		align-items: center;
+		color: #666;
+		font-size: 15px;
+		justify-content: center;
+		position: absolute;
+		width: 100%;
+		left: 0%;
+		bottom: 50px;
+        background-color: #fff;
+	}
+</style>

@@ -263,9 +263,17 @@ export default {
            showAll:false,
            showAllBottom:false,
            showTopList:[],
+           indexList:[]
         }
     },
     methods:{
+        expandBottomAdd(index1){
+            this.indexList.push(index1)
+        },
+        expandBottomRemove(index1){
+            let index = this.indexList.indexOf(index1)
+            this.indexList.splice(index,1)
+        },
         lookReport(row) {
 			if (getStorage('reportsLimitation') == '0') {
 				this.$router.push({
@@ -374,16 +382,18 @@ export default {
     overflow-y: auto;
 }
 .bottomMargin{
-    margin-top: 20px;
+    margin-top: 45px;
 }
 .bottomBox{
     padding: 25px 20px;
     background-color: rgb(216, 216, 216);
     display: flex;
     position: relative;
+    margin-bottom: 20px;
 }
 .bottomBoxItem{
     color: #999;
+    padding-right: 30px;
 }
 .iconBox{
     position: absolute;
@@ -495,5 +505,10 @@ export default {
     color:#000;
     padding-bottom: 10px;
     font-size: 16px;
+}
+.imgBox{
+    position: absolute;
+    top: -9px;
+    right: 750px;
 }
 </style>

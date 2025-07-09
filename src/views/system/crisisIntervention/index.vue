@@ -1,8 +1,8 @@
 <template>
     <div class="app-container" style="position: relative;">
     	<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px" >
-            <el-form-item prop="searchValue">
-                <el-input v-model="queryParams.searchValue" placeholder="请输入姓名/账号" class="_input" />
+            <el-form-item prop="userName">
+                <el-input v-model="queryParams.userName" placeholder="请输入姓名/账号" class="_input" />
             </el-form-item>
 			<el-form-item prop="strId">
 				<el-cascader :options="treeList" ref="cascader" @change="changeStr"
@@ -201,7 +201,7 @@
 				treeList: [],
                 loading:false,
                 queryParams:{
-					searchValue:'',
+					userName:'',
 					pageNum: 1,
 					pageSize: 10,
 					orgId: getStorage("orgId"),
@@ -407,12 +407,10 @@
             },
             getList() {
 				this.loading = true
-				console.log(this.queryParams);
-				
 				let data = {
 					pageNum: this.queryParams.pageNum,
 					pageSize: this.queryParams.pageSize,
-					searchValue: this.queryParams.searchValue,
+					userName: this.queryParams.userName,
 					strId: this.queryParams.strId[0],
 					grade: this.queryParams.grade,
 					labelIds: this.queryParams.labelIds,
@@ -433,7 +431,7 @@
             },
             reset(){
                 this.queryParams = {
-					searchValue:'',
+					userName:'',
 					pageNum: 1,
 					pageSize: 10,
 					orgId: getStorage("orgId"),

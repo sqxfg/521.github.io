@@ -157,6 +157,7 @@ export default {
                 this.tableData = res.rows
                 this.showList = false
                 this.loading = false
+                this.total = res.total
 
             })
         },

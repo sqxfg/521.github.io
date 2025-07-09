@@ -388,7 +388,6 @@ export default {
             this.degreeType = type
         },
         getList(){
-            console.log(this.queryParams);
             let data ={
                 pageNum:this.queryParams.pageNum,
                 pageSize:this.queryParams.pageSize,
@@ -410,7 +409,6 @@ export default {
         getCrisisSet(){
             let orgId = getStorage('orgId')
             getCrisisSet(orgId).then(res => {
-                console.log(res);
                 if(res.data.storeReviewFlag == '0'){
                     this.showList = true
                 } else {

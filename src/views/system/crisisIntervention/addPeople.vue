@@ -245,7 +245,8 @@ export default {
                     },
                 ],
             },
-            personList:[]
+            personList:[],
+            phoneRegex : /^1[3-9]\d{9}$/
         }
     },
     mounted(){
@@ -308,6 +309,25 @@ export default {
                         this.form.attachment = attachment.join(',')
                         this.form.attachmentName = attachmentName.join(',')
                     }
+                    if(this.form.contactPhone != ''){
+                        if (!this.phoneRegex.test(this.form.contactPhone)) {
+                            this.$message.error('请输入正确的联系方式格式')
+                            return
+                        }
+                    }
+                    if(this.form.emergencyContactOne != ''){
+                        if (!this.phoneRegex.test(this.form.emergencyContactOne)) {
+                            this.$message.error('请输入正确的紧急联系人电话1格式')
+                            return
+                        }
+                    }
+                    if(this.form.emergencyContactTwo != ''){
+                        if (!this.phoneRegex.test(this.form.emergencyContactTwo)) {
+                            this.$message.error('请输入正确的紧急联系人电话2格式')
+                            return
+                        }
+                    }
+                    return
                     addCrisisPerson(this.form).then(res => {
                         this.$message.success('操作成功')
                         this.$router.go(-1)

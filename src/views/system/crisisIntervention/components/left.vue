@@ -28,99 +28,104 @@
         </div>
         <div class="formBox1">
             <div v-if="dataList2.length > 0" style="position: relative;">   
-                <div class="typeBox" v-for="(item,index) in showTopList" :key="index">
-                    <div class="quan">
-                        <div class="dian"></div>
-                    </div>
-                    <div class="typeTimeBox">
-                        <span>2024-06-24</span>
-                    </div>
-                      <!-- 出库 -->
-                    <div class="type1" v-if="item.addType == 1">
-                        <div class="nameBox">张三（1256339854）</div>
-                        <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
-                        <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
-                        <div class="contentPadd" v-if="item.reviewStatus == 4">驳回原因：{{item.outboundExamineReason}}</div>
-                    </div>
-                    <!-- 危机干预 -->
-                    <div class="type1" v-if="item.addType == 3">
-                        <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
-                        <div class="type1-1">
-                            <div class="contentPadd">干预方式：{{ item.type == ''? '--':item.type == '0'? '团体干预': '个体干预'}}</div>
-                            <div class="contentPadd">干预人：{{ item.nickName }}</div>
-                            <div class="contentPadd">状态：
-                                {{ item.status == 0 ? '正常' : item.status == 1 ? '关注' : item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
+                <div  v-for="(item,index) in showTopList" :key="index"  >
+                    <div class="typeBox" v-if="isCreatedBy(item)">
+                        <div class="quan">
+                            <div class="dian"></div>
+                        </div>
+                        <div class="typeTimeBox">
+                            <span>{{item.createTime}}</span>
+                        </div>
+                        <!-- 出库 -->
+                        <div class="type1" v-if="item.addType == 1">
+                            <div class="nameBox">{{ item.nickName }}</div>
+                            <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
+                            <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
+                            <div class="contentPadd" v-if="item.reviewStatus == 4">驳回原因：{{item.outboundExamineReason}}</div>
+                        </div>
+                        <!-- 危机干预 -->
+                        <div class="type1" v-if="item.addType == 3">
+                            <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
+                            <div class="type1-1">
+                                <div class="contentPadd">干预方式：{{ item.type == ''? '--':item.type == '0'? '团体干预': '个体干预'}}</div>
+                                <div class="contentPadd">干预人：{{ item.nickName }}</div>
+                                <div class="contentPadd">状态：
+                                    {{ item.status == 0 ? '正常' : item.status == 1 ? '关注' : item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
+                                </div>
+                                <div class="contentPadd">干预日期：{{ item.createTime }}</div>
+                                <div class="contentPadd" v-if="item.attachment">附件：
+                                    <!-- attachment -->
+                                    <span class="everyAnnex " v-for="(e ,i) in item.attachment.split(',')" :key="i"  @click="downEnclosure(e)">
+                                        {{item.attachmentName.split(',')[i]}}
+                                    </span>
+                                </div>
+                                <div class="contentPadd">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
+                                <div class="contentPadd">
+                                    危机事件经过：{{ item.crisisProcess }}
+                                </div>
+                                <div class="contentPadd">
+                                    危机干预过程：{{ item.interventionProcess }}
+                                </div>
+                                <div class="contentPadd">
+                                    后续处理方案：{{ item.subsequentProcess }}
+                                </div>
                             </div>
-                            <div class="contentPadd">干预日期：{{ item.createTime }}</div>
+                        </div>
+                        <!-- 入库 -->
+                        <div class="type1" v-if="item.addType == 0 && item.source != 7">
+                            <div class="nameBox">{{ item.nickName }}</div>
+                            <div class="contentPadd">通过%
+                                {{item.sourceName}}
+                                %添加了记录数据；标记危机等级为%【
+                                {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
+                                】%</div>
                             <div class="contentPadd" v-if="item.attachment">附件：
                                 <!-- attachment -->
                             </div>
-                            <div class="contentPadd">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
                             <div class="contentPadd">
-                                危机事件经过：{{ item.crisisProcess }}
-                            </div>
-                            <div class="contentPadd">
-                                危机干预过程：{{ item.interventionProcess }}
-                            </div>
-                            <div class="contentPadd">
-                                后续处理方案：{{ item.subsequentProcess }}
+                                入库备注：{{ item.remark }}
                             </div>
                         </div>
-                    </div>
-                    <!-- 入库 -->
-                    <div class="type1" v-if="item.addType == 0 && item.source != 7">
-                        <div class="nameBox">张三（1256339854）</div>
-                        <div class="contentPadd">通过%
-                            {{item.sourceName}}
-                            %添加了记录数据；标记危机等级为%【
-                            {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                            】%</div>
-                        <div class="contentPadd" v-if="item.attachment">附件：
-                            <!-- attachment -->
+                        <!-- 危机事件 -->
+                        <div class="type1" v-if="item.addType == 0 && item.source == 7">
+                            <div class="nameBox">{{ item.nickName }}</div>
+                            <div class="contentPadd">通过%
+                                {{item.sourceName}}
+                                %添加了记录数据；标记危机等级为%【
+                                {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
+                                】%</div>
+                            <div class="contentPadd" v-if="item.attachment">附件：</div>
+                            <div class="contentPadd">
+                                事件概述：{{ item.remark }}
+                            </div>
+                            <div class="contentPadd">
+                                处理方案：
+                            </div>
+                            <div class="contentPadd">
+                                处理结果：
+                            </div>
                         </div>
-                        <div class="contentPadd">
-                            入库备注：{{ item.remark }}
+                        <!-- 添加危机人 -->
+                        <div class="type1" v-if="item.addType == 2">
+                            <div class="nameBox">{{ item.nickName }}</div>
+                            <div class="contentPadd">通过%
+                                {{item.sourceName}}%添加了记录数据；标记危机等级为%【
+                                {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
+                                】%</div>
+                            <div class="contentPadd" v-if="item.attachment">附件：</div>
+                            <div class="contentPadd">
+                                危机经过：{{ item.crisisProcess ? item.crisisProcess : '--' }}
+                            </div>
+                            <div class="contentPadd">
+                                初步处理及后续计划：{{ item.subsequentProcess ? item.subsequentProcess : '--'}}
+                            </div>
                         </div>
-                    </div>
-                    <!-- 危机事件 -->
-                    <div class="type1" v-if="item.addType == 0 && item.source == 7">
-                        <div class="nameBox">张三（1256339854）</div>
-                        <div class="contentPadd">通过%
-                            {{item.sourceName}}
-                            %添加了记录数据；标记危机等级为%【
-                            {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                            】%</div>
-                        <div class="contentPadd" v-if="item.attachment">附件：</div>
-                        <div class="contentPadd">
-                            事件概述：{{ item.remark }}
+                        <div class="typeBtn">
+                            <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button>
+                            <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
+                            <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                            <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
                         </div>
-                        <div class="contentPadd">
-                            处理方案：
-                        </div>
-                        <div class="contentPadd">
-                            处理结果：
-                        </div>
-                    </div>
-                    <!-- 添加危机人 -->
-                    <div class="type1" v-if="item.addType == 2">
-                        <div class="nameBox">张三（1256339854）</div>
-                        <div class="contentPadd">通过%
-                            {{item.sourceName}}%添加了记录数据；标记危机等级为%【
-                            {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                            】%</div>
-                        <div class="contentPadd" v-if="item.attachment">附件：</div>
-                        <div class="contentPadd">
-                            危机经过：
-                        </div>
-                        <div class="contentPadd">
-                            初步处理及后续计划：
-                        </div>
-                    </div>
-                    <div class="typeBtn">
-                        <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button>
-                        <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
-                        <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
-                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
                     </div>
                 </div>
                 <div class="iconBox" v-if="!showAll && dataList2.length > 2" @click="expand"><el-icon><ArrowDown /></el-icon></div>
@@ -139,99 +144,101 @@
                         </div>
                     </div>
                     <div v-if="indexList.indexOf(index1) != -1">
-                        <div class="typeBox" v-for="(item,index) in item1" :key="index">
-                            <div class="quan">
-                                <div class="dian"></div>
-                            </div>
-                            <div class="typeTimeBox">
-                                <span>{{ item.createTime }}</span>
-                            </div>
-                            <!-- 出库 -->
-                            <div class="type1" v-if="item.addType == 1">
-                                <div class="nameBox">张三（1256339854）</div>
-                                <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
-                                <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
-                                <div class="contentPadd" v-if="item.reviewStatus == 4">驳回原因：{{item.outboundExamineReason}}</div>
-                            </div>
-                            <!-- 危机干预 -->
-                            <div class="type1" v-if="item.addType == 3">
-                                <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
-                                <div class="type1-1">
-                                    <div class="contentPadd">干预方式：{{ item.type == ''? '--':item.type == '0'? '团体干预': '个体干预'}}</div>
-                                    <div class="contentPadd">干预人：{{ item.nickName }}</div>
-                                    <div class="contentPadd">状态：
-                                        {{ item.status == 0 ? '正常' : item.status == 1 ? '关注' : item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
+                        <div v-for="(item,index) in item1" :key="index">
+                            <div  class="typeBox" v-if="isCreatedBy(item)">
+                                <div class="quan">
+                                    <div class="dian"></div>
+                                </div>
+                                <div class="typeTimeBox">
+                                    <span>{{ item.createTime }}</span>
+                                </div>
+                                <!-- 出库 -->
+                                <div class="type1" v-if="item.addType == 1">
+                                    <div class="nameBox">{{ item.nickName }}</div>
+                                    <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
+                                    <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
+                                    <div class="contentPadd" v-if="item.reviewStatus == 4">驳回原因：{{item.outboundExamineReason}}</div>
+                                </div>
+                                <!-- 危机干预 -->
+                                <div class="type1" v-if="item.addType == 3">
+                                    <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
+                                    <div class="type1-1">
+                                        <div class="contentPadd">干预方式：{{ item.type == ''? '--':item.type == '0'? '团体干预': '个体干预'}}</div>
+                                        <div class="contentPadd">干预人：{{ item.nickName }}</div>
+                                        <div class="contentPadd">状态：
+                                            {{ item.status == 0 ? '正常' : item.status == 1 ? '关注' : item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
+                                        </div>
+                                        <div class="contentPadd">干预日期：{{ item.createTime }}</div>
+                                        <div class="contentPadd" v-if="item.attachment">附件：
+                                            <!-- attachment -->
+                                        </div>
+                                        <div class="contentPadd">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
+                                        <div class="contentPadd">
+                                            危机事件经过：{{ item.crisisProcess }}
+                                        </div>
+                                        <div class="contentPadd">
+                                            危机干预过程：{{ item.interventionProcess }}
+                                        </div>
+                                        <div class="contentPadd">
+                                            后续处理方案：{{ item.subsequentProcess }}
+                                        </div>
                                     </div>
-                                    <div class="contentPadd">干预日期：{{ item.createTime }}</div>
+                                </div>
+                                <!-- 入库 -->
+                                <div class="type1" v-if="item.addType == 0 && item.source != 7">
+                                    <div class="nameBox">张三（1256339854）</div>
+                                    <div class="contentPadd">通过%
+                                        {{item.sourceName}}
+                                        %添加了记录数据；标记危机等级为%【
+                                        {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
+                                        】%</div>
                                     <div class="contentPadd" v-if="item.attachment">附件：
                                         <!-- attachment -->
                                     </div>
-                                    <div class="contentPadd">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
                                     <div class="contentPadd">
-                                        危机事件经过：{{ item.crisisProcess }}
-                                    </div>
-                                    <div class="contentPadd">
-                                        危机干预过程：{{ item.interventionProcess }}
-                                    </div>
-                                    <div class="contentPadd">
-                                        后续处理方案：{{ item.subsequentProcess }}
+                                        入库备注：{{ item.remark }}
                                     </div>
                                 </div>
-                            </div>
-                            <!-- 入库 -->
-                            <div class="type1" v-if="item.addType == 0 && item.source != 7">
-                                <div class="nameBox">张三（1256339854）</div>
-                                <div class="contentPadd">通过%
-                                    {{item.sourceName}}
-                                    %添加了记录数据；标记危机等级为%【
-                                    {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                                    】%</div>
-                                <div class="contentPadd" v-if="item.attachment">附件：
-                                    <!-- attachment -->
+                                <!-- 危机事件 -->
+                                <div class="type1" v-if="item.addType == 0 && item.source == 7">
+                                    <div class="nameBox">{{ item.nickName }}</div>
+                                    <div class="contentPadd">通过%
+                                        {{item.sourceName}}
+                                        %添加了记录数据；标记危机等级为%【
+                                        {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
+                                        】%</div>
+                                    <div class="contentPadd" v-if="item.attachment">附件：</div>
+                                    <div class="contentPadd">
+                                        事件概述：{{ item.remark }}
+                                    </div>
+                                    <div class="contentPadd">
+                                        处理方案：
+                                    </div>
+                                    <div class="contentPadd">
+                                        处理结果：
+                                    </div>
                                 </div>
-                                <div class="contentPadd">
-                                    入库备注：{{ item.remark }}
+                                <!-- 添加危机人 -->
+                                <div class="type1" v-if="item.addType == 2">
+                                    <div class="nameBox">{{ item.nickName }}</div>
+                                    <div class="contentPadd">通过%
+                                        {{item.sourceName}}%添加了记录数据；标记危机等级为%【
+                                        {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
+                                        】%</div>
+                                    <div class="contentPadd" v-if="item.attachment">附件：</div>
+                                    <div class="contentPadd">
+                                        危机经过：
+                                    </div>
+                                    <div class="contentPadd">
+                                        初步处理及后续计划：
+                                    </div>
                                 </div>
-                            </div>
-                            <!-- 危机事件 -->
-                            <div class="type1" v-if="item.addType == 0 && item.source == 7">
-                                <div class="nameBox">张三（1256339854）</div>
-                                <div class="contentPadd">通过%
-                                    {{item.sourceName}}
-                                    %添加了记录数据；标记危机等级为%【
-                                    {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                                    】%</div>
-                                <div class="contentPadd" v-if="item.attachment">附件：</div>
-                                <div class="contentPadd">
-                                    事件概述：{{ item.remark }}
+                                <div class="typeBtn">
+                                    <!-- <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button> -->
+                                    <!-- <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" link >设为公开</el-button> -->
+                                    <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                                    <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
                                 </div>
-                                <div class="contentPadd">
-                                    处理方案：
-                                </div>
-                                <div class="contentPadd">
-                                    处理结果：
-                                </div>
-                            </div>
-                            <!-- 添加危机人 -->
-                            <div class="type1" v-if="item.addType == 2">
-                                <div class="nameBox">张三（1256339854）</div>
-                                <div class="contentPadd">通过%
-                                    {{item.sourceName}}%添加了记录数据；标记危机等级为%【
-                                    {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                                    】%</div>
-                                <div class="contentPadd" v-if="item.attachment">附件：</div>
-                                <div class="contentPadd">
-                                    危机经过：
-                                </div>
-                                <div class="contentPadd">
-                                    初步处理及后续计划：
-                                </div>
-                            </div>
-                            <div class="typeBtn">
-                                <!-- <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button> -->
-                                <!-- <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" link >设为公开</el-button> -->
-                                <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
-                                <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
                             </div>
                         </div>
                     </div>
@@ -267,6 +274,22 @@ export default {
         }
     },
     methods:{
+        isCreatedBy(obj){
+            let userName = getStorage('userName')
+            if(obj.addType == 3){
+                let isCrea = obj.createBy == userName 
+                if(isCrea){
+                    return true
+                }else {
+                    return obj.privacyStatus == 1
+                }
+            } else {
+                return true
+            }
+        },
+        downEnclosure(url){
+            window.location.href=url
+        },
         crisisClick(){
             this.$router.push({
 				path:'addIntervention',
@@ -340,7 +363,6 @@ export default {
                 })
             } else if(item.source == '4'){
                 getyyDetail({id:item.sourceId}).then( res => {
-                    console.log(res);
                     this.$router.push({
                         path:'/reservation/appointmentDetails',
                         query:{
@@ -489,6 +511,9 @@ export default {
 </script>
 
 <style scoped>
+.everyAnnex{
+    cursor: pointer;
+}
 .noData{
     font-size: 25px;
     color: #999;
