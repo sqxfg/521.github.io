@@ -52,7 +52,7 @@
                     </div>
                     <div class="grid grid-cols-2 gap-8 relative">
                         <div class="absolute left-1-2 top-1-2 -translate-x-1-2 -translate-y-1-2 text-gray-400">
-                                <img src="@/assets/images/iconUpgrade.png" style="margin-right: 5px;" alt="">
+                                <img src="@/assets/images/iconUpgrade.png" style="margin-right: 5px;width: 5vw;" alt="">
                         </div>
                         <!-- 左侧 -->
                         <div class="rounded-lg bg-gray-100 p-6">

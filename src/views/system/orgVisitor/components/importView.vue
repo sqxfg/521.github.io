@@ -335,14 +335,14 @@
           importDatas(getStorage("orgId"),formData).then(res=>{
         this.uploadData.taskId = res.msg;
         localStorage.setItem('taskId', res.msg); // 存储任务ID到sessionStorage
-              
+        localStorage.setItem('taskIds', res.msg); // 存储任务ID到sessionStorage
         this.uploadData.isUploading = true;
         this.showProgress = true;
           this.progress = 0;
         this.timer = setInterval(() => { 
           if (this.progress>=100) {
             this.getErrorData();
-            localStorage.removeItem('taskId')
+
            this.showProgress = false;
            this.active=3
           this.handleFileSuccess();
