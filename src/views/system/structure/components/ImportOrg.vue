@@ -34,7 +34,7 @@
       <div
         v-if="active == 3"
         class="stepView"
-        style="padding-top: 50px; overflow-y: auto"
+        style="padding-top: 50px;"
       >
         <div class="active3Style" v-if="tableData.length > 0">
           <div>
@@ -240,18 +240,18 @@ export default {
     };
   },
   mounted() {
-
-    if(sessionStorage.getItem('taskId')){
-      if(sessionStorage.getItem('processComplete')=='true'){
-        this.uploadData.taskId = sessionStorage.getItem('taskId');
+  
+    if(localStorage.getItem('taskId')){
+      if(localStorage.getItem('processComplete')=='true'){
+        this.uploadData.taskId = localStorage.getItem('taskId');
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
           this.active=3
-          sessionStorage.removeItem('taskId')
+          localStorage.removeItem('taskId')
          this.showProgress = false;
         this.handleFileSuccess();
           clearInterval(this.timer);
-          
+  
         }else{
           this.setProgress()
         }
@@ -263,7 +263,7 @@ export default {
    
         console.log(this.active, "active2");
     }
-
+    this.getErrorData();
     this.processNum = new Date().getTime();
     this.uploadData.url =
       import.meta.env.VITE_APP_BASE_API +
@@ -271,7 +271,7 @@ export default {
       getStorage("orgId") +
       "/" +
       this.processNum;
-    this.getErrorData();
+
     this.specification = getStorage("specification");
     //性别
     getData("sys_user_sex").then((res) => {
@@ -321,15 +321,15 @@ export default {
         // 向后端索要任务ID
     importData(getStorage("orgId"),formData).then(res=>{
       this.uploadData.taskId = res.msg;
-      sessionStorage.setItem('taskId', res.msg); // 存储任务ID到sessionStorage
-      sessionStorage.setItem('taskIds', res.msg); // 存储任务ID到sessionStorage
+      localStorage.setItem('taskId', res.msg); // 存储任务ID到sessionStorage
+      localStorage.setItem('taskIds', res.msg); // 存储任务ID到sessionStorage
       this.uploadData.isUploading = true;
       this.showProgress = true;
         this.progress = 0;
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
           this.getErrorData();
-        
+     
          this.showProgress = false;
          this.active=3
         this.handleFileSuccess();
@@ -463,7 +463,12 @@ export default {
     // },
     getErrorData() {
       //组织0
-      
+   
+      if (this.$route.path=='/orgAuthority/ImportOrg') {
+        localStorage.removeItem('taskId');
+        localStorage.removeItem('taskIds');
+      }
+
       getImportErrorData('0').then((res) => {
         res.data.forEach((item) => {
           let arry = [];
@@ -496,7 +501,7 @@ export default {
       removeStorage("visImportData");
       removeStorage("visMsg");
       removeStorage("visActive");
-      sessionStorage.removeItem('taskId');
+      localStorage.removeItem('taskId');
       deleteImportErrorData('0').then((res) => {
         if (type == "1") {
           this.$router.go(-1);
@@ -588,5 +593,8 @@ export default {
     flex-direction: column;
     justify-content: space-between;
   }
+}
+.el-scrollbar__wrap{
+    overflow: auto
 }
 </style>

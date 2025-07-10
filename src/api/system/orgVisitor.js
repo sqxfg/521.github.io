@@ -188,3 +188,14 @@ export function getStructureTree(data) {
         params: data
     })
 }
+
+
+// 查询是否是毕业生且存在相同账号
+
+export function selectGraduationUser(data) {
+    return request({
+        url: '/system/orgVisitor/selectGraduationUser',
+        method: 'post',
+        data: data
+    })
+}

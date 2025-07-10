@@ -18,6 +18,13 @@
                         <div>
                             3、导入时数据量越大导入时间越长，建议您拆分数据，多批次导入。
                         </div>
+                        <div>
+                            4、当存在档案迁移账号时，系统默认将原有档案迁移至本单位下<br/>
+                              &nbsp; &nbsp;  &nbsp; 迁移条件需满足:<br/>
+                             &nbsp; &nbsp;  &nbsp;  ①原账号所在单位性质为学校;<br/>
+                              &nbsp; &nbsp;  &nbsp;  ②原单位账号已毕业状态;<br/>
+                            &nbsp;   &nbsp;  &nbsp;  ③原单位账号与新添加账号、姓名、性别均一致。<br/>
+                        </div>
           </div>
         </div>
         <div v-if="active == 2" class="stepView">
@@ -38,7 +45,7 @@
         <div
           v-if="active == 3"
           class="stepView"
-          style="padding-top: 50px; overflow-y: auto"
+          style="padding-top: 50px; "
         >
           <div class="active3Style" v-if="tableData.length > 0">
             <div>
@@ -244,17 +251,17 @@
     mounted() {
   
 
-      if(sessionStorage.getItem('taskId')){
-      if(sessionStorage.getItem('processComplete')=='true'){
-        this.uploadData.taskId = sessionStorage.getItem('taskId');
+      if(localStorage.getItem('taskId')){
+      if(localStorage.getItem('processComplete')=='true'){
+        this.uploadData.taskId = localStorage.getItem('taskId');
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
           this.active=3
-          sessionStorage.removeItem('taskId')
+          localStorage.removeItem('taskId')
          this.showProgress = false;
         this.handleFileSuccess();
           clearInterval(this.timer);
-          
+
         }else{
           this.setProgress()
         }
@@ -266,6 +273,8 @@
    
         console.log(this.active, "active2");
     }
+
+    this.getErrorData();
       this.processNum = new Date().getTime();
       this.uploadData.url =
         import.meta.env.VITE_APP_BASE_API +
@@ -273,7 +282,7 @@
         getStorage("orgId") +
         "/" +
         this.processNum;
-      this.getErrorData();
+
       this.specification = getStorage("specification")
             //性别
             getData("sys_user_sex").then((res) => {
@@ -324,7 +333,7 @@
           // 向后端索要任务ID
           importDatas(getStorage("orgId"),formData).then(res=>{
         this.uploadData.taskId = res.msg;
-        sessionStorage.setItem('taskId', res.msg); // 存储任务ID到sessionStorage
+        localStorage.setItem('taskId', res.msg); // 存储任务ID到sessionStorage
               
         this.uploadData.isUploading = true;
         this.showProgress = true;
@@ -332,7 +341,7 @@
         this.timer = setInterval(() => { 
           if (this.progress>=100) {
             this.getErrorData();
-            sessionStorage.removeItem('taskId')
+            localStorage.removeItem('taskId')
            this.showProgress = false;
            this.active=3
           this.handleFileSuccess();
@@ -368,7 +377,7 @@
             }else{
               this.correct=2
               this.msg = res.data.msg; 
-              sessionStorage.removeItem('taskId')
+              localStorage.removeItem('taskId')
               this.showProgress = false;
               clearInterval(this.timer);
             this.uploadData.isUploading = false;
@@ -465,6 +474,11 @@
       // },
       getErrorData() {
         //子管理员1
+ 
+        if (this.$route.path=='/importView') {
+          localStorage.removeItem('taskId');
+        localStorage.removeItem('taskIds');
+      }
         selectVisitorErrorDataList('1').then((res) => {
           res.data.forEach((item) => {
             let arry = [];
@@ -516,7 +530,7 @@
         removeStorage("visImportData");
         removeStorage("visMsg");
         removeStorage("visActive");
-        sessionStorage.removeItem('taskId')
+        localStorage.removeItem('taskId')
         deleteVisitorErrorData('1').then((res) => {
           if (type == "1") {
             this.$router.go(-1);
@@ -609,4 +623,8 @@
       justify-content: space-between;
     }
   }
+
+  .el-scrollbar__wrap{
+    overflow: auto;
+}
   </style>

@@ -207,7 +207,7 @@ export default {
           const progress = res.data.percent;
           console.log(`Task progress: ${progress}%`);
           if (   parseInt(progress.replace('%', ''), 10)>= 100) {
-            sessionStorage.setItem('processComplete', 'true'); // 标记任务完成
+            localStorage.setItem('processComplete', 'true'); // 标记任务完成
             this.showRedDot = true; 
             clearInterval(this.timer);
             this.timer = null;
@@ -251,7 +251,7 @@ export default {
             }
           )
             .then(() => {
-              sessionStorage.removeItem('taskIds');
+              localStorage.removeItem('taskIds');
               this.$router.push({
                 path: "/orginfo/orginfo",
               });
@@ -608,7 +608,7 @@ export default {
   mounted() {
     this.getList();
     this.getTree();
-    const taskIds = sessionStorage.getItem('taskIds');
+    const taskIds = localStorage.getItem('taskIds');
     if (taskIds) {
       this.taskIds = taskIds;
       this.timer = setInterval(this.getProgress, 3000);

@@ -5,30 +5,30 @@
 		<div class="el-drawer-line"></div>
 		<el-form label-width="120px" class="el-form-height" :model="formVal" ref="formVal" :rules="rules">
 			<el-form-item prop="visitorName" label="姓名 : ">
-				<el-input v-model="formVal.visitorName" placeholder="请输入姓名" class="el-drawer-input-width"
+				<el-input @blur="setGraduationUser" v-model="formVal.visitorName" placeholder="请输入姓名" class="el-drawer-input-width"
 					:readonly="isRead" />
 			</el-form-item>
 			<el-form-item prop="phonenumber" label="手机号 : " v-if="specification === '2'">
 				<el-input :disabled="type == 1" v-model="formVal.phonenumber" placeholder="请输入手机号"
-					class="el-drawer-input-width" type="number" :readonly="isRead" />
+					class="el-drawer-input-width" @blur="setGraduationUser" type="number" :readonly="isRead" />
 			</el-form-item>
 			<el-form-item prop="identity" label="身份证号 : " v-if="specification === '3'">
 				<el-input :disabled="type == 1" v-model="formVal.identity" placeholder="请输入身份证号"
-					class="el-drawer-input-width" maxlength="50" :readonly="isRead" />
+					class="el-drawer-input-width" @blur="setGraduationUser" maxlength="50" :readonly="isRead" />
 			</el-form-item>
 			<el-form-item prop="nickName" label="人员账号 : " v-if="specification === '4' || specification === '5'">
 				<div v-if="type==0&&specification === '5'">
-					<el-input v-model="specificationVal" placeholder="请输入人员账号" style="width: 95px; "
+					<el-input v-model="specificationVal" @blur="setGraduationUser" placeholder="请输入人员账号" style="width: 95px; "
 						class="nickNameLeft" disabled />
 
 					<el-input :disabled="type == 1" v-model="formVal.nickName" placeholder="请输入人员账号"
-						style="width: 189px; " class="nickName" maxlength="20" :readonly="isRead" />
+						style="width: 189px; " @blur="setGraduationUser" class="nickName" maxlength="20" :readonly="isRead" />
 				</div>
-				<el-input v-else :disabled="type == 1" v-model="formVal.nickName" placeholder="请输入人员账号"
+				<el-input v-else :disabled="type == 1" @blur="setGraduationUser" v-model="formVal.nickName" placeholder="请输入人员账号"
 					class="el-drawer-input-width" maxlength="20" :readonly="isRead" />
 			</el-form-item>
 			<el-form-item prop="sex" label="性别 : ">
-				<el-select placeholder="请选择性别" v-model="formVal.sex" :disabled="isRead" class="el-drawer-input-width">
+				<el-select placeholder="请选择性别" @change="setGraduationUser" v-model="formVal.sex" :disabled="isRead" class="el-drawer-input-width">
 					<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item, index) of sexList"
 						:key="index" />
 				</el-select>
@@ -82,6 +82,7 @@
 				</div>
 			</el-form-item>
 		</el-form>
+		<div class="graduation" v-if="graduationUser">当前账号具备档案迁移条件，添加后将原有档案自动迁移至本单位下</div>
 		<div slot="footer" class="el-drawer-btns" v-if="type != 2">
 			<el-button @click="cancel('formVal')">取 消</el-button>
 			<el-button type="primary" @click="submitForm('formVal')">确 定</el-button>
@@ -101,7 +102,7 @@
 	} from "@/utils/reg.js";
 	import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 	import {
-		editorgVisitor,
+		editorgVisitor,selectGraduationUser,
 		orgVisitor
 	} from "@/api/system/orgVisitor";
 	import {
@@ -119,6 +120,7 @@
 	export default {
 		data() {
 			return {
+				graduationUser:false,
 				isRead: false,
 				isShow: false, //添加是否弹出
 				specification: "", //账号类型是否设置为手机号/身份证
@@ -195,7 +197,21 @@
 		},
 
 		methods: {
-
+			setGraduationUser(){
+				if(getStorage("orgNature")==0&&this.formVal.visitorName!=''&&this.formVal.sex!=''){
+						if(this.formVal.phonenumber!==''||this.formVal.identity!==''||this.formVal.nickName!==''){
+							selectGraduationUser(this.formVal).then((res) => {
+							
+								if (res.data == "0") {
+								this.graduationUser=true
+									
+								}else{
+									this.graduationUser=false
+								}
+							})
+						}
+				}
+			},
 			changeStr(e) {
 				let data = {};
 				data.strId = e.join(",");
@@ -271,6 +287,7 @@
 
 						this.formVal.tenantName = getTenantName();
 						this.formVal.strId = this.formVal.StrId.join(",");
+						console.log(1234,this.type)
 						if (this.type == 1) {
 							editorgVisitor(this.formVal).then((res) => {
 								if (res.code == "200") {
@@ -278,12 +295,15 @@
 										message: "编辑成功",
 										type: "success",
 									});
+									this.graduationUser=false
 									this.$parent.rightDrawer = false;
 									this.$parent.getList();
 								}
 							});
 						} else {
-							orgVisitor(this.formVal).then((res) => {
+								
+						
+									orgVisitor(this.formVal).then((res) => {
 								if (res.code == "200") {
 									if (this.formVal.joinTask && this.formVal.joinTask == "0") {
 										// 走加入测评
@@ -300,11 +320,15 @@
 										message: "添加成功",
 										type: "success",
 									});
+									this.graduationUser=false
 									this.$refs.formVal.resetFields();
 									this.$parent.rightDrawer = false;
 									this.$parent.getList();
 								}
 							});
+							
+
+
 						}
 					}
 				});
@@ -377,7 +401,9 @@
 			border-bottom-right-radius: 0;
 		}
 	}
-
+.el-form-height{
+	height: 89%;
+}
 	.nickName {
 		margin-left: -1px;
 
@@ -385,5 +411,11 @@
 			border-top-left-radius: 0;
 			border-bottom-left-radius: 0;
 		}
+	}
+	.graduation{
+		font-size: 12px;
+    text-align: right;
+    padding-right: 10px;
+    color: red;
 	}
 </style>

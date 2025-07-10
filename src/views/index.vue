@@ -297,8 +297,8 @@
         <div class="guide-text-end" @click="endguide">扬帆起航</div>
       </div>
     </div>
-
-    <div v-if='open3'    class="bgBody" >
+  <div class="guide-mask" v-if='open3' > 
+    <div    class="bgBody  " >
     <div class="top">
       年度升级升班通知
     </div>
@@ -311,7 +311,7 @@
       <el-button size="large"  type="primary" @click="updataGrade" >前往升班升级</el-button>
     </div>
      </div>
-
+    </div>
 
   </div>
   <!-- 机构端首页 -->
@@ -1010,7 +1010,6 @@ export default {
       getOrganizationalDetail(orgId).then((r) => {
         if(r.data){
           this.formVal = r.data;
-          this.formVal.stage = '';
           console.log(this.formVal,'fam')
  
         }
