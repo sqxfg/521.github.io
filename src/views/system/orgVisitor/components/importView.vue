@@ -254,6 +254,7 @@
       if(localStorage.getItem('taskId')){
       if(localStorage.getItem('processComplete')=='true'){
         this.uploadData.taskId = localStorage.getItem('taskId');
+        this.setProgress()
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
           this.active=3
