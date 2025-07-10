@@ -121,10 +121,11 @@ export function appointmentDetail(date, counselorId, modelDetailId) {
 }
 
 // 9.获取历史咨询记录：/appointments/getHistoryConsultationRecord/{counselorId}/{userId}
-export function getHistoryConsultationRecord(counselorId, userId) {
+export function getHistoryConsultationRecord(data) {
     return request({
-        url: `/system/appointments/getHistoryConsultationRecord/${counselorId}/${userId}`,
-        method: 'get'
+        url: `/system/appointments/getHistoryConsultationRecord/`,
+        method: 'get',
+        params:data
     })
 }
 
@@ -136,7 +137,13 @@ export function addConsultationRecord(data) {
         data: data
     })
 }
-
+// 咨询记录详情
+export function getRecordDetail(data) {
+    return request({
+        url: `/system/record/${data.id}`,
+        method: 'get',
+    })
+}
 // 失约次数查询 http://127.0.0.1:9201/appointments/getMisses/f73d6276445142c8bba3f495ec7eca8e/0ac8ed87dd794af0b146e9d3d1630d5b
 export function getMisses(counselorId, userId) {
     return request({

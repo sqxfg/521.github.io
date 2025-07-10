@@ -39,11 +39,14 @@
       </el-form-item>
       <el-form-item prop="mentalityStatus">
         <el-select
-          placeholder="请选择当前心理状态"
+          placeholder="请选择危机等级"
           v-model="queryParams.mentalityStatus"
         >
           <el-option label="正常" value="0" />
-          <el-option label="异常" value="1" />
+          <el-option label="关注" value="1" />
+          <el-option label="风险" value="2" />
+          <el-option label="高危" value="3" />
+          <el-option label="管控" value="4" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -205,13 +208,13 @@
         <span class="_title">数据调整</span>
       </template>
       <el-form
-        label-width="220px"
+        label-width="120px"
         class="_addInputs"
         :model="formVal"
         ref="formVal"
         :rules="rules"
       >
-        <el-form-item prop="mentalityStatus" label="请标记该人员的心理状态 : ">
+        <!-- <el-form-item prop="mentalityStatus" label="请标记该人员的心理状态 : ">
           <el-radio-group
             v-model="formVal.mentalityStatus"
             @change="changeStatus"
@@ -219,8 +222,8 @@
             <el-radio-button label="0">正常</el-radio-button>
             <el-radio-button label="1">异常</el-radio-button>
           </el-radio-group>
-        </el-form-item>
-        <el-form-item
+        </el-form-item> -->
+        <!-- <el-form-item
           prop="mentalityWarn"
           label="请选择预警程度 : "
           v-if="showInput"
@@ -234,6 +237,33 @@
             <el-option label="中度" value="2" />
             <el-option label="重度" value="3" />
           </el-select>
+        </el-form-item> -->
+        <el-form-item prop="mentalityStatus" label="危机等级 : ">
+            <div class="typeBtnBox">
+                <div @click="clickBtn('0')" :class="['typeBtn', 'normal',degreeType == 0 && 'selectDegreeBtn' ]">正常  
+                </div>
+                <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                </div>
+                <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                </div>
+                <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                </div>
+                <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                </div>
+            </div>
+            <div style="color: #999;">非正常的等级将自动上报至危机库进行预审入库</div>
+        </el-form-item>
+        <el-form-item prop="communicateText" label="谈话内容 : ">
+            <!-- <editor v-model="queryParams.communicateText" :min-height="192" /> -->
+             <el-tooltip
+                  class="box-item"
+                  effect="dark"
+                  content="预审入库时将作为入库原因展示"
+                  placement="bottom-start"
+                  >
+                      <el-icon class="tipsBox"><QuestionFilled /></el-icon>
+              </el-tooltip>
+            <editor v-model="formVal.communicateText" :min-height="192" />
         </el-form-item>
       </el-form>
       <div class="_btns" style="margin-top: 50px">
@@ -277,19 +307,28 @@ export default {
       showDialog: false,
       formVal: {
         mentalityStatus: "",
-        mentalityWarn: "",
+        // mentalityWarn: "",
+        communicateText:''
       },
       showInput: false,
       rules: {
-        mentalityWarn: [
+        // mentalityWarn: [
+        //   {
+        //     required: true,
+        //     message: "请选择预警程度",
+        //     trigger: "change",
+        //   },
+        // ],
+        communicateText: [
           {
             required: true,
-            message: "请选择预警程度",
+            message: "请输入谈话内容",
             trigger: "change",
           },
         ],
       },
       rows: "",
+      degreeType:'1'
     };
   },
 
@@ -304,6 +343,8 @@ export default {
       this.showDialog = false;
     },
     submitForm(e) {
+      console.log(this.formVal);
+      
       this.$refs[e].validate((val) => {
         if (val) {
           console.log(this.rows, "this.rows");
@@ -314,7 +355,7 @@ export default {
           this.formVal.level = this.rows.level;
           this.formVal.tenantName = getTenantName();
           this.formVal.visId = this.rows.visId;
-
+          this.formVal.mentalityStatus = this.degreeType
           editCommunicate(this.formVal).then((res) => {
             this.$message({
               message: "上报成功",
@@ -447,9 +488,54 @@ export default {
         }, 800);
       });
     },
+    clickBtn(type){
+      this.degreeType = type
+    },
   },
   mounted() {
     this.getList();
   },
 };
 </script>
+<style>
+.typeBtnBox{
+    display: flex;
+    font-size: 14px;
+    color: #606266;
+}
+.typeBtn{
+    padding: 0 12px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 12px;
+    margin: 0 10px;
+    cursor: pointer;
+}
+.baccGreen{
+    background-color: rgb(25, 179, 11);
+    border: 2px solid rgb(25, 179, 11);
+}
+.baccyellow{
+    background-color: rgb(212, 202, 9);
+    border: 2px solid rgb(212, 202, 9);
+}
+.baccOrgin{
+    background-color: rgb(234, 143, 7);
+    border: 2px solid rgb(234, 143, 7);
+}
+.baccRed{
+    background-color: rgb(156, 9, 9);
+    border: 2px solid rgb(156, 9, 9);
+}
+.normal{
+    background-color: rgb(14, 195, 223);
+    border: 2px solid rgb(14, 195, 223)
+}
+.selectDegreeBtn{
+    border-color: rgb(45, 80, 183);
+    /* color: rgb(45, 80, 183); */
+}
+.tipsBox{
+    margin-right: 10px;
+}
+</style>

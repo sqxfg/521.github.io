@@ -138,3 +138,12 @@ export function addConsultRecord(data) {
 		data: data
 	})
 }
+
+// 编辑
+export function editConsultRecord(data) {
+	return request({
+		url: '/testtask/consultRecord',
+		method: 'put',
+		data: data
+	})
+}

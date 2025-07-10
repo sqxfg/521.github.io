@@ -539,7 +539,6 @@ function getDetail() {
   });
   getOrganizationalDetail(orgId).then((res) => {
     info.value = res.data;
-    console.log(info.value,'res.data1')
     // dataList.value = res.data;
     if (info.value.stage) {
       stage.value = true;

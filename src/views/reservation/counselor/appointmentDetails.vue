@@ -171,7 +171,32 @@
           {{ item.recordContent }}
         </el-timeline-item>
       </el-timeline>
-    </div>
+    </div> -->
+    <div>
+			<el-table :data="tableData" row-key="id" style="width: 100%;  margin-bottom: 20px" border>
+				<template #empty>
+					<div class="empty-box">
+						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
+						<p class='noData'>暂无数据~</p>
+					</div>
+				</template>
+				<el-table-column type="selection" width="55" reserve-selection />
+				<el-table-column label="序号" type="index" prop="num" width="100" />
+				<el-table-column prop="appointmentDate" label="预约时间" show-overflow-tooltip />
+				<el-table-column prop="appointmentStatusStr" label="预约状态" show-overflow-tooltip />
+				<el-table-column prop="crisisLevelStatusStr" label="危险等级" show-overflow-tooltip />
+				<el-table-column prop="nickName" label="添加人" show-overflow-tooltip width="200" />
+				<el-table-column label="操作" width="250">
+					<template #default="scope">
+						<el-button size="small" type="primary" link @click="lookDetail(scope.row)">
+							查看
+						</el-button>
+					</template>
+				</el-table-column>
+			</el-table>
+			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+				@pagination="getHistory" />
+		</div>
 
     <!-- 返回按钮 -->
     <!-- <el-row style="position: absolute;bottom: 2vh;width: 100%;">
@@ -186,8 +211,8 @@
       size="500px"
       title="添加记录"
     >
-      <el-form label-width="130px" :model="addData" rules="rules" ref="formRef">
-        <el-form-item label="※记录内容：" prop="recordContent">
+      <el-form label-width="120px" :model="addData"  ref="formRef">
+        <!-- <el-form-item label="※记录内容：" prop="recordContent">
           <el-input type="textarea" v-model="addData.recordContent"></el-input>
         </el-form-item>
         <el-form-item label="※心理状况处理：" prop="psychologicalStatus">
@@ -212,7 +237,84 @@
               :key="item.value"
             ></el-option>
           </el-select>
-        </el-form-item>
+        </el-form-item> -->
+         <el-form-item label="姓名 :">
+            <el-input
+              v-model="msg.nickName"
+              class="_inputWidth"
+              disabled
+            />
+          </el-form-item>
+          <el-form-item label="危机等级 : ">
+              <div class="typeBtnBox">
+                  <div @click="clickBtn('0')" :class="['typeBtn', 'normal',degreeType == 0 && 'selectDegreeBtn' ]">正常  
+                  </div>
+                  <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                  </div>
+                  <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                  </div>
+                  <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                  </div>
+                  <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                  </div>
+              </div>
+          </el-form-item>
+          <UniversalTitle Title="咨询记录"></UniversalTitle>
+          <el-form-item prop="recordContent" label="咨询内容要点 :">
+            <el-input
+              v-model="addData.recordContent"
+              class="_inputWidth"
+              type="textarea"
+              :disabled="isDisabled"
+            />
+          </el-form-item>
+          <el-form-item prop="diagnosis" label="评估与诊断 :">
+            <el-input
+              v-model="addData.diagnosis"
+              class="_inputWidth"
+              type="textarea"
+              :disabled="isDisabled"
+            />
+          </el-form-item>
+         <el-form-item prop="interventionMeasures" label="干预措施与进展 :">
+            <el-input
+              v-model="addData.interventionMeasures"
+              class="_inputWidth"
+              type="textarea"
+              :disabled="isDisabled"
+            />
+          </el-form-item>
+          <el-form-item prop="followUpPlan" label="后续计划 :">
+            <el-input
+              v-model="addData.followUpPlan"
+              class="_inputWidth"
+              type="textarea"
+              :disabled="isDisabled"
+            />
+          </el-form-item>
+          <el-form-item prop="psychologicalRecordsFlag" label="隐私设置 : " v-if="!isDisabled">
+            <el-radio-group
+              v-model="addData.psychologicalRecordsFlag"
+              :disabled="isDisabled"
+            >
+              <el-radio-button label="1">隐私</el-radio-button>
+              <el-radio-button label="0">公开</el-radio-button>
+            </el-radio-group>
+          </el-form-item>
+          <el-form-item prop="remark" label="上传附件 : ">
+            <el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
+              :before-upload="handleUploadImgBefore" class="avatar-uploader" :headers="headers" :limit="3"
+              :on-success="handleUploadSuccess" :on-exceed="on_exceed" :on-remove="handleRemove"
+              :file-list="fileList">
+              <el-button v-if="!isDisabled" size="default">点击上传</el-button>
+              <template #tip v-if="!isDisabled">
+                <div class="el-upload__tip">
+                  支持上传jpg/jpeg/png/pdf/xlsx/xls/doc上传文件大小不能超过10M
+                </div>
+              </template>
+            </el-upload>
+
+          </el-form-item>
         <el-form-item style="position: absolute; bottom: 5vh">
           <el-button @click="cancle">取消</el-button>
           <el-button @click="onSubmit" type="primary">保存</el-button>
@@ -232,12 +334,22 @@ import {
   updateStatusBatch,
   resetMisses,
   getDictDataList,
+  getRecordDetail
 } from "@/api/reservation/counselor.js";
 import { getLabelList, getLabelListAll } from "@/api/system/scale";
-import { setStorage, getStorage } from "@/utils/auth";
+import { setStorage, getStorage, getToken } from "@/utils/auth";
 import { validateInputRegular, validateWarning } from "@/utils/reg.js";
-const { proxy } = getCurrentInstance();
+import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 
+const { proxy } = getCurrentInstance();
+const total = ref(0)
+const degreeType = ref('1')
+const queryParams = ref({
+  pageNum:1,
+  pageSize:10
+})
+const isDisabled = ref(false)
+const tableData = ref([]);
 const route = useRoute();
 const router = useRouter();
 const data = ref({
@@ -245,6 +357,9 @@ const data = ref({
   counselorId: "",
   modelDetailId: "",
 });
+const uploadUrl = import.meta.env.VITE_APP_BASE_API + "/file/upload";
+const fileList =ref([]);
+const headers= ref({Authorization: "Bearer " + getToken()});
 const dataList = ref();
 const otherFlag = ref("");
 // 是否能签到
@@ -255,9 +370,15 @@ const can2 = ref(false);
 // 添加咨询记录
 const addData = ref({
   appointmentsId: "", //预约id
-  recordContent: "", //记录内容
-  psychologicalStatus: "", //心理状况 0正常 1干预
-  warningDegree: "", //预警程度
+  recordContent: "", 
+  psychologicalStatus: "", 
+  // warningDegree: "", 
+  diagnosis:'',//评估与诊断
+  interventionMeasures:'',//干预措施与进展
+  followUpPlan:'',//后续计划
+  psychologicalRecordsFlag:0,
+  attachment:'',
+  attachmentName:''
 });
 const msg = ref({});
 const history = ref({});
@@ -278,6 +399,20 @@ onMounted(() => {
   }
   getDictList();
 });
+const lookDetail = (row) => {
+  getRecordDetail({id:row.id}).then(res => {
+    addData.value = res.data
+    isDisabled.value = true
+    showDrawer.value = true
+    console.log(row);
+  })
+}
+const clickBtn = (type) => {
+  if(isDisabled){
+    return
+  }
+  degreeType.value = type
+};
 // 查询咨询维度
 const getDictList = () => {
   dataList.value = [];
@@ -307,11 +442,7 @@ const getDetails = (date, counselorId, modelDetailId) => {
     //   });
     //   msg.value.counselingDimension = a.join(",");
     // });
-    getHistoryConsultationRecord(data.value.counselorId, res.data.userId).then(
-      (res) => {
-        history.value = res.data;
-      }
-    );
+    getHistory(res.data.userId)
     const today = new Date();
     today.setHours(0, 0, 0, 0); // 清除时间部分
 
@@ -321,7 +452,19 @@ const getDetails = (date, counselorId, modelDetailId) => {
     can2.value = isTodayGreaterThan(msg.value.date);
   });
 };
-
+const getHistory = (userId) => {
+    let data1 = {
+      pageNum:queryParams.value.pageNum,
+      pageSize:queryParams.value.pageSize,
+      counselorId:data.value.counselorId,
+      userId
+    }
+    getHistoryConsultationRecord(data1).then(
+      (res) => {
+        tableData.value = res.rows;
+      }
+    );
+}
 const isSameDay = (date1, date2) => {
   return (
     date1.getFullYear() === date2.getFullYear() &&
@@ -352,30 +495,7 @@ const isDay = (date1, date2) => {
     date1.getMonth() > date2.getMonth()
   );
 };
-const rules = ref({
-  recordContent: [
-    {
-      required: true,
-      validator: validateInputRegular,
-      trigger: "blur",
-      regName: "记录内容",
-    },
-  ],
-  psychologicalStatus: [
-    {
-      required: true,
-      trigger: "change",
-      message: "请选择心理状况",
-    },
-  ],
-  warningDegree: [
-    {
-      required: true,
-      validator: validateWarning,
-      trigger: "blur",
-    },
-  ],
-});
+const rules = ref({});
 const backPage = () => {
   router.back();
 };
@@ -409,6 +529,7 @@ const yj_options = ref([
 const formRef = ref(null);
 const onSubmit = () => {
   addData.value.appointmentsId = msg.value.appointmentId;
+  addData.value.psychologicalStatus = degreeType.value;
   formRef.value.validate((valid) => {
     if (valid) {
       addConsultationRecord(addData.value).then((res) => {
@@ -428,11 +549,18 @@ const onSubmit = () => {
 
 const cancle = () => {
   addData.value = {
-    appointmentsId: "", //预约id
-    recordContent: "", //记录内容
-    psychologicalStatus: "", //心理状况 0正常 1干预
-    warningDegree: "", //预警程度
+      appointmentsId: "", //预约id
+      recordContent: "", 
+      psychologicalStatus: "", 
+      // warningDegree: "", 
+      diagnosis:'',//评估与诊断
+      interventionMeasures:'',//干预措施与进展
+      followUpPlan:'',//后续计划
+      psychologicalRecordsFlag:0,
+      attachment:'',
+      attachmentName:''
   };
+  fileList.value = []
   formRef.value.clearValidate();
   showDrawer.value = false;
 };
@@ -464,6 +592,30 @@ const resetUserMissess = () => {
       );
     }
   });
+};
+const handleRemove = (file, fileList) => {
+		this.fileList = fileList
+};
+
+const handleUploadSuccess = (res, file) => {
+	if (res.code === 200) {
+		let data = {
+			name: res.data.name,
+			url: res.data.url
+		}
+		this.fileList.push(data)
+	}
+};
+const on_exceed = () => {
+	this.$message.error('附件最多可上传3个!');
+};
+//文件上传前
+const handleUploadImgBefore = (file) => {
+	const is10M = file.size / 1024 / 1024 < 10;
+	if (!is10M) {
+		this.$message.error('上传附件大小不能超过 10MB!');
+		return false
+	}
 };
 </script>
 
@@ -529,6 +681,45 @@ const resetUserMissess = () => {
 
   ::v-deep .el-form-item__label {
     justify-content: flex-start;
+  }
+  .typeBtnBox{
+    display: flex;
+    font-size: 14px;
+    color: #606266;
+  }
+  .typeBtn{
+      padding: 0 9px;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 12px;
+      margin: 0 10px;
+      cursor: pointer;
+      cursor: pointer;
+  }
+  .baccGreen{
+      background-color: rgb(25, 179, 11);
+      border: 2px solid rgb(25, 179, 11);
+
+  }
+  .baccyellow{
+      background-color: rgb(212, 202, 9);
+      border: 2px solid rgb(212, 202, 9);
+  }
+  .baccOrgin{
+      background-color: rgb(234, 143, 7);
+      border: 2px solid rgb(234, 143, 7);
+  }
+  .baccRed{
+      background-color: rgb(156, 9, 9);
+      border: 2px solid rgb(156, 9, 9);
+  }
+  .normal{
+      background-color: rgb(14, 195, 223);
+      border: 2px solid rgb(14, 195, 223)
+  }
+  .selectDegreeBtn{
+      border-color: rgb(45, 80, 183);
+      /* color: rgb(45, 80, 183); */
   }
 }
 </style>

@@ -65,7 +65,6 @@
           >编辑组织类型</el-button
         >
       </el-col>
-
       <el-col :span="1.5">
         <el-button
           class=" "

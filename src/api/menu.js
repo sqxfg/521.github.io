@@ -17,7 +17,6 @@ export const getRoutersParam = (query) => {
     })
 }
 
-
 export const guideParams = (data) => {
     return request({
         url: '/system/customer/editByGuideFlag',

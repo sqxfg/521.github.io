@@ -353,7 +353,6 @@ export default {
       return null;
     },
     addElement() {
-
       setTimeout(() => {
         let data = {
           typeName: "",

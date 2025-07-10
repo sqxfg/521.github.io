@@ -224,7 +224,6 @@
         this.sexList = res.data;
       });
       this.getMaxKbApiList()
-
       // 获取合作单位
   
       this.getList();

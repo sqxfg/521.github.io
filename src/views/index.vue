@@ -393,7 +393,7 @@ import { setStorage, getStorage, removeStorage } from "@/utils/auth";
 import { getData, getDatabase } from "@/api/dictionaryTable";
 import city from "@/assets/city/code.json";
 import { editByUpgradeFlag } from "@/api/system/structure";
-
+import { setConfig } from "@/api/crisis";
 
 // 小学 教育学制
 const educationalList0 = ref([
@@ -661,6 +661,7 @@ export default {
     let that = this;
     that.getDetail();
     that.getList();
+    that.setConfig()
     useUserStore()
       .getInfo()
       .then((res) => {
@@ -715,6 +716,13 @@ export default {
     }
   },
   methods: {
+    setConfig(){
+      let userData = JSON.parse(getStorage('userObj'))
+      if(userData.roles.length > 0 && userData.roles[0].admin !== true){
+        setConfig().then(res => {}).catch(err => {})
+      }
+      
+    },
     cancelGrade(){
       editByUpgradeFlag({orgId:getStorage("orgId")}).then(res=>{
         this.open3=false
