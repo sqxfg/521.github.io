@@ -36,7 +36,7 @@
       <el-col :span="1.5">
         <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
           @click="addUser('', '0')">添加人员</el-button>
-        <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
+        <el-button class="progress-button" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
           @click="importVal(1)">人员导入  <span v-if="showRedDot" class="red-dot"></span></el-button>
         <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
           @click="importVal(0)">人员导出</el-button>
@@ -149,6 +149,7 @@
 </template>
 
 <script>
+import { getImportProcess} from "@/api/system/structure";
 import importDialog from "@/components/importDialog";
 import addUser from "./components/add";
 import moveUser from "./components/moveUser";
@@ -251,13 +252,14 @@ export default {
             }
           )
             .then(() => {
-              localStorage.removeItem('taskIds');
+         
               this.$router.push({
                 path: "/orginfo/orginfo",
               });
             })
             .catch();
         } else {
+          localStorage.removeItem('taskIds');
           this.specification = getStorage("specification");
           this.$router.push({
             path: "importView",
@@ -618,6 +620,9 @@ export default {
 </script>
 <style></style>
 <style scoped>
+.progress-button {
+  position: relative;
+}
 .red-dot {
   position: absolute;
   top: 5px;
