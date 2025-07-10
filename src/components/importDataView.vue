@@ -70,7 +70,8 @@
 					console.log("不重复");
 				}
 				this.progress = 20;
-
+				console.log(this.importData);
+				
 				setTimeout(() => {
 					this.progress = 60;
 					this.download(

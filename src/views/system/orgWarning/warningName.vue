@@ -52,6 +52,9 @@
 					<el-button class="" :disabled="isJoincrisis" type="warning" plain @click="handleClick('1')">转入危机库</el-button>
 				</el-col>
 				<el-col :span="1.5">
+					<el-button class="" :disabled="isExport" type="warning" plain @click="exportRecord">导出预警报告</el-button>
+				</el-col>
+				<el-col :span="1.5">
 					<el-button class="" type="primary" v-if="visType!='18'" plain
 						@click="AgainReferral('1')">转介</el-button>
 				</el-col>
@@ -88,8 +91,6 @@
 							<div v-else-if="scope.row.interveneStatus == 2">已解除</div>
 						</template>
 					</el-table-column>
-
-
 					<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
 					<el-table-column prop="strName" label="是否转介" show-overflow-tooltip>
 						<template #default="scope">
@@ -296,6 +297,9 @@
 				</div>
 			</div>
         </el-drawer>
+		<importDataView :showDialog="showDialog" @showReportIconFun="changeShowReport" @showListIconFun="changeShowList"
+			@showOriginalIconFun="changeShowOriginal" @showOptionIconFun="changeShowOption" :importData="importData">
+		</importDataView>
 	</div>
 </template>
 
@@ -377,7 +381,10 @@
 				clicktype:'',
 				showRecord:true,
 				recordDetail:{},
-				isJoincrisis:false
+				isJoincrisis:false,
+				isExport:true,
+				showDialog:false,
+				importData:{}
 			};
 		},
 		components: {
@@ -385,6 +392,48 @@
 			warningRecord,
 		},
 		methods: {
+			changeShowOption(val) {
+				setStorage("showOptionIcon", val)
+				this.showOptionIcon = val
+			},
+			changeShowOriginal(val) {
+				setStorage("showOriginalIcon", val)
+				this.showOriginalIcon = val
+			},
+			changeShowList(val) {
+				setStorage("showListIcon", val)
+				this.showListIcon = val
+			},
+			changeShowReport(val) {
+				setStorage("showReportIcon", val)
+				this.showReportIcon = val
+			},
+			exportRecord(){
+				// 导出前判断
+				let data = {}
+				let arr = []
+				if(this.tableCheckedVal.length > 0){
+					this.tableCheckedVal.forEach(item => {
+						arr.push(item.id)
+					})
+				}
+				data = {
+					testtaskTesterIds: arr.join(','),
+					orgId: getStorage('orgId')
+				}
+				this.importData = {
+					title: "导出报告",
+					// content: `你已选中${this.tableCheckedVal.length}个人，共计${reportNum}份报告。您是否要导出这些人员数据报告?`,
+					content: `您是否要导出人员数据报告?`,
+					data: data,
+					url: "testtask/taskWarning/exportAllWarningResource",
+					fileName: `个体报告${this.getNowData()}.zip`,
+					importType: 0,
+					showEnd: this.showReportIcon
+				}
+				this.showDialog = true
+				
+			},
 			search(){
                 this.getList()
             },
@@ -504,6 +553,10 @@
 			//单选操作
 			selectVal(rows, row) {
 				this.selecteds = rows;
+				this.tableCheckedVal = rows
+				if(this.tableCheckedVal.length > 0){
+					this.isExport = false
+				}
 				if(this.selecteds.length == 0){
 					return this.isJoincrisis = false
 				}
@@ -514,11 +567,14 @@
 						return this.isJoincrisis = false
 					}
 				})
-				console.log(this.isJoincrisis);
 			},
 			//全选
 			getSelectAllVal(val) {
 				this.selecteds = val
+				this.tableCheckedVal = val
+				if(this.tableCheckedVal.length > 0){
+					this.isExport = false
+				}
 				if(this.selecteds.length == 0){
 					return this.isJoincrisis = false
 				}
@@ -529,7 +585,6 @@
 						return this.isJoincrisis = false
 					}
 				})
-				console.log(this.isJoincrisis);
 				
 			},
 			goWarningProcessing(type, row) {
