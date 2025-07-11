@@ -93,7 +93,7 @@
                 </el-form-item>
                 <el-form-item prop="remark" label="出库备注 : " v-if="degreeType === '0'">
                     <el-input
-                    :disabled="!isEdit && isEdit != null && isEdit != null"
+                    :disabled="!isEdit && isEdit != null"
                     v-model="form.remark"
                     placeholder="请输入出库备注"
                     class="el-drawer-input-width"
@@ -282,6 +282,7 @@ export default {
             } else {
                 this.backTitle = '批量危机干预'
                 this.isPl = true
+                this.isEdit = true
             }
         },
         clickBtn(type){

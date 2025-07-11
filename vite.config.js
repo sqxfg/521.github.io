@@ -44,11 +44,11 @@ export default defineConfig(({ mode, command }) => {
       		// target: 'http://192.168.10.157:8080',
       		// target: 'http://192.168.10.37:8080', // 宗原
       		// target:'http://test.psyoa.cn/prod-api/', //测试
-      		// target:'https://bbt525.cn/prod-api', //正式
+      		target:'https://bbt525.cn/prod-api', //正式
       		// target: 'http://192.168.10.157:8080',
       		// target: 'http://192.168.10.106:8080', //赵爽
       		// target: 'http://192.168.10.148:8080',
-      		target: 'http://192.168.10.18:8080',//薛东
+      		// target: 'http://192.168.10.18:8080',//薛东
       		changeOrigin: true,
       		rewrite: (p) => p.replace(/^\/dev-api/, '')
       	}
