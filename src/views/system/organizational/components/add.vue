@@ -180,18 +180,32 @@
           maxlength="50"
         />
       </el-form-item>
-      <el-form-item prop="ContracrDate" label="合同期限 : ">
+      <el-form-item prop="actionTime" label="合同开始日期 : ">
         <div style="width: 250px">
           <el-date-picker
             class="el-drawer-input-width"
-            v-model="formVal.ContracrDate"
-            type="daterange"
+            v-model="formVal.actionTime"
+            type="date"
             range-separator="~"
             format="YYYY/MM/DD"
             value-format="YYYY-MM-DD"
             start-placeholder="开始时间"
-            end-placeholder="结束时间"
-            placeholder="请选择合同期限(起止日期)"
+            placeholder="请选择合同开始时间"
+            style="width: 100%"
+          />
+        </div>
+      </el-form-item>
+      <el-form-item prop="endTime" label="合同结束日期 : ">
+        <div style="width: 250px">
+          <el-date-picker
+            class="el-drawer-input-width"
+            v-model="formVal.endTime"
+            type="date"
+            range-separator="~"
+            format="YYYY/MM/DD"
+            value-format="YYYY-MM-DD"
+            start-placeholder="结束时间"
+            placeholder="请选择合同结束时间"
             style="width: 100%"
           />
         </div>
@@ -310,7 +324,8 @@ export default {
         areaRegion: "",
         areaAddress: "",
         introduce: "",
-        ContracrDate: "",
+        actionTime: "",
+        endTime: "",
         isOpen: false,
         orgId: "",
       },
@@ -401,7 +416,14 @@ export default {
             trigger: "change",
           },
         ],
-        ContracrDate: [
+        actionTime: [
+          {
+            required: true,
+            validator: validateContracrDate,
+            trigger: "change",
+          },
+        ],
+        endTime: [
           {
             required: true,
             validator: validateContracrDate,
@@ -559,11 +581,8 @@ export default {
             this.formVal.parentId = this.formVal.ParentId;
           }
           if (this.type == 1) {
-            if (this.formVal.ContracrDate.length > 1) {
-              this.formVal.contractPeriod =
-                this.formVal.ContracrDate[0] +
-                "~" +
-                this.formVal.ContracrDate[1];
+            if (this.formVal.actionTime && this.formVal.endTime) {
+              this.formVal.contractPeriod = this.formVal.ContracrDate[0] + "~" + this.formVal.ContracrDate[1];
             }
             editOrgAnizational(this.formVal).then((res) => {
               if (res.code == "200") {
@@ -576,8 +595,7 @@ export default {
               }
             });
           } else {
-            this.formVal.contractPeriod =
-              this.formVal.ContracrDate[0] + "~" + this.formVal.ContracrDate[1];
+            this.formVal.contractPeriod = this.formVal.actionTime + "~" + this.formVal.endTime;
             orgAnizational(this.formVal).then((res) => {
               if (res.code == "200") {
                 this.$message({
@@ -625,14 +643,12 @@ export default {
         if (val && this.type == "1") {
           // 编辑时，当前单位是最低层级，编辑页面不显示是否开启附属单位
           if (
-            this.subordinateLevel > 0 &&
-            val.level > this.subordinateLevel - 1
+            this.subordinateLevel > 0 && val.level > this.subordinateLevel - 1
           ) {
             this.disabledswitch = false;
           } else {
             this.disabledswitch = true;
           }
-
           this.formVal = JSON.parse(JSON.stringify(val));
           if (
             this.formVal.specification == "1" ||
@@ -645,7 +661,8 @@ export default {
           }
 
           this.formVal.AreaCode = this.formVal.areaCode.split("-");
-          this.formVal.ContracrDate = this.formVal.contractPeriod.split("~");
+          this.formVal.actionTime = this.formVal.contractPeriod.split("~")[0];
+          this.formVal.endTime = this.formVal.contractPeriod.split("~")[1];
           if (this.formVal.subordinateLimitation == "0") {
             this.formVal.isOpen = true;
           } else {
