@@ -258,7 +258,6 @@
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
           this.active=3
-          localStorage.removeItem('taskId')
          this.showProgress = false;
         this.handleFileSuccess();
           clearInterval(this.timer);

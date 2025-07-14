@@ -107,6 +107,22 @@
         </div>
       </div>
     </div>
+        <!-- 升级弹窗 -->
+        <div class="guide-mask" v-if='open3' > 
+    <div    class="bgBody  " >
+    <div class="top">
+      年度升级升班通知
+    </div>
+    <div class="center">
+      <div class="centerTit">尊敬的客户你好</div>
+      系统检测到你的单位性质为【{{formVal.orgNaturedomain}}】;教育阶段为【{{setFilterStage(formVal.stage)}}】，符合每年的年级升级升班的需求，请您前往组织架构选择【年度升级】完成您学校的升级升班操作。
+    </div>
+    <div class="bottom">
+      <el-button size="large" @click="cancelGrade">取消</el-button>
+      <el-button size="large"  type="primary" @click="updataGrade" >前往升班升级</el-button>
+    </div>
+     </div>
+    </div>
     <!-- 系统基础设置 -->
     <el-dialog
       :title="title1"
@@ -278,7 +294,7 @@
         <span style="cursor: pointer" @click="toCallrecord">前往设置</span>
       </div>
     </el-dialog>
-    <!-- 升级弹窗 -->
+
     <!-- 通话配置绑定指引 -->
 
  
@@ -297,21 +313,7 @@
         <div class="guide-text-end" @click="endguide">扬帆起航</div>
       </div>
     </div>
-  <div class="guide-mask" v-if='open3' > 
-    <div    class="bgBody  " >
-    <div class="top">
-      年度升级升班通知
-    </div>
-    <div class="center">
-      <div class="centerTit">尊敬的客户你好</div>
-      系统检测到你的单位性质为【{{formVal.orgNaturedomain}}】;教育阶段为【{{setFilterStage(formVal.stage)}}】，符合每年的年级升级升班的需求，请您前往组织架构选择【年度升级】完成您学校的升级升班操作。
-    </div>
-    <div class="bottom">
-      <el-button size="large" @click="cancelGrade">取消</el-button>
-      <el-button size="large"  type="primary" @click="updataGrade" >前往升班升级</el-button>
-    </div>
-     </div>
-    </div>
+
 
   </div>
   <!-- 机构端首页 -->
@@ -394,6 +396,7 @@ import { getData, getDatabase } from "@/api/dictionaryTable";
 import city from "@/assets/city/code.json";
 import { editByUpgradeFlag } from "@/api/system/structure";
 import { setConfig } from "@/api/crisis";
+
 
 // 小学 教育学制
 const educationalList0 = ref([
@@ -665,29 +668,38 @@ export default {
     useUserStore()
       .getInfo()
       .then((res) => {
+        let roleIds=['118','102','5e3b8094ce7b46239891828f34049a72','b4576ce601564116bf91d67a0c6fe775']
         let roleId = res.user.roleId;
+        if(roleIds.includes(roleId)&&getStorage("orgNature")=='0'){
+          let stageValList=[0,1,2,6,7,8]   //小学 初中 高中 小学+初中，初中+高中  小学+初中+高中
+          let stage=  Number(res.user.org.stage) //教育阶段
+
+          const today = new Date();
+          const month = today.getMonth() + 1; // 获取当前月份，+1 是因为 getMonth() 返回的月份是从 0 开始的
+      if (month >= 8 && month <= 12) {
+            if(stageValList.includes(stage)&&today.getFullYear()!=res.user.org.upgradeFlag){
+            console.log(today.getFullYear(),res.user.org.upgradeFlag)
+            this.open3=true
+        }
+          }
+
+      }
         //引导
         let guideFlag = res.user.org.guideFlag;
         //信息完善
         that.perfectInfoFlag = res.user.org.perfectInfoFlag;
-        if (
-          (roleId == "118" ||
-            roleId == "102" ||
-            roleId == "5e3b8094ce7b46239891828f34049a72" ||
-            roleId == "b4576ce601564116bf91d67a0c6fe775") &&
+
+        if (roleIds.includes(roleId) &&
           that.perfectInfoFlag == "0" &&
           guideFlag != "0"
         ) {
           that.open1 = true;
+          
         } else {
           that.open1 = false;
         }
         if (
-          guideFlag == 0 &&
-          (roleId == "118" ||
-            roleId == "102" ||
-            roleId == "5e3b8094ce7b46239891828f34049a72" ||
-            roleId == "b4576ce601564116bf91d67a0c6fe775")
+          guideFlag == 0 &&roleIds.includes(roleId)
         ) {
           //   that.showTips();
           that.isShowGuide = true;
@@ -695,15 +707,8 @@ export default {
           // showTips();
         }
         console.log(roleId,'roleId')
-        if(roleId=='118'){
-          let stageValList=[0,1,2,6,7,8]   //小学 初中 高中 小学+初中，初中+高中  小学+初中+高中
-          let stage=  Number(res.user.org.stage) //教育阶段
-          console.log(stageValList.includes(stage),new Date().getFullYear()!=res.user.org.upgradeFlag)
-          if(stageValList.includes(stage)&&new Date().getFullYear()!=res.user.org.upgradeFlag){
-            console.log(12)
-            this.open3=true
-        }
-      }
+      
+
 
 
 
@@ -726,23 +731,31 @@ export default {
     cancelGrade(){
       editByUpgradeFlag({orgId:getStorage("orgId")}).then(res=>{
         this.open3=false
-
+        if (this.callbind) {
+                this.open2 = true;
+              }
       }) 
     },
     updataGrade(){
-      this.cancelGrade()
+      editByUpgradeFlag({orgId:getStorage("orgId")}).then(res=>{
+        this.open3=false
+      }) 
         this.$router.push({
               path: "/orgAuthority/updataGrade",
             });
     },
     setFilterStage(e){
-      if ( this.stageList.length==0) {
-        return
-      } 
+      console.log(e,'222')
+      if (e==null||this.stageList.length==0) {
 
-      const normalObject = JSON.parse(JSON.stringify(this.stageList.filter(el=>el.dictValue == e)[0]));
-      console.log( normalObject.dictLabel,'222')
-    return normalObject.dictLabel
+      return
+      } else{
+        const normalObject = JSON.parse(JSON.stringify(this.stageList.filter(el=>el.dictValue == e)[0]));
+      console.log( normalObject.dictLabel,'333')
+      return normalObject.dictLabel
+      }
+
+
     },
     bindingDirective() {
       let orgId = getStorage("orgId");
@@ -984,9 +997,9 @@ export default {
     },
     closefun() {
       this.open1 = false;
-      if (this.callbind) {
-        this.open2 = true;
-      }
+  setTimeout(() => {
+    this.open3=true
+  }, 100);
     },
     exportsReport() {
       this.$refs["formVal"].validate((valid) => {
@@ -1003,9 +1016,9 @@ export default {
                 });
 
               this.open1 = false;
-              if (this.callbind) {
-                this.open2 = true;
-              }
+      setTimeout(() => {
+        this.open3=true
+      }, 100);
             } else {
               this.$message.error(res.msg);
             }
