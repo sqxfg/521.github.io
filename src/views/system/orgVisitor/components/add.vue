@@ -198,7 +198,8 @@
 
 		methods: {
 			setGraduationUser(){
-				if(getStorage("orgNature")==0&&this.formVal.visitorName!=''&&this.formVal.sex!=''){
+				// 机构是学校，如果姓名、性别、人员类型为学生，手机号、身份证号、人员账号均不为空，则查询是否满足档案迁移条件
+				if(getStorage("orgNature")==0&&this.formVal.visitorName!=''&&this.formVal.sex!=''&&this.formVal.visType==0){
 						if(this.formVal.phonenumber!==''||this.formVal.identity!==''||this.formVal.nickName!==''){
 							selectGraduationUser(this.formVal).then((res) => {
 							

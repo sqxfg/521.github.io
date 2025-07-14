@@ -363,6 +363,8 @@ function logout() {
         removeMenuRoute("menuRoute");
         removeMenuStatus("MenuStatus");
         removeStorage("menuId");
+        removeStorage("taskId");
+        removeStorage("taskIds");
         location.href = "/index";
       });
     })

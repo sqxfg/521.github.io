@@ -331,6 +331,7 @@ import { getStorage } from "@/utils/auth";
 import { getData } from "@/api/dictionaryTable";
 import { computed, nextTick, ref } from "vue";
 import city from "@/assets/city/code.json";
+import { set } from "@vueuse/core";
 const size = ref("medium");
 const info = ref({});
 const stageList = ref("");
@@ -526,6 +527,30 @@ function canceledit() {
   proxy.resetForm("formValss");
   getDetail();
 }
+const setTime=(time)=>{
+  const today = new Date()
+  const end   = new Date(time)
+
+  let years  = end.getFullYear()  - today.getFullYear()
+  let months = end.getMonth()     - today.getMonth()
+  let days   = end.getDate()      - today.getDate()
+
+  // 如果天数为负，向前借一个月
+  if (days < 0) {
+    months--
+    // 前一个月的最后一天
+    const lastDayOfPrevMonth = new Date(end.getFullYear(), end.getMonth(), 0).getDate()
+    days += lastDayOfPrevMonth
+  }
+
+  // 如果月数为负，向前借一年
+  if (months < 0) {
+    years--
+    months += 12
+  }
+info.value.days= `${years}年${months}月${days}天`
+
+}
 function getDetail() {
   let orgId = getStorage("orgId");
   //教育阶段
@@ -537,6 +562,7 @@ function getDetail() {
     //     }
     //   });
   });
+
   getOrganizationalDetail(orgId).then((res) => {
     info.value = res.data;
     // dataList.value = res.data;
@@ -565,18 +591,9 @@ function getDetail() {
       areaAddress.value = true;
     }
     let start = info.value.contractPeriod.split("~")[0].split("-");
-    let end = info.value.contractPeriod.split("~")[1].split("-");
-    let days =
-      (new Date(end[0], end[1] - 1, end[2]) -
-        new Date(start[0], start[1] - 1, start[2])) /
-      (24 * 3600 * 1000);
-    let years = Math.floor(days / 365);
-    let months = Math.floor((days - years * 365) / 30);
-    let days2 = Math.floor(days - years * 365 - months * 30);
-    info.value.days = `${years}年${months}月${days2}天`;
-    // getOrgTree(localStorage.getItem("orgId")).then(res => {
-    // 	orgTree.value = res.data
-    // })
+    let end = info.value.contractPeriod.split("~")[1];
+       setTime(end)
+
 
     //
     getData("num_rule").then((res) => {
