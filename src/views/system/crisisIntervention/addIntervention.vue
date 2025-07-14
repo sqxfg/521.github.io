@@ -93,7 +93,7 @@
                 </el-form-item>
                 <el-form-item prop="remark" label="出库备注 : " v-if="degreeType === '0'">
                     <el-input
-                    :disabled="!isEdit && isEdit != null && isEdit != null"
+                    :disabled="!isEdit && isEdit != null"
                     v-model="form.remark"
                     placeholder="请输入出库备注"
                     class="el-drawer-input-width"
@@ -142,7 +142,7 @@
             </el-form>
             <div class="btnBox">
                 <el-button @click="cancel('form')">取 消</el-button>
-                <el-button type="primary" @click="submitForm('form')" v-if="isEdit">确 定</el-button>
+                <el-button type="primary" @click="submitForm('form')" v-if="showBtn">确 定</el-button>
             </div>
          </div>
     </div>
@@ -209,8 +209,8 @@ export default {
                 ],
             },
             isEdit:false,
-            typeList:[{id:0,label:'团体干预'},{id:1,label:'个体干预'}]
-
+            typeList:[{id:0,label:'团体干预'},{id:1,label:'个体干预'}],
+            showBtn:false
         }
     },
     created(){
@@ -259,11 +259,10 @@ export default {
             let queryObj = this.$route.query 
             if(queryObj.handleType == 'noBatch'){
                 this.backTitle = '危机干预'
-                console.log(JSON.parse(getStorage('interVenData')));
                 let editObj = JSON.parse(getStorage('interVenData')) 
                 this.isEdit = queryObj.isEdit == 'true' ? true :queryObj.isEdit == 'false' ? false : null
                 console.log(this.isEdit,queryObj.isEdit);
-                if(this.isEdit != null){                    
+                if(this.isEdit != null){            
                     this.form.id = editObj.id
                     this.degreeType = editObj.status
                     this.form.type = Number(editObj.type)
@@ -278,10 +277,14 @@ export default {
                    }
                     this.form.privacyStatus = editObj.privacyStatus
                 }
-                
+                if(this.isEdit || this.isEdit == null){
+                    this.showBtn = true
+                }
             } else {
                 this.backTitle = '批量危机干预'
                 this.isPl = true
+                this.isEdit = true
+                this.showBtn = true
             }
         },
         clickBtn(type){

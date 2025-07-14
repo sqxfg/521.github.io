@@ -8,7 +8,7 @@
         </div>
         <div class="infoBox">
             <div class="infoItem">危险等级：<span>{{detailData.gradeLevelName}}</span></div>
-            <div class="infoItem">入库来源：<span>{{detailData.source}}</span></div>
+            <div class="infoItem">入库来源：<span>{{detailData.sourceName}}</span></div>
             <div class="infoItem">标签：<span>{{detailData.labelName}}</span></div>
             <div class="infoItem">入库时间：<span>{{detailData.createTime}}</span></div>
             <div class="infoItem">负责人：<span>{{detailData.responsibleName ? detailData.responsibleName :'--'}}</span></div>
@@ -23,7 +23,7 @@
         <div class="infoBox">
             <div class="infoItem">人员姓名：<span>{{detailData.name}}  </span></div>
             <div class="infoItem">人员账号：<span>{{detailData.nickName}}</span></div>
-            <div class="infoItem">民族：<span>{{detailData.nation}}</span></div>
+            <div class="infoItem">民族：<span>{{detailData.nationName}}</span></div>
             <div class="infoItem">人员类型：<span>{{detailData.visTypeLabel}}</span></div>
             <div class="infoItem">性别：<span>{{detailData.sex == 0 ? '女' : '男'}}</span></div>
             <div class="infoItem">出生日期：<span>{{detailData.birthday}}</span></div>

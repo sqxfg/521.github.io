@@ -459,7 +459,8 @@ export default {
     text-align: center;
     border: 1px solid #000;
     line-height: 1.8;
-    border-radius: 50%
+    border-radius: 50%;
+    padding: 4px 0 0 3px;
 }
 .iconBox1{
     position: absolute;

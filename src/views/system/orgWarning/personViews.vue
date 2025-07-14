@@ -439,7 +439,8 @@
                     })
                 }
 				let data = {
-					testtaskTesterIds: arr,
+					testtaskTesterIds: arr.join(','),
+					orgId:getStorage('orgId')
 				};
 				this.download(
 					"/testtask/taskWarning/batchExport", {
@@ -453,10 +454,10 @@
             exportRecord(){
                 // 导出前判断
 				let data = {}
-				let reportNum = 0
-				this.tableCheckedVal.forEach(item => {
-					reportNum += Number(item.reportData.length)
-				})
+				// let reportNum = 0
+				// this.tableCheckedVal.forEach(item => {
+				// 	reportNum += Number(item.reportData.length)
+				// })
                 let arr1 = []
                 if(this.tableCheckedVal.length > 0){
                     this.tableCheckedVal.forEach(item => {
@@ -464,13 +465,13 @@
                     })
                 }
 				data = {
-					testtaskTesterlds: arr1,
+					testtaskTesterIds: arr1.join(','),
 					orgId: getStorage('orgId')
 				}
 				this.importData = {
 					title: "导出报告",
 					// content: `你已选中${this.tableCheckedVal.length}个人，共计${reportNum}份报告。您是否要导出这些人员数据报告?`,
-					content: `您是否要导出所有人员数据报告?`,
+					content: `您是否导出人员数据报告?`,
 					data: data,
 					url: "testtask/taskWarning/exportAllWarningResource",
 					fileName: `个体报告${this.getNowData()}.zip`,
@@ -490,7 +491,7 @@
                     })
 					let data = {
 						orgId:getStorage('orgId'),
-						testtaskTesterlds:arr,
+						testtaskTesterIds:arr.join(','),
 					}
 					getPersonReportState(data).then(res => {
 						if(res.reportStatus == '1'){
@@ -623,10 +624,12 @@
 			//单选操作
 			selectVal(rows, row) {
 				this.selecteds = rows;
+				this.tableCheckedVal = rows
 			},
 			//全选
 			getSelectAllVal(val) {
 				this.selecteds = val
+				this.tableCheckedVal = val
 			},
 			goWarningProcessing(type, row) {
 				if (type == "isBatch") {

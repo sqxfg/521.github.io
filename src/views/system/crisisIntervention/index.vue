@@ -9,12 +9,6 @@
 				:props="{ checkStrictly: true, value: 'strId', label: 'strName' }" clearable placeholder="请选择所属组织"
 				v-model="queryParams.strId"></el-cascader>
 			</el-form-item>
-            <!-- <el-form-item prop="visType">
-                <el-select placeholder="请选择人员类型" v-model="queryParams.visType">
-                    <el-option :label="item.typeName" :value="item.typeValue" v-for="(item,index) of typeNameList"
-                        :key="index" />
-                </el-select>
-            </el-form-item> -->
             <el-form-item prop="grade">
                 <el-select placeholder="请选择危机等级" v-model="queryParams.grade">
                     <el-option label="正常" value="0" />
@@ -37,15 +31,6 @@
                     <el-option label="危机事件" value="8" />
                 </el-select>
             </el-form-item>
-            <!-- <el-form-item prop="taskStatus">
-                <el-select placeholder="请选择标签" v-model="queryParams.taskStatus">
-                    <el-option label="未开始" value="0" />
-                    <el-option label="进行中" value="1" />
-                    <el-option label="已完成" value="2" />
-                    <el-option label="已停用" value="3" />
-                    <el-option label="已结束" value="4" />
-                </el-select>
-            </el-form-item> -->
             <el-form-item>
                 <el-button type="primary" icon="Search" @click="search">搜索</el-button>
                 <el-button icon="refresh" @click="reset">重置</el-button>
@@ -82,7 +67,6 @@
 				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="100" />
 				<el-table-column prop="name" label="姓名" show-overflow-tooltip />
 				<el-table-column prop="nickName" label="账号" show-overflow-tooltip />
-				<!-- <el-table-column prop="sexStr" label="性别" show-overflow-tooltip /> -->
 				<el-table-column prop="sexStr" label="性别" show-overflow-tooltip>
 					<template #default="scope">
 						<div>
@@ -97,13 +81,6 @@
 				<el-table-column prop="createTime" label="入库时间" show-overflow-tooltip width="200" />
 				<el-table-column prop="labelName" label="标签" show-overflow-tooltip/>
 				<el-table-column prop="responsibleName" label="负责人" show-overflow-tooltip width="200" />
-				<!-- <el-table-column prop="createBy" label="测评活动起止时间" show-overflow-tooltip width="200">
-					<template #default="scope">
-						<div>
-							{{scope.row.dateStart}}~{{scope.row.dateEnd}}
-						</div>
-					</template>
-				</el-table-column> -->
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
 						<el-button size="small" type="primary" link @click="lookDetail(scope.row)">
@@ -244,15 +221,15 @@
         },
         methods:{
 			exportClick(){
-				if(this,this.tableCheckedVal.length == 0){
-					this.$message.error('请选择需要导出的数据')
-					return
-				}
 				let arr = []
-				this.tableCheckedVal.forEach(item => {
-					arr.push(item.id)
-				})
-				this.download('/system/crisisLibrary/export',{ids:arr.join(',')})
+				if(this.tableCheckedVal.length == 0){
+					arr = []
+				} else {
+					this.tableCheckedVal.forEach(item => {
+						arr.push(item.id)
+					})
+				}
+				this.download('/system/crisisLibrary/export',{ids:arr.join(',')},`危机名册${new Date().getTime()}.xlsx`)
 			},
 			getPerson(){
 				let data ={
@@ -315,13 +292,7 @@
 			},
 			//全选
 			getSelectAllVal(val) {
-				if (val.length == 0) {
-					this.tableCheckedVal = [];
-				} else {
-					val.forEach((item) => {
-						this.tableCheckedVal.push(item.taskId);
-					});
-				}
+				this.tableCheckedVal = val
 			},
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
@@ -414,8 +385,6 @@
 					strId: this.queryParams.strId[0],
 					grade: this.queryParams.grade,
 					labelIds: this.queryParams.labelIds,
-					
-					// orgId: localStorage.getItem("orgId")
 				}
 				getCrisisList(data).then(res => {
                     this.tableData = res.rows
