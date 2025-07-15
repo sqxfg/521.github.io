@@ -20,15 +20,15 @@
     >
       <el-form-item prop="handleStatus" label="危机等级 : ">
           <div class="typeBtnBox">
-              <div @click="clickBtn('0')" :class="['typeBtn', 'normal',degreeType == 0 && 'selectDegreeBtn' ]">正常  
+              <div @click="clickBtn('0')" :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
               </div>
-              <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+              <div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
               </div>
-              <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+              <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
               </div>
-              <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+              <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
               </div>
-              <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+              <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
               </div>
           </div>
           <div style="color: #999;">非正常的等级将自动上报至危机库进行预审入库</div>
@@ -324,37 +324,63 @@ export default {
     color: #606266;
 }
 .typeBtn{
-    padding: 0 10px;
+    padding: 0 13px;
     border-radius: 5px;
     color: #fff;
     font-size: 12px;
-    margin: 0 5px;
+    margin: 0 3px;
     cursor: pointer;
 }
 .baccGreen{
-    background-color: rgb(25, 179, 11);
-    border: 2px solid rgb(25, 179, 11);
-
+    background-color: #B9FFD8;
+    border: 1px solid #13CE66;
+	  color: #13CE66;
+}
+.SelbaccGreen{
+    background-color: #13CE66;
+    border: 1px solid #13CE66;
+	  color: #fff;
 }
 .baccyellow{
-    background-color: rgb(212, 202, 9);
-    border: 2px solid rgb(212, 202, 9);
+    background-color: #FFEFC8;
+    border: 1px solid #FFC230;
+	  color: #FFC230;
+}
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
 }
 .baccOrgin{
-    background-color: rgb(234, 143, 7);
-    border: 2px solid rgb(234, 143, 7);
+    background-color: #FFCD9E;
+    border: 1px solid #EE913A;
+	  color: #EE913A;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
 }
 .baccRed{
-    background-color: rgb(156, 9, 9);
-    border: 2px solid rgb(156, 9, 9);
+    background-color: #FFBDBE;
+    border: 1px solid #FB4D4F;
+	  color: #FB4D4F;
+}
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
 }
 .normal{
-    background-color: rgb(14, 195, 223);
-    border: 2px solid rgb(14, 195, 223)
+    background-color: #CCE4FF;
+    border: 1px solid #3794FE;
+    color:#3794FE
+
 }
-.selectDegreeBtn{
-    border-color: rgb(45, 80, 183);
-    /* color: rgb(45, 80, 183); */
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
 }
 .tipsBox{
     margin-right: 10px;

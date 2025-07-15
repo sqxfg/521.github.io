@@ -41,19 +41,19 @@
                   </div>
                   <div prop="handleStatus" style="width: 10%;">
                       <div class="typeBtnBox">
-                          <div v-if="item.handleStatus == 0" :class="['typeBtn', 'normal']">正常  
+                          <div v-if="item.handleStatus == 0" :class="['typeBtn', 'Selnormal']">正常  
                           </div>
-                          <div v-if="item.handleStatus == 1" :class="['typeBtn', 'baccGreen']">关注  
+                          <div v-if="item.handleStatus == 1" :class="['typeBtn', 'SelbaccGreen']">关注  
                           </div>
-                          <div v-if="item.handleStatus == 2" :class="['typeBtn', 'baccyellow']">风险
+                          <div v-if="item.handleStatus == 2" :class="['typeBtn', 'Selbaccyellow']">风险
                           </div>
-                          <div v-if="item.handleStatus == 3" :class="['typeBtn', 'baccOrgin']">高危
+                          <div v-if="item.handleStatus == 3" :class="['typeBtn', 'SelbaccOrgin']">高危
                           </div>
-                          <div v-if="item.handleStatus == 4" :class="['typeBtn', 'baccRed']">管控
+                          <div v-if="item.handleStatus == 4" :class="['typeBtn', 'SelbaccRed']">管控
                           </div>
                       </div>
                   </div>
-                  <div style="width: 10%;" v-if="!this.isMoreThanTwoDays(item.createTime)">
+                  <div style="width: 10%;" >
                     <el-button
                     type="primary"
                     link
@@ -273,7 +273,7 @@
       direction="rtl"
       :modal="true"
       @closed="beforeClose"
-      size="25%"
+      size="28%"
       @open="open"
       class="el-drawer-pr"
       title="添加人员记录"
@@ -288,15 +288,15 @@
       >
         <el-form-item prop="handleStatus" label="危机等级 : ">
             <div class="typeBtnBox">
-                <div @click="clickBtn('0')" :class="['typeBtn', 'normal',degreeType == 0 && 'selectDegreeBtn' ]">正常  
+                <div @click="clickBtn('0')" :class="['typeBtn1', 'normal',degreeType == 0 && 'selectDegreeBtn' ]">正常  
                 </div>
-                <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                <div @click="clickBtn('1')" :class="['typeBtn1', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
                 </div>
-                <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                <div @click="clickBtn('2')" :class="['typeBtn1', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
                 </div>
-                <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                <div @click="clickBtn('3')" :class="['typeBtn1', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
                 </div>
-                <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                <div @click="clickBtn('4')" :class="['typeBtn1', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
                 </div>
             </div>
             <div style="color: #999;">非正常的等级将自动上报至危机库进行预审入库</div>
@@ -849,8 +849,16 @@ export default {
     font-size: 14px;
     color: #606266;
 }
+.typeBtn1{
+    padding: 0 20px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 12px;
+    margin: 0 5px;
+    cursor: pointer;
+}
 .typeBtn{
-    padding: 0 10px;
+    padding: 6px 20px;
     border-radius: 5px;
     color: #fff;
     font-size: 12px;
@@ -858,28 +866,55 @@ export default {
     cursor: pointer;
 }
 .baccGreen{
-    background-color: rgb(25, 179, 11);
-    border: 2px solid rgb(25, 179, 11);
+    background-color: #B9FFD8;
+    border: 1px solid #13CE66;
+	  color: #13CE66;
+}
+.SelbaccGreen{
+    background-color: #13CE66;
+    border: 1px solid #13CE66;
+	  color: #fff;
 }
 .baccyellow{
-    background-color: rgb(212, 202, 9);
-    border: 2px solid rgb(212, 202, 9);
+    background-color: #FFEFC8;
+    border: 1px solid #FFC230;
+	  color: #FFC230;
+}
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
 }
 .baccOrgin{
-    background-color: rgb(234, 143, 7);
-    border: 2px solid rgb(234, 143, 7);
+    background-color: #FFCD9E;
+    border: 1px solid #EE913A;
+	  color: #EE913A;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
 }
 .baccRed{
-    background-color: rgb(156, 9, 9);
-    border: 2px solid rgb(156, 9, 9);
+    background-color: #FFBDBE;
+    border: 1px solid #FB4D4F;
+	  color: #FB4D4F;
+}
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
 }
 .normal{
-    background-color: rgb(14, 195, 223);
-    border: 2px solid rgb(14, 195, 223)
+    background-color: #CCE4FF;
+    border: 1px solid #3794FE;
+    color:#3794FE
+
 }
-.selectDegreeBtn{
-    border-color: rgb(45, 80, 183);
-    /* color: rgb(45, 80, 183); */
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
 }
 .tipsBox{
     margin-right: 10px;

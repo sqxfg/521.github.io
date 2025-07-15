@@ -1,6 +1,7 @@
 <template>
     <div class="app-container" v-loading="showLoading" style="position: relative;">
         <div class="noOpen" v-if="showList">
+            <img src="@/assets/icons/666667.png" alt="" style="width: 250px;height: 250px;">
             <div class="tipsBox">您暂未开启入库预审功能，你可以前往设置模块进行开启！</div>
             <div class="btngoBox">
                 <div class="btnItem" @click="goStart">
@@ -192,14 +193,14 @@ export default {
     align-items: center;
 }
 .tipsBox{
-    font-size: 40px;
+    font-size: 22px;
     color: #999;
 }
 .btngoBox{
     margin-top: 65px;
 }
 .btnItem{
-    padding: 15px 100px;
+    padding: 12px 100px;
     background-color: rgb(55, 148, 254);
     border-radius: 5px;
     color: #fff;

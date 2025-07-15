@@ -1,9 +1,10 @@
 <template>
     <div class="app-container" style="position: relative;">
         <div class="noOpen" v-if="showList">
+            <img src="@/assets/icons/666667.png" alt="" style="width: 250px;height: 250px;">
             <div class="tipsBox">您暂未开启入库预审功能，你可以前往设置模块进行开启！</div>
             <div class="btngoBox">
-                <div class="btnItem">
+                <div class="btnItem" @click="toSeting">
                     前往开启
                 </div>
             </div>
@@ -142,12 +143,12 @@
                             </div>
                             <div class="items">
                                 <div class="typeBtnBox">
-                                    <span style="color: #000;font-size: 16px;">报送危机等级：</span>
-                                    <div v-if="showDetail.gradeLevelName == '正常'" :class="['typeBtn', 'baccBlue']">正常</div>
-                                    <div v-if="showDetail.gradeLevelName == '关注'" :class="['typeBtn', 'baccGreen' ]">关注</div>
-                                    <div v-if="showDetail.gradeLevelName == '风险'" :class="['typeBtn', 'baccyellow']">风险</div>
-                                    <div v-if="showDetail.gradeLevelName == '高危'" :class="['typeBtn', 'baccOrgin']">高危</div>
-                                    <div v-if="showDetail.gradeLevelName == '管控'" :class="['typeBtn', 'baccRed']">管控</div>
+                                    <span style="color: #666;font-size: 16px;">报送危机等级：</span>
+                                    <div v-if="showDetail.gradeLevelName == '正常'" :class="['typeBtn', 'SelbaccGreen']">正常</div>
+                                    <div v-if="showDetail.gradeLevelName == '关注'" :class="['typeBtn', 'Selnormal' ]">关注</div>
+                                    <div v-if="showDetail.gradeLevelName == '风险'" :class="['typeBtn', 'Selbaccyellow']">风险</div>
+                                    <div v-if="showDetail.gradeLevelName == '高危'" :class="['typeBtn', 'SelbaccOrgin']">高危</div>
+                                    <div v-if="showDetail.gradeLevelName == '管控'" :class="['typeBtn', 'SelbaccRed']">管控</div>
                                 </div>
                             </div>
                              <div class="items">
@@ -165,11 +166,11 @@
                             <div class="items">
                                 <div class="typeBtnBox">
                                     <span style="color: #000;">危机等级：</span>
-                                    <div v-if="showDetail.gradeLevelName == '正常'" :class="['typeBtn', 'baccBlue']">正常</div>
-                                    <div v-if="showDetail.gradeLevelName == '关注'" :class="['typeBtn', 'baccGreen' ]">关注</div>
-                                    <div v-if="showDetail.gradeLevelName == '风险'" :class="['typeBtn', 'baccyellow']">风险</div>
-                                    <div v-if="showDetail.gradeLevelName == '高危'" :class="['typeBtn', 'baccOrgin']">高危</div>
-                                    <div v-if="showDetail.gradeLevelName == '管控'" :class="['typeBtn', 'baccRed']">管控</div>
+                                    <div v-if="showDetail.gradeLevelName == '正常'" :class="['typeBtn', 'SelbaccGreen']">正常</div>
+                                    <div v-if="showDetail.gradeLevelName == '关注'" :class="['typeBtn', 'Selnormal' ]">关注</div>
+                                    <div v-if="showDetail.gradeLevelName == '风险'" :class="['typeBtn', 'Selbaccyellow']">风险</div>
+                                    <div v-if="showDetail.gradeLevelName == '高危'" :class="['typeBtn', 'SelbaccOrgin']">高危</div>
+                                    <div v-if="showDetail.gradeLevelName == '管控'" :class="['typeBtn', 'SelbaccRed']">管控</div>
                                 </div>
                             </div>
                             <div class="items">
@@ -194,15 +195,15 @@
                         <div>
                             <div class="typeBtnBox">
                                 <span style="color: red;">*</span><span style="color: #000;">危机等级：</span>
-                                <div @click="clickBtn('0')" :class="['typeBtn1', 'baccBlue',degreeType == 0 && 'selectDegreeBtn' ]">正常  
+                                <div @click="clickBtn('0')" :class="['typeBtn1', 'baccBlue',degreeType == 0 && 'SelbaccGreen' ]">正常  
                                 </div>
-                                <div @click="clickBtn('1')" :class="['typeBtn1', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                                <div @click="clickBtn('1')" :class="['typeBtn1', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
                                 </div>
-                                <div @click="clickBtn('2')" :class="['typeBtn1', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                                <div @click="clickBtn('2')" :class="['typeBtn1', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
                                 </div>
-                                <div @click="clickBtn('3')" :class="['typeBtn1', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                                <div @click="clickBtn('3')" :class="['typeBtn1', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
                                 </div>
-                                <div @click="clickBtn('4')" :class="['typeBtn1', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                                <div @click="clickBtn('4')" :class="['typeBtn1', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
                                 </div>
                             </div>
                             <div style="font-size: 12px;color: #999;padding-left: 100px;">
@@ -264,6 +265,11 @@ export default {
         this.getTree()
     },
     methods:{
+        toSeting(){
+            this.$router.push({
+              path: "/intervene/crisisSetting",
+            });
+        },
         getTree(){
 			let data = {};
 			data.orgId = getStorage("orgId");
@@ -348,10 +354,11 @@ export default {
             }
             storeExamine(data).then(res =>{
                 this.$message.success('操作成功')
-                this.open = false
                 this.showDetail={}
                 this.tableCheckedVal = []
+                this.open = false
                 this.getList()
+                
             })
         },
         search(){
@@ -457,31 +464,56 @@ export default {
     margin: 0 10px;
     cursor: pointer;
 }
-.baccBlue{
-    background-color: rgb(14, 195, 223);
-    border: 2px solid rgb(14, 195, 223);
-
-}
 .baccGreen{
-    background-color: rgb(25, 179, 11);
-    border: 2px solid rgb(25, 179, 11);
-
+    background-color: #B9FFD8;
+    border: 1px solid #13CE66;
+	  color: #13CE66;
+}
+.SelbaccGreen{
+    background-color: #13CE66;
+    border: 1px solid #13CE66;
+	  color: #fff;
 }
 .baccyellow{
-    background-color: rgb(212, 202, 9);
-    border: 2px solid rgb(212, 202, 9);
+    background-color: #FFEFC8;
+    border: 1px solid #FFC230;
+	  color: #FFC230;
+}
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
 }
 .baccOrgin{
-    background-color: rgb(234, 143, 7);
-    border: 2px solid rgb(234, 143, 7);
+    background-color: #FFCD9E;
+    border: 1px solid #EE913A;
+	  color: #EE913A;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
 }
 .baccRed{
-    background-color: rgb(156, 9, 9);
-    border: 2px solid rgb(156, 9, 9);
+    background-color: #FFBDBE;
+    border: 1px solid #FB4D4F;
+	  color: #FB4D4F;
 }
-.selectDegreeBtn{
-    border-color: rgb(45, 80, 183);
-    /* color: rgb(45, 80, 183); */
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
+}
+.normal{
+    background-color: #CCE4FF;
+    border: 1px solid #3794FE;
+    color:#3794FE
+
+}
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
 }
 .yuayin{
     min-width: 20%;
@@ -492,6 +524,7 @@ export default {
 .items{
     margin-bottom: 20px;
     display: flex;
+    color: #666;
 }
 .noOpen{
     height: 100%;
@@ -501,7 +534,7 @@ export default {
     align-items: center;
 }
 .tipsBox{
-    font-size: 40px;
+    font-size: 22px;
     color: #999;
 }
 .btngoBox{
@@ -509,10 +542,11 @@ export default {
     margin-top: 65px;
 }
 .btnItem{
-    padding: 15px 100px;
+    padding: 12px 100px;
     background-color: rgb(55, 148, 254);
     border-radius: 5px;
     color: #fff;
+    cursor: pointer;
 }
 .contentBox{
     height: 92%;
@@ -523,5 +557,6 @@ export default {
     display: flex;
     justify-content: space-between;
     padding: 20px 20px 10px 0;
+    color: #666;
 }
 </style>

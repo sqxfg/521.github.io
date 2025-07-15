@@ -1,11 +1,7 @@
 <template>
     <div class="contentBox">
-        <div class="tabBox">
-            <div class="tabBoxLeft">
-                <div class="lineBox"></div>
-                <div class="titleBox">危机信息</div>
-            </div>
-        </div>
+        <UniversalTitle :Title="'危机信息'"></UniversalTitle>
+        <el-divider border-style="dashed" />
         <div class="infoBox">
             <div class="infoItem">危险等级：<span>{{detailData.gradeLevelName}}</span></div>
             <div class="infoItem">入库来源：<span>{{detailData.sourceName}}</span></div>
@@ -14,12 +10,8 @@
             <div class="infoItem">负责人：<span>{{detailData.responsibleName ? detailData.responsibleName :'--'}}</span></div>
             <div class="infoItem">操作账号：<span>{{detailData.createBy}}</span></div>
         </div>
-        <div class="tabBox">
-            <div class="tabBoxLeft">
-                <div class="lineBox"></div>
-                <div class="titleBox">人员信息</div>
-            </div>
-        </div>
+        <UniversalTitle :Title="'人员信息'"></UniversalTitle>
+        <el-divider border-style="dashed" />
         <div class="infoBox">
             <div class="infoItem">人员姓名：<span>{{detailData.name}}  </span></div>
             <div class="infoItem">人员账号：<span>{{detailData.nickName}}</span></div>
@@ -30,13 +22,17 @@
             <div class="infoItem">所属组织：<span>{{ detailData.strName }}</span></div>
         </div>
         <div class="tabBox iconBox">
-            <div class="tabBoxLeft">
-                <div class="lineBox"></div>
-                <div class="titleBox">家庭信息信息</div>
-            </div>
+            <UniversalTitle :Title="'家庭信息'"></UniversalTitle>
             <div class="iconItem" >
                 <div v-if="isEdit1" @click="startEdit(1)">
-                    <el-icon><EditPen /></el-icon>
+                    <el-icon
+                        class="iconM_R"
+                        style="margin-right: 5px"
+                        size="20"
+                        color="#3794FE"
+                    >
+                        <edit />
+                    </el-icon>
                 </div>
                 <div v-else>
                     <el-button type="info" @click.stop='cancelEdit(1)' link>
@@ -48,6 +44,7 @@
                 </div>
             </div>
         </div>
+        <div style="border-bottom: 1px dashed #dcdfe6;height: 1px;margin:10px"></div>
         <div class="infoBox">
             <div class="infoItem">家长姓名：
                 <span v-if="isEdit1">{{detailData.parentName ? detailData.parentName : '--'}}  </span>
@@ -134,13 +131,17 @@
             </div>
         </div>
         <div class="tabBox iconBox">
-            <div class="tabBoxLeft">
-                <div class="lineBox"></div>
-                <div class="titleBox">其他信息</div>
-            </div>
+            <UniversalTitle :Title="'其他信息'"></UniversalTitle>
             <div class="iconItem" >
                 <div v-if="isEdit2" @click="startEdit(2)">
-                    <el-icon><EditPen /></el-icon>
+                    <el-icon
+                        class="iconM_R"
+                        style="margin-right: 5px"
+                        size="20"
+                        color="#3794FE"
+                    >
+                        <edit />
+                    </el-icon>
                 </div>
                 <div v-else>
                     <el-button type="info" @click.stop='cancelEdit(2)' link>
@@ -152,6 +153,7 @@
                 </div>
             </div>
         </div>
+        <div style="border-bottom: 1px dashed #dcdfe6;height: 1px;margin:10px"></div>
         <div class="infoBox">
             <div class="infoItem">备注
                 <span v-if="isEdit2">{{ detailData.remark ? detailData.remark : '--' }}</span>
@@ -178,7 +180,7 @@
                     >{{ item }}</el-button
                     >
                 </div>
-                <span v-else>暂无</span>
+                <span v-if="!detailData.attachment && isEdit2">暂无</span>
                 <el-upload
                     v-if="!isEdit2"
                     :action="uploadUrl"
@@ -367,15 +369,13 @@ export default {
 }
 .infoBox{
     width: 100%;
-    display: flex;
     padding: 0 30px ;
-    color: #999;
-    font-size: 14px;
-    flex-wrap: wrap;
+    color: #666;
+    font-size: 15px;
 }
 .tabBox{
     padding: 10px;
-    background-color: rgb(234, 233, 233);
+    /* background-color: rgb(234, 233, 233); */
 }
 .lineBox{
     width: 4px;
@@ -387,6 +387,7 @@ export default {
 .tabBoxLeft{
     display: flex;
     align-items: center;
+    border-bottom: 1px dashed #dcdfe6;
 }
 .titleBox{
     color: #999;

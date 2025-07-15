@@ -30,9 +30,7 @@
             <div v-if="dataList2.length > 0" style="position: relative;">   
                 <div  v-for="(item,index) in showTopList" :key="index"  >
                     <div class="typeBox" v-if="isCreatedBy(item)">
-                        <div class="quan">
-                            <div class="dian"></div>
-                        </div>
+                        <div class="dian"></div>
                         <div class="typeTimeBox">
                             <span>{{item.createTime}}</span>
                         </div>
@@ -42,6 +40,12 @@
                             <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
                             <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
                             <div class="contentPadd" v-if="item.reviewStatus == 4">驳回原因：{{item.outboundExamineReason}}</div>
+                            <div class="typeBtn">
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                            </div>
                         </div>
                         <!-- 危机干预 -->
                         <div class="type1" v-if="item.addType == 3">
@@ -70,30 +74,42 @@
                                     后续处理方案：{{ item.subsequentProcess }}
                                 </div>
                             </div>
+                            <div class="typeBtn">
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                            </div>
                         </div>
                         <!-- 入库 -->
                         <div class="type1" v-if="item.addType == 0 && item.source != 7">
                             <div class="nameBox">{{ item.nickName }}</div>
-                            <div class="contentPadd">通过%
+                            <div class="contentPadd">通过
                                 {{item.sourceName}}
-                                %添加了记录数据；标记危机等级为%【
+                                添加了记录数据；标记危机等级为【
                                 {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                                】%</div>
+                                】</div>
                             <div class="contentPadd" v-if="item.attachment">附件：
                                 <!-- attachment -->
                             </div>
                             <div class="contentPadd">
                                 入库备注：{{ item.remark }}
                             </div>
+                            <div class="typeBtn">
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                            </div>
                         </div>
                         <!-- 危机事件 -->
                         <div class="type1" v-if="item.addType == 0 && item.source == 7">
                             <div class="nameBox">{{ item.nickName }}</div>
-                            <div class="contentPadd">通过%
+                            <div class="contentPadd">通过
                                 {{item.sourceName}}
-                                %添加了记录数据；标记危机等级为%【
+                                添加了记录数据；标记危机等级为【
                                 {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                                】%</div>
+                                】</div>
                             <div class="contentPadd" v-if="item.attachment">附件：</div>
                             <div class="contentPadd">
                                 事件概述：{{ item.remark }}
@@ -104,14 +120,20 @@
                             <div class="contentPadd">
                                 处理结果：
                             </div>
+                            <div class="typeBtn">
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                            </div>
                         </div>
                         <!-- 添加危机人 -->
                         <div class="type1" v-if="item.addType == 2">
                             <div class="nameBox">{{ item.nickName }}</div>
-                            <div class="contentPadd">通过%
-                                {{item.sourceName}}%添加了记录数据；标记危机等级为%【
+                            <div class="contentPadd">通过
+                                {{item.sourceName}}添加了记录数据；标记危机等级为【
                                 {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                                】%</div>
+                                】</div>
                             <div class="contentPadd" v-if="item.attachment">附件：</div>
                             <div class="contentPadd">
                                 危机经过：{{ item.crisisProcess ? item.crisisProcess : '--' }}
@@ -119,12 +141,12 @@
                             <div class="contentPadd">
                                 初步处理及后续计划：{{ item.subsequentProcess ? item.subsequentProcess : '--'}}
                             </div>
-                        </div>
-                        <div class="typeBtn">
-                            <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button>
-                            <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
-                            <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
-                            <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                            <div class="typeBtn">
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -146,9 +168,9 @@
                     <div v-if="indexList.indexOf(index1) != -1">
                         <div v-for="(item,index) in item1" :key="index">
                             <div  class="typeBox" v-if="isCreatedBy(item)">
-                                <div class="quan">
+                                <!-- <div class="quan"> -->
                                     <div class="dian"></div>
-                                </div>
+                                <!-- </div> -->
                                 <div class="typeTimeBox">
                                     <span>{{ item.createTime }}</span>
                                 </div>
@@ -158,6 +180,10 @@
                                     <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
                                     <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
                                     <div class="contentPadd" v-if="item.reviewStatus == 4">驳回原因：{{item.outboundExamineReason}}</div>
+                                    <div class="typeBtn">
+                                        <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                    </div>
                                 </div>
                                 <!-- 危机干预 -->
                                 <div class="type1" v-if="item.addType == 3">
@@ -183,30 +209,38 @@
                                             后续处理方案：{{ item.subsequentProcess }}
                                         </div>
                                     </div>
+                                    <div class="typeBtn">
+                                        <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                    </div>
                                 </div>
                                 <!-- 入库 -->
                                 <div class="type1" v-if="item.addType == 0 && item.source != 7">
                                     <div class="nameBox">张三（1256339854）</div>
-                                    <div class="contentPadd">通过%
+                                    <div class="contentPadd">通过
                                         {{item.sourceName}}
-                                        %添加了记录数据；标记危机等级为%【
+                                        添加了记录数据；标记危机等级为【
                                         {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                                        】%</div>
+                                        】</div>
                                     <div class="contentPadd" v-if="item.attachment">附件：
                                         <!-- attachment -->
                                     </div>
                                     <div class="contentPadd">
                                         入库备注：{{ item.remark }}
                                     </div>
+                                    <div class="typeBtn">
+                                        <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                    </div>
                                 </div>
                                 <!-- 危机事件 -->
                                 <div class="type1" v-if="item.addType == 0 && item.source == 7">
                                     <div class="nameBox">{{ item.nickName }}</div>
-                                    <div class="contentPadd">通过%
+                                    <div class="contentPadd">通过
                                         {{item.sourceName}}
-                                        %添加了记录数据；标记危机等级为%【
+                                        添加了记录数据；标记危机等级为【
                                         {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                                        】%</div>
+                                        】</div>
                                     <div class="contentPadd" v-if="item.attachment">附件：</div>
                                     <div class="contentPadd">
                                         事件概述：{{ item.remark }}
@@ -217,14 +251,18 @@
                                     <div class="contentPadd">
                                         处理结果：
                                     </div>
+                                    <div class="typeBtn">
+                                        <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                    </div>
                                 </div>
                                 <!-- 添加危机人 -->
                                 <div class="type1" v-if="item.addType == 2">
                                     <div class="nameBox">{{ item.nickName }}</div>
-                                    <div class="contentPadd">通过%
-                                        {{item.sourceName}}%添加了记录数据；标记危机等级为%【
+                                    <div class="contentPadd">通过
+                                        {{item.sourceName}}添加了记录数据；标记危机等级为【
                                         {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                                        】%</div>
+                                        】</div>
                                     <div class="contentPadd" v-if="item.attachment">附件：</div>
                                     <div class="contentPadd">
                                         危机经过：
@@ -232,12 +270,10 @@
                                     <div class="contentPadd">
                                         初步处理及后续计划：
                                     </div>
-                                </div>
-                                <div class="typeBtn">
-                                    <!-- <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button> -->
-                                    <!-- <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" link >设为公开</el-button> -->
-                                    <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
-                                    <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                    <div class="typeBtn">
+                                        <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -604,6 +640,9 @@ export default {
     margin: 3px;
     background-color: #ccc;
     border-radius: 50%;
+    position: absolute;
+    top: -3px;
+    left: 163px;
 }
 .btnPosition{
     position:absolute;
@@ -629,14 +668,14 @@ export default {
     display: flex;
     padding: 5px 20px;
     width: 70%;
-    border-left: 2px dotted #ccc;
+    border-left: 1px solid #ccc;
     flex-wrap: wrap;
     font-size: 14px;
 }
 .type1{
-    padding: 5px 20px;
+    padding: 0 20px 10px;
     width: 70%;
-    border-left: 2px dotted #ccc;
+    border-left: 1px solid #ccc;
     font-size: 14px;
 }
 .type1-1{
@@ -644,25 +683,26 @@ export default {
     flex-wrap: wrap;
 }
 .typeTimeBox{
-    width: 7%;
-    padding: 0 20px 5px 20px;
+    width: 10%;
+    padding: 0 10px 5px;
     font-size: 14px;
 }
 .typeBtn{
-    padding-left: 30px;
+    padding-top: 7px;
     width: 23%;
     display: flex;
     align-items: center;
-    font-size: 15px;
+    font-size: 14px;
 }
 .contentPadd{
     padding-right: 30px;
     padding-top: 8px;
+    color:#666
 }
 .nameBox{
-    color:#000;
-    padding-bottom: 10px;
-    font-size: 16px;
+    color:#333;
+    /* padding-bottom: 10px; */
+    font-size: 14px;
 }
 .imgBox{
     position: absolute;

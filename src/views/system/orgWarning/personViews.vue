@@ -228,14 +228,14 @@
                 <div style="margin: 15px 0;" v-if="form.interveneType == 1">
                     <div class="typeBtnBox">
                         危险等级：
-                        <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
-                        </div>
-                        <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
-                        </div>
-                        <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
-                        </div>
-                        <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
-                        </div>
+						<div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
+						</div>
+						<div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
+						</div>
+						<div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
+						</div>
+						<div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
+						</div>
                     </div>
                 </div>
                 <el-form
@@ -830,10 +830,12 @@
 
 <style scoped>
 	.recorditem{
-		padding-bottom: 20px;
+		padding-bottom: 15px;
 	}
 	.recordBox{
 		padding: 20px 30px;
+		color: #666;
+		font-size: 14px;
 	}
 	.spanRowView {
 		width: 100%;
@@ -878,24 +880,54 @@
 	cursor: pointer;
 }
 .baccGreen{
-    background-color: rgb(25, 179, 11);
-    border: 2px solid rgb(25, 179, 11);
-
+    background-color: #B9FFD8;
+    border: 1px solid #13CE66;
+	  color: #13CE66;
+}
+.SelbaccGreen{
+    background-color: #13CE66;
+    border: 1px solid #13CE66;
+	  color: #fff;
 }
 .baccyellow{
-    background-color: rgb(212, 202, 9);
-    border: 2px solid rgb(212, 202, 9);
+    background-color: #FFEFC8;
+    border: 1px solid #FFC230;
+	  color: #FFC230;
+}
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
 }
 .baccOrgin{
-    background-color: rgb(234, 143, 7);
-    border: 2px solid rgb(234, 143, 7);
+    background-color: #FFCD9E;
+    border: 1px solid #EE913A;
+	  color: #EE913A;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
 }
 .baccRed{
-    background-color: rgb(156, 9, 9);
-    border: 2px solid rgb(156, 9, 9);
+    background-color: #FFBDBE;
+    border: 1px solid #FB4D4F;
+	  color: #FB4D4F;
 }
-.selectDegreeBtn{
-    border-color: rgb(45, 80, 183);
-    /* color: rgb(45, 80, 183); */
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
+}
+.normal{
+    background-color: #CCE4FF;
+    border: 1px solid #3794FE;
+    color:#3794FE
+
+}
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
 }
 </style>

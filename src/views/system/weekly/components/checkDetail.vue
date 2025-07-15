@@ -23,15 +23,15 @@
 					</el-form-item>
 					<el-form-item prop="crisisGrade" label="危机等级 : ">
 						<div class="typeBtnBox">
-							<div v-if="detailRow.crisisGrade == 0" :class="['typeBtn', 'normal' ]">正常  
+							<div v-if="detailRow.crisisGrade == 0" :class="['typeBtn', 'SelbaccGreen' ]">正常  
 							</div>
-							<div v-if="detailRow.crisisGrade == 1"  :class="['typeBtn', 'baccGreen' ]">关注  
+							<div v-if="detailRow.crisisGrade == 1"  :class="['typeBtn', 'Selnormal' ]">关注  
 							</div>
-							<div v-if="detailRow.crisisGrade == 2"  :class="['typeBtn', 'baccyellow' ]">风险
+							<div v-if="detailRow.crisisGrade == 2"  :class="['typeBtn', 'Selbaccyellow' ]">风险
 							</div>
-							<div v-if="detailRow.crisisGrade == 3"  :class="['typeBtn', 'baccOrgin' ]">高危
+							<div v-if="detailRow.crisisGrade == 3"  :class="['typeBtn', 'SelbaccOrgin' ]">高危
 							</div>
-							<div v-if="detailRow.crisisGrade == 4"  :class="['typeBtn', 'baccRed' ]">管控
+							<div v-if="detailRow.crisisGrade == 4"  :class="['typeBtn', 'SelbaccRed' ]">管控
 							</div>
 						</div>
 					</el-form-item>
@@ -92,15 +92,15 @@
 					</el-form-item>
 					<el-form-item prop="crisisGrade" label="危机等级 : ">
 						<div class="typeBtnBox">
-							<div v-if="detailRow.crisisGrade == 0" :class="['typeBtn', 'normal' ]">正常  
+							<div v-if="detailRow.crisisGrade == 0" :class="['typeBtn', 'SelbaccGreen' ]">正常  
 							</div>
-							<div v-if="detailRow.crisisGrade == 1"  :class="['typeBtn', 'baccGreen' ]">关注  
+							<div v-if="detailRow.crisisGrade == 1"  :class="['typeBtn', 'Selnormal' ]">关注  
 							</div>
-							<div v-if="detailRow.crisisGrade == 2"  :class="['typeBtn', 'baccyellow' ]">风险
+							<div v-if="detailRow.crisisGrade == 2"  :class="['typeBtn', 'Selbaccyellow' ]">风险
 							</div>
-							<div v-if="detailRow.crisisGrade == 3"  :class="['typeBtn', 'baccOrgin' ]">高危
+							<div v-if="detailRow.crisisGrade == 3"  :class="['typeBtn', 'SelbaccOrgin' ]">高危
 							</div>
-							<div v-if="detailRow.crisisGrade == 4"  :class="['typeBtn', 'baccRed' ]">管控
+							<div v-if="detailRow.crisisGrade == 4"  :class="['typeBtn', 'SelbaccRed' ]">管控
 							</div>
 						</div>
 					</el-form-item>
@@ -200,25 +200,29 @@
 		margin: 0 10px;
 		cursor: pointer;
 	}
-	.baccGreen{
-		background-color: rgb(25, 179, 11);
-		border: 2px solid rgb(25, 179, 11);
-
-	}
-	.baccyellow{
-		background-color: rgb(212, 202, 9);
-		border: 2px solid rgb(212, 202, 9);
-	}
-	.baccOrgin{
-		background-color: rgb(234, 143, 7);
-		border: 2px solid rgb(234, 143, 7);
-	}
-	.baccRed{
-		background-color: rgb(156, 9, 9);
-		border: 2px solid rgb(156, 9, 9);
-	}
-	.normal{
-		background-color: rgb(14, 195, 223);
-		border: 2px solid rgb(14, 195, 223)
-	}
+.SelbaccGreen{
+    background-color: #13CE66;
+    border: 1px solid #13CE66;
+	  color: #fff;
+}
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
+}
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
+}
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
+}
 </style>

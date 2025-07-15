@@ -14,15 +14,15 @@
                 <el-descriptions-item label="危机人员:">{{  }}</el-descriptions-item>
                 <el-descriptions-item label="危机等级:">
                     <div class="typeBtnBox">
-                        <div :class="['typeBtn', 'normal']">正常  
+                        <div :class="['typeBtn', 'SelbaccGreen']">正常  
                         </div>
-                        <div :class="['typeBtn', 'baccGreen']">关注  
+                        <div :class="['typeBtn', 'Selnormal']">关注  
                         </div>
-                        <div :class="['typeBtn', 'baccyellow']">风险
+                        <div :class="['typeBtn', 'Selbaccyellow']">风险
                         </div>
-                        <div :class="['typeBtn', 'baccOrgin']">高危
+                        <div :class="['typeBtn', 'SelbaccOrgin']">高危
                         </div>
-                        <div :class="['typeBtn', 'baccRed']">管控
+                        <div :class="['typeBtn', 'SelbaccRed']">管控
                         </div>
                     </div>
                 </el-descriptions-item>
@@ -64,25 +64,29 @@ export default {
     margin: 0 10px;
     cursor: pointer;
 }
-.baccGreen{
-    background-color: rgb(25, 179, 11);
-    border: 2px solid rgb(25, 179, 11);
-
+.SelbaccGreen{
+    background-color: #13CE66;
+    border: 1px solid #13CE66;
+	  color: #fff;
 }
-.baccyellow{
-    background-color: rgb(212, 202, 9);
-    border: 2px solid rgb(212, 202, 9);
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
 }
-.baccOrgin{
-    background-color: rgb(234, 143, 7);
-    border: 2px solid rgb(234, 143, 7);
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
 }
-.baccRed{
-    background-color: rgb(156, 9, 9);
-    border: 2px solid rgb(156, 9, 9);
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
 }
-.normal{
-    background-color: rgb(14, 195, 223);
-    border: 2px solid rgb(14, 195, 223)
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
 }
 </style>

@@ -27,7 +27,7 @@
 				<el-button icon="refresh" @click="reset">重置</el-button>
 			</el-form-item>
 		</el-form>
-		<el-row :gutter="10" class="mb8" style="margin-top: 25px">
+		<el-row :gutter="10" class="mb8" style="">
 				<el-col :span="1.5">
 					<el-button class="" type="warning" plain @click="exportWarningName()">导出预警名单</el-button>
 				</el-col>
@@ -148,8 +148,8 @@
             <div class="el-drawer-line"></div>
             <div class="contentBox">
                 <div class="textCCC numBox" v-if="isPl">你已选择<span class="textRed">{{this.selecteds.length}}个人</span>，请继续完善一下信息</div>
-                <div class="textCCC" style="padding-bottom: 10px;">请选择你要处理的方式</div>
-                <div style="margin-bottom:10px ;">
+                <div style="margin-bottom:10px ;display:flex;align-items: center;padding-top: 10px;">
+                	<div class="" style="color: #606266;padding-right: 10px;font-size: 16px;">请选择你要处理的方式</div>
                     <el-radio-group v-model="form.interveneType" class="ml-4">
                         <el-radio-button label="2">解除预警</el-radio-button>
                         <el-radio-button label="1">转入危机库</el-radio-button>
@@ -158,13 +158,13 @@
                 <div style="margin: 15px 0;" v-if="form.interveneType == 1">
                     <div class="typeBtnBox">
                         危险等级：
-                        <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                        <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'SelbaccGreen' ]">关注  
                         </div>
-                        <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                        <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
                         </div>
-                        <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                        <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
                         </div>
-                        <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                        <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
                         </div>
                     </div>
                 </div>
@@ -174,13 +174,24 @@
                 label-position="top"
                 :rules="addformRules"
                 >
-                    <el-form-item label="解除原因：" prop="interveneContent" required label-position="top">
+                     <el-form-item v-if="form.interveneType == 2" label="解除原因：" prop="interveneContent" required label-position="top">
                         <el-input
                             v-model="form.interveneContent"
                             type="textarea"
                             :rows="10"
                             maxlength="2000"
                             placeholder="请输入解除原因"
+                            input-style="width:400px;"
+                            class="el-drawer-input-width"
+                        />
+                    </el-form-item>
+					<el-form-item v-else label="入库原因：" prop="interveneContent" required label-position="top">
+                        <el-input
+                            v-model="form.interveneContent"
+                            type="textarea"
+                            :rows="10"
+                            maxlength="2000"
+                            placeholder="请输入入库原因"
                             input-style="width:400px;"
                             class="el-drawer-input-width"
                         />
@@ -260,7 +271,7 @@
 					interveneContent: [
 						{
 							required: true,
-							message: "解除内容不能为空",
+							message: "内容不能为空",
 							trigger: "blur",
 						},
 					],
@@ -367,15 +378,15 @@
 			},
 			selectText(type) {
 				if(type == '1'){
-					this.form.content = '根据人员测评时长判定人员作答不合理，建议重新测评'
+					this.form.interveneContent = '根据人员测评时长判定人员作答不合理，建议重新测评'
 				} else if(type == '2'){
-					this.form.content = '测评人的测评数据存在前后矛盾问题，建议重新测评'
+					this.form.interveneContent = '测评人的测评数据存在前后矛盾问题，建议重新测评'
 				} else if(type == '3'){
-					this.form.content = '测评人员数据存在严重的虚假/不认真测评，数据无效'
+					this.form.interveneContent = '测评人员数据存在严重的虚假/不认真测评，数据无效'
 				} else if(type == '4'){
-					this.form.content = '经线下沟通，该学生各项心理状态正常，解除预警'
+					this.form.interveneContent = '经线下沟通，该学生各项心理状态正常，解除预警'
 				} else if(type == '5'){
-					this.form.content = '其他问题解除'
+					this.form.interveneContent = '其他问题解除'
 				}
 			},
 			// 表格序号
@@ -462,7 +473,7 @@
 </script>
 <style scoped>
 .textRed{
-    color: red;
+    color: #409EFF;
 }
 .textCCC{
     color: #999;
@@ -477,6 +488,7 @@
 .selectTeItem{
     margin: 10px 0;
     cursor: pointer;
+	color: #409EFF;
 }
 .contentBox{
     height: 92%;
@@ -488,33 +500,59 @@
     color: #606266;
 }
 .typeBtn{
-    padding: 5px 12px;
+    padding: 6px 21px;
     border-radius: 5px;
     color: #fff;
-    font-size: 12px;
-    margin: 0 10px;
+    font-size: 14px;
+    margin: 0 6px;
 	cursor: pointer;
 }
 .baccGreen{
-    background-color: rgb(25, 179, 11);
-    border: 2px solid rgb(25, 179, 11);
-
+    background-color: #B9FFD8;
+    border: 1px solid #13CE66;
+	color: #13CE66;
+}
+.SelbaccGreen{
+    background-color: #13CE66;
+    border: 1px solid #13CE66;
+	color: #fff;
 }
 .baccyellow{
-    background-color: rgb(212, 202, 9);
-    border: 2px solid rgb(212, 202, 9);
+    background-color: #FFEFC8;
+    border: 1px solid #FFC230;
+	color: #FFC230;
+}
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	color: #FFF;
 }
 .baccOrgin{
-    background-color: rgb(234, 143, 7);
-    border: 2px solid rgb(234, 143, 7);
+    background-color: #FFCD9E;
+    border: 1px solid #EE913A;
+	color: #EE913A;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	color: #FFF;
 }
 .baccRed{
-    background-color: rgb(156, 9, 9);
-    border: 2px solid rgb(156, 9, 9);
+    background-color: #FFBDBE;
+    border: 1px solid #FB4D4F;
+	color: #FB4D4F;
 }
-.selectDegreeBtn{
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	color: #FFF;
+}
+/* .selectDegreeBtn{
     border-color: rgb(45, 80, 183);
-    /* color: rgb(45, 80, 183); */
-}
+    color: rgb(45, 80, 183);
+} */
+ ::v-deep .el-radio-button__inner{
+	padding: 8px 28px !important;
+ }
 </style>
 
