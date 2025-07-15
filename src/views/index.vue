@@ -500,6 +500,7 @@ const educationalList8 = ref([
 export default {
   data() {
     return {
+      userLists:{},
       turn:false,
       options: city,
       title: "通话配置绑定指引",
@@ -668,22 +669,11 @@ export default {
     useUserStore()
       .getInfo()
       .then((res) => {
+        this.userLists=res.user
         let roleIds=['118','102','5e3b8094ce7b46239891828f34049a72','b4576ce601564116bf91d67a0c6fe775']
-        let roleId = res.user.roleId;
-        if(roleIds.includes(roleId)&&getStorage("orgNature")=='0'){
-          let stageValList=[0,1,2,6,7,8]   //小学 初中 高中 小学+初中，初中+高中  小学+初中+高中
-          let stage=  Number(res.user.org.stage) //教育阶段
+        let roleId = this.userLists.roleId;
 
-          const today = new Date();
-          const month = today.getMonth() + 1; // 获取当前月份，+1 是因为 getMonth() 返回的月份是从 0 开始的
-      if (month >= 8 && month <= 12) {
-            if(stageValList.includes(stage)&&today.getFullYear()!=res.user.org.upgradeFlag){
-            console.log(today.getFullYear(),res.user.org.upgradeFlag)
-            this.open3=true
-        }
-          }
-
-      }
+this.setOpenThree()
         //引导
         let guideFlag = res.user.org.guideFlag;
         //信息完善
@@ -998,7 +988,7 @@ export default {
     closefun() {
       this.open1 = false;
   setTimeout(() => {
-    this.open3=true
+    this.setOpenThree()
   }, 100);
     },
     exportsReport() {
@@ -1017,7 +1007,7 @@ export default {
 
               this.open1 = false;
       setTimeout(() => {
-        this.open3=true
+        this.setOpenThree()
       }, 100);
             } else {
               this.$message.error(res.msg);
@@ -1087,6 +1077,24 @@ export default {
       });
       this.formVal.areaRegion = areaRegion.join("-");
       this.formVal.tenantName = getStorage("tenantName");
+    },
+    setOpenThree(){
+      let roleIds=['118','102','5e3b8094ce7b46239891828f34049a72','b4576ce601564116bf91d67a0c6fe775']
+        let roleId = this.userLists.roleId;
+        if(roleIds.includes(roleId)&&getStorage("orgNature")=='0'){
+          let stageValList=[0,1,2,6,7,8]   //小学 初中 高中 小学+初中，初中+高中  小学+初中+高中
+          let stage=  Number(this.userLists.org.stage) //教育阶段
+
+          const today = new Date();
+          const month = today.getMonth() + 1; // 获取当前月份，+1 是因为 getMonth() 返回的月份是从 0 开始的
+      if (month >= 8 && month <= 12) {
+            if(stageValList.includes(stage)&&today.getFullYear()!=this.userLists.org.upgradeFlag){
+            console.log(today.getFullYear())
+            this.open3=true
+        }
+          }
+
+      }
     },
     changeStage(e) {
 
