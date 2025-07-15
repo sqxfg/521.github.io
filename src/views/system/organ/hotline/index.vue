@@ -132,11 +132,12 @@ export default {
         return callback(new Error("手机号不能为空"));
       } else {
         let reg = /^(400|400\d{3}|400\d{3}\d{4})$/;
-        let regs = /^1[3|4|5|6|7|8|9][0-9]\d{8}$/;
+        // let regs = /^1[3|4|5|6|7|8|9][0-9]\d{8}$/;
+        let regs = /^(1[3-9]\d{9}|0\d{2,3}-?[1-9]\d{6,7})$/;
         if (reg.test(value) || regs.test(value)) {
           callback();
         } else {
-          callback(new Error("请输入正确的手机号或者400热线"));
+          callback(new Error("请输入正确的手机号或者400热线或者固定电话号码"));
         }
       }
     };
@@ -152,7 +153,7 @@ export default {
           { required: true, message: "热线电话不能为空", trigger: "blur" },
           {
             validator: chekcPhone,
-            message: "请输入正确的手机号",
+            message: "请输入正确的联系方式",
             trigger: "blur",
           },
         ],

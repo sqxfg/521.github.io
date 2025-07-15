@@ -327,7 +327,6 @@ export default {
                             return
                         }
                     }
-                    return
                     addCrisisPerson(this.form).then(res => {
                         this.$message.success('操作成功')
                         this.$router.go(-1)

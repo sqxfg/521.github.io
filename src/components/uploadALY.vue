@@ -14,8 +14,12 @@
             <span style="margin-left: 15px">
               {{ videoName ? videoName : FileName }}</span
             >
+            <div class="progressBox">
+              <el-progress v-if="showProgress" :percentage="uploadPercent"/>
+            </div>
           </template>
         </el-upload>
+
       </div>
       <div v-else>
         <!-- 本地上传 -->
@@ -61,6 +65,7 @@ const uploadImageName = ref();
 const videoFile = ref();
 const videoName = ref();
 const loading = ref(false);
+const showProgress = ref(false)
 const props = defineProps({
   btntitle: String,
   filename: String,
@@ -256,6 +261,8 @@ const handlePictureCardPreview = () => {};
 const handleRemove = () => {};
 //上传video 之前 获取video 信息
 const handleUploadVideoBefore = (file) => {
+  console.log(file,'上传前');
+  showProgress.value = false
   let fileType = [];
   if (typeVal.value == "1") {
     fileType = audioType.value;
@@ -266,7 +273,21 @@ const handleUploadVideoBefore = (file) => {
   const fileName = file.name.split(".");
   const fileExt = fileName[fileName.length - 1];
   const isTypeOk = fileType.indexOf(fileExt) >= 0;
-
+  const fileSize = file.size/(1024*1024)
+  if (!ImageUrl.value && !positiveGrowth.value) {
+    proxy.$modal.msgError("请先选择封面图片");
+    return false;
+  }
+  if (!Title.value && !positiveGrowth.value) {
+    proxy.$modal.msgError("请先填写标题");
+    return false;
+  }
+  if(fileSize > 300){
+    proxy.$modal.msgError(
+      `文件过大不能上传!`
+    );
+    return false;
+  }
   if (!isTypeOk) {
     proxy.$modal.msgError(
       `文件格式不正确, 请上传${fileType.join("/")}格式文件!`
@@ -279,7 +300,6 @@ const handleUploadVideoBefore = (file) => {
   videoName.value = file.name;
   emits("update:btntitle", "修改文件");
   emits("update:filename", file.name);
-  console.log(btntitle.value);
   handleVideoUpload();
   return false;
 };
@@ -287,21 +307,14 @@ const videoFileId = ref();
 const uploadPercent = ref();
 //	开始上传视频
 const handleVideoUpload = (option) => {
-  console.log(option, "00000");
+  console.log(option, "开始上传视频");
+  showProgress.value = true
   /* 1.获取上传实例 */
   const uploader = initUploader();
   console.log(uploader, "12");
   /* 2.添加上传文件 */
   uploader.addFile(videoFile.value);
   /* 3.获取上传凭证 */
-  if (!ImageUrl.value && !positiveGrowth.value) {
-    proxy.$modal.msgError("请先选择封面图片");
-    return false;
-  }
-  if (!Title.value && !positiveGrowth.value) {
-    proxy.$modal.msgError("请先填写标题");
-    return false;
-  }
   uploader.options.onUploadstarted = async (uploadInfo) => {
     const sendData = {
       name: videoFile.value.name,
@@ -330,6 +343,7 @@ const handleVideoUpload = (option) => {
     loadedPercent
   ) => {
     uploadPercent.value = loadedPercent * 100;
+    console.log(uploadPercent.value);
   };
 };
 defineExpose({ handleVideoUpload });
@@ -360,5 +374,8 @@ defineExpose({ handleVideoUpload });
   width: 178px;
   height: 178px;
   text-align: center;
+}
+.progressBox{
+
 }
 </style>
