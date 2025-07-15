@@ -25,6 +25,12 @@
                               &nbsp; &nbsp;  &nbsp;  ②原单位账号已毕业状态;<br/>
                             &nbsp;   &nbsp;  &nbsp;  ③原单位账号与新添加账号、姓名、性别均一致。<br/>
                         </div>
+                        <div>
+                          5、若导入文件包含账号信息，系统会根据导入文件内的账号，自动更新系统内相同账号的人员信息。
+                        </div>
+
+
+
           </div>
         </div>
         <div v-if="active == 2" class="stepView">
