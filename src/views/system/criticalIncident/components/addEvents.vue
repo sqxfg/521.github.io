@@ -71,7 +71,7 @@
                                 type="input"
                                 />
                             </el-form-item>
-                             <el-form-item label-width="150px" prop="parentType" label="与学生关系: ">
+                             <el-form-item label-width="150px" prop="parentType" label="与危机人关系: ">
                                 <el-input
                                 v-model="queryParams.parentType"
                                 class="el-drawer-input-width"

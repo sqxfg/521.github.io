@@ -28,6 +28,7 @@
 					<el-option label="未处理" value="0" />
 					<el-option label="已入库" value="1" />
 					<el-option label="已解除" value="2" />
+					<el-option label="入库中" value="3" />
 				</el-select>
 			</el-form-item>
 			<el-form-item>
@@ -100,10 +101,11 @@
 					<el-table-column prop="scaleName" label="预警量表" show-overflow-tooltip />
 					<el-table-column prop="visName" label="处理状态" show-overflow-tooltip >
                         <template #default="scope">
-							<!-- 0未处理，1已入库，2已解除） -->
+							<!-- 0未处理，1已入库，2已解除，3入库中） -->
 							<div v-if=" scope.row.orgTaskTester[0].interveneStatus == 0">未处理</div>
 							<div v-else-if=" scope.row.orgTaskTester[0].interveneStatus == 1">已入库</div>
 							<div v-else-if=" scope.row.orgTaskTester[0].interveneStatus == 2">已解除</div>
+							<div v-else-if=" scope.row.orgTaskTester[0].interveneStatus == 3">入库中</div>
 						</template>
 					</el-table-column>
 					<el-table-column prop="createTime" label="预警时间" show-overflow-tooltip />

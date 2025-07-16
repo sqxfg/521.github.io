@@ -34,9 +34,9 @@
         </div>
         <div class="everyEchars h31">
           <div class="titbg">
-            <div class="echarsTit">近一年预警人员统计分析</div>
+            <div class="echarsTit">危机人员统计分析</div>
           </div>
-          <warningPersonnel :list="data.warningList"></warningPersonnel>
+          <warningPersonnel :list="data"></warningPersonnel>
         </div>
       </div>
       <div class="main">
@@ -234,6 +234,7 @@ import organizations from "./components/organization.vue";
 import bigScreenMap from "./components/map.vue";
 import equipmentStatus from "./components/equipmentStatus.vue";
 import { getStorage } from "@/utils/auth";
+import {getSelectSexByOrgId,getPersonnelByOrgId} from '@/api/crisis'
 import { now } from "@vueuse/core";
 const data = reactive({
   scrollTop: 0,
@@ -323,8 +324,9 @@ const data = reactive({
   warningList: {},
   assessActList: {},
   detachmentList: [],
+  crisisSexList:[],
+  crisisPersonList:[]
 });
-
 const setData = (index, code) => {
   data.fwzItem = index;
   if (code == "-1") {
@@ -343,13 +345,14 @@ const timers = ref("");
 onMounted(() => {
   timers.value = Date.now();
   console.log(timers.value);
-
   setTimeout(() => {
     console.log(timers.value);
   }, 5000);
   data.screenName = getStorage("orgName") + "心理健康大数据中心";
   let length = data.screenName.length;
   setTitlelength(length);
+  getSexList()
+  getPersonnelList()
   getEvery();
 });
 const timer = ref(false);
@@ -372,8 +375,7 @@ const handleScroll = (event) => {
   console.log(event.target.scrollTop, event.target.scrollLeft, "滚动条移动了");
 };
 const getEvery = () => {
-  selectLargeScreen()
-    .then((res) => {
+  selectLargeScreen().then((res) => {
       if (res.data) {
         let largeList = JSON.parse(res.data.jsonData);
         console.log(largeList);
@@ -438,13 +440,28 @@ const getEvery = () => {
         data.assessActList = largeList.largeScreenAppointment;
         data.factorList = largeList.largeScreenFactorList;
         data.tissueList = largeList.largeScreenTissueList;
+        // getSelectSexByOrgId().then(res => {
+        //   data.warningList = {...data.warningList,crisisSexList: res.data}
+        // })
+        // getPersonnelByOrgId().then(res => {
+        //   data.warningList = {...data.warningList,crisisPersonList: res.data}
+        // })
       }
-    })
-    .catch((err) => {
+    }).catch((err) => {
       console.log(err);
     });
-};
 
+};
+const getSexList = () => {
+  getSelectSexByOrgId().then(res => {
+    data.crisisSexList =  res.data
+  })
+}
+const getPersonnelList = () => {
+  getPersonnelByOrgId().then(res => {
+    data.crisisPersonList = res.data
+  })
+}
 const setEquipment = (code) => {
   selectLargeScreenEquipment(code).then((res) => {
     data.statisList[0].num = res.data.equipmentNum + "台";

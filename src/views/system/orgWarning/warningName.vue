@@ -18,6 +18,7 @@
 						<el-option label="未处理" value="0" />
 						<el-option label="已入库" value="1" />
 						<el-option label="已解除" value="2" />
+						<el-option label="入库中" value="3" />
 					</el-select>
 				</el-form-item>
 				<el-form-item prop="strId">
@@ -85,10 +86,11 @@
 					</el-table-column>
 					<el-table-column prop="interveneStatus" label="干预状态" show-overflow-tooltip>
 						<template #default="scope">
-							<!-- 0未处理，1已入库，2已解除） -->
+							<!-- 0未处理，1已入库，2已解除，2入库中） -->
 							<div v-if="scope.row.interveneStatus == 0">未处理</div>
 							<div v-else-if="scope.row.interveneStatus == 1">已入库</div>
 							<div v-else-if="scope.row.interveneStatus == 2">已解除</div>
+							<div v-else-if="scope.row.interveneStatus == 3">入库中</div>
 						</template>
 					</el-table-column>
 					<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
@@ -322,7 +324,7 @@
 	import referral from "./components/referral";
 	import { addRecord,getRecordList } from "@/api/system/orgWarning";
 	import {getStructure} from '@/api/system/structure'
-
+	import {getPersonReportState} from '@/api/system/orgTesttask'
 	export default {
 		data() {
 			return {
@@ -431,8 +433,16 @@
 					importType: 0,
 					showEnd: this.showReportIcon
 				}
-				this.showDialog = true
-				
+				getPersonReportState(data).then(res => {
+					if(res.reportStatus == '1'){
+						this.showDialog = true
+					} else if(res.reportStatus == '0'){
+						this.$alert('当前没有可导出的数据', '提示', {
+							confirmButtonText: '确定',
+							callback: action => {}
+						});
+					} 
+				})				
 			},
 			search(){
                 this.getList()
@@ -556,6 +566,8 @@
 				this.tableCheckedVal = rows
 				if(this.tableCheckedVal.length > 0){
 					this.isExport = false
+				} else {
+					this.isExport = true
 				}
 				if(this.selecteds.length == 0){
 					return this.isJoincrisis = false
@@ -572,8 +584,10 @@
 			getSelectAllVal(val) {
 				this.selecteds = val
 				this.tableCheckedVal = val
-				if(this.tableCheckedVal.length > 0){
+				if(this.tableCheckedVal.length == 0){
 					this.isExport = false
+				} else {
+					this.isExport = true
 				}
 				if(this.selecteds.length == 0){
 					return this.isJoincrisis = false

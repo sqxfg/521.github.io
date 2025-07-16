@@ -45,14 +45,14 @@
                     <el-date-picker v-model="createTime" type="dates" format="YYYY/MM/DD" value-format="YYYY-MM-DD" placeholder="请选择提交时间" align="right">
                     </el-date-picker>
                 </el-form-item>
-                <!-- <el-form-item prop="grade">
-                    <el-select placeholder="请选择预审状态" v-model="queryParams.grade">
-                        <el-option label="未预审" value="0" />
-                        <el-option label="全部" value="1" />
-                        <el-option label="未入库" value="2" />
-                        <el-option label="已入库" value="3" />
+                <el-form-item prop="reviewStatus">
+                    <el-select placeholder="请选择预审状态" v-model="queryParams.reviewStatus">
+                        <el-option label="全部" value="" />
+                        <el-option label="预审中" value="1" />
+                        <el-option label="预审拒绝" value="4" />
+                        <el-option label="预审通过" value="5" />
                     </el-select>
-                </el-form-item> -->
+                </el-form-item>
                 <el-form-item>
                     <el-button type="primary" icon="Search" @click="search">搜索</el-button>
                     <el-button icon="refresh" @click="reset">重置</el-button>
@@ -239,7 +239,8 @@ export default {
 				pageSize: 10,
                 grade:'',
                 labelId:'',
-                ssearchValue:''
+                ssearchValue:'',
+                reviewStatus:''
             },
             tableCheckedVal:[],
             postTableChecked:[],

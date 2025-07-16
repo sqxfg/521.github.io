@@ -29,7 +29,7 @@
             <div class="infoItem">家长姓名：
                 <span>{{detailData.parentName ? detailData.parentName : '--'}}  </span>
             </div>
-            <div class="infoItem">与学生关系：
+            <div class="infoItem">与危机人关系：
                 <span>{{detailData.parentType ? detailData.parentType : '--'}} </span>
             </div>
             <div class="infoItem">联系方式：

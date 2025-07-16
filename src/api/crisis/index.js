@@ -194,3 +194,19 @@ export function editRecordDetail(data) {
     data
   })
 } 
+
+export function getSelectSexByOrgId(data) {
+  return request({
+    url: `/system/crisisLibrary/selectSexByOrgId`,
+    method: 'get',
+    params:data
+  })
+} 
+
+export function getPersonnelByOrgId(data) {
+  return request({
+    url: `/system/crisisLibrary/selectPersonnelByOrgId`,
+    method: 'get',
+    params:data
+  })
+} 

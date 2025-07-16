@@ -25,7 +25,7 @@
                 </div>
                 <div class="infoBox infoItem1">
                     <div class="infoItem">家长姓名：<span>{{detailRow.parentName}}</span></div>
-                    <div class="infoItem">与学生关系：<span>{{detailRow.parentType}}</span></div>
+                    <div class="infoItem">与危机人关系：<span>{{detailRow.parentType}}</span></div>
                     <div class="infoItem">联系方式：<span>{{detailRow.contactPhone}}</span></div>
                     <div class="infoItem">现居住地址：<span>{{detailRow.contactAddress}}</span></div>
                     <div class="infoItem">是否异地居住：<span>{{detailRow.differentPlacesFlag == 1 ? '是' :'否'}}</span></div>

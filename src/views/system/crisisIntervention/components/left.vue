@@ -578,9 +578,7 @@ export default {
                     }              
                     this.dataList1 = arr
                 }
-                this.dataList2 = res.data.unresolvedRecords
-                console.log(this.dataList2[0].attachmentName.slice(','));
-                
+                this.dataList2 = res.data.unresolvedRecords                
                 this.showTopList = this.dataList2.slice(0,2)
                 this.loading = false
                 

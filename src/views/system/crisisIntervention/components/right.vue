@@ -50,7 +50,7 @@
                 <span v-if="isEdit1">{{detailData.parentName ? detailData.parentName : '--'}}  </span>
                 <el-input v-else v-model="form1.parentName" placeholder="请输入" class="el-drawer-input-width"/>
             </div>
-            <div class="infoItem">与学生关系：
+            <div class="infoItem">与危机人关系：
                 <span v-if="isEdit1">{{detailData.parentType ? detailData.parentType : '--'}} </span>
                 <el-input v-else v-model="form1.parentType" placeholder="请输入" class="el-drawer-input-width"/>
             </div>
@@ -157,7 +157,7 @@
         <div class="infoBox">
             <div class="infoItem">备注
                 <span v-if="isEdit2">{{ detailData.remark ? detailData.remark : '--' }}</span>
-                <el-input v-else v-model="form1.subsequentProcess" placeholder="请输入..." class="el-drawer-input-width"/>
+                <el-input v-else v-model="form2.subsequentProcess" placeholder="请输入..." class="el-drawer-input-width"/>
             </div>
             <div class="infoItem">
                 附件 :
@@ -343,10 +343,11 @@ export default {
                     })
                     this.form2.attachment = attachment.join(',')
                     this.form2.attachmentName = attachmentName.join(',')
-                    editCrisisPerson(this.form2).then(res => {
-                        this.$message.success('操作成功')
-                    })
+                    console.log(this.form2);
                 }
+                editCrisisPerson(this.form2).then(res => {
+                    this.$message.success('操作成功')
+                })
             }
             this.getData()
             this.cancelEdit(type);
