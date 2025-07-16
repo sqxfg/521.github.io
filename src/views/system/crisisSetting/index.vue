@@ -197,7 +197,7 @@
                 </div>
             <div class="bottomlineBox1" style=""></div>
             <el-form-item v-if="formData.noticeFlag == 1" label="设置间隔时间">
-                <el-input style="width: 400px;margin: 0 20px;" @blur="editChange" v-model="formData.intervalTime" placeholder="请输入..." type="number" />
+                <el-input style="width: 420px;" @blur="editChange" v-model="formData.intervalTime" placeholder="请输入..." type="number" />
                 <span style="color: #999;">天</span>
                 <span class="tipsText" style="padding-left: 40px;">当危机人员持续没有干预记录添加时可设置间隔时间多久通知提醒</span>
             </el-form-item>
@@ -205,7 +205,7 @@
                 <el-select
                 placeholder="请选择..."
                 v-model="formData.promptWarningLevel"
-                style="padding-left: 19px;width: 420px;"
+                style="width: 420px;"
                 clearable
                 @change="editChange()"
                 >
@@ -219,7 +219,7 @@
                 <span class="tipsText" style="padding-left: 76px;">可设置主动提醒的危机人员危机等级。例如：关注不需要提醒可以不用设置</span>
             </el-form-item>
              <el-form-item v-if="formData.noticeFlag == 1" label="请设置提醒内容">
-                <el-input @blur="editChange" style="width: 400px;margin: 0 20px;" v-model="formData.content" placeholder="请输入..." type="textarea" rows="1" />
+                <el-input @blur="editChange" style="width: 420px;" v-model="formData.content" placeholder="请输入..." type="textarea" rows="1" />
             </el-form-item>
         </div>
         </el-form>
@@ -424,7 +424,7 @@
 import {getCrisisSet,editCrisisSet} from '@/api/crisis/index'
 import {getListUser} from '@/api/system/orgUser'
 import {getOrgRole} from '@/api/system/orgRole'
-import {getStorage} from '@/utils/auth'
+import {getStorage,setStorage} from '@/utils/auth'
 export default {
     data(){
         return{
@@ -491,8 +491,7 @@ export default {
                 this.formData.outboundReviewRoleIds = this.formData.outboundReviewRoleIds == '' ? []: this.formData.outboundReviewRoleIds.split(',')
                 this.formData.reviewerIds = this.formData.reviewerIds == '' ? []: this.formData.reviewerIds.split(',') 
                 this.formData.promptWarningLevel = Number(this.formData.promptWarningLevel) 
-                console.log(this.formData);
-                
+                setStorage('crisisSeting',JSON.stringify(res.data))
             })
         },
         editChange(type){
@@ -528,7 +527,9 @@ export default {
                 promptWarningLevel:this.formData.promptWarningLevel,
                 content:this.formData.content,
             }
-            editCrisisSet(parmarsData).then(res => {})
+            editCrisisSet(parmarsData).then(res => {
+                this.getData()
+            })
         },
         getUserList(){
             let data = {

@@ -56,7 +56,7 @@
 		</el-row>
         <div>
 			<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id" border
-				@select="selectVal" @select-all="getSelectAllVal" :row-class-name="tableRowClassName">
+				@select="selectVal" @select-all="getSelectAllVal" >
 				<template #empty>
 					<div class="empty-box">
 						<img class="noDataImage" src="@/assets/images/noData.png" alt="">
@@ -76,7 +76,13 @@
 				</el-table-column>
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip width="200" />
 				<el-table-column prop="visTypeLabel" label="人员类型" show-overflow-tooltip />
-				<el-table-column prop="gradeLevelName" label="危险等级" show-overflow-tooltip />
+				<el-table-column prop="gradeLevelName" label="危险等级" show-overflow-tooltip >
+					<template #default="scope">
+						<div :class="['tabBox',scope.row.grade == 1 ? 'Selnormal':scope.row.grade == 2 ? 'Selbaccyellow':scope.row.grade == 3 ? 'SelbaccOrgin': 'SelbaccRed']">
+							{{scope.row.grade == 1  ? '关注' : scope.row.grade == 2  ? '风险' : scope.row.grade == 3  ? '高危' : '管控'}}
+						</div>
+					</template>
+				</el-table-column>
 				<el-table-column prop="sourceName" label="入库来源" show-overflow-tooltip width="200" />
 				<el-table-column prop="createTime" label="入库时间" show-overflow-tooltip width="200" />
 				<el-table-column prop="labelName" label="标签" show-overflow-tooltip/>
@@ -459,5 +465,29 @@
  ::v-deep .el-table .error-row {
    background: rgb(201 128 128) !important;
 }
-
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
+}
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
+}
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
+}
+.tabBox{
+	padding: 0 10px;
+	border-radius: 3px;
+	text-align: center;
+}
 </style>

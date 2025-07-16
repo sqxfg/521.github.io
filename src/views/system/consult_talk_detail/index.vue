@@ -228,7 +228,7 @@
               {{ mentalityWarn }}
             </el-form-item>
             <el-form-item label="隐私设置 :">
-              {{ detailRow.privacyStatus == "1" ? "否" : "是" }}
+              {{ detailRow.privacyStatus == "1" ? "隐私" : "公开" }}
             </el-form-item>
           </el-form>
         </div>
@@ -519,7 +519,8 @@ export default {
       },
       visitorList: "",
       topShowDetail:{},
-      sexName:''
+      sexName:'',
+      visId:''
     };
   },
 
@@ -574,6 +575,8 @@ export default {
       getConsultRecordDetail({id:this.$route.query.id}).then(res => {
         console.log(res);
         this.topShowDetail = res.data
+        this.visId = this.topShowDetail.visId
+        this.getList();
         this.sexList.forEach(item => {
           if(item.dictValue == this.topShowDetail.sex){
             this.sexName = item.dictLabel
@@ -731,7 +734,7 @@ export default {
     // 咨询
     getList() {
       if (this.detailType == 0) {
-        this.queryParams.visId = this.$route.query.visId;
+        this.queryParams.visId = this.visId;
         getRecordDetailsList(this.queryParams).then((res) => {
           this.RecordList = res.rows;
 
@@ -818,7 +821,6 @@ export default {
     };
     getLabelListAll(data).then((res) => {
       this.labelList = res.rows;
-      this.getList();
     });
 
     getData("sys_user_sex").then((res) => {

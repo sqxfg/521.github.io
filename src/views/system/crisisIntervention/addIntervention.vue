@@ -134,9 +134,9 @@
                     >
                         <el-icon class="tipsBox"><QuestionFilled /></el-icon>
                     </el-tooltip>
-                   <el-radio-group :disabled="!isEdit && isEdit != null" v-model="form.privacyStatus" class="ml-4">
-                        <el-radio-button label="0">隐私</el-radio-button>
-                        <el-radio-button label="1">公开</el-radio-button>
+                   <el-radio-group :disabled="!isEdit && isEdit != null" v-if="crisisData.crisisInterventionFlag == 1" v-model="form.privacyStatus" class="ml-4">
+                        <el-radio-button label="0">公开</el-radio-button>
+                        <el-radio-button label="1">隐私</el-radio-button>
                     </el-radio-group>
                 </el-form-item>
             </el-form>
@@ -154,6 +154,7 @@ import {batchInterfere,batchInterfereEdit} from '@/api/crisis'
 export default {
     data(){
         return{
+            crisisData:'',
             headers: {
                 Authorization: "Bearer " + getToken(),
                 Tenantname: getTenantName(),
@@ -175,7 +176,7 @@ export default {
                 attachment:'',
                 attachmentName:'',
                 crisisLibraryIds:[],
-                privacyStatus:1
+                privacyStatus:0
             },
             tableCheckedVal :JSON.parse(localStorage.getItem("tableCheckedVal")),
             rules: {
@@ -215,12 +216,15 @@ export default {
     },
     created(){
         this.titleInit()
+        this.crisisData = JSON.parse(getStorage('crisisSeting'))
     },
     methods:{
         cancel(){
             this.$router.go(-1)
         },
         submitForm(){
+            console.log(this.form);
+            console.log(this.isEdit)
             this.$refs.form.validate( (val) => {
                 if(val){
                     if(this.form.status == 1){
@@ -239,6 +243,7 @@ export default {
                     this.tableCheckedVal.forEach( item => {
                         this.form.crisisLibraryIds.push(item.id)
                     })
+                    console.log('11')
                     if(this.isEdit){
                         batchInterfereEdit(this.form).then(res => {
                             this.$message.success('操作成功')

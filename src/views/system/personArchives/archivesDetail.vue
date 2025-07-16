@@ -6,11 +6,11 @@
 				<el-tab-pane :label="item" :name="index" v-for="(item,index) of labelList">
 					<information v-if="index==0" :visId="visId" :temId='temId' ref="information"></information>
 					<evaluationList v-else-if="index==1" :visId="visId" ref="evaluationList"></evaluationList>
-					<interveneList v-else-if="index==2" :visId="visId" ref="interveneList"></interveneList>
-					<recordList v-else-if="index==3" :visId="visId" ref="recordList"></recordList>
-					<talkList v-else-if="index==4" :visId="visId" ref="talkList"></talkList>
-					<evaluateList v-else-if="index==5" :visId="visId" ref="evaluateList"></evaluateList>
-					<eventList v-else-if="index==6" :visId="visId" ref="eventList"></eventList>
+					<!-- <interveneList v-else-if="index==2" :visId="visId" ref="interveneList"></interveneList> -->
+					<recordList v-else-if="index==2" :visId="visId" ref="recordList"></recordList>
+					<talkList v-else-if="index==3" :visId="visId" ref="talkList"></talkList>
+					<evaluateList v-else-if="index==4" :visId="visId" ref="evaluateList"></evaluateList>
+					<eventList v-else-if="index==5" :visId="visId" ref="eventList"></eventList>
 					<fileList v-else ref="fileList" :visId="visId"></fileList>
 				</el-tab-pane>
 
@@ -33,7 +33,8 @@
 		data() {
 			return {
 				activeName: 0,
-				labelList: ["基本信息", "测评记录", "干预记录", "咨询记录", "谈心谈话", "评价记录", "危机事件处理记录", "附件记录"],
+				// labelList: ["基本信息", "测评记录", "干预记录", "咨询记录", "谈心谈话", "评价记录", "危机事件处理记录", "附件记录"],
+				labelList: ["基本信息", "测评记录", "咨询记录", "谈心谈话", "评价记录", "危机事件处理记录", "附件记录"],
 				// ,"附件记录"
 				visId: "",
 				temId: ""

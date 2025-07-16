@@ -337,6 +337,10 @@ export default {
       this.queryParams.personnelType = "0";
       this.queryParams.commissioner = getStorage("userId");
       this.queryParams.strId = getStorage("strId");
+      if(this.crisisCheckList.length == 0){
+        this.$message.error('请选择危机人员')
+        return
+      }
       this.$refs[queryForm].validate((val) => {
         if (val) {
           this.queryParams.reportCode =

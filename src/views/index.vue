@@ -395,7 +395,7 @@ import { setStorage, getStorage, removeStorage } from "@/utils/auth";
 import { getData, getDatabase } from "@/api/dictionaryTable";
 import city from "@/assets/city/code.json";
 import { editByUpgradeFlag } from "@/api/system/structure";
-import { setConfig } from "@/api/crisis";
+import { setConfig,getCrisisSet } from "@/api/crisis";
 
 
 // 小学 教育学制
@@ -714,7 +714,13 @@ this.setOpenThree()
     setConfig(){
       let userData = JSON.parse(getStorage('userObj'))
       if(userData.roles.length > 0 && userData.roles[0].admin !== true){
-        setConfig().then(res => {}).catch(err => {})
+        setConfig().then(res => {
+          let orgId = getStorage('orgId')
+          getCrisisSet(orgId).then(res => {
+            setStorage('crisisSeting',JSON.stringify(res.data))
+          })
+        })
+
       }
       
     },

@@ -89,18 +89,18 @@
           type="textarea"
         />
       </el-form-item>
-      <el-form-item label="隐私设置 : ">
+      <el-form-item label="隐私设置 : " v-if="crisisData.psychologicalRecordsFlag == 1">
          <el-tooltip
               class="box-item"
               effect="dark"
-              content="打开后该模块添加的记录可设置隐私/公开状态；关闭后均为公开不可设置为隐私"
+              content="隐私记录只有自己可查看此记录，公开状态有当前权限的管理员均可查看"
               placement="bottom-start"
               >
-                <el-icon class="tipsBox"><QuestionFilled /></el-icon>
+                <img style="margin-right: 5px;margin-left: 10px;" src="@/assets/icons/Frame.png" alt="">
           </el-tooltip>
         <el-radio-group v-model="formVal.privacyStatus">
-          <el-radio-button label="0">隐私</el-radio-button>
-          <el-radio-button label="1">公开</el-radio-button>
+          <el-radio-button label="0">公开</el-radio-button>
+          <el-radio-button label="1">隐私</el-radio-button>
         </el-radio-group>
       </el-form-item>
       <el-form-item label="添加附件 : ">
@@ -158,7 +158,7 @@ export default {
         // warnStatus: "",
         handleSource: "",
         handleText: "",
-        privacyStatus:1
+        privacyStatus:0
       },
       headers: {
         Authorization: "Bearer " + getToken(),
@@ -203,9 +203,13 @@ export default {
         ],
       },
       visitorList: "",
+      crisisData:''
     };
   },
   props: ["rightDrawer", "type", "rowId", "consultingSource"],
+  mounted(){
+    this.crisisData = JSON.parse(getStorage('crisisSeting'))
+  },
   methods: {
     handleRemove(file, fileList) {
       this.fileList = fileList;

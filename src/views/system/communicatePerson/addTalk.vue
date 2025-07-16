@@ -99,13 +99,13 @@
               <el-radio-button label="3">重度</el-radio-button>
             </el-radio-group>
           </div> -->
-          <el-form-item prop="privacyStatus" label="隐私设置 : ">
+          <el-form-item prop="privacyStatus" label="隐私设置 : " v-if="crisisData.heartToHeartTalkFlag == 1">
             <el-radio-group
               v-model="queryParams.privacyStatus"
               :disabled="isDisabled"
             >
-              <el-radio-button label="1">否</el-radio-button>
-              <el-radio-button label="0">是</el-radio-button>
+              <el-radio-button label="1">隐私</el-radio-button>
+              <el-radio-button label="0">公开</el-radio-button>
             </el-radio-group>
           </el-form-item>
           <el-form-item prop="communicateText" label="谈话内容 : ">
@@ -194,7 +194,7 @@ export default {
         reason: "",
         communicateDate: "",
         mentalityStatus: "0",
-        privacyStatus: "1",
+        privacyStatus: 0,
         // communicateText: text,
         communicateText: "",
         mentalityWarn: "",
@@ -258,6 +258,7 @@ export default {
           },
         ],
       },
+      crisisData:''
     };
   },
 
@@ -428,6 +429,7 @@ export default {
       this.orgTree = res.data;
     });
     this.getPerson()
+    this.crisisData = JSON.parse(getStorage('crisisSeting'))
   },
 };
 </script>

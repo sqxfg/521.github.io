@@ -266,7 +266,7 @@
               :disabled="isDisabled"
             />
           </el-form-item>
-          <el-form-item prop="psychologicalRecordsFlag" label="隐私设置 : " v-if="!isDisabled">
+          <el-form-item prop="psychologicalRecordsFlag" label="隐私设置 : " v-if="!isDisabled && crisisData.psychologicalAppointmentFlag == 1">
             <el-radio-group
               v-model="addData.psychologicalRecordsFlag"
               :disabled="isDisabled"
@@ -338,6 +338,7 @@ const dataList = ref();
 const otherFlag = ref("");
 // 是否能签到
 const can = ref(false);
+const crisisData = ref(null)
 // 字典类型
 const dictType = ref("sys_dimension");
 const can2 = ref(false);
@@ -372,6 +373,7 @@ onMounted(() => {
     );
   }
   getDictList();
+  crisisData.value = JSON.parse(getStorage('crisisSeting'))
 });
 const lookDetail = (row) => {
   getRecordDetail({id:row.id}).then(res => {
