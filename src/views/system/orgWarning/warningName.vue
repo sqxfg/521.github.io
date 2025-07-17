@@ -524,7 +524,7 @@
 					query: {
 						taskId: row.taskId,
 						visitorId: row.visId,
-						scaleId: "",
+						scaleId: scaleId,
 						templateId: this.$route.query.templateId,
 					},
 				});

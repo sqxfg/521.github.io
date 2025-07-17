@@ -44,7 +44,12 @@
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
-                                <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                <el-button key="primary" type="primary" 
+                                v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
+                                @click="lookReport(item,orgindex)"
+                                :key="orgindex" 
+                                v-if="item.source == 5 || item.source == 6" link 
+                                >查看报告</el-button>
                             </div>
                         </div>
                         <!-- 危机干预 -->
@@ -85,7 +90,10 @@
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
-                                <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                <el-button key="primary" type="primary"
+                                v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
+                                @click="lookReport(item,orgindex)" 
+                                v-if="item.source == 5 || item.source == 6" link>查看报告</el-button>
                             </div>
                         </div>
                         <!-- 入库 -->
@@ -113,7 +121,9 @@
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
-                                <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link 
+                                v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
+                                @click="lookReport(item,orgindex)">查看报告</el-button>
                             </div>
                         </div>
                         <!-- 危机事件 -->
@@ -147,7 +157,9 @@
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
-                                <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link 
+                                v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
+                                @click="lookReport(item,orgindex)">查看报告</el-button>
                             </div>
                         </div>
                         <!-- 添加危机人 -->
@@ -177,7 +189,10 @@
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
-                                <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link 
+                                v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
+                                @click="lookReport(item,orgindex)"
+                                >查看报告</el-button>
                             </div>
                         </div>
                     </div>
@@ -214,7 +229,10 @@
                                     <div class="contentPadd" v-if="item.reviewStatus == 4">驳回原因：{{item.outboundExamineReason}}</div>
                                     <div class="typeBtn">
                                         <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
-                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link 
+                                        v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
+                                        @click="lookReport(item,orgindex)"
+                                        >查看报告</el-button>
                                     </div>
                                 </div>
                                 <!-- 危机干预 -->
@@ -250,7 +268,10 @@
                                     </div>
                                     <div class="typeBtn">
                                         <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
-                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link
+                                        v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
+                                        @click="lookReport(item,orgindex)"
+                                        >查看报告</el-button>
                                     </div>
                                 </div>
                                 <!-- 入库 -->
@@ -276,7 +297,10 @@
                                     </div>
                                     <div class="typeBtn">
                                         <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
-                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link
+                                        v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
+                                        @click="lookReport(item,orgindex)"
+                                        >查看报告</el-button>
                                     </div>
                                 </div>
                                 <!-- 危机事件 -->
@@ -308,7 +332,10 @@
                                     </div>
                                     <div class="typeBtn">
                                         <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
-                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link
+                                        v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
+                                        @click="lookReport(item,orgindex)"
+                                        >查看报告</el-button>
                                     </div>
                                 </div>
                                 <!-- 添加危机人 -->
@@ -336,7 +363,10 @@
                                     </div>
                                     <div class="typeBtn">
                                         <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
-                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
+                                        <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link 
+                                        v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
+                                        @click="lookReport(item,orgindex)"
+                                        >查看报告</el-button>
                                     </div>
                                 </div>
                             </div>
@@ -354,7 +384,7 @@
 </template>
 <!-- 0:入库；1:出库；2:危机库添加；3:危机干预 -->
 <script>
-import {getDEtailPro,getyyDetail,editRecordDetail} from '@/api/crisis'
+import {getDEtailPro,getyyDetail,editRecordDetail,getselectOrgTaskTesterById} from '@/api/crisis'
 import {setStorage,getStorage} from '@/utils/auth'
 export default {
     data(){
@@ -426,27 +456,37 @@ export default {
                 }
             })
         },
-        lookReport(row) {
-			if (getStorage('reportsLimitation') == '0') {
-				this.$router.push({
-					path: "individualReport",
-					query: {
-						taskId: row.taskId,
-						visitorId: row.orgTaskTester[0].visId,
-						templateId: row.templateId,
-					},
-				});
-			} else if (getStorage('reportsLimitation') == '1') {
-				let url = row.reportUrl
-				if (url) {
-					window.open(`https://view.officeapps.live.com/op/view.aspx?src=${url}`)
-				} else {
-					this.$message({
-						message: "报告为次日生成，暂时无法查看",
-						type: "warning",
-					});
-				}
-			}
+        lookReport(row,index) {
+            let scaleId = row.orgTaskTesterInfoVo.orgTaskReportList[index].scaleId
+			this.$router.push({
+				path: "/testTask/individualReport",
+				query: {
+					taskId: row.orgTaskTesterInfoVo.taskId,
+					visitorId: row.orgTaskTesterInfoVo.visId,
+					scaleId: scaleId,
+					templateId: row.orgTaskTesterInfoVo.templateId,
+				},
+			});
+			// if (getStorage('reportsLimitation') == '0') {
+			// 	this.$router.push({
+			// 		path: "individualReport",
+			// 		query: {
+			// 			taskId: row.taskId,
+			// 			visitorId: row.orgTaskTester[0].visId,
+			// 			templateId: row.templateId,
+			// 		},
+			// 	});
+			// } else if (getStorage('reportsLimitation') == '1') {
+			// 	let url = row.reportUrl
+			// 	if (url) {
+			// 		window.open(`https://view.officeapps.live.com/op/view.aspx?src=${url}`)
+			// 	} else {
+			// 		this.$message({
+			// 			message: "报告为次日生成，暂时无法查看",
+			// 			type: "warning",
+			// 		});
+			// 	}
+			// }
 		},
         goDetail(item){
             //（0：心理记录，1：谈心谈话，2：心理周报，3：心理月报，4：心理预约，5：个体测评，6：团体测评，7：危机事件，8 ：危机库添加，9:干预记录）

@@ -210,3 +210,11 @@ export function getPersonnelByOrgId(data) {
     params:data
   })
 } 
+
+export function getselectOrgTaskTesterById(data) {
+  return request({
+    url: `/testtask/testtask/selectOrgTaskTesterById`,
+    method: 'get',
+    params:data
+  })
+}
