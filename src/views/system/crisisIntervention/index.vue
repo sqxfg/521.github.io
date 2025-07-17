@@ -21,14 +21,6 @@
             <el-form-item prop="source">
                 <el-select placeholder="请选择入库来源" v-model="queryParams.source">
                     <el-option v-for="(item,index) in sourceList" :key="index" :label="item.dictLabel" :value="item.dictValue" />
-                    <!-- <el-option label="测评预警" value="1" />
-                    <el-option label="心理访谈" value="2" />
-                    <el-option label="咨询记录" value="3" />
-                    <el-option label="心理日报" value="4" />
-                    <el-option label="心理周报" value="5" />
-                    <el-option label="心理月报" value="6" />
-                    <el-option label="咨询预约" value="7" />
-                    <el-option label="危机事件" value="8" /> -->
                 </el-select>
             </el-form-item>
             <el-form-item>

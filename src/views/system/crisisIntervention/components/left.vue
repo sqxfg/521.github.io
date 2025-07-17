@@ -1,21 +1,13 @@
 <template>
     <div class="contentBox" v-loading="loading">
         <el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px" >
-            <el-form-item prop="taskStatus">
-                <el-select placeholder="请选择来源标签" v-model="queryParams.labelIds">
-                    <el-option label="直接添加" value="0" />
-                    <el-option label="测评预警" value="1" />
-                    <el-option label="心理访谈" value="2" />
-                    <el-option label="咨询记录" value="3" />
-                    <el-option label="心理日报" value="4" />
-                    <el-option label="心理周报" value="5" />
-                    <el-option label="心理月报" value="6" />
-                    <el-option label="咨询预约" value="7" />
-                    <el-option label="危机事件" value="8" />
+            <el-form-item prop="source">
+                <el-select placeholder="请选择来源标签" v-model="queryParams.source">
+                    <el-option v-for="(item,index) in sourceList" :key="index" :label="item.dictLabel" :value="item.dictValue" />
                 </el-select>
             </el-form-item>
-            <el-form-item prop="createTime">
-				<el-date-picker v-model="queryParams.createTime" placeholder="请选择干预时间" type="datetime" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right">
+            <el-form-item prop="time">
+				<el-date-picker v-model="queryParams.time" placeholder="请选择干预时间" type="datetime" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right">
 				</el-date-picker>
 			</el-form-item>
             <el-form-item>
@@ -42,7 +34,9 @@
                             <div class="contentPadd" v-if="item.reviewStatus == 4">驳回原因：{{item.outboundExamineReason}}</div>
                             <div class="typeBtn">
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
-                                <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
+                                <el-button key="primary" type="primary" 
+                                v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" 
+                                @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary" 
                                 v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
@@ -88,7 +82,9 @@
                             </div>
                             <div class="typeBtn">
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
-                                <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
+                                <el-button key="primary" type="primary" 
+                                v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" 
+                                @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary"
                                 v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
@@ -115,11 +111,13 @@
                                         >{{ Item }}</el-button>
                             </div>
                             <div class="contentPadd">
-                                入库备注：{{ item.remark }}
+                                入库备注：{{ item.remark ? item.remark : '--'}}
                             </div>
                             <div class="typeBtn">
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
-                                <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
+                                <el-button key="primary" type="primary" 
+                                v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" 
+                                @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link 
                                 v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
@@ -155,7 +153,9 @@
                             </div>
                             <div class="typeBtn">
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
-                                <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
+                                <el-button key="primary" type="primary" 
+                                v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" 
+                                @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link 
                                 v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
@@ -187,7 +187,9 @@
                             </div>
                             <div class="typeBtn">
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
-                                <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
+                                <el-button key="primary" type="primary" 
+                                v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" 
+                                @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link 
                                 v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
@@ -276,7 +278,7 @@
                                 </div>
                                 <!-- 入库 -->
                                 <div class="type1" v-if="item.addType == 0 && item.source != 7">
-                                    <div class="nameBox">张三（1256339854）</div>
+                                    <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                     <div class="contentPadd">通过
                                         {{item.sourceName}}
                                         添加了记录数据；标记危机等级为【
@@ -293,7 +295,7 @@
                                         >{{ Item }}</el-button>
                                     </div>
                                     <div class="contentPadd">
-                                        入库备注：{{ item.remark }}
+                                        入库备注：{{ item.remark ? item.remark : '--' }}
                                     </div>
                                     <div class="typeBtn">
                                         <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
@@ -386,12 +388,13 @@
 <script>
 import {getDEtailPro,getyyDetail,editRecordDetail,getselectOrgTaskTesterById} from '@/api/crisis'
 import {setStorage,getStorage} from '@/utils/auth'
+import {getDicts} from '@/api/system/dict/data'
 export default {
     data(){
         return{
            queryParams:{
             taskStatus:'',
-            createTime:''
+            time:''
            },
            tableCheckedVal:[] ,
            dataList1:[],
@@ -400,10 +403,16 @@ export default {
            showAll:false,
            showAllBottom:false,
            showTopList:[],
-           indexList:[]
+           indexList:[],
+           sourceList:[],
         }
     },
     methods:{
+        getSourceList(){
+            getDicts('crisis_source').then(res => {
+                this.sourceList = res.data
+            })
+		},
         isCreatedBy(obj){
             let userType = getStorage('userType')
             if(userType == '00' || userType == null){
@@ -589,7 +598,7 @@ export default {
             this.getData()
         },
         reset(){
-            this.queryParams.createTime = ''
+            this.queryParams.time = ''
             this.queryParams.labelIds = ''
             this.getData()
         },
@@ -607,7 +616,7 @@ export default {
             let data = {
                 crisisLibraryId,
                 labelIds:this.queryParams.labelIds,
-                createTime:this.queryParams.createTime
+                time:this.queryParams.time
             }
             this.loading = true
             getDEtailPro(data).then(res => {
@@ -676,6 +685,7 @@ export default {
     },
     mounted(){
         this.getData()
+        this.getSourceList()
     }
 }
 </script>

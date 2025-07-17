@@ -3,19 +3,11 @@
         <el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px" >
             <el-form-item prop="source">
                 <el-select placeholder="请选择来源标签" v-model="queryParams.source">
-                    <el-option label="直接添加" value="0" />
-                    <el-option label="测评预警" value="1" />
-                    <el-option label="心理访谈" value="2" />
-                    <el-option label="咨询记录" value="3" />
-                    <el-option label="心理日报" value="4" />
-                    <el-option label="心理周报" value="5" />
-                    <el-option label="心理月报" value="6" />
-                    <el-option label="咨询预约" value="7" />
-                    <el-option label="危机事件" value="8" />
+                    <el-option v-for="(item,index) in sourceList" :key="index" :label="item.dictLabel" :value="item.dictValue" />
                 </el-select>
             </el-form-item>
-            <el-form-item prop="createTime">
-				<el-date-picker v-model="queryParams.createTime" placeholder="请选择干预时间" type="datetime" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right">
+            <el-form-item prop="time">
+				<el-date-picker v-model="queryParams.time" placeholder="请选择干预时间" type="datetime" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right">
 				</el-date-picker>
 			</el-form-item>
             <el-form-item>
@@ -202,7 +194,7 @@
                             </div>
                             <!-- 出库 -->
                             <div class="type1" v-if="item.addType == 1">
-                                <div class="nameBox">张三（1256339854）</div>
+                                <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                 <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
                                 <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
                                 <div class="contentPadd" v-if="item.reviewStatus == 4">驳回原因：{{item.outboundExamineReason}}</div>
@@ -255,7 +247,7 @@
                             </div>
                             <!-- 入库 -->
                             <div class="type1" v-if="item.addType == 0 && item.source != 7">
-                                <div class="nameBox">张三（1256339854）</div>
+                                <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                 <div class="contentPadd">通过
                                     {{item.sourceName}}
                                     添加了记录数据；标记危机等级为【
@@ -284,7 +276,7 @@
                             </div>
                             <!-- 危机事件 -->
                             <div class="type1" v-if="item.addType == 0 && item.source == 7">
-                                <div class="nameBox">张三（1256339854）</div>
+                                <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                 <div class="contentPadd">通过
                                     {{item.sourceName}}
                                     添加了记录数据；标记危机等级为【
@@ -319,7 +311,7 @@
                             </div>
                             <!-- 添加危机人 -->
                             <div class="type1" v-if="item.addType == 2">
-                                <div class="nameBox">张三（1256339854）</div>
+                                <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                 <div class="contentPadd">通过
                                     {{item.sourceName}}添加了记录数据；标记危机等级为【
                                     {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
@@ -370,12 +362,13 @@
 <script>
 import {getDEtailPro} from '@/api/crisis'
 import {setStorage,getStorage,} from "@/utils/auth";
+import {getDicts} from '@/api/system/dict/data'
 export default {
     data(){
         return{
            queryParams:{
                 source:'',
-                createTime:''
+                time:''
            },
            tableCheckedVal:[],
            dataList1:[],
@@ -384,10 +377,16 @@ export default {
            showAll:false,
            showAllBottom:false,
            showTopList:[],
-           indexList:[]
+           indexList:[],
+           sourceList:[],
         }
     },
     methods:{
+        getSourceList(){
+			getDicts('crisis_source').then(res => {
+				this.sourceList = res.data
+			})
+		},
         expandBottomAdd(index1){
             this.indexList.push(index1)
         },
@@ -487,7 +486,7 @@ export default {
             let data = {
                 crisisLibraryId,
                 source:this.queryParams.source,
-                createTime:this.queryParams.createTime,
+                time:this.queryParams.time,
             }
             this.loading = true
             getDEtailPro(data).then(res => {
@@ -518,7 +517,7 @@ export default {
         reset(){
             this.queryParams={
                 source:'',
-                createTime:'',
+                time:'',
             }
             this.getData()
         },
@@ -548,6 +547,7 @@ export default {
     },
     mounted(){
         this.getData()
+        this.getSourceList()
     }
 }
 </script>
