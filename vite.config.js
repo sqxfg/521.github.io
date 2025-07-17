@@ -23,7 +23,7 @@ export default defineConfig(({ mode, command }) => {
       },
     },
     resolve: {
-      // https://cn.vitejs.dev/config/#resolve-alias
+      // https://cn.vitejs.dev/config/#resolve-alias.
       alias: {
         // 设置路径
         '~': path.resolve(__dirname, './'),
