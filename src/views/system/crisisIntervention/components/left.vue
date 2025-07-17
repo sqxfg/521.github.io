@@ -135,23 +135,23 @@
                                 {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
                                 】</div>
                             <div class="contentPadd" v-if="item.attachment">附件：
-                                 <el-button
-                                        size="small"
-                                        type="primary"
-                                        v-for="(Item, index) of item.attachmentName.split(',')"
-                                        :key="index"
-                                        link
-                                        @click="downLoadRecord(item, index)"
-                                        >{{ Item }}</el-button>
+                                <el-button
+                                    size="small"
+                                    type="primary"
+                                    v-for="(Item, index) of item.attachmentName.split(',')"
+                                    :key="index"
+                                    link
+                                    @click="downLoadRecord(item, index)"
+                                    >{{ Item }}</el-button>
                             </div>
                             <div class="contentPadd">
-                                事件概述：{{ item.remark }}
+                                事件概述：{{ item.summary ? item.summary : '--' }}
                             </div>
                             <div class="contentPadd">
-                                处理方案：
+                                处理方案：{{ item.programme ? item.programme : '--' }}
                             </div>
                             <div class="contentPadd">
-                                处理结果：
+                                处理结果：{{ item.result ?item.result : "--" }}
                             </div>
                             <div class="typeBtn">
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
@@ -322,13 +322,13 @@
                                         >{{ Item }}</el-button>
                                     </div>
                                     <div class="contentPadd">
-                                        事件概述：{{ item.remark }}
+                                        事件概述：{{ item.summary ? item.summary : '--' }}
                                     </div>
                                     <div class="contentPadd">
-                                        处理方案：
+                                        处理方案：{{ item.programme ? item.programme : '--' }}
                                     </div>
                                     <div class="contentPadd">
-                                        处理结果：
+                                        处理结果：{{ item.result ?item.result : "--" }}
                                     </div>
                                     <div class="typeBtn">
                                         <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
@@ -356,10 +356,10 @@
                                         >{{ Item }}</el-button>
                                     </div>
                                     <div class="contentPadd">
-                                        危机经过：
+                                        危机经过：{{ item.crisisProcess ? item.crisisProcess : '--' }}
                                     </div>
                                     <div class="contentPadd">
-                                        初步处理及后续计划：
+                                        初步处理及后续计划：{{ item.subsequentProcess ? item.subsequentProcess : '--'}}
                                     </div>
                                     <div class="typeBtn">
                                         <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>

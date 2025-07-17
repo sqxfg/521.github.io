@@ -54,7 +54,14 @@
                             </div>
                             <div class="contentPadd">干预日期：{{ item.createTime }}</div>
                             <div class="contentPadd" v-if="item.attachment">附件：
-                                <!-- attachment -->
+                                <el-button
+                                    size="small"
+                                    type="primary"
+                                    v-for="(Item, index) of item.attachmentName.split(',')"
+                                    :key="index"
+                                    link
+                                    @click="downLoadRecord(item, index)"
+                                    >{{ Item }}</el-button>
                             </div>
                             <div class="contentPadd">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
                             <div class="contentPadd">
@@ -84,7 +91,14 @@
                             {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
                             】</div>
                         <div class="contentPadd" v-if="item.attachment">附件：
-                            <!-- attachment -->
+                            <el-button
+                                size="small"
+                                type="primary"
+                                v-for="(Item, index) of item.attachmentName.split(',')"
+                                :key="index"
+                                link
+                                @click="downLoadRecord(item, index)"
+                                >{{ Item }}</el-button>
                         </div>
                         <div class="contentPadd">
                             入库备注：{{ item.remark }}
@@ -105,15 +119,24 @@
                             添加了记录数据；标记危机等级为【
                             {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
                             】</div>
-                        <div class="contentPadd" v-if="item.attachment">附件：</div>
-                        <div class="contentPadd">
-                            事件概述：
+                        <div class="contentPadd" v-if="item.attachment">附件：
+                            <el-button
+                                size="small"
+                                type="primary"
+                                v-for="(Item, index) of item.attachmentName.split(',')"
+                                :key="index"
+                                link
+                                @click="downLoadRecord(item, index)"
+                                >{{ Item }}</el-button>
                         </div>
                         <div class="contentPadd">
-                            处理方案：
+                            事件概述：{{ item.remark ? item.remark : '--' }}
                         </div>
                         <div class="contentPadd">
-                            处理结果：
+                            处理方案：{{ item.programme ? item.programme : '--' }}
+                        </div>
+                        <div class="contentPadd">
+                            处理结果：{{ item.result ?item.result : "--" }}
                         </div>
                         <div class="typeBtn">
                             <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6" @click="goDetail(item)" link >查看详情</el-button>
@@ -130,12 +153,21 @@
                             {{item.sourceName}}添加了记录数据；标记危机等级为【
                             {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
                             】</div>
-                        <div class="contentPadd" v-if="item.attachment">附件：</div>
-                        <div class="contentPadd">
-                            危机经过：
+                        <div class="contentPadd" v-if="item.attachment">附件：
+                            <el-button
+                                size="small"
+                                type="primary"
+                                v-for="(Item, index) of item.attachmentName.split(',')"
+                                :key="index"
+                                link
+                                @click="downLoadRecord(item, index)"
+                                >{{ Item }}</el-button>
                         </div>
                         <div class="contentPadd">
-                            初步处理及后续计划：
+                            危机经过：{{ item.crisisProcess ? item.crisisProcess : '--' }}
+                        </div>
+                        <div class="contentPadd">
+                            初步处理及后续计划：{{ item.subsequentProcess ? item.subsequentProcess : '--'}}
                         </div>
                         <div class="typeBtn">
                             <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6" @click="goDetail(item)" link >查看详情</el-button>
@@ -193,17 +225,24 @@
                                     </div>
                                     <div class="contentPadd">干预日期：{{ item.createTime }}</div>
                                     <div class="contentPadd" v-if="item.attachment">附件：
-                                        <!-- attachment -->
+                                        <el-button
+                                        size="small"
+                                        type="primary"
+                                        v-for="(Item, index) of item.attachmentName.split(',')"
+                                        :key="index"
+                                        link
+                                        @click="downLoadRecord(item, index)"
+                                        >{{ Item }}</el-button>
                                     </div>
                                     <div class="contentPadd">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
                                     <div class="contentPadd">
-                                        危机事件经过：{{ item.crisisProcess }}
+                                        危机事件经过：{{ item.crisisProcess ? item.crisisProcess :'--'}}
                                     </div>
                                     <div class="contentPadd">
-                                        危机干预过程：{{ item.interventionProcess }}
+                                        危机干预过程：{{ item.interventionProcess ? item.interventionProcess : '--' }}
                                     </div>
                                     <div class="contentPadd">
-                                        后续处理方案：{{ item.subsequentProcess }}
+                                        后续处理方案：{{ item.subsequentProcess ? item.subsequentProcess : '--' }}
                                     </div>
                                 </div>
                                 <div class="typeBtn">
@@ -217,13 +256,20 @@
                             <!-- 入库 -->
                             <div class="type1" v-if="item.addType == 0 && item.source != 7">
                                 <div class="nameBox">张三（1256339854）</div>
-                                <div class="contentPadd">通过%
+                                <div class="contentPadd">通过
                                     {{item.sourceName}}
-                                    %添加了记录数据；标记危机等级为%【
+                                    添加了记录数据；标记危机等级为【
                                     {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                                    】%</div>
+                                    】</div>
                                 <div class="contentPadd" v-if="item.attachment">附件：
-                                    <!-- attachment -->
+                                    <el-button
+                                    size="small"
+                                    type="primary"
+                                    v-for="(Item, index) of item.attachmentName.split(',')"
+                                    :key="index"
+                                    link
+                                    @click="downLoadRecord(item, index)"
+                                    >{{ Item }}</el-button>
                                 </div>
                                 <div class="contentPadd">
                                     入库备注：{{ item.remark }}
@@ -239,20 +285,29 @@
                             <!-- 危机事件 -->
                             <div class="type1" v-if="item.addType == 0 && item.source == 7">
                                 <div class="nameBox">张三（1256339854）</div>
-                                <div class="contentPadd">通过%
+                                <div class="contentPadd">通过
                                     {{item.sourceName}}
-                                    %添加了记录数据；标记危机等级为%【
+                                    添加了记录数据；标记危机等级为【
                                     {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                                    】%</div>
-                                <div class="contentPadd" v-if="item.attachment">附件：</div>
-                                <div class="contentPadd">
-                                    事件概述：{{ item.remark }}
+                                    】</div>
+                                <div class="contentPadd" v-if="item.attachment">附件：
+                                    <el-button
+                                    size="small"
+                                    type="primary"
+                                    v-for="(Item, index) of item.attachmentName.split(',')"
+                                    :key="index"
+                                    link
+                                    @click="downLoadRecord(item, index)"
+                                >{{ Item }}</el-button>
                                 </div>
                                 <div class="contentPadd">
-                                    处理方案：
+                                    事件概述：{{ item.summary ? item.summary : '--' }}
                                 </div>
                                 <div class="contentPadd">
-                                    处理结果：
+                                    处理方案：{{ item.programme ? item.programme : '--' }}
+                                </div>
+                                <div class="contentPadd">
+                                    处理结果：{{ item.result ?item.result : "--" }}
                                 </div>
                                 <div class="typeBtn">
                                     <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
@@ -265,16 +320,25 @@
                             <!-- 添加危机人 -->
                             <div class="type1" v-if="item.addType == 2">
                                 <div class="nameBox">张三（1256339854）</div>
-                                <div class="contentPadd">通过%
-                                    {{item.sourceName}}%添加了记录数据；标记危机等级为%【
+                                <div class="contentPadd">通过
+                                    {{item.sourceName}}添加了记录数据；标记危机等级为【
                                     {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
-                                    】%</div>
-                                <div class="contentPadd" v-if="item.attachment">附件：</div>
-                                <div class="contentPadd">
-                                    危机经过：
+                                    】</div>
+                                <div class="contentPadd" v-if="item.attachment">附件：
+                                    <el-button
+                                    size="small"
+                                    type="primary"
+                                    v-for="(Item, index) of item.attachmentName.split(',')"
+                                    :key="index"
+                                    link
+                                    @click="downLoadRecord(item, index)"
+                                >{{ Item }}</el-button>
                                 </div>
                                 <div class="contentPadd">
-                                    初步处理及后续计划：
+                                    危机经过：{{ item.crisisProcess ? item.crisisProcess : '--' }}
+                                </div>
+                                <div class="contentPadd">
+                                    初步处理及后续计划：{{ item.subsequentProcess ? item.subsequentProcess : '--'}}
                                 </div>
                                 <div class="typeBtn">
                                     <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
@@ -477,7 +541,10 @@ export default {
         },
         expandBottom(){
             this.showAllBottom = !this.showAllBottom 
-        }
+        },
+        downLoadRecord(item, index) {
+            window.open(item.attachment.split(',')[index], "_self");
+        },
     },
     mounted(){
         this.getData()
