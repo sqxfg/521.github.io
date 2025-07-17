@@ -41,7 +41,7 @@
                             <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
                             <div class="contentPadd" v-if="item.reviewStatus == 4">驳回原因：{{item.outboundExamineReason}}</div>
                             <div class="typeBtn">
-                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
@@ -82,7 +82,7 @@
                                 </div>
                             </div>
                             <div class="typeBtn">
-                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
@@ -110,7 +110,7 @@
                                 入库备注：{{ item.remark }}
                             </div>
                             <div class="typeBtn">
-                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
@@ -144,7 +144,7 @@
                                 处理结果：
                             </div>
                             <div class="typeBtn">
-                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
@@ -174,7 +174,7 @@
                                 初步处理及后续计划：{{ item.subsequentProcess ? item.subsequentProcess : '--'}}
                             </div>
                             <div class="typeBtn">
-                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item.createTime)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为公开' : '设为隐私'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link @click="lookReport(item)">查看报告</el-button>
@@ -402,12 +402,19 @@ export default {
 				}
 			})
         },
-        isMoreThanTwoDays(pastDate) {
-            const now = new Date();
-            const date = new Date(pastDate);
-            const timeDiff = now.getTime() - date.getTime();
-            const daysDiff = timeDiff / (1000 * 60 * 60 * 24);
-            return daysDiff > 2;
+        isMoreThanTwoDays(item) {
+            let userName = getStorage('userName')
+            let userType = getStorage('userType')   
+            if(item.userName == userName || userType == '00'){
+                const now = new Date();
+                const date = new Date(item.createTime);
+                const timeDiff = now.getTime() - date.getTime();
+                const daysDiff = timeDiff / (1000 * 60 * 60 * 24);
+                return daysDiff > 2;
+            } else {
+                return true
+            }
+            
         },
         editClick(item){
             setStorage('interVenData',JSON.stringify(item))

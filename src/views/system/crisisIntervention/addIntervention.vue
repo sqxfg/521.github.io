@@ -125,16 +125,17 @@
                     </template>
                     </el-upload>
                 </el-form-item>
-                <el-form-item prop="privacyStatus" label="隐私设置 : ">
+                <el-form-item prop="privacyStatus" label="隐私设置 : " v-if="crisisData.crisisInterventionFlag == 1">
                     <el-tooltip
                        class="box-item"
                        effect="dark"
                        content="隐私记录只有自己可查看此记录，公开状态有当前权限的管理员均可查看"
                        placement="bottom-start"
                     >
-                        <el-icon class="tipsBox"><QuestionFilled /></el-icon>
+                        <!-- <el-icon class="tipsBox"><QuestionFilled /></el-icon> -->
+                        <img style="margin-right: 5px;" src="@/assets/icons/Frame.png" alt="">
                     </el-tooltip>
-                   <el-radio-group :disabled="!isEdit && isEdit != null" v-if="crisisData.crisisInterventionFlag == 1" v-model="form.privacyStatus" class="ml-4">
+                   <el-radio-group :disabled="!isEdit && isEdit != null"  v-model="form.privacyStatus" class="ml-4">
                         <el-radio-button label="0">公开</el-radio-button>
                         <el-radio-button label="1">隐私</el-radio-button>
                     </el-radio-group>
@@ -329,6 +330,10 @@ export default {
 </script>
 
 <style scoped>
+.formBox{
+    height: 88%;
+    overflow-y: auto;
+}
 .textRed{
     color: red;
 }
