@@ -18,17 +18,17 @@
                     <el-option label="管控" value="4" />
                 </el-select>
             </el-form-item>
-            <el-form-item prop="labelIds">
-                <el-select placeholder="请选择入库来源" v-model="queryParams.labelIds">
-                    <el-option label="直接添加" value="0" />
-                    <el-option label="测评预警" value="1" />
+            <el-form-item prop="source">
+                <el-select placeholder="请选择入库来源" v-model="queryParams.source">
+                    <el-option v-for="(item,index) in sourceList" :key="index" :label="item.dictLabel" :value="item.dictValue" />
+                    <!-- <el-option label="测评预警" value="1" />
                     <el-option label="心理访谈" value="2" />
                     <el-option label="咨询记录" value="3" />
                     <el-option label="心理日报" value="4" />
                     <el-option label="心理周报" value="5" />
                     <el-option label="心理月报" value="6" />
                     <el-option label="咨询预约" value="7" />
-                    <el-option label="危机事件" value="8" />
+                    <el-option label="危机事件" value="8" /> -->
                 </el-select>
             </el-form-item>
             <el-form-item>
@@ -178,9 +178,11 @@
 	import { getCrisisList,perRemind,exportCrisis } from '@/api/crisis'
 	import {getStructure} from '@/api/system/structure'
 	import {getListUser} from '@/api/system/orgUser'
+	import {getDicts} from '@/api/system/dict/data'
     export default {
         data(){
             return{
+				sourceList:[],
 				treeList: [],
                 loading:false,
                 queryParams:{
@@ -190,7 +192,7 @@
 					orgId: getStorage("orgId"),
 					strId:'',
 					grade:'',
-					labelIds:''
+					source:''
                 },
                 createTime: "",
                 typeNameList:[],
@@ -224,8 +226,14 @@
             this.getList()
 			this.getTree()
 			this.getPerson()
+			this.getSourceList()
         },
         methods:{
+			getSourceList(){
+				getDicts('crisis_source').then(res => {
+					this.sourceList = res.data
+				})
+			},
 			exportClick(){
 				let arr = []
 				if(this.tableCheckedVal.length == 0){
@@ -388,9 +396,9 @@
 					pageNum: this.queryParams.pageNum,
 					pageSize: this.queryParams.pageSize,
 					userName: this.queryParams.userName,
-					strId: this.queryParams.strId[0],
+					strId: this.queryParams.strId[this.queryParams.strId.length - 1],
 					grade: this.queryParams.grade,
-					labelIds: this.queryParams.labelIds,
+					source: this.queryParams.source,
 				}
 				getCrisisList(data).then(res => {
                     this.tableData = res.rows
@@ -412,7 +420,7 @@
 					orgId: getStorage("orgId"),
 					strId:'',
 					grade:'',
-					labelIds:''
+					source:''
                 }
                 this.getList()
             },

@@ -303,7 +303,7 @@ export default {
                         let attachmentName = [];
                         this.fileList.forEach(item => {
                             attachment.push(item.url)
-                            attachmentName.push(item.fileName)
+                            attachmentName.push(item.name)
                         })
                         this.form.attachment = attachment.join(',')
                         this.form.attachmentName = attachmentName.join(',')

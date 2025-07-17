@@ -173,12 +173,11 @@
                     size="small"
                     type="primary"
                     style="margin: 0"
-                    v-for="(item, index) of detailRow.attachmentName.split('#')"
+                    v-for="(item, index) of detailRow.attachmentName.split(',')"
                     :key="index"
                     link
                     @click="downLoad(index)"
-                    >{{ item }}</el-button
-                    >
+                    >{{ item }}</el-button>
                 </div>
                 <span v-if="!detailData.attachment && isEdit2">暂无</span>
                 <el-upload
