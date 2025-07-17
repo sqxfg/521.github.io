@@ -15,7 +15,7 @@
                 <el-button icon="refresh" @click="reset">重置</el-button>
             </el-form-item>
 		</el-form>
-        <div class="formBox1" >
+        <div v-if="dataList1.length != 0 || dataList2.length != 0" class="formBox1" >
             <div v-if="this.dataList2.length > 0" style="position: relative;">   
                 <div class="typeBox" v-for="(item,index) in showTopList" :key="index">
                         <div class="dian"></div>
@@ -346,7 +346,7 @@
                 </div>
            </div>
         </div>
-        <div v-if="dataList1.length == 0 && dataList2.length == 0" class="formBox1">
+        <div v-else class="formBox1">
             <div class="noData">
                 暂无干预记录
             </div>

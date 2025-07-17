@@ -18,7 +18,7 @@
         <div class="btnPosition">
             <el-button type="primary" icon="Search" @click="crisisClick">危机干预</el-button>
         </div>
-        <div class="formBox1">
+        <div v-if="dataList1.length != 0 || dataList2.length != 0" class="formBox1">
             <div v-if="dataList2.length > 0" style="position: relative;">   
                 <div  v-for="(item,index) in showTopList" :key="index"  >
                     <div class="typeBox" v-if="isCreatedBy(item)">
@@ -377,7 +377,7 @@
                 </div>
            </div>
         </div>
-         <div v-if="dataList1.length == 0 && dataList2.length == 0" class="formBox1">
+         <div v-else class="formBox1">
             <div class="noData">
                 暂无干预记录
             </div>
@@ -599,7 +599,7 @@ export default {
         },
         reset(){
             this.queryParams.time = ''
-            this.queryParams.labelIds = ''
+            this.queryParams.source = ''
             this.getData()
         },
         BatchInter(){
@@ -615,7 +615,7 @@ export default {
             let crisisLibraryId = this.$route.query.id
             let data = {
                 crisisLibraryId,
-                labelIds:this.queryParams.labelIds,
+                source:this.queryParams.source,
                 time:this.queryParams.time
             }
             this.loading = true
