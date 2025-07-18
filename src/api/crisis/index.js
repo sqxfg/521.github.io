@@ -218,3 +218,19 @@ export function getselectOrgTaskTesterById(data) {
     params:data
   })
 }
+
+export function getCrisisOrgPersonNum(data) {
+  return request({
+    url: `/system/crisisLibrary/selectStructureByOrgId`,
+    method: 'get',
+    params:data
+  })
+}
+
+export function CrisisOrgPersonTotal(data) {
+  return request({
+    url: `/system/crisisLibrary/selectCrisisPersonnelByOrgId`,
+    method: 'get',
+    params:data
+  })
+}

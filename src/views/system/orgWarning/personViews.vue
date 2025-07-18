@@ -220,13 +220,16 @@
             <div class="el-drawer-line"></div>
             <div class="contentBox" v-if="showRecord">
                 <div class="textCCC numBox" v-if="isPl">你已选择<span class="textRed">{{this.selecteds.length}}个人</span>，请继续完善一下信息</div>
-                <div class="textCCC" style="padding-bottom: 10px;">请选择你要处理的方式</div>
-                <div style="margin-bottom:10px ;">
-                    <el-radio-group v-model="form.interveneType" class="ml-4">
-                        <el-radio-button label="2">解除预警</el-radio-button>
-                        <el-radio-button label="1">转入危机库</el-radio-button>
-                    </el-radio-group>
-                </div>
+				<div class="zhuBox">注:请先在组织结构中完善负责人信息，若未设置负责人发送后将无人接收该消息。请您知晓!</div>
+                <div style="margin-bottom:10px ;display:flex;align-items: center;">
+				 	<div class="" style="padding-right: 6px;color: #606266;">请选择你要处理的方式：</div>
+					<div >
+						<el-radio-group v-model="form.interveneType" class="ml-4">
+							<el-radio-button label="2">解除预警</el-radio-button>
+							<el-radio-button label="1">转入危机库</el-radio-button>
+						</el-radio-group>
+					</div>
+			    </div>
                 <div style="margin: 15px 0;" v-if="form.interveneType == 1">
                     <div class="typeBtnBox">
                         危险等级：
@@ -849,12 +852,13 @@
 	}
 	.textRed{
     color: red;
+	color: #409EFF;
 }
 .textCCC{
-    color: #999;
+    color: #666;
 }
 .numBox{
-    padding: 20px 0;
+    padding: 20px 0 0;
 }
 .selectTeBox{
     color: #999;
@@ -863,22 +867,25 @@
 .selectTeItem{
     margin: 10px 0;
     cursor: pointer;
+	color: #409EFF;
 }
 .contentBox{
     height: 92%;
     overflow-y: auto;
+	font-size: 14px;
 }
 .typeBtnBox{
     display: flex;
     font-size: 14px;
     color: #606266;
+	align-items: center;
 }
 .typeBtn{
-    padding: 5px 12px;
+    padding: 6px 21px;
     border-radius: 5px;
     color: #fff;
-    font-size: 12px;
-    margin: 0 10px;
+    font-size: 14px;
+    margin: 0 6px;
 	cursor: pointer;
 }
 .baccGreen{
@@ -932,4 +939,14 @@
     border: 1px solid #3794FE;
     color:#fff
 }
+ .zhuBox{
+	width: 88%;
+	color: #FB4D4F;
+	padding-bottom: 20px;
+	font-size: 12px;
+	padding-top: 5px;
+ }
+  ::v-deep .el-radio-button__inner{
+	padding: 8px 28px !important;
+ }
 </style>

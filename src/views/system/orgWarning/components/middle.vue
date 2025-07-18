@@ -148,6 +148,7 @@
             <div class="el-drawer-line"></div>
             <div class="contentBox">
                 <div class="textCCC numBox" v-if="isPl">你已选择<span class="textRed">{{this.selecteds.length}}个人</span>，请继续完善一下信息</div>
+				<div class="zhuBox">注:请先在组织结构中完善负责人信息，若未设置负责人发送后将无人接收该消息。请您知晓!</div>
                 <div style="margin-bottom:10px ;display:flex;align-items: center;padding-top: 10px;">
                 	<div class="" style="color: #606266;padding-right: 10px;font-size: 16px;">请选择你要处理的方式</div>
                     <el-radio-group v-model="form.interveneType" class="ml-4">
@@ -479,7 +480,7 @@
     color: #999;
 }
 .numBox{
-    padding: 20px 0;
+    padding: 20px 0 0;
 }
 .selectTeBox{
     color: #999;
@@ -553,6 +554,13 @@
 } */
  ::v-deep .el-radio-button__inner{
 	padding: 8px 28px !important;
+ }
+.zhuBox{
+	width: 88%;
+	color: #FB4D4F;
+	padding-bottom: 20px;
+	font-size: 12px;
+	padding-top: 5px;
  }
 </style>
 

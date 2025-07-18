@@ -60,18 +60,18 @@ const props = defineProps({
 
 watch(() => props.list, (newValue, oldValue) => {
   let yearAllEval = [
-    { value: newValue.crisisSexList[0].maleCount, itemStyle: { color: '#3E87E1' } }, // 红色边框
-    { value: newValue.crisisSexList[1].maleCount, itemStyle: { color: '#3E87E1' } }, // 绿色边框
-    { value: newValue.crisisSexList[2].maleCount, itemStyle: { color: '#3E87E1' } }, // 蓝色边框
-    { value: newValue.crisisSexList[3].maleCount, itemStyle: { color: '#3E87E1' } },  // 黄色边框
-    { value: newValue.crisisSexList[4].maleCount, itemStyle: { color: '#3E87E1' } },  // 黄色边框
+    { value: newValue.crisisSexList[0].maleCount, itemStyle: { color: '#3E87E1' } },
+    { value: newValue.crisisSexList[1].maleCount, itemStyle: { color: '#3E87E1' } },
+    { value: newValue.crisisSexList[2].maleCount, itemStyle: { color: '#3E87E1' } },
+    { value: newValue.crisisSexList[3].maleCount, itemStyle: { color: '#3E87E1' } }, 
+    { value: newValue.crisisSexList[4].maleCount, itemStyle: { color: '#3E87E1' } }, 
   ]
   let yearAllEval2 = [
-    { value: newValue.crisisSexList[0].femaleCount, itemStyle: { color: '#F6A9FF' } }, // 红色边框
-    { value: newValue.crisisSexList[1].femaleCount, itemStyle: { color: '#F6A9FF' } }, // 绿色边框
-    { value: newValue.crisisSexList[2].femaleCount, itemStyle: { color: '#F6A9FF' } }, // 蓝色边框
-    { value: newValue.crisisSexList[3].femaleCount, itemStyle: { color: '#F6A9FF' } },  // 黄色边框
-    { value: newValue.crisisSexList[4].femaleCount, itemStyle: { color: '#F6A9FF' } },  // 黄色边框
+    { value: newValue.crisisSexList[0].femaleCount, itemStyle: { color: '#F6A9FF' } },
+    { value: newValue.crisisSexList[1].femaleCount, itemStyle: { color: '#F6A9FF' } },
+    { value: newValue.crisisSexList[2].femaleCount, itemStyle: { color: '#F6A9FF' } },
+    { value: newValue.crisisSexList[3].femaleCount, itemStyle: { color: '#F6A9FF' } }, 
+    { value: newValue.crisisSexList[4].femaleCount, itemStyle: { color: '#F6A9FF' } }, 
   ]
 
   let yjdata = [

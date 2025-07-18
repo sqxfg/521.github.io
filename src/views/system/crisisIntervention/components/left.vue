@@ -28,7 +28,7 @@
                         </div>
                         <!-- 出库 -->
                         <div class="type1" v-if="item.addType == 1">
-                            <div class="nameBox">{{ item.nickName }}</div>
+                            <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                             <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
                             <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
                             <div class="contentPadd" v-if="item.reviewStatus == 4">驳回原因：{{item.outboundExamineReason}}</div>
@@ -94,7 +94,7 @@
                         </div>
                         <!-- 入库 -->
                         <div class="type1" v-if="item.addType == 0 && item.source != 7">
-                            <div class="nameBox">{{ item.nickName }}</div>
+                            <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                             <div class="contentPadd">通过
                                 {{item.sourceName}}
                                 添加了记录数据；标记危机等级为【
@@ -126,7 +126,7 @@
                         </div>
                         <!-- 危机事件 -->
                         <div class="type1" v-if="item.addType == 0 && item.source == 7">
-                            <div class="nameBox">{{ item.nickName }}</div>
+                            <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                             <div class="contentPadd">通过
                                 {{item.sourceName}}
                                 添加了记录数据；标记危机等级为【
@@ -164,7 +164,7 @@
                         </div>
                         <!-- 添加危机人 -->
                         <div class="type1" v-if="item.addType == 2">
-                            <div class="nameBox">{{ item.nickName }}</div>
+                            <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                             <div class="contentPadd">通过
                                 {{item.sourceName}}添加了记录数据；标记危机等级为【
                                 {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
@@ -225,7 +225,7 @@
                                 </div>
                                 <!-- 出库 -->
                                 <div class="type1" v-if="item.addType == 1">
-                                    <div class="nameBox">{{ item.nickName }}</div>
+                                    <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                                     <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
                                     <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
                                     <div class="contentPadd" v-if="item.reviewStatus == 4">驳回原因：{{item.outboundExamineReason}}</div>
@@ -307,7 +307,7 @@
                                 </div>
                                 <!-- 危机事件 -->
                                 <div class="type1" v-if="item.addType == 0 && item.source == 7">
-                                    <div class="nameBox">{{ item.nickName }}</div>
+                                    <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                                     <div class="contentPadd">通过
                                         {{item.sourceName}}
                                         添加了记录数据；标记危机等级为【
@@ -342,7 +342,7 @@
                                 </div>
                                 <!-- 添加危机人 -->
                                 <div class="type1" v-if="item.addType == 2">
-                                    <div class="nameBox">{{ item.nickName }}</div>
+                                    <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                                     <div class="contentPadd">通过
                                         {{item.sourceName}}添加了记录数据；标记危机等级为【
                                         {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
@@ -770,14 +770,14 @@ export default {
     background-color: #fff;
 }
 .dian{
-    width: 12px;
-    height: 12px;
+    width: 20px;
+    height: 20px;
     margin: 3px;
     background-color: #ccc;
     border-radius: 50%;
     position: absolute;
     top: -3px;
-    left: 163px;
+    left: 158px;
 }
 .btnPosition{
     position:absolute;
