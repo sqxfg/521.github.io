@@ -7,7 +7,7 @@
                 </el-select>
             </el-form-item>
             <el-form-item prop="time">
-				<el-date-picker v-model="queryParams.time" placeholder="请选择干预时间" type="datetime" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right">
+				<el-date-picker v-model="queryParams.time" placeholder="请选择干预时间" type="date" format="YYYY/MM/DD" value-format="YYYY-MM-DD" align="right">
 				</el-date-picker>
 			</el-form-item>
             <el-form-item>
@@ -180,13 +180,18 @@
                         <div class="bottomBoxItem">{{item1[item1.length - 1].createTime}}至{{ item1[0].createTime }}</div>
                         <div class="bottomBoxItem">解除人：{{ item1[0].nickName }}</div>
                         <div class="bottomBoxItem">标签：{{ item1[0].sourceName }}</div>
-                        <div class="iconBoxBottom" v-if="indexList.indexOf(index1) == -1" @click="expandBottomAdd(index1)"><el-icon><ArrowDown /></el-icon></div>
-                        <div class="iconBoxBottom1" v-else  @click="expandBottomRemove(index1)"><el-icon><ArrowUp /></el-icon></div>
-                        <div class="imgBox">
-                            <img src="@/assets/images/file.png" width="90" height="90" alt="">
+                        <div class="linkIconBox" style="">
+                            <img src="@/assets/icons/Vector.png" width="19" height="20" alt="">
+                            <span style="padding-left: 10px;">已解除</span>
+                        </div>
+                        <div class="iconBoxBottom" v-if="indexList.indexOf(index1) == -1" @click="expandBottomAdd(index1)">
+                            <el-icon color="#3794FE"><ArrowDown /></el-icon>
+                        </div>
+                        <div class="iconBoxBottom1" v-else  @click="expandBottomRemove(index1)">
+                            <el-icon color="#3794FE"><ArrowUp /></el-icon>
                         </div>
                     </div>
-                    <div v-if="indexList.indexOf(index1) != -1">
+                    <div v-if="indexList.indexOf(index1) != -1" style="padding: 0 10px;padding-bottom: 25px;">
                         <div class="typeBox" v-for="(item,index) in item1" :key="index">
                             <div class="dian"></div>
                             <div class="typeTimeBox">
@@ -487,11 +492,12 @@ export default {
                 crisisLibraryId,
                 source:this.queryParams.source,
                 time:this.queryParams.time,
+                mode:1
             }
             this.loading = true
             getDEtailPro(data).then(res => {
                 let arr = []
-                if(res.data.releasedRecords.length>0){
+               if(res.data.releasedRecords.length>0){
                     let num = res.data.releasedRecords[res.data.releasedRecords.length - 1].sort
                     for(let i = 0; i <= num; i++) {
                         let arr2 = []
@@ -503,9 +509,16 @@ export default {
                         arr.push(arr2)
                     }              
                     this.dataList1 = arr
+                } else {
+                    this.dataList1 = []
                 }
-                this.dataList2 = res.data.unresolvedRecords
-                this.showTopList = this.dataList2.slice(0,2)
+                if(res.data.unresolvedRecords.length>0){
+                    this.dataList2 = res.data.unresolvedRecords
+                    this.showTopList = this.dataList2.slice(0,2)
+                } else {
+                    this.dataList2 = []
+                    this.showTopList = []
+                }
                 this.loading = false
             }).catch(err => {
                 
@@ -553,6 +566,16 @@ export default {
 </script>
 
 <style scoped>
+.linkIconBox{
+    position: absolute;
+    top: 23px;
+    right: 125px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    color: #999;
+}
 .noData{
     font-size: 25px;
     color: #999;
@@ -569,35 +592,38 @@ export default {
     overflow-y: auto;
 }
 .bottomMargin{
-    margin-top: 45px;
+    margin-top: 25px;
+    border: 1px solid #9FCEFF;
+    border-radius: 4px;
+    background-color: #EBF5FF;
 }
 .bottomBox{
     padding: 25px 20px;
-    background-color: rgb(216, 216, 216);
     display: flex;
+    align-items: center;
     position: relative;
-    margin-bottom: 20px;
 }
 .bottomBoxItem{
     color: #999;
     padding-right: 30px;
+    font-size: 14px;
 }
 .iconBox{
     position: absolute;
-    top: 0;
-    right: 100px;
+    top: 10px;
+    right: 64px;
     width: 25px;
     height: 25px;
     text-align: center;
     border: 1px solid #000;
     line-height: 1.8;
     border-radius: 50%;
-    padding: 4px 0 0 3px;
+    padding:4px 0 0 4px
 }
 .iconBox1{
     position: absolute;
-    top: 0;
-    right: 100px;
+    top: 10px;
+    right: 64px;
     width: 25px;
     height: 25px;
     text-align: center;
@@ -607,25 +633,29 @@ export default {
 }
 .iconBoxBottom{
     position: absolute;
-    top: 26px;
-    right: 100px;
+    top: 23px;
+    right: 64px;
     width: 25px;
     height: 25px;
     text-align: center;
     border: 1px solid #000;
     line-height: 1.8;
-    border-radius: 50%
+    border-radius: 50%;
+    border: 1px solid #3794FE;
+    background-color: #EBF5FF;
 }
 .iconBoxBottom1{
     position: absolute;
-    top: 26px;
-    right: 100px;
+    top: 23px;
+    right: 64px;
     width: 25px;
     height: 25px;
     text-align: center;
     border: 1px solid #000;
     line-height: 1.7;
-    border-radius: 50%
+    border-radius: 50%;
+    border: 1px solid #3794FE;
+    background-color: #EBF5FF;
 }
 .quan{
     width: 20px;
@@ -638,15 +668,16 @@ export default {
     background-color: #fff;
 }
 .dian{
-    width: 12px;
-    height: 12px;
+    width: 20px;
+    height: 20px;
     margin: 3px;
     background-color: #ccc;
     border-radius: 50%;
     position: absolute;
     top: -3px;
-    left: 161px;
+    left: 159px;
 }
+
 .btnPosition{
     position:absolute;
     top: 19px;

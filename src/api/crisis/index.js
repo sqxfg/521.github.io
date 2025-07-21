@@ -195,6 +195,7 @@ export function editRecordDetail(data) {
   })
 } 
 
+//性别危机统计
 export function getSelectSexByOrgId(data) {
   return request({
     url: `/system/crisisLibrary/selectSexByOrgId`,
@@ -203,6 +204,7 @@ export function getSelectSexByOrgId(data) {
   })
 } 
 
+//查询危机人员分类型比例统计
 export function getPersonnelByOrgId(data) {
   return request({
     url: `/system/crisisLibrary/selectPersonnelByOrgId`,
@@ -219,6 +221,7 @@ export function getselectOrgTaskTesterById(data) {
   })
 }
 
+//根据测评任务人员id查询详情
 export function getCrisisOrgPersonNum(data) {
   return request({
     url: `/system/crisisLibrary/selectStructureByOrgId`,
@@ -227,6 +230,7 @@ export function getCrisisOrgPersonNum(data) {
   })
 }
 
+//查询危机人数(危机人员以及解除人员统计数)
 export function CrisisOrgPersonTotal(data) {
   return request({
     url: `/system/crisisLibrary/selectCrisisPersonnelByOrgId`,

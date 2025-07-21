@@ -19,17 +19,9 @@
                     :props="{ checkStrictly: true, value: 'strId', label: 'strName' }" clearable placeholder="请选择所属组织"
                     v-model="queryParams.strId"></el-cascader>
                 </el-form-item>
-                <el-form-item prop="labelIds">
-                    <el-select placeholder="请选择入库来源" v-model="queryParams.labelIds">
-                        <el-option label="直接添加" value="0" />
-                        <el-option label="测评预警" value="1" />
-                        <el-option label="心理访谈" value="2" />
-                        <el-option label="咨询记录" value="3" />
-                        <el-option label="心理日报" value="4" />
-                        <el-option label="心理周报" value="5" />
-                        <el-option label="心理月报" value="6" />
-                        <el-option label="咨询预约" value="7" />
-                        <el-option label="危机事件" value="8" />
+                <el-form-item prop="source">
+                    <el-select placeholder="请选择入库来源" v-model="queryParams.source">
+                        <el-option v-for="(item,index) in sourceList" :key="index" :label="item.dictLabel" :value="item.dictValue" />
                     </el-select>
                 </el-form-item>
                 <el-form-item prop="grade">
@@ -48,9 +40,9 @@
                 <el-form-item prop="reviewStatus">
                     <el-select placeholder="请选择预审状态" v-model="queryParams.reviewStatus">
                         <el-option label="全部" value="" />
-                        <el-option label="预审中" value="1" />
-                        <el-option label="预审拒绝" value="4" />
-                        <el-option label="预审通过" value="5" />
+                        <el-option label="入库预审中" value="1" />
+                        <el-option label="入库预审通过" value="2" />
+                        <el-option label="入库预审拒绝" value="6" />
                     </el-select>
                 </el-form-item>
                 <el-form-item>
@@ -92,7 +84,7 @@
                             <el-button size="small" type="primary" link @click="lookDetail(scope.row)">
                                 查看
                             </el-button>
-                            <el-button size="small" type="primary" link @click="BatchInter(scope.row)">
+                            <el-button size="small" type="primary" v-if="scope.row.reviewStatus == 1" link @click="BatchInter(scope.row)">
                                 预审
                             </el-button>
                         </template>
@@ -142,8 +134,8 @@
                                 <div>{{showDetail.submittedBy}}</div>
                             </div>
                             <div class="items">
-                                <div class="typeBtnBox">
-                                    <span style="color: #666;font-size: 16px;">报送危机等级：</span>
+                                <div class="typeBtnBox1">
+                                    <span style="color: #666;font-size: 14px;">报送危机等级：</span>
                                     <div v-if="showDetail.gradeLevelName == '正常'" :class="['typeBtn', 'SelbaccGreen']">正常</div>
                                     <div v-if="showDetail.gradeLevelName == '关注'" :class="['typeBtn', 'Selnormal' ]">关注</div>
                                     <div v-if="showDetail.gradeLevelName == '风险'" :class="['typeBtn', 'Selbaccyellow']">风险</div>
@@ -164,8 +156,8 @@
                                 <div>{{showDetail.name}}</div>
                             </div>
                             <div class="items">
-                                <div class="typeBtnBox">
-                                    <span style="color: #000;">危机等级：</span>
+                                <div class="typeBtnBox1">
+                                    <span style="color: #666;">危机等级：</span>
                                     <div v-if="showDetail.gradeLevelName == '正常'" :class="['typeBtn', 'SelbaccGreen']">正常</div>
                                     <div v-if="showDetail.gradeLevelName == '关注'" :class="['typeBtn', 'Selnormal' ]">关注</div>
                                     <div v-if="showDetail.gradeLevelName == '风险'" :class="['typeBtn', 'Selbaccyellow']">风险</div>
@@ -194,8 +186,8 @@
                         <div class="proTitile">请选择你的审核等级，审核后点击确定即可</div>
                         <div>
                             <div class="typeBtnBox">
-                                <span style="color: red;">*</span><span style="color: #000;">危机等级：</span>
-                                <div @click="clickBtn('0')" :class="['typeBtn1', 'baccBlue',degreeType == 0 && 'SelbaccGreen' ]">正常  
+                                <span style="color: red;">*</span><span style="color: #666;">危机等级：</span>
+                                <div @click="clickBtn('0')" :class="['typeBtn1', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
                                 </div>
                                 <div @click="clickBtn('1')" :class="['typeBtn1', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
                                 </div>
@@ -213,7 +205,7 @@
                         </div>
                     </div>
                 </div>
-                <div slot="footer" class="el-drawer-btns">
+                <div slot="footer" v-if="title != '查看详情'" class="el-drawer-btns">
                     <el-button @click="cancel">取 消</el-button>
                     <el-button type="primary" @click="submitForm">确 定</el-button>
                 </div>
@@ -227,6 +219,7 @@ import {getStorage} from '@/utils/auth'
 import {getCrisisSet,getStoreRecordsList,storeExamine} from '@/api/crisis'
 import {getStructure} from '@/api/system/structure'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import {getDicts} from '@/api/system/dict/data'
 export default {
     data(){
         return{
@@ -258,14 +251,21 @@ export default {
 
             },
             showDetail:{},
-            treeList:[]
+            treeList:[],
+            sourceList:[]
         }
     },
     mounted(){
         this.getCrisisSet()
         this.getTree()
+        this.getSourceList()
     },
     methods:{
+        getSourceList(){
+			getDicts('crisis_source').then(res => {
+				this.sourceList = res.data
+			})
+		},
         toSeting(){
             this.$router.push({
               path: "/intervene/crisisSetting",
@@ -402,7 +402,7 @@ export default {
                 orgId:getStorage('orgId'),
                 searchValue: this.queryParams.searchValue,
 				grade: this.queryParams.grade,
-				labelIds: this.queryParams.labelIds,
+				source: this.queryParams.source,
             }
             if(this.queryParams.strId){
                 data.strId = this.queryParams.strId[0]
@@ -446,15 +446,28 @@ export default {
 .typeBtnBox{
     display: flex;
     font-size: 14px;
+    align-items: center;
     color: #606266;
     padding: 20px 0;
+}
+.typeBtnBox1{
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #606266;
 }
 .typeBtn{
     padding: 5px 12px;
     border-radius: 5px;
     color: #fff;
     font-size: 13px;
-    margin: 0 10px;
+    cursor: pointer;
+}
+.typeBtn1{
+    padding: 5px 12px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 13px;
     cursor: pointer;
 }
 .typeBtn1{
@@ -517,7 +530,7 @@ export default {
     color:#fff
 }
 .yuayin{
-    min-width: 20%;
+    /* min-width: 20%; */
 }
 .contentItem{
     padding: 20px 0;
@@ -526,6 +539,7 @@ export default {
     margin-bottom: 20px;
     display: flex;
     color: #666;
+    font-size: 14px;
 }
 .noOpen{
     height: 100%;
@@ -555,9 +569,10 @@ export default {
     padding-right: 20px;
 }
 .detailItem{
+    font-size: 14px;
     display: flex;
-    justify-content: space-between;
-    padding: 20px 20px 10px 0;
+    /* padding: 20px 20px 10px 0; */
+    padding-bottom: 20px;
     color: #666;
 }
 </style>
