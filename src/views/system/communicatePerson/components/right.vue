@@ -326,6 +326,11 @@ export default {
             trigger: "change",
           },
         ],
+        mentalityStatus: [
+          {
+            required: true,
+          },
+        ],
       },
       rows: "",
       degreeType:'1'
@@ -343,8 +348,7 @@ export default {
       this.showDialog = false;
     },
     submitForm(e) {
-      console.log(this.formVal);
-      
+      this.formVal.mentalityStatus = this.degreeType
       this.$refs[e].validate((val) => {
         if (val) {
           console.log(this.rows, "this.rows");
@@ -355,7 +359,6 @@ export default {
           this.formVal.level = this.rows.level;
           this.formVal.tenantName = getTenantName();
           this.formVal.visId = this.rows.visId;
-          this.formVal.mentalityStatus = this.degreeType
           editCommunicate(this.formVal).then((res) => {
             this.$message({
               message: "上报成功",

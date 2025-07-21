@@ -2,7 +2,7 @@
     <div class="contentBox" v-loading="loading">
         <el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px" >
             <el-form-item prop="source">
-                <el-select placeholder="请选择来源标签" v-model="queryParams.source">
+                <el-select clearable placeholder="请选择来源标签" v-model="queryParams.source">
                     <el-option v-for="(item,index) in sourceList" :key="index" :label="item.dictLabel" :value="item.dictValue" />
                 </el-select>
             </el-form-item>
@@ -55,15 +55,15 @@
                                     @click="downLoadRecord(item, index)"
                                     >{{ Item }}</el-button>
                             </div>
-                            <div class="contentPadd">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
+                            <div class="contentPadd" v-if="item.privacyStatus != 1">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
                             <div class="contentPadd">
-                                危机事件经过：{{ item.crisisProcess }}
+                                危机事件经过：{{ item.crisisProcess ? item.crisisProcess :'--'}}
                             </div>
                             <div class="contentPadd">
-                                危机干预过程：{{ item.interventionProcess }}
+                                危机干预过程：{{ item.interventionProcess ? item.interventionProcess : '--' }}
                             </div>
                             <div class="contentPadd">
-                                后续处理方案：{{ item.subsequentProcess }}
+                                后续处理方案：{{ item.subsequentProcess ? item.subsequentProcess : '--' }}
                             </div>
                         </div>
                         <div class="typeBtn">
@@ -231,7 +231,7 @@
                                         @click="downLoadRecord(item, index)"
                                         >{{ Item }}</el-button>
                                     </div>
-                                    <div class="contentPadd">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
+                                    <div class="contentPadd" v-if="item.privacyStatus != 1">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
                                     <div class="contentPadd">
                                         危机事件经过：{{ item.crisisProcess ? item.crisisProcess :'--'}}
                                     </div>

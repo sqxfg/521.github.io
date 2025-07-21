@@ -2,145 +2,147 @@
     <div class="backView">
          <backTop :backTitle="backTitle"></backTop>
          <div class="app-container backfroundNone">
-            <div>
-                <div class="textCCC numBox" v-if="isPl">你已选择<span class="textRed">{{tableCheckedVal.length}}个人</span>，请完善以下信息~</div>
+            <div class="contentBox">
+                <div>
+                    <div class="textCCC numBox" v-if="isPl">你已选择<span class="textRed">{{tableCheckedVal.length}}个人</span>，请完善以下信息~</div>
+                </div>
+                <el-form
+                label-width="200px"
+                class=""
+                :model="form"
+                ref="form"
+                :rules="rules"
+                >   
+                    <el-form-item prop="status" label="危机等级 : ">
+                        <!-- <div class="typeBtnBox" v-if="isEdit == true ? true : isEdit == null ? true : false">
+                            <div @click="clickBtn('0')" :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
+                            </div>
+                            <div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
+                            </div>
+                            <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
+                            </div>
+                            <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
+                            </div>
+                            <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
+                            </div>
+                        </div> -->
+                        <div class="typeBtnBox">
+                            <div :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
+                            </div>
+                            <div :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
+                            </div>
+                            <div :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                            </div>
+                            <div :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                            </div>
+                            <div :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                            </div>
+                        </div>
+                    </el-form-item>
+                    <el-form-item prop="type" label="干预方式 : " v-if="degreeType !== '0'">
+                        <el-select
+                        :disabled="!isEdit && isEdit != null"
+                        placeholder="请选择干预方式"
+                        v-model="form.type"
+                        filterable
+                        clearable
+                        class="el-drawer-input-width"
+                        >
+                        <el-option
+                            :label="item.label"
+                            :value="item.id"
+                            v-for="(item, index) of typeList"
+                            :key="index"
+                        />
+                        </el-select>
+                    </el-form-item>
+                    <el-form-item prop="crisisProcess" label="危机事件经过 : " v-if="degreeType !== '0'">
+                        <el-input
+                        :disabled="!isEdit && isEdit != null"
+                        v-model="form.crisisProcess"
+                        placeholder="请输入危机事件经过"
+                        class="el-drawer-input-width"
+                        maxlength="2000"
+                        :rows="6"
+                        input-style="width:400px;"
+                        type="textarea"
+                        />
+                    </el-form-item>
+                    <el-form-item prop="interventionProcess" label="危机干预过程 : " v-if="degreeType !== '0'">
+                        <el-input
+                        :disabled="!isEdit && isEdit != null"
+                        v-model="form.interventionProcess"
+                        placeholder="请输入危机干预过程"
+                        class="el-drawer-input-width"
+                        maxlength="2000"
+                        :rows="6"
+                        input-style="width:400px;"
+                        type="textarea"
+                        />
+                    </el-form-item>
+                    <el-form-item prop="subsequentProcess" label="后续处理方案 : " v-if="degreeType !== '0'">
+                        <el-input
+                        :disabled="!isEdit && isEdit != null"
+                        v-model="form.subsequentProcess"
+                        placeholder="请输入后续处理方案"
+                        class="el-drawer-input-width"
+                        input-style="width:400px;"
+                        maxlength="2000"
+                        :rows="6"
+                        type="textarea"
+                        />
+                    </el-form-item>
+                    <el-form-item prop="remark" label="出库备注 : " v-if="degreeType === '0'">
+                        <el-input
+                        :disabled="!isEdit && isEdit != null"
+                        v-model="form.remark"
+                        placeholder="请输入出库备注"
+                        class="el-drawer-input-width"
+                        input-style="width:400px;"
+                        maxlength="2000"
+                        :rows="6"
+                        type="textarea"
+                        />
+                    </el-form-item>
+                    <el-form-item label="附件 : " v-if="degreeType !== '0'">
+                        <el-upload
+                        :action="uploadUrl"
+                        accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
+                        :before-upload="handleUploadFileBefore"
+                        class="avatar-uploader"
+                        :headers="headers"
+                        :limit="3"
+                        :on-success="handleUploadSuccess"
+                        :on-exceed="on_exceed"
+                        :on-remove="handleRemove"
+                        :show-file-list="true"
+                        :file-list="fileList"
+                        >
+                        <el-button :disabled="!isEdit && isEdit != null" size="default">点击上传</el-button>
+                        <template #tip>
+                            <div class="el-upload__tip">
+                            支持上传jpg/jpeg/png/pdf/xlsx/xls/doc上传文件大小不能超过10M
+                            </div>
+                        </template>
+                        </el-upload>
+                    </el-form-item>
+                    <el-form-item prop="privacyStatus" label="隐私设置 : " v-if="crisisData.crisisInterventionFlag == 1">
+                        <el-tooltip
+                        class="box-item"
+                        effect="dark"
+                        content="隐私记录只有自己可查看此记录，公开状态有当前权限的管理员均可查看"
+                        placement="bottom-start"
+                        >
+                            <!-- <el-icon class="tipsBox"><QuestionFilled /></el-icon> -->
+                            <img style="margin-right: 5px;" src="@/assets/icons/Frame.png" alt="">
+                        </el-tooltip>
+                    <el-radio-group :disabled="!isEdit && isEdit != null"  v-model="form.privacyStatus" class="ml-4">
+                            <el-radio-button label="0">公开</el-radio-button>
+                            <el-radio-button label="1">隐私</el-radio-button>
+                        </el-radio-group>
+                    </el-form-item>
+                </el-form>
             </div>
-            <el-form
-            label-width="200px"
-            class="formBox"
-            :model="form"
-            ref="form"
-            :rules="rules"
-            >   
-                <el-form-item prop="status" label="危机等级 : ">
-                    <div class="typeBtnBox" v-if="isEdit == true ? true : isEdit == null ? true : false">
-                        <div @click="clickBtn('0')" :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
-                        </div>
-                        <div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
-                        </div>
-                        <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
-                        </div>
-                        <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
-                        </div>
-                        <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
-                        </div>
-                    </div>
-                    <div class="typeBtnBox" v-else>
-                        <div :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
-                        </div>
-                        <div :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
-                        </div>
-                        <div :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
-                        </div>
-                        <div :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
-                        </div>
-                        <div :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
-                        </div>
-                    </div>
-                </el-form-item>
-                <el-form-item prop="type" label="干预方式 : " v-if="degreeType !== '0'">
-                    <el-select
-                    :disabled="!isEdit && isEdit != null"
-                    placeholder="请选择干预方式"
-                    v-model="form.type"
-                    filterable
-                    clearable
-                    class="el-drawer-input-width"
-                    >
-                    <el-option
-                        :label="item.label"
-                        :value="item.id"
-                        v-for="(item, index) of typeList"
-                        :key="index"
-                    />
-                    </el-select>
-                </el-form-item>
-                <el-form-item prop="crisisProcess" label="危机事件经过 : " v-if="degreeType !== '0'">
-                    <el-input
-                    :disabled="!isEdit && isEdit != null"
-                    v-model="form.crisisProcess"
-                    placeholder="请输入危机事件经过"
-                    class="el-drawer-input-width"
-                    maxlength="2000"
-                    :rows="6"
-                     input-style="width:400px;"
-                    type="textarea"
-                    />
-                </el-form-item>
-                <el-form-item prop="interventionProcess" label="危机干预过程 : " v-if="degreeType !== '0'">
-                    <el-input
-                    :disabled="!isEdit && isEdit != null"
-                    v-model="form.interventionProcess"
-                    placeholder="请输入危机干预过程"
-                    class="el-drawer-input-width"
-                    maxlength="2000"
-                    :rows="6"
-                     input-style="width:400px;"
-                    type="textarea"
-                    />
-                </el-form-item>
-                <el-form-item prop="subsequentProcess" label="后续处理方案 : " v-if="degreeType !== '0'">
-                    <el-input
-                    :disabled="!isEdit && isEdit != null"
-                    v-model="form.subsequentProcess"
-                    placeholder="请输入后续处理方案"
-                    class="el-drawer-input-width"
-                     input-style="width:400px;"
-                    maxlength="2000"
-                    :rows="6"
-                    type="textarea"
-                    />
-                </el-form-item>
-                <el-form-item prop="remark" label="出库备注 : " v-if="degreeType === '0'">
-                    <el-input
-                    :disabled="!isEdit && isEdit != null"
-                    v-model="form.remark"
-                    placeholder="请输入出库备注"
-                    class="el-drawer-input-width"
-                     input-style="width:400px;"
-                    maxlength="2000"
-                    :rows="6"
-                    type="textarea"
-                    />
-                </el-form-item>
-                <el-form-item label="附件 : " v-if="degreeType !== '0'">
-                    <el-upload
-                    :action="uploadUrl"
-                    accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
-                    :before-upload="handleUploadFileBefore"
-                    class="avatar-uploader"
-                    :headers="headers"
-                    :limit="3"
-                    :on-success="handleUploadSuccess"
-                    :on-exceed="on_exceed"
-                    :on-remove="handleRemove"
-                    :show-file-list="true"
-                    :file-list="fileList"
-                    >
-                    <el-button :disabled="!isEdit && isEdit != null" size="default">点击上传</el-button>
-                    <template #tip>
-                        <div class="el-upload__tip">
-                        支持上传jpg/jpeg/png/pdf/xlsx/xls/doc上传文件大小不能超过10M
-                        </div>
-                    </template>
-                    </el-upload>
-                </el-form-item>
-                <el-form-item prop="privacyStatus" label="隐私设置 : " v-if="crisisData.crisisInterventionFlag == 1">
-                    <el-tooltip
-                       class="box-item"
-                       effect="dark"
-                       content="隐私记录只有自己可查看此记录，公开状态有当前权限的管理员均可查看"
-                       placement="bottom-start"
-                    >
-                        <!-- <el-icon class="tipsBox"><QuestionFilled /></el-icon> -->
-                        <img style="margin-right: 5px;" src="@/assets/icons/Frame.png" alt="">
-                    </el-tooltip>
-                   <el-radio-group :disabled="!isEdit && isEdit != null"  v-model="form.privacyStatus" class="ml-4">
-                        <el-radio-button label="0">公开</el-radio-button>
-                        <el-radio-button label="1">隐私</el-radio-button>
-                    </el-radio-group>
-                </el-form-item>
-            </el-form>
             <div class="btnBox">
                 <el-button @click="cancel('form')">取 消</el-button>
                 <el-button type="primary" @click="submitForm('form')" v-if="showBtn">确 定</el-button>
@@ -207,6 +209,12 @@ export default {
                         required: true,
                         trigger: "blur",
                         message:'请输入出库备注'
+                    },
+                ],
+                status: [
+                    {
+                        required: true,
+                        trigger: "blur",
                     },
                 ],
             },
@@ -330,7 +338,7 @@ export default {
 </script>
 
 <style scoped>
-.formBox{
+.contentBox{
     height: 88%;
     overflow-y: auto;
 }
@@ -355,7 +363,7 @@ export default {
     color: #fff;
     font-size: 14px;
     margin: 0 6px;
-	  cursor: pointer;
+	cursor: pointer;
 }
 .baccGreen{
     background-color: #B9FFD8;

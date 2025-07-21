@@ -257,6 +257,14 @@ export default {
             regName: "谈话内容",
           },
         ],
+        mentalityStatus: [
+          {
+            required: true,
+            validator: validateInputRegular,
+            trigger: "blur",
+            regName: "谈话内容",
+          },
+        ],
       },
       crisisData:''
     };
@@ -269,6 +277,7 @@ export default {
   methods: {
     // 添加/编辑框
     submitForm(formName) {
+      this.queryParams.mentalityStatus = this.degreeType
       this.$refs[formName].validate((valid) => {
         if (valid) {
           this.queryParams.personnelType = "0";
@@ -294,7 +303,6 @@ export default {
           this.queryParams.uploadFile = arr.join("#");
           this.queryParams.orgId = getStorage("orgId");
           this.queryParams.uploadName = uploadName.join("#");
-          this.queryParams.mentalityStatus = this.degreeType
           addCommunicate(this.queryParams).then((res) => {
             this.beforeClose();
             this.$message.success('操作成功')

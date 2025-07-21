@@ -224,6 +224,11 @@ export default {
             trigger: "blur",
           },
         ],
+        crisisGrade: [
+          {
+            required: true,
+          },
+        ],
       },
       dialogVisible:false,
       selectList1:[],

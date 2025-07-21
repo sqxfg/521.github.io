@@ -516,6 +516,11 @@ export default {
             regName: "咨询记录",
           },
         ],
+        handleStatus: [
+          {
+            required: true,
+          },
+        ],
       },
       visitorList: "",
       topShowDetail:{},
@@ -601,6 +606,7 @@ export default {
       this.$refs.formVal.resetFields();
     },
     submitForm(formName) {
+      this.formVal.handleStatus = this.degreeType
       this.$refs[formName].validate((valid) => {
         if (valid) {
           if (this.type == 1) {
@@ -618,7 +624,6 @@ export default {
           }
           this.formVal.enclosure = enclosure.join(",");
           this.formVal.enclosureName = enclosureName.join(",");
-          this.formVal.handleStatus = this.degreeType
           console.log(this.formVal);
           editConsultRecord(this.formVal).then((res) => {
             if (res.code == "200") {

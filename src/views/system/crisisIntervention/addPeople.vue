@@ -150,6 +150,7 @@
                     v-model="form.familNum"
                     placeholder="请输入..."
                     class="el-drawer-input-width"
+                    min="0"
                     type="number"
                     />
                 </el-form-item>
@@ -174,7 +175,7 @@
                     v-model="form.emergencyContactOne"
                     placeholder="请输入..."
                     class="el-drawer-input-width"
-                    type="number"
+                    type="type"
                     />
                 </el-form-item>
                 <el-form-item prop="emergencyContactTwo" label="紧急联系人电话2 : ">
@@ -182,7 +183,7 @@
                     v-model="form.emergencyContactTwo"
                     placeholder="请输入..."
                     class="el-drawer-input-width"
-                    type="number"
+                    type="type"
                     />
                 </el-form-item>
                <!-- </div> -->
@@ -240,7 +241,12 @@ export default {
                     {
                         required: true,
                         trigger: "blur",
-                        message:'请选择危机人'
+                        message:'请输入危机经过'
+                    },
+                ],
+                grade:[
+                    {
+                        required: true,
                     },
                 ],
             },
@@ -294,9 +300,9 @@ export default {
             this.degreeType = type
         },
         submitForm(){
+            this.form.grade = this.degreeType
             this.$refs['form'].validate((val) => {
                 if(val){
-                    this.form.grade = this.degreeType
                     this.form.orgId = getStorage('orgId')
                     if(this.fileList.length > 0 ){
                         let attachment = [];

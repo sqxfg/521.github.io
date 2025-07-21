@@ -132,6 +132,7 @@
                                 v-model="queryParams.familNum"
                                  class="el-drawer-input-width"
                                 placeholder="请输入..."
+                                min="0"
                                 type="number"
                                 />
                             </el-form-item> 
@@ -275,6 +276,7 @@
 import { getOrgVisitor } from "@/api/system/orgVisitor";
 import { getTenantName, getToken, getStorage } from "@/utils/auth";
 import { addCrisisevents } from "@/api/system/psychologicalWork";
+import { phonePass } from "@/utils/validate"
 export default {
     data(){
         return{
@@ -368,12 +370,29 @@ export default {
 					trigger: 'blur',
 					message: "请输入处理结果"
 				}],
+                grade: [{
+					required: true,
+					trigger: 'blur',
+					message: "请选择危机等级"
+				}],
+                contactPhone: [{
+					validator:phonePass,
+					trigger: 'blur',
+				}],
+                emergencyContactOne: [{
+                    validator:phonePass,
+					trigger: 'blur',
+				}],
+                emergencyContactTwo: [{
+					validator:phonePass,
+					trigger: 'blur',
+				}],
+
             }
         }
     },
     methods:{
         changeName(e){
-            console.log(e);
 			this.visitorList.forEach(item => {
 				if (item.visitorId == e) {
 					this.queryParams.strId = item.strId

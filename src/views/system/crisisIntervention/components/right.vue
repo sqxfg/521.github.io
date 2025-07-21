@@ -15,10 +15,10 @@
         <div class="infoBox">
             <div class="infoItem">人员姓名：<span>{{detailData.name}}  </span></div>
             <div class="infoItem">人员账号：<span>{{detailData.nickName}}</span></div>
-            <div class="infoItem">民族：<span>{{detailData.nationName}}</span></div>
+            <div class="infoItem">民族：<span>{{detailData.nationName ? detailData.nationName : '--'}}</span></div>
             <div class="infoItem">人员类型：<span>{{detailData.visTypeLabel}}</span></div>
             <div class="infoItem">性别：<span>{{detailData.sex == 0 ? '女' : '男'}}</span></div>
-            <div class="infoItem">出生日期：<span>{{detailData.birthday}}</span></div>
+            <div class="infoItem">出生日期：<span>{{detailData.birthday ? detailData.birthday : '--'}}</span></div>
             <div class="infoItem">所属组织：<span>{{ detailData.strName }}</span></div>
         </div>
         <div class="tabBox iconBox">
@@ -82,7 +82,7 @@
                 </el-select>
             </div>
             <div class="infoItem">家庭结构类型：
-                <span v-if="isEdit1">{{detailData.familyType}} </span>
+                <span v-if="isEdit1">{{detailData.familyType == 0 ? '原生家庭' : detailData.familyType == 1 ? '单亲' :detailData.familyType == 2 ? '重组':'留守'}} </span>
                 <el-select  v-else
                     placeholder="请选择..."
                     v-model="form1.familyType"
@@ -99,11 +99,11 @@
                 </el-select>
             </div>
             <div class="infoItem">兄弟姐妹数量：
-                <span v-if="isEdit1">{{detailData.familNum}} </span>
-                <el-input v-else v-model="form1.familNum" placeholder="请输入..." class="el-drawer-input-width" type="number" />
+                <span v-if="isEdit1">{{detailData.familyNum}} </span>
+                <el-input v-else v-model="form1.familyNum" placeholder="请输入..." class="el-drawer-input-width" type="number" />
             </div>
             <div class="infoItem">亲子关系评分：
-                <span v-if="isEdit1">{{detailData.relationshipRating}} </span>
+                <span v-if="isEdit1">{{detailData.relationshipRating == 0 ? '亲密' : detailData.relationshipRating == 1 ? '一般' :detailData.relationshipRating == 2 ? '紧张':'敌对'}} </span>
                 <el-select
                     v-else
                     placeholder="请选择..."
@@ -173,7 +173,7 @@
                     size="small"
                     type="primary"
                     style="margin: 0"
-                    v-for="(item, index) of detailRow.attachmentName.split(',')"
+                    v-for="(item, index) of detailData.attachmentName.split(',')"
                     :key="index"
                     link
                     @click="downLoad(index)"
@@ -221,12 +221,14 @@ export default {
                 contactAddress:'',
                 differentPlacesFlag:'',
                 familyType:'',
-                familNum:'',
+                familyNum:'',
                 relationshipRating:'',
                 emergencyContactOne:'',
                 emergencyContactTwo:'',
             },
             form2:{
+                attachment:'',
+                attachmentName:'',
                 subsequentProcess:''
             },
             uploadUrl: import.meta.env.VITE_APP_BASE_API + "/file/upload",
@@ -235,6 +237,7 @@ export default {
                 Authorization: "Bearer " + getToken(),
                 Tenantname: getTenantName(),
             },
+            phoneRegex : /^1[3-9]\d{9}$/
         }
     },
     methods:{
@@ -272,7 +275,7 @@ export default {
             })
         },
         downLoad(index) {
-            window.open(this.detailRow.attachment.split("#")[index], "_self");
+            window.open(this.detailData.attachment.split(",")[index], "_self");
         },
         startEdit(type) {
             if (type === 1){
@@ -281,24 +284,22 @@ export default {
                 this.form1.parentType = this.detailData.parentType
                 this.form1.contactPhone = this.detailData.contactPhone
                 this.form1.contactAddress = this.detailData.contactAddress
-                this.form1.differentPlacesFlag = Number(this.detailData.differentPlacesFlag)
-                this.form1.familyType = Number(this.detailData.familyType)
-                this.form1.familNum = this.detailData.familNum
-                this.form1.relationshipRating = Number(this.detailData.relationshipRating)
+                this.form1.differentPlacesFlag = this.detailData.differentPlacesFlag ? Number(this.detailData.differentPlacesFlag): ''
+                this.form1.familyType = this.detailData.familyType ? Number(this.detailData.familyType) : ''
+                this.form1.familyNum = this.detailData.familyNum
+                this.form1.relationshipRating = this.detailData.relationshipRating ? Number(this.detailData.relationshipRating) : ''
                 this.form1.emergencyContactOne = this.detailData.emergencyContactOne
                 this.form1.emergencyContactTwo = this.detailData.emergencyContactTwo
-
                 this.form1.id = this.detailData.id
-
             } else {
                 this.isEdit2 = false;
-                if(this.detailData.attachment){
-                    detailRow.attachmentName.split('#').forEach((item,index) => {
-                        this.fileList.push({name:item,url:detailRow.attachmentName.split('#')[index]})
-                    })
-                }
                 this.form2.subsequentProcess = this.detailData.remark
                 this.form2.id = this.detailData.id
+                if(this.detailData.attachment){
+                    this.detailData.attachmentName.split(',').forEach((item,index) => {
+                        this.fileList.push({name:item,url:detailData.attachmentName.split(',')[index]})
+                    })
+                }
 
             } 
         },
@@ -312,7 +313,7 @@ export default {
                     contactAddress:'',
                     differentPlacesFlag:'',
                     familyType:'',
-                    familNum:'',
+                    familyNum:'',
                     relationshipRating:'',
                     emergencyContactOne:'',
                     emergencyContactTwo:'',
@@ -329,8 +330,28 @@ export default {
         
         saveEdit(type) {
             if(type == 1){
+                if(this.form1.contactPhone != ''){
+                    if (!this.phoneRegex.test(this.form1.contactPhone)) {
+                        this.$message.error('请输入正确的联系方式格式')
+                        return
+                    }
+                }
+                if(this.form1.emergencyContactOne != ''){
+                    if (!this.phoneRegex.test(this.form1.emergencyContactOne)) {
+                        this.$message.error('请输入正确的紧急联系人电话1格式')
+                        return
+                    }
+                }
+                if(this.form1.emergencyContactTwo != ''){
+                    if (!this.phoneRegex.test(this.form1.emergencyContactTwo)) {
+                        this.$message.error('请输入正确的紧急联系人电话2格式')
+                        return
+                    }
+                }
                 editCrisisPerson(this.form1).then(res => {
-                    this.$message.succes('操作成功')
+                    this.$message.success('操作成功')
+                    this.getData()
+                    this.cancelEdit(type);
                 })
             } else {
                 if(this.fileList.length > 0){
@@ -338,18 +359,17 @@ export default {
                     let attachmentName = [];
                     this.fileList.forEach(item => {
                         attachment.push(item.url)
-                        attachmentName.push(item.fileName)
+                        attachmentName.push(item.name)
                     })
                     this.form2.attachment = attachment.join(',')
                     this.form2.attachmentName = attachmentName.join(',')
-                    console.log(this.form2);
                 }
                 editCrisisPerson(this.form2).then(res => {
                     this.$message.success('操作成功')
+                    this.getData()
+                    this.cancelEdit(type);
                 })
             }
-            this.getData()
-            this.cancelEdit(type);
         }
     },
     mounted(){

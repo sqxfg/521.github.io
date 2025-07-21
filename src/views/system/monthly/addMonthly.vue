@@ -184,6 +184,9 @@
 						validator: validateInputRegular,
 						trigger: 'blur'
 					}],
+					crisisGrade: [{
+						required: true,
+					}],
 				},
 				dialogVisible:false,
 				selectList1:[],

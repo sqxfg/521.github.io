@@ -211,7 +211,7 @@
       size="500px"
       title="添加记录"
     >
-      <el-form label-width="120px" :model="addData"  ref="formRef">
+      <el-form label-width="120px" :model="addData" :rules="addformRules"  ref="formRef">
          <el-form-item label="姓名 :">
             <el-input
               v-model="msg.nickName"
@@ -219,7 +219,7 @@
               disabled
             />
           </el-form-item>
-          <el-form-item label="危机等级 : ">
+          <el-form-item prop="psychologicalStatus" label="危机等级 : ">
               <div class="typeBtnBox">
                   <div @click="clickBtn('0')" :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
                   </div>
@@ -331,6 +331,15 @@ const data = ref({
   counselorId: "",
   modelDetailId: "",
 });
+const addformRules= {
+	psychologicalStatus: [
+		{
+			required: true,
+			message: "内容不能为空",
+			trigger: "blur",
+		},
+	],
+}
 const uploadUrl = import.meta.env.VITE_APP_BASE_API + "/file/upload";
 const fileList =ref([]);
 const headers= ref({Authorization: "Bearer " + getToken()});

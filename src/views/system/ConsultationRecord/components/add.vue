@@ -201,6 +201,11 @@ export default {
             regName: "咨询记录",
           },
         ],
+        handleStatus: [
+          {
+            required: true,
+          },
+        ],
       },
       visitorList: "",
       crisisData:''
@@ -270,6 +275,7 @@ export default {
     },
     // 添加/编辑框
     submitForm(formName) {
+      this.formVal.handleStatus = this.degreeType
       this.$refs[formName].validate((valid) => {
         if (valid) {
           if (this.type == 1) {

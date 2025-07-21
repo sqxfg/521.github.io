@@ -35,7 +35,7 @@
                             <div class="typeBtn">
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" 
-                                v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" 
+                                v-if="(item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8) && item.privacyStatus == 1" 
                                 @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary" 
@@ -66,23 +66,23 @@
                                         @click="downLoadRecord(item, index)"
                                         >{{ Item }}</el-button>
                                 </div>
-                                <div class="contentPadd">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
+                                <div class="contentPadd" v-if="item.privacyStatus != 1">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
                                 <div class="contentPadd">
-                                    危机事件经过：{{ item.crisisProcess }}
+                                    危机事件经过：{{ item.crisisProcess ? item.crisisProcess :'--'}}
                                 </div>
                                 <div class="contentPadd">
-                                    危机干预过程：{{ item.interventionProcess }}
+                                    危机干预过程：{{ item.interventionProcess ? item.interventionProcess : '--' }}
                                 </div>
                                 <div class="contentPadd">
-                                    后续处理方案：{{ item.subsequentProcess }}
+                                    后续处理方案：{{ item.subsequentProcess ? item.subsequentProcess : '--' }}
                                 </div>
                             </div>
                             <div class="typeBtn">
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" 
-                                v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" 
+                                v-if="(item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8) && item.privacyStatus == 1" 
                                 @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
-                                <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary"
                                 v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
                                 @click="lookReport(item,orgindex)" 
@@ -113,7 +113,7 @@
                             <div class="typeBtn">
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" 
-                                v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" 
+                                v-if="(item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8) && item.privacyStatus == 1" 
                                 @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link 
@@ -151,7 +151,7 @@
                             <div class="typeBtn">
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" 
-                                v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" 
+                                v-if="(item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8) && item.privacyStatus == 1" 
                                 @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link 
@@ -185,7 +185,7 @@
                             <div class="typeBtn">
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" 
-                                v-if="item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8" 
+                                v-if="(item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8) && item.privacyStatus == 1" 
                                 @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link 
@@ -259,7 +259,7 @@
                                             @click="downLoadRecord(item, index)"
                                             >{{ Item }}</el-button>
                                         </div>
-                                        <div class="contentPadd">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
+                                        <div class="contentPadd" v-if="item.privacyStatus != 1">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
                                         <div class="contentPadd">
                                             危机事件经过：{{ item.crisisProcess ? item.crisisProcess : '--' }}
                                         </div>
@@ -271,7 +271,7 @@
                                         </div>
                                     </div>
                                     <div class="typeBtn">
-                                        <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                                        <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8'" @click="goDetail(item)" link >查看详情</el-button>
                                         <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link
                                         v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
                                         @click="lookReport(item,orgindex)"

@@ -42,7 +42,7 @@
 					type="primary" plain @click="AgainTest()">再次测评</el-button>
 			</el-col> -->
             <el-col :span="1.5">
-				<el-button class="" type="primary" plain @click="handleClick('1')">批量处理</el-button>
+				<el-button class="" :disabled="isJoincrisis" type="primary" plain @click="handleClick('1')">批量处理</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="" type="primary" plain @click="exportRecord()">导出预警报告</el-button>
@@ -51,10 +51,9 @@
 				<el-button class="" type="primary" plain @click="exportWarningName()">导出预警名单</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-button class="" type="warning" plain @click="handleClick('1')">转入危机库</el-button>
+				<el-button class="" :disabled="isJoincrisis" type="warning" plain @click="handleClick('3')">转入危机库</el-button>
 			</el-col>
 			<!-- <el-col :span="1.5">
-
 				<el-button class="" type="primary" v-if="visType!='18'" plain
 					@click="AgainReferral('1')">转介</el-button>
 			</el-col> -->
@@ -232,6 +231,7 @@
 			    </div>
                 <div style="margin: 15px 0;" v-if="form.interveneType == 1">
                     <div class="typeBtnBox">
+						<span style="color: red;">*</span>
                         危险等级：
 						<div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
 						</div>
@@ -272,13 +272,19 @@
                         />
                     </el-form-item>
                 </el-form>
-                <div class="selectTeBox">
+                <div class="selectTeBox" v-if="form.interveneType==2">
                     点击以下文字可直接进行选择:
                     <div class="selectTeItem" @click="selectText('1')">根据人员测评时长判定人员作答不合理，建议重新测评</div>
                     <div class="selectTeItem" @click="selectText('2')">测评人的测评数据存在前后矛盾问题，建议重新测评</div>
                     <div class="selectTeItem" @click="selectText('3')">测评人员数据存在严重的虚假/不认真测评，数据无效</div>
                     <div class="selectTeItem" @click="selectText('4')">经线下沟通，该学生各项心理状态正常，解除预警</div>
                     <div class="selectTeItem" @click="selectText('5')">其他问题解除</div>
+                </div>
+				<div class="selectTeBox" v-if="form.interveneType==1">
+                    点击以下文字可直接进行选择:
+                    <div class="selectTeItem" @click="selectText('6')">线下沟通，该人员确实存在心理问题，需要重点关注</div>
+                    <div class="selectTeItem" @click="selectText('7')">量表反馈问题有待专业心理咨询师评估，请重点关注</div>
+                    <div class="selectTeItem" @click="selectText('8')">其他问题需要转入危机库进行</div>
                 </div>
             </div>
             <div v-if="showRecord" slot="footer" class="el-drawer-btns">
@@ -386,7 +392,7 @@
 				open:false,
 				isPl:false,
 				form:{
-					interveneType:1,
+					interveneType:2,
 					interveneContent:'',
 					warnType:'0',
 					dataJson:[],
@@ -397,7 +403,7 @@
 					interveneContent: [
 						{
 							required: true,
-							message: "解除内容不能为空",
+							message: "不能为空",
 							trigger: "blur",
 						},
 					],
@@ -407,7 +413,8 @@
 				clicktype:'',
 				showRecord:true,
 				recordDetail:{},
-                importData:{}
+                importData:{},
+				isJoincrisis:false
 			};
 		},
 		components: {
@@ -566,13 +573,17 @@
 			handleClick(type,row){
 				this.clicktype = type
 				this.showRecord = true
-				if(type == '1'){
+				if(type == '1' || type == '3'){
 					if(this.selecteds.length == 0){
 						this.$message.error('请选择需要处理的人员！')
 						return
 					}
 					this.isPl = true
-					this.title = '批量处理'
+					if(type == 1){
+						this.title = '批量处理'
+					}else {
+						this.title = '转入危机库'
+					}
 				} else {
 					this.isPl = false
 					this.title = '预警处理'
@@ -630,11 +641,23 @@
 			selectVal(rows, row) {
 				this.selecteds = rows;
 				this.tableCheckedVal = rows
+				if(this.selecteds.length == 0){
+					return this.isJoincrisis = false
+				}
+				this.isJoincrisis = this.selecteds.some(item => {
+					return item.interveneStatus != 0 
+				})
 			},
 			//全选
 			getSelectAllVal(val) {
 				this.selecteds = val
 				this.tableCheckedVal = val
+				if(this.selecteds.length == 0){
+					return this.isJoincrisis = false
+				}
+				this.isJoincrisis = this.selecteds.some(item => {
+					return item.interveneStatus != 0 
+				})
 			},
 			goWarningProcessing(type, row) {
 				if (type == "isBatch") {
@@ -780,17 +803,23 @@
 			this.degreeType = type
 			},
 			selectText(type) {
-			if(type == '1'){
-				this.form.content = '根据人员测评时长判定人员作答不合理，建议重新测评'
-			} else if(type == '2'){
-				this.form.content = '测评人的测评数据存在前后矛盾问题，建议重新测评'
-			} else if(type == '3'){
-				this.form.content = '测评人员数据存在严重的虚假/不认真测评，数据无效'
-			} else if(type == '4'){
-				this.form.content = '经线下沟通，该学生各项心理状态正常，解除预警'
-			} else if(type == '5'){
-				this.form.content = '其他问题解除'
-			}
+				if(type == '1'){
+					this.form.content = '根据人员测评时长判定人员作答不合理，建议重新测评'
+				} else if(type == '2'){
+					this.form.content = '测评人的测评数据存在前后矛盾问题，建议重新测评'
+				} else if(type == '3'){
+					this.form.content = '测评人员数据存在严重的虚假/不认真测评，数据无效'
+				} else if(type == '4'){
+					this.form.content = '经线下沟通，该学生各项心理状态正常，解除预警'
+				} else if(type == '5'){
+					this.form.content = '其他问题解除'
+				} else if(type == '6'){
+					this.form.content = '线下沟通，该人员确实存在心理问题，需要重点关注'
+				} else if(type == '7'){
+					this.form.content = '量表反馈问题有待专业心理咨询师评估，请重点关注'
+				} else if(type == '8'){
+					this.form.content = '其他问题需要转入危机库进行'
+				}
 			},
 		},
 		mounted() {
