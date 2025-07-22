@@ -14,7 +14,19 @@
                 :rules="rules"
                 >   
                     <el-form-item prop="status" label="危机等级 : ">
-                        <!-- <div class="typeBtnBox" v-if="isEdit == true ? true : isEdit == null ? true : false">
+                        <div class="typeBtnBox" v-if="isEdit != null">
+                            <div :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
+                            </div>
+                            <div :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
+                            </div>
+                            <div :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
+                            </div>
+                            <div :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
+                            </div>
+                            <div :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
+                            </div>
+                        </div>
+                        <div class="typeBtnBox" v-else>
                             <div @click="clickBtn('0')" :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
                             </div>
                             <div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
@@ -25,19 +37,8 @@
                             </div>
                             <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
                             </div>
-                        </div> -->
-                        <div class="typeBtnBox">
-                            <div :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
-                            </div>
-                            <div :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
-                            </div>
-                            <div :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
-                            </div>
-                            <div :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
-                            </div>
-                            <div :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
-                            </div>
                         </div>
+                        
                     </el-form-item>
                     <el-form-item prop="type" label="干预方式 : " v-if="degreeType !== '0'">
                         <el-select
@@ -232,8 +233,6 @@ export default {
             this.$router.go(-1)
         },
         submitForm(){
-            console.log(this.form);
-            console.log(this.isEdit)
             this.$refs.form.validate( (val) => {
                 if(val){
                     if(this.form.status == 1){

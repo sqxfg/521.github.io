@@ -24,17 +24,21 @@
                         <el-select
                         placeholder="请选择..."
                         v-model="formData.storeReviewStaffIds"
-                        filterable
                         multiple
                         @change="editChange"
                         class="input-width"
-                        >
+                        >   
                             <el-option
-                                :label="item.userName"
+                                :label="item.nickName"
                                 :value="item.userId"
                                 v-for="(item, index) of userList"
                                 :key="index"
-                            />
+                            >
+                                <span style="float: left">{{ item.nickName }}</span>
+                                <span style="font-size: 13px; " >
+                                    ({{ item.userName }})
+                                </span>
+                            </el-option>
                         </el-select>
                     </el-form-item>
                 </el-col>
@@ -78,12 +82,17 @@
                         @change="editChange"
                         class="input-width"
                         >
-                            <el-option
-                                :label="item.userName"
+                             <el-option
+                                :label="item.nickName"
                                 :value="item.userId"
                                 v-for="(item, index) of userList"
                                 :key="index"
-                            />
+                            >
+                                <span style="float: left">{{ item.nickName }}</span>
+                                <span style="font-size: 13px; " >
+                                    ({{ item.userName }})
+                                </span>
+                            </el-option>
                         </el-select>
                     </el-form-item>
                 </el-col>
@@ -117,11 +126,16 @@
                 class="input-width"
                 >
                     <el-option
-                        :label="item.userName"
+                        :label="item.nickName"
                         :value="item.userId"
                         v-for="(item, index) of userList"
                         :key="index"
-                    />
+                    >
+                        <span style="float: left">{{ item.nickName }}</span>
+                        <span style="font-size: 13px; " >
+                            ({{ item.userName }})
+                        </span>
+                    </el-option>
                 </el-select>
                 <el-tooltip
                 class="box-item"
@@ -481,6 +495,13 @@ export default {
         this.isMounted = true;
     },
     methods:{
+          // 根据 userId 获取显示名称
+        getUserName(userId) {
+            console.log(userId);
+            
+            const user = this.userList.find(u => u.userId === userId);
+            return user ? `${user.nickName} (${user.userId})` : userId;
+        },
         getData(){
             let orgId = getStorage("orgId")
             getCrisisSet(orgId).then(res => {

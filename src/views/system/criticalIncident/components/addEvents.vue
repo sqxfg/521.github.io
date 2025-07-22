@@ -28,6 +28,7 @@
                     </el-form-item>
                     <el-form-item prop="vitalSignsStatus" label="当前生命体征 : ">
                         <el-select
+                        @change="liveSelect"
                         placeholder="请选择"
                         v-model="queryParams.vitalSignsStatus"
                         filterable
@@ -180,7 +181,7 @@
                                 <el-date-picker 
                                 v-model="queryParams.happenDate" 
                                 clearable 
-                                value-format="YYYY-MM-DD"
+                                value-format="YYYY-MM-DD hh:mm:ss"
                                 class="el-drawer-input-width" 
                                 type="datetime"
                                 placeholder="开始日期"></el-date-picker>
@@ -189,7 +190,7 @@
                                 <el-date-picker 
                                 v-model="queryParams.conversationDate" 
                                 clearable 
-                                value-format="YYYY-MM-DD" 
+                                value-format="YYYY-MM-DD hh:mm:ss" 
                                 class="el-drawer-input-width"
                                 type="datetime"
                                 placeholder="请选择"></el-date-picker>
@@ -205,7 +206,7 @@
                                     >
                                     <el-option
                                         :label="item.visitorName"
-                                        :value="item"
+                                        :value="item.visitorId"
                                         v-for="(item, index) of visitorList"
                                         :key="index"
                                     />
@@ -392,6 +393,12 @@ export default {
         }
     },
     methods:{
+        liveSelect(e){
+            if(e == 2){
+                this.queryParams.grade = ''
+                this.degreeType = 1
+            }
+        },
         changeName(e){
 			this.visitorList.forEach(item => {
 				if (item.visitorId == e) {
@@ -401,7 +408,6 @@ export default {
                     this.queryParams.sex = item.sex
 				}
 			})
-
         },
         getList() {
             let Data = {
@@ -419,6 +425,9 @@ export default {
 			this.$router.go(-1)
 		},
         submitForm() {
+            if(this.queryParams.vitalSignsStatus != 2){
+                this.queryParams.grade = this.degreeType
+            }
 			this.$refs['queryForm'].validate((val) => {
 				if (val) {
 					let enclosure = []
@@ -432,9 +441,11 @@ export default {
                     if(this.queryParams.RelevantUser.length > 0){
                         let arr1=[]
                         let arr2=[]
-                        this.queryParams.RelevantUser.forEach(e => {
-                            arr1.push(e.visitorId)
-                            arr2.push(e.visitorName)
+                        this.visitorList.forEach(e => {
+                            if(this.queryParams.RelevantUser.some(item => item==e.visitorId )){
+                                arr1.push(e.visitorId)
+                                arr2.push(e.visitorName)
+                            }
                         })
                         this.queryParams.relevantUser= arr1.join(",")
                         this.queryParams.relevantUserName= arr2.join(",")
@@ -442,9 +453,6 @@ export default {
 					this.queryParams.enclosure = enclosure.join(",")
 					this.queryParams.enclosureName = enclosureName.join(",")
 					this.queryParams.orgId = getStorage("orgId")
-                    if(this.queryParams.vitalSignsStatus != 2){
-                        this.queryParams.grade = this.degreeType
-                    }
 					addCrisisevents(this.queryParams).then(res => {
 						if (res.code == "200") {
 							this.$message({

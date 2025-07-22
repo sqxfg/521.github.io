@@ -78,7 +78,7 @@
                                 </div>
                             </div>
                             <div class="typeBtn">
-                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 " link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" 
                                 v-if="(item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8) && item.privacyStatus == 1" 
                                 @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
