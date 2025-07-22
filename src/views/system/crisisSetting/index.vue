@@ -29,7 +29,7 @@
                         class="input-width"
                         >   
                             <el-option
-                                :label="item.nickName"
+                                :label="item.nickName + '(' + item.userName + ')'"
                                 :value="item.userId"
                                 v-for="(item, index) of userList"
                                 :key="index"
@@ -83,7 +83,7 @@
                         class="input-width"
                         >
                              <el-option
-                                :label="item.nickName"
+                                :label="item.nickName + '(' + item.userName + ')'"
                                 :value="item.userId"
                                 v-for="(item, index) of userList"
                                 :key="index"
@@ -126,7 +126,7 @@
                 class="input-width"
                 >
                     <el-option
-                        :label="item.nickName"
+                        :label="item.nickName + '(' + item.userName + ')'"
                         :value="item.userId"
                         v-for="(item, index) of userList"
                         :key="index"
