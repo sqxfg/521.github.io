@@ -171,7 +171,7 @@
           {{ item.recordContent }}
         </el-timeline-item>
       </el-timeline>
-    </div> -->
+    </div>
     <div>
 			<el-table :data="tableData" row-key="id" style="width: 100%;  margin-bottom: 20px" border>
 				<template #empty>
@@ -289,7 +289,7 @@
             </el-upload>
 
           </el-form-item>
-        <el-form-item style="position: absolute; bottom: 5vh">
+        <el-form-item v-if="!isDisabled" style="position: absolute; bottom: 5vh">
           <el-button @click="cancle">取消</el-button>
           <el-button @click="onSubmit" type="primary">保存</el-button>
         </el-form-item>
@@ -333,6 +333,12 @@ const data = ref({
 });
 const addformRules= {
 	psychologicalStatus: [
+		{
+			required: true,
+			trigger: "blur",
+		},
+	],
+  recordContent: [
 		{
 			required: true,
 			message: "内容不能为空",
@@ -389,7 +395,6 @@ const lookDetail = (row) => {
     addData.value = res.data
     isDisabled.value = true
     showDrawer.value = true
-    console.log(row);
   })
 }
 const clickBtn = (type) => {
@@ -493,6 +498,7 @@ const addNote = () => {
     return;
   }
   showDrawer.value = true;
+  isDisabled.value = false
 };
 
 const radio = ref("");

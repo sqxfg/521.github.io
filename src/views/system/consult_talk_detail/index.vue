@@ -276,7 +276,7 @@
       size="28%"
       @open="open"
       class="el-drawer-pr"
-      title="添加人员记录"
+      title="编辑人员记录"
     >
       <div class="el-drawer-line"></div>
       <el-form
@@ -288,15 +288,15 @@
       >
         <el-form-item prop="handleStatus" label="危机等级 : ">
             <div class="typeBtnBox">
-                <div @click="clickBtn('0')" :class="['typeBtn1', 'normal',degreeType == 0 && 'selectDegreeBtn' ]">正常  
+                <div :class="['typeBtn1', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
                 </div>
-                <div @click="clickBtn('1')" :class="['typeBtn1', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                <div :class="['typeBtn1', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
                 </div>
-                <div @click="clickBtn('2')" :class="['typeBtn1', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                <div :class="['typeBtn1', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
                 </div>
-                <div @click="clickBtn('3')" :class="['typeBtn1', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                <div :class="['typeBtn1', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
                 </div>
-                <div @click="clickBtn('4')" :class="['typeBtn1', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                <div :class="['typeBtn1', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
                 </div>
             </div>
             <div style="color: #999;">非正常的等级将自动上报至危机库进行预审入库</div>
@@ -381,7 +381,7 @@
         </el-form-item>
       </el-form>
       <div slot="footer" class="el-drawer-btns">
-        <el-button @click="cancel('formVal')">取 消</el-button>
+        <el-button @click="cancelBtn('formVal')">取 消</el-button>
         <el-button type="primary" @click="submitForm('formVal')">确 定</el-button>
       </div>
     </el-drawer>
@@ -539,7 +539,6 @@ export default {
     handleRemove(file, fileList) {
       this.fileList = fileList;
     },
-
     handleUploadSuccess(res, file) {
       if (res.code === 200) {
         let data = {
@@ -555,7 +554,6 @@ export default {
     on_exceed() {
       this.$message.error("附件最多可上传3个!");
     },
-
     //文件上传前
     handleUploadImgBefore(file) {
       const is10M = file.size / 1024 / 1024 < 10;
@@ -566,7 +564,6 @@ export default {
     },
     getList(searchVal) {
       let Data = {
-  
         userId: getStorage("userId"),
         orgId: getStorage("orgId"),
         roleId: getStorage("roleId"),
@@ -633,11 +630,9 @@ export default {
               });
               this.isShow=false
               this.$refs.formVal.resetFields();
-
               getStructureTree(getStorage("orgId")).then((res) => {
                 this.treeList = res.data;
               });
-
               let data = {
                 labelType: "2",
                 orgId: getStorage("orgId"),
@@ -646,20 +641,21 @@ export default {
                 this.labelList = res.rows;
                 this.getList();
               });
-
               getData("sys_user_sex").then((res) => {
                 this.sexList = res.data;
-                
               });
             }
           });
         }
       });
     },
-
     cancel(formName) {
       this.$refs[formName].resetFields();
       this.$parent.rightDrawer = false;
+    },
+    cancelBtn(formName) {
+      this.$refs[formName].resetFields();
+      this.isShow = false;
     },
     clickBtn(type){
       this.degreeType = type
@@ -674,8 +670,7 @@ export default {
     editClick(item){
       this.formVal = item
       this.formVal.HandleType = item.handleType
-      console.log(item);
-      
+      this.fileList = []
       if(item.enclosureName && item.enclosureName.length>0){
         for (let i = 0; i < item.enclosureName.length; i++) {
           this.fileList.push({name:item.enclosureName[i]})

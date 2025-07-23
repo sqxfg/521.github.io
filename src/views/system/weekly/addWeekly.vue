@@ -247,7 +247,14 @@ export default {
     },
     confirmSelect(){
       if(this.selectType == 1){
-        this.warnVisList = [...this.selectList1,...this.autoList]
+        this.warnVisList = [...this.selectList1]
+        this.warnVisList.forEach(item => {
+          this.autoList.forEach(e => {
+            if(e.value != item.value){
+              this.warnVisList.push(e)
+            }
+          })
+        })
       } else if(this.selectType == 2){
         this.crisisCheckList = this.selectList2
       }
@@ -262,6 +269,11 @@ export default {
       this.selectList1.forEach( (e,i) => {
         if(e.value == item.value){
           this.selectList1.splice(i,1)
+        }
+      })
+      this.autoList.forEach( (e,i) => {
+        if(e.value == item.value){
+          this.autoList.splice(i,1)
         }
       })
     },
@@ -410,6 +422,8 @@ export default {
 .listItembox{
   display: flex;
   padding: 0 0 30px 230px;
+  width: 49%;
+  flex-wrap: wrap;
 }
 
 .listItem{
@@ -419,6 +433,7 @@ export default {
   display: flex;
   align-items: center;
   cursor: pointer;
+  margin-bottom: 5px;
 }
 
 .checkBox{}
