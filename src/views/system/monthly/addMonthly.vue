@@ -2,7 +2,7 @@
 	<div class="backView">
 		<backTop backTitle="添加月报"></backTop>
 		<div class="app-container backfroundNone">
-			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form el-form-height"
+			<el-form :model="queryParams" ref="queryForm" :inline="true" class="_form el-form-height1"
 				label-width="230px" :rules="rules">
 				<UniversalTitle :Title="'基本信息'"></UniversalTitle>
 				<el-form-item label="月报编号 :" prop="code">
@@ -204,7 +204,14 @@
 			},
 			confirmSelect(){
 				if(this.selectType == 1){
-					this.warnVisList = [...this.selectList1,...this.autoList]
+					this.warnVisList = [...this.selectList1]
+					this.warnVisList.forEach(item => {
+					this.autoList.forEach(e => {
+						if(e.value != item.value){
+						this.warnVisList.push(e)
+						}
+					})
+					})
 				} else if(this.selectType == 2){
 					this.crisisCheckList = this.selectList2
 				}
@@ -218,7 +225,12 @@
 				this.warnVisList.splice(index,1)
 				this.selectList1.forEach( (e,i) => {
 					if(e.value == item.value){
-					this.selectList1.splice(i,1)
+						this.selectList1.splice(i,1)
+					}
+				})
+				this.autoList.forEach( (e,i) => {
+					if(e.value == item.value){
+					this.autoList.splice(i,1)
 					}
 				})
 			},
@@ -377,6 +389,8 @@
 	.listItembox{
 		display: flex;
 		padding: 0 0 30px 230px;
+		width: 49%;
+  		flex-wrap: wrap;
 	}
 
 	.listItem{
@@ -386,6 +400,7 @@
 		display: flex;
 		align-items: center;
 		cursor: pointer;
+  		margin-bottom: 5px;
 	}
 	.checkboxGroup{
 		max-height: 500px;
@@ -455,5 +470,10 @@
     background-color: #3794FE;  
     border: 1px solid #3794FE;
     color:#fff
+}
+.el-form-height1 {
+	height: 86%;
+	overflow-y: auto;
+	margin-top: 20px;
 }
 </style>
