@@ -138,3 +138,14 @@ export function saveOrganizational(data) {
         data: data
     })
 }
+
+
+//批量延期
+export function batchExtension(data) {
+    return request({
+        url: '/system/organizational/batchExtension',
+        method: 'post',
+        data: data
+    })
+}
+

@@ -550,6 +550,7 @@ export default {
     },
     // 添加/编辑框
     submitForm(formName) {
+   console.log(123)
       if (this.formVal.namePrefix) {
         if (!/^[a-zA-Z]+$/.test(this.formVal.namePrefix)) {
           this.$message({
@@ -561,6 +562,7 @@ export default {
       }
       this.$refs[formName].validate((valid) => {
         if (valid) {
+          console.log(1234)
           this.formVal.areaCode = this.formVal.AreaCode.join("-");
           if (this.formVal.isOpen) {
             this.formVal.subordinateLimitation = 0;
@@ -581,9 +583,11 @@ export default {
             this.formVal.parentId = this.formVal.ParentId;
           }
           if (this.type == 1) {
+            console.log(this.formVal.actionTime,this.formVal.endTime,this.formVal)
             if (this.formVal.actionTime && this.formVal.endTime) {
-              this.formVal.contractPeriod = this.formVal.ContracrDate[0] + "~" + this.formVal.ContracrDate[1];
+              this.formVal.contractPeriod = this.formVal.actionTime + "~" +this.formVal.endTime;
             }
+         
             editOrgAnizational(this.formVal).then((res) => {
               if (res.code == "200") {
                 this.$message({
@@ -596,6 +600,7 @@ export default {
             });
           } else {
             this.formVal.contractPeriod = this.formVal.actionTime + "~" + this.formVal.endTime;
+
             orgAnizational(this.formVal).then((res) => {
               if (res.code == "200") {
                 this.$message({

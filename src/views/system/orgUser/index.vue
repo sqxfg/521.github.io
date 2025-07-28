@@ -262,7 +262,7 @@ export default {
     },
    
     importSubadmin() { 
-      localStorage.removeItem('taskIds');
+      localStorage.removeItem('adtaskIds');
       this.$router.push({
         path: "/orgAuthority/ImportSubadmin",
   
@@ -402,7 +402,7 @@ export default {
       }
     };
     this.getList();
-    const taskIds = localStorage.getItem('taskIds');
+    const taskIds = localStorage.getItem('adtaskIds');
     if (taskIds) {
       this.taskIds = taskIds;
       this.timer = setInterval(this.getProgress, 3000);

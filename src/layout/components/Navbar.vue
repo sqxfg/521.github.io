@@ -365,6 +365,12 @@ function logout() {
         removeStorage("menuId");
         removeStorage("taskId");
         removeStorage("taskIds");
+        removeStorage("persontaskIds");
+        removeStorage("adtaskIds");
+        removeStorage('unittaskIds');
+        removeStorage("persontaskId");
+        removeStorage("adtaskId");
+        removeStorage('unittaskId');
         location.href = "/index";
       });
     })

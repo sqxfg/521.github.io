@@ -23,7 +23,7 @@
 
 <div  class="imageTs" v-if="tsShow">
 <div class="title">提示</div>
-<div>{{ data.tooltips }}</div>
+<div  class="contentTs"><div>{{ data.tooltips }}</div></div>
 </div>
 </transition>
 
@@ -69,7 +69,7 @@ const startY = ref(0);
  const tsShow=ref(false)
 const zoom=ref(1.2)
 const data=reactive({
-tooltips:'当前暂无返回层级',
+tooltips:'暂无数据',
   province:0,
   city:0,
   screenList:[],
@@ -235,6 +235,7 @@ const renderChart = (mapName, mapData,state) => {
       showDelay: 100,
       formatter: (params) => {
         if (params.data&&params.data.peopleNum) {
+          
           if(props.subordinateLimitation=='0'){
 
             let html = `
@@ -461,14 +462,8 @@ areaColor: {
   initChinaMap.value.on("click", (params) => {
     const hasQy = data.xFlist.find((item) => item.name == params.name); 
     const activeItem = mapList.value.find((item) => item.name == params.name); 
+    console.log(activeItem)
     if(hasQy&&activeItem && activeItem.adcode && activeItem.childrenNum){
-
-
-
-
-
-
-    
 
   if(setDragg.value=='1'){
 
@@ -485,13 +480,26 @@ areaColor: {
             
     
   }else{
-    data.tooltips='当前区域暂无数据',
+
+    if (activeItem.childrenNum==0) {
+      data.tooltips='此区域已是最小级别，不可再点击',
     tsShow.value=true
     loading.value=true
     setTimeout(() => {
       tsShow.value=false
       loading.value=false
     }, 2000);
+    }else{
+      data.tooltips='当前区域暂无数据',
+    tsShow.value=true
+    loading.value=true
+    setTimeout(() => {
+      tsShow.value=false
+      loading.value=false
+    }, 2000);
+    }
+
+
   }
   });
   if(state=='-1'){
@@ -664,14 +672,22 @@ z-index: 99;
     left:40%;
     font-size: 20px;
     padding-left: 4%;
-    line-height: 2;
+
     color: #A9B7CF;
+ 
     font-family: Alibaba PuHuiTi 2.0;
+   
     .title{
+      width: 100%;
       font-size: 26px;
       color: #fff;
-      line-height: 1;
-      margin-bottom: 8%;
+      height: 28%;
+    }
+    .contentTs{
+      width: 100%;
+      height:70%;
+      display: flex;
+    align-items: center;
     }
 }
 </style>

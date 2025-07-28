@@ -178,7 +178,7 @@ export default {
           .catch(() => {});
       } else {
         this.$modal
-          .confirm(`你确定要重置密码吗？重置后密码将修改为XLjk@2024!`)
+          .confirm(`你确定要重置密码吗？重置后密码将修改为XLjk@2024`)
           .then(() => {
             let data = {
               password: item.phonenumber.substring(item.phonenumber.length - 6),
