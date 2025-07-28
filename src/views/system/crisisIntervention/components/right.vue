@@ -155,12 +155,12 @@
         </div>
         <div style="border-bottom: 1px dashed #dcdfe6;height: 1px;margin:10px"></div>
         <div class="infoBox">
-            <div class="infoItem">备注
+            <div class="infoItem">备注：
                 <span v-if="isEdit2">{{ detailData.remark ? detailData.remark : '--' }}</span>
                 <el-input v-else v-model="form2.remark" placeholder="请输入..." class="el-drawer-input-width"/>
             </div>
             <div class="infoItem">
-                附件 :
+                附件：
                 <div
                     v-if="detailData.attachment && isEdit2"
                     style="

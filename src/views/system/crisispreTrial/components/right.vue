@@ -64,11 +64,11 @@
         </div>
         <div style="border-bottom: 1px dashed #dcdfe6;height: 1px;margin:10px"></div>
         <div class="infoBox">
-            <div class="infoItem">备注
+            <div class="infoItem">备注：
                 <span>{{ detailData.remark ? detailData.remark : '--' }}</span>
             </div>
             <div class="infoItem">
-                附件 :
+                附件：
                 <div
                     v-if="detailData.attachment"
                     style="

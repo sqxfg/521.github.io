@@ -300,9 +300,9 @@ export default {
             arr.push(item.url);
             uploadName.push(item.fileName);
           });
-          this.queryParams.uploadFile = arr.join("#");
+          this.queryParams.uploadFile = arr.join(",");
           this.queryParams.orgId = getStorage("orgId");
-          this.queryParams.uploadName = uploadName.join("#");
+          this.queryParams.uploadName = uploadName.join(",");
           addCommunicate(this.queryParams).then((res) => {
             this.beforeClose();
             this.$message.success('操作成功')
