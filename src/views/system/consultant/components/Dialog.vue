@@ -27,7 +27,7 @@
 			return {
 				isShow: false,
 				formVal: {
-					password: "XLjk@2024!"
+					password: "XLjk@2024"
 				},
 				rules: {
 					password: [{

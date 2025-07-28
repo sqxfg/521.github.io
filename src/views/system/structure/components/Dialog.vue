@@ -27,16 +27,36 @@
 			beforeClose() {
 				this.$parent.dialogVisible = false
 			},
+			filterTree(source, targetId) {
+  if (!Array.isArray(source)) return [];
+
+  return source.filter(node => {
+    // 如果当前节点命中，直接干掉
+    if (node.strId === targetId) return false;
+
+    // 递归处理 children
+    if (Array.isArray(node.children) && node.children.length) {
+      node.children = this.filterTree(node.children, targetId);
+    }
+
+    // 保留当前节点
+    return true;
+  });
+},
 			//头部操作栏
 			submit() {
 				delectStructure(this.dialogData.strId).then(res => {
 					if (res.code == "200") {
+						this.$parent.tableData = this.filterTree(this.$parent.tableData, this.dialogData.strId) 
+					console.log(this.$parent.tableData)
 						this.$message({
 							message: `${this.dialogData.btnContent}成功`,
 							type: 'success'
 						});
 						this.$parent.dialogVisible = false
-						this.$parent.getList()
+
+						// .this.$parent.tableData.filter(item => item.strId !== this.dialogData.strId)
+
 					}
 				})
 			},

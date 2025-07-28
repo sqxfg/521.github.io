@@ -165,7 +165,7 @@ export default {
     return {
       isShow: false,
       formVal: {
-        password: "XLjk@2024!",
+        password: "XLjk@2024",
         hasMinLength: "2",
         hasUpperCase: "2",
         hasLowerCase: "2",
