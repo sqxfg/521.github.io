@@ -193,12 +193,12 @@
                     </div>
                     <div v-if="indexList.indexOf(index1) != -1" style="padding: 0 10px;padding-bottom: 25px;">
                         <div class="typeBox" v-for="(item,index) in item1" :key="index">
-                            <div class="dian"></div>
                             <div class="typeTimeBox">
                                 <span>{{ item.createTime }}</span>
                             </div>
                             <!-- 出库 -->
                             <div class="type1" v-if="item.addType == 1">
+                                <div class="dian"></div>
                                 <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                 <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
                                 <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
@@ -213,6 +213,7 @@
                             </div>
                             <!-- 危机干预 -->
                             <div class="type1" v-if="item.addType == 3">
+                                <div class="dian"></div>
                                 <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                 <div class="type1-1">
                                     <div class="contentPadd">干预方式：{{ item.type == ''? '--':item.type == '0'? '团体干预': '个体干预'}}</div>
@@ -252,6 +253,7 @@
                             </div>
                             <!-- 入库 -->
                             <div class="type1" v-if="item.addType == 0 && item.source != 7">
+                                <div class="dian"></div>
                                 <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                 <div class="contentPadd">通过
                                     {{item.sourceName}}
@@ -281,6 +283,7 @@
                             </div>
                             <!-- 危机事件 -->
                             <div class="type1" v-if="item.addType == 0 && item.source == 7">
+                                <div class="dian"></div>
                                 <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                 <div class="contentPadd">通过
                                     {{item.sourceName}}
@@ -316,6 +319,7 @@
                             </div>
                             <!-- 添加危机人 -->
                             <div class="type1" v-if="item.addType == 2">
+                                <div class="dian"></div>
                                 <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                 <div class="contentPadd">通过
                                     {{item.sourceName}}添加了记录数据；标记危机等级为【
@@ -674,8 +678,8 @@ export default {
     background-color: #ccc;
     border-radius: 50%;
     position: absolute;
-    top: -3px;
-    left: 159px;
+    top: -4px;
+    left: -14px;
 }
 
 .btnPosition{
@@ -689,19 +693,12 @@ export default {
     width: 100%;
     position: relative;
 }
-.type0{
-    display: flex;
-    padding: 5px 20px;
-    width: 70%;
-    border-left: 1px solid #ccc;
-    flex-wrap: wrap;
-    font-size: 14px;
-}
 .type1{
     padding: 5px 20px;
     width: 70%;
     border-left: 1px solid #ccc;
     font-size: 14px;
+    position: relative;
 }
 .type1-1{
     display: flex;

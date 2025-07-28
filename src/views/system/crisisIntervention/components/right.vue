@@ -157,7 +157,7 @@
         <div class="infoBox">
             <div class="infoItem">备注
                 <span v-if="isEdit2">{{ detailData.remark ? detailData.remark : '--' }}</span>
-                <el-input v-else v-model="form2.subsequentProcess" placeholder="请输入..." class="el-drawer-input-width"/>
+                <el-input v-else v-model="form2.remark" placeholder="请输入..." class="el-drawer-input-width"/>
             </div>
             <div class="infoItem">
                 附件 :
@@ -229,7 +229,7 @@ export default {
             form2:{
                 attachment:'',
                 attachmentName:'',
-                subsequentProcess:''
+                remark:''
             },
             uploadUrl: import.meta.env.VITE_APP_BASE_API + "/file/upload",
             fileList:[],
@@ -293,7 +293,7 @@ export default {
                 this.form1.id = this.detailData.id
             } else {
                 this.isEdit2 = false;
-                this.form2.subsequentProcess = this.detailData.remark
+                this.form2.remark = this.detailData.remark
                 this.form2.id = this.detailData.id
                 if(this.detailData.attachment){
                     this.detailData.attachmentName.split(',').forEach((item,index) => {
@@ -323,7 +323,7 @@ export default {
             } else {
                 this.isEdit2 = true;
                 this.form2 = {
-                    subsequentProcess:''
+                    remark:''
                 }
             } 
         },

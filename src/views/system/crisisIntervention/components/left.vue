@@ -22,12 +22,12 @@
             <div v-if="dataList2.length > 0" style="position: relative;">   
                 <div  v-for="(item,index) in showTopList" :key="index"  >
                     <div class="typeBox" v-if="isCreatedBy(item)">
-                        <div class="dian"></div>
                         <div class="typeTimeBox">
                             <span>{{item.createTime}}</span>
                         </div>
                         <!-- 出库 -->
                         <div class="type1" v-if="item.addType == 1">
+                            <div class="dian"></div>
                             <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                             <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
                             <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
@@ -48,6 +48,7 @@
                         </div>
                         <!-- 危机干预 -->
                         <div class="type1" v-if="item.addType == 3">
+                            <div class="dian"></div>
                             <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                             <div class="type1-1">
                                 <div class="contentPadd">干预方式：{{ item.type == ''? '--':item.type == '0'? '团体干预': '个体干预'}}</div>
@@ -91,6 +92,7 @@
                         </div>
                         <!-- 入库 -->
                         <div class="type1" v-if="item.addType == 0 && item.source != 7">
+                            <div class="dian"></div>
                             <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                             <div class="contentPadd">通过
                                 {{item.sourceName}}
@@ -123,6 +125,7 @@
                         </div>
                         <!-- 危机事件 -->
                         <div class="type1" v-if="item.addType == 0 && item.source == 7">
+                            <div class="dian"></div>
                             <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                             <div class="contentPadd">通过
                                 {{item.sourceName}}
@@ -161,6 +164,7 @@
                         </div>
                         <!-- 添加危机人 -->
                         <div class="type1" v-if="item.addType == 2">
+                            <div class="dian"></div>
                             <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                             <div class="contentPadd">通过
                                 {{item.sourceName}}添加了记录数据；标记危机等级为【
@@ -220,13 +224,13 @@
                         <div v-for="(item,index) in item1" :key="index">
                             <div  class="typeBox" v-if="isCreatedBy(item)">
                                 <!-- <div class="quan"> -->
-                                    <div class="dian"></div>
                                 <!-- </div> -->
                                 <div class="typeTimeBox">
                                     <span>{{ item.createTime }}</span>
                                 </div>
                                 <!-- 出库 -->
                                 <div class="type1" v-if="item.addType == 1">
+                                    <div class="dian"></div>
                                     <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                                     <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
                                     <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
@@ -241,6 +245,7 @@
                                 </div>
                                 <!-- 危机干预 -->
                                 <div class="type1" v-if="item.addType == 3">
+                                    <div class="dian"></div>
                                     <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                     <div class="type1-1">
                                         <div class="contentPadd">干预方式：{{ item.type == ''? '--':item.type == '0'? '团体干预': '个体干预'}}</div>
@@ -280,6 +285,7 @@
                                 </div>
                                 <!-- 入库 -->
                                 <div class="type1" v-if="item.addType == 0 && item.source != 7">
+                                    <div class="dian"></div>
                                     <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                     <div class="contentPadd">通过
                                         {{item.sourceName}}
@@ -309,6 +315,7 @@
                                 </div>
                                 <!-- 危机事件 -->
                                 <div class="type1" v-if="item.addType == 0 && item.source == 7">
+                                    <div class="dian"></div>
                                     <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                                     <div class="contentPadd">通过
                                         {{item.sourceName}}
@@ -344,6 +351,7 @@
                                 </div>
                                 <!-- 添加危机人 -->
                                 <div class="type1" v-if="item.addType == 2">
+                                    <div class="dian"></div>
                                     <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                                     <div class="contentPadd">通过
                                         {{item.sourceName}}添加了记录数据；标记危机等级为【
@@ -804,8 +812,8 @@ export default {
     background-color: #ccc;
     border-radius: 50%;
     position: absolute;
-    top: -3px;
-    left: 157px;
+    top: -4px;
+    left: -13px;
 }
 .btnPosition{
     position:absolute;
@@ -845,6 +853,7 @@ export default {
     width: 70%;
     border-left: 1px solid #ccc;
     font-size: 14px;
+    position: relative;
 }
 .type1-1{
     display: flex;

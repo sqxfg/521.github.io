@@ -208,7 +208,7 @@
       v-model="showDrawer"
       @closed="cancle"
       modal-class="custom-drawer-modal"
-      size="500px"
+      size="600px"
       title="添加记录"
     >
       <el-form label-width="120px" :model="addData" :rules="addformRules"  ref="formRef">
@@ -220,7 +220,7 @@
             />
           </el-form-item>
           <el-form-item prop="psychologicalStatus" label="危机等级 : ">
-              <div class="typeBtnBox">
+              <div v-if="!isDisabled" class="typeBtnBox">
                   <div @click="clickBtn('0')" :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
                   </div>
                   <div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
@@ -230,6 +230,18 @@
                   <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
                   </div>
                   <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
+                  </div>
+              </div>
+              <div v-else class="typeBtnBox">
+                  <div :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
+                  </div>
+                  <div :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
+                  </div>
+                  <div :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
+                  </div>
+                  <div :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
+                  </div>
+                  <div :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
                   </div>
               </div>
           </el-form-item>
@@ -524,6 +536,17 @@ const onSubmit = () => {
   addData.value.psychologicalStatus = degreeType.value;
   formRef.value.validate((valid) => {
     if (valid) {
+      if(fileList.value.length > 0){
+        let arr1 = ref([])
+        let arr2 = ref([])
+        fileList.value.forEach(item => {
+          arr1.value.push(item.name)
+          arr2.value.push(item.url)
+        })
+        addData.value.attachment = arr2.value.join(',')
+        addData.value.attachmentName = arr1.value.join(',')
+      }
+      console.log(addData.value);
       addConsultationRecord(addData.value).then((res) => {
         if (res.code == 200) {
           proxy.$modal.msgSuccess("添加成功！");
@@ -585,8 +608,12 @@ const resetUserMissess = () => {
     }
   });
 };
-const handleRemove = (file, fileList) => {
-		this.fileList = fileList
+const handleRemove = (file, files) => {
+    const arr1 =ref([]);
+    files.forEach(item => {
+      arr1.value.push({ name: item.response.data.name, url: item.response.data.url })
+    })
+    fileList.value = arr1.value
 };
 
 const handleUploadSuccess = (res, file) => {
@@ -595,7 +622,7 @@ const handleUploadSuccess = (res, file) => {
 			name: res.data.name,
 			url: res.data.url
 		}
-		this.fileList.push(data)
+		fileList.value.push(res.data)
 	}
 };
 const on_exceed = () => {

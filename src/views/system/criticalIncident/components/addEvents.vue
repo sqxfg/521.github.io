@@ -181,18 +181,18 @@
                                 <el-date-picker 
                                 v-model="queryParams.happenDate" 
                                 clearable 
-                                value-format="YYYY-MM-DD hh:mm:ss"
+                                value-format="YYYY-MM-DD"
                                 class="el-drawer-input-width" 
-                                type="datetime"
+                                type="date"
                                 placeholder="开始日期"></el-date-picker>
                             </el-form-item>
                             <el-form-item label-width="150px" prop="conversationDate" label="处理时间">      
                                 <el-date-picker 
                                 v-model="queryParams.conversationDate" 
                                 clearable 
-                                value-format="YYYY-MM-DD hh:mm:ss" 
+                                value-format="YYYY-MM-DD" 
                                 class="el-drawer-input-width"
-                                type="datetime"
+                                type="date"
                                 placeholder="请选择"></el-date-picker>
                             </el-form-item>
                             <el-form-item label-width="150px" prop="RelevantUser" label="相关人员: ">
@@ -453,6 +453,7 @@ export default {
 					this.queryParams.enclosure = enclosure.join(",")
 					this.queryParams.enclosureName = enclosureName.join(",")
 					this.queryParams.orgId = getStorage("orgId")
+                    console.log(this.queryParams);
 					addCrisisevents(this.queryParams).then(res => {
 						if (res.code == "200") {
 							this.$message({
