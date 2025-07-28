@@ -17,7 +17,7 @@
                 <el-form-item prop="strId">
                     <el-cascader :options="treeList" ref="cascader" @change="changeStr"
                     :props="{ checkStrictly: true, value: 'strId', label: 'strName' }" clearable placeholder="请选择所属组织"
-                    v-model="strId"></el-cascader>
+                    v-model="queryParams.strId"></el-cascader>
                 </el-form-item>
                 <el-form-item prop="source">
                     <el-select placeholder="请选择入库来源" clearable v-model="queryParams.source">
@@ -123,7 +123,6 @@ export default {
 			});
 		},
 		changeStr(e) {
-            this.queryParams.strId = e[e.length - 1]
 			this.$refs.cascader.togglePopperVisible(false);
 		},
         BatchInter(row){
@@ -152,8 +151,15 @@ export default {
         },
         getList(){
             let data ={
-                ...this.queryParams,
-                orgId:getStorage('orgId')
+                pageNum: this.queryParams.pageNum,
+                pageSize: this.queryParams.pageSize,
+                orgId: getStorage('orgId'),
+                userName: this.queryParams.userName,
+                source: this.queryParams.source,
+                time: this.queryParams.time,
+            }
+            if (this.queryParams.strId) {
+                data.strId = this.queryParams.strId[this.queryParams.strId.length - 1]
             }
             getOutRecordsList(data).then(res => {
                 this.tableData = res.rows

@@ -31,7 +31,7 @@
                             <div class="nameBox">{{ item.nickName }}（{{item.createBy}}）</div>
                             <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
                             <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
-                            <div class="contentPadd" v-if="item.reviewStatus == 4">驳回原因：{{item.outboundExamineReason}}</div>
+                            <div class="contentPadd" v-if="item.reviewStatus == 4 && item.status == 0">驳回原因：{{item.outboundExamineReason}}</div>
                             <div class="typeBtn">
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" 
