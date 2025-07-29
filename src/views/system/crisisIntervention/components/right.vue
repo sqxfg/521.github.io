@@ -82,7 +82,7 @@
                 </el-select>
             </div>
             <div class="infoItem">家庭结构类型：
-                <span v-if="isEdit1">{{detailData.familyType == 0 ? '原生家庭' : detailData.familyType == 1 ? '单亲' :detailData.familyType == 2 ? '重组':'留守'}} </span>
+                <span v-if="isEdit1">{{detailData.familyType == '' ? '--' : detailData.familyType == 0 ? '原生家庭' : detailData.familyType == 1 ? '单亲' :detailData.familyType == 2 ? '重组':'留守'}} </span>
                 <el-select  v-else
                     placeholder="请选择..."
                     v-model="form1.familyType"
@@ -103,7 +103,7 @@
                 <el-input v-else v-model="form1.familyNum" placeholder="请输入..." class="el-drawer-input-width" type="number" />
             </div>
             <div class="infoItem">亲子关系评分：
-                <span v-if="isEdit1">{{detailData.relationshipRating == 0 ? '亲密' : detailData.relationshipRating == 1 ? '一般' :detailData.relationshipRating == 2 ? '紧张':'敌对'}} </span>
+                <span v-if="isEdit1">{{detailData.relationshipRating == '' ? '--' :detailData.relationshipRating == 0 ? '亲密' : detailData.relationshipRating == 1 ? '一般' :detailData.relationshipRating == 2 ? '紧张':'敌对'}} </span>
                 <el-select
                     v-else
                     placeholder="请选择..."

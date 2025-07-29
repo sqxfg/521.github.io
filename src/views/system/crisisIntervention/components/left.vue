@@ -16,7 +16,7 @@
             </el-form-item>
 		</el-form>
         <div class="btnPosition">
-            <el-button type="primary" icon="Search" @click="crisisClick">危机干预</el-button>
+            <el-button type="primary" v-if="dataList2.length > 0" icon="Search" @click="crisisClick">危机干预</el-button>
         </div>
         <div v-if="dataList1.length != 0 || dataList2.length != 0" class="formBox1">
             <div v-if="dataList2.length > 0" style="position: relative;">   
@@ -191,7 +191,7 @@
                                 <el-button key="primary" type="primary" 
                                 v-if="(item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8) && item.privacyStatus == 1" 
                                 @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
-                                <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
+                                <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != 8 && item.source != 9" @click="goDetail(item)" link >查看详情</el-button>
                                 <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link 
                                 v-for="(orgitem,orgindex) in item.orgTaskTesterInfoVo.orgTaskReportList" 
                                 @click="lookReport(item,orgindex)"
@@ -426,13 +426,14 @@ export default {
                 this.sourceList = res.data
             })
 		},
+         //（0：心理记录，1：谈心谈话，2：心理周报，3：心理月报，4：心理预约，5：个体测评，6：团体测评，7：危机事件，8 ：危机库添加，9:干预记录）
         isCreatedBy(obj){
             let userType = getStorage('userType')
             if(userType == '00' || userType == null){
                 return true
             }  
             let userName = getStorage('userName')
-            if(obj.addType == 3){
+            if(obj.source == 0 || obj.source == 1 || obj.source == 4 || obj.source == 9){
                 let isCrea = obj.createBy == userName 
                 if(isCrea){
                     return true

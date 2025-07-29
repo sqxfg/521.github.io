@@ -216,6 +216,7 @@ export default {
                     {
                         required: true,
                         trigger: "blur",
+                        message:'请选择危机等级'
                     },
                 ],
             },
@@ -233,10 +234,10 @@ export default {
             this.$router.go(-1)
         },
         submitForm(){
+            this.form.status = this.degreeType
             this.$refs.form.validate( (val) => {
                 if(val){
                     if(this.form.status == 1){
-
                     }else {
                         let attachment = [];
                         let attachmentName = [];
@@ -247,7 +248,6 @@ export default {
                         this.form.attachment = attachment.join(',')
                         this.form.attachmentName = attachmentName.join(',')
                     }
-                    this.form.status = this.degreeType
                     this.tableCheckedVal.forEach( item => {
                         this.form.crisisLibraryIds.push(item.id)
                     })
@@ -263,8 +263,6 @@ export default {
                             this.$router.go(-1)
                         })
                     }
-                   
-
                 }
             })
         },
@@ -274,7 +272,6 @@ export default {
                 this.backTitle = '危机干预'
                 let editObj = JSON.parse(getStorage('interVenData')) 
                 this.isEdit = queryObj.isEdit == 'true' ? true :queryObj.isEdit == 'false' ? false : null
-                console.log(this.isEdit,queryObj.isEdit);
                 if(this.isEdit != null){            
                     this.form.id = editObj.id
                     this.degreeType = editObj.status
@@ -307,7 +304,7 @@ export default {
         handleRemove(res, file) {
             this.fileList.forEach((item, index) => {
                 if (item.uid == res.uid) {
-                this.fileList.splice(index, 1);
+                    this.fileList.splice(index, 1);
                 }
             });
         },

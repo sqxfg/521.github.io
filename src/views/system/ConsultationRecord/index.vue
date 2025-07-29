@@ -102,7 +102,6 @@
 					pageNum: 1,
 					pageSize: 10,
 					handleSource: ""
-
 				}, //列表接口数据
 				total: 0, //列表条数
 				tableData: [],

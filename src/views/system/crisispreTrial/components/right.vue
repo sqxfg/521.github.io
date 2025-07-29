@@ -15,10 +15,10 @@
         <div class="infoBox">
             <div class="infoItem">人员姓名：<span>{{detailData.name}}  </span></div>
             <div class="infoItem">人员账号：<span>{{detailData.nickName}}</span></div>
-            <div class="infoItem">民族：<span>{{detailData.nationName}}</span></div>
+            <div class="infoItem">民族：<span>{{detailData.nationName ? detailData.nationName : '--'}}</span></div>
             <div class="infoItem">人员类型：<span>{{detailData.visTypeLabel}}</span></div>
             <div class="infoItem">性别：<span>{{detailData.sex == 0 ? '女' : '男'}}</span></div>
-            <div class="infoItem">出生日期：<span>{{detailData.birthday}}</span></div>
+            <div class="infoItem">出生日期：<span>{{detailData.birthday ? detailData.birthday : '--'}}</span></div>
             <div class="infoItem">所属组织：<span>{{ detailData.strName }}</span></div>
         </div>
         <div class="tabBox iconBox">
@@ -44,19 +44,19 @@
                 </span>
             </div>
             <div class="infoItem">家庭结构类型：
-                <span>{{detailData.familyType}} </span>
+                <span>{{(detailData.familyType == ''||detailData.familyType == null) ? '--' : detailData.familyType == 0 ? '原生家庭' : detailData.familyType == 1 ? '单亲' :detailData.familyType == 2 ? '重组':'留守'}} </span>
             </div>
             <div class="infoItem">兄弟姐妹数量：
-                <span>{{detailData.familNum}} </span>
+                <span>{{detailData.familNum == null ? '--' : detailData.familNum}} </span>
             </div>
             <div class="infoItem">亲子关系评分：
-                <span>{{detailData.relationshipRating}} </span>
+                <span>{{(detailData.relationshipRating == ''||detailData.relationshipRating == null) ? '--' :detailData.relationshipRating == 0 ? '亲密' : detailData.relationshipRating == 1 ? '一般' :detailData.relationshipRating == 2 ? '紧张':'敌对'}} </span>
             </div>
             <div class="infoItem">紧急联系人电话1：
-                <span>{{detailData.emergencyContactOne}} </span>
+                <span>{{detailData.emergencyContactOne ? detailData.emergencyContactOne : '--'}} </span>
             </div>
             <div class="infoItem">紧急联系人电话2：
-                <span>{{detailData.emergencyContactTwo}} </span>
+                <span>{{detailData.emergencyContactTwo ? detailData.emergencyContactTwo : '--'}} </span>
             </div>
         </div>
         <div class="tabBox iconBox">
