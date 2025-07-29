@@ -202,7 +202,7 @@
             <div class="contentBox" v-if="showRecord">
                 <div class="textCCC numBox" v-if="isPl">你已选择<span class="textRed">{{this.selecteds.length}}个人</span>，请继续完善一下信息</div>
                 <!-- <div class="zhuBox">注:请先在组织结构中完善负责人信息，若未设置负责人发送后将无人接收该消息。请您知晓!</div> -->
-                <div style="margin-bottom:10px ;display:flex;align-items: center;">
+                <div style="margin-bottom:10px ;display:flex;align-items: center;margin-top: 20px;">
                 	<div class="" style="margin-right: 10px;color: #606266;">请选择你要处理的方式：</div>
                     <el-radio-group v-model="form.interveneType" class="ml-4">
                         <el-radio-button label="2">解除预警</el-radio-button>
@@ -370,7 +370,7 @@
 				open:false,
 				isPl:false,
 				form:{
-					interveneType:1,
+					interveneType:2,
 					interveneContent:'',
 					warnType:'0',
 					dataJson:[],
@@ -500,7 +500,7 @@
 			},
 			close(){
 				this.form = {
-					interveneType:1,
+					interveneType:2,
 					interveneContent:''
 				}
 				this.selectOne = {}
@@ -851,7 +851,7 @@
     color: #666;
 }
 .numBox{
-    padding: 20px 0 ;
+    padding: 20px 0 0 ;
 }
 .selectTeBox{
     color: #999;

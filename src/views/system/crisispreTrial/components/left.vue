@@ -15,15 +15,24 @@
                 <el-button icon="refresh" @click="reset">重置</el-button>
             </el-form-item>
 		</el-form>
-        <div v-if="dataList1.length != 0 || dataList2.length != 0" class="formBox1" >
+        <div v-if="dataList1.length != 0 || dataList2.length != 0" class="formBox1"  style="position: relative;">
+            <div v-if="dataList2.length != 0">
+                <div class="topLine">
+                    <div class="quan1">
+                        <div class="dian1"></div>
+                    </div>
+                </div>
+            </div>
             <div v-if="this.dataList2.length > 0" style="position: relative;">   
-                <div class="typeBox" v-for="(item,index) in showTopList" :key="index">
-                        <div class="dian"></div>
+                <div class="typeBox" ref="typeBox" v-for="(item,index) in showTopList" :key="index">
                     <div class="typeTimeBox">
                         <span>{{ item.createTime }}</span>
                     </div>
                     <!-- 出库 -->
                     <div class="type1" v-if="item.addType == 1">
+                        <div class="quan" >
+                            <div class="dian"></div>
+                        </div>
                         <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                         <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
                         <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
@@ -37,6 +46,9 @@
                     </div>
                     <!-- 危机干预 -->
                     <div class="type1" v-if="item.addType == 3">
+                        <div class="quan" >
+                            <div class="dian"></div>
+                        </div>
                         <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                         <div class="type1-1">
                             <div class="contentPadd">干预方式：{{ item.type == ''? '--':item.type == '0'? '团体干预': '个体干预'}}</div>
@@ -76,6 +88,9 @@
                     </div>
                     <!-- 入库 -->
                     <div class="type1" v-if="item.addType == 0 && item.source != 7">
+                        <div class="quan" >
+                            <div class="dian"></div>
+                        </div>
                         <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                         <div class="contentPadd">通过
                             {{item.sourceName}}
@@ -105,6 +120,9 @@
                     </div>
                     <!-- 危机事件 -->
                     <div class="type1" v-if="item.addType == 0 && item.source == 7">
+                        <div class="quan" >
+                            <div class="dian"></div>
+                        </div>
                         <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                         <div class="contentPadd">通过
                             {{item.sourceName}}
@@ -140,6 +158,9 @@
                     </div>
                     <!-- 添加危机人 -->
                     <div class="type1" v-if="item.addType == 2">
+                        <div class="quan" >
+                            <div class="dian"></div>
+                        </div>
                         <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                         <div class="contentPadd">通过
                             {{item.sourceName}}添加了记录数据；标记危机等级为【
@@ -193,13 +214,15 @@
                             </div>
                         </div>
                         <div v-if="indexList.indexOf(index1) != -1" style="padding: 0 10px;padding-bottom: 25px;">
-                            <div class="typeBox" v-for="(item,index) in item1" :key="index">
+                            <div class="typeBox" ref="typeBox2" v-for="(item,index) in item1" :key="index">
                                 <div class="typeTimeBox">
                                     <span>{{ item.createTime }}</span>
                                 </div>
                                 <!-- 出库 -->
                                 <div class="type1" v-if="item.addType == 1">
-                                    <div class="dian"></div>
+                                    <div class="quan" >
+                                        <div class="dian"></div>
+                                    </div>
                                     <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                     <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
                                     <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
@@ -214,7 +237,9 @@
                                 </div>
                                 <!-- 危机干预 -->
                                 <div class="type1" v-if="item.addType == 3">
-                                    <div class="dian"></div>
+                                    <div class="quan" >
+                                        <div class="dian"></div>
+                                    </div>
                                     <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                     <div class="type1-1">
                                         <div class="contentPadd">干预方式：{{ item.type == ''? '--':item.type == '0'? '团体干预': '个体干预'}}</div>
@@ -254,7 +279,9 @@
                                 </div>
                                 <!-- 入库 -->
                                 <div class="type1" v-if="item.addType == 0 && item.source != 7">
-                                    <div class="dian"></div>
+                                    <div class="quan" >
+                                        <div class="dian"></div>
+                                    </div>
                                     <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                     <div class="contentPadd">通过
                                         {{item.sourceName}}
@@ -284,7 +311,9 @@
                                 </div>
                                 <!-- 危机事件 -->
                                 <div class="type1" v-if="item.addType == 0 && item.source == 7">
-                                    <div class="dian"></div>
+                                    <div class="quan" >
+                                        <div class="dian"></div>
+                                    </div>
                                     <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                     <div class="contentPadd">通过
                                         {{item.sourceName}}
@@ -320,7 +349,9 @@
                                 </div>
                                 <!-- 添加危机人 -->
                                 <div class="type1" v-if="item.addType == 2">
-                                    <div class="dian"></div>
+                                    <div class="quan" >
+                                        <div class="dian"></div>
+                                    </div>
                                     <div class="nameBox">{{item.nickName}}（{{item.createBy}}）</div>
                                     <div class="contentPadd">通过
                                         {{item.sourceName}}添加了记录数据；标记危机等级为【
@@ -350,7 +381,6 @@
                                         >查看报告</el-button>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
                     </div>
@@ -391,6 +421,16 @@ export default {
            showTopList:[],
            indexList:[],
            sourceList:[],
+        }
+    },
+    updated(){
+        let domObj1 = this.$refs.typeBox
+        let domObj2 = this.$refs.typeBox2
+        if(domObj1){
+            domObj1[domObj1.length - 1].children[domObj1[domObj1.length - 1].children.length - 1].style.border = 'none'
+        }
+        if(domObj2){
+            domObj2[domObj2.length - 1].children[domObj2[domObj2.length - 1].children.length - 1].style.border = 'none'
         }
     },
     methods:{
@@ -573,6 +613,58 @@ export default {
 </script>
 
 <style scoped>
+.topLine{
+    width: 1px;
+    height: 80px;
+    background-color: #409EFF;
+    margin-left: 10%;
+    position: relative;
+    margin-top: 20px;
+}
+@keyframes backgroundGradient {
+  0% {
+    background-color: rgba(255, 255, 255, 0);
+  }
+  50%{
+    background-color: #9FCEFF
+  }
+  100% {
+    background-color: rgba(255, 255, 255, 0);;
+  }
+}
+.quan1{
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    position: absolute;
+    top: -5px;
+    left: -10px;
+    /* background-color: #9FCEFF; */
+     animation: backgroundGradient 2s infinite;
+}
+.dian1{
+    width: 11px;
+    height: 11px;
+    margin: 5px;
+    background-color: #409EFF;
+    border-radius: 50%;
+}
+.quan{
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    position: absolute;
+    top: 0px;
+    left: -11px;
+    background-color: #409EFF;
+}
+.dian{
+    width: 15px;
+    height: 15px;
+    margin: 3px;
+    background-color: #fff;
+    border-radius: 50%;
+}
 .linkIconBox{
     position: absolute;
     top: 23px;
@@ -664,26 +756,6 @@ export default {
     border: 1px solid #3794FE;
     background-color: #EBF5FF;
 }
-.quan{
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    border: 1px solid #ccc;
-    position: absolute;
-    top: 0;
-    left: 108px;
-    background-color: #fff;
-}
-.dian{
-    width: 20px;
-    height: 20px;
-    margin: 3px;
-    background-color: #ccc;
-    border-radius: 50%;
-    position: absolute;
-    top: -4px;
-    left: -14px;
-}
 
 .btnPosition{
     position:absolute;
@@ -699,7 +771,7 @@ export default {
 .type1{
     padding: 5px 20px;
     width: 70%;
-    border-left: 1px solid #ccc;
+    border-left: 1px solid #409EFF;
     font-size: 14px;
     position: relative;
 }
