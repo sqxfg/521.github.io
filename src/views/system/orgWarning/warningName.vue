@@ -819,6 +819,7 @@
 			});
 
 			this.getList();
+			this.getTree()
 			//性别
 			getData("sys_user_sex").then((res) => {
 				this.sexList = res.data;
