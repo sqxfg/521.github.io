@@ -65,8 +65,19 @@
 							:key="index" />
 					</el-select>
 				</el-form-item>
+				<el-form-item prop="orgNature" label="单位性质 : " v-if="formVal.taskGroup == '1'">
+					<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="getOrganizational">
+						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of NatureList"
+							:key="index" />
+					</el-select>
+				</el-form-item>
+				<el-form-item prop="stage" label="教育阶段 : " v-if="formVal.orgNature == '0' && formVal.taskGroup == '1'">
+					<el-select placeholder="请选择教育阶段" v-model="formVal.stage" @change="getOrganizational">
+						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of stageList"
+							:key="index" />
+					</el-select>
+				</el-form-item>
 				<el-form-item prop="OrgIds" label="选择下属单位 : " v-if="formVal.taskGroup=='1'">
-
 					<el-cascader :options="orgTree"
 						:props="{  multiple: true, emitPath:false, value:'orgId',label:'orgName'}" clearable
 						placeholder="请选择下属单位" v-model="formVal.OrgIds" ref="cascader"></el-cascader>
@@ -115,14 +126,14 @@
 		getStorage
 	} from '@/utils/auth'
 	import {
-		getOrganizational
+		getOrganizational,getUnitNature,getStage
 	} from "@/api/system/orgAnizational";
 	import checkVisitor from "./components/checkVisitor"
 	import customTemplate from "./components/customTemplate"
-	import {
-		createTestTask,
-		getContactName
-	} from "@/api/system/orgTesttask";
+  import {
+    createTestTask,
+    getContactName
+  } from "@/api/system/orgTesttask";
 	import {
 		getPersonneTypeList,
 	} from "@/api/system/orgVisitor";
@@ -155,7 +166,8 @@
 					supplement: 0, //是否开启模板
 					scaleIntroduce: "1",
 					persionType: '1', //区分是测评完善信息还是档案完善
-					reportDisplay: "0"
+					reportDisplay: "0",
+          stage: ""
 				},
 				groupList: [],
 				contactNameList: [], //负责人列表
@@ -184,6 +196,18 @@
 						trigger: 'change',
 						regName: "负责人"
 					}],
+          orgNature: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'change',
+						regName: "单位性质"
+					}],
+          stage: [{
+						required: true,
+						validator: validateSelectRegular,
+						trigger: 'change',
+						regName: "教育阶段"
+					}],
 					OrgIds: [{
 						type: "array",
 						required: true,
@@ -198,9 +222,9 @@
 						trigger: 'change',
 						regName: "人员类型"
 					}],
-
-
 				},
+        NatureList: [],
+        stageList: [],
 			}
 		},
 		components: {
@@ -209,6 +233,17 @@
 		},
 
 		methods: {
+      getNature() {
+        getUnitNature().then(res => {
+          this.NatureList = res.data
+        })
+      },
+      getStage() {
+        getStage().then(res => {
+          this.stageList = res.data
+        })
+
+      },
 			changeTaskGroup(e) {
 				if (e == '2') {
 					this.formVal.taskType = '1'
@@ -325,7 +360,9 @@
 						this.formVal.tenantName = getTenantName()
 						this.formVal.taskRange = this.checkboxListPersonStr.toString()
 						this.formVal.orgId = localStorage.getItem("orgId")
-						this.formVal.orgNature = localStorage.getItem("orgNature")
+            if (this.formVal.taskGroup != '1'){
+              this.formVal.orgNature = localStorage.getItem("orgNature")
+            }
 						createTestTask(this.formVal).then(res => {
 							if (res.code == "200") {
 								this.$message({
@@ -415,10 +452,20 @@
 					this.typeNameList = res.rows
 					this.typeNameList = this.typeNameList.filter(item => item.typeValue != 18)
 				})
-			}
-
-
-
+			},
+      getOrganizational(){
+        let Data = {
+          ancestors: localStorage.getItem("orgId"),
+          orgNature: this.formVal.orgNature,
+          stage: this.formVal.stage,
+        }
+        getOrganizational(Data).then(res => {
+          this.orgTree = res.data
+          if (this.orgTree.length == 0){
+            this.$message.error('施测人员不可为0!');
+          }
+        })
+      }
 		},
 
 		mounted() {
@@ -443,7 +490,8 @@
 				this.tableCheckedVal = JSON.parse(this.$route.query.tableCheckedVal)
 			}
 			this.getTypeList()
-
+      this.getNature()
+      this.getStage()
 		},
 
 	}

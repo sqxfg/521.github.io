@@ -138,14 +138,17 @@ export function saveOrganizational(data) {
         data: data
     })
 }
-
-
-//批量延期
-export function batchExtension(data) {
+//获取所有单位性质
+export function getUnitNature() {
     return request({
-        url: '/system/organizational/batchExtension',
-        method: 'post',
-        data: data
+        url:'/system/dict/data/type/org_nature',
+        method: 'get',
     })
 }
-
+//获取所有教育阶段
+export function getStage() {
+    return request({
+        url:'/system/dict/data/type/org_stage',
+        method: 'get',
+    })
+}
