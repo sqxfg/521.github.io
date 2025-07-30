@@ -38,7 +38,6 @@
                             <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
                             </div>
                         </div>
-                        
                     </el-form-item>
                     <el-form-item prop="type" label="干预方式 : " v-if="degreeType !== '0'">
                         <el-select
@@ -297,7 +296,7 @@ export default {
             } else {
                 this.backTitle = '批量危机干预'
                 this.isPl = true
-                this.isEdit = true
+                this.isEdit = null
                 this.showBtn = true
             }
         },
