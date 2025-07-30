@@ -243,7 +243,11 @@ export default {
                         let attachmentName = [];
                         this.fileList.forEach(item => {
                             attachment.push(item.url)
-                            attachmentName.push(item.fileName)
+                            if(item.fileName){
+                                attachmentName.push(item.fileName)
+                            }else if(item.name){
+                                attachmentName.push(item.name)
+                            }
                         })
                         this.form.attachment = attachment.join(',')
                         this.form.attachmentName = attachmentName.join(',')
@@ -251,7 +255,6 @@ export default {
                     this.tableCheckedVal.forEach( item => {
                         this.form.crisisLibraryIds.push(item.id)
                     })
-                    console.log('11')
                     if(this.isEdit){
                         batchInterfereEdit(this.form).then(res => {
                             this.$message.success('操作成功')
@@ -281,8 +284,9 @@ export default {
                     this.form.subsequentProcess = editObj.subsequentProcess
                     this.form.remark = editObj.remark
                    if(editObj.attachment != ''){
+                        this.fileList = []
                         editObj.attachment.split(',').forEach((item,index) => {
-                            this.fileList.push({url:item,fileName:editObj.attachmentName.split(',')[index]})
+                            this.fileList.push({url:item,name:editObj.attachmentName.split(',')[index]})
                         })
                    }
                     this.form.privacyStatus = editObj.privacyStatus

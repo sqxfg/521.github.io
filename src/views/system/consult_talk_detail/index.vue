@@ -81,14 +81,6 @@
                     link
                     @click="downLoadRecord(item, index)"
                     >{{ Item }}</el-button>
-                  <el-button
-                    size="small"
-                    type="primary"
-                    v-for="(Item, index) of item.enclosureName"
-                    :key="index"
-                    link
-                    @click="downLoadRecord(item, index)"
-                    >{{ Item }}</el-button>
                   </div>
               </div>
             </el-timeline-item>
@@ -683,6 +675,7 @@ export default {
     },
     editClick(item,type){
       this.formVal = item
+      this.degreeType = item.handleStatus
       this.formVal.HandleType = item.handleType
       this.fileList = []
       if(item.enclosureName && item.enclosureName.length>0){

@@ -126,12 +126,12 @@
         title="选择人员"
         v-model="dialogVisible"
         width="30%"
-        :before-close="handleClose">
+        @close="handleClose">
        <div class="checkboxGroup">
          <el-checkbox-group v-if="selectType == 1" v-model="selectList1" @change="clickChange" size="large">
             <div class="checkBox" v-for="(item ,index) in personList" :key="index">
               <el-checkbox :label="item" :value="item" >
-                {{ item.label }}
+                {{ item.name }}
               </el-checkbox>
             </div>
           </el-checkbox-group>
@@ -306,7 +306,9 @@ export default {
         this.warnVisList = [...this.selectList1,...this.autoList]
       });
     },
-    handleClose(){},
+    handleClose(){
+      this.dialogVisible = false
+    },
     getPerson(strId) {
       let visData = {
         pageNum: 1,
@@ -320,10 +322,8 @@ export default {
         let arr = [];
         res.rows.forEach((item) => {
           let data = {};
-
           data.id = item.visitorId;
           data.name = item.visitorName;
-
           arr.push(data);
         });
         this.personList = arr;
@@ -429,13 +429,16 @@ export default {
 }
 
 .listItem{
-  padding: 5px 10px 5px 15px;
-  background-color: rgb(216, 216, 216);
+  padding: 4px 8px 4px 10px;
+  background-color: #CCE4FF;
+  border-radius: 3px;
   margin-right: 10px;
+  color: #4fa0fd;
   display: flex;
   align-items: center;
   cursor: pointer;
   margin-bottom: 5px;
+  font-size: 14px;
 }
 
 .checkBox{}

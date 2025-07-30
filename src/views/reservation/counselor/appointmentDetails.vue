@@ -288,7 +288,7 @@
             </el-radio-group>
           </el-form-item>
           <el-form-item prop="remark" label="上传附件 : ">
-            <el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
+            <el-upload v-if="!isDisabled" :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
               :before-upload="handleUploadImgBefore" class="avatar-uploader" :headers="headers" :limit="3"
               :on-success="handleUploadSuccess" :on-exceed="on_exceed" :on-remove="handleRemove"
               :file-list="fileList">
@@ -299,7 +299,27 @@
                 </div>
               </template>
             </el-upload>
-
+           <div v-else>
+             <div
+              v-if="addData.attachment"
+              style="
+              display: flex;
+              flex-direction: column;
+              align-items: self-start;
+              "
+            >
+              <el-button
+              size="small"
+              type="primary"
+              style="margin: 0"
+              v-for="(item, index) of addData.attachmentName.split(',')"
+              :key="index"
+              link
+              @click="downLoad(index)"
+              >{{ item }}</el-button>
+            </div>
+            <span v-else style="color: #606266;">暂无</span>
+           </div>
           </el-form-item>
         <el-form-item v-if="!isDisabled" style="position: absolute; bottom: 5vh">
           <el-button @click="cancle">取消</el-button>
@@ -416,6 +436,9 @@ const clickBtn = (type) => {
   degreeType.value = type
   
 };
+const downLoad = (index) => {
+  window.open(addData.value.attachment.split(",")[index], "_self");
+}
 // 查询咨询维度
 const getDictList = () => {
   dataList.value = [];

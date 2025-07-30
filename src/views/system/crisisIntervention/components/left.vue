@@ -28,7 +28,7 @@
             </div>
             <div v-if="dataList2.length > 0" style="position: relative;">   
                 <div  v-for="(item,index) in showTopList" :key="index"  >
-                    <div class="typeBox" ref="typeBox" v-if="isCreatedBy(item)">
+                    <div class="typeBox" ref="typeBox">
                         <div class="typeTimeBox">
                             <span>{{item.createTime}}</span>
                         </div>
@@ -68,6 +68,7 @@
                                     {{ item.status == 0 ? '正常' : item.status == 1 ? '关注' : item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
                                 </div>
                                 <div class="contentPadd">干预日期：{{ item.createTime }}</div>
+                                <div class="contentPadd" v-if="item.reviewStatus == 4 && item.status == 0">驳回原因：{{item.outboundExamineReason}}</div>
                                 <div class="contentPadd" v-if="item.attachment">附件：
                                         <el-button
                                         size="small"
@@ -78,7 +79,7 @@
                                         @click="downLoadRecord(item, index)"
                                         >{{ Item }}</el-button>
                                 </div>
-                                <div class="contentPadd" v-if="item.privacyStatus != 1">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
+                                <div class="contentPadd" v-if="item.privacyStatus != 0">隐私状态：{{ item.privacyStatus == 0 ? '公开' : '隐私' }}</div>
                                 <div class="contentPadd">
                                     危机事件经过：{{ item.crisisProcess ? item.crisisProcess :'--'}}
                                 </div>
@@ -112,6 +113,7 @@
                                 添加了记录数据；标记危机等级为【
                                 {{item.status == 0 ? '正常' : item.status == 1 ? '关注' :item.status == 2 ? '风险' : item.status == 3 ? '高危' : '管控'}}
                                 】</div>
+                            <div class="contentPadd" v-if="item.privacyStatus != 0 && (item.source == 0 || item.source == 1 || item.source == 4 || item.source == 9)">隐私状态：{{ item.privacyStatus == 0 ? '公开' : '隐私' }}</div>
                             <div class="contentPadd" v-if="item.attachment">附件：
                                     <el-button
                                         size="small"
@@ -158,14 +160,14 @@
                                     >{{ Item }}</el-button>
                             </div>
                             <div class="contentPadd">
-                                事件概述：{{ item.summary ? item.summary : '--' }}
+                                事件概述：{{ item.remark ? item.remark : '--' }}
                             </div>
-                            <div class="contentPadd">
+                            <!-- <div class="contentPadd">
                                 处理方案：{{ item.programme ? item.programme : '--' }}
                             </div>
                             <div class="contentPadd">
                                 处理结果：{{ item.result ?item.result : "--" }}
-                            </div>
+                            </div> -->
                             <div class="typeBtn">
                                 <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" 
@@ -240,7 +242,7 @@
                         </div>
                         <div v-if="indexList.indexOf(index1) != -1" style="padding: 0 10px;padding-bottom: 25px;">
                             <div v-for="(item,index) in item1" :key="index">
-                                <div class="typeBox" ref="typeBox2" v-if="isCreatedBy(item)">
+                                <div class="typeBox" ref="typeBox2">
                                     <div class="typeTimeBox">
                                         <span>{{ item.createTime }}</span>
                                     </div>
@@ -284,7 +286,7 @@
                                                 @click="downLoadRecord(item, index)"
                                                 >{{ Item }}</el-button>
                                             </div>
-                                            <div class="contentPadd" v-if="item.privacyStatus != 1">隐私状态：{{ item.privacyStatus == 1 ? '公开' : '隐私' }}</div>
+                                            <div class="contentPadd" v-if="item.privacyStatus != 0">隐私状态：{{ item.privacyStatus == 0 ? '公开' : '隐私' }}</div>
                                             <div class="contentPadd">
                                                 危机事件经过：{{ item.crisisProcess ? item.crisisProcess : '--' }}
                                             </div>
@@ -357,14 +359,14 @@
                                             >{{ Item }}</el-button>
                                         </div>
                                         <div class="contentPadd">
-                                            事件概述：{{ item.summary ? item.summary : '--' }}
+                                            事件概述：{{ item.remark ? item.remark : '--' }}
                                         </div>
-                                        <div class="contentPadd">
+                                        <!-- <div class="contentPadd">
                                             处理方案：{{ item.programme ? item.programme : '--' }}
                                         </div>
                                         <div class="contentPadd">
                                             处理结果：{{ item.result ?item.result : "--" }}
-                                        </div>
+                                        </div> -->
                                         <div class="typeBtn">
                                             <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                             <el-button key="primary" type="primary" v-if="item.source == 5 || item.source == 6" link
@@ -411,7 +413,6 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
            </div>
         </div>
@@ -449,9 +450,14 @@ export default {
         let domObj1 = this.$refs.typeBox
         let domObj2 = this.$refs.typeBox2
         if(domObj1){
+            domObj1.forEach((item,index) => {
+                item.children[item.children.length - 1].style.borderLeftWidth = '1px'
+                item.children[item.children.length - 1].style.borderLeftColor = '#409EFF'
+                item.children[item.children.length - 1].style.borderLeftStyle = 'solid'
+            })
             domObj1[domObj1.length - 1].children[domObj1[domObj1.length - 1].children.length - 1].style.border = 'none'
         }
-        if(domObj2){
+        if(domObj2 && domObj2.length > 0){
             domObj2[domObj2.length - 1].children[domObj2[domObj2.length - 1].children.length - 1].style.border = 'none'
         }
     },
@@ -473,7 +479,7 @@ export default {
                 if(isCrea){
                     return true
                 }else {
-                    return obj.privacyStatus == 1
+                    return obj.privacyStatus == 0
                 }
             } else {
                 return true
@@ -681,13 +687,23 @@ export default {
                             }
                         });
                         arr.push(arr2)
-                    }          
+                    }  
+                    arr.forEach((item,index) => {
+                        if(!this.isCreatedBy(item)){
+                           arr.splice(index,1) 
+                        }
+                    })        
                     this.dataList1 = arr                    
                 } else {
                     this.dataList1 = []
                 }
                 if(res.data.unresolvedRecords.length>0){
                     this.dataList2 = res.data.unresolvedRecords
+                    this.dataList2.forEach((item,index) => {
+                        if(!this.isCreatedBy(item)){
+                            this.dataList2.splice(index,1)
+                        }
+                    })
                     this.showTopList = this.dataList2.slice(0,2)
                 } else {
                     this.dataList2 = []

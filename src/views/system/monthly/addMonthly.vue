@@ -394,13 +394,16 @@
 	}
 
 	.listItem{
-		padding: 5px 10px 5px 15px;
-		background-color: rgb(216, 216, 216);
-		margin-right: 10px;
-		display: flex;
-		align-items: center;
-		cursor: pointer;
-  		margin-bottom: 5px;
+	padding: 4px 8px 4px 10px;
+	background-color: #CCE4FF;
+	border-radius: 3px;
+	margin-right: 10px;
+	color: #4fa0fd;
+	display: flex;
+	align-items: center;
+	cursor: pointer;
+	margin-bottom: 5px;
+	font-size: 14px;
 	}
 	.checkboxGroup{
 		max-height: 500px;
