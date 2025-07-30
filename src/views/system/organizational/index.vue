@@ -123,6 +123,7 @@
       >
       <el-table-column
       type="selection"
+      :selectable="isRowSelectable"
       width="55">
     </el-table-column>
         <el-table-column
@@ -400,6 +401,15 @@ submit() {
         console.error('Error during batch extension:', error);
         this.$message.error("批量延期失败，请稍后再试");
       })
+    },
+    isRowSelectable(row) {
+      if(row.orgId === getStorage("orgId")) {
+        return false; // 禁止选择当前登录单位
+      }else if(!row.orgId){
+        return false; // 禁止选择没有orgId的行
+      }else{
+        return true; // 允许选择其他行
+      }
     },
     handleSelectionChange (selection) {
       this.orgIds = selection.map((item) => item.orgId);

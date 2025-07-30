@@ -45,7 +45,7 @@
 					@click="improveArchives">批量导入个人信息</el-button>
 
 					<el-button class="_btn" type="warning" plain 
-					@click="importVisitorFile">批量导出</el-button>
+					@click="importVisitorFile">导出列表</el-button>
 
 
 					
@@ -275,18 +275,20 @@ perfectType:this.queryParams.perfectType,
 interveneStatus:this.queryParams.interveneStatus,
 orgId:getStorage("orgId"),
 			// 选中的人员ID
-userId: [...new Set(this.tableCheckedIds)].join(',') 
+userId:this.tableCheckedIds.length?[...new Set(this.tableCheckedIds)].join(','):1
 		}
+
 		let d = new Date()
 				let str = ""
 				str += d.getFullYear() + '-'; //获取当前年份
 				str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
 				str += d.getDate() + " ";
-				this.download("system/orgVisitor/importVisitorFile", {
-					...data
-				}, `人员档案列表${str}.xlsx`).then(res => {
+				this.download("system/orgVisitor/importVisitorFile", 
+					data
+				, `人员档案列表${str}.xlsx`).then(res => {
 					this.$refs.TABLE.clearSelection();
 					this.tableCheckedVal = []
+					this.tableCheckedIds = []
 				})
 			},
 			closed() {
@@ -399,9 +401,10 @@ userId: [...new Set(this.tableCheckedIds)].join(',')
 			},
 			selectVal(rows, row) {
 				let selected = rows.length && rows.indexOf(row) !== -1
-
+		
+	
 				if (selected == true) {
-				
+			
 					// 如果没有row的ID就添加
 					if (this.tableCheckedVal.indexOf(row.visitorId + "&" + row.visitorName) < 0) {
 						this.tableCheckedIds.push(row.visitorId)
@@ -420,10 +423,13 @@ userId: [...new Set(this.tableCheckedIds)].join(',')
 			getSelectAllVal(val) {
 				if (val.length == 0) {
 					this.tableCheckedVal = []
+					this.tableCheckedIds=[]
 				} else {
 					this.tableCheckedVal = []
+					this.tableCheckedIds=[]
 					val.forEach(item => {
 						this.tableCheckedVal.push(item.visitorId + "&" + item.visitorName)
+						this.tableCheckedIds.push(item.visitorId)
 					})
 				}
 			},
