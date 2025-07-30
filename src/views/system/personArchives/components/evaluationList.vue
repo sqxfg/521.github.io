@@ -128,14 +128,14 @@
 			},
 			lookReport(row,index) {
 				if (getStorage('reportsLimitation') == '0') {
-					let scaleId=e.orgTaskReportList[index].scaleId
+					let scaleId=row.orgTaskReportList[index].scaleId
 					this.$router.push({
 						path: "/testTask/individualReport",
 						query: {
-							taskId: e.taskId,
-							visitorId: e.visId,
+							taskId: row.taskId,
+							visitorId: row.visId,
 							scaleId:scaleId,
-							templateId:e.orgTesttask.templateId
+							templateId:row.orgTesttask.templateId
 						}
 					})
 				} else if (getStorage('reportsLimitation') == '1') {
@@ -182,7 +182,7 @@
 		padding: 10px 0;
 	}
 
-	. {
+	/*. {
 		border-bottom: 1px solid #ebeef5;
-	}
+	}*/
 </style>
