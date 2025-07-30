@@ -152,3 +152,12 @@ export function getStage() {
         method: 'get',
     })
 }
+
+//批量延期
+export function batchExtension(data) {
+    return request({
+        url: '/system/organizational/batchExtension',
+        method: 'post',
+        data: data
+    })
+}
