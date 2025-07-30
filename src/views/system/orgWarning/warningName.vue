@@ -202,7 +202,7 @@
             <div class="contentBox" v-if="showRecord">
                 <div class="textCCC numBox" v-if="isPl">你已选择<span class="textRed">{{this.selecteds.length}}个人</span>，请继续完善一下信息</div>
                 <!-- <div class="zhuBox">注:请先在组织结构中完善负责人信息，若未设置负责人发送后将无人接收该消息。请您知晓!</div> -->
-                <div style="margin-bottom:10px ;display:flex;align-items: center;">
+                <div style="margin-bottom:10px ;display:flex;align-items: center;margin-top: 20px;">
                 	<div class="" style="margin-right: 10px;color: #606266;">请选择你要处理的方式：</div>
                     <el-radio-group v-model="form.interveneType" class="ml-4">
                         <el-radio-button label="2">解除预警</el-radio-button>
@@ -500,7 +500,7 @@
 			},
 			close(){
 				this.form = {
-					interveneType:1,
+					interveneType:2,
 					interveneContent:''
 				}
 				this.selectOne = {}
@@ -518,6 +518,7 @@
 						this.title = '批量处理'
 					}else {
 						this.title = '转入危机库'
+						this.form.interveneType = 1
 					}
 				} else {
 					this.isPl = false
@@ -730,8 +731,8 @@
 					if (valid) {
 						let arr = []
 						let arr1 = []
-						if(this.clicktype == 1){
-							this.selecteds.forEach( item => {
+						if(this.clicktype == 1 || this.clicktype == 3){
+							this.tableCheckedVal.forEach( item => {
 								arr.push(item.visId)
 								arr1.push(item.id + '-' + item.visId)
 							})
@@ -769,21 +770,21 @@
 			},
 			selectText(type) {
 				if(type == '1'){
-					this.form.content = '根据人员测评时长判定人员作答不合理，建议重新测评'
+					this.form.interveneContent = '根据人员测评时长判定人员作答不合理，建议重新测评'
 				} else if(type == '2'){
-					this.form.content = '测评人的测评数据存在前后矛盾问题，建议重新测评'
+					this.form.interveneContent = '测评人的测评数据存在前后矛盾问题，建议重新测评'
 				} else if(type == '3'){
-					this.form.content = '测评人员数据存在严重的虚假/不认真测评，数据无效'
+					this.form.interveneContent = '测评人员数据存在严重的虚假/不认真测评，数据无效'
 				} else if(type == '4'){
-					this.form.content = '经线下沟通，该学生各项心理状态正常，解除预警'
+					this.form.interveneContent = '经线下沟通，该学生各项心理状态正常，解除预警'
 				} else if(type == '5'){
-					this.form.content = '其他问题解除'
+					this.form.interveneContent = '其他问题解除'
 				} else if(type == '6'){
-					this.form.content = '线下沟通，该人员确实存在心理问题，需要重点关注'
+					this.form.interveneContent = '线下沟通，该人员确实存在心理问题，需要重点关注'
 				} else if(type == '7'){
-					this.form.content = '量表反馈问题有待专业心理咨询师评估，请重点关注'
+					this.form.interveneContent = '量表反馈问题有待专业心理咨询师评估，请重点关注'
 				} else if(type == '8'){
-					this.form.content = '其他问题需要转入危机库进行'
+					this.form.interveneContent = '其他问题需要转入危机库进行'
 				}
 			},
 		},
@@ -818,6 +819,7 @@
 			});
 
 			this.getList();
+			this.getTree()
 			//性别
 			getData("sys_user_sex").then((res) => {
 				this.sexList = res.data;
@@ -850,7 +852,7 @@
     color: #666;
 }
 .numBox{
-    padding: 20px 0 ;
+    padding: 20px 0 0 ;
 }
 .selectTeBox{
     color: #999;

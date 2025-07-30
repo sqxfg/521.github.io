@@ -57,8 +57,15 @@
                     <el-button
                     type="primary"
                     link
-                    @click="editClick(item)"
+                    @click="editClick(item, 1)"
+                    v-if="!this.isMoreThanTwoDays(item.createTime)"
                     >编辑</el-button>
+                    <el-button
+                    type="primary"
+                    link
+                    @click="editClick(item,2)"
+                    v-if="this.isMoreThanTwoDays(item.createTime)"
+                    >查看</el-button>
                   </div>
                 <!-- </el-form> -->
               </div>
@@ -276,7 +283,7 @@
       size="28%"
       @open="open"
       class="el-drawer-pr"
-      title="编辑人员记录"
+      :title="title"
     >
       <div class="el-drawer-line"></div>
       <el-form
@@ -310,6 +317,7 @@
             @clear="open"
             clearable
             class="el-drawer-input-width"
+            :disabled="isDisabled"
           >
             <el-option
               :label="item.visitorName"
@@ -326,6 +334,7 @@
             multiple
             class="el-drawer-input-width"
             @change="selectchange"
+            :disabled="isDisabled"
           >
             <el-option
               :label="item.name"
@@ -340,6 +349,7 @@
             placeholder="请选择数据来源"
             v-model="formVal.handleSource"
             class="el-drawer-input-width"
+            :disabled="isDisabled"
           >
             <el-option
               :label="item.label"
@@ -356,6 +366,7 @@
             class="el-drawer-input-width"
             maxlength="20000"
             type="textarea"
+            :disabled="isDisabled"
           />
         </el-form-item>
         <el-form-item label="添加附件 : ">
@@ -370,6 +381,7 @@
             :on-exceed="on_exceed"
             :on-remove="handleRemove"
             :file-list="fileList"
+            :disabled="isDisabled"
           >
             <el-button size="default">点击上传</el-button>
             <template #tip>
@@ -525,7 +537,9 @@ export default {
       visitorList: "",
       topShowDetail:{},
       sexName:'',
-      visId:''
+      visId:'',
+      isDisabled:false,
+      title: ''
     };
   },
 
@@ -667,7 +681,7 @@ export default {
       const daysDiff = timeDiff / (1000 * 60 * 60 * 24);
       return daysDiff > 2;
     },
-    editClick(item){
+    editClick(item,type){
       this.formVal = item
       this.formVal.HandleType = item.handleType
       this.fileList = []
@@ -678,6 +692,13 @@ export default {
         for (let j = 0; j < item.enclosure.length; j++) {
           this.fileList[j].url = item.enclosure[j]
         }
+      }
+      if(type == 1){
+        this.isDisabled = false
+        this.title = '编辑人员记录'
+      } else {
+        this.isDisabled = true
+        this.title = '人员记录详情'
       }
       this.isShow=true
     },

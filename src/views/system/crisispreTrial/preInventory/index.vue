@@ -25,8 +25,8 @@
                             :value="item.dictValue" />
                     </el-select>
                 </el-form-item>
-                <el-form-item prop="grade">
-                    <el-select placeholder="请选择危机等级" v-model="queryParams.grade">
+                <el-form-item prop="status">
+                    <el-select placeholder="请选择危机等级" v-model="queryParams.status">
                         <el-option label="正常" value="0" />
                         <el-option label="关注" value="1" />
                         <el-option label="风险" value="2" />
@@ -254,7 +254,7 @@ export default {
             queryParams: {
                 pageNum: 1,
                 pageSize: 10,
-                grade: '',
+                status: '',
                 source: '',
                 userName: '',
                 reviewStatus: '',
@@ -394,9 +394,10 @@ export default {
             this.queryParams = {
                 pageNum: 1,
                 pageSize: 10,
-                grade: '',
+                status: '',
                 source: '',
-                userName: ''
+                userName: '',
+                reviewStatus:''
             }
             this.getList()
         },
@@ -426,9 +427,10 @@ export default {
                 pageSize: this.queryParams.pageSize,
                 orgId: getStorage('orgId'),
                 userName: this.queryParams.userName,
-                grade: this.queryParams.grade,
+                status: this.queryParams.status,
                 source: this.queryParams.source,
-                time: this.queryParams.time
+                time: this.queryParams.time,
+                reviewStatus:this.queryParams.reviewStatus
             }
             if (this.queryParams.strId) {
                 data.strId = this.queryParams.strId[this.queryParams.strId.length - 1]

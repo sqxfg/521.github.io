@@ -29,7 +29,7 @@
 				</el-form-item> -->
 				<div class="listItembox">
 					<div class="listItem" v-for="(item,index) in warnVisList" :key="index">
-						<span style="padding-right: 5px;">{{ item.label }}</span>
+						<span style="padding-right: 5px;">{{ item.name }}</span>
 						<el-icon @click="delItemClick(index,item)"><Close /></el-icon>
 					</div>
 				</div>
@@ -38,7 +38,7 @@
 				</el-form-item>
 				<div class="listItembox">
 					<div class="listItem" v-for="(item,index) in crisisCheckList" :key="index">
-						<span style="padding-right: 5px;">{{ item.label }}</span>
+						<span style="padding-right: 5px;">{{ item.name }}</span>
 						<el-icon @click="delItemClick1(item,index)"><Close /></el-icon>
 					</div>
 				</div>
@@ -90,14 +90,14 @@
 				<el-checkbox-group v-if="selectType == 1" v-model="selectList1" @change="clickChange" size="large">
 					<div class="checkBox" v-for="(item ,index) in personList" :key="index">
 					<el-checkbox :label="item" :value="item" >
-						{{ item.label }}
+						{{ item.name }}
 					</el-checkbox>
 					</div>
 				</el-checkbox-group>
 				<el-checkbox-group v-if="selectType == 2" v-model="selectList2" size="large">
 					<div class="checkBox" v-for="(item ,index) in warnVisList" :key="index">
 					<el-checkbox :label="item" :value="item" >
-						{{ item.label }}
+						{{ item.name }}
 					</el-checkbox>
 					</div>
 				</el-checkbox-group>
@@ -134,6 +134,7 @@
 		getOrgVisitor,
 		getWarnVisitorList
 	} from "@/api/system/orgVisitor";
+	import { getCrisisList } from '@/api/crisis'
 	export default {
 		data() {
 			return {
@@ -206,12 +207,13 @@
 				if(this.selectType == 1){
 					this.warnVisList = [...this.selectList1]
 					this.warnVisList.forEach(item => {
-					this.autoList.forEach(e => {
-						if(e.value != item.value){
-						this.warnVisList.push(e)
-						}
+						this.autoList.forEach((e,index) => {
+							if(e.id == item.id){
+								this.autoList.splice(index,1)
+							}
+						})
 					})
-					})
+					this.warnVisList = [...this.warnVisList,...this.autoList]
 				} else if(this.selectType == 2){
 					this.crisisCheckList = this.selectList2
 				}
@@ -224,12 +226,12 @@
 			delItemClick(index,item){
 				this.warnVisList.splice(index,1)
 				this.selectList1.forEach( (e,i) => {
-					if(e.value == item.value){
+					if(e.id == item.id){
 						this.selectList1.splice(i,1)
 					}
 				})
 				this.autoList.forEach( (e,i) => {
-					if(e.value == item.value){
+					if(e.id == item.id){
 					this.autoList.splice(i,1)
 					}
 				})
@@ -267,14 +269,11 @@
 					let arr = []
 					res.rows.forEach(item => {
 						let data = {}
-
-						data.value = item.visitorId
-						data.label = item.visitorName
-
+						data.id = item.visitorId
+						data.name = item.visitorName
 						arr.push(data)
 					})
 					this.personList = arr
-
 				})
 			},
 
@@ -285,14 +284,15 @@
 				this.$router.go(-1)
 			},
 			getwarnVisList(){
-				let data = {};
-				data.tenantName = getTenantName();
-				data.orgId = getStorage("orgId");
-				getWarnVisitorList(data).then((res) => {
+				let data = {
+					pageNum:1,
+					pageSize:100000
+				};
+				getCrisisList(data).then((res) => {
 					this.selectList1 = []
 					this.autoList = []
 					res.rows.forEach( i => {
-					this.autoList.push({label:i.visitorName,value:i.visitorId})
+						this.autoList.push({name:i.name,id:i.userId})
 					})
 					this.warnVisList = [...this.selectList1,...this.autoList]
 				});
@@ -324,12 +324,12 @@
 						let arr1= []
 						let arr2 = []
 						this.warnVisList.forEach( item => {
-							arr1.push(item.label)
-							arr2.push(item.value)
+							arr1.push(item.name)
+							arr2.push(item.id)
 						})
 						let arr3 = []
 						this.crisisCheckList.forEach( item => {
-							arr3.push(item.value)
+							arr3.push(item.id)
 						})
 						// crisisUserIds危机人ids,followStudentIds:关注对象ids
 						this.queryParams.followStudent = arr1.join(",");
@@ -388,7 +388,7 @@
 	}
 	.listItembox{
 		display: flex;
-		padding: 0 0 30px 230px;
+		padding: 0 0 10px 230px;
 		width: 49%;
   		flex-wrap: wrap;
 	}

@@ -6,7 +6,7 @@
         :model="queryParams"
         ref="queryForm"
         :inline="true"
-        class="_form el-form-height"
+        class="_form el-form-height1"
         label-width="230px"
         :rules="rules"
       >
@@ -35,18 +35,18 @@
           <el-button type="primary" @click="handClick(1)">手动添加关注对象</el-button>
           <el-button type="primary" @click="autoClick">自动获取关注对象</el-button>
         </el-form-item>
-        <div class="listItembox">
+        <div class="listItembox" >
           <div class="listItem" v-for="(item,index) in warnVisList" :key="index">
-            <span style="padding-right: 5px;">{{ item.label }}</span>
+            <span style="padding-right: 5px;">{{ item.name }}</span>
             <el-icon @click="delItemClick(index,item)"><Close /></el-icon>
           </div>
         </div>
         <el-form-item prop="crisisUserIds" label="危机人员 : ">
           <el-button type="primary" @click="handClick(2)">选择危机人员</el-button>
         </el-form-item>
-        <div class="listItembox">
+        <div class="listItembox" v-if="crisisCheckList.length > 0">
           <div class="listItem" v-for="(item,index) in crisisCheckList" :key="index">
-            <span style="padding-right: 5px;">{{ item.label }}</span>
+            <span style="padding-right: 5px;">{{ item.name }}</span>
             <el-icon @click="delItemClick1(item,index)"><Close /></el-icon>
           </div>
         </div>
@@ -138,7 +138,7 @@
           <el-checkbox-group v-if="selectType == 2" v-model="selectList2" size="large">
             <div class="checkBox" v-for="(item ,index) in warnVisList" :key="index">
               <el-checkbox :label="item" :value="item" >
-                {{ item.label }}
+                {{ item.name }}
               </el-checkbox>
             </div>
           </el-checkbox-group>
@@ -163,6 +163,7 @@ import { getOrgVisitor, getWarnVisitorList } from "@/api/system/orgVisitor";
 
 import { addSummaryReport } from "@/api/system/psychologicalWork";
 import { getStorage, getTenantName } from "@/utils/auth";
+import { getCrisisList } from '@/api/crisis'
 
 export default {
   data() {
@@ -243,18 +244,18 @@ export default {
   },
   methods: {
     clickChange(e){
-      console.log(e);
-    },
+      },
     confirmSelect(){
       if(this.selectType == 1){
         this.warnVisList = [...this.selectList1]
         this.warnVisList.forEach(item => {
-          this.autoList.forEach(e => {
-            if(e.value != item.value){
-              this.warnVisList.push(e)
+          this.autoList.forEach((e,index) => {
+            if(e.id == item.id){
+              this.autoList.splice(index,1)
             }
           })
         })
+        this.warnVisList = [...this.warnVisList,...this.autoList]
       } else if(this.selectType == 2){
         this.crisisCheckList = this.selectList2
       }
@@ -267,12 +268,12 @@ export default {
     delItemClick(index,item){
       this.warnVisList.splice(index,1)
       this.selectList1.forEach( (e,i) => {
-        if(e.value == item.value){
+        if(e.id == item.id){
           this.selectList1.splice(i,1)
         }
       })
       this.autoList.forEach( (e,i) => {
-        if(e.value == item.value){
+        if(e.id == item.id){
           this.autoList.splice(i,1)
         }
       })
@@ -292,14 +293,15 @@ export default {
       this.getwarnVisList()
     },
     getwarnVisList(){
-      let data = {};
-      data.tenantName = getTenantName();
-      data.orgId = getStorage("orgId");
-      getWarnVisitorList(data).then((res) => {
+      let data = {
+        pageNum:1,
+        pageSize:100000
+      };
+      getCrisisList(data).then((res) => {
         this.selectList1 = []
         this.autoList = []
         res.rows.forEach( i => {
-          this.autoList.push({label:i.visitorName,value:i.visitorId})
+          this.autoList.push({name:i.name,id:i.userId})
         })
         this.warnVisList = [...this.selectList1,...this.autoList]
       });
@@ -319,8 +321,8 @@ export default {
         res.rows.forEach((item) => {
           let data = {};
 
-          data.value = item.visitorId;
-          data.label = item.visitorName;
+          data.id = item.visitorId;
+          data.name = item.visitorName;
 
           arr.push(data);
         });
@@ -365,12 +367,12 @@ export default {
           let arr1= []
           let arr2 = []
           this.warnVisList.forEach( item => {
-            arr1.push(item.label)
-            arr2.push(item.value)
+            arr1.push(item.name)
+            arr2.push(item.id)
           })
           let arr3 = []
           this.crisisCheckList.forEach( item => {
-            arr3.push(item.value)
+            arr3.push(item.id)
           })
           // crisisUserIds危机人ids,followStudentIds:关注对象ids
           this.queryParams.followStudent = arr1.join(",");
@@ -419,9 +421,9 @@ export default {
   padding: 30px;
 }
 
-.listItembox{
+ .listItembox{
   display: flex;
-  padding: 0 0 30px 230px;
+  padding: 0 0 10px 230px;
   width: 49%;
   flex-wrap: wrap;
 }
@@ -506,5 +508,10 @@ export default {
     background-color: #3794FE;  
     border: 1px solid #3794FE;
     color:#fff
-}
+}	
+.el-form-height1 {
+		height: 86%;
+		overflow-y: auto;
+		margin-top: 20px;
+	}
 </style>
