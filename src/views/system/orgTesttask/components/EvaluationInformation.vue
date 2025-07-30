@@ -4,14 +4,15 @@
 		<div class="app-container backfroundNone">
 
 			<UniversalTitle :Title="'测评信息'" style="margin-top: 25px;"></UniversalTitle>
-			<el-form label-width="130px" class="_everyForm" label-position="left">
+			<el-form label-width="135px" class="_everyForm" label-position="left">
 				<el-form-item label="测评类型 :">
 					{{detailRow.taskType=='1'?'团体测评':'个体测评'}}
 				</el-form-item>
 				<el-form-item label="测评名称 :" v-if="detailRow.taskType=='1'">
 					{{detailRow.taskName}}
 				</el-form-item>
-				<el-form-item label="测评群体 :" v-if="detailRow.taskGroup==0&&detailRow.taskType=='1'">
+<!--        v-if="detailRow.taskGroup==0&&detailRow.taskType=='1'"-->
+				<el-form-item label="测评群体 :"  v-if="detailRow.taskGroup==0&&detailRow.taskType=='1'">
 					<div v-for="(p,index) of groupList">
 						<span v-if="p.dictValue==detailRow.taskGroup">{{p.dictLabel}}</span>
 					</div>
@@ -24,18 +25,38 @@
 						自定义模板
 					</div>
 				</el-form-item>
+        <el-form-item label="补充信息 :">
+          <div>
+            {{bcText}}
+          </div>
+        </el-form-item>
 				<el-form-item label="测评活动时间 :">
 					<div>
 						{{detailRow.dateStart}}-{{detailRow.dateEnd}}
 					</div>
-
+				</el-form-item>
+				<el-form-item label="创建时间 :">
+					<div>
+						{{detailRow.createTime}}
+					</div>
 				</el-form-item>
 				<el-form-item label="选择量表 :">
 					{{detailRow.scaleName}}
 				</el-form-item>
-
-				<el-form-item label="咨询师 :">
+        <el-form-item label="是否开启量表介绍 :">
+          {{detailRow.scaleIntroduce=='1'?'否':'是'}}
+        </el-form-item>
+        <el-form-item label="是否展示报告 :">
+          {{detailRow.reportDisplay=='1'?'不展示':'展示'}}
+        </el-form-item>
+				<el-form-item label="负责人 :">
 					{{detailRow.contactName}}
+				</el-form-item>
+				<el-form-item label="单位性质 :">
+					{{orgNatureName}}
+				</el-form-item>
+				<el-form-item label="教育阶段 :" v-if="detailRow.orgNature == '0'">
+					{{detailRow.stage}}
 				</el-form-item>
 				<el-form-item label="人员类型 :" v-if="detailRow.taskGroup!=2">
 					{{visTypeName}}
@@ -65,10 +86,7 @@
 	import {
 		getData,
 	} from "@/api/dictionaryTable";
-	import {
-		changeStatus,
-		getQrCode
-	} from "@/api/system/orgTesttask";
+  import {getQrCode,getTemInfoXq} from "@/api/system/orgTesttask";
 	import {
 		getPersonneTypeList
 	} from "@/api/system/orgVisitor";
@@ -76,6 +94,7 @@
 		getTenantName,
 		getStorage
 	} from "@/utils/auth"
+  import {getUnitNature} from "@/api/system/orgAnizational";
 	export default {
 		data() {
 			return {
@@ -83,11 +102,20 @@
 				imgUrl: "",
 				visTypeName: [],
 				detailRow: "",
-				typeNameList: []
+				typeNameList: [],
+        NatureList: [],
+        bcText:"",
+        orgNatureName:"",
 			}
 		},
-
-		methods: {
+    methods: {
+      getNature() {
+        getUnitNature().then(res => {
+          this.NatureList = res.data
+          const matchedItem = this.NatureList.find(item => item.dictValue === this.detailRow.orgNature);
+          this.orgNatureName = matchedItem.dictLabel
+        })
+      },
 			getQrCode() {
 				let tenantName = getTenantName()
 				let data = {
@@ -110,10 +138,26 @@
 				})
 				this.visTypeName = this.visTypeName.join(",")
 			},
-		},
+      getTemDetaill() {
+        let obj = {
+          temId: this.detailRow.templateId,
+        };
+        getTemInfoXq(obj).then((res) => {
+          console.log(res)
+          res.rows.forEach((item,index) => {
+            if (index == res.rows.length-1){
+              this.bcText += item.name
+            }else {
+              this.bcText += item.name +","
+            }
 
+          })
+        });
+      },
+		},
 		mounted() {
 			this.detailRow = JSON.parse(this.$route.query.detailRow)
+      console.log("测评信息",this.detailRow )
 			//测评群体
 			getData("task_group").then(res => {
 				this.groupList = res.data
@@ -132,7 +176,10 @@
 			if (this.detailRow.taskGroup == "2") {
 				this.getQrCode()
 			}
-		}
+      this.getTemDetaill()
+      this.getNature()
+		},
+
 	}
 </script>
 <style scoped>
