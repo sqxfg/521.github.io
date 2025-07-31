@@ -271,7 +271,7 @@ export default {
     beforeClose() {
       this.$refs.formVal.resetFields();
       this.$parent.rightDrawer = false;
-
+      this.fileList = []
     },
     // 添加/编辑框
     submitForm(formName) {
@@ -294,7 +294,6 @@ export default {
           this.formVal.enclosure = enclosure.join(",");
           this.formVal.enclosureName = enclosureName.join(",");
           this.formVal.handleStatus = this.degreeType
-          console.log(this.formVal);
           addConsultRecord(this.formVal).then((res) => {
             if (res.code == "200") {
               this.$message({

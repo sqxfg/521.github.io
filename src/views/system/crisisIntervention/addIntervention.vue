@@ -236,7 +236,7 @@ export default {
             this.form.status = this.degreeType
             this.$refs.form.validate( (val) => {
                 if(val){
-                    if(this.form.status == 1){
+                    if(this.form.status == 0){
                     }else {
                         let attachment = [];
                         let attachmentName = [];
