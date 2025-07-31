@@ -88,7 +88,7 @@
                                 </div>
                             </div>
                             <div class="typeBtn">
-                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !isMoreThanTwoDays(item) " link @click="editClick(item)">编辑信息{{ isMoreThanTwoDays(item) }}</el-button>
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !isMoreThanTwoDays(item) " link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" 
                                 v-if="(item.source == 0 || item.source == 1 || item.source == 4 || item.source == 9) 
                                 && item.privacyStatus == 1 && isSelf(item)" 
