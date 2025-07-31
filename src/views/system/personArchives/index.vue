@@ -215,7 +215,7 @@
 					pageSize: 10,
 					interveneStatus: "",
 					strId: "",
-					commissioner:""
+					commissioner:[]
 				}, //列表接口数据
 				warnLevel: ["正常", " 轻度", " 中度", " 重度"],
 				tableData: [],
@@ -269,7 +269,7 @@
 			
 		let data={
 			searchValue:this.queryParams.searchValue,
-commissioner:this.queryParams.commissioner,
+commissioner:this.queryParams.commissioner.join(","),
 status:this.queryParams.status,
 perfectType:this.queryParams.perfectType,
 interveneStatus:this.queryParams.interveneStatus,
@@ -386,6 +386,7 @@ userId:this.tableCheckedIds.length?[...new Set(this.tableCheckedIds)].join(','):
 				this.$router.push({
 					path: "archivesDetail",
 					query: {
+						name: item.visitorName,
 						visId: item.visitorId,
 						temId: item.temId
 					}

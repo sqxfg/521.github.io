@@ -340,6 +340,7 @@ export default {
       dialogVisible: false,
       drawer: false, //筛选是否弹出
       tableData: [],
+      endTime:'',
       rightDrawer: false,
       isShowCondition: "",
       conditionNum: "",
@@ -418,8 +419,10 @@ submit() {
 
 //禁用当前日期之前的日期
 disabledDate(time) {
+  const start =Date.now() - 8.64e7;
+      const end = new Date(this.endTime);
+      return time.getTime() <= start || time.getTime() >= end.getTime();
   //Date.now()是javascript中的内置函数，它返回自1970年1月1日00:00:00 UTC以来经过的毫秒数。
-  return time.getTime() < Date.now() - 8.64e7;
 },
     extension(){
       this.extensionDialogVisible = true;
@@ -626,6 +629,7 @@ disabledDate(time) {
         this.addDateRange(this.queryParams, this.queryParams.dateRange)
       ).then((res) => {
         this.tableData = res.data;
+        this.endTime=this.tableData[0]?this.tableData[0].contractPeriod.split('~')[1] : '';
         setTimeout(() => {
           this.loading = false;
         }, 800);
