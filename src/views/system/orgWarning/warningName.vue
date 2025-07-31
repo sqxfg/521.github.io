@@ -213,7 +213,7 @@
                     <div class="typeBtnBox">
 						<span style="color: red;">*</span>
                         <div style="margin-right: 3px;">危险等级：</div>
-                        <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'SelbaccGreen' ]">关注  
+                        <div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
                         </div>
                         <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
                         </div>
@@ -921,6 +921,17 @@
     background-color: #FB4D4F;
     border: 1px solid #FB4D4F;
 	color: #FFF;
+}
+.normal{
+    background-color: #CCE4FF;
+    border: 1px solid #3794FE;
+    color:#3794FE
+
+}
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
 }
 /* .selectDegreeBtn{
     border-color: rgb(45, 80, 183);

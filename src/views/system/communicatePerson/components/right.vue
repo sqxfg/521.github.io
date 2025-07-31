@@ -214,30 +214,6 @@
         ref="formVal"
         :rules="rules"
       >
-        <!-- <el-form-item prop="mentalityStatus" label="请标记该人员的心理状态 : ">
-          <el-radio-group
-            v-model="formVal.mentalityStatus"
-            @change="changeStatus"
-          >
-            <el-radio-button label="0">正常</el-radio-button>
-            <el-radio-button label="1">异常</el-radio-button>
-          </el-radio-group>
-        </el-form-item> -->
-        <!-- <el-form-item
-          prop="mentalityWarn"
-          label="请选择预警程度 : "
-          v-if="showInput"
-        >
-          <el-select
-            placeholder="请选择预警程度"
-            v-model="formVal.mentalityWarn"
-            class="_inputWidth"
-          >
-            <el-option label="轻度" value="1" />
-            <el-option label="中度" value="2" />
-            <el-option label="重度" value="3" />
-          </el-select>
-        </el-form-item> -->
         <el-form-item prop="mentalityStatus" label="危机等级 : ">
             <div class="typeBtnBox">
                   <div @click="clickBtn('0')" :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
@@ -265,6 +241,14 @@
               </el-tooltip>
             <editor v-model="formVal.communicateText" :min-height="192" />
         </el-form-item>
+        <el-form-item prop="privacyStatus" label="隐私设置 : " v-if="crisisData.psychologicalAppointmentFlag == 1">
+            <el-radio-group
+              v-model="formVal.privacyStatus"
+            >
+              <el-radio-button :label="1">隐私</el-radio-button>
+              <el-radio-button :label="0">公开</el-radio-button>
+            </el-radio-group>
+        </el-form-item>
       </el-form>
       <div class="_btns" style="margin-top: 50px">
         <el-button type="primary" @click="cancel('formVal')" class="cancel"
@@ -288,6 +272,7 @@ import { getTenantName, getStorage } from "@/utils/auth";
 export default {
   data() {
     return {
+      crisisData:'',
       queryParams: {
         searchValue: "",
         pageNum: 1,
@@ -308,7 +293,8 @@ export default {
       formVal: {
         mentalityStatus: "",
         // mentalityWarn: "",
-        communicateText:''
+        communicateText:'',
+        privacyStatus:0
       },
       showInput: false,
       rules: {
@@ -339,6 +325,12 @@ export default {
 
   methods: {
     beforeClose() {
+      this.formVal= {
+        mentalityStatus: "",
+        // mentalityWarn: "",
+        communicateText:'',
+        privacyStatus:0
+      },
       this.$refs["formVal"].resetFields();
       this.showInput = false;
     },
@@ -351,7 +343,6 @@ export default {
       this.formVal.mentalityStatus = this.degreeType
       this.$refs[e].validate((val) => {
         if (val) {
-          console.log(this.rows, "this.rows");
           this.formVal.id = this.rows.id;
           this.formVal.orgId = getStorage("orgId");
           this.formVal.strId = this.rows.strId;
@@ -359,6 +350,7 @@ export default {
           this.formVal.level = this.rows.level;
           this.formVal.tenantName = getTenantName();
           this.formVal.visId = this.rows.visId;
+          console.log(this.formVal);
           editCommunicate(this.formVal).then((res) => {
             this.$message({
               message: "上报成功",
@@ -456,6 +448,7 @@ export default {
         path: "talkDetail",
         query: {
           detailRow: JSON.stringify(row),
+          id: row.id,
         },
       });
     },
@@ -497,6 +490,7 @@ export default {
   },
   mounted() {
     this.getList();
+    this.crisisData = JSON.parse(getStorage('crisisSeting'))
   },
 };
 </script>

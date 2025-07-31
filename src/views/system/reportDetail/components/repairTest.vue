@@ -11,12 +11,13 @@
 					<el-checkbox label="0" :disabled="unfinishedNum==0">测评未完成人员</el-checkbox>
 				</el-checkbox-group>
 			</el-form-item>
-			<div class="fontStyle">当前测评无效人员有{{validNum}}人； 未完成测评人员有{{unfinishedNum}}人</div>
+<!--			<div class="fontStyle">当前测评无效人员有{{validNum}}人； 未完成测评人员有{{unfinishedNum}}人</div>-->
 			<el-form-item prop="repairDate" label="补测结束时间 : ">
 				<el-date-picker v-model="formVal.repairDate" value-format="YYYY-MM-DD HH:mm:ss"
 					:disabled-date="disabledDate" type="datetime" align="right" placeholder="请选择补测结束时间">
 				</el-date-picker>
 			</el-form-item>
+      <p  style="font-size: 13px;width: 95%">*若补测类型包含测评无效人员，发起补测后系统将自动删除无效的测评报告，若需保留请在补测前导出</p>
 		</el-form>
 		<div slot="footer" class="el-drawer-btns">
 			<el-button @click="cancel('formVal')">取 消</el-button>
@@ -37,6 +38,9 @@
 		repairTask,
 		supplementTaskList
 	} from "@/api/system/orgTesttask";
+  import {
+    ElMessageBox,
+  } from 'element-plus'
 	export default {
 		data() {
 			return {
@@ -85,11 +89,18 @@
 							this.formVal.repairState = this.formVal.checkList.join(",")
 						}
 						this.formVal.taskId = this.taskId
-						repairTask(this.formVal).then(res => {
-							this.$message.success('操作成功!');
-							this.beforeClose()
-							this.$parent.isDisabled = true
-						})
+            ElMessageBox.confirm('提交补测将删除已有报告，是否确定提交补测？', '系统提示', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              type: 'warning'
+            }).then(() => {
+              repairTask(this.formVal).then(res => {
+                this.$message.success('操作成功!');
+                this.beforeClose()
+                this.$parent.isDisabled = true
+              })
+            }).catch(() => {
+            });
 					}
 				});
 			},
