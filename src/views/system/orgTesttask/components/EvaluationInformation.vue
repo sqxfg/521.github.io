@@ -12,32 +12,27 @@
 					{{detailRow.taskName}}
 				</el-form-item>
 <!--        v-if="detailRow.taskGroup==0&&detailRow.taskType=='1'"-->
-				<el-form-item label="测评群体 :"  v-if="detailRow.taskGroup==0&&detailRow.taskType=='1'">
+				<el-form-item label="测评群体 :" >
 					<div v-for="(p,index) of groupList">
 						<span v-if="p.dictValue==detailRow.taskGroup">{{p.dictLabel}}</span>
 					</div>
 				</el-form-item>
-				<el-form-item label="信息补充模板 :" v-if="detailRow.supplement==0">
-					<div v-if="detailRow.templateType==0">
-						简易模板
-					</div>
-					<div v-else>
-						自定义模板
-					</div>
-				</el-form-item>
+<!--				<el-form-item label="信息补充模板 :" v-if="detailRow.supplement==0">-->
+<!--					<div v-if="detailRow.templateType==0">-->
+<!--						简易模板-->
+<!--					</div>-->
+<!--					<div v-else>-->
+<!--						自定义模板-->
+<!--					</div>-->
+<!--				</el-form-item>-->
         <el-form-item label="补充信息 :">
           <div>
             {{bcText}}
           </div>
         </el-form-item>
-				<el-form-item label="测评活动时间 :">
+				<el-form-item label="测评时间 :">
 					<div>
 						{{detailRow.dateStart}}-{{detailRow.dateEnd}}
-					</div>
-				</el-form-item>
-				<el-form-item label="创建时间 :">
-					<div>
-						{{detailRow.createTime}}
 					</div>
 				</el-form-item>
 				<el-form-item label="选择量表 :">
@@ -52,16 +47,16 @@
 				<el-form-item label="负责人 :">
 					{{detailRow.contactName}}
 				</el-form-item>
-				<el-form-item label="单位性质 :">
+				<el-form-item label="单位性质 :" v-if="detailRow.taskGroup == '1'">
 					{{orgNatureName}}
 				</el-form-item>
-				<el-form-item label="教育阶段 :" v-if="detailRow.orgNature == '0'">
+				<el-form-item label="教育阶段 :" v-if="detailRow.orgNature == '0' && detailRow.taskGroup == '1'">
 					{{detailRow.stage}}
 				</el-form-item>
-				<el-form-item label="人员类型 :" v-if="detailRow.taskGroup!=2">
+				<el-form-item label="关联人员类型 :" v-if="detailRow.taskType=='1'">
 					{{visTypeName}}
 				</el-form-item>
-				<el-form-item label="下属企业 :" v-if="detailRow.taskGroup==1">
+				<el-form-item label="下属单位 :" v-if="detailRow.taskGroup==1">
 					{{detailRow.taskOrgName?detailRow.taskOrgName.slice(1,-1):"暂无"}}
 				</el-form-item>
 				<el-form-item label="测评对象 :" v-if="detailRow.taskGroup==0">
@@ -71,6 +66,11 @@
 						</el-tooltip>
 					</div>
 				</el-form-item>
+        <el-form-item label="创建时间 :">
+          <div>
+            {{detailRow.createTime}}
+          </div>
+        </el-form-item>
 				<el-form-item label="测评二维码 :" v-if="detailRow.taskGroup==2">
 					<div class="imgStyle">
 						<img :src="imgUrl" alt="" style="width: 100%;height: 100%;" />
