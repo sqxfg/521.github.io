@@ -21,10 +21,10 @@
 						<el-option label="入库中" value="3" />
 					</el-select>
 				</el-form-item>
-				<el-form-item prop="strId">
+				<el-form-item>
 					<el-cascader :options="treeList" ref="cascader" @change="changeStr"
 					:props="{ checkStrictly: true, value: 'strId', label: 'strName' }" clearable placeholder="请选择所属组织"
-					v-model="queryParams.strId"></el-cascader>
+					v-model="StrId"></el-cascader>
 				</el-form-item>
 				<el-form-item prop="warnStatus">
 					<el-select placeholder="请选择预警状态" v-model="queryParams.warnStatus">
@@ -338,6 +338,7 @@
 			return {
 				treeList:[],
 				showSearch: true,
+				StrId:[],
 				queryParams: {
 					searchValue: "",
 					pageNum: 1,
@@ -465,6 +466,7 @@
 					pageNum: 1,
 					pageSize: 10,
 				}
+				this.StrId = []
                 this.getList()
             },
 			getTree(){
@@ -564,8 +566,6 @@
 				// 		});
 				// 	}
 				// }
-				
-				
 			},
 			indexMethod(index) {
 				return (
@@ -593,11 +593,15 @@
 			getSelectAllVal(val) {
 				this.selecteds = val
 				this.tableCheckedVal = val
-				if(this.tableCheckedVal.length == 0){
+				console.log(this.tableCheckedVal.length);
+				console.log(this.tableCheckedVal);
+				if(this.tableCheckedVal.length > 0){
 					this.isExport = false
 				} else {
 					this.isExport = true
 				}
+				console.log(this.isExport);
+				
 				if(this.selecteds.length == 0){
 					return this.isJoincrisis = false
 				}
@@ -697,6 +701,9 @@
 			getList() {
 				this.loading = true;
 				this.queryParams.taskId = this.$route.query.taskId;
+				if(this.StrId.length > 0){
+					this.queryParams.strId = this.StrId[this.StrId.length - 1];
+				}
 				this.queryParams.tenantName=getTenantName()
 				getWarnVisitorList(this.queryParams).then((res) => {
 					this.tableData = res.rows;
