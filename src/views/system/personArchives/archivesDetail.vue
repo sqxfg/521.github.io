@@ -7,7 +7,7 @@
 					<el-col
 			v-if="index==1"
         :span="1.5"
-   
+		v-hasPermi="['system:personArchives:export']"
       >
         <el-button type="primary" plain @click="exportEvallist()">导出报告</el-button>
       </el-col>
