@@ -42,7 +42,7 @@
                             <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
                             <div class="contentPadd" v-if="item.reviewStatus == 4 && item.status == 0">驳回原因：{{item.outboundExamineReason}}</div>
                             <div class="typeBtn">
-                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" 
                                 v-if="(item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8) && item.privacyStatus == 1" 
                                 @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
@@ -88,7 +88,7 @@
                                 </div>
                             </div>
                             <div class="typeBtn">
-                                <el-button key="primary" type="primary" v-if="item.addType == 3 " link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !isMoreThanTwoDays(item) " link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" 
                                 v-if="(item.source == 0 || item.source == 1 || item.source == 4 || item.source == 9) 
                                 && item.privacyStatus == 1 && isSelf(item)" 
@@ -125,7 +125,7 @@
                                 入库备注：{{ item.remark ? item.remark : '--'}}
                             </div>
                             <div class="typeBtn">
-                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" 
                                 v-if="(item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8) && item.privacyStatus == 1" 
                                 @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
@@ -166,7 +166,7 @@
                                 处理结果：{{ item.result ?item.result : "--" }}
                             </div> -->
                             <div class="typeBtn">
-                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" 
                                 v-if="(item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8) && item.privacyStatus == 1" 
                                 @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
@@ -203,7 +203,7 @@
                                 初步处理及后续计划：{{ item.subsequentProcess ? item.subsequentProcess : '--'}}
                             </div>
                             <div class="typeBtn">
-                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !this.isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
+                                <el-button key="primary" type="primary" v-if="item.addType == 3 && !isMoreThanTwoDays(item)" link @click="editClick(item)">编辑信息</el-button>
                                 <el-button key="primary" type="primary" 
                                 v-if="(item.source == 0 || item.source == 1 || item.source == 4 ||item.source == 8) && item.privacyStatus == 1" 
                                 @click="publiceClick(item.privacyStatus,item)" link >{{item.privacyStatus == 0 ? '设为隐私' : '设为公开'}}</el-button>
@@ -559,7 +559,6 @@ export default {
             } else {
                 return true
             }
-            
         },
         editClick(item){
             setStorage('interVenData',JSON.stringify(item))
