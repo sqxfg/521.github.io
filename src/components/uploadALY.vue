@@ -284,7 +284,7 @@ const handleUploadVideoBefore = (file) => {
   }
   if(fileSize > 300){
     proxy.$modal.msgError(
-      `文件过大不能上传!`
+      `该文件过大不能上传，请上传300M以内的文件`
     );
     return false;
   }
@@ -342,7 +342,7 @@ const handleVideoUpload = (option) => {
     totalSize,
     loadedPercent
   ) => {
-    uploadPercent.value = loadedPercent * 100;
+    uploadPercent.value = parseInt(loadedPercent * 100);
     console.log(uploadPercent.value);
   };
 };

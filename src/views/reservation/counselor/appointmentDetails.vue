@@ -425,6 +425,7 @@ onMounted(() => {
 const lookDetail = (row) => {
   getRecordDetail({id:row.id}).then(res => {
     addData.value = res.data
+    degreeType.value = res.data.psychologicalStatus
     isDisabled.value = true
     showDrawer.value = true
   })
@@ -569,7 +570,6 @@ const onSubmit = () => {
         addData.value.attachment = arr2.value.join(',')
         addData.value.attachmentName = arr1.value.join(',')
       }
-      console.log(addData.value);
       addConsultationRecord(addData.value).then((res) => {
         if (res.code == 200) {
           proxy.$modal.msgSuccess("添加成功！");

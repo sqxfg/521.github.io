@@ -114,27 +114,10 @@
         >
           <template #default="scope">
             <div v-if="scope.row.mentalityStatus == 0">正常</div>
-            <div
-              v-else-if="
-                scope.row.mentalityStatus == 1 && scope.row.mentalityWarn == 1
-              "
-            >
-              异常(轻度)
-            </div>
-            <div
-              v-else-if="
-                scope.row.mentalityStatus == 1 && scope.row.mentalityWarn == 2
-              "
-            >
-              异常(中度)
-            </div>
-            <div
-              v-else-if="
-                scope.row.mentalityStatus == 1 && scope.row.mentalityWarn == 3
-              "
-            >
-              异常(重度)
-            </div>
+            <div v-if="scope.row.mentalityStatus == 1">关注</div>
+            <div v-if="scope.row.mentalityStatus == 2">风险</div>
+            <div v-if="scope.row.mentalityStatus == 3">高危</div>
+            <div v-if="scope.row.mentalityStatus == 4">异常</div>
           </template>
         </el-table-column>
 
