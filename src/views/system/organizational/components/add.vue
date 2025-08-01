@@ -665,7 +665,7 @@ export default {
             this.showRuleInput = false;
           }
 
-          this.formVal.AreaCode = this.formVal.areaCode.split("-");
+          this.formVal.AreaCode =this.formVal.areaCode?this.formVal.areaCode.split("-"):'';
           this.formVal.actionTime = this.formVal.contractPeriod.split("~")[0];
           this.formVal.endTime = this.formVal.contractPeriod.split("~")[1];
           if (this.formVal.subordinateLimitation == "0") {
