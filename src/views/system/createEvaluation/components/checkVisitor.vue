@@ -10,7 +10,7 @@
 						<div class="_personListLeft">
 							<el-tree :data="orgList" show-checkbox node-key="strId" :props="defaultProps"
 								:default-checked-keys="keysArr" @check-change="checkBoxClick" @check="checkBox"
-								ref="tree" />
+								ref="tree" check-strictly/>
 						</div>
 					</el-tab-pane>
 					<el-tab-pane label="按人员选择" name="right" v-loading="loadding">
@@ -104,7 +104,7 @@
 					this.getOrgList()
 				}else
 				{
-					this.getList()
+					// this.getList()
 				}
 			},
 			beforeOpen() {
@@ -112,58 +112,113 @@
 					this.$refs.tree.setCheckedNodes([])
 				} else {
 					this.activeName = "right"
-					this.getList()
+					// this.getList()
 				}
 				
 				this.getOrgList()
 			},
 
 			checkBox(e, info) {
-				if (e.remark == '1') {
-					if (!this.checkboxListPerson.find(item => item.strId === e.strId)) {
-						this.checkboxListPerson.push(e)
-					}
-				} else { //组织
-					if (!this.checkboxListOrg.find(item => item.strId === e.strId)) {
-						this.checkboxListOrg.push(e)
-					}
-				}
-				if (this.keysArr.indexOf(e.strId) == -1) {
-					this.keysArr.push(e.strId)
-				}
+				// if (e.remark == '1') {
+				// 	if (!this.checkboxListPerson.find(item => item.strId === e.strId)) {
+				// 		this.checkboxListPerson.push(e)
+				// 	}
+				// } else { //组织
+				//
+				// }
+        if (this.keysArr.indexOf(e.strId) == -1) {
+          this.keysArr.push(e.strId)
+        }
+        if (!this.checkboxListOrg.find(item => item.strId === e.strId)) {
+          this.checkboxListOrg.push(e)
+          if (e.children && e.children.length > 0) {
+            // 合并并去重已选ID
+            this.checkboxListOrg = [...new Set([...this.checkboxListOrg, ...e.children])];
+            console.log(this.checkboxListOrg )
+            const newIds = e.children.map(item => item.strId);
+            console.log(newIds)
+            this.keysArr.push(...newIds);
+            this.keysArr = [...new Set(this.keysArr)];
+          }
+        }
+
 			},
 			checkBoxClick(e, isCheck) {
+        console.log(e)
+        console.log(isCheck)
+        console.log(this.checkboxListOrg)
+        console.log(this.keysArr)
+        let that = this
 				if (!isCheck) {
-					this.keysArr.forEach((ITEM, INDEX) => {
-						if (ITEM == e.strId) {
-							this.keysArr.splice(INDEX, 1)
-						}
-					})
-					if (e.remark == '1') {
-						this.checkboxListPerson.forEach((item, index) => {
-							if (item.strId == e.strId) {
-								this.checkboxListPerson.splice(index, 1)
-							}
-						})
-					} else { //组织
-						setTimeout(res => {
-							this.checkboxListOrg.forEach((item, index) => {
-								if (item.strId == e.strId) {
-									this.checkboxListOrg.splice(index, 1)
-
-								}
-							})
-						}, 200)
-					}
-
-				}
-
+          setTimeout(res => {
+            this.keysArr.forEach((ITEM, INDEX) => {
+              if (ITEM == e.strId) {
+                console.log(ITEM)
+                console.log(INDEX)
+                that.keysArr.splice(INDEX, 1)
+                console.log(that.keysArr)
+              }
+            })
+            this.checkboxListOrg.forEach((item, index) => {
+              if (item.strId == e.strId) {
+                that.checkboxListOrg.splice(index, 1)
+                console.log(that.checkboxListOrg)
+              }
+            })
+          }, 200)
+					// if (e.remark == '1') {
+					// 	this.checkboxListPerson.forEach((item, index) => {
+					// 		if (item.strId == e.strId) {
+					// 			this.checkboxListPerson.splice(index, 1)
+					// 		}
+					// 	})
+					// } else { //组织
+					// }
+				}else {
+          if (e.children && e.children.length > 0 && isCheck) {
+            let childIds = that.getAllChildIds(e);
+            console.log(childIds)
+            // 合并并去重已选ID
+            that.keysArr = [...new Set([...that.keysArr, ...childIds])];
+            const newIds = e.children.map(item => item.strId);
+            console.log(newIds)
+            that.keysArr.push(...newIds);
+            that.keysArr = [...new Set(that.keysArr)];
+            console.log(that.keysArr )
+          }
+          // setTimeout(res => {
+          //   childIds.forEach((num,index)=>{
+          //     this.checkboxListOrg.forEach((item, index) => {
+          //       if (item.strId == num) {
+          //         this.checkboxListOrg.splice(index, 1)
+          //       }
+          //     })
+          //   })
+          // }, 200)
+        }
 			},
+      // 递归获取所有子节点ID
+      getAllChildIds(node) {
+        console.log(node)
+        let that = this
+        let ids = [];
+        if (node.children && node.children.length) {
+          node.children.forEach(child => {
+            ids.push(child.strId);
+            // 递归处理子节点的子节点
+            ids = [...ids, ...that.getAllChildIds(child)];
+          });
+        }
+        return ids;
+      },
 			searchVal(type) {
 				if (type == 0) {
 					this.getOrgList()
 				} else {
-					this.getList()
+          if (this.queryParams.visitorName != ""){
+            this.getList()
+          }
+
 				}
 			},
 			delectPerson(id, type) {
@@ -242,6 +297,9 @@
 				// 父组件显示文本
 				this.$parent.checkboxListPersonStr = arr
 				// 选中人和组织的id集合
+        console.log(arr)
+        console.log(OrgArr)
+        console.log(PersonArr)
 				this.$parent.formVal.visitorIds = PersonArr
 				this.$parent.formVal.strIds = OrgArr
 				this.$parent.checkVisitor = false

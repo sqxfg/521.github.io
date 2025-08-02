@@ -6,12 +6,12 @@
 				<el-form-item prop="strName">
 					<el-input v-model="queryParams.strName" placeholder="请输入组织名称" class="_input" />
 				</el-form-item>
-        <el-form-item prop="strName">
-          <el-select placeholder="请选择报告状态" v-model="queryParams.reportStatus">
-            <el-option label="未完成" value="0" />
-            <el-option label="已完成" value="1" />
-          </el-select>
-				</el-form-item>
+<!--        <el-form-item prop="reportStatus">-->
+<!--          <el-select placeholder="请选择报告状态" v-model="queryParams.reportStatus">-->
+<!--            <el-option label="未完成" value="0" />-->
+<!--            <el-option label="已完成" value="1" />-->
+<!--          </el-select>-->
+<!--				</el-form-item>-->
 				<el-form-item>
 					<el-button type="primary" icon="Search" @click="search">搜索</el-button>
 					<el-button icon="refresh" @click="reset">重置</el-button>
@@ -43,16 +43,16 @@
 							width="100" />
 						<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
 <!--						<el-table-column prop="contactName" label="咨询师" show-overflow-tooltip />-->
-						<el-table-column prop="reportStatus" label="报告状态" show-overflow-tooltip>
-							<template #default="scope">
-								<div v-if="scope.row.reportStatus==0">
-									未完成
-								</div>
-								<div v-else-if="scope.row.reportStatus==1">
-									已完成
-								</div>
-							</template>
-						</el-table-column>
+<!--						<el-table-column prop="reportStatus" label="报告状态" show-overflow-tooltip>-->
+<!--							<template #default="scope">-->
+<!--								<div v-if="scope.row.reportStatus==0">-->
+<!--									未完成-->
+<!--								</div>-->
+<!--								<div v-else-if="scope.row.reportStatus==1">-->
+<!--									已完成-->
+<!--								</div>-->
+<!--							</template>-->
+<!--						</el-table-column>-->
             <el-table-column prop="strStatus" label="组织状态" show-overflow-tooltip >
               <template #default="scope">
                 <div v-if="scope.row.strStatus==0">
