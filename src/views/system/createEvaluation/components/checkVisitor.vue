@@ -10,7 +10,7 @@
 						<div class="_personListLeft">
 							<el-tree :data="orgList" show-checkbox node-key="strId" :props="defaultProps"
 								:default-checked-keys="keysArr" @check-change="checkBoxClick" @check="checkBox"
-								ref="tree" check-strictly/>
+								ref="tree" check-strictly  :default-expanded-keys="firstLevelExpandedKeys"/>
 						</div>
 					</el-tab-pane>
 					<el-tab-pane label="按人员选择" name="right" v-loading="loadding">
@@ -78,8 +78,9 @@
 					visitorName: ""
 				},
 				tableData: [],
-				loadding:true
-			}
+				loadding:true,
+        firstLevelExpandedKeys: []
+      }
 		},
 		props: ["checkVisitor", "taskType"],
 		methods: {
@@ -331,6 +332,7 @@
 				this.loadding=true
 				getStructureVisitorList(data).then(res => {
 					this.orgList = res.data
+          this.firstLevelExpandedKeys = this.orgList.map(node => node.strId);
 					setTimeout(res=>{
 						this.loadding=false
 					},500)
