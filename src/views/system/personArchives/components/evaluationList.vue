@@ -1,13 +1,13 @@
 <template>
 	<div class="app-container">
-		<el-table :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="id" border stripe ref="TABLE">
+		<el-table :data="tableData"  @selection-change="handleSelectionChange" style="width: 100%; margin-bottom: 20px" row-key="id" border stripe ref="TABLE">
 			<template #empty>
 				<div class="empty-box">
 					<img class="noDataImage" src="@/assets/images/noData.png" alt="">
 					<p class='noData'>暂无数据~</p>
 				</div>
 			</template>
-			<!-- <el-table-column type="selection" width="55" reserve-selection /> -->
+			<el-table-column type="selection" width="55" reserve-selection />
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
 			<el-table-column prop="taskName" label="测评名称" show-overflow-tooltip>
@@ -154,6 +154,11 @@
 			
 				// 查看报告
 			},
+			handleSelectionChange(val) {
+        this.multipleSelection = val;
+		this.$parent.idList = val.map(item => item.taskId);
+		console.log(this.$parent.idList)
+      },
 			getList() {
 				this.queryParams.visId = this.visId
 				//任务列表
