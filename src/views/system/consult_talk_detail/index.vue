@@ -41,9 +41,9 @@
                   </div>
                   <div prop="handleStatus" style="width: 10%;">
                       <div class="typeBtnBox">
-                          <div v-if="item.handleStatus == 0" :class="['typeBtn', 'Selnormal']">正常  
+                          <div v-if="item.handleStatus == 0" :class="['typeBtn', 'SelbaccGreen']">正常  
                           </div>
-                          <div v-if="item.handleStatus == 1" :class="['typeBtn', 'SelbaccGreen']">关注  
+                          <div v-if="item.handleStatus == 1" :class="['typeBtn', 'Selnormal']">关注  
                           </div>
                           <div v-if="item.handleStatus == 2" :class="['typeBtn', 'Selbaccyellow']">风险
                           </div>

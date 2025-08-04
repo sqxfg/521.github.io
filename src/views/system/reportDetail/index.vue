@@ -42,20 +42,20 @@
                 <el-option label="已完成" value="1"/>
               </el-select>
             </el-form-item>
-            <el-form-item prop="status">
-              <el-select v-model="queryParams.valid" placeholder="请选择测评效度">
-                <el-option label="有效" value="0"/>
-                <el-option label="无效" value="1"/>
-              </el-select>
-            </el-form-item>
-            <el-form-item prop="status">
-              <el-checkbox-group v-model="queryParams.warnLevel">
-                <el-checkbox label="正常" value="0">正常</el-checkbox>
-                <el-checkbox label="轻度" value="1">轻度</el-checkbox>
-                <el-checkbox label="中度" value="2">中度</el-checkbox>
-                <el-checkbox label="重度" value="3">重度</el-checkbox>
-              </el-checkbox-group>
-            </el-form-item>
+<!--            <el-form-item prop="valid">-->
+<!--              <el-select v-model="queryParams.valid" placeholder="请选择测评效度">-->
+<!--                <el-option label="有效" value="0"/>-->
+<!--                <el-option label="无效" value="1"/>-->
+<!--              </el-select>-->
+<!--            </el-form-item>-->
+<!--            <el-form-item prop="warnLevel">-->
+<!--              <el-select v-model="queryParams.warnLevel" placeholder="请选择预警状态">-->
+<!--                <el-option label="正常" value="0"/>-->
+<!--                <el-option label="轻度" value="1"/>-->
+<!--                <el-option label="中度" value="1"/>-->
+<!--                <el-option label="重度" value="1"/>-->
+<!--              </el-select>-->
+<!--            </el-form-item>-->
             <el-form-item>
               <el-button icon="Search" type="primary" @click="search">搜索</el-button>
               <el-button icon="refresh" @click="reset">重置</el-button>
@@ -296,7 +296,6 @@ export default {
         strName: "",
         searchValue: "",
         strId: "",
-        warnLevel: [],
       }, //列表接口数据
       treeData: [],
       loading: false,
@@ -451,6 +450,7 @@ export default {
           importType: e,
           showEnd: this.showReportIcon
         }
+        console.log(data)
         if (this.tableCheckedVal.length == 0) {
           this.importData.content = "您是否要导出所有人员数据报告?"
         }
