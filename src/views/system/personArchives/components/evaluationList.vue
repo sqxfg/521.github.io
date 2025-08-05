@@ -7,7 +7,7 @@
 					<p class='noData'>暂无数据~</p>
 				</div>
 			</template>
-			<el-table-column type="selection" width="55" reserve-selection />
+			<el-table-column type="selection"  :selectable="isRowSelectable" width="55" reserve-selection />
 			<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
 				width="100" />
 			<el-table-column prop="taskName" label="测评名称" show-overflow-tooltip>
@@ -109,6 +109,7 @@
 	export default {
 		data() {
 			return {
+				multipleSelection:[],
 				tableData: [],
 				queryParams: {
 					pageNum: 1,
@@ -122,6 +123,13 @@
 		},
 		props: ["visId"],
 		methods: {
+			isRowSelectable(row) {
+      if(row.orgTaskReportList.length) {
+        return true; // 
+      }else{
+        return false; // 
+      }
+    },
 			// 表格序号
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
@@ -155,9 +163,8 @@
 				// 查看报告
 			},
 			handleSelectionChange(val) {
-        this.multipleSelection = val;
-		this.$parent.idList = val.map(item => item.taskId);
-		console.log(this.$parent.idList)
+        this.multipleSelection = val.map(item => item.taskId);
+	
       },
 			getList() {
 				this.queryParams.visId = this.visId

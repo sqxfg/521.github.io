@@ -69,6 +69,7 @@
 		methods: {
 
 			exportEvallist() {
+		let idLists=this.$refs.evaluationList[0].multipleSelection
 				const loading = this.$loading({
           lock: true,
           text: 'Loading',
@@ -87,10 +88,10 @@
 		visId: this.visId,
 		tenantName:  getStorage("tenantName"),
 		exportType:'0',
-		taskIds: this.$refs.evaluationList[0].multipleSelection?this.$refs.evaluationList[0].multipleSelection.map(item => item.taskId).join(","):0,
+		taskIds: idLists?idLists.join(","):0,
 	
       };
-	  loading.close();
+
       this.download(
         "testtask/taskReport/exportSingleAll",
         {
@@ -98,7 +99,7 @@
         },
         `${this.name}.zip`
       ).then((res) => {
-
+		loading.close();
         console.log("成功");
       });
     },
