@@ -277,6 +277,7 @@ import {
 } from "@/api/dictionaryTable";
 import {
   getStructure,
+  getAllStructure,
 } from "@/api/system/structure";
 
 export default {
@@ -312,6 +313,7 @@ export default {
       showOriginalIcon: false,
       showOptionIcon: false,
       disabledBtn: false,
+      visitorIds: "",
 
     }
   },
@@ -354,6 +356,9 @@ export default {
           data = {
             taskId: this.queryParams.taskId,
             status: this.queryParams.status,
+            sex: this.queryParams.sex,
+            scaleName: this.queryParams.scaleName,
+            searchValue: this.queryParams.searchValue,
           }
         }
 
@@ -372,12 +377,17 @@ export default {
         if (!this.disabledBtn) {
           data = {
             taskId: this.queryParams.taskId,
-            orgId: getStorage("orgId")
+            orgId: getStorage("orgId"),
+            sex: this.queryParams.sex,
+            scaleName: this.queryParams.scaleName,
+            searchValue: this.queryParams.searchValue,
           }
         } else {
-
           data = {
             taskId: this.queryParams.taskId,
+            sex: this.queryParams.sex,
+            scaleName: this.queryParams.scaleName,
+            searchValue: this.queryParams.searchValue,
           }
         }
 
@@ -399,12 +409,18 @@ export default {
         if (!this.disabledBtn) {
           data = {
             taskId: this.queryParams.taskId,
-            orgId: getStorage("orgId")
+            orgId: getStorage("orgId"),
+            sex: this.queryParams.sex,
+            scaleName: this.queryParams.scaleName,
+            searchValue: this.queryParams.searchValue,
           }
         } else {
 
           data = {
             taskId: this.queryParams.taskId,
+            sex: this.queryParams.sex,
+            scaleName: this.queryParams.scaleName,
+            searchValue: this.queryParams.searchValue,
           }
         }
         this.importData = {
@@ -542,11 +558,19 @@ export default {
             reportData: row.orgTaskReportList
           }
           this.tableCheckedVal.push(p)
+          this.visitorIds = ""
+          this.tableCheckedVal.forEach((item)=>{
+            this.visitorIds = this.visitorIds + item.id+"，"
+          })
         }
       } else {
         this.tableCheckedVal.forEach((item, index) => {
           if (item.id == row.id) {
             this.tableCheckedVal.splice(index, 1)
+            this.visitorIds = ""
+            this.tableCheckedVal.forEach((item)=>{
+              this.visitorIds = this.visitorIds + item.id+"，"
+            })
           }
         })
 
@@ -556,6 +580,7 @@ export default {
     getSelectAllVal(val) {
       if (val.length == 0) {
         this.tableCheckedVal = [];
+        this.visitorIds = ""
       } else {
         this.tableCheckedVal = []
         val.forEach(item => {
@@ -565,6 +590,10 @@ export default {
             reportData: item.orgTaskReportList
           }
           this.tableCheckedVal.push(p)
+          this.visitorIds = ""
+          this.tableCheckedVal.forEach((item)=>{
+            this.visitorIds = this.visitorIds + item.id+"，"
+          })
         })
       }
 
@@ -589,12 +618,35 @@ export default {
     },
     getTreeList() {
       this.queryParams.orgId = getStorage('orgId')
-      getStructure(this.queryParams).then(res => {
-        this.treeData = res.data
+      this.queryParams.taskId = this.$route.query.taskId
+      let orgId = this.$route.query.orgId
+      // 说明这个任务是当前单位发起
+      if (orgId == getStorage("orgId")) {
+        if (this.$route.query.taskGroup == '1'){
+          getAllStructure(this.queryParams).then(res => {
+            this.treeData = res.data
 
-        this.changeVal(this.treeData)
+            this.changeVal(this.treeData)
 
-      })
+          })
+        }else {
+          getStructure(this.queryParams).then(res => {
+            this.treeData = res.data
+
+            this.changeVal(this.treeData)
+
+          })
+        }
+      } else {
+        getStructure(this.queryParams).then(res => {
+          this.treeData = res.data
+
+          this.changeVal(this.treeData)
+
+        })
+      }
+
+
     },
 
     reset() {

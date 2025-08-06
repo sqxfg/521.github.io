@@ -299,7 +299,8 @@
 					query: {
 						taskId: row.taskId,
 						repairState: row.repairState,
-						orgId:row.orgId
+						orgId:row.orgId,
+            taskGroup:row.taskGroup
 					}
 				});
 			},
