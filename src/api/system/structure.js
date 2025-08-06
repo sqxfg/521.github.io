@@ -8,6 +8,14 @@ export function getStructure(data) {
         params: data
     })
 }
+// 查询多单位人员列表
+export function getAllStructure(data) {
+    return request({
+        url: '/testtask/testtask/subsidiaryList',
+        method: 'get',
+        params: data
+    })
+}
 // 查询组织负责人
 export function getUserTree(data) {
     return request({

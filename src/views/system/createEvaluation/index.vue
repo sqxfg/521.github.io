@@ -65,18 +65,18 @@
 							:key="index" />
 					</el-select>
 				</el-form-item>
-				<el-form-item prop="orgNature" label="单位性质 : " v-if="formVal.taskGroup == '1'">
-					<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="getOrganizational">
-						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of NatureList"
-							:key="index" />
-					</el-select>
-				</el-form-item>
-				<el-form-item prop="stage" label="教育阶段 : " v-if="formVal.orgNature == '0' && formVal.taskGroup == '1'">
-					<el-select placeholder="请选择教育阶段" v-model="formVal.stage" @change="getOrganizational">
-						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of stageList"
-							:key="index" />
-					</el-select>
-				</el-form-item>
+<!--				<el-form-item prop="orgNature" label="单位性质 : " v-if="formVal.taskGroup == '1'">-->
+<!--					<el-select placeholder="请选择单位性质" v-model="formVal.orgNature" @change="getOrganizational">-->
+<!--						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of NatureList"-->
+<!--							:key="index" />-->
+<!--					</el-select>-->
+<!--				</el-form-item>-->
+<!--				<el-form-item prop="stage" label="教育阶段 : " v-if="formVal.orgNature == '0' && formVal.taskGroup == '1'">-->
+<!--					<el-select placeholder="请选择教育阶段" v-model="formVal.stage" @change="getOrganizational">-->
+<!--						<el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item,index) of stageList"-->
+<!--							:key="index" />-->
+<!--					</el-select>-->
+<!--				</el-form-item>-->
 				<el-form-item prop="OrgIds" label="选择下属单位 : " v-if="formVal.taskGroup=='1'">
 					<el-cascader :options="orgTree"
 						:props="{  multiple: true, emitPath:false, value:'orgId',label:'orgName'}" clearable

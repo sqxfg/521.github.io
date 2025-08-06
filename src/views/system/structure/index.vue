@@ -490,7 +490,7 @@ this.$router.push({
 
   mounted() {
    this.stage = getStorage("stage")!='' ? getStorage("stage") : "-1";
-   console.log(this.stage==0)
+   console.log(this.stage)
     this.visActive = getStorage("visActive") || "";
     this.getArchitecture();
     this.getList();

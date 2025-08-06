@@ -45,6 +45,7 @@
 	export default {
 		data() {
 			return {
+				idList:[],
 				name:'',
 				activeName: 0,
 				// labelList: ["基本信息", "测评记录", "干预记录", "咨询记录", "谈心谈话", "评价记录", "危机事件处理记录", "附件记录"],
@@ -68,6 +69,18 @@
 		methods: {
 
 			exportEvallist() {
+		let idLists=this.$refs.evaluationList[0].multipleSelection
+		// console.log(idLists)
+		// if(!idLists.length){
+		// 	return 
+		// }
+				const loading = this.$loading({
+          lock: true,
+          text: 'Loading',
+          spinner: 'el-icon-loading',
+          background: 'rgba(0, 0, 0, 0.7)'
+        });
+			
 				let d = new Date();
       let str = "";
       str += d.getFullYear() + "-"; //获取当前年份
@@ -79,6 +92,8 @@
 		visId: this.visId,
 		tenantName:  getStorage("tenantName"),
 		exportType:'0',
+		taskIds: idLists.length?idLists.join(","):0,
+	
       };
 
       this.download(
@@ -88,6 +103,7 @@
         },
         `${this.name}.zip`
       ).then((res) => {
+		loading.close();
         console.log("成功");
       });
     },
