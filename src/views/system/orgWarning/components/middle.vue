@@ -104,6 +104,9 @@
 						<div v-else-if="scope.row.orgTaskTester[0].interveneStatus == 1">
 							干预中
 						</div>
+						<div v-else-if="scope.row.orgTaskTester[0].interveneStatus == 3">
+							入库中
+						</div>
 						<div v-else>已解除</div>
 					</template>
 				</el-table-column>
@@ -121,7 +124,7 @@
 				</el-table-column> -->
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
-						<el-button size="small" type="primary" v-if="scope.row.orgTaskTester[0].interveneStatus != 1" v-hasPermi="['system:orgWarning:warningProcessing']" link
+						<el-button size="small" type="primary" v-if="scope.row.orgTaskTester[0].interveneStatus == 0" v-hasPermi="['system:orgWarning:warningProcessing']" link
 							@click="handleClick('2',scope.row)">
 							预警处理
 						</el-button>
@@ -316,8 +319,8 @@
 			},
 			close(){
 				this.form = {
-					interveneType:1,
-					remark:''
+					interveneType:2,
+					interveneContent:''
 				}
 				this.selectOne = {}
 			},
@@ -337,6 +340,7 @@
 						this.title = '批量处理'
 					}else {
 						this.title = '转入危机库'
+						this.form.interveneType = 1
 					}
 				} else {
 					if(row.orgTaskTester[0].interveneStatus == 1){
@@ -355,7 +359,7 @@
 					return this.isJoincrisis = false
 				}
 				this.isJoincrisis = this.selecteds.some(item => {
-					return item.interveneStatus != 0 
+					return item.orgTaskTester[0].interveneStatus != 0 
 				})
 			},
 			getSelectAllVal(val) {
@@ -364,7 +368,7 @@
 					return this.isJoincrisis = false
 				}
 				this.f = this.selecteds.some(item => {
-					return item.interveneStatus != 0 
+					return item.orgTaskTester[0].interveneStatus != 0 
 				})
 			},
 			submitForm(formName) {
