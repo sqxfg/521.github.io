@@ -180,7 +180,7 @@
 										</el-button>
 									</div>
 								</div>
-								<el-button size="small" type="primary" v-if="scope.row.orgTaskTester[0].referStatus==0"
+								<el-button size="small" type="primary" v-if="scope.row.orgTaskTester[0].interveneStatus==0"
 									v-hasPermi="['system:orgWarning:warningProcessing']" link
 									@click="handleClick('2',scope.row)">
 									预警处理
