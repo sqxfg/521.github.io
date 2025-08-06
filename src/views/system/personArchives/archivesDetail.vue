@@ -70,6 +70,10 @@
 
 			exportEvallist() {
 		let idLists=this.$refs.evaluationList[0].multipleSelection
+		// console.log(idLists)
+		// if(!idLists.length){
+		// 	return 
+		// }
 				const loading = this.$loading({
           lock: true,
           text: 'Loading',
@@ -88,7 +92,7 @@
 		visId: this.visId,
 		tenantName:  getStorage("tenantName"),
 		exportType:'0',
-		taskIds: idLists?idLists.join(","):0,
+		taskIds: idLists.length?idLists.join(","):0,
 	
       };
 
