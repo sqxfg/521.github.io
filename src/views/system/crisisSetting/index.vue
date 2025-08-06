@@ -285,7 +285,7 @@ export default {
                 crisisInterventionFlag:'',
                 noticeFlag:'',
                 intervalTime:7,
-                PromptWarningLevel:[0],
+                PromptWarningLevel:['0'],
                 promptWarningLevel:[],
                 content:'',
             },
@@ -318,7 +318,7 @@ export default {
                 this.formData.outboundReviewStaffIds = this.formData.outboundReviewStaffIds == '' ? []: this.formData.outboundReviewStaffIds.split(',')
                 this.formData.outboundReviewRoleIds = this.formData.outboundReviewRoleIds == '' ? []: this.formData.outboundReviewRoleIds.split(',')
                 this.formData.reviewerIds = this.formData.reviewerIds == '' ? []: this.formData.reviewerIds.split(',') 
-                this.formData.PromptWarningLevel = this.formData.promptWarningLevel.split(',')
+                this.formData.PromptWarningLevel = this.formData.promptWarningLevel != '' ? this.formData.promptWarningLevel.split(','):[]
                 setStorage('crisisSeting',JSON.stringify(res.data))
             })
         },
