@@ -104,23 +104,38 @@
 </style> -->
 
 <template>
-	    <div class="contentBox">
-        <div class="topBox1">
-            <div class="topBox">
-                <div class="topBoxItem" style="margin-bottom: 20px;"> 
-                    <div class="item-margin-left">姓名：{{ detailRow.visName }}</div>
-                    <div class="item-margin-left">账号：{{detailRow.nickName}}</div>
-                </div>
-                <div class="topBoxItem1">
-                    <div class="item-margin-left">所属组织：<span>{{detailRow.strName}}</span></div>
-                    <div class="item-margin-left">性别：<span>{{sexName}}</span></div>
-                    <div class="item-margin-left">人员类型：<span>{{detailRow.strName}}</span></div>
-                    <div class="item-margin-left">危险等级：<span>{{detailRow.grade == 1 ? '关注' : detailRow.grade == 2 ? "风险": detailRow.grade == 3 ? '高危' :'管控'}}</span></div>
-                </div>
-            </div>
-        </div>
+	<div class="contentBox">
+		<backTop backTitle="谈心谈话详情"></backTop>			
         <div class="heightBox">
-            <div style="padding: 30px;">
+            <div style="padding: 10px 5px;">
+				<div class="tabBox">
+                    <div class="tabBoxLeft">
+                        <div class="lineBox"></div>
+                        <div class="titleBox">基本信息</div>
+                    </div>
+                </div>
+				<div class="topBox1">
+					<el-descriptions class="el-descriptions-style" border column="2">
+						<el-descriptions-item label="人员账号：">
+							{{ detailRow.nickName }}
+						</el-descriptions-item>
+						<el-descriptions-item label="姓名：">
+							{{ detailRow.visName }}
+						</el-descriptions-item>
+						<el-descriptions-item label="性别：">
+							{{ sexName }}
+						</el-descriptions-item>
+						<el-descriptions-item label="人员类型：">
+							{{ detailRow.visTypeLabel }}
+						</el-descriptions-item>
+						<el-descriptions-item label="所属组织：">
+							{{ detailRow.strName }}
+						</el-descriptions-item>
+						<el-descriptions-item label="危险等级：">
+							{{detailRow.mentalityStatusStr}}
+						</el-descriptions-item>
+					</el-descriptions>
+				</div>
                 <div class="tabBox">
                     <div class="tabBoxLeft">
                         <div class="lineBox"></div>
@@ -211,6 +226,9 @@
 	}
 </script>
 <style scoped>
+	.topBox1{
+		padding: 0 10px;
+	}
 	._textarea {
 		width: 500px;
 	}

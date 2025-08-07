@@ -1,17 +1,30 @@
 <template>
   <div class="backView">
-    <backTop backTitle="心理工作详情"></backTop>
-    <div class="topShow">
-      <div class="topShowContent">
-        <div>人员账号：{{ topShowDetail.nickName }}</div>
-        <div>姓名：{{ topShowDetail.visName }}</div>
-        <div>性别：{{ sexName }}</div>
-        <div>出生日期：{{ topShowDetail.birthday }}</div>
-        <div>所属组织：{{ topShowDetail.strName }}</div>
-        <div>危险等级：{{ topShowDetail.gradeLevelName }}</div>
-      </div>
-    </div>
+    <backTop backTitle="咨询记录详情"></backTop>
     <div class="app-container backfroundNone">
+      <div class="topShow">
+        <UniversalTitle :Title="'基本信息'"></UniversalTitle>
+        <el-descriptions class="el-descriptions-style" border column="2">
+          <el-descriptions-item label="人员账号：">
+            {{ topShowDetail.nickName }}
+          </el-descriptions-item>
+          <el-descriptions-item label="姓名：">
+            {{ topShowDetail.visName }}
+          </el-descriptions-item>
+          <el-descriptions-item label="性别：">
+            {{ sexName }}
+          </el-descriptions-item>
+          <el-descriptions-item label="出生日期：">
+            {{ topShowDetail.birthday }}
+          </el-descriptions-item>
+          <el-descriptions-item label="所属组织：">
+            {{ topShowDetail.strName }}
+          </el-descriptions-item>
+          <el-descriptions-item label="危险等级：">
+            {{ topShowDetail.gradeLevelName }}
+          </el-descriptions-item>
+        </el-descriptions>
+      </div>
       <div v-if="detailType == 0" class="mT25">
         <UniversalTitle :Title="'咨询记录'"></UniversalTitle> 
         <div class="_timeline">
@@ -849,7 +862,7 @@ export default {
   align-items: flex-start;
 }
 .topShow{
-  padding: 30px;
+  padding-top: 10px;
 }
 .topShowContent{
   padding: 10px 20px;
