@@ -16,7 +16,7 @@
             </el-form-item>
 		</el-form>
         <div class="btnPosition">
-            <el-button type="primary" v-if="dataList2.length > 0" icon="Search" @click="crisisClick">危机干预</el-button>
+            <el-button type="primary" v-if="dataList2.length > 0" @click="crisisClick">危机干预</el-button>
         </div>
         <div v-if="dataList1.length != 0 || dataList2.length != 0" class="formBox1" style="position: relative;">
             <div v-if="dataList2.length != 0">
