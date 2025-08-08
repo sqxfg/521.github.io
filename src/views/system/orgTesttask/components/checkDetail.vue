@@ -20,7 +20,7 @@
 			<el-row :gutter="10" class="mb8">
 				<el-col :span="1.5">
 					<el-button class="_btn" plain type="primary" @click="lookReport('0')">团体报告</el-button>
-					<el-button class="_btn" plain type="primary" @click="exportReport()">导出报告</el-button>
+<!--					<el-button class="_btn" plain type="primary" @click="exportReport()">导出报告</el-button>-->
 				</el-col>
 				<el-col :span="1.5">
 					<!-- <el-button class="_btn" plain type="warning" @click="exportList">导出选项统计</el-button> -->

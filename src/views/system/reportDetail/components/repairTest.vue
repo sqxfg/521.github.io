@@ -4,7 +4,6 @@
 		<div class="el-drawer-line"></div>
 		<el-form label-width="140px" :model="formVal" ref="formVal" :rules="rules" class="el-form-height">
 
-			<div class="fontStyle">单次测评只能补测一次</div>
 			<el-form-item prop="checkList" label="补测类型 : ">
 				<el-checkbox-group v-model="formVal.checkList">
 					<el-checkbox label="1" :disabled="validNum==0">测评无效人员</el-checkbox>
@@ -17,7 +16,8 @@
 					:disabled-date="disabledDate" type="datetime" align="right" placeholder="请选择补测结束时间">
 				</el-date-picker>
 			</el-form-item>
-      <p  style="font-size: 13px;width: 95%">*若补测类型包含测评无效人员，发起补测后系统将自动删除无效的测评报告，若需保留请在补测前导出</p>
+      <div class="fontStyle">注：单次测评只能补测一次</div>
+      <p  style="font-size: 13px;width: 95%;color: #999999">*若补测类型包含测评无效人员，发起补测后系统将自动删除无效的测评报告，若需保留请在补测前导出</p>
 		</el-form>
 		<div slot="footer" class="el-drawer-btns">
 			<el-button @click="cancel('formVal')">取 消</el-button>
