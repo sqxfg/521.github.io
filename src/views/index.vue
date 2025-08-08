@@ -219,7 +219,7 @@
             <el-cascader
               v-if="!formVal.areaRegion"
               placeholder="请选择单位地址"
-              v-model="formVal.AreaCode"
+              v-model="formVal.areaCode"
               :options="options"
               class="_inputWidth"
               @change="handleChange"
@@ -673,7 +673,7 @@ export default {
         let roleIds=['118','102','5e3b8094ce7b46239891828f34049a72','b4576ce601564116bf91d67a0c6fe775']
         let roleId = this.userLists.roleId;
 
-this.setOpenThree()
+// 
         //引导
         let guideFlag = res.user.org.guideFlag;
         //信息完善
@@ -687,13 +687,15 @@ this.setOpenThree()
           
         } else {
           that.open1 = false;
+      
         }
         if (
           guideFlag == 0 &&roleIds.includes(roleId)
         ) {
           //   that.showTips();
           that.isShowGuide = true;
-        } else {
+        } else if(!that.open1){
+          this.setOpenThree()
           // showTips();
         }
         console.log(roleId,'roleId')
@@ -744,11 +746,11 @@ this.setOpenThree()
       console.log(e,'222')
       if (e==null||this.stageList.length==0) {
 
-      return
+      return '暂未选择'
       } else{
         const normalObject = JSON.parse(JSON.stringify(this.stageList.filter(el=>el.dictValue == e)[0]));
       console.log( normalObject.dictLabel,'333')
-      return normalObject.dictLabel
+      return normalObject.dictLabel? normalObject.dictLabel:'暂未选择';
       }
 
 
@@ -998,8 +1000,12 @@ this.setOpenThree()
   }, 100);
     },
     exportsReport() {
+      console.log(this.formVal)
       this.$refs["formVal"].validate((valid) => {
         if (valid) {
+          if (Array.isArray(this.formVal.areaCode)) {
+        this.formVal.areaCode =  this.formVal.areaCode.join("-");
+    }
           saveOrganizational(this.formVal).then((res) => {
             if (res.code == 200) {
               useUserStore()
@@ -1082,9 +1088,11 @@ this.setOpenThree()
         }
       });
       this.formVal.areaRegion = areaRegion.join("-");
+      console.log(this.formVal.areaCode, "areaRegion");
       this.formVal.tenantName = getStorage("tenantName");
     },
     setOpenThree(){
+      console.log(123)
       let roleIds=['118','102','5e3b8094ce7b46239891828f34049a72','b4576ce601564116bf91d67a0c6fe775']
         let roleId = this.userLists.roleId;
         if(roleIds.includes(roleId)&&getStorage("orgNature")=='0'){
