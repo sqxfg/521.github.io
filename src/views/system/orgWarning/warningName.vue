@@ -55,10 +55,10 @@
 				<el-col :span="1.5">
 					<el-button class="" :disabled="isExport" type="warning" plain @click="exportRecord">导出预警报告</el-button>
 				</el-col>
-				<el-col :span="1.5">
+				<!-- <el-col :span="1.5">
 					<el-button class="" type="primary" v-if="visType!='18'" plain
 						@click="AgainReferral('1')">转介</el-button>
-				</el-col>
+				</el-col> -->
 			</el-row>
 			<div>
 				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id"
@@ -94,12 +94,12 @@
 						</template>
 					</el-table-column>
 					<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
-					<el-table-column prop="strName" label="是否转介" show-overflow-tooltip>
+					<!-- <el-table-column prop="strName" label="是否转介" show-overflow-tooltip>
 						<template #default="scope">
 							<span v-if="scope.row.referStatus=='0'">否</span>
 							<span v-if="scope.row.referStatus=='1'">是</span>
 						</template>
-					</el-table-column>
+					</el-table-column> -->
 					<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip>
 						<template #default="scope">
 							<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
@@ -668,6 +668,8 @@
 			},
 			// 转介
 			AgainReferral(type) {
+				this.$message('【该功能正在升级中，请耐心等待】')
+				return
 				if (this.selecteds.length) {
 					this.AgainReferralType = type;
 
@@ -695,8 +697,6 @@
 					this.$message.error("请先选择用户");
 
 				}
-
-
 			},
 			getList() {
 				this.loading = true;

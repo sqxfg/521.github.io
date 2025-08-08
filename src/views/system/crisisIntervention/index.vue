@@ -37,7 +37,7 @@
 				<el-button class="_btn" plain type="primary" @click="perReminder()">人员提醒</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-button class="_btn" plain type="primary">人员转介</el-button>
+				<el-button class="_btn" plain type="primary" @click="AgainReferral">人员转介</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="_btn" :disabled="isBatchInter" plain type="primary" @click="BatchInter('1')">批量干预</el-button>
@@ -197,6 +197,11 @@ export default {
 		this.getSourceList()
 	},
 	methods: {
+		// 转介
+		AgainReferral(type) {
+			this.$message('【该功能正在升级中，请耐心等待】')
+			return
+		},
 		getSourceList() {
 			getDicts('crisis_source').then(res => {
 				this.sourceList = res.data

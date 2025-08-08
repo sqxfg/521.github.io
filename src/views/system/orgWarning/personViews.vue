@@ -172,7 +172,7 @@
 								flex-direction: column;
 								margin-right: 12px;
 								">
-									<div class=" spanRowView" v-for="(item, index) of scope.row.orgTaskReportList">
+									<div class=" spanRowView" v-for="(item, index) of scope.row.orgTaskTester">
 										<el-button size="small" type="primary"
 											v-hasPermi="['system:report:individualReport']" link
 											@click="lookReport(scope.row, index)">
@@ -190,8 +190,8 @@
 									查看干预记录
 								</el-button> -->
 								<el-button size="small" type="primary" link @click="lookRecoed(scope.row)"
-									v-if="scope.row.interveneStatus == 1 || scope.row.orgTaskTester[0].interveneStatus == 2">
-									{{ scope.row.interveneStatus == 1 ? '入库记录' : '解除记录'}}
+									v-if="scope.row.orgTaskTester[0].interveneStatus == 1 || scope.row.orgTaskTester[0].interveneStatus == 2">
+									{{ scope.row.orgTaskTester[0].interveneStatus == 1 ? '入库记录' : '解除记录'}}
 								</el-button>
 							</div>
 						</template>
@@ -553,7 +553,7 @@
             },
 			lookRecoed(row){
 				this.showRecord = false
-				if(row.interveneStatus == 1){
+				if(row.orgTaskTester[0].interveneStatus == 1){
 					this.title = '入库记录'
 				} else {
 					this.title = '解除记录'

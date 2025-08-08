@@ -37,11 +37,10 @@
 				<el-col :span="1.5">
 					<el-button class="" :disabled="isJoincrisis" type="warning" plain @click="handleClick('3')">转入危机库</el-button>
 				</el-col>
-				<el-col :span="1.5">
-
+				<!-- <el-col :span="1.5">
 					<el-button class="" type="primary" plain
 						@click="AgainReferral('1')">转介</el-button>
-				</el-col>
+				</el-col> -->
 			</el-row>
 		<div>
 			<el-table :data="tableData" v-loading="loading" 
@@ -98,16 +97,10 @@
 				</el-table-column>
 				<el-table-column prop="interveneStatus" label="干预状态" show-overflow-tooltip>
 					<template #default="scope">
-						<div v-if="scope.row.orgTaskTester[0].interveneStatus == 0">
-							未处理
-						</div>
-						<div v-else-if="scope.row.orgTaskTester[0].interveneStatus == 1">
-							干预中
-						</div>
-						<div v-else-if="scope.row.orgTaskTester[0].interveneStatus == 3">
-							入库中
-						</div>
-						<div v-else>已解除</div>
+						<div v-if="scope.row.orgTaskTester[0].interveneStatus == 0">未处理</div>
+						<div v-else-if="scope.row.orgTaskTester[0].interveneStatus == 1">已入库</div>
+						<div v-else-if="scope.row.orgTaskTester[0].interveneStatus == 2">已解除</div>
+						<div v-else-if="scope.row.orgTaskTester[0].interveneStatus == 3">入库中</div>
 					</template>
 				</el-table-column>
 				<!-- 	<el-table-column prop="referStatus" label="转介状态" show-overflow-tooltip>
@@ -128,9 +121,13 @@
 							@click="handleClick('2',scope.row)">
 							预警处理
 						</el-button>
-						<el-button size="small" v-if="scope.row.orgTaskTester[0].interveneStatus == 2" type="primary"
+						<!-- <el-button size="small" v-if="scope.row.orgTaskTester[0].interveneStatus == 2" type="primary"
 							link @click="goWarningProcessing('1')">
 							查看干预记录
+						</el-button> -->
+						<el-button size="small" type="primary" link @click="lookRecoed(scope.row)"
+							v-if="scope.row.orgTaskTester[0].interveneStatus == 1 || scope.row.orgTaskTester[0].interveneStatus == 2">
+							{{ scope.row.interveneStatus == 1 ? '入库记录' : '解除记录'}}
 						</el-button>
 						<el-button size="small" type="primary" link @click="lookReport(scope.row, '')">查看报告
 						</el-button>
@@ -149,7 +146,7 @@
         class="el-drawer-pr"
         >
             <div class="el-drawer-line"></div>
-            <div class="contentBox">
+            <div class="contentBox" v-if="showRecord">
                 <div class="textCCC numBox" v-if="isPl">你已选择<span class="textRed">{{this.selecteds.length}}个人</span>，请继续完善一下信息</div>
 				<!-- <div class="zhuBox">注:请先在组织结构中完善负责人信息，若未设置负责人发送后将无人接收该消息。请您知晓!</div> -->
                 <div style="margin-bottom:10px ;display:flex;align-items: center;padding-top: 10px;">
@@ -217,10 +214,45 @@
                     <div class="selectTeItem" @click="selectText('8')">其他问题需要转入危机库进行</div>
                 </div>
             </div>
-            <div slot="footer" class="el-drawer-btns">
+            <div slot="footer" class="el-drawer-btns" v-if="showRecord">
                 <el-button @click="cancel('queryForm')">取 消</el-button>
                 <el-button type="primary" @click="submitForm('queryForm')">确 定</el-button>
             </div>
+			<div v-else>
+				<div class="recordBox">
+					<div v-if="title == '解除记录'">
+						<div class="recorditem">
+							解除原因：{{ recordDetail.interveneContent }}
+						</div>
+						<div class="recorditem">
+							解除时间：{{ recordDetail.interveneDate.slice(0,10	) }}
+						</div>
+						<div class="recorditem">
+							操作人：{{ recordDetail.createBy }}
+						</div>
+						<div class="recorditem">
+							操作账号：{{ recordDetail.userName }}
+						</div>
+					</div>
+					<div v-if="title == '入库记录'">
+						<div class="recorditem">
+							入库等级：{{ recordDetail.gradeLevelName }}
+						</div>
+						<div class="recorditem">
+							入库原因：{{ recordDetail.interveneContent }}
+						</div>
+						<div class="recorditem">
+							入库时间：{{ recordDetail.interveneDate.slice(0,10) }}
+						</div>
+						<div class="recorditem">
+							操作人：{{ recordDetail.createBy }}
+						</div>
+						<div class="recorditem">
+							操作账号：{{ recordDetail.userName }}
+						</div>
+					</div>
+				</div>
+			</div>
         </el-drawer>
 		<!-- 点击导出 -->
 		<Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
@@ -243,7 +275,7 @@
 	import {
 		getWarnList
 	} from "@/api/system/orgWarning";
-	import { addRecord } from "@/api/system/orgWarning";
+	import { addRecord, getRecordList } from "@/api/system/orgWarning";
 	export default {
 		data() {
 			return {
@@ -291,7 +323,9 @@
 				selectOne:{},
 				clicktype:'',
 				selecteds:[],
-				isJoincrisis:false
+				isJoincrisis:false,
+				showRecord:true,
+				recordDetail:{},
 			};
 		},
 		components: {
@@ -299,6 +333,26 @@
 			Extension,
 		},
 		methods: {
+			lookRecoed(row){
+				this.showRecord = false
+				if(row.interveneStatus == 1){
+					this.title = '入库记录'
+				} else {
+					this.title = '解除记录'
+				}
+				let data= {
+					taskId:row.orgTaskTester[0].id
+				}
+				getRecordList(data).then(res => {
+					this.recordDetail = res.data
+					this.open = true
+				})
+			},
+			// 转介
+			AgainReferral(type) {
+				this.$message('【该功能正在升级中，请耐心等待】')
+				return
+			},
 			exportWarningName() {
 				let d = new Date();
 				let str = "";
@@ -515,6 +569,14 @@
 	};
 </script>
 <style scoped>
+	.recorditem{
+		padding-bottom: 15px;
+	}
+	.recordBox{
+		padding: 20px 30px;
+		color: #666;
+		font-size: 14px;
+	}
 .textRed{
     color: #409EFF;
 }
