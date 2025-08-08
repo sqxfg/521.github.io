@@ -37,7 +37,7 @@
                         <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
                         <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
                         <div class="contentPadd" v-if="item.reviewStatus == 4 && item.status == 0">驳回原因：{{item.outboundExamineReason}}</div>
-                        <div class="typeBtn">
+                        <div class="typeBtn11">
                             <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6" @click="goDetail(item)" link >查看详情</el-button>
                             <el-button key="primary" type="primary" link @click="lookReport(item,orgindex)" 
                             v-if="(item.source == 5 || item.source == 6) && 
@@ -78,7 +78,7 @@
                                 后续处理方案：{{ item.subsequentProcess ? item.subsequentProcess : '--' }}
                             </div>
                         </div>
-                        <div class="typeBtn">
+                        <div class="typeBtn11">
                             <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6" @click="goDetail(item)" link >查看详情</el-button>
                             <el-button key="primary" type="primary" link @click="lookReport(item,orgindex)" 
                             v-if="(item.source == 5 || item.source == 6) && 
@@ -110,7 +110,7 @@
                         <div class="contentPadd">
                             入库备注：{{ item.remark }}
                         </div>
-                        <div class="typeBtn">
+                        <div class="typeBtn11">
                             <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6" @click="goDetail(item)" link >查看详情</el-button>
                             <el-button key="primary" type="primary" link @click="lookReport(item,orgindex)" 
                                 v-if="(item.source == 5 || item.source == 6) && 
@@ -147,7 +147,7 @@
                         <div class="contentPadd">
                             处理结果：{{ item.result ?item.result : "--" }}
                         </div> -->
-                        <div class="typeBtn">
+                        <div class="typeBtn11">
                             <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6" @click="goDetail(item)" link >查看详情</el-button>
                             <el-button key="primary" type="primary" link @click="lookReport(item,orgindex)" 
                                 v-if="(item.source == 5 || item.source == 6) && 
@@ -180,7 +180,7 @@
                         <div class="contentPadd">
                             初步处理及后续计划：{{ item.subsequentProcess ? item.subsequentProcess : '--'}}
                         </div>
-                        <div class="typeBtn">
+                        <div class="typeBtn11">
                             <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6" @click="goDetail(item)" link >查看详情</el-button>
                             <el-button key="primary" type="primary" link @click="lookReport(item,orgindex)" 
                                 v-if="(item.source == 5 || item.source == 6) && 
@@ -224,7 +224,7 @@
                                     <div class="contentPadd">出库备注：{{ item.remark ? item.remark : '--' }}</div>
                                     <div class="contentPadd">出库状态：{{item.reviewStatus == 3 ? '出库预审中' : item.reviewStatus == 4 ? '出库预审拒绝':''}}</div>
                                     <div class="contentPadd" v-if="item.reviewStatus == 4">驳回原因：{{item.outboundExamineReason}}</div>
-                                    <div class="typeBtn">
+                                    <div class="typeBtn11">
                                         <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                         <el-button key="primary" type="primary" link @click="lookReport(item,orgindex)" 
                                         v-if="(item.source == 5 || item.source == 6) && 
@@ -265,7 +265,7 @@
                                             后续处理方案：{{ item.subsequentProcess ? item.subsequentProcess : '--' }}
                                         </div>
                                     </div>
-                                    <div class="typeBtn">
+                                    <div class="typeBtn11">
                                         <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                         <el-button key="primary" type="primary" link @click="lookReport(item,orgindex)" 
                                         v-if="(item.source == 5 || item.source == 6) && 
@@ -296,7 +296,7 @@
                                     <div class="contentPadd">
                                         入库备注：{{ item.remark }}
                                     </div>
-                                    <div class="typeBtn">
+                                    <div class="typeBtn11">
                                         <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                         <el-button key="primary" type="primary" link @click="lookReport(item,orgindex)" 
                                         v-if="(item.source == 5 || item.source == 6) && 
@@ -333,7 +333,7 @@
                                     <div class="contentPadd">
                                         处理结果：{{ item.result ?item.result : "--" }}
                                     </div> -->
-                                    <div class="typeBtn">
+                                    <div class="typeBtn11">
                                         <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                         <el-button key="primary" type="primary" link @click="lookReport(item,orgindex)" 
                                         v-if="(item.source == 5 || item.source == 6) && 
@@ -366,7 +366,7 @@
                                     <div class="contentPadd">
                                         初步处理及后续计划：{{ item.subsequentProcess ? item.subsequentProcess : '--'}}
                                     </div>
-                                    <div class="typeBtn">
+                                    <div class="typeBtn11">
                                         <el-button key="primary" type="primary" v-if="item.source != 5 && item.source != 6 && item.source != '8' && item.source != '9'" @click="goDetail(item)" link >查看详情</el-button>
                                         <el-button key="primary" type="primary" link @click="lookReport(item,orgindex)" 
                                         v-if="(item.source == 5 || item.source == 6) && 
@@ -825,7 +825,7 @@ export default {
     padding: 0 10px 5px;
     font-size: 14px;
 }
-.typeBtn{
+.typeBtn11{
     padding-top: 7px;
     width: 23%;
     display: flex;

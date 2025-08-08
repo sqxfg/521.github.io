@@ -99,9 +99,9 @@
               <el-radio-button label="3">重度</el-radio-button>
             </el-radio-group>
           </div> -->
-          <el-form-item prop="privacyStatus" label="隐私设置 : " v-if="crisisData.heartToHeartTalkFlag == 1">
+          <el-form-item prop="privacyFlag" label="隐私设置 : " v-if="crisisData.heartToHeartTalkFlag == 1">
             <el-radio-group
-              v-model="queryParams.privacyStatus"
+              v-model="queryParams.privacyFlag"
               :disabled="isDisabled"
             >
               <el-radio-button label="1">隐私</el-radio-button>
@@ -194,7 +194,7 @@ export default {
         reason: "",
         communicateDate: "",
         mentalityStatus: "0",
-        privacyStatus: 0,
+        privacyFlag: 0,
         // communicateText: text,
         communicateText: "",
         mentalityWarn: "",
@@ -303,6 +303,7 @@ export default {
           this.queryParams.uploadFile = arr.join(",");
           this.queryParams.orgId = getStorage("orgId");
           this.queryParams.uploadName = uploadName.join(",");
+          this.queryParams.privacyStatus = '1'
           addCommunicate(this.queryParams).then((res) => {
             this.beforeClose();
             this.$message.success('操作成功')
@@ -312,7 +313,7 @@ export default {
     },
     changeStatus(e) {
       if (e == "1") {
-        this.queryParams.privacyStatus = "1";
+        this.queryParams.privacyFlag = "1";
         this.isDisabled = true;
         // 禁止隐私 显示状态
       } else {

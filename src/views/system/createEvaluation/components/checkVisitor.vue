@@ -16,20 +16,32 @@
 					<el-tab-pane label="按人员选择" name="right" v-loading="loadding">
 						<el-input v-model="queryParams.visitorName" placeholder="搜索" clearable @input="searchVal('1')"
 							style="width: 100%;" />
-						<div class="_personList" v-if="taskType==0">
+            <div v-if="tableData.length == 0">
+              <p style="color: #a8a8a8;margin-top: 10px">请检索您要选择测评的人员</p>
+              <div style="height: 320px;width: 100%;display: flex;justify-content: center;align-items: center">
+                <img src="@/assets/images/wur.png" alt="" style="width: 180px;height: 180px">
+              </div>
+            </div>
+						<div class="_personList" v-if="taskType==0 && tableData.length != 0">
 							<el-radio-group v-model="queryParams.resource" class="_checkBox" style="align-items: normal"
 								@input="changeInputGroup">
 								<el-radio :label="item.visitorId+'-'+item.visitorName"
 									v-for="(item,index) of tableData">{{item.visitorName}} （{{item.nickName}}）</el-radio>
 							</el-radio-group>
 						</div>
-						<div class="_personList" v-else>
+						<div class="_personList" v-if="taskType==1 && tableData.length != 0">
 							<el-checkbox-group v-model="checkList" class="_checkBox" @change="changeGroup">
 								<el-checkbox :label="item.visitorId+'-'+item.visitorName" v-for="item of tableData">
 									{{item.visitorName}} （{{item.nickName}}）
 								</el-checkbox>
 							</el-checkbox-group>
 						</div>
+            <el-divider />
+            <div style="width: 100%;height: 120px;overflow-y: scroll" class="list">
+              <el-tag type="info" v-for="(item,index) in checkList"  closable  @close="cancelPerson(index)" style="margin-right: 10px;margin-bottom: 10px">
+                {{ item.split("-")[1] }}
+              </el-tag>
+            </div>
 					</el-tab-pane>
 				</el-tabs>
 			</div>
@@ -83,7 +95,11 @@
       }
 		},
 		props: ["checkVisitor", "taskType"],
-		methods: {
+    methods: {
+      cancelPerson(index){
+        this.checkList.splice(index,1)
+        this.checkboxListPerson.splice(index,1)
+      },
 			changeInputGroup(e) {
 				let personLable = []
 				let data = {
@@ -145,10 +161,6 @@
 
 			},
 			checkBoxClick(e, isCheck) {
-        console.log(e)
-        console.log(isCheck)
-        console.log(this.checkboxListOrg)
-        console.log(this.keysArr)
         let that = this
 				if (!isCheck) {
           setTimeout(res => {
@@ -218,6 +230,8 @@
 				} else {
           if (this.queryParams.visitorName != ""){
             this.getList()
+          }else {
+            this.tableData = []
           }
 
 				}
@@ -346,6 +360,18 @@
 		watch: {
 			checkVisitor(val) {
 				this.isShow = val
+        console.log(this.checkList)
+        let list = []
+        if (this.checkList.length != 0){
+          this.checkList.forEach((item)=>{
+            let data = {
+              id: item.split('-')[0],
+              label: item.split('-')[1]
+            }
+            list.push(data)
+          })
+          this.checkboxListPerson = list
+        }
 			},
 		}
 	}
@@ -372,7 +398,7 @@
 	}
 
 	._personList {
-		height: 520px;
+		height: 350px;
 		overflow-y: auto;
 		padding: 20px;
 	}
@@ -421,4 +447,7 @@
 		width: 45%;
 		height: 100%;
 	}
+  .list::-webkit-scrollbar-track {
+    background: transparent; /* 轨道背景透明 */
+  }
 </style>
