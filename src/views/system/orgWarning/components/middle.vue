@@ -127,7 +127,7 @@
 						</el-button> -->
 						<el-button size="small" type="primary" link @click="lookRecoed(scope.row)"
 							v-if="scope.row.orgTaskTester[0].interveneStatus == 1 || scope.row.orgTaskTester[0].interveneStatus == 2">
-							{{ scope.row.interveneStatus == 1 ? '入库记录' : '解除记录'}}
+							{{ scope.row.orgTaskTester[0].interveneStatus == 1 ? '入库记录' : '解除记录'}}
 						</el-button>
 						<el-button size="small" type="primary" link @click="lookReport(scope.row, '')">查看报告
 						</el-button>
@@ -335,7 +335,7 @@
 		methods: {
 			lookRecoed(row){
 				this.showRecord = false
-				if(row.interveneStatus == 1){
+				if(row.orgTaskTester[0].interveneStatus == 1){
 					this.title = '入库记录'
 				} else {
 					this.title = '解除记录'
