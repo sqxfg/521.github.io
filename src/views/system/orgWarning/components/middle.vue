@@ -421,7 +421,7 @@
 				if(this.selecteds.length == 0){
 					return this.isJoincrisis = false
 				}
-				this.f = this.selecteds.some(item => {
+				this.isJoincrisis = this.selecteds.some(item => {
 					return item.orgTaskTester[0].interveneStatus != 0 
 				})
 			},
@@ -446,6 +446,7 @@
 						} else {
 							this.form.grade = 0
 						}
+						console.log(this.form);
 						addRecord(this.form).then((res) => {
 							if (res.code == "200") {
 							this.$message({
