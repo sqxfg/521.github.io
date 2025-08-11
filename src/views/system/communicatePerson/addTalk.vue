@@ -2,7 +2,6 @@
   <div class="backView">
     <backTop backTitle="添加谈话"></backTop>
     <div class="app-container backfroundNone">
-      <div style="width: 72%">
         <el-form
           label-width="120px"
           class="queryForm"
@@ -111,41 +110,34 @@
           <el-form-item prop="communicateText" label="谈话内容 : ">
             <editor v-model="queryParams.communicateText" :min-height="192" />
           </el-form-item>
+          <div class="_display _Dis">
+            <div class="_span">上传附件 :</div>
+            <el-upload
+              :action="action"
+              :file-list="fileList"
+              accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx"
+              :before-upload="handleUploadFileBefore"
+              class="avatar-uploader"
+              :headers="headers"
+              :on-error="handleUploadError"
+              :limit="3"
+              :on-success="handleUploadSuccess"
+              :on-remove="handleRemove"
+              :show-file-list="true"
+            >
+              <el-button size="small" type="primary">点击上传</el-button>
+              <template #tip>
+                <div class="el-upload__tip">
+                  支持上传jpg/jpeg/png/pdf/excel/doc上传文件大小不能超过10M
+                </div>
+              </template>
+            </el-upload>
+          </div>
         </el-form>
-        <div class="_display _Dis">
-          <div class="_span">上传附件 :</div>
-          <el-upload
-            :action="action"
-            :file-list="fileList"
-            accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx"
-            :before-upload="handleUploadFileBefore"
-            class="avatar-uploader"
-            :headers="headers"
-            :on-error="handleUploadError"
-            :limit="3"
-            :on-success="handleUploadSuccess"
-            :on-remove="handleRemove"
-            :show-file-list="true"
-          >
-            <el-button size="small" type="primary">点击上传</el-button>
-            <template #tip>
-              <div class="el-upload__tip">
-                支持上传jpg/jpeg/png/pdf/excel/doc上传文件大小不能超过10M
-              </div>
-            </template>
-          </el-upload>
-        </div>
-      </div>
-
-      <div class="btnBox">
-        <el-button @click="cancel('formVal')">取消</el-button>
-        <el-button
-          type="primary"
-          @click="submitForm('formVal')"
-          class="margin_f_20"
-          >保存</el-button
-        >
-      </div>
+    </div>
+    <div class="btnBox">
+      <el-button @click="cancel('formVal')">取消</el-button>
+      <el-button type="primary" @click="submitForm('formVal')" class="margin_f_20">保存</el-button>
     </div>
   </div>
 </template>
@@ -463,9 +455,8 @@ export default {
 }
 
 .queryForm {
-  /* display: flex; */
-
-  flex-wrap: wrap;
+  height: 88%;
+  overflow-y: auto;
 }
 
 ._bodyContent {
