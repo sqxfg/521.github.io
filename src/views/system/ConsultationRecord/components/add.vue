@@ -18,6 +18,21 @@
       ref="formVal"
       :rules="rules"
     >
+      <el-form-item prop="handleStatus" label="危机等级 : ">
+          <div class="typeBtnBox">
+              <div @click="clickBtn('0')" :class="['typeBtn', 'normal',degreeType == 0 && 'selectDegreeBtn' ]">正常  
+              </div>
+              <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+              </div>
+              <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+              </div>
+              <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+              </div>
+              <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+              </div>
+          </div>
+          <div style="color: #999;">非正常的等级将自动上报至危机库进行预审入库</div>
+      </el-form-item>
       <el-form-item prop="visId" label="选择人员 : " v-if="type == 0">
         <el-select
           placeholder="请选择人员"
@@ -51,24 +66,6 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="心理状况处理 : ">
-        <el-radio-group v-model="formVal.handleStatus" @input="checkSituation">
-          <el-radio-button label="0">正常</el-radio-button>
-          <el-radio-button label="1">干预</el-radio-button>
-        </el-radio-group>
-      </el-form-item>
-      <el-form-item prop="warnStatus" label="预警程度 : " v-if="showWarning">
-        <el-select
-          placeholder="请选择预警程度"
-          v-model="formVal.warnStatus"
-          class="el-drawer-input-width"
-        >
-          <el-option label="轻度" value="1" />
-          <el-option label="中度" value="2" />
-          <el-option label="重度" value="3" />
-        </el-select>
-      </el-form-item>
-
       <el-form-item prop="handleSource" label="数据来源 : ">
         <el-select
           placeholder="请选择数据来源"
@@ -91,6 +88,20 @@
           maxlength="20000"
           type="textarea"
         />
+      </el-form-item>
+      <el-form-item label="隐私设置 : ">
+         <el-tooltip
+              class="box-item"
+              effect="dark"
+              content="打开后该模块添加的记录可设置隐私/公开状态；关闭后均为公开不可设置为隐私"
+              placement="bottom-start"
+              >
+                <el-icon class="tipsBox"><QuestionFilled /></el-icon>
+          </el-tooltip>
+        <el-radio-group v-model="formVal.privacyStatus">
+          <el-radio-button label="0">隐私</el-radio-button>
+          <el-radio-button label="1">公开</el-radio-button>
+        </el-radio-group>
       </el-form-item>
       <el-form-item label="添加附件 : ">
         <el-upload
@@ -137,15 +148,17 @@ import { getOrgVisitor } from "@/api/system/orgVisitor";
 export default {
   data() {
     return {
+      degreeType:'1',
       isShow: false, //添加是否弹出
       formVal: {
         handleType: "",
         HandleType: "",
         visId: [],
-        handleStatus: "0",
-        warnStatus: "",
+        handleStatus: "",
+        // warnStatus: "",
         handleSource: "",
         handleText: "",
+        privacyStatus:1
       },
       headers: {
         Authorization: "Bearer " + getToken(),
@@ -171,13 +184,6 @@ export default {
             required: true,
             validator: validateDimension,
             trigger: "blur",
-          },
-        ],
-        warnStatus: [
-          {
-            required: true,
-            validator: validateWarning,
-            trigger: "change",
           },
         ],
         handleSource: [
@@ -252,20 +258,10 @@ export default {
     serchVal(e) {
       this.getList(e.target.value);
     },
-    checkSituation(e) {
-      let index = e.target._value;
-      if (index == 0) {
-        this.showWarning = false;
-      } else {
-        this.showWarning = true;
-      }
-    },
     beforeClose() {
       this.$refs.formVal.resetFields();
       this.$parent.rightDrawer = false;
 
-      this.formVal.handleStatus = "0";
-      this.showWarning = false; //预警程度是否展示
     },
     // 添加/编辑框
     submitForm(formName) {
@@ -286,6 +282,8 @@ export default {
           }
           this.formVal.enclosure = enclosure.join(",");
           this.formVal.enclosureName = enclosureName.join(",");
+          this.formVal.handleStatus = this.degreeType
+          console.log(this.formVal);
           addConsultRecord(this.formVal).then((res) => {
             if (res.code == "200") {
               this.$message({
@@ -305,6 +303,9 @@ export default {
       this.$refs[formName].resetFields();
       this.$parent.rightDrawer = false;
     },
+    clickBtn(type){
+      this.degreeType = type
+    },
   },
   watch: {
     rightDrawer(val) {
@@ -316,5 +317,46 @@ export default {
 <style scoped>
 :deep(.el-form-item) {
   align-items: flex-start;
+}
+.typeBtnBox{
+    display: flex;
+    font-size: 14px;
+    color: #606266;
+}
+.typeBtn{
+    padding: 0 10px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 12px;
+    margin: 0 5px;
+    cursor: pointer;
+}
+.baccGreen{
+    background-color: rgb(25, 179, 11);
+    border: 2px solid rgb(25, 179, 11);
+
+}
+.baccyellow{
+    background-color: rgb(212, 202, 9);
+    border: 2px solid rgb(212, 202, 9);
+}
+.baccOrgin{
+    background-color: rgb(234, 143, 7);
+    border: 2px solid rgb(234, 143, 7);
+}
+.baccRed{
+    background-color: rgb(156, 9, 9);
+    border: 2px solid rgb(156, 9, 9);
+}
+.normal{
+    background-color: rgb(14, 195, 223);
+    border: 2px solid rgb(14, 195, 223)
+}
+.selectDegreeBtn{
+    border-color: rgb(45, 80, 183);
+    /* color: rgb(45, 80, 183); */
+}
+.tipsBox{
+    margin-right: 10px;
 }
 </style>

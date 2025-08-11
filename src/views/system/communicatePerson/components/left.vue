@@ -377,7 +377,7 @@ export default {
       this.$router.push({
         path: "talkDetail",
         query: {
-          detailRow: JSON.stringify(row),
+          id: row.id,
         },
       });
     },

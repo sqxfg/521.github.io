@@ -42,6 +42,7 @@
           </el-select>
         </el-form-item>
         <!-- <el-form-item prop="stage" label="教育阶段 : " v-if="orgNatureVal"> -->
+          <!--  prop="stage"  -->
         <el-form-item label="教育阶段 : " v-if="orgNatureVal">
           <el-select
             placeholder="请选择教育阶段"

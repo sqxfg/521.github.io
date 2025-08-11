@@ -98,9 +98,9 @@ export function resetPwdAll(data) {
     })
 }
 //批量密码人员类型
-export function changeStatusAll(data) {
+export function changeStatusAll(data,status) {
     return request({
-        url: '/system/orgVisitor/changeStatusAll/',
+        url: '/system/orgVisitor/changeStatusAll/'+status,
         method: 'put',
         data: data
     })
@@ -186,5 +186,16 @@ export function getStructureTree(data) {
         url: '/system/orgVisitor/structureTree',
         method: 'get',
         params: data
+    })
+}
+
+
+// 查询是否是毕业生且存在相同账号
+
+export function selectGraduationUser(data) {
+    return request({
+        url: '/system/orgVisitor/selectGraduationUser',
+        method: 'post',
+        data: data
     })
 }

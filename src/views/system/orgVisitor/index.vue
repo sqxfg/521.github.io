@@ -1,67 +1,30 @@
 <template>
   <div class="app-container">
-    <el-form
-      :model="queryParams"
-      ref="queryForm"
-      :inline="true"
-      class="_form"
-      label-width="68px"
-    >
+    <el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px">
       <el-form-item prop="searchValue">
-        <el-input
-          v-model="queryParams.searchValue"
-          placeholder="请输入账号/姓名"
-          style="width: 160px"
-        />
+        <el-input v-model="queryParams.searchValue" placeholder="请输入账号/姓名" style="width: 160px" />
       </el-form-item>
       <!-- strId -->
       <el-form-item prop="commissioner">
-        <el-cascader
-          :options="treeList"
-          ref="cascader"
-          @change="changeStr"
-          :props="{ checkStrictly: true, value: 'strId', label: 'strName' }"
-          clearable
-          placeholder="请选择所属组织"
-          v-model="queryParams.commissioner"
-        ></el-cascader>
+        <el-cascader :options="treeList" ref="cascader" @change="changeStr"
+          :props="{ checkStrictly: true, value: 'strId', label: 'strName' }" clearable placeholder="请选择所属组织"
+          v-model="queryParams.commissioner"></el-cascader>
       </el-form-item>
       <el-form-item prop="status">
-        <el-select
-          placeholder="请选择状态"
-          v-model="queryParams.status"
-          style="width: 120px"
-        >
+        <el-select placeholder="请选择状态" v-model="queryParams.status" style="width: 120px">
           <el-option label="启用" value="0" />
           <el-option label="停用" value="1" />
           <el-option label="已毕业" value="2" />
         </el-select>
       </el-form-item>
       <el-form-item prop="sex">
-        <el-select
-          placeholder="请选择性别"
-          v-model="queryParams.sex"
-          style="width: 120px"
-        >
-          <el-option
-            :label="item.dictLabel"
-            :value="item.dictValue"
-            v-for="(item, index) of sexList"
-            :key="index"
-          />
+        <el-select placeholder="请选择性别" v-model="queryParams.sex" style="width: 120px">
+          <el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item, index) of sexList" :key="index" />
         </el-select>
       </el-form-item>
       <el-form-item prop="dateRange">
-        <el-date-picker
-          v-model="queryParams.dateRange"
-          type="daterange"
-          format="YYYY/MM/DD"
-          value-format="YYYY-MM-DD"
-          range-separator="至"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          align="right"
-        >
+        <el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
+          range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
         </el-date-picker>
       </el-form-item>
       <el-form-item>
@@ -71,30 +34,12 @@
     </el-form>
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button
-          class="_btn"
-          type="primary"
-          v-hasPermi="['system:orgVisitor:add']"
-          plain
-          @click="addUser('', '0')"
-          >添加人员</el-button
-        >
-        <el-button
-          class="_btn"
-          type="primary"
-          v-hasPermi="['system:orgVisitor:add']"
-          plain
-          @click="importVal(1)"
-          >人员导入</el-button
-        >
-        <el-button
-          class="_btn"
-          type="primary"
-          v-hasPermi="['system:orgVisitor:add']"
-          plain
-          @click="importVal(0)"
-          >人员导出</el-button
-        >
+        <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
+          @click="addUser('', '0')">添加人员</el-button>
+        <el-button class="progress-button" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
+          @click="importVal(1)">人员导入  <span v-if="showRedDot" class="red-dot"></span></el-button>
+        <el-button class="_btn" type="primary" v-hasPermi="['system:orgVisitor:add']" plain
+          @click="importVal(0)">人员导出</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-dropdown size="small">
@@ -105,18 +50,11 @@
           </el-button>
           <template #dropdown>
             <el-dropdown-menu>
-              <el-dropdown-item @click="delect('', true)"
-                >批量删除</el-dropdown-item
-              >
-              <el-dropdown-item @click="moveUser('', true)"
-                >批量人员转移</el-dropdown-item
-              >
-              <el-dropdown-item @click="NoUse('', true)"
-                >批量停用</el-dropdown-item
-              >
-              <el-dropdown-item @click="changePassWord('', true)"
-                >批量重置密码</el-dropdown-item
-              >
+              <el-dropdown-item @click="delect('', true)">批量删除</el-dropdown-item>
+              <el-dropdown-item @click="moveUser('', true)">批量人员转移</el-dropdown-item>
+              <el-dropdown-item @click="NoUse('', true,1)">批量停用</el-dropdown-item>
+              <el-dropdown-item @click="NoUse('', true,0)">批量启用</el-dropdown-item>
+              <el-dropdown-item @click="changePassWord('', true)">批量重置密码</el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
@@ -126,17 +64,8 @@
     <Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
     <!-- 点击ICON -->
     <div>
-      <el-table
-        v-loading="loading"
-        :data="tableData"
-        style="width: 100%; margin-bottom: 20px"
-        row-key="visitorId"
-        border
-        stripe
-        ref="TABLE"
-        @select="selectVal"
-        @select-all="getSelectAllVal"
-      >
+      <el-table v-loading="loading" :data="tableData" style="width: 100%; margin-bottom: 20px" row-key="visitorId"
+        border stripe ref="TABLE" @select="selectVal" @select-all="getSelectAllVal">
         <template #empty>
           <div class="empty-box">
             <img class="noDataImage" src="@/assets/images/noData.png" alt="" />
@@ -144,31 +73,10 @@
           </div>
         </template>
         <el-table-column type="selection" width="55" reserve-selection />
-        <el-table-column
-          label="序号"
-          type="index"
-          prop="num"
-          :index="indexMethod"
-          show-overflow-tooltip
-          width="100"
-        />
-        <el-table-column
-          prop="nickName"
-          label="人员账号"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          prop="visitorName"
-          label="姓名"
-          width="200px"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          prop="sex"
-          label="性别"
-          width="100px"
-          show-overflow-tooltip
-        >
+        <el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip width="100" />
+        <el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
+        <el-table-column prop="visitorName" label="姓名" width="200px" show-overflow-tooltip />
+        <el-table-column prop="sex" label="性别" width="100px" show-overflow-tooltip>
           <template #default="scope">
             <div v-for="item of sexList">
               <div v-if="scope.row.sex == item.dictValue">
@@ -184,12 +92,7 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column
-          prop="visType"
-          label="人员类型"
-          width="100px"
-          show-overflow-tooltip
-        >
+        <el-table-column prop="visType" label="人员类型" width="100px" show-overflow-tooltip>
           <template #default="scope">
             <div v-for="item of typeNameList">
               <div v-if="scope.row.visType === item.typeValue">
@@ -198,102 +101,55 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column
-          prop="status"
-          label="账号状态"
-          width="100px"
-          show-overflow-tooltip
-        >
+        <el-table-column prop="status" label="账号状态" width="100px" show-overflow-tooltip>
           <template #default="scope">
             <div v-if="scope.row.status == 0">启用</div>
             <div v-if="scope.row.status == 1">停用</div>
             <div v-if="scope.row.status == 2">已毕业</div>
           </template>
         </el-table-column>
-        <el-table-column
-          prop="createTime"
-          label="创建时间"
-          width="200px"
-          show-overflow-tooltip
-        />
+        <el-table-column prop="createTime" label="创建时间" width="200px" show-overflow-tooltip />
         <el-table-column label="操作" width="150">
           <template #default="scope">
             <!-- v-hasPermi="['system:orgVisitor:edit']" -->
-            <el-button
-              size="small"
-              type="primary"
-              link
-              @click="userDetail(scope.row)"
-              v-hasPermi="['system:orgVisitor:detail']"
-              >查看
+            <el-button size="small" type="primary" link @click="userDetail(scope.row)"
+              v-hasPermi="['system:orgVisitor:detail']">查看
             </el-button>
-            <el-button
-              size="small"
-              type="primary"
-              link
-              @click="addUser(scope.row, '1')"
-              v-hasPermi="['system:orgVisitor:edit']"
-              >编辑
+            <el-button size="small" type="primary" link @click="addUser(scope.row, '1')"
+              v-hasPermi="['system:orgVisitor:edit']">编辑
             </el-button>
 
             <el-dropdown size="small">
-              <el-button size="small" type="primary" class="ellipsis" link
-                >• • •</el-button
-              >
+              <el-button size="small" type="primary" class="ellipsis" link>• • •</el-button>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item @click="moveUser(scope.row)"
-                    >人员转移</el-dropdown-item
-                  >
-                  <el-dropdown-item
-                    v-if="scope.row.status == '1'"
-                    @click="NoUse(scope.row)"
-                    >启用
+                  <el-dropdown-item @click="moveUser(scope.row)">人员转移</el-dropdown-item>
+                  <el-dropdown-item v-if="scope.row.status == '1'" @click="NoUse(scope.row)">启用
                   </el-dropdown-item>
-                  <el-dropdown-item v-else @click="NoUse(scope.row)"
-                    >停用</el-dropdown-item
-                  >
-                  <el-dropdown-item
-                    v-hasPermi="['system:orgVisitor:remove']"
-                    v-if="scope.row.status == '1'"
-                    @click="delect(scope.row)"
-                    >删除
+                  <el-dropdown-item v-else @click="NoUse(scope.row)">停用</el-dropdown-item>
+                  <el-dropdown-item v-hasPermi="['system:orgVisitor:remove']" v-if="scope.row.status == '1'"
+                    @click="delect(scope.row)">删除
                   </el-dropdown-item>
-                  <el-dropdown-item @click="changePassWord(scope.row, '')"
-                    >重置密码</el-dropdown-item
-                  >
+                  <el-dropdown-item @click="changePassWord(scope.row, '')">重置密码</el-dropdown-item>
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
           </template>
         </el-table-column>
       </el-table>
-      <pagination
-        :total="total"
-        v-model:page="queryParams.pageNum"
-        v-model:limit="queryParams.pageSize"
-        @pagination="getList"
-      />
+      <pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+        @pagination="getList" />
     </div>
-    <addUser
-      :rightDrawer="rightDrawer"
-      :type="type"
-      ref="addUser"
-      :sexList="sexList"
-      :treeList="treeList"
-      :row="row"
-    ></addUser>
-    <moveUser
-      :moveUserShow="moveUserShow"
-      ref="moveUser"
-      :treeList="treeList"
-      :visitorIdList="visitorIdList"
-      :row="row"
-    ></moveUser>
+    <addUser :rightDrawer="rightDrawer" :type="type" ref="addUser" :sexList="sexList" :treeList="treeList" :row="row">
+    </addUser>
+    <moveUser :moveUserShow="moveUserShow" ref="moveUser" :treeList="treeList" :visitorIdList="visitorIdList"
+      :row="row">
+    </moveUser>
   </div>
 </template>
 
 <script>
+import { getImportProcess} from "@/api/system/structure";
 import importDialog from "@/components/importDialog";
 import addUser from "./components/add";
 import moveUser from "./components/moveUser";
@@ -306,6 +162,8 @@ import { ElMessageBox } from "element-plus";
 export default {
   data() {
     return {
+      showRedDot: false, // 是否显示红点
+      taskIds: "", // 导入任务ID
       queryParams: {
         dateRange: [],
         searchValue: "",
@@ -344,6 +202,31 @@ export default {
     importDialog,
   },
   methods: {
+    getProgress() {
+      getImportProcess(this.taskIds).then(res=>{
+        if (res.code === 200) {
+          const progress = res.data.percent;
+          console.log(`Task progress: ${progress}%`);
+          if (   parseInt(progress.replace('%', ''), 10)>= 100) {
+            localStorage.setItem('processComplete', 'true'); // 标记任务完成
+            this.showRedDot = true; 
+            clearInterval(this.timer);
+            this.timer = null;
+            console.log('Task completed');
+          }
+        } else {
+          this.showRedDot = true; 
+          clearInterval(this.timer);
+          this.timer = null;
+          console.error('Failed to get task progress:', res.message);
+        }
+      }).catch(error => {
+        this.showRedDot = true; 
+        clearInterval(this.timer);
+        this.timer = null;
+        console.error('Error fetching task progress:', error);
+      });
+    },
     changeStr(e) {
       this.$refs.cascader.togglePopperVisible(false);
     },
@@ -369,12 +252,14 @@ export default {
             }
           )
             .then(() => {
+         
               this.$router.push({
                 path: "/orginfo/orginfo",
               });
             })
             .catch();
         } else {
+          localStorage.removeItem('taskIds');
           this.specification = getStorage("specification");
           this.$router.push({
             path: "importView",
@@ -563,14 +448,15 @@ export default {
         this.row = row;
       }
     },
-    NoUse(val, isBatch) {
+    NoUse(val, isBatch,status) {
       // isBatch 是否批量
       if (isBatch) {
         if (this.tableCheckedVal.length == 0) {
           this.$message.error("请选择数据后再进行批量操作");
           return false;
         }
-        let isHasnum = 0;
+        if(status==1){
+          let isHasnum = 0;
         this.tableCheckedVal.forEach((item) => {
           this.tableData.forEach((p) => {
             if (item == p.visitorId) {
@@ -598,6 +484,37 @@ export default {
             isNo: true,
           };
         }
+        }else{
+          let isHasnum = 0;
+        this.tableCheckedVal.forEach((item) => {
+          this.tableData.forEach((p) => {
+            if (item == p.visitorId) {
+              if (p.status == 1) {
+                isHasnum++;
+              }
+            }
+          });
+        });
+
+        if (isHasnum == 0) {
+          this.$message.error(
+            "你选择的均为启用状态数据，请选择停用状态的数据操作"
+          );
+          return false;
+        } else {
+          this.dialogVisible = true;
+          this.dialogData = {
+            dialogTitle: "启用账号",
+            dialogContent: `你已选择${isHasnum}个启用状态的账号，是否要启用这些人员的账号数据？启用后将可再次登录该系统   `,
+            btnContent: "启用",
+            visitorId: this.tableCheckedVal,
+            status: 0,
+            isBatch: isBatch,
+            isNo: true,
+          };
+        }
+        }
+    
       } else {
         this.dialogVisible = true;
         if (val.status == 0) {
@@ -693,8 +610,26 @@ export default {
   mounted() {
     this.getList();
     this.getTree();
+    const taskIds = localStorage.getItem('taskIds');
+    if (taskIds) {
+      this.taskIds = taskIds;
+      this.timer = setInterval(this.getProgress, 3000);
+    }
   },
 };
 </script>
 <style></style>
-<style scoped></style>
+<style scoped>
+.progress-button {
+  position: relative;
+}
+.red-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  background-color: #ff0000;
+  border-radius: 50%;
+}
+</style>

@@ -7,12 +7,12 @@
 					<el-input v-model="queryParams.teachingPlanName" placeholder="请输入教案名称" clearable />
 				</el-form-item>
 
-				<el-form-item prop="educationStage">
-					<el-select v-model="queryParams.educationStage" placeholder="请选择教育阶段" clearable>
-						<el-option v-for="item in stageList" :key="item.dictValue" :label="item.dictLabel"
-							:value="item.dictValue" />
-					</el-select>
-				</el-form-item>
+<!--				<el-form-item prop="educationStage">-->
+<!--					<el-select v-model="queryParams.educationStage" placeholder="请选择教育阶段" clearable>-->
+<!--						<el-option v-for="item in stageList" :key="item.dictValue" :label="item.dictLabel"-->
+<!--							:value="item.dictValue" />-->
+<!--					</el-select>-->
+<!--				</el-form-item>-->
 				<el-form-item>
 					<el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
 					<el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -67,6 +67,9 @@
 	import {
 		getData
 	} from "@/api/dictionaryTable";
+  import {
+    getStorage,
+  } from '@/utils/auth'
 
 	export default {
 		name: "TeachingPlan",
@@ -85,13 +88,19 @@
 					pageNum: 1,
 					pageSize: 10,
 					teachingPlanName: null,
-					educationStage: null,
+					// educationStage: null,
 				},
 				createTime: "",
-				ids: []
+				ids: [],
+        stage:""
 			};
 		},
 		created() {
+      this.stage = getStorage("stage")
+      if (this.stage != null && this.stage != "" && this.stage != undefined) {
+        this.queryParams.educationStage = this.stage
+      }
+      console.log(this.stage)
 			this.getList();
 		},
 		methods: {
@@ -162,7 +171,6 @@
 			/** 查询教案列表 */
 			getList() {
 				this.loading = true;
-
 				//教育阶段
 				getData("org_stage").then(res => {
 					this.stageList = res.data

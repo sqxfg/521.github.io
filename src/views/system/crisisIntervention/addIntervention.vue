@@ -1,0 +1,381 @@
+<template>
+    <div class="backView">
+         <backTop :backTitle="backTitle"></backTop>
+         <div class="app-container backfroundNone">
+            <div>
+                <div class="textCCC numBox" v-if="isPl">你已选择<span class="textRed">{{tableCheckedVal.length}}个人</span>，请完善以下信息~</div>
+            </div>
+            <el-form
+            label-width="200px"
+            class="formBox"
+            :model="form"
+            ref="form"
+            :rules="rules"
+            >   
+                <el-form-item prop="status" label="危机等级 : ">
+                    <div class="typeBtnBox" v-if="isEdit == true ? true : isEdit == null ? true : false">
+                        <div @click="clickBtn('0')" :class="['typeBtn', 'baccBlue',degreeType == 0 && 'selectDegreeBtn' ]">正常  
+                        </div>
+                        <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                        </div>
+                        <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                        </div>
+                        <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                        </div>
+                        <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                        </div>
+                    </div>
+                    <div class="typeBtnBox" v-else>
+                        <div :class="['typeBtn', 'baccBlue',degreeType == 0 && 'selectDegreeBtn' ]">正常  
+                        </div>
+                        <div :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                        </div>
+                        <div :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                        </div>
+                        <div :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                        </div>
+                        <div :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                        </div>
+                    </div>
+                </el-form-item>
+                <el-form-item prop="type" label="干预方式 : " v-if="degreeType !== '0'">
+                    <el-select
+                    :disabled="!isEdit && isEdit != null"
+                    placeholder="请选择干预方式"
+                    v-model="form.type"
+                    filterable
+                    clearable
+                    class="el-drawer-input-width"
+                    >
+                    <el-option
+                        :label="item.label"
+                        :value="item.id"
+                        v-for="(item, index) of typeList"
+                        :key="index"
+                    />
+                    </el-select>
+                </el-form-item>
+                <el-form-item prop="crisisProcess" label="危机事件经过 : " v-if="degreeType !== '0'">
+                    <el-input
+                    :disabled="!isEdit && isEdit != null"
+                    v-model="form.crisisProcess"
+                    placeholder="请输入危机事件经过"
+                    class="el-drawer-input-width"
+                    maxlength="2000"
+                    :rows="6"
+                     input-style="width:400px;"
+                    type="textarea"
+                    />
+                </el-form-item>
+                <el-form-item prop="interventionProcess" label="危机干预过程 : " v-if="degreeType !== '0'">
+                    <el-input
+                    :disabled="!isEdit && isEdit != null"
+                    v-model="form.interventionProcess"
+                    placeholder="请输入危机干预过程"
+                    class="el-drawer-input-width"
+                    maxlength="2000"
+                    :rows="6"
+                     input-style="width:400px;"
+                    type="textarea"
+                    />
+                </el-form-item>
+                <el-form-item prop="subsequentProcess" label="后续处理方案 : " v-if="degreeType !== '0'">
+                    <el-input
+                    :disabled="!isEdit && isEdit != null"
+                    v-model="form.subsequentProcess"
+                    placeholder="请输入后续处理方案"
+                    class="el-drawer-input-width"
+                     input-style="width:400px;"
+                    maxlength="2000"
+                    :rows="6"
+                    type="textarea"
+                    />
+                </el-form-item>
+                <el-form-item prop="remark" label="出库备注 : " v-if="degreeType === '0'">
+                    <el-input
+                    :disabled="!isEdit && isEdit != null && isEdit != null"
+                    v-model="form.remark"
+                    placeholder="请输入出库备注"
+                    class="el-drawer-input-width"
+                     input-style="width:400px;"
+                    maxlength="2000"
+                    :rows="6"
+                    type="textarea"
+                    />
+                </el-form-item>
+                <el-form-item label="附件 : " v-if="degreeType !== '0'">
+                    <el-upload
+                    :action="uploadUrl"
+                    accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
+                    :before-upload="handleUploadFileBefore"
+                    class="avatar-uploader"
+                    :headers="headers"
+                    :limit="3"
+                    :on-success="handleUploadSuccess"
+                    :on-exceed="on_exceed"
+                    :on-remove="handleRemove"
+                    :show-file-list="true"
+                    :file-list="fileList"
+                    >
+                    <el-button :disabled="!isEdit && isEdit != null" size="default">点击上传</el-button>
+                    <template #tip>
+                        <div class="el-upload__tip">
+                        支持上传jpg/jpeg/png/pdf/xlsx/xls/doc上传文件大小不能超过10M
+                        </div>
+                    </template>
+                    </el-upload>
+                </el-form-item>
+                <el-form-item prop="privacyStatus" label="隐私设置 : ">
+                    <el-tooltip
+                       class="box-item"
+                       effect="dark"
+                       content="隐私记录只有自己可查看此记录，公开状态有当前权限的管理员均可查看"
+                       placement="bottom-start"
+                    >
+                        <el-icon class="tipsBox"><QuestionFilled /></el-icon>
+                    </el-tooltip>
+                   <el-radio-group :disabled="!isEdit && isEdit != null" v-model="form.privacyStatus" class="ml-4">
+                        <el-radio-button label="0">隐私</el-radio-button>
+                        <el-radio-button label="1">公开</el-radio-button>
+                    </el-radio-group>
+                </el-form-item>
+            </el-form>
+            <div class="btnBox">
+                <el-button @click="cancel('form')">取 消</el-button>
+                <el-button type="primary" @click="submitForm('form')" v-if="isEdit">确 定</el-button>
+            </div>
+         </div>
+    </div>
+</template>
+
+<script>
+import {getStorage,getTenantName,getToken} from '@/utils/auth'
+import {batchInterfere,batchInterfereEdit} from '@/api/crisis'
+export default {
+    data(){
+        return{
+            headers: {
+                Authorization: "Bearer " + getToken(),
+                Tenantname: getTenantName(),
+            },
+            fileList: [],
+            uploadUrl: import.meta.env.VITE_APP_BASE_API + "/file/upload",
+            isPl:false,
+            backTitle:'',
+            degreeType:1,
+            form:{
+                orgId:getStorage('orgId'),
+                status:'',
+                type:'',
+                crisisProcess:'',
+                subsequentProcess:'',
+                interventionProcess:'',
+                crisisLibraryIds:'',
+                remark:'',
+                attachment:'',
+                attachmentName:'',
+                crisisLibraryIds:[],
+                privacyStatus:1
+            },
+            tableCheckedVal :JSON.parse(localStorage.getItem("tableCheckedVal")),
+            rules: {
+                crisisProcess: [
+                    {
+                        required: true,
+                        trigger: "blur",
+                        message:'请输入危机经过'
+                    },
+                ],
+                interventionProcess: [
+                    {
+                        required: true,
+                        trigger: "blur",
+                        message:'请输入危机干预过程'
+                    },
+                ],
+                subsequentProcess: [
+                    {
+                        required: true,
+                        trigger: "blur",
+                        message:'请输入后续处理方案'
+                    },
+                ],
+                remark: [
+                    {
+                        required: true,
+                        trigger: "blur",
+                        message:'请输入出库备注'
+                    },
+                ],
+            },
+            isEdit:false,
+            typeList:[{id:0,label:'团体干预'},{id:1,label:'个体干预'}]
+
+        }
+    },
+    created(){
+        this.titleInit()
+    },
+    methods:{
+        cancel(){
+            this.$router.go(-1)
+        },
+        submitForm(){
+            this.$refs.form.validate( (val) => {
+                if(val){
+                    if(this.form.status == 1){
+
+                    }else {
+                        let attachment = [];
+                        let attachmentName = [];
+                        this.fileList.forEach(item => {
+                            attachment.push(item.url)
+                            attachmentName.push(item.fileName)
+                        })
+                        this.form.attachment = attachment.join(',')
+                        this.form.attachmentName = attachmentName.join(',')
+                    }
+                    this.form.status = this.degreeType
+                    this.tableCheckedVal.forEach( item => {
+                        this.form.crisisLibraryIds.push(item.id)
+                    })
+                    if(this.isEdit){
+                        batchInterfereEdit(this.form).then(res => {
+                            this.$message.success('操作成功')
+                            this.$router.go(-1)
+                        })
+                    } else {
+                        batchInterfere(this.form).then(res => {
+                            this.$message.success('操作成功')
+                            this.$router.go(-1)
+                        })
+                    }
+                   
+
+                }
+            })
+        },
+        titleInit(){
+            let queryObj = this.$route.query 
+            if(queryObj.handleType == 'noBatch'){
+                this.backTitle = '危机干预'
+                console.log(JSON.parse(getStorage('interVenData')));
+                let editObj = JSON.parse(getStorage('interVenData')) 
+                this.isEdit = queryObj.isEdit == 'true' ? true :queryObj.isEdit == 'false' ? false : null
+                console.log(this.isEdit,queryObj.isEdit);
+                if(this.isEdit != null){                    
+                    this.form.id = editObj.id
+                    this.degreeType = editObj.status
+                    this.form.type = Number(editObj.type)
+                    this.form.crisisProcess = editObj.crisisProcess
+                    this.form.interventionProcess = editObj.interventionProcess
+                    this.form.subsequentProcess = editObj.subsequentProcess
+                    this.form.remark = editObj.remark
+                   if(editObj.attachment != ''){
+                        editObj.attachment.split(',').forEach((item,index) => {
+                            this.fileList.push({url:item,fileName:editObj.attachmentName.split(',')[index]})
+                        })
+                   }
+                    this.form.privacyStatus = editObj.privacyStatus
+                }
+                
+            } else {
+                this.backTitle = '批量危机干预'
+                this.isPl = true
+            }
+        },
+        clickBtn(type){
+            this.degreeType = type
+            this.form.status = this.degreeType
+        },
+        handleRemove(res, file) {
+            this.fileList.forEach((item, index) => {
+                if (item.uid == res.uid) {
+                this.fileList.splice(index, 1);
+                }
+            });
+        },
+        handleUploadSuccess(res, file) {
+            let data = {
+                url: res.data.url,
+                uid: file.uid,
+                fileName: file.name,
+            };
+            if (res.code == 200) {
+                this.fileList.push(data);
+            }
+        },
+        on_exceed() {
+            this.$message.error("附件最多可上传3个!");
+        },
+        //文件上传前
+        handleUploadFileBefore(file) {
+            const is10M = file.size / 1024 / 1024 < 10;
+            if (!is10M) {
+                this.$message.error("上传附件大小不能超过 10MB!");
+                return false;
+            }
+        },
+    }
+}
+</script>
+
+<style scoped>
+.textRed{
+    color: red;
+}
+.textCCC{
+    color: #999;
+}
+.numBox{
+    padding: 20px 92px;
+    font-size: 18px;
+}
+.typeBtnBox{
+    display: flex;
+    font-size: 14px;
+    color: #606266;
+}
+.typeBtn{
+    padding: 0 12px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 12px;
+    margin: 0 10px;
+    cursor: pointer;
+}
+.baccBlue{
+    background-color: rgb(14, 195, 223);
+    border: 2px solid rgb(14, 195, 223);
+
+}
+.baccGreen{
+    background-color: rgb(25, 179, 11);
+    border: 2px solid rgb(25, 179, 11);
+
+}
+.baccyellow{
+    background-color: rgb(212, 202, 9);
+    border: 2px solid rgb(212, 202, 9);
+}
+.baccOrgin{
+    background-color: rgb(234, 143, 7);
+    border: 2px solid rgb(234, 143, 7);
+}
+.baccRed{
+    background-color: rgb(156, 9, 9);
+    border: 2px solid rgb(156, 9, 9);
+}
+.selectDegreeBtn{
+    border-color: rgb(45, 80, 183);
+    /* color: rgb(45, 80, 183); */
+}
+.formBox{
+    padding-top: 20px;
+    height: 89%;
+    overflow-y: auto;
+}
+.tipsBox{
+    margin-right: 10px;
+}
+</style>

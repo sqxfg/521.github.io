@@ -46,6 +46,19 @@
 								</div>
 							</template>
 						</el-table-column>
+            <el-table-column prop="strStatus" label="组织状态" show-overflow-tooltip >
+              <template #default="scope">
+                <div v-if="scope.row.strStatus==0">
+                  启用
+                </div>
+                <div v-else-if="scope.row.strStatus==1">
+                  停用
+                </div>
+                <div v-else-if="scope.row.strStatus==2">
+                  已毕业
+                </div>
+              </template>
+            </el-table-column>
 						<el-table-column prop="warnProportion" label="预警比例" show-overflow-tooltip>
 							<template #default="scope">
 								{{scope.row.warnProportion}}%
@@ -122,77 +135,79 @@
 				).then(res => {})
 			},
 
-			lookReport(index, row) {
-				
-				if (index == 0) {
-					let orgId=this.$route.query.orgId==getStorage('orgId')?'':getStorage('orgId')
-					this.$router.push({
-						path: "teamReport",
-						query: {
-							taskId: this.tableData[0].taskId,
-							taskName: this.tableData[0].taskName,
-							reportType:'0',
-							orgId:orgId
-						}
-					})
-					// if(getStorage('reportsLimitation')=='0'){
-					// 	this.$router.push({
-					// 		path: "teamReport",
-					// 		query: {
-					// 			taskId: this.tableData[0].taskId,
-					// 			taskName: this.tableData[0].taskName,
-					// 			strId: this.tableData[0].strId
-					// 		}
-					// 	})
-					// }else if(getStorage('reportsLimitation')=='1'){
-					// 	let url=this.tableData[0].reportUrl 
-					// 	if(url){
-					// 		window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
-					// 	}else{
-					// 		this.
-					// 		this.$message({
-					// 		  message: "报告为次日生成，暂时无法查看",
-					// 		  type: "warning",
-					// 		});
-					// 	}
-					// }
-				} else {
-					this.$router.push({
-						path: "teamReport",
-						query: {
-							taskId: row.taskId,
-							taskName: row.taskName,
-							scaleId: row.scaleId,
-							strId: row.strId,
-							
-						}
-					})
-					// if(getStorage('reportsLimitation')=='0'){
-					// 	this.$router.push({
-					// 		path: "teamReport",
-					// 		query: {
-					// 			taskId: row.taskId,
-					// 			taskName: row.taskName,
-					// 			scaleId: row.scaleId,
-					// 			strId: row.strId
-					// 		}
-					// 	})
-					// }else if(getStorage('reportsLimitation')=='1'){
-					// 	let url=row.reportUrl
-					// 	if(url){
-					// 		window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
-					// 	}else{
-					// 		this.
-					// 		this.$message({
-					// 		  message: "报告为次日生成，暂时无法查看",
-					// 		  type: "warning",
-					// 		});
-					// 	}
-					// }
-					
-				}
+      lookReport(index, row) {
 
-			},
+        if (index == 0) {
+          let orgId=this.$route.query.orgId==getStorage('orgId')?'':getStorage('orgId')
+          this.$router.push({
+            path: "teamReport",
+            query: {
+              taskId: this.tableData[0].taskId,
+              taskName: this.tableData[0].taskName,
+              reportType:'0',
+              orgId:orgId
+            }
+          })
+          // if(getStorage('reportsLimitation')=='0'){
+          // 	this.$router.push({
+          // 		path: "teamReport",
+          // 		query: {
+          // 			taskId: this.tableData[0].taskId,
+          // 			taskName: this.tableData[0].taskName,
+          // 			strId: this.tableData[0].strId,
+          // 			reportType:'0',
+          // 			orgId:orgId,
+          // 		}
+          // 	})
+          // }else if(getStorage('reportsLimitation')=='1'){
+          // 	let url=this.tableData[0].reportUrl
+          // 	if(url){
+          // 		window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+          // 	}else{
+          // 		this.
+          // 		this.$message({
+          // 		  message: "报告为次日生成，暂时无法查看",
+          // 		  type: "warning",
+          // 		});
+          // 	}
+          // }
+        } else {
+          this.$router.push({
+            path: "teamReport",
+            query: {
+              taskId: row.taskId,
+              taskName: row.taskName,
+              scaleId: row.scaleId,
+              strId: row.strId,
+
+            }
+          })
+          // if(getStorage('reportsLimitation')=='0'){
+          // 	this.$router.push({
+          // 		path: "teamReport",
+          // 		query: {
+          // 			taskId: row.taskId,
+          // 			taskName: row.taskName,
+          // 			scaleId: row.scaleId,
+          // 			strId: row.strId
+          // 		}
+          // 	})
+          // }else if(getStorage('reportsLimitation')=='1'){
+          // 	let url=row.reportUrl
+          // 	if(url){
+          // 		window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+          // 	}else{
+          // 		this.
+          // 		this.$message({
+          // 		  message: "报告为次日生成，暂时无法查看",
+          // 		  type: "warning",
+          // 		});
+          // 	}
+          // }
+
+        }
+
+      },
 			// 表格序号
 			indexMethod(index) {
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;

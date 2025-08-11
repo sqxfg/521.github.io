@@ -175,7 +175,6 @@ import {
 } from "@/utils/auth";
 import { batchBinding, batchBindingError } from "@/api/system/smartWatch";
 import {
-  getImportErrorData,
   deleteImportErrorData,
   getImportProcess,
 } from "@/api/system/structure";

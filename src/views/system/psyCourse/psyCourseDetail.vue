@@ -1,6 +1,6 @@
 <template>
 	<div class="backView">
-		<backTop backTitle="查看心理教案"></backTop>
+		<backTop backTitle="查看心理课程"></backTop>
 		<div class="app-container backfroundNone">
 			<el-descriptions class="el-descriptions-style" border :column="3">
 

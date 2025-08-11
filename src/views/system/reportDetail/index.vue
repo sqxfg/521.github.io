@@ -247,7 +247,7 @@
 	} from "@/utils/auth"
 	import {
 		taskTesterList,
-
+		getreportState,
 	} from "@/api/system/orgTesttask";
 	import {
 		getData,
@@ -313,8 +313,9 @@
 				this.showReportIcon = val
 			},
 			exportView(e) {
-				this.showDialog = true
-
+				if(e != '0' ){
+					this.showDialog = true
+				}
 				if (e == '1') {
 					let data = {}
 					if (!this.disabledBtn) {
@@ -388,6 +389,7 @@
 						showEnd: this.showOptionIcon
 					}
 				} else {
+					// 导出前判断
 					let data = {}
 					let reportNum = 0
 					this.tableCheckedVal.forEach(item => {
@@ -409,7 +411,6 @@
 							strId: this.queryParams.strId
 						}
 					}
-
 					this.importData = {
 						title: "导出报告",
 						// content: `你已选中${this.tableCheckedVal.length}个人，共计${reportNum}份报告。您是否要导出这些人员数据报告?`,
@@ -424,43 +425,64 @@
 					if (this.tableCheckedVal.length == 0) {
 						this.importData.content = "您是否要导出所有人员数据报告?"
 					}
+					if(getStorage('reportsLimitation')=='0'){
+						this.showDialog = true
+					} else if(getStorage('reportsLimitation')=='1'){
+						this.importData.url = "testtask/taskReport/exportAllResource"
+						let data = {
+							orgId:this.$route.query.orgId,
+							taskId:this.$route.query.taskId,
+						}
+						getreportState(data).then(res => {
+							console.log(res,res);
+							if(res.reportStatus == '1'){
+								this.showDialog = true
+							} else if(res.reportStatus == '0'){
+								this.$alert('当前没有可导出的数据', '提示', {
+									confirmButtonText: '确定',
+									callback: action => {}
+								});
+							} 
+						})
+					}
+					
 				}
 			},
 			lookReport(row, index) {
-				let scaleId = row.orgTaskReportList[index].scaleId
-				this.$router.push({
-					path: "individualReport",
-					query: {
-						taskId: row.taskId,
-						visitorId: row.visId,
-						scaleId: scaleId,
-						templateId: row.orgTesttask.templateId,
-					}
-				})
-				// if(getStorage('reportsLimitation')=='0'){
-
-				// 	let scaleId = row.orgTaskReportList[index].scaleId
-				// 	this.$router.push({
-				// 		path: "individualReport",
-				// 		query: {
-				// 			taskId: row.taskId,
-				// 			visitorId: row.visId,
-				// 			scaleId: scaleId,
-				// 			templateId: row.orgTesttask.templateId,
-				// 		}
-				// 	})
-
-				// }else if(getStorage('reportsLimitation')=='1'){
-				// 	let url=row.orgTaskReportList[index].reportUrl
-				// 	if(url){
-				// 		window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
-				// 	}else{
-				// 		this.$message({
-				// 		  message: "报告为次日生成，暂时无法查看",
-				// 		  type: "warning",
-				// 		});
+				// let scaleId = row.orgTaskReportList[index].scaleId
+				// this.$router.push({
+				// 	path: "individualReport",
+				// 	query: {
+				// 		taskId: row.taskId,
+				// 		visitorId: row.visId,
+				// 		scaleId: scaleId,
+				// 		templateId: row.orgTesttask.templateId,
 				// 	}
-				// }
+				// })
+				if(getStorage('reportsLimitation')=='0'){
+
+					let scaleId = row.orgTaskReportList[index].scaleId
+					this.$router.push({
+						path: "individualReport",
+						query: {
+							taskId: row.taskId,
+							visitorId: row.visId,
+							scaleId: scaleId,
+							templateId: row.orgTesttask.templateId,
+						}
+					})
+
+				}else if(getStorage('reportsLimitation')=='1'){
+					let url=row.orgTaskReportList[index].reportUrl
+					if(url){
+						window.open(  `https://view.officeapps.live.com/op/view.aspx?src=${url}` )
+					}else{
+						this.$message({
+						  message: "报告为次日生成，暂时无法查看",
+						  type: "warning",
+						});
+					}
+				}
 
 
 

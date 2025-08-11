@@ -17,6 +17,14 @@
         </div>
       </div>
       <div v-if="active == 2" class="stepView">
+        <div v-if="customFileList.length > 0" class="custom-file-list">
+      <ul>
+        <li v-for="(file, index) in customFileList" :key="index">
+          {{ file.name }} ({{ file.size }} bytes)
+          <el-button style="float: right;"  type="text"  size="mini" @click="removeFile(index)">删除</el-button>
+        </li>
+      </ul>
+    </div>
         <div class="textView" v-if="showProgress">
           <div>{{ fileName }}</div>
           <el-progress :percentage="progress"></el-progress>
@@ -26,7 +34,7 @@
       <div
         v-if="active == 3"
         class="stepView"
-        style="padding-top: 50px; overflow-y: auto"
+        style="padding-top: 50px;"
       >
         <div class="active3Style" v-if="tableData.length > 0">
           <div>
@@ -72,6 +80,23 @@
             label="上级组织"
             show-overflow-tooltip
           />
+          <el-table-column
+            prop="gradeInfo"
+            label="年级信息"
+            show-overflow-tooltip
+          />
+
+          <el-table-column
+            prop="strLeader"
+            label="组织负责人"
+            show-overflow-tooltip
+          />
+          <el-table-column
+            prop="strLeaderRole"
+            label="组织负责人的角色"
+            show-overflow-tooltip
+          />
+
         </el-table>
         <div v-if="tableData.length == 0" class="nodataStyle">
           <img
@@ -102,8 +127,32 @@
         <el-button v-if="showProgress" type="primary" @click="backTop('1')"
           >后台导入</el-button
         >
-
         <el-upload
+        v-if="!showProgress"
+        ref="uploadRef"
+        :show-file-list="false"
+        class="upload-demo"
+        :headers="uploadData.headers"
+        :action="uploadData.url"
+        :disabled="uploadData.isUploading"
+        :auto-upload="false"
+        :on-change="handleFileChange"
+      >
+     
+        <el-button slot="trigger"  type="primary">选取文件</el-button>
+      </el-upload>
+      <el-button
+        v-if="!showProgress"
+        style="margin-left: 5%;"
+      
+        type="success"
+        :disabled="!customFileList || uploadData.isUploading"
+        @click="submitUpload"
+      >
+        上传文档
+      </el-button>
+
+        <!-- <el-upload
           v-if="!showProgress"
           ref="uploadRef"
           :show-file-list="false"
@@ -116,7 +165,7 @@
           :limit="1"
         >
           <el-button type="primary">上传导入数据</el-button>
-        </el-upload>
+        </el-upload> -->
       </div>
       <div class="btnBox" v-if="active == 3">
         <!-- <el-button type="primary" @click="backTop">导入完成</el-button> -->
@@ -150,12 +199,14 @@ import {
   getImportErrorData,
   deleteImportErrorData,
   getImportProcess,
+  importData
 } from "@/api/system/structure";
 import { getData } from "@/api/dictionaryTable";
 import { get } from "@vueuse/core";
 export default {
   data() {
     return {
+      customFileList: [], // 自定义文件列表
       active: 1,
       progress: 0,
       fileName: "",
@@ -189,6 +240,31 @@ export default {
     };
   },
   mounted() {
+  
+    if(localStorage.getItem('taskId')){
+      if(localStorage.getItem('processComplete')=='true'){
+        this.uploadData.taskId = localStorage.getItem('taskId');
+        this.setProgress()
+      this.timer = setInterval(() => { 
+        if (this.progress>=100) {
+          this.active=3
+          localStorage.removeItem('taskId')
+         this.showProgress = false;
+        this.handleFileSuccess();
+          clearInterval(this.timer);
+  
+        }else{
+          this.setProgress()
+        }
+     
+        }, 1000);
+      }else
+      this.active=2 
+      this.showProgress=true
+   
+        console.log(this.active, "active2");
+    }
+    this.getErrorData();
     this.processNum = new Date().getTime();
     this.uploadData.url =
       import.meta.env.VITE_APP_BASE_API +
@@ -196,7 +272,7 @@ export default {
       getStorage("orgId") +
       "/" +
       this.processNum;
-    this.getErrorData();
+
     this.specification = getStorage("specification");
     //性别
     getData("sys_user_sex").then((res) => {
@@ -231,32 +307,105 @@ export default {
     }
   },
   methods: {
+    async submitUpload() {
+      console.log(this.selectedFile)
+      if (!this.selectedFile||this.selectedFile.length == 0) {
+        this.$message.error('请先选择文件');
+        return;
+      }
+
+      try {
+        
+        // 创建 FormData 对象
+        const formData = new FormData();
+        formData.append('file', this.selectedFile);
+        // 向后端索要任务ID
+    importData(getStorage("orgId"),formData).then(res=>{
+      this.uploadData.taskId = res.msg;
+      localStorage.setItem('taskId', res.msg); // 存储任务ID到sessionStorage
+      localStorage.setItem('taskIds', res.msg); // 存储任务ID到sessionStorage
+      this.uploadData.isUploading = true;
+      this.showProgress = true;
+        this.progress = 0;
+      this.timer = setInterval(() => { 
+        if (this.progress>=100) {
+          this.getErrorData();
+     
+         this.showProgress = false;
+         this.active=3
+        this.handleFileSuccess();
+          clearInterval(this.timer);
+          
+        }else{
+          this.setProgress()
+        }
+     
+        }, 1000);
+
+
+
+
+        }); // 替换为实际的请求任务ID的接口地址
+
+
+     
+
+      } catch (error) {
+        this.$message.error('上传失败: ' + error.message);
+      } finally {
+        this.uploadData.isUploading = false;
+      }
+    },
+    setProgress() {
+      getImportProcess(this.uploadData.taskId).then(res=>{
+          if(res.data&&res.code==200){
+            this.correct=1
+           this.progress = res.data.percent.slice(0, -1);
+           this.msg = res.data.msg;
+   
+          }else{
+            this.correct=2
+            this.msg = res.data.msg;
+            this.showProgress = false;
+            clearInterval(this.timer);
+          this.uploadData.isUploading = false;
+          this.$message.error('上传失败: ' + msg);
+          return;
+          }
+        })
+    },
+    handleFileChange(file, fileList) {
+    this.selectedFile = file.raw;
+    console.log(file)
+      this.updateCustomFileList(file);
+    },
+    handleFileSuccess(response) {
+      this.$message.success('上传成功');
+      console.log('Upload success:', response);
+      this.customFileList = []; // 清空文件列表
+    },
+    handleFileError(error, file) {
+      this.$message.error('上传失败: ' + error.message);
+    },
+    removeFile(index) {
+      this.customFileList=[];
+      this.selectedFile = []; // 清空选中的文件
+    },
+    updateCustomFileList(file) {
+      const found = this.customFileList.some(f => f.name === file.name);
+      console.log(found)
+      if (!found) {
+        this.customFileList=[{
+          name: file.name,
+          size: file.size
+        }];
+      }
+    },
     indexMethod(index) {
       return (1 - 1) * 1 + index + 1;
     },
-    /**文件上传中处理 */
-    handleFileUploadProgress(event, file, fileList) {
-      this.fileName = file.name;
-      this.showProgress = true;
-      this.timer = setInterval(() => {
-        getImportProcess(this.processNum).then((res) => {
-          this.progress = res.data.percent.slice(0, -1);
-          console.log(this.progress, "progress");
-          if (this.progress == "100") {
-            console.log("结束");
-            clearInterval(this.timer);
-            setTimeout(() => {
-              this.showProgress = false;
-            }, 1500);
-            this.uploadData.isUploading = true;
-            this.$message({
-              message: `组织数据导入完成`,
-              type: "success",
-            });
-          }
-        });
-      }, 500);
-    },
+
+
     // 导出错误数据
     userDetail() {
       let d = new Date();
@@ -281,40 +430,47 @@ export default {
       });
     },
     /** 文件上传成功处理 */
-    handleFileSuccess(response, file, fileList) {
-      console.log(response, "response");
-      if (response.code == 200) {
-        this.correct = "1";
-      } else {
-        this.correct = "2";
-        clearInterval(this.timer);
-      }
+    // handleFileSuccess(response, file, fileList) {
+    //   console.log(response, "response");
+    //   if (response.code == 200) {
+    //     this.correct = "1";
+    //   } else {
+    //     this.correct = "2";
+    //     clearInterval(this.timer);
+    //   }
 
-      let data = response.data;
-      this.msg = response.msg;
-      setStorage("visMsg", this.msg);
-      if (data) {
-        data.forEach((item) => {
-          if (item.createBy) {
-            this.tableData.push(item);
-          }
-        });
-        setTimeout((res) => {
-          this.active = 3;
-          //   setStorage("visImportData", JSON.stringify(this.tableData));
+    //   let data = response.data;
+    //   this.msg = response.msg;
+    //   setStorage("visMsg", this.msg);
+    //   if (data) {
+    //     data.forEach((item) => {
+    //       if (item.createBy) {
+    //         this.tableData.push(item);
+    //       }
+    //     });
+    //     setTimeout((res) => {
+    //       this.active = 3;
+    //       //   setStorage("visImportData", JSON.stringify(this.tableData));
 
-          // 保存接口返回的错误数据+active
-        }, 5000);
-      } else {
-        setTimeout((res) => {
-          this.active = 3;
-          //   setStorage("visActive", 3);
-          this.getErrorData();
-        }, 5000);
-      }
-    },
+    //       // 保存接口返回的错误数据+active
+    //     }, 5000);
+    //   } else {
+    //     setTimeout((res) => {
+    //       this.active = 3;
+    //       //   setStorage("visActive", 3);
+    //       this.getErrorData();
+    //     }, 5000);
+    //   }
+    // },
     getErrorData() {
-      getImportErrorData().then((res) => {
+      //组织0
+   
+      if (this.$route.path=='/orgAuthority/ImportOrg') {
+        localStorage.removeItem('taskId');
+        localStorage.removeItem('taskIds');
+      }
+
+      getImportErrorData('0').then((res) => {
         res.data.forEach((item) => {
           let arry = [];
 
@@ -346,7 +502,8 @@ export default {
       removeStorage("visImportData");
       removeStorage("visMsg");
       removeStorage("visActive");
-      deleteImportErrorData().then((res) => {
+      localStorage.removeItem('taskId');
+      deleteImportErrorData('0').then((res) => {
         if (type == "1") {
           this.$router.go(-1);
         } else {
@@ -437,5 +594,8 @@ export default {
     flex-direction: column;
     justify-content: space-between;
   }
+}
+.el-scrollbar__wrap{
+    overflow: auto
 }
 </style>

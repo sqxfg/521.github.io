@@ -102,8 +102,9 @@
 
 						<div class="ai-response">
 							<div class="ai-avatar">
-								<img class="avatar-img" src="@/assets/images/aiHeader.png" mode="aspectFill" />
-								<div class="nickname">抱抱兔</div>
+								<img class="avatar-img"  v-if="data.userInfos.client=='心悦灵' " src="@/assets/images/aiHeader.png" mode="aspectFill" />
+                <img class="avatar-img" v-else src="@/assets/images/aiHeader1.png" mode="aspectFill" />
+								<div class="nickname">{{ data.userInfos.client=='心悦灵'?'小白灵':'抱抱兔'}}</div>
 							</div>
 							<div class="response-content">
 
