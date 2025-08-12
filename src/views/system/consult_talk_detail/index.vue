@@ -1,17 +1,30 @@
 <template>
   <div class="backView">
-    <backTop backTitle="心理工作详情"></backTop>
-    <div class="topShow">
-      <div class="topShowContent">
-        <div>人员账号：{{ topShowDetail.nickName }}</div>
-        <div>姓名：{{ topShowDetail.visName }}</div>
-        <div>性别：{{ sexName }}</div>
-        <div>出生日期：{{ topShowDetail.birthday }}</div>
-        <div>所属组织：{{ topShowDetail.strName }}</div>
-        <div>危险等级：{{ topShowDetail.gradeLevelName }}</div>
-      </div>
-    </div>
+    <backTop backTitle="咨询记录详情"></backTop>
     <div class="app-container backfroundNone">
+      <div class="topShow">
+        <UniversalTitle :Title="'基本信息'"></UniversalTitle>
+        <el-descriptions class="el-descriptions-style" border column="2">
+          <el-descriptions-item label="人员账号：">
+            {{ topShowDetail.nickName }}
+          </el-descriptions-item>
+          <el-descriptions-item label="姓名：">
+            {{ topShowDetail.visName }}
+          </el-descriptions-item>
+          <el-descriptions-item label="性别：">
+            {{ sexName }}
+          </el-descriptions-item>
+          <el-descriptions-item label="出生日期：">
+            {{ topShowDetail.birthday }}
+          </el-descriptions-item>
+          <el-descriptions-item label="所属组织：">
+            {{ topShowDetail.strName }}
+          </el-descriptions-item>
+          <el-descriptions-item label="危险等级：">
+            {{ topShowDetail.gradeLevelName }}
+          </el-descriptions-item>
+        </el-descriptions>
+      </div>
       <div v-if="detailType == 0" class="mT25">
         <UniversalTitle :Title="'咨询记录'"></UniversalTitle> 
         <div class="_timeline">
@@ -41,24 +54,31 @@
                   </div>
                   <div prop="handleStatus" style="width: 10%;">
                       <div class="typeBtnBox">
-                          <div v-if="item.handleStatus == 0" :class="['typeBtn', 'normal']">正常  
+                          <div v-if="item.handleStatus == 0" :class="['typeBtn', 'SelbaccGreen']">正常  
                           </div>
-                          <div v-if="item.handleStatus == 1" :class="['typeBtn', 'baccGreen']">关注  
+                          <div v-if="item.handleStatus == 1" :class="['typeBtn', 'Selnormal']">关注  
                           </div>
-                          <div v-if="item.handleStatus == 2" :class="['typeBtn', 'baccyellow']">风险
+                          <div v-if="item.handleStatus == 2" :class="['typeBtn', 'Selbaccyellow']">风险
                           </div>
-                          <div v-if="item.handleStatus == 3" :class="['typeBtn', 'baccOrgin']">高危
+                          <div v-if="item.handleStatus == 3" :class="['typeBtn', 'SelbaccOrgin']">高危
                           </div>
-                          <div v-if="item.handleStatus == 4" :class="['typeBtn', 'baccRed']">管控
+                          <div v-if="item.handleStatus == 4" :class="['typeBtn', 'SelbaccRed']">管控
                           </div>
                       </div>
                   </div>
-                  <div style="width: 10%;" v-if="!this.isMoreThanTwoDays(item.createTime)">
+                  <div style="width: 10%;" >
                     <el-button
                     type="primary"
                     link
-                    @click="editClick(item)"
+                    @click="editClick(item, 1)"
+                    v-if="!this.isMoreThanTwoDays(item.createTime)"
                     >编辑</el-button>
+                    <el-button
+                    type="primary"
+                    link
+                    @click="editClick(item,2)"
+                    v-if="this.isMoreThanTwoDays(item.createTime)"
+                    >查看</el-button>
                   </div>
                 <!-- </el-form> -->
               </div>
@@ -67,14 +87,6 @@
                 附件 :
                   <div>
                     <el-button
-                    size="small"
-                    type="primary"
-                    v-for="(Item, index) of item.enclosureName"
-                    :key="index"
-                    link
-                    @click="downLoadRecord(item, index)"
-                    >{{ Item }}</el-button>
-                  <el-button
                     size="small"
                     type="primary"
                     v-for="(Item, index) of item.enclosureName"
@@ -228,7 +240,7 @@
               {{ mentalityWarn }}
             </el-form-item>
             <el-form-item label="隐私设置 :">
-              {{ detailRow.privacyStatus == "1" ? "否" : "是" }}
+              {{ detailRow.privacyStatus == "1" ? "隐私" : "公开" }}
             </el-form-item>
           </el-form>
         </div>
@@ -273,10 +285,10 @@
       direction="rtl"
       :modal="true"
       @closed="beforeClose"
-      size="25%"
+      size="28%"
       @open="open"
       class="el-drawer-pr"
-      title="添加人员记录"
+      :title="title"
     >
       <div class="el-drawer-line"></div>
       <el-form
@@ -288,15 +300,15 @@
       >
         <el-form-item prop="handleStatus" label="危机等级 : ">
             <div class="typeBtnBox">
-                <div @click="clickBtn('0')" :class="['typeBtn', 'normal',degreeType == 0 && 'selectDegreeBtn' ]">正常  
+                <div :class="['typeBtn1', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
                 </div>
-                <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                <div :class="['typeBtn1', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
                 </div>
-                <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                <div :class="['typeBtn1', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
                 </div>
-                <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                <div :class="['typeBtn1', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
                 </div>
-                <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                <div :class="['typeBtn1', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
                 </div>
             </div>
             <div style="color: #999;">非正常的等级将自动上报至危机库进行预审入库</div>
@@ -310,6 +322,7 @@
             @clear="open"
             clearable
             class="el-drawer-input-width"
+            :disabled="isDisabled"
           >
             <el-option
               :label="item.visitorName"
@@ -326,6 +339,7 @@
             multiple
             class="el-drawer-input-width"
             @change="selectchange"
+            :disabled="isDisabled"
           >
             <el-option
               :label="item.name"
@@ -340,6 +354,7 @@
             placeholder="请选择数据来源"
             v-model="formVal.handleSource"
             class="el-drawer-input-width"
+            :disabled="isDisabled"
           >
             <el-option
               :label="item.label"
@@ -356,6 +371,7 @@
             class="el-drawer-input-width"
             maxlength="20000"
             type="textarea"
+            :disabled="isDisabled"
           />
         </el-form-item>
         <el-form-item label="添加附件 : ">
@@ -370,6 +386,7 @@
             :on-exceed="on_exceed"
             :on-remove="handleRemove"
             :file-list="fileList"
+            :disabled="isDisabled"
           >
             <el-button size="default">点击上传</el-button>
             <template #tip>
@@ -381,7 +398,7 @@
         </el-form-item>
       </el-form>
       <div slot="footer" class="el-drawer-btns">
-        <el-button @click="cancel('formVal')">取 消</el-button>
+        <el-button @click="cancelBtn('formVal')">取 消</el-button>
         <el-button type="primary" @click="submitForm('formVal')">确 定</el-button>
       </div>
     </el-drawer>
@@ -516,10 +533,18 @@ export default {
             regName: "咨询记录",
           },
         ],
+        handleStatus: [
+          {
+            required: true,
+          },
+        ],
       },
       visitorList: "",
       topShowDetail:{},
-      sexName:''
+      sexName:'',
+      visId:'',
+      isDisabled:false,
+      title: ''
     };
   },
 
@@ -533,7 +558,6 @@ export default {
     handleRemove(file, fileList) {
       this.fileList = fileList;
     },
-
     handleUploadSuccess(res, file) {
       if (res.code === 200) {
         let data = {
@@ -549,7 +573,6 @@ export default {
     on_exceed() {
       this.$message.error("附件最多可上传3个!");
     },
-
     //文件上传前
     handleUploadImgBefore(file) {
       const is10M = file.size / 1024 / 1024 < 10;
@@ -560,7 +583,6 @@ export default {
     },
     getList(searchVal) {
       let Data = {
-  
         userId: getStorage("userId"),
         orgId: getStorage("orgId"),
         roleId: getStorage("roleId"),
@@ -574,6 +596,8 @@ export default {
       getConsultRecordDetail({id:this.$route.query.id}).then(res => {
         console.log(res);
         this.topShowDetail = res.data
+        this.visId = this.topShowDetail.visId
+        this.getList();
         this.sexList.forEach(item => {
           if(item.dictValue == this.topShowDetail.sex){
             this.sexName = item.dictLabel
@@ -598,6 +622,7 @@ export default {
       this.$refs.formVal.resetFields();
     },
     submitForm(formName) {
+      this.formVal.handleStatus = this.degreeType
       this.$refs[formName].validate((valid) => {
         if (valid) {
           if (this.type == 1) {
@@ -615,7 +640,6 @@ export default {
           }
           this.formVal.enclosure = enclosure.join(",");
           this.formVal.enclosureName = enclosureName.join(",");
-          this.formVal.handleStatus = this.degreeType
           console.log(this.formVal);
           editConsultRecord(this.formVal).then((res) => {
             if (res.code == "200") {
@@ -625,11 +649,9 @@ export default {
               });
               this.isShow=false
               this.$refs.formVal.resetFields();
-
               getStructureTree(getStorage("orgId")).then((res) => {
                 this.treeList = res.data;
               });
-
               let data = {
                 labelType: "2",
                 orgId: getStorage("orgId"),
@@ -638,20 +660,21 @@ export default {
                 this.labelList = res.rows;
                 this.getList();
               });
-
               getData("sys_user_sex").then((res) => {
                 this.sexList = res.data;
-                
               });
             }
           });
         }
       });
     },
-
     cancel(formName) {
       this.$refs[formName].resetFields();
       this.$parent.rightDrawer = false;
+    },
+    cancelBtn(formName) {
+      this.$refs[formName].resetFields();
+      this.isShow = false;
     },
     clickBtn(type){
       this.degreeType = type
@@ -663,11 +686,11 @@ export default {
       const daysDiff = timeDiff / (1000 * 60 * 60 * 24);
       return daysDiff > 2;
     },
-    editClick(item){
+    editClick(item,type){
       this.formVal = item
+      this.degreeType = item.handleStatus
       this.formVal.HandleType = item.handleType
-      console.log(item);
-      
+      this.fileList = []
       if(item.enclosureName && item.enclosureName.length>0){
         for (let i = 0; i < item.enclosureName.length; i++) {
           this.fileList.push({name:item.enclosureName[i]})
@@ -675,6 +698,13 @@ export default {
         for (let j = 0; j < item.enclosure.length; j++) {
           this.fileList[j].url = item.enclosure[j]
         }
+      }
+      if(type == 1){
+        this.isDisabled = false
+        this.title = '编辑人员记录'
+      } else {
+        this.isDisabled = true
+        this.title = '人员记录详情'
       }
       this.isShow=true
     },
@@ -731,7 +761,7 @@ export default {
     // 咨询
     getList() {
       if (this.detailType == 0) {
-        this.queryParams.visId = this.$route.query.visId;
+        this.queryParams.visId = this.visId;
         getRecordDetailsList(this.queryParams).then((res) => {
           this.RecordList = res.rows;
 
@@ -818,7 +848,6 @@ export default {
     };
     getLabelListAll(data).then((res) => {
       this.labelList = res.rows;
-      this.getList();
     });
 
     getData("sys_user_sex").then((res) => {
@@ -833,7 +862,7 @@ export default {
   align-items: flex-start;
 }
 .topShow{
-  padding: 30px;
+  padding-top: 10px;
 }
 .topShowContent{
   padding: 10px 20px;
@@ -849,8 +878,16 @@ export default {
     font-size: 14px;
     color: #606266;
 }
+.typeBtn1{
+    padding: 0 20px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 12px;
+    margin: 0 5px;
+    cursor: pointer;
+}
 .typeBtn{
-    padding: 0 10px;
+    padding: 6px 20px;
     border-radius: 5px;
     color: #fff;
     font-size: 12px;
@@ -858,28 +895,55 @@ export default {
     cursor: pointer;
 }
 .baccGreen{
-    background-color: rgb(25, 179, 11);
-    border: 2px solid rgb(25, 179, 11);
+    background-color: #B9FFD8;
+    border: 1px solid #13CE66;
+	  color: #13CE66;
+}
+.SelbaccGreen{
+    background-color: #13CE66;
+    border: 1px solid #13CE66;
+	  color: #fff;
 }
 .baccyellow{
-    background-color: rgb(212, 202, 9);
-    border: 2px solid rgb(212, 202, 9);
+    background-color: #FFEFC8;
+    border: 1px solid #FFC230;
+	  color: #FFC230;
+}
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
 }
 .baccOrgin{
-    background-color: rgb(234, 143, 7);
-    border: 2px solid rgb(234, 143, 7);
+    background-color: #FFCD9E;
+    border: 1px solid #EE913A;
+	  color: #EE913A;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
 }
 .baccRed{
-    background-color: rgb(156, 9, 9);
-    border: 2px solid rgb(156, 9, 9);
+    background-color: #FFBDBE;
+    border: 1px solid #FB4D4F;
+	  color: #FB4D4F;
+}
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
 }
 .normal{
-    background-color: rgb(14, 195, 223);
-    border: 2px solid rgb(14, 195, 223)
+    background-color: #CCE4FF;
+    border: 1px solid #3794FE;
+    color:#3794FE
+
 }
-.selectDegreeBtn{
-    border-color: rgb(45, 80, 183);
-    /* color: rgb(45, 80, 183); */
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
 }
 .tipsBox{
     margin-right: 10px;

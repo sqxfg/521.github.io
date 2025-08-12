@@ -10,6 +10,13 @@
 				<el-cascader :options="treeList" :props="{ checkStrictly: true,  value:'strId',label:'strName'}"
 					clearable placeholder="请选择所属组织" v-model="queryParams.commissioner"></el-cascader>
 			</el-form-item>
+			<el-form-item prop="status">
+        <el-select placeholder="请选择状态" v-model="queryParams.status" style="width: 120px">
+          <el-option label="启用" value="0" />
+          <el-option label="停用" value="1" />
+          <el-option label="已毕业" value="2" />
+        </el-select>
+      </el-form-item>
 			<el-form-item prop="perfectType">
 				<el-select placeholder="请选择是否完善" v-model="queryParams.perfectType">
 					<el-option label="未完善" value="0"  />
@@ -36,6 +43,12 @@
 				<el-button class="_btn" type="warning" plain @click="sendArchives('','1')">自主完善个人信息</el-button>
 				<el-button class="_btn" type="warning" plain v-hasPermi="['system:personArchives:batchPerfection']"
 					@click="improveArchives">批量导入个人信息</el-button>
+
+					<el-button class="_btn" type="warning" plain 
+					@click="importVisitorFile">导出列表</el-button>
+
+
+					
 			</el-col>
 
 		</el-row>
@@ -68,6 +81,13 @@
 						</div>
 					</template>
 				</el-table-column>
+				<el-table-column prop="status" label="账号状态" width="100px" show-overflow-tooltip>
+          <template #default="scope">
+            <div v-if="scope.row.status == 0">启用</div>
+            <div v-if="scope.row.status == 1">停用</div>
+            <div v-if="scope.row.status == 2">已毕业</div>
+          </template>
+        </el-table-column>
 				<el-table-column prop="perfectType" label="档案完善状态" width="120" show-overflow-tooltip>
 					<template #default="scope">
 						<div v-if="scope.row.perfectType==0">未完善</div>
@@ -195,11 +215,12 @@
 					pageSize: 10,
 					interveneStatus: "",
 					strId: "",
-					commissioner:""
+					commissioner:[]
 				}, //列表接口数据
 				warnLevel: ["正常", " 轻度", " 中度", " 重度"],
 				tableData: [],
 				total: 0, //列表条数
+				tableCheckedIds:[],
 				tableCheckedVal: [],
 				treeList: [],
 				strTreeList: "",
@@ -242,6 +263,33 @@
 		methods: {
 			openPersonList() {
 				this.showPerson = !this.showPerson
+			},
+			importVisitorFile() {
+
+			
+		let data={
+			searchValue:this.queryParams.searchValue,
+commissioner:this.queryParams.commissioner.join(","),
+status:this.queryParams.status,
+perfectType:this.queryParams.perfectType,
+interveneStatus:this.queryParams.interveneStatus,
+orgId:getStorage("orgId"),
+			// 选中的人员ID
+userId:this.tableCheckedIds.length?[...new Set(this.tableCheckedIds)].join(','):1
+		}
+
+		let d = new Date()
+				let str = ""
+				str += d.getFullYear() + '-'; //获取当前年份
+				str += d.getMonth() + 1 + '-'; //获取当前月份(0--11)
+				str += d.getDate() + " ";
+				this.download("system/orgVisitor/importVisitorFile", 
+					data
+				, `人员档案列表${str}.xlsx`).then(res => {
+					this.$refs.TABLE.clearSelection();
+					this.tableCheckedVal = []
+					this.tableCheckedIds = []
+				})
 			},
 			closed() {
 				// this.tableCheckedVal = []
@@ -338,6 +386,7 @@
 				this.$router.push({
 					path: "archivesDetail",
 					query: {
+						name: item.visitorName,
 						visId: item.visitorId,
 						temId: item.temId
 					}
@@ -353,11 +402,13 @@
 			},
 			selectVal(rows, row) {
 				let selected = rows.length && rows.indexOf(row) !== -1
-
+		
+	
 				if (selected == true) {
+			
 					// 如果没有row的ID就添加
 					if (this.tableCheckedVal.indexOf(row.visitorId + "&" + row.visitorName) < 0) {
-
+						this.tableCheckedIds.push(row.visitorId)
 						this.tableCheckedVal.push(row.visitorId + "&" + row.visitorName)
 					}
 				} else {
@@ -373,10 +424,13 @@
 			getSelectAllVal(val) {
 				if (val.length == 0) {
 					this.tableCheckedVal = []
+					this.tableCheckedIds=[]
 				} else {
 					this.tableCheckedVal = []
+					this.tableCheckedIds=[]
 					val.forEach(item => {
 						this.tableCheckedVal.push(item.visitorId + "&" + item.visitorName)
+						this.tableCheckedIds.push(item.visitorId)
 					})
 				}
 			},

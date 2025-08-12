@@ -105,7 +105,7 @@
         </template>
       </el-table-column>
       <el-table-column label="激活时间" align="center" prop="activationTime" />
-      <el-table-column label="操作" align="center" width="150">
+      <el-table-column label="操作" align="center" width="200">
         <template #default="scope">
           <el-button type="text" size="small" @click="handleUpdate(scope.row)"
             >查看</el-button

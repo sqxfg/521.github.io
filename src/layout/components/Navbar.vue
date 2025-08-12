@@ -363,6 +363,14 @@ function logout() {
         removeMenuRoute("menuRoute");
         removeMenuStatus("MenuStatus");
         removeStorage("menuId");
+        removeStorage("taskId");
+        removeStorage("taskIds");
+        removeStorage("persontaskIds");
+        removeStorage("adtaskIds");
+        removeStorage('unittaskIds');
+        removeStorage("persontaskId");
+        removeStorage("adtaskId");
+        removeStorage('unittaskId');
         location.href = "/index";
       });
     })
@@ -408,7 +416,21 @@ const setBigScreen = () => {
         message: "新创建账号请次日查看大屏数据分析",
         type: "warning",
       });
-    } else {
+    } else   if (getStorage("perfectInfoFlag") == "0") {
+      ElMessageBox.confirm(
+          "当前单位有未完善的系统基础设置，请先在单位信息中进行完善!",
+          "系统提示",
+          {
+            confirmButtonText: "前往完善",
+            cancelButtonText: "取消",
+          }
+        )
+          .then(() => {
+            proxy.$router.push({
+              path: "/orginfo/orginfo",
+            });
+          })
+    }else{
       const url = proxy.$router.resolve({
         path: "/BigScreen",
       });

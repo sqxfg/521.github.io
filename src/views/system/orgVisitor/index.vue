@@ -22,6 +22,15 @@
           <el-option :label="item.dictLabel" :value="item.dictValue" v-for="(item, index) of sexList" :key="index" />
         </el-select>
       </el-form-item>
+      <el-form-item prop="visType" >
+        <el-select placeholder="请选择人员类型" v-model="queryParams.visType" style="width: 120px">
+          <el-option :label="item.typeName" :value="item.typeValue" v-for="(item, index) of typeNameList" :key="index" />
+        </el-select>
+      </el-form-item>
+
+
+      
+      
       <el-form-item prop="dateRange">
         <el-date-picker v-model="queryParams.dateRange" type="daterange" format="YYYY/MM/DD" value-format="YYYY-MM-DD"
           range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" align="right">
@@ -153,7 +162,7 @@ import { getImportProcess} from "@/api/system/structure";
 import importDialog from "@/components/importDialog";
 import addUser from "./components/add";
 import moveUser from "./components/moveUser";
-import Dialog from "./components/Dialog";
+import Dialog from "./components/Dialog";;
 import { getToken, getTenantName, getStorage } from "@/utils/auth";
 import { getOrgVisitor, getPersonneTypeList } from "@/api/system/orgVisitor";
 import { getStructure, getStructureTree } from "@/api/system/structure";
@@ -171,6 +180,7 @@ export default {
         pageSize: 10,
         sex: "",
         status: "",
+        visType:'', // 人员类型
         commissioner: "",
         strId: "",
         userId: "",
@@ -259,7 +269,7 @@ export default {
             })
             .catch();
         } else {
-          localStorage.removeItem('taskIds');
+          localStorage.removeItem('persontaskIds');
           this.specification = getStorage("specification");
           this.$router.push({
             path: "importView",
@@ -610,7 +620,7 @@ export default {
   mounted() {
     this.getList();
     this.getTree();
-    const taskIds = localStorage.getItem('taskIds');
+    const taskIds = localStorage.getItem('persontaskIds');
     if (taskIds) {
       this.taskIds = taskIds;
       this.timer = setInterval(this.getProgress, 3000);

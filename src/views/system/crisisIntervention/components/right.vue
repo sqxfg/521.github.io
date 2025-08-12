@@ -1,42 +1,38 @@
 <template>
     <div class="contentBox">
-        <div class="tabBox">
-            <div class="tabBoxLeft">
-                <div class="lineBox"></div>
-                <div class="titleBox">危机信息</div>
-            </div>
-        </div>
+        <UniversalTitle :Title="'危机信息'"></UniversalTitle>
+        <el-divider border-style="dashed" />
         <div class="infoBox">
             <div class="infoItem">危险等级：<span>{{detailData.gradeLevelName}}</span></div>
-            <div class="infoItem">入库来源：<span>{{detailData.source}}</span></div>
+            <div class="infoItem">入库来源：<span>{{detailData.sourceName}}</span></div>
             <div class="infoItem">标签：<span>{{detailData.labelName}}</span></div>
             <div class="infoItem">入库时间：<span>{{detailData.createTime}}</span></div>
             <div class="infoItem">负责人：<span>{{detailData.responsibleName ? detailData.responsibleName :'--'}}</span></div>
             <div class="infoItem">操作账号：<span>{{detailData.createBy}}</span></div>
         </div>
-        <div class="tabBox">
-            <div class="tabBoxLeft">
-                <div class="lineBox"></div>
-                <div class="titleBox">人员信息</div>
-            </div>
-        </div>
+        <UniversalTitle :Title="'人员信息'"></UniversalTitle>
+        <el-divider border-style="dashed" />
         <div class="infoBox">
             <div class="infoItem">人员姓名：<span>{{detailData.name}}  </span></div>
             <div class="infoItem">人员账号：<span>{{detailData.nickName}}</span></div>
-            <div class="infoItem">民族：<span>{{detailData.nation}}</span></div>
+            <div class="infoItem">民族：<span>{{detailData.nationName ? detailData.nationName : '--'}}</span></div>
             <div class="infoItem">人员类型：<span>{{detailData.visTypeLabel}}</span></div>
             <div class="infoItem">性别：<span>{{detailData.sex == 0 ? '女' : '男'}}</span></div>
-            <div class="infoItem">出生日期：<span>{{detailData.birthday}}</span></div>
+            <div class="infoItem">出生日期：<span>{{detailData.birthday ? detailData.birthday : '--'}}</span></div>
             <div class="infoItem">所属组织：<span>{{ detailData.strName }}</span></div>
         </div>
         <div class="tabBox iconBox">
-            <div class="tabBoxLeft">
-                <div class="lineBox"></div>
-                <div class="titleBox">家庭信息信息</div>
-            </div>
+            <UniversalTitle :Title="'家庭信息'"></UniversalTitle>
             <div class="iconItem" >
                 <div v-if="isEdit1" @click="startEdit(1)">
-                    <el-icon><EditPen /></el-icon>
+                    <el-icon
+                        class="iconM_R"
+                        style="margin-right: 5px"
+                        size="20"
+                        color="#3794FE"
+                    >
+                        <edit />
+                    </el-icon>
                 </div>
                 <div v-else>
                     <el-button type="info" @click.stop='cancelEdit(1)' link>
@@ -48,12 +44,13 @@
                 </div>
             </div>
         </div>
+        <div style="border-bottom: 1px dashed #dcdfe6;height: 1px;margin:10px"></div>
         <div class="infoBox">
             <div class="infoItem">家长姓名：
                 <span v-if="isEdit1">{{detailData.parentName ? detailData.parentName : '--'}}  </span>
                 <el-input v-else v-model="form1.parentName" placeholder="请输入" class="el-drawer-input-width"/>
             </div>
-            <div class="infoItem">与学生关系：
+            <div class="infoItem">与危机人关系：
                 <span v-if="isEdit1">{{detailData.parentType ? detailData.parentType : '--'}} </span>
                 <el-input v-else v-model="form1.parentType" placeholder="请输入" class="el-drawer-input-width"/>
             </div>
@@ -85,7 +82,7 @@
                 </el-select>
             </div>
             <div class="infoItem">家庭结构类型：
-                <span v-if="isEdit1">{{detailData.familyType}} </span>
+                <span v-if="isEdit1">{{detailData.familyType == '' ? '--' : detailData.familyType == 0 ? '原生家庭' : detailData.familyType == 1 ? '单亲' :detailData.familyType == 2 ? '重组':'留守'}} </span>
                 <el-select  v-else
                     placeholder="请选择..."
                     v-model="form1.familyType"
@@ -102,11 +99,11 @@
                 </el-select>
             </div>
             <div class="infoItem">兄弟姐妹数量：
-                <span v-if="isEdit1">{{detailData.familNum}} </span>
-                <el-input v-else v-model="form1.familNum" placeholder="请输入..." class="el-drawer-input-width" type="number" />
+                <span v-if="isEdit1">{{detailData.familyNum}} </span>
+                <el-input v-else v-model="form1.familyNum" placeholder="请输入..." class="el-drawer-input-width" type="number" />
             </div>
             <div class="infoItem">亲子关系评分：
-                <span v-if="isEdit1">{{detailData.relationshipRating}} </span>
+                <span v-if="isEdit1">{{detailData.relationshipRating == '' ? '--' :detailData.relationshipRating == 0 ? '亲密' : detailData.relationshipRating == 1 ? '一般' :detailData.relationshipRating == 2 ? '紧张':'敌对'}} </span>
                 <el-select
                     v-else
                     placeholder="请选择..."
@@ -134,13 +131,17 @@
             </div>
         </div>
         <div class="tabBox iconBox">
-            <div class="tabBoxLeft">
-                <div class="lineBox"></div>
-                <div class="titleBox">其他信息</div>
-            </div>
+            <UniversalTitle :Title="'其他信息'"></UniversalTitle>
             <div class="iconItem" >
                 <div v-if="isEdit2" @click="startEdit(2)">
-                    <el-icon><EditPen /></el-icon>
+                    <el-icon
+                        class="iconM_R"
+                        style="margin-right: 5px"
+                        size="20"
+                        color="#3794FE"
+                    >
+                        <edit />
+                    </el-icon>
                 </div>
                 <div v-else>
                     <el-button type="info" @click.stop='cancelEdit(2)' link>
@@ -152,13 +153,14 @@
                 </div>
             </div>
         </div>
+        <div style="border-bottom: 1px dashed #dcdfe6;height: 1px;margin:10px"></div>
         <div class="infoBox">
-            <div class="infoItem">备注
+            <div class="infoItem">备注：
                 <span v-if="isEdit2">{{ detailData.remark ? detailData.remark : '--' }}</span>
-                <el-input v-else v-model="form1.subsequentProcess" placeholder="请输入..." class="el-drawer-input-width"/>
+                <el-input v-else v-model="form2.remark" placeholder="请输入..." class="el-drawer-input-width"/>
             </div>
             <div class="infoItem">
-                附件 :
+                附件：
                 <div
                     v-if="detailData.attachment && isEdit2"
                     style="
@@ -171,14 +173,13 @@
                     size="small"
                     type="primary"
                     style="margin: 0"
-                    v-for="(item, index) of detailRow.attachmentName.split('#')"
+                    v-for="(item, index) of detailData.attachmentName.split(',')"
                     :key="index"
                     link
                     @click="downLoad(index)"
-                    >{{ item }}</el-button
-                    >
+                    >{{ item }}</el-button>
                 </div>
-                <span v-else>暂无</span>
+                <span v-if="!detailData.attachment && isEdit2">暂无</span>
                 <el-upload
                     v-if="!isEdit2"
                     :action="uploadUrl"
@@ -220,13 +221,15 @@ export default {
                 contactAddress:'',
                 differentPlacesFlag:'',
                 familyType:'',
-                familNum:'',
+                familyNum:'',
                 relationshipRating:'',
                 emergencyContactOne:'',
                 emergencyContactTwo:'',
             },
             form2:{
-                subsequentProcess:''
+                attachment:'',
+                attachmentName:'',
+                remark:''
             },
             uploadUrl: import.meta.env.VITE_APP_BASE_API + "/file/upload",
             fileList:[],
@@ -234,6 +237,7 @@ export default {
                 Authorization: "Bearer " + getToken(),
                 Tenantname: getTenantName(),
             },
+            phoneRegex : /^1[3-9]\d{9}$/
         }
     },
     methods:{
@@ -271,7 +275,7 @@ export default {
             })
         },
         downLoad(index) {
-            window.open(this.detailRow.attachment.split("#")[index], "_self");
+            window.open(this.detailData.attachment.split(",")[index], "_self");
         },
         startEdit(type) {
             if (type === 1){
@@ -280,24 +284,22 @@ export default {
                 this.form1.parentType = this.detailData.parentType
                 this.form1.contactPhone = this.detailData.contactPhone
                 this.form1.contactAddress = this.detailData.contactAddress
-                this.form1.differentPlacesFlag = Number(this.detailData.differentPlacesFlag)
-                this.form1.familyType = Number(this.detailData.familyType)
-                this.form1.familNum = this.detailData.familNum
-                this.form1.relationshipRating = Number(this.detailData.relationshipRating)
+                this.form1.differentPlacesFlag = this.detailData.differentPlacesFlag ? Number(this.detailData.differentPlacesFlag): ''
+                this.form1.familyType = this.detailData.familyType ? Number(this.detailData.familyType) : ''
+                this.form1.familyNum = this.detailData.familyNum
+                this.form1.relationshipRating = this.detailData.relationshipRating ? Number(this.detailData.relationshipRating) : ''
                 this.form1.emergencyContactOne = this.detailData.emergencyContactOne
                 this.form1.emergencyContactTwo = this.detailData.emergencyContactTwo
-
                 this.form1.id = this.detailData.id
-
             } else {
                 this.isEdit2 = false;
+                this.form2.remark = this.detailData.remark
+                this.form2.id = this.detailData.id
                 if(this.detailData.attachment){
-                    detailRow.attachmentName.split('#').forEach((item,index) => {
-                        this.fileList.push({name:item,url:detailRow.attachmentName.split('#')[index]})
+                    this.detailData.attachmentName.split(',').forEach((item,index) => {
+                        this.fileList.push({name:item,url:detailData.attachmentName.split(',')[index]})
                     })
                 }
-                this.form2.subsequentProcess = this.detailData.remark
-                this.form2.id = this.detailData.id
 
             } 
         },
@@ -311,7 +313,7 @@ export default {
                     contactAddress:'',
                     differentPlacesFlag:'',
                     familyType:'',
-                    familNum:'',
+                    familyNum:'',
                     relationshipRating:'',
                     emergencyContactOne:'',
                     emergencyContactTwo:'',
@@ -321,15 +323,35 @@ export default {
             } else {
                 this.isEdit2 = true;
                 this.form2 = {
-                    subsequentProcess:''
+                    remark:''
                 }
             } 
         },
         
         saveEdit(type) {
             if(type == 1){
+                if(this.form1.contactPhone != ''){
+                    if (!this.phoneRegex.test(this.form1.contactPhone)) {
+                        this.$message.error('请输入正确的联系方式格式')
+                        return
+                    }
+                }
+                if(this.form1.emergencyContactOne != ''){
+                    if (!this.phoneRegex.test(this.form1.emergencyContactOne)) {
+                        this.$message.error('请输入正确的紧急联系人电话1格式')
+                        return
+                    }
+                }
+                if(this.form1.emergencyContactTwo != ''){
+                    if (!this.phoneRegex.test(this.form1.emergencyContactTwo)) {
+                        this.$message.error('请输入正确的紧急联系人电话2格式')
+                        return
+                    }
+                }
                 editCrisisPerson(this.form1).then(res => {
-                    this.$message.succes('操作成功')
+                    this.$message.success('操作成功')
+                    this.getData()
+                    this.cancelEdit(type);
                 })
             } else {
                 if(this.fileList.length > 0){
@@ -337,17 +359,17 @@ export default {
                     let attachmentName = [];
                     this.fileList.forEach(item => {
                         attachment.push(item.url)
-                        attachmentName.push(item.fileName)
+                        attachmentName.push(item.name)
                     })
                     this.form2.attachment = attachment.join(',')
                     this.form2.attachmentName = attachmentName.join(',')
-                    editCrisisPerson(this.form2).then(res => {
-                        this.$message.success('操作成功')
-                    })
                 }
+                editCrisisPerson(this.form2).then(res => {
+                    this.$message.success('操作成功')
+                    this.getData()
+                    this.cancelEdit(type);
+                })
             }
-            this.getData()
-            this.cancelEdit(type);
         }
     },
     mounted(){
@@ -367,15 +389,13 @@ export default {
 }
 .infoBox{
     width: 100%;
-    display: flex;
     padding: 0 30px ;
-    color: #999;
-    font-size: 14px;
-    flex-wrap: wrap;
+    color: #666;
+    font-size: 15px;
 }
 .tabBox{
     padding: 10px;
-    background-color: rgb(234, 233, 233);
+    /* background-color: rgb(234, 233, 233); */
 }
 .lineBox{
     width: 4px;
@@ -387,6 +407,7 @@ export default {
 .tabBoxLeft{
     display: flex;
     align-items: center;
+    border-bottom: 1px dashed #dcdfe6;
 }
 .titleBox{
     color: #999;

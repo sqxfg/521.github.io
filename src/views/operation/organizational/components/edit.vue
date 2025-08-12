@@ -291,21 +291,38 @@
 				</el-form-item> 
 				<div class="textStyle">学校产权报告需展示两份，后台存储一份，学生实时一份；其他单位产权这进行实时展示个体时的报告</div>-->
         <el-form-item
-          prop="ContracrDate"
-          label="合同期限 : "
+          prop="actionTime"
+          label="合同开始期限 : "
           label-width="200px"
         >
           <div>
             <el-date-picker
-              v-model="formVal.ContracrDate"
-              type="daterange"
+              v-model="formVal.actionTime"
+              type="date"
               range-separator="~"
               class="_inputWidth"
               format="YYYY/MM/DD"
               value-format="YYYY-MM-DD"
               start-placeholder="开始时间"
+              placeholder="请选择合同开始期限"
+            />
+          </div>
+        </el-form-item>
+        <el-form-item
+          prop="endTime"
+          label="合同结束期限 : "
+          label-width="200px"
+        >
+          <div>
+            <el-date-picker
+              v-model="formVal.endTime"
+              type="date"
+              range-separator="~"
+              class="_inputWidth"
+              format="YYYY/MM/DD"
+              value-format="YYYY-MM-DD"
               end-placeholder="结束时间"
-              placeholder="请选择合同期限(起止日期)"
+              placeholder="请选择合同结束期限"
             />
           </div>
         </el-form-item>
@@ -485,7 +502,15 @@ export default {
             regName: "功能角色",
           },
         ],
-        ContracrDate: [
+        actionTime: [
+          {
+            required: true,
+            validator: validateContracrDate,
+            trigger: "change",
+            regName: "合同期限",
+          },
+        ],
+        endTime: [
           {
             required: true,
             validator: validateContracrDate,
@@ -586,11 +611,8 @@ export default {
               let roleIds = [];
               roleIds.push(this.formVal.roleIds);
               this.formVal.user.roleIds = roleIds;
-              if (this.formVal.ContracrDate.length > 1) {
-                this.formVal.contractPeriod =
-                  this.formVal.ContracrDate[0] +
-                  "~" +
-                  this.formVal.ContracrDate[1];
+              if (this.formVal.actionTime && this.formVal.endTime) {
+                this.formVal.contractPeriod = this.formVal.actionTime + "~" + this.formVal.endTime;
               }
               editCustomer(this.formVal).then((res) => {
                 if (res.code == "200") {
@@ -637,7 +659,8 @@ export default {
       } else {
         this.showInput = false;
       }
-      this.formVal.ContracrDate = this.formVal.contractPeriod.split("~");
+      this.formVal.actionTime = this.formVal.contractPeriod.split("~")[0];
+      this.formVal.endTime = this.formVal.contractPeriod.split("~")[1];
       if (
         this.formVal.specification == "0" ||
         this.formVal.specification == "1" ||

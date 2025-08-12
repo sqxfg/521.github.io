@@ -25,6 +25,12 @@
                               &nbsp; &nbsp;  &nbsp;  ②原单位账号已毕业状态;<br/>
                             &nbsp;   &nbsp;  &nbsp;  ③原单位账号与新添加账号、姓名、性别均一致。<br/>
                         </div>
+                        <div>
+                          5、若导入文件包含账号信息，系统会根据导入文件内的账号，自动更新系统内相同账号的人员信息。
+                        </div>
+
+
+
           </div>
         </div>
         <div v-if="active == 2" class="stepView">
@@ -251,14 +257,13 @@
     mounted() {
   
 
-      if(localStorage.getItem('taskId')){
+      if(localStorage.getItem('persontaskId')){
       if(localStorage.getItem('processComplete')=='true'){
-        this.uploadData.taskId = localStorage.getItem('taskId');
+        this.uploadData.persontaskId = localStorage.getItem('persontaskId');
         this.setProgress()
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
           this.active=3
-          localStorage.removeItem('taskId')
          this.showProgress = false;
         this.handleFileSuccess();
           clearInterval(this.timer);
@@ -333,9 +338,9 @@
           formData.append('file', this.selectedFile);
           // 向后端索要任务ID
           importDatas(getStorage("orgId"),formData).then(res=>{
-        this.uploadData.taskId = res.msg;
-        localStorage.setItem('taskId', res.msg); // 存储任务ID到sessionStorage
-        localStorage.setItem('taskIds', res.msg); // 存储任务ID到sessionStorage
+        this.uploadData.persontaskId = res.msg;
+        localStorage.setItem('persontaskId', res.msg); // 存储任务ID到sessionStorage
+        localStorage.setItem('persontaskIds', res.msg); // 存储任务ID到sessionStorage
         this.uploadData.isUploading = true;
         this.showProgress = true;
           this.progress = 0;
@@ -369,7 +374,7 @@
         }
       },
       setProgress() {
-        getImportProcess(this.uploadData.taskId).then(res=>{
+        getImportProcess(this.uploadData.persontaskId).then(res=>{
             if(res.data&&res.code==200){
               this.correct=1
              this.progress = res.data.percent.slice(0, -1);
@@ -378,7 +383,7 @@
             }else{
               this.correct=2
               this.msg = res.data.msg; 
-              localStorage.removeItem('taskId')
+              localStorage.removeItem('persontaskId')
               this.showProgress = false;
               clearInterval(this.timer);
             this.uploadData.isUploading = false;
@@ -477,8 +482,8 @@
         //子管理员1
  
         if (this.$route.path=='/importView') {
-          localStorage.removeItem('taskId');
-        localStorage.removeItem('taskIds');
+          localStorage.removeItem('persontaskId');
+        localStorage.removeItem('persontaskIds');
       }
         selectVisitorErrorDataList('1').then((res) => {
           res.data.forEach((item) => {
@@ -531,7 +536,7 @@
         removeStorage("visImportData");
         removeStorage("visMsg");
         removeStorage("visActive");
-        localStorage.removeItem('taskId')
+        localStorage.removeItem('persontaskId')
         deleteVisitorErrorData('1').then((res) => {
           if (type == "1") {
             this.$router.go(-1);

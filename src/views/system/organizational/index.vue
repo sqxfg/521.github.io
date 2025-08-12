@@ -64,28 +64,6 @@
         </el-select>
       </el-form-item>
 
-      <!--      <el-form-item prop="address">-->
-      <!--        <el-cascader-->
-      <!--          placeholder="请选择单位地址"-->
-      <!--          v-model="queryParams.address"-->
-      <!--          :options="options"-->
-      <!--          @change="handleChange"-->
-      <!--        >-->
-      <!--        </el-cascader>-->
-      <!--      </el-form-item>-->
-      <!--      <el-form-item prop="dateRange">-->
-      <!--        <el-date-picker-->
-      <!--          v-model="queryParams.dateRange"-->
-      <!--          type="daterange"-->
-      <!--          format="YYYY/MM/DD"-->
-      <!--          value-format="YYYY-MM-DD"-->
-      <!--          range-separator="至"-->
-      <!--          start-placeholder="开始日期"-->
-      <!--          end-placeholder="结束日期"-->
-      <!--          align="right"-->
-      <!--        >-->
-      <!--        </el-date-picker>-->
-      <!--      </el-form-item>-->
       <el-form-item prop="status">
         <el-select placeholder="请选择启/停用状态" v-model="queryParams.status">
           <el-option label="启用" value="0" />
@@ -115,7 +93,17 @@
       <el-col :span="1.5">
         <el-button type="warning" plain @click="exportList">导出列表</el-button>
       </el-col>
-
+      <el-col :span="1.5"        v-hasPermi="['system:organizational:importUnit']">
+        <el-button type="primary" plain @click="importUnit"
+          >导入附属单位<span v-if="showRedDot" class="red-dot"></span></el-button
+        >
+      </el-col>
+<!--  -->
+      <el-col :span="1.5"      v-hasPermi="['system:organizational:extension']"  >
+        <el-button type="primary" plain   @click="extension"
+          >批量延期</el-button
+        >
+      </el-col>
       <right-toolbar
         v-model:showSearch="showSearch"
         @queryTable="getList"
@@ -128,10 +116,16 @@
         style="width: 100%; margin-bottom: 20px"
         row-key="orgId"
         border
+        @selection-change="handleSelectionChange"
         default-expand-all
         :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
         stripe
       >
+      <el-table-column
+      type="selection"
+      :selectable="isRowSelectable"
+      width="55">
+    </el-table-column>
         <el-table-column
           prop="orgName"
           label="单位名称"
@@ -260,6 +254,38 @@
     <!-- 点击导出 -->
     <Dialog :dialogData="dialogData" :dialogVisible="dialogVisible"></Dialog>
     <showMoveOrg :showMove="showMove"></showMoveOrg>
+
+
+
+    <el-dialog
+  title="提示"
+  v-model="extensionDialogVisible"
+  width="30%"
+  :before-close="cancels">
+  <el-date-picker
+        v-model="extensionTime"
+        :disabled-date="disabledDate"
+        type="date"
+        placeholder="请选择截止日期"
+        size="large"
+        format="YYYY/MM/DD"
+        value-format="YYYY-MM-DD"
+      />
+  <div slot="footer" class="dialog-footer">
+    <el-button @click="cancels">取 消</el-button>
+    <el-button type="primary" @click="submit">确 定</el-button>
+  </div>
+</el-dialog>
+
+
+
+
+
+
+
+
+
+
   </div>
 </template>
 
@@ -273,13 +299,20 @@ import Dialog from "./components/Dialog";
 import { getTenantName, getStorage } from "@/utils/auth";
 import { getData } from "@/api/dictionaryTable";
 import {
+  batchExtension,
   getOrganizational,
   getOrganizationalParent,
   getRootOrgDetail,
 } from "@/api/system/orgAnizational";
+import { getImportProcess} from "@/api/system/structure";
 export default {
   data() {
     return {
+      extensionTime:'',
+      extensionDialogVisible:false,
+      orgIds:[],
+      showRedDot: false, // 是否显示红点
+      taskIds: "", // 导入任务ID
       childrenNum: 0,
       showMove: false,
       adminUserFlag: false,
@@ -307,6 +340,7 @@ export default {
       dialogVisible: false,
       drawer: false, //筛选是否弹出
       tableData: [],
+      endTime:'',
       rightDrawer: false,
       isShowCondition: "",
       conditionNum: "",
@@ -336,6 +370,88 @@ export default {
     showMoveOrg,
   },
   methods: {
+    cancels(){
+      this.extensionDialogVisible = false;
+      this.extensionTime = '';
+      this.orgIds = [];
+      this.getList();
+
+    },
+submit() {
+      if (this.orgIds.length == 0) {
+        this.$message.error("请至少选择一个单位");
+        return;
+      }
+      if (!this.extensionTime) {
+        this.$message.error("请选择截止日期");
+        return;
+      }
+      const data = {
+        orgIds: this.orgIds,
+        extensionDate: this.extensionTime,
+      };
+      batchExtension(data).then(res=>{
+        if (res.code === 200) {
+          this.$message.success("批量延期成功");
+  this.cancels(); // 关闭对话框
+
+        } else {
+          this.$message.error(res.message || "批量延期失败");
+        }
+      }).catch(error => {
+        console.error('Error during batch extension:', error);
+        this.$message.error("批量延期失败，请稍后再试");
+      })
+    },
+    isRowSelectable(row) {
+      if(row.orgId === getStorage("orgId")) {
+        return false; // 禁止选择当前登录单位
+      }else if(!row.orgId){
+        return false; // 禁止选择没有orgId的行
+      }else{
+        return true; // 允许选择其他行
+      }
+    },
+    handleSelectionChange (selection) {
+      this.orgIds = selection.map((item) => item.orgId);
+  console.log(this.orgIds)
+},
+
+//禁用当前日期之前的日期
+disabledDate(time) {
+  const start =Date.now() - 8.64e7;
+      const end = new Date(this.endTime);
+      return time.getTime() <= start || time.getTime() >= end.getTime();
+  //Date.now()是javascript中的内置函数，它返回自1970年1月1日00:00:00 UTC以来经过的毫秒数。
+},
+    extension(){
+      this.extensionDialogVisible = true;
+    },
+    getProgress() {
+      getImportProcess(this.taskIds).then(res=>{
+        if (res.code === 200) {
+          const progress = res.data.percent;
+          console.log(`Task progress: ${progress}%`);
+          if (   parseInt(progress.replace('%', ''), 10)>= 100) {
+            localStorage.setItem('processComplete', 'true'); // 标记任务完成
+            this.showRedDot = true; 
+            clearInterval(this.timer);
+            this.timer = null;
+            console.log('Task completed');
+          }
+        } else {
+          this.showRedDot = true; 
+          clearInterval(this.timer);
+          this.timer = null;
+          console.error('Failed to get task progress:', res.message);
+        }
+      }).catch(error => {
+        this.showRedDot = true; 
+        clearInterval(this.timer);
+        this.timer = null;
+        console.error('Error fetching task progress:', error);
+      });
+    },
     cancel() {
       this.$router.go(-1);
     },
@@ -411,7 +527,13 @@ export default {
         this.row = row;
       }
     },
+    importUnit(){
+      localStorage.removeItem('unittaskIds');
+      this.$router.push({
+        path: "/orgAuthority/importUnit",
 
+      });
+    },
     goDetail(row) {
       this.checkDetail = true;
       this.detailRow = row;
@@ -507,6 +629,7 @@ export default {
         this.addDateRange(this.queryParams, this.queryParams.dateRange)
       ).then((res) => {
         this.tableData = res.data;
+        this.endTime=this.tableData[0]?this.tableData[0].contractPeriod.split('~')[1] : '';
         setTimeout(() => {
           this.loading = false;
         }, 800);
@@ -554,6 +677,11 @@ export default {
       this.adminUserFlag = true;
     }
 
+    const taskIds = localStorage.getItem('unittaskIds');
+    if (taskIds) {
+      this.taskIds = taskIds;
+      this.timer = setInterval(this.getProgress, 3000);
+    }
     this.getList();
 
     this.tenantName = getTenantName();
@@ -624,5 +752,22 @@ export default {
 
 :deep(.el-form-item__content) {
   margin-left: 0px !important;
+}
+
+.progress-button {
+  position: relative;
+}
+.red-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  background-color: #ff0000;
+  border-radius: 50%;
+}
+.dialog-footer{
+  text-align: right;
+  padding: 3vh 20px 0;
 }
 </style>

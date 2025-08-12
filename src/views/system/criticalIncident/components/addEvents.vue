@@ -28,6 +28,7 @@
                     </el-form-item>
                     <el-form-item prop="vitalSignsStatus" label="当前生命体征 : ">
                         <el-select
+                        @change="liveSelect"
                         placeholder="请选择"
                         v-model="queryParams.vitalSignsStatus"
                         filterable
@@ -44,13 +45,13 @@
                     </el-form-item>
                     <el-form-item v-if="queryParams.vitalSignsStatus != 2" prop="grade" label="危机等级 : ">
                         <div class="typeBtnBox">
-                            <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                            <div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
                             </div>
-                            <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                            <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
                             </div>
-                            <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                            <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
                             </div>
-                            <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                            <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
                             </div>
                         </div>
                     </el-form-item>
@@ -71,7 +72,7 @@
                                 type="input"
                                 />
                             </el-form-item>
-                             <el-form-item label-width="150px" prop="parentType" label="与学生关系: ">
+                             <el-form-item label-width="150px" prop="parentType" label="与危机人关系: ">
                                 <el-input
                                 v-model="queryParams.parentType"
                                 class="el-drawer-input-width"
@@ -132,6 +133,7 @@
                                 v-model="queryParams.familNum"
                                  class="el-drawer-input-width"
                                 placeholder="请输入..."
+                                min="0"
                                 type="number"
                                 />
                             </el-form-item> 
@@ -181,7 +183,7 @@
                                 clearable 
                                 value-format="YYYY-MM-DD"
                                 class="el-drawer-input-width" 
-                                type="datetime"
+                                type="date"
                                 placeholder="开始日期"></el-date-picker>
                             </el-form-item>
                             <el-form-item label-width="150px" prop="conversationDate" label="处理时间">      
@@ -190,7 +192,7 @@
                                 clearable 
                                 value-format="YYYY-MM-DD" 
                                 class="el-drawer-input-width"
-                                type="datetime"
+                                type="date"
                                 placeholder="请选择"></el-date-picker>
                             </el-form-item>
                             <el-form-item label-width="150px" prop="RelevantUser" label="相关人员: ">
@@ -204,7 +206,7 @@
                                     >
                                     <el-option
                                         :label="item.visitorName"
-                                        :value="item"
+                                        :value="item.visitorId"
                                         v-for="(item, index) of visitorList"
                                         :key="index"
                                     />
@@ -275,6 +277,7 @@
 import { getOrgVisitor } from "@/api/system/orgVisitor";
 import { getTenantName, getToken, getStorage } from "@/utils/auth";
 import { addCrisisevents } from "@/api/system/psychologicalWork";
+import { phonePass } from "@/utils/validate"
 export default {
     data(){
         return{
@@ -368,12 +371,35 @@ export default {
 					trigger: 'blur',
 					message: "请输入处理结果"
 				}],
+                grade: [{
+					required: true,
+					trigger: 'blur',
+					message: "请选择危机等级"
+				}],
+                contactPhone: [{
+					validator:phonePass,
+					trigger: 'blur',
+				}],
+                emergencyContactOne: [{
+                    validator:phonePass,
+					trigger: 'blur',
+				}],
+                emergencyContactTwo: [{
+					validator:phonePass,
+					trigger: 'blur',
+				}],
+
             }
         }
     },
     methods:{
+        liveSelect(e){
+            if(e == 2){
+                this.queryParams.grade = ''
+                this.degreeType = 1
+            }
+        },
         changeName(e){
-            console.log(e);
 			this.visitorList.forEach(item => {
 				if (item.visitorId == e) {
 					this.queryParams.strId = item.strId
@@ -382,7 +408,6 @@ export default {
                     this.queryParams.sex = item.sex
 				}
 			})
-
         },
         getList() {
             let Data = {
@@ -400,6 +425,9 @@ export default {
 			this.$router.go(-1)
 		},
         submitForm() {
+            if(this.queryParams.vitalSignsStatus != 2){
+                this.queryParams.grade = this.degreeType
+            }
 			this.$refs['queryForm'].validate((val) => {
 				if (val) {
 					let enclosure = []
@@ -413,9 +441,11 @@ export default {
                     if(this.queryParams.RelevantUser.length > 0){
                         let arr1=[]
                         let arr2=[]
-                        this.queryParams.RelevantUser.forEach(e => {
-                            arr1.push(e.visitorId)
-                            arr2.push(e.visitorName)
+                        this.visitorList.forEach(e => {
+                            if(this.queryParams.RelevantUser.some(item => item==e.visitorId )){
+                                arr1.push(e.visitorId)
+                                arr2.push(e.visitorName)
+                            }
                         })
                         this.queryParams.relevantUser= arr1.join(",")
                         this.queryParams.relevantUserName= arr2.join(",")
@@ -423,9 +453,7 @@ export default {
 					this.queryParams.enclosure = enclosure.join(",")
 					this.queryParams.enclosureName = enclosureName.join(",")
 					this.queryParams.orgId = getStorage("orgId")
-                    if(this.queryParams.vitalSignsStatus != 2){
-                        this.queryParams.grade = this.degreeType
-                    }
+                    console.log(this.queryParams);
 					addCrisisevents(this.queryParams).then(res => {
 						if (res.code == "200") {
 							this.$message({
@@ -519,32 +547,52 @@ export default {
     color: #606266;
 }
 .typeBtn{
-    padding: 0 12px;
+    padding: 0 21px;
     border-radius: 5px;
     color: #fff;
-    font-size: 12px;
-    margin: 0 10px;
-    cursor: pointer;
-}
-.baccGreen{
-    background-color: rgb(25, 179, 11);
-    border: 2px solid rgb(25, 179, 11);
-
+    font-size: 14px;
+    margin: 0 6px;
+	  cursor: pointer;
 }
 .baccyellow{
-    background-color: rgb(212, 202, 9);
-    border: 2px solid rgb(212, 202, 9);
+    background-color: #FFEFC8;
+    border: 1px solid #FFC230;
+	  color: #FFC230;
+}
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
 }
 .baccOrgin{
-    background-color: rgb(234, 143, 7);
-    border: 2px solid rgb(234, 143, 7);
+    background-color: #FFCD9E;
+    border: 1px solid #EE913A;
+	  color: #EE913A;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
 }
 .baccRed{
-    background-color: rgb(156, 9, 9);
-    border: 2px solid rgb(156, 9, 9);
+    background-color: #FFBDBE;
+    border: 1px solid #FB4D4F;
+	  color: #FB4D4F;
 }
-.selectDegreeBtn{
-    border-color: rgb(45, 80, 183);
-    /* color: rgb(45, 80, 183); */
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
+}
+.normal{
+    background-color: #CCE4FF;
+    border: 1px solid #3794FE;
+    color:#3794FE
+
+}
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
 }
 </style>

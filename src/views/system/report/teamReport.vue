@@ -14,6 +14,12 @@
 								{{item.value}}
 							</div>
 						</el-form-item>
+						<el-form-item prop="userName" label="组织名称 :"
+							class="form_item_content">
+							<div class="item_content">
+								{{strName}}
+							</div>
+						</el-form-item>
 					</el-form>
 				</div>
 				<div class="intriduce border">
@@ -352,6 +358,7 @@
 				recommendList: [],
 				RecommendList: [],
 				strId: "",
+        strName: "",
 			}
 		},
 
@@ -774,6 +781,7 @@
 
 		mounted() {
 			this.getReport()
+			this.strName = this.$route.query.strName
 		},
 
 

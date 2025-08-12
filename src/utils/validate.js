@@ -101,10 +101,24 @@ export function isMobilePhone(rule,value,callback){
 	const reg=/^[1][3,4,5,6,7,8,9][0-9]{9}$/
 	if(value==''){
 		 callback(new Error("请输入手机号"));
-	}
-	else if(!reg.test(value)){
+	} else if(!reg.test(value)){
 		callback(new Error("请输入正确的手机号"));
-	}else{
-	callback();
+	} else{
+	  callback();
 	}
+}
+
+export function phonePass (rule, value, callback) {
+      if (!value) {
+         callback();
+      }
+
+      const mobileReg = /^(1[3-9]\d{9}|0\d{2,3}-?[1-9]\d{6,7})$/;
+      
+      if (mobileReg.test(value)) {
+        // 手机号校验通过
+        callback();
+      } else {
+        callback(new Error('联系方式格式错误'));
+      }
 }

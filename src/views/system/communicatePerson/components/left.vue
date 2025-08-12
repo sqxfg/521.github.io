@@ -43,7 +43,10 @@
           v-model="queryParams.mentalityStatus"
         >
           <el-option label="正常" value="0" />
-          <el-option label="异常" value="1" />
+          <el-option label="关注" value="1" />
+          <el-option label="风险" value="2" />
+          <el-option label="高危" value="3" />
+          <el-option label="管控" value="4" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -106,12 +109,12 @@
           show-overflow-tooltip
         />
         <el-table-column
-          prop="mentalityStatus"
+          prop="mentalityStatusStr"
           label="人员心理状态"
           show-overflow-tooltip
         >
           <!-- （0正常1异常） -->
-          <template #default="scope">
+          <!-- <template #default="scope">
             <div v-if="scope.row.mentalityStatus == 0">正常</div>
             <div
               v-else-if="
@@ -134,7 +137,7 @@
             >
               异常(重度)
             </div>
-          </template>
+          </template> -->
         </el-table-column>
         <el-table-column
           prop="communicateText"

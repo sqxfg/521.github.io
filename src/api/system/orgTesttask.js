@@ -50,6 +50,14 @@ export function getTemInfo(query) {
 		params: query
 	})
 }
+//获取模板详情
+export function getTemInfoXq(query) {
+	return request({
+		url:'testtask/detail/list',
+		method: 'get',
+		params: query
+	})
+}
 // 添加T报告(团测)
 export function getWebInspectDatat_T(data) {
 	return request({
@@ -231,16 +239,6 @@ export function getreportState(data) {
 		params: data
 	})
 }
-
-//获取人员视图当前报告状态
-export function getPersonReportState(data) {
-	return request({
-		url: '/testtask/taskWarning/getWarningReportStatus',
-		method: 'get',
-		params: data
-	})
-}
-
 //获取负责人
 export function getContactName(data) {
 	return request({
@@ -290,5 +288,14 @@ export function changeStatus(data) {
 		url: '/testtask/testtask',
 		method: 'put',
 		data: data
+	})
+}
+
+//获取人员视图当前报告状态
+export function getPersonReportState(data) {
+	return request({
+		url: '/testtask/taskWarning/getWarningReportStatus',
+		method: 'get',
+		params: data
 	})
 }

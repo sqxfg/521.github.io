@@ -21,9 +21,12 @@
         content="点击后切换至预警人员列表视图；再次点击可切换至当前视图"
         placement="left-start"
       >
-        <el-icon><QuestionFilled /></el-icon>
+        <img style="margin-right: 5px;" src="@/assets/icons/Frame.png" alt="">
       </el-tooltip>
-      <el-icon @click="clickViews" :size="35"><Refresh /></el-icon>
+      <el-button plain @click="clickViews" type="primary">
+        切换<el-icon style="transform: rotate(90deg);margin-left: 5px;"><Sort /></el-icon>
+      </el-button>
+      
     </div>
   </div>
 </template>
@@ -75,7 +78,9 @@ export default {
 <style scoped>
   .iconBox{
     position: absolute;
-    right: 100px;
-    top:90px;
+    right: 15px;
+    top:86px;
+    display: flex;
+    align-items: center;
   }
 </style>

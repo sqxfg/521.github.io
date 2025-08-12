@@ -20,15 +20,15 @@
     >
       <el-form-item prop="handleStatus" label="危机等级 : ">
           <div class="typeBtnBox">
-              <div @click="clickBtn('0')" :class="['typeBtn', 'normal',degreeType == 0 && 'selectDegreeBtn' ]">正常  
+              <div @click="clickBtn('0')" :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
               </div>
-              <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+              <div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
               </div>
-              <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+              <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
               </div>
-              <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+              <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
               </div>
-              <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+              <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
               </div>
           </div>
           <div style="color: #999;">非正常的等级将自动上报至危机库进行预审入库</div>
@@ -89,18 +89,18 @@
           type="textarea"
         />
       </el-form-item>
-      <el-form-item label="隐私设置 : ">
+      <el-form-item label="隐私设置 : " v-if="crisisData.psychologicalRecordsFlag == 1">
          <el-tooltip
               class="box-item"
               effect="dark"
-              content="打开后该模块添加的记录可设置隐私/公开状态；关闭后均为公开不可设置为隐私"
+              content="隐私记录只有自己可查看此记录，公开状态有当前权限的管理员均可查看"
               placement="bottom-start"
               >
-                <el-icon class="tipsBox"><QuestionFilled /></el-icon>
+                <img style="margin-right: 5px;margin-left: 10px;" src="@/assets/icons/Frame.png" alt="">
           </el-tooltip>
         <el-radio-group v-model="formVal.privacyStatus">
-          <el-radio-button label="0">隐私</el-radio-button>
-          <el-radio-button label="1">公开</el-radio-button>
+          <el-radio-button label="0">公开</el-radio-button>
+          <el-radio-button label="1">隐私</el-radio-button>
         </el-radio-group>
       </el-form-item>
       <el-form-item label="添加附件 : ">
@@ -158,7 +158,7 @@ export default {
         // warnStatus: "",
         handleSource: "",
         handleText: "",
-        privacyStatus:1
+        privacyStatus:0
       },
       headers: {
         Authorization: "Bearer " + getToken(),
@@ -201,11 +201,20 @@ export default {
             regName: "咨询记录",
           },
         ],
+        handleStatus: [
+          {
+            required: true,
+          },
+        ],
       },
       visitorList: "",
+      crisisData:''
     };
   },
   props: ["rightDrawer", "type", "rowId", "consultingSource"],
+  mounted(){
+    this.crisisData = JSON.parse(getStorage('crisisSeting'))
+  },
   methods: {
     handleRemove(file, fileList) {
       this.fileList = fileList;
@@ -235,7 +244,8 @@ export default {
     },
     getList(searchVal) {
       let Data = {
-  
+        pageNum:1,
+        pageSize:100000,
         userId: getStorage("userId"),
         orgId: getStorage("orgId"),
         roleId: getStorage("roleId"),
@@ -261,10 +271,11 @@ export default {
     beforeClose() {
       this.$refs.formVal.resetFields();
       this.$parent.rightDrawer = false;
-
+      this.fileList = []
     },
     // 添加/编辑框
     submitForm(formName) {
+      this.formVal.handleStatus = this.degreeType
       this.$refs[formName].validate((valid) => {
         if (valid) {
           if (this.type == 1) {
@@ -283,7 +294,6 @@ export default {
           this.formVal.enclosure = enclosure.join(",");
           this.formVal.enclosureName = enclosureName.join(",");
           this.formVal.handleStatus = this.degreeType
-          console.log(this.formVal);
           addConsultRecord(this.formVal).then((res) => {
             if (res.code == "200") {
               this.$message({
@@ -324,37 +334,63 @@ export default {
     color: #606266;
 }
 .typeBtn{
-    padding: 0 10px;
+    padding: 0 13px;
     border-radius: 5px;
     color: #fff;
     font-size: 12px;
-    margin: 0 5px;
+    margin: 0 3px;
     cursor: pointer;
 }
 .baccGreen{
-    background-color: rgb(25, 179, 11);
-    border: 2px solid rgb(25, 179, 11);
-
+    background-color: #B9FFD8;
+    border: 1px solid #13CE66;
+	  color: #13CE66;
+}
+.SelbaccGreen{
+    background-color: #13CE66;
+    border: 1px solid #13CE66;
+	  color: #fff;
 }
 .baccyellow{
-    background-color: rgb(212, 202, 9);
-    border: 2px solid rgb(212, 202, 9);
+    background-color: #FFEFC8;
+    border: 1px solid #FFC230;
+	  color: #FFC230;
+}
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
 }
 .baccOrgin{
-    background-color: rgb(234, 143, 7);
-    border: 2px solid rgb(234, 143, 7);
+    background-color: #FFCD9E;
+    border: 1px solid #EE913A;
+	  color: #EE913A;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
 }
 .baccRed{
-    background-color: rgb(156, 9, 9);
-    border: 2px solid rgb(156, 9, 9);
+    background-color: #FFBDBE;
+    border: 1px solid #FB4D4F;
+	  color: #FB4D4F;
+}
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
 }
 .normal{
-    background-color: rgb(14, 195, 223);
-    border: 2px solid rgb(14, 195, 223)
+    background-color: #CCE4FF;
+    border: 1px solid #3794FE;
+    color:#3794FE
+
 }
-.selectDegreeBtn{
-    border-color: rgb(45, 80, 183);
-    /* color: rgb(45, 80, 183); */
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
 }
 .tipsBox{
     margin-right: 10px;

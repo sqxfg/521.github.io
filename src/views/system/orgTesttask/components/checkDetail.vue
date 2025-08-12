@@ -6,6 +6,12 @@
 				<el-form-item prop="strName">
 					<el-input v-model="queryParams.strName" placeholder="请输入组织名称" class="_input" />
 				</el-form-item>
+<!--        <el-form-item prop="reportStatus">-->
+<!--          <el-select placeholder="请选择报告状态" v-model="queryParams.reportStatus">-->
+<!--            <el-option label="未完成" value="0" />-->
+<!--            <el-option label="已完成" value="1" />-->
+<!--          </el-select>-->
+<!--				</el-form-item>-->
 				<el-form-item>
 					<el-button type="primary" icon="Search" @click="search">搜索</el-button>
 					<el-button icon="refresh" @click="reset">重置</el-button>
@@ -14,6 +20,7 @@
 			<el-row :gutter="10" class="mb8">
 				<el-col :span="1.5">
 					<el-button class="_btn" plain type="primary" @click="lookReport('0')">团体报告</el-button>
+<!--					<el-button class="_btn" plain type="primary" @click="exportReport()">导出报告</el-button>-->
 				</el-col>
 				<el-col :span="1.5">
 					<!-- <el-button class="_btn" plain type="warning" @click="exportList">导出选项统计</el-button> -->
@@ -35,17 +42,17 @@
 						<el-table-column label="序号" type="index" prop="num"  show-overflow-tooltip
 							width="100" />
 						<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
-						<el-table-column prop="contactName" label="咨询师" show-overflow-tooltip />
-						<el-table-column prop="reportStatus" label="报告状态" show-overflow-tooltip>
-							<template #default="scope">
-								<div v-if="scope.row.reportStatus==0">
-									未完成
-								</div>
-								<div v-else-if="scope.row.reportStatus==1">
-									已完成
-								</div>
-							</template>
-						</el-table-column>
+<!--						<el-table-column prop="contactName" label="咨询师" show-overflow-tooltip />-->
+<!--						<el-table-column prop="reportStatus" label="报告状态" show-overflow-tooltip>-->
+<!--							<template #default="scope">-->
+<!--								<div v-if="scope.row.reportStatus==0">-->
+<!--									未完成-->
+<!--								</div>-->
+<!--								<div v-else-if="scope.row.reportStatus==1">-->
+<!--									已完成-->
+<!--								</div>-->
+<!--							</template>-->
+<!--						</el-table-column>-->
             <el-table-column prop="strStatus" label="组织状态" show-overflow-tooltip >
               <template #default="scope">
                 <div v-if="scope.row.strStatus==0">
@@ -64,7 +71,11 @@
 								{{scope.row.warnProportion}}%
 							</template>
 						</el-table-column>
-						<el-table-column prop="testNum" label="参与人数" show-overflow-tooltip />
+            <el-table-column prop="testNum" label="已完成人数/总人数" show-overflow-tooltip >
+              <template #default="scope">
+                {{scope.row.endNum}}/ {{scope.row.testNum}}
+              </template>
+            </el-table-column>
 						<el-table-column label="操作" width="150">
 							<template #default="scope">
 								<div v-hasPermi="['system:report:teamReport']">
@@ -90,10 +101,10 @@
 	import {
 		queryTaskReportTaskList
 	} from "@/api/system/orgTesttask";
-	import {
-		getStorage,
-		getTenantName
-	} from "@/utils/auth"
+  import {
+    getStorage,
+    getTenantName, setStorage
+  } from "@/utils/auth"
 
 	export default {
 		data() {
@@ -138,14 +149,17 @@
       lookReport(index, row) {
 
         if (index == 0) {
-          let orgId=this.$route.query.orgId==getStorage('orgId')?'':getStorage('orgId')
+          console.log(row)
+          let orgId = this.$route.query.orgId==getStorage('orgId')?'':getStorage('orgId')
+          let orgName = getStorage("orgName")
           this.$router.push({
             path: "teamReport",
             query: {
               taskId: this.tableData[0].taskId,
               taskName: this.tableData[0].taskName,
               reportType:'0',
-              orgId:orgId
+              orgId:orgId,
+              strName:orgName,
             }
           })
           // if(getStorage('reportsLimitation')=='0'){
@@ -179,6 +193,7 @@
               taskName: row.taskName,
               scaleId: row.scaleId,
               strId: row.strId,
+              strName:row.strName,
 
             }
           })
@@ -206,6 +221,9 @@
           // }
 
         }
+
+      },
+      exportReport(){
 
       },
 			// 表格序号

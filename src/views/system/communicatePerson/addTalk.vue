@@ -2,7 +2,6 @@
   <div class="backView">
     <backTop backTitle="添加谈话"></backTop>
     <div class="app-container backfroundNone">
-      <div style="width: 72%">
         <el-form
           label-width="120px"
           class="queryForm"
@@ -10,21 +9,6 @@
           ref="formVal"
           :rules="rules"
         >
-          <!-- <el-form-item prop="StrId" label="所属组织 : ">
-            <el-cascader
-              :options="treeList"
-              :props="{
-                checkStrictly: true,
-                value: 'strId',
-                label: 'strName',
-                disabled: 'isDisabled',
-              }"
-              class="_inputWidth"
-              placeholder="请选择所属组织"
-              v-model="queryParams.StrId"
-              @change="changeStr"
-            ></el-cascader>
-          </el-form-item> -->
           <el-form-item prop="visId" label="姓名 :">
             <el-select
               class="_inputWidth"
@@ -42,15 +26,15 @@
           </el-form-item>
           <el-form-item prop="mentalityStatus" label="危机等级 : ">
               <div class="typeBtnBox">
-                  <div @click="clickBtn('0')" :class="['typeBtn', 'normal',degreeType == 0 && 'selectDegreeBtn' ]">正常  
+                  <div @click="clickBtn('0')" :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
                   </div>
-                  <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                  <div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
                   </div>
-                  <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                  <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
                   </div>
-                  <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                  <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
                   </div>
-                  <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                  <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
                   </div>
               </div>
           </el-form-item>
@@ -114,53 +98,46 @@
               <el-radio-button label="3">重度</el-radio-button>
             </el-radio-group>
           </div> -->
-          <el-form-item prop="privacyStatus" label="隐私设置 : ">
+          <el-form-item prop="privacyFlag" label="隐私设置 : " v-if="crisisData.heartToHeartTalkFlag == 1">
             <el-radio-group
-              v-model="queryParams.privacyStatus"
+              v-model="queryParams.privacyFlag"
               :disabled="isDisabled"
             >
-              <el-radio-button label="1">否</el-radio-button>
-              <el-radio-button label="0">是</el-radio-button>
+              <el-radio-button label="1">隐私</el-radio-button>
+              <el-radio-button label="0">公开</el-radio-button>
             </el-radio-group>
           </el-form-item>
           <el-form-item prop="communicateText" label="谈话内容 : ">
             <editor v-model="queryParams.communicateText" :min-height="192" />
           </el-form-item>
+          <div class="_display _Dis">
+            <div class="_span">上传附件 :</div>
+            <el-upload
+              :action="action"
+              :file-list="fileList"
+              accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx"
+              :before-upload="handleUploadFileBefore"
+              class="avatar-uploader"
+              :headers="headers"
+              :on-error="handleUploadError"
+              :limit="3"
+              :on-success="handleUploadSuccess"
+              :on-remove="handleRemove"
+              :show-file-list="true"
+            >
+              <el-button size="small" type="primary">点击上传</el-button>
+              <template #tip>
+                <div class="el-upload__tip">
+                  支持上传jpg/jpeg/png/pdf/excel/doc上传文件大小不能超过10M
+                </div>
+              </template>
+            </el-upload>
+          </div>
         </el-form>
-        <div class="_display _Dis">
-          <div class="_span">上传附件 :</div>
-          <el-upload
-            :action="action"
-            :file-list="fileList"
-            accept=".jpg,.jpeg,.png,.pdf,.excel,.doc,.docx"
-            :before-upload="handleUploadFileBefore"
-            class="avatar-uploader"
-            :headers="headers"
-            :on-error="handleUploadError"
-            :limit="3"
-            :on-success="handleUploadSuccess"
-            :on-remove="handleRemove"
-            :show-file-list="true"
-          >
-            <el-button size="small" type="primary">点击上传</el-button>
-            <template #tip>
-              <div class="el-upload__tip">
-                支持上传jpg/jpeg/png/pdf/excel/doc上传文件大小不能超过10M
-              </div>
-            </template>
-          </el-upload>
-        </div>
-      </div>
-
-      <div class="btnBox">
-        <el-button @click="cancel('formVal')">取消</el-button>
-        <el-button
-          type="primary"
-          @click="submitForm('formVal')"
-          class="margin_f_20"
-          >保存</el-button
-        >
-      </div>
+    </div>
+    <div class="btnBox">
+      <el-button @click="cancel('formVal')">取消</el-button>
+      <el-button type="primary" @click="submitForm('formVal')" class="margin_f_20">保存</el-button>
     </div>
   </div>
 </template>
@@ -209,7 +186,7 @@ export default {
         reason: "",
         communicateDate: "",
         mentalityStatus: "0",
-        privacyStatus: "1",
+        privacyFlag: 0,
         // communicateText: text,
         communicateText: "",
         mentalityWarn: "",
@@ -272,7 +249,16 @@ export default {
             regName: "谈话内容",
           },
         ],
+        mentalityStatus: [
+          {
+            required: true,
+            validator: validateInputRegular,
+            trigger: "blur",
+            regName: "谈话内容",
+          },
+        ],
       },
+      crisisData:''
     };
   },
 
@@ -283,6 +269,7 @@ export default {
   methods: {
     // 添加/编辑框
     submitForm(formName) {
+      this.queryParams.mentalityStatus = this.degreeType
       this.$refs[formName].validate((valid) => {
         if (valid) {
           this.queryParams.personnelType = "0";
@@ -305,10 +292,10 @@ export default {
             arr.push(item.url);
             uploadName.push(item.fileName);
           });
-          this.queryParams.uploadFile = arr.join("#");
+          this.queryParams.uploadFile = arr.join(",");
           this.queryParams.orgId = getStorage("orgId");
-          this.queryParams.uploadName = uploadName.join("#");
-          this.queryParams.mentalityStatus = this.degreeType
+          this.queryParams.uploadName = uploadName.join(",");
+          this.queryParams.privacyStatus = '1'
           addCommunicate(this.queryParams).then((res) => {
             this.beforeClose();
             this.$message.success('操作成功')
@@ -318,7 +305,7 @@ export default {
     },
     changeStatus(e) {
       if (e == "1") {
-        this.queryParams.privacyStatus = "1";
+        this.queryParams.privacyFlag = "1";
         this.isDisabled = true;
         // 禁止隐私 显示状态
       } else {
@@ -443,6 +430,7 @@ export default {
       this.orgTree = res.data;
     });
     this.getPerson()
+    this.crisisData = JSON.parse(getStorage('crisisSeting'))
   },
 };
 </script>
@@ -467,9 +455,8 @@ export default {
 }
 
 .queryForm {
-  /* display: flex; */
-
-  flex-wrap: wrap;
+  height: 88%;
+  overflow-y: auto;
 }
 
 ._bodyContent {
@@ -481,37 +468,62 @@ export default {
     color: #606266;
 }
 .typeBtn{
-    padding: 0 12px;
+    padding: 0 21px;
     border-radius: 5px;
     color: #fff;
-    font-size: 12px;
-    margin: 0 10px;
-    cursor: pointer;
-    cursor: pointer;
+    font-size: 14px;
+    margin: 0 6px;
+	  cursor: pointer;
 }
 .baccGreen{
-    background-color: rgb(25, 179, 11);
-    border: 2px solid rgb(25, 179, 11);
-
+    background-color: #B9FFD8;
+    border: 1px solid #13CE66;
+	  color: #13CE66;
+}
+.SelbaccGreen{
+    background-color: #13CE66;
+    border: 1px solid #13CE66;
+	  color: #fff;
 }
 .baccyellow{
-    background-color: rgb(212, 202, 9);
-    border: 2px solid rgb(212, 202, 9);
+    background-color: #FFEFC8;
+    border: 1px solid #FFC230;
+	  color: #FFC230;
+}
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
 }
 .baccOrgin{
-    background-color: rgb(234, 143, 7);
-    border: 2px solid rgb(234, 143, 7);
+    background-color: #FFCD9E;
+    border: 1px solid #EE913A;
+	  color: #EE913A;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
 }
 .baccRed{
-    background-color: rgb(156, 9, 9);
-    border: 2px solid rgb(156, 9, 9);
+    background-color: #FFBDBE;
+    border: 1px solid #FB4D4F;
+	  color: #FB4D4F;
+}
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
 }
 .normal{
-    background-color: rgb(14, 195, 223);
-    border: 2px solid rgb(14, 195, 223)
+    background-color: #CCE4FF;
+    border: 1px solid #3794FE;
+    color:#3794FE
+
 }
-.selectDegreeBtn{
-    border-color: rgb(45, 80, 183);
-    /* color: rgb(45, 80, 183); */
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
 }
 </style>

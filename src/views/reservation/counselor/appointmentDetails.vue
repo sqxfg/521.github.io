@@ -171,7 +171,7 @@
           {{ item.recordContent }}
         </el-timeline-item>
       </el-timeline>
-    </div> -->
+    </div>
     <div>
 			<el-table :data="tableData" row-key="id" style="width: 100%;  margin-bottom: 20px" border>
 				<template #empty>
@@ -208,36 +208,10 @@
       v-model="showDrawer"
       @closed="cancle"
       modal-class="custom-drawer-modal"
-      size="500px"
+      size="600px"
       title="添加记录"
     >
-      <el-form label-width="120px" :model="addData"  ref="formRef">
-        <!-- <el-form-item label="※记录内容：" prop="recordContent">
-          <el-input type="textarea" v-model="addData.recordContent"></el-input>
-        </el-form-item>
-        <el-form-item label="※心理状况处理：" prop="psychologicalStatus">
-          <el-radio-group v-model="addData.psychologicalStatus" class="ml-4">
-            <el-radio :label="0" size="large">正常</el-radio>
-            <el-radio :label="1" size="large">干预</el-radio>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item
-          v-if="addData.psychologicalStatus == 1"
-          label="※预警程度："
-          prop="warningDegree"
-        >
-          <el-select
-            v-model="addData.warningDegree"
-            placeholder="请选择预警程度"
-          >
-            <el-option
-              v-for="item in yj_options"
-              :label="item.lavel"
-              :value="item.value"
-              :key="item.value"
-            ></el-option>
-          </el-select>
-        </el-form-item> -->
+      <el-form label-width="120px" :model="addData" :rules="addformRules"  ref="formRef">
          <el-form-item label="姓名 :">
             <el-input
               v-model="msg.nickName"
@@ -245,17 +219,29 @@
               disabled
             />
           </el-form-item>
-          <el-form-item label="危机等级 : ">
-              <div class="typeBtnBox">
-                  <div @click="clickBtn('0')" :class="['typeBtn', 'normal',degreeType == 0 && 'selectDegreeBtn' ]">正常  
+          <el-form-item prop="psychologicalStatus" label="危机等级 : ">
+              <div v-if="!isDisabled" class="typeBtnBox">
+                  <div @click="clickBtn('0')" :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
                   </div>
-                  <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
+                  <div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
                   </div>
-                  <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
+                  <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
                   </div>
-                  <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
+                  <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
                   </div>
-                  <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
+                  <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
+                  </div>
+              </div>
+              <div v-else class="typeBtnBox">
+                  <div :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
+                  </div>
+                  <div :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
+                  </div>
+                  <div :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
+                  </div>
+                  <div :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
+                  </div>
+                  <div :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
                   </div>
               </div>
           </el-form-item>
@@ -292,7 +278,7 @@
               :disabled="isDisabled"
             />
           </el-form-item>
-          <el-form-item prop="psychologicalRecordsFlag" label="隐私设置 : " v-if="!isDisabled">
+          <el-form-item prop="psychologicalRecordsFlag" label="隐私设置 : " v-if="!isDisabled && crisisData.psychologicalAppointmentFlag == 1">
             <el-radio-group
               v-model="addData.psychologicalRecordsFlag"
               :disabled="isDisabled"
@@ -302,7 +288,7 @@
             </el-radio-group>
           </el-form-item>
           <el-form-item prop="remark" label="上传附件 : ">
-            <el-upload :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
+            <el-upload v-if="!isDisabled" :action="uploadUrl" accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls,.doc,.docx"
               :before-upload="handleUploadImgBefore" class="avatar-uploader" :headers="headers" :limit="3"
               :on-success="handleUploadSuccess" :on-exceed="on_exceed" :on-remove="handleRemove"
               :file-list="fileList">
@@ -313,9 +299,29 @@
                 </div>
               </template>
             </el-upload>
-
+           <div v-else>
+             <div
+              v-if="addData.attachment"
+              style="
+              display: flex;
+              flex-direction: column;
+              align-items: self-start;
+              "
+            >
+              <el-button
+              size="small"
+              type="primary"
+              style="margin: 0"
+              v-for="(item, index) of addData.attachmentName.split(',')"
+              :key="index"
+              link
+              @click="downLoad(index)"
+              >{{ item }}</el-button>
+            </div>
+            <span v-else style="color: #606266;">暂无</span>
+           </div>
           </el-form-item>
-        <el-form-item style="position: absolute; bottom: 5vh">
+        <el-form-item v-if="!isDisabled" style="position: absolute; bottom: 5vh">
           <el-button @click="cancle">取消</el-button>
           <el-button @click="onSubmit" type="primary">保存</el-button>
         </el-form-item>
@@ -343,7 +349,7 @@ import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 
 const { proxy } = getCurrentInstance();
 const total = ref(0)
-const degreeType = ref('1')
+const degreeType = ref(1)
 const queryParams = ref({
   pageNum:1,
   pageSize:10
@@ -357,6 +363,21 @@ const data = ref({
   counselorId: "",
   modelDetailId: "",
 });
+const addformRules= {
+	psychologicalStatus: [
+		{
+			required: true,
+			trigger: "blur",
+		},
+	],
+  recordContent: [
+		{
+			required: true,
+			message: "内容不能为空",
+			trigger: "blur",
+		},
+	],
+}
 const uploadUrl = import.meta.env.VITE_APP_BASE_API + "/file/upload";
 const fileList =ref([]);
 const headers= ref({Authorization: "Bearer " + getToken()});
@@ -364,6 +385,7 @@ const dataList = ref();
 const otherFlag = ref("");
 // 是否能签到
 const can = ref(false);
+const crisisData = ref(null)
 // 字典类型
 const dictType = ref("sys_dimension");
 const can2 = ref(false);
@@ -398,21 +420,26 @@ onMounted(() => {
     );
   }
   getDictList();
+  crisisData.value = JSON.parse(getStorage('crisisSeting'))
 });
 const lookDetail = (row) => {
   getRecordDetail({id:row.id}).then(res => {
     addData.value = res.data
+    degreeType.value = res.data.psychologicalStatus
     isDisabled.value = true
     showDrawer.value = true
-    console.log(row);
   })
 }
 const clickBtn = (type) => {
-  if(isDisabled){
+  if(!isDisabled){
     return
   }
   degreeType.value = type
+  
 };
+const downLoad = (index) => {
+  window.open(addData.value.attachment.split(",")[index], "_self");
+}
 // 查询咨询维度
 const getDictList = () => {
   dataList.value = [];
@@ -507,6 +534,7 @@ const addNote = () => {
     return;
   }
   showDrawer.value = true;
+  isDisabled.value = false
 };
 
 const radio = ref("");
@@ -532,6 +560,16 @@ const onSubmit = () => {
   addData.value.psychologicalStatus = degreeType.value;
   formRef.value.validate((valid) => {
     if (valid) {
+      if(fileList.value.length > 0){
+        let arr1 = ref([])
+        let arr2 = ref([])
+        fileList.value.forEach(item => {
+          arr1.value.push(item.name)
+          arr2.value.push(item.url)
+        })
+        addData.value.attachment = arr2.value.join(',')
+        addData.value.attachmentName = arr1.value.join(',')
+      }
       addConsultationRecord(addData.value).then((res) => {
         if (res.code == 200) {
           proxy.$modal.msgSuccess("添加成功！");
@@ -593,8 +631,12 @@ const resetUserMissess = () => {
     }
   });
 };
-const handleRemove = (file, fileList) => {
-		this.fileList = fileList
+const handleRemove = (file, files) => {
+    const arr1 =ref([]);
+    files.forEach(item => {
+      arr1.value.push({ name: item.response.data.name, url: item.response.data.url })
+    })
+    fileList.value = arr1.value
 };
 
 const handleUploadSuccess = (res, file) => {
@@ -603,7 +645,7 @@ const handleUploadSuccess = (res, file) => {
 			name: res.data.name,
 			url: res.data.url
 		}
-		this.fileList.push(data)
+		fileList.value.push(res.data)
 	}
 };
 const on_exceed = () => {
@@ -687,39 +729,68 @@ const handleUploadImgBefore = (file) => {
     font-size: 14px;
     color: #606266;
   }
-  .typeBtn{
-      padding: 0 9px;
-      border-radius: 5px;
-      color: #fff;
-      font-size: 12px;
-      margin: 0 10px;
-      cursor: pointer;
-      cursor: pointer;
-  }
-  .baccGreen{
-      background-color: rgb(25, 179, 11);
-      border: 2px solid rgb(25, 179, 11);
+.typeBtn{
+    padding: 0 16px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 12px;
+    margin: 0 2px;
+	  cursor: pointer;
+}
+.baccGreen{
+    background-color: #B9FFD8;
+    border: 1px solid #13CE66;
+	  color: #13CE66;
+}
+.SelbaccGreen{
+    background-color: #13CE66;
+    border: 1px solid #13CE66;
+	  color: #fff;
+}
+.baccyellow{
+    background-color: #FFEFC8;
+    border: 1px solid #FFC230;
+	  color: #FFC230;
+}
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
+}
+.baccOrgin{
+    background-color: #FFCD9E;
+    border: 1px solid #EE913A;
+	  color: #EE913A;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
+}
+.baccRed{
+    background-color: #FFBDBE;
+    border: 1px solid #FB4D4F;
+	  color: #FB4D4F;
+}
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
+}
+.normal{
+    background-color: #CCE4FF;
+    border: 1px solid #3794FE;
+    color:#3794FE
 
-  }
-  .baccyellow{
-      background-color: rgb(212, 202, 9);
-      border: 2px solid rgb(212, 202, 9);
-  }
-  .baccOrgin{
-      background-color: rgb(234, 143, 7);
-      border: 2px solid rgb(234, 143, 7);
-  }
-  .baccRed{
-      background-color: rgb(156, 9, 9);
-      border: 2px solid rgb(156, 9, 9);
-  }
-  .normal{
-      background-color: rgb(14, 195, 223);
-      border: 2px solid rgb(14, 195, 223)
-  }
-  .selectDegreeBtn{
-      border-color: rgb(45, 80, 183);
-      /* color: rgb(45, 80, 183); */
-  }
+}
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
+}
+// .selectDegreeBtn{
+//     border-color: rgb(45, 80, 183);
+//     /* color: rgb(45, 80, 183); */
+// }
 }
 </style>

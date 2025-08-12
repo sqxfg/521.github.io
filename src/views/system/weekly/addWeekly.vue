@@ -6,7 +6,7 @@
         :model="queryParams"
         ref="queryForm"
         :inline="true"
-        class="_form el-form-height"
+        class="_form el-form-height1"
         label-width="230px"
         :rules="rules"
       >
@@ -35,33 +35,33 @@
           <el-button type="primary" @click="handClick(1)">手动添加关注对象</el-button>
           <el-button type="primary" @click="autoClick">自动获取关注对象</el-button>
         </el-form-item>
-        <div class="listItembox">
+        <div class="listItembox" >
           <div class="listItem" v-for="(item,index) in warnVisList" :key="index">
-            <span style="padding-right: 5px;">{{ item.label }}</span>
+            <span style="padding-right: 5px;">{{ item.name }}</span>
             <el-icon @click="delItemClick(index,item)"><Close /></el-icon>
           </div>
         </div>
         <el-form-item prop="crisisUserIds" label="危机人员 : ">
           <el-button type="primary" @click="handClick(2)">选择危机人员</el-button>
         </el-form-item>
-        <div class="listItembox">
+        <div class="listItembox" v-if="crisisCheckList.length > 0">
           <div class="listItem" v-for="(item,index) in crisisCheckList" :key="index">
-            <span style="padding-right: 5px;">{{ item.label }}</span>
+            <span style="padding-right: 5px;">{{ item.name }}</span>
             <el-icon @click="delItemClick1(item,index)"><Close /></el-icon>
           </div>
         </div>
          <el-form-item prop="crisisGrade" label="危机等级 : ">
           <div class="typeBtnBox">
-              <div @click="clickBtn('0')" :class="['typeBtn', 'normal',degreeType == 0 && 'selectDegreeBtn' ]">正常  
-              </div>
-              <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
-              </div>
-              <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
-              </div>
-              <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
-              </div>
-              <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
-              </div>
+                  <div @click="clickBtn('0')" :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
+                  </div>
+                  <div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
+                  </div>
+                  <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
+                  </div>
+                  <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
+                  </div>
+                  <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
+                  </div>
           </div>
         </el-form-item>
         <el-form-item prop="studentTrends" label="本部门人员心理动向 : ">
@@ -126,19 +126,19 @@
         title="选择人员"
         v-model="dialogVisible"
         width="30%"
-        :before-close="handleClose">
+        @close="handleClose">
        <div class="checkboxGroup">
          <el-checkbox-group v-if="selectType == 1" v-model="selectList1" @change="clickChange" size="large">
             <div class="checkBox" v-for="(item ,index) in personList" :key="index">
               <el-checkbox :label="item" :value="item" >
-                {{ item.label }}
+                {{ item.name }}
               </el-checkbox>
             </div>
           </el-checkbox-group>
           <el-checkbox-group v-if="selectType == 2" v-model="selectList2" size="large">
             <div class="checkBox" v-for="(item ,index) in warnVisList" :key="index">
               <el-checkbox :label="item" :value="item" >
-                {{ item.label }}
+                {{ item.name }}
               </el-checkbox>
             </div>
           </el-checkbox-group>
@@ -163,6 +163,7 @@ import { getOrgVisitor, getWarnVisitorList } from "@/api/system/orgVisitor";
 
 import { addSummaryReport } from "@/api/system/psychologicalWork";
 import { getStorage, getTenantName } from "@/utils/auth";
+import { getCrisisList } from '@/api/crisis'
 
 export default {
   data() {
@@ -224,6 +225,11 @@ export default {
             trigger: "blur",
           },
         ],
+        crisisGrade: [
+          {
+            required: true,
+          },
+        ],
       },
       dialogVisible:false,
       selectList1:[],
@@ -238,11 +244,18 @@ export default {
   },
   methods: {
     clickChange(e){
-      console.log(e);
-    },
+      },
     confirmSelect(){
       if(this.selectType == 1){
-        this.warnVisList = [...this.selectList1,...this.autoList]
+        this.warnVisList = [...this.selectList1]
+        this.warnVisList.forEach(item => {
+          this.autoList.forEach((e,index) => {
+            if(e.id == item.id){
+              this.autoList.splice(index,1)
+            }
+          })
+        })
+        this.warnVisList = [...this.warnVisList,...this.autoList]
       } else if(this.selectType == 2){
         this.crisisCheckList = this.selectList2
       }
@@ -255,8 +268,13 @@ export default {
     delItemClick(index,item){
       this.warnVisList.splice(index,1)
       this.selectList1.forEach( (e,i) => {
-        if(e.value == item.value){
+        if(e.id == item.id){
           this.selectList1.splice(i,1)
+        }
+      })
+      this.autoList.forEach( (e,i) => {
+        if(e.id == item.id){
+          this.autoList.splice(i,1)
         }
       })
     },
@@ -275,19 +293,22 @@ export default {
       this.getwarnVisList()
     },
     getwarnVisList(){
-      let data = {};
-      data.tenantName = getTenantName();
-      data.orgId = getStorage("orgId");
-      getWarnVisitorList(data).then((res) => {
+      let data = {
+        pageNum:1,
+        pageSize:100000
+      };
+      getCrisisList(data).then((res) => {
         this.selectList1 = []
         this.autoList = []
         res.rows.forEach( i => {
-          this.autoList.push({label:i.visitorName,value:i.visitorId})
+          this.autoList.push({name:i.name,id:i.userId})
         })
         this.warnVisList = [...this.selectList1,...this.autoList]
       });
     },
-    handleClose(){},
+    handleClose(){
+      this.dialogVisible = false
+    },
     getPerson(strId) {
       let visData = {
         pageNum: 1,
@@ -301,10 +322,8 @@ export default {
         let arr = [];
         res.rows.forEach((item) => {
           let data = {};
-
-          data.value = item.visitorId;
-          data.label = item.visitorName;
-
+          data.id = item.visitorId;
+          data.name = item.visitorName;
           arr.push(data);
         });
         this.personList = arr;
@@ -337,6 +356,10 @@ export default {
       this.queryParams.personnelType = "0";
       this.queryParams.commissioner = getStorage("userId");
       this.queryParams.strId = getStorage("strId");
+      if(this.crisisCheckList.length == 0){
+        this.$message.error('请选择危机人员')
+        return
+      }
       this.$refs[queryForm].validate((val) => {
         if (val) {
           this.queryParams.reportCode =
@@ -344,12 +367,12 @@ export default {
           let arr1= []
           let arr2 = []
           this.warnVisList.forEach( item => {
-            arr1.push(item.label)
-            arr2.push(item.value)
+            arr1.push(item.name)
+            arr2.push(item.id)
           })
           let arr3 = []
           this.crisisCheckList.forEach( item => {
-            arr3.push(item.value)
+            arr3.push(item.id)
           })
           // crisisUserIds危机人ids,followStudentIds:关注对象ids
           this.queryParams.followStudent = arr1.join(",");
@@ -398,18 +421,24 @@ export default {
   padding: 30px;
 }
 
-.listItembox{
+ .listItembox{
   display: flex;
-  padding: 0 0 30px 230px;
+  padding: 0 0 10px 230px;
+  width: 49%;
+  flex-wrap: wrap;
 }
 
 .listItem{
-  padding: 5px 10px 5px 15px;
-  background-color: rgb(216, 216, 216);
+  padding: 4px 8px 4px 10px;
+  background-color: #CCE4FF;
+  border-radius: 3px;
   margin-right: 10px;
+  color: #4fa0fd;
   display: flex;
   align-items: center;
   cursor: pointer;
+  margin-bottom: 5px;
+  font-size: 14px;
 }
 
 .checkBox{}
@@ -425,36 +454,67 @@ export default {
     color: #606266;
 }
 .typeBtn{
-    padding: 0 12px;
+    padding: 0 21px;
     border-radius: 5px;
     color: #fff;
-    font-size: 12px;
-    margin: 0 10px;
-    cursor: pointer;
+    font-size: 14px;
+    margin: 0 6px;
+	  cursor: pointer;
 }
 .baccGreen{
-    background-color: rgb(25, 179, 11);
-    border: 2px solid rgb(25, 179, 11);
-
+    background-color: #B9FFD8;
+    border: 1px solid #13CE66;
+	  color: #13CE66;
+}
+.SelbaccGreen{
+    background-color: #13CE66;
+    border: 1px solid #13CE66;
+	  color: #fff;
 }
 .baccyellow{
-    background-color: rgb(212, 202, 9);
-    border: 2px solid rgb(212, 202, 9);
+    background-color: #FFEFC8;
+    border: 1px solid #FFC230;
+	  color: #FFC230;
+}
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
 }
 .baccOrgin{
-    background-color: rgb(234, 143, 7);
-    border: 2px solid rgb(234, 143, 7);
+    background-color: #FFCD9E;
+    border: 1px solid #EE913A;
+	  color: #EE913A;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
 }
 .baccRed{
-    background-color: rgb(156, 9, 9);
-    border: 2px solid rgb(156, 9, 9);
+    background-color: #FFBDBE;
+    border: 1px solid #FB4D4F;
+	  color: #FB4D4F;
+}
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
 }
 .normal{
-    background-color: rgb(14, 195, 223);
-    border: 2px solid rgb(14, 195, 223)
+    background-color: #CCE4FF;
+    border: 1px solid #3794FE;
+    color:#3794FE
+
 }
-.selectDegreeBtn{
-    border-color: rgb(45, 80, 183);
-    /* color: rgb(45, 80, 183); */
-}
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
+}	
+.el-form-height1 {
+		height: 86%;
+		overflow-y: auto;
+		margin-top: 20px;
+	}
 </style>

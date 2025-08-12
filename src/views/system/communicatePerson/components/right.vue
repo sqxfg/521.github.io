@@ -114,27 +114,10 @@
         >
           <template #default="scope">
             <div v-if="scope.row.mentalityStatus == 0">正常</div>
-            <div
-              v-else-if="
-                scope.row.mentalityStatus == 1 && scope.row.mentalityWarn == 1
-              "
-            >
-              异常(轻度)
-            </div>
-            <div
-              v-else-if="
-                scope.row.mentalityStatus == 1 && scope.row.mentalityWarn == 2
-              "
-            >
-              异常(中度)
-            </div>
-            <div
-              v-else-if="
-                scope.row.mentalityStatus == 1 && scope.row.mentalityWarn == 3
-              "
-            >
-              异常(重度)
-            </div>
+            <div v-if="scope.row.mentalityStatus == 1">关注</div>
+            <div v-if="scope.row.mentalityStatus == 2">风险</div>
+            <div v-if="scope.row.mentalityStatus == 3">高危</div>
+            <div v-if="scope.row.mentalityStatus == 4">异常</div>
           </template>
         </el-table-column>
 
@@ -214,42 +197,18 @@
         ref="formVal"
         :rules="rules"
       >
-        <!-- <el-form-item prop="mentalityStatus" label="请标记该人员的心理状态 : ">
-          <el-radio-group
-            v-model="formVal.mentalityStatus"
-            @change="changeStatus"
-          >
-            <el-radio-button label="0">正常</el-radio-button>
-            <el-radio-button label="1">异常</el-radio-button>
-          </el-radio-group>
-        </el-form-item> -->
-        <!-- <el-form-item
-          prop="mentalityWarn"
-          label="请选择预警程度 : "
-          v-if="showInput"
-        >
-          <el-select
-            placeholder="请选择预警程度"
-            v-model="formVal.mentalityWarn"
-            class="_inputWidth"
-          >
-            <el-option label="轻度" value="1" />
-            <el-option label="中度" value="2" />
-            <el-option label="重度" value="3" />
-          </el-select>
-        </el-form-item> -->
         <el-form-item prop="mentalityStatus" label="危机等级 : ">
             <div class="typeBtnBox">
-                <div @click="clickBtn('0')" :class="['typeBtn', 'normal',degreeType == 0 && 'selectDegreeBtn' ]">正常  
-                </div>
-                <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
-                </div>
-                <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
-                </div>
-                <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
-                </div>
-                <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
-                </div>
+                  <div @click="clickBtn('0')" :class="['typeBtn', 'baccGreen',degreeType == 0 && 'SelbaccGreen' ]">正常  
+                  </div>
+                  <div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
+                  </div>
+                  <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
+                  </div>
+                  <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
+                  </div>
+                  <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
+                  </div>
             </div>
             <div style="color: #999;">非正常的等级将自动上报至危机库进行预审入库</div>
         </el-form-item>
@@ -264,6 +223,14 @@
                       <el-icon class="tipsBox"><QuestionFilled /></el-icon>
               </el-tooltip>
             <editor v-model="formVal.communicateText" :min-height="192" />
+        </el-form-item>
+        <el-form-item prop="privacyStatus" label="隐私设置 : " v-if="crisisData.psychologicalAppointmentFlag == 1">
+            <el-radio-group
+              v-model="formVal.privacyStatus"
+            >
+              <el-radio-button :label="1">隐私</el-radio-button>
+              <el-radio-button :label="0">公开</el-radio-button>
+            </el-radio-group>
         </el-form-item>
       </el-form>
       <div class="_btns" style="margin-top: 50px">
@@ -288,6 +255,7 @@ import { getTenantName, getStorage } from "@/utils/auth";
 export default {
   data() {
     return {
+      crisisData:'',
       queryParams: {
         searchValue: "",
         pageNum: 1,
@@ -308,7 +276,8 @@ export default {
       formVal: {
         mentalityStatus: "",
         // mentalityWarn: "",
-        communicateText:''
+        communicateText:'',
+        privacyStatus:0
       },
       showInput: false,
       rules: {
@@ -326,6 +295,11 @@ export default {
             trigger: "change",
           },
         ],
+        mentalityStatus: [
+          {
+            required: true,
+          },
+        ],
       },
       rows: "",
       degreeType:'1'
@@ -334,6 +308,12 @@ export default {
 
   methods: {
     beforeClose() {
+      this.formVal= {
+        mentalityStatus: "",
+        // mentalityWarn: "",
+        communicateText:'',
+        privacyStatus:0
+      },
       this.$refs["formVal"].resetFields();
       this.showInput = false;
     },
@@ -343,11 +323,9 @@ export default {
       this.showDialog = false;
     },
     submitForm(e) {
-      console.log(this.formVal);
-      
+      this.formVal.mentalityStatus = this.degreeType
       this.$refs[e].validate((val) => {
         if (val) {
-          console.log(this.rows, "this.rows");
           this.formVal.id = this.rows.id;
           this.formVal.orgId = getStorage("orgId");
           this.formVal.strId = this.rows.strId;
@@ -355,7 +333,7 @@ export default {
           this.formVal.level = this.rows.level;
           this.formVal.tenantName = getTenantName();
           this.formVal.visId = this.rows.visId;
-          this.formVal.mentalityStatus = this.degreeType
+          console.log(this.formVal);
           editCommunicate(this.formVal).then((res) => {
             this.$message({
               message: "上报成功",
@@ -453,6 +431,7 @@ export default {
         path: "talkDetail",
         query: {
           detailRow: JSON.stringify(row),
+          id: row.id,
         },
       });
     },
@@ -494,6 +473,7 @@ export default {
   },
   mounted() {
     this.getList();
+    this.crisisData = JSON.parse(getStorage('crisisSeting'))
   },
 };
 </script>
@@ -504,36 +484,63 @@ export default {
     color: #606266;
 }
 .typeBtn{
-    padding: 0 12px;
+    padding: 0 21px;
     border-radius: 5px;
     color: #fff;
-    font-size: 12px;
-    margin: 0 10px;
-    cursor: pointer;
+    font-size: 14px;
+    margin: 0 6px;
+	  cursor: pointer;
 }
 .baccGreen{
-    background-color: rgb(25, 179, 11);
-    border: 2px solid rgb(25, 179, 11);
+    background-color: #B9FFD8;
+    border: 1px solid #13CE66;
+	  color: #13CE66;
+}
+.SelbaccGreen{
+    background-color: #13CE66;
+    border: 1px solid #13CE66;
+	  color: #fff;
 }
 .baccyellow{
-    background-color: rgb(212, 202, 9);
-    border: 2px solid rgb(212, 202, 9);
+    background-color: #FFEFC8;
+    border: 1px solid #FFC230;
+	  color: #FFC230;
+}
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
 }
 .baccOrgin{
-    background-color: rgb(234, 143, 7);
-    border: 2px solid rgb(234, 143, 7);
+    background-color: #FFCD9E;
+    border: 1px solid #EE913A;
+	  color: #EE913A;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
 }
 .baccRed{
-    background-color: rgb(156, 9, 9);
-    border: 2px solid rgb(156, 9, 9);
+    background-color: #FFBDBE;
+    border: 1px solid #FB4D4F;
+	  color: #FB4D4F;
+}
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
 }
 .normal{
-    background-color: rgb(14, 195, 223);
-    border: 2px solid rgb(14, 195, 223)
+    background-color: #CCE4FF;
+    border: 1px solid #3794FE;
+    color:#3794FE
+
 }
-.selectDegreeBtn{
-    border-color: rgb(45, 80, 183);
-    /* color: rgb(45, 80, 183); */
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
 }
 .tipsBox{
     margin-right: 10px;

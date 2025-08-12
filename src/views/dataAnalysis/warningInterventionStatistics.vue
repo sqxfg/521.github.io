@@ -31,7 +31,7 @@
               <div class="eveNums">{{data.entityInterventionNum}} <span class="littles">个</span></div>
             </div>
           </div>
-          <div class="eveOne">
+          <!-- <div class="eveOne">
             <div>
               <img src="@/assets/dataAnalysis/icon/peopleNum.png" alt="" />
             </div>
@@ -40,7 +40,7 @@
               <div class="name">综合预警人数</div>
               <div class="eveNums">{{data.synthesisInterventionNum}} <span class="littles">个</span></div>
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
       <div class="cen_echar">
@@ -76,7 +76,7 @@
           <div class="topLine h20">
             <div style="display: flex">
               <div class="line"></div>
-              <div class="bigTit">各组织危机干预人数和次数对比统计</div>
+              <div class="bigTit">各组织预警干预人数和次数对比统计</div>
             </div>      
                 <div class="littTit">列表只展示有预警人数的组织进行统计</div>
           </div>
@@ -145,9 +145,10 @@ const setTalkList=()=>{
   if(res.data){
     data.InterveneList=[
     {name:'未处理',value:res.data.untreatedNum},
-    {name:'干预中',value:res.data.interveningNum},
+    // {name:'干预中',value:res.data.interveningNum},
+    {name:'已入库',value:res.data.referralNum},
     {name:'已解除',value:res.data.removedNum},
-    {name:'已转介',value:res.data.referralNum}
+    // {name:'已转介',value:res.data.referralNum}
    ]
    
   }
@@ -157,28 +158,26 @@ const setTalkList=()=>{
 const  setInterventionList=()=>{
   selectInterventionTissue().then(res=>{
     if(res.data){
-            let list =res.data
-            let arr3=[], arr1=[], arr2=[]
-            list.forEach(el=>{
-              
-            arr1.push(el.peopleNum)
-                arr2.push(el.personNum)
-                arr3.push(el.tissue)
-
-            })
-            data.warningList={
-                listOne:{
-                    data:arr1,
-                    name:'人数',
-                },
-                listTwo:{
-                    data:arr2,
-                    name:'次数'
-                },
-                listThree:arr3,
-            }
-              console.log(res,'1')
-        }
+      let list =res.data
+      let arr3=[], arr1=[], arr2=[]
+      list.forEach(el=>{
+      arr1.push(el.peopleNum)
+          arr2.push(el.personNum)
+          arr3.push(el.tissue)
+      })
+      data.warningList={
+          listOne:{
+              data:arr1,
+              name:'人数',
+          },
+          listTwo:{
+              data:arr2,
+              name:'次数'
+          },
+          listThree:arr3,
+      }
+        console.log(res,'1')
+    }
   })
 }
 
@@ -241,7 +240,7 @@ const  setInterventionList=()=>{
       display: flex;
       width: 90%;
       margin: 0 auto;
-      justify-content: space-between;
+      justify-content: space-around;
       .eveOne {
         display: flex;
         margin-left: 15px;

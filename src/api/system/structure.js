@@ -8,6 +8,14 @@ export function getStructure(data) {
         params: data
     })
 }
+// 查询多单位人员列表
+export function getAllStructure(data) {
+    return request({
+        url: '/testtask/testtask/subsidiaryList',
+        method: 'get',
+        params: data
+    })
+}
 // 查询组织负责人
 export function getUserTree(data) {
     return request({
@@ -105,6 +113,18 @@ export function getImportErrorData(status) {
 
     })
 }
+
+// 获取导入组织错误数据
+export function getImportUnitErrorData() {
+    return request({
+        url: '/system/organizational/getImportErrorData',
+        method: 'get',
+
+    })
+}
+
+
+
 // 获取导入用户错误数据
 export function selectAdministratorErrorList(status) {
     return request({
@@ -113,6 +133,8 @@ export function selectAdministratorErrorList(status) {
 
     })
 }
+
+
 
 // 获取导入用户错误数据
 export function selectVisitorErrorDataList() {
@@ -134,6 +156,16 @@ export function deleteImportErrorData(status) {
         method: 'delete',
     })
 }
+
+// 重新导入调用删除接口 无参
+export function deleteImportUnitErrorData() {
+    return request({
+        url: '/system/organizational/deleteImportErrorData',
+        method: 'delete',
+    })
+}
+
+
 export function getImportProcess(processNum) {
     return request({
         url: '/system/structure/importProcess?taskId=' + processNum,
@@ -143,7 +175,6 @@ export function getImportProcess(processNum) {
 }
 
 
-
 export function importData(orgId,data) {
     return request({
         url: '/system/structure/importData/' + orgId,
@@ -151,6 +182,17 @@ export function importData(orgId,data) {
          data
     })
 }
+export function importUnitData(orgId,data) {
+    return request({
+        url: '/system/organizational/importOrganizational/' + orgId,
+        method: 'post',
+         data
+    })
+}
+
+
+
+
 export function importAdministrator(orgId,data) {
     return request({
         url: '/system/user/importAdministrator/' + orgId,
@@ -207,6 +249,8 @@ export function editByUpgradeFlag(data) {
         data
     })
 }
+
+
 
 
 

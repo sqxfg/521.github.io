@@ -1,6 +1,7 @@
 <template>
     <div class="app-container" v-loading="showLoading" style="position: relative;">
         <div class="noOpen" v-if="showList">
+            <img src="@/assets/icons/666667.png" alt="" style="width: 250px;height: 250px;">
             <div class="tipsBox">您暂未开启入库预审功能，你可以前往设置模块进行开启！</div>
             <div class="btngoBox">
                 <div class="btnItem" @click="goStart">
@@ -10,30 +11,22 @@
         </div>
         <div v-else>
             <el-form :model="queryParams" ref="queryForm" :inline="true" class="_form" label-width="68px" >
-                <el-form-item prop="searchValue">
-                    <el-input v-model="queryParams.searchValue" placeholder="请输入危机人员/人员账号" class="_input" />
+                <el-form-item prop="userName">
+                    <el-input v-model="queryParams.userName" clearable placeholder="请输入危机人员/人员账号" class="_input" />
                 </el-form-item>
                 <el-form-item prop="strId">
                     <el-cascader :options="treeList" ref="cascader" @change="changeStr"
                     :props="{ checkStrictly: true, value: 'strId', label: 'strName' }" clearable placeholder="请选择所属组织"
                     v-model="queryParams.strId"></el-cascader>
                 </el-form-item>
-                <el-form-item prop="labelIds">
-                    <el-select placeholder="请选择出库来源" v-model="queryParams.source">
-                        <el-option label="直接添加" value="0" />
-                        <el-option label="测评预警" value="1" />
-                        <el-option label="心理访谈" value="2" />
-                        <el-option label="咨询记录" value="3" />
-                        <el-option label="心理日报" value="4" />
-                        <el-option label="心理周报" value="5" />
-                        <el-option label="心理月报" value="6" />
-                        <el-option label="咨询预约" value="7" />
-                        <el-option label="危机事件" value="8" />
+                <el-form-item prop="source">
+                    <el-select placeholder="请选择入库来源" clearable v-model="queryParams.source">
+                        <el-option v-for="(item,index) in sourceList" :key="index" :label="item.dictLabel" :value="item.dictValue" />
                     </el-select>
                 </el-form-item>
-                <el-form-item prop="createTime">
+                <el-form-item prop="time">
                     <el-date-picker
-                    v-model="queryParams.createTime"
+                    v-model="queryParams.time"
                     type="date"
                     class="_inputWidth"
                     format="YYYY/MM/DD"
@@ -61,7 +54,7 @@
                     <el-table-column prop="nickName" label="人员账号" show-overflow-tooltip />
                     <el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
                     <el-table-column prop="visTypeLabel" label="人员类型" show-overflow-tooltip />
-                    <el-table-column prop="sourceName" label="出库来源" show-overflow-tooltip />
+                    <el-table-column prop="sourceName" label="入库来源" show-overflow-tooltip />
                     <el-table-column prop="createTime" label="提交时间" show-overflow-tooltip />
                     <el-table-column prop="submittedBy" label="报送人" show-overflow-tooltip />
                     <el-table-column label="操作" width="250">
@@ -83,6 +76,7 @@
 import {getStorage,setStorage} from '@/utils/auth'
 import {getCrisisSet,getOutRecordsList} from '@/api/crisis'
 import {getStructure} from '@/api/system/structure'
+import {getDicts} from '@/api/system/dict/data'
 export default {
     data(){
         return{
@@ -92,20 +86,29 @@ export default {
             queryParams:{
                 pageNum:1,
                 pageSize:10,
-                searchValue:'',
+                userName:'',
                 strId:'',
-                labelIds:'',
-                createTime:''
+                source:'',
+                time:''
             },
+            strId:'',
             tableData:[],
             total:0,
-            treeList:[]
+            treeList:[],
+            sourceList:[],
         }
     },
     mounted(){
         this.getCrisisSet()
+        this.getSourceList()
+        this.getTree()
     },
     methods:{
+        getSourceList(){
+			getDicts('crisis_source').then(res => {
+				this.sourceList = res.data
+			})
+		},
         getTree(){
 			let data = {};
 			data.orgId = getStorage("orgId");
@@ -139,20 +142,25 @@ export default {
             this.queryParams = {
                 pageNum:1,
                 pageSize:10,
-                searchValue:'',
+                userName:'',
                 strId:'',
-                labelIds:'',
-                createTime:''
+                source:'',
+                time:''
             }
             this.getList()
         },
         getList(){
             let data ={
-                pageNum:this.queryParams.pageNum,
-                pageSize:this.queryParams.pageSize,
-                orgId:getStorage('orgId')
+                pageNum: this.queryParams.pageNum,
+                pageSize: this.queryParams.pageSize,
+                orgId: getStorage('orgId'),
+                userName: this.queryParams.userName,
+                source: this.queryParams.source,
+                time: this.queryParams.time,
             }
-
+            if (this.queryParams.strId) {
+                data.strId = this.queryParams.strId[this.queryParams.strId.length - 1]
+            }
             getOutRecordsList(data).then(res => {
                 this.tableData = res.rows
                 this.showList = false
@@ -192,14 +200,14 @@ export default {
     align-items: center;
 }
 .tipsBox{
-    font-size: 40px;
+    font-size: 22px;
     color: #999;
 }
 .btngoBox{
     margin-top: 65px;
 }
 .btnItem{
-    padding: 15px 100px;
+    padding: 12px 100px;
     background-color: rgb(55, 148, 254);
     border-radius: 5px;
     color: #fff;

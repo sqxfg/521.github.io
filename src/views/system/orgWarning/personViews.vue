@@ -28,6 +28,7 @@
 					<el-option label="未处理" value="0" />
 					<el-option label="已入库" value="1" />
 					<el-option label="已解除" value="2" />
+					<el-option label="入库中" value="3" />
 				</el-select>
 			</el-form-item>
 			<el-form-item>
@@ -41,7 +42,7 @@
 					type="primary" plain @click="AgainTest()">再次测评</el-button>
 			</el-col> -->
             <el-col :span="1.5">
-				<el-button class="" type="primary" plain @click="handleClick('1')">批量处理</el-button>
+				<el-button class="" :disabled="isJoincrisis" type="primary" plain @click="handleClick('1')">批量处理</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="" type="primary" plain @click="exportRecord()">导出预警报告</el-button>
@@ -50,10 +51,9 @@
 				<el-button class="" type="primary" plain @click="exportWarningName()">导出预警名单</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-button class="" type="warning" plain @click="handleClick('1')">转入危机库</el-button>
+				<el-button class="" :disabled="isJoincrisis" type="warning" plain @click="handleClick('3')">转入危机库</el-button>
 			</el-col>
 			<!-- <el-col :span="1.5">
-
 				<el-button class="" type="primary" v-if="visType!='18'" plain
 					@click="AgainReferral('1')">转介</el-button>
 			</el-col> -->
@@ -100,10 +100,11 @@
 					<el-table-column prop="scaleName" label="预警量表" show-overflow-tooltip />
 					<el-table-column prop="visName" label="处理状态" show-overflow-tooltip >
                         <template #default="scope">
-							<!-- 0未处理，1已入库，2已解除） -->
+							<!-- 0未处理，1已入库，2已解除，3入库中） -->
 							<div v-if=" scope.row.orgTaskTester[0].interveneStatus == 0">未处理</div>
 							<div v-else-if=" scope.row.orgTaskTester[0].interveneStatus == 1">已入库</div>
 							<div v-else-if=" scope.row.orgTaskTester[0].interveneStatus == 2">已解除</div>
+							<div v-else-if=" scope.row.orgTaskTester[0].interveneStatus == 3">入库中</div>
 						</template>
 					</el-table-column>
 					<el-table-column prop="createTime" label="预警时间" show-overflow-tooltip />
@@ -171,7 +172,7 @@
 								flex-direction: column;
 								margin-right: 12px;
 								">
-									<div class=" spanRowView" v-for="(item, index) of scope.row.orgTaskReportList">
+									<div class=" spanRowView" v-for="(item, index) of scope.row.orgTaskTester">
 										<el-button size="small" type="primary"
 											v-hasPermi="['system:report:individualReport']" link
 											@click="lookReport(scope.row, index)">
@@ -179,7 +180,7 @@
 										</el-button>
 									</div>
 								</div>
-								<el-button size="small" type="primary" v-if="scope.row.orgTaskTester[0].referStatus==0"
+								<el-button size="small" type="primary" v-if="scope.row.orgTaskTester[0].interveneStatus==0"
 									v-hasPermi="['system:orgWarning:warningProcessing']" link
 									@click="handleClick('2',scope.row)">
 									预警处理
@@ -189,8 +190,8 @@
 									查看干预记录
 								</el-button> -->
 								<el-button size="small" type="primary" link @click="lookRecoed(scope.row)"
-									v-if="scope.row.interveneStatus == 1 || scope.row.orgTaskTester[0].interveneStatus == 2">
-									{{ scope.row.interveneStatus == 1 ? '入库记录' : '解除记录'}}
+									v-if="scope.row.orgTaskTester[0].interveneStatus == 1 || scope.row.orgTaskTester[0].interveneStatus == 2">
+									{{ scope.row.orgTaskTester[0].interveneStatus == 1 ? '入库记录' : '解除记录'}}
 								</el-button>
 							</div>
 						</template>
@@ -218,24 +219,28 @@
             <div class="el-drawer-line"></div>
             <div class="contentBox" v-if="showRecord">
                 <div class="textCCC numBox" v-if="isPl">你已选择<span class="textRed">{{this.selecteds.length}}个人</span>，请继续完善一下信息</div>
-                <div class="textCCC" style="padding-bottom: 10px;">请选择你要处理的方式</div>
-                <div style="margin-bottom:10px ;">
-                    <el-radio-group v-model="form.interveneType" class="ml-4">
-                        <el-radio-button label="2">解除预警</el-radio-button>
-                        <el-radio-button label="1">转入危机库</el-radio-button>
-                    </el-radio-group>
-                </div>
+				<!-- <div class="zhuBox">注:请先在组织结构中完善负责人信息，若未设置负责人发送后将无人接收该消息。请您知晓!</div> -->
+                <div style="margin-bottom:10px ;display:flex;align-items: center;margin-top: 20px;">
+				 	<div class="" style="padding-right: 6px;color: #606266;">请选择你要处理的方式：</div>
+					<div >
+						<el-radio-group v-model="form.interveneType" class="ml-4" @change="interChange">
+							<el-radio-button label="2">解除预警</el-radio-button>
+							<el-radio-button label="1">转入危机库</el-radio-button>
+						</el-radio-group>
+					</div>
+			    </div>
                 <div style="margin: 15px 0;" v-if="form.interveneType == 1">
                     <div class="typeBtnBox">
+						<span style="color: red;">*</span>
                         危险等级：
-                        <div @click="clickBtn('1')" :class="['typeBtn', 'baccGreen',degreeType == 1 && 'selectDegreeBtn' ]">关注  
-                        </div>
-                        <div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'selectDegreeBtn']">风险
-                        </div>
-                        <div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'selectDegreeBtn']">高危
-                        </div>
-                        <div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'selectDegreeBtn']">管控
-                        </div>
+						<div @click="clickBtn('1')" :class="['typeBtn', 'normal',degreeType == 1 && 'Selnormal' ]">关注  
+						</div>
+						<div @click="clickBtn('2')" :class="['typeBtn', 'baccyellow',degreeType == 2 && 'Selbaccyellow']">风险
+						</div>
+						<div @click="clickBtn('3')" :class="['typeBtn', 'baccOrgin',degreeType == 3 && 'SelbaccOrgin']">高危
+						</div>
+						<div @click="clickBtn('4')" :class="['typeBtn', 'baccRed',degreeType == 4 && 'SelbaccRed']">管控
+						</div>
                     </div>
                 </div>
                 <el-form
@@ -267,13 +272,19 @@
                         />
                     </el-form-item>
                 </el-form>
-                <div class="selectTeBox">
+                <div class="selectTeBox" v-if="form.interveneType==2">
                     点击以下文字可直接进行选择:
                     <div class="selectTeItem" @click="selectText('1')">根据人员测评时长判定人员作答不合理，建议重新测评</div>
                     <div class="selectTeItem" @click="selectText('2')">测评人的测评数据存在前后矛盾问题，建议重新测评</div>
                     <div class="selectTeItem" @click="selectText('3')">测评人员数据存在严重的虚假/不认真测评，数据无效</div>
                     <div class="selectTeItem" @click="selectText('4')">经线下沟通，该学生各项心理状态正常，解除预警</div>
                     <div class="selectTeItem" @click="selectText('5')">其他问题解除</div>
+                </div>
+				<div class="selectTeBox" v-if="form.interveneType==1">
+                    点击以下文字可直接进行选择:
+                    <div class="selectTeItem" @click="selectText('6')">线下沟通，该人员确实存在心理问题，需要重点关注</div>
+                    <div class="selectTeItem" @click="selectText('7')">量表反馈问题有待专业心理咨询师评估，请重点关注</div>
+                    <div class="selectTeItem" @click="selectText('8')">其他问题需要转入危机库进行</div>
                 </div>
             </div>
             <div v-if="showRecord" slot="footer" class="el-drawer-btns">
@@ -381,7 +392,7 @@
 				open:false,
 				isPl:false,
 				form:{
-					interveneType:1,
+					interveneType:2,
 					interveneContent:'',
 					warnType:'0',
 					dataJson:[],
@@ -392,7 +403,7 @@
 					interveneContent: [
 						{
 							required: true,
-							message: "解除内容不能为空",
+							message: "不能为空",
 							trigger: "blur",
 						},
 					],
@@ -402,7 +413,8 @@
 				clicktype:'',
 				showRecord:true,
 				recordDetail:{},
-                importData:{}
+                importData:{},
+				isJoincrisis:false
 			};
 		},
 		components: {
@@ -410,6 +422,9 @@
 			warningRecord,
 		},
 		methods: {
+			interChange(){
+				this.form.interveneContent = ''
+			},
             changeShowOption(val) {
 				setStorage("showOptionIcon", val)
 				this.showOptionIcon = val
@@ -538,7 +553,7 @@
             },
 			lookRecoed(row){
 				this.showRecord = false
-				if(row.interveneStatus == 1){
+				if(row.orgTaskTester[0].interveneStatus == 1){
 					this.title = '入库记录'
 				} else {
 					this.title = '解除记录'
@@ -561,16 +576,23 @@
 			handleClick(type,row){
 				this.clicktype = type
 				this.showRecord = true
-				if(type == '1'){
+				if(type == '1' || type == '3'){
 					if(this.selecteds.length == 0){
 						this.$message.error('请选择需要处理的人员！')
 						return
 					}
 					this.isPl = true
-					this.title = '批量处理'
+					if(type == 1){
+						this.title = '批量处理'
+						this.form.interveneType = 2
+					}else {
+						this.title = '转入危机库'
+						this.form.interveneType = 1
+					}
 				} else {
 					this.isPl = false
 					this.title = '预警处理'
+					this.form.interveneType = 2
 					this.selectOne = row
 				}
 				this.open = true
@@ -620,16 +642,27 @@
 					(this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1
 				);
 			},
-
 			//单选操作
 			selectVal(rows, row) {
 				this.selecteds = rows;
 				this.tableCheckedVal = rows
+				if(this.selecteds.length == 0){
+					return this.isJoincrisis = true
+				}
+				this.isJoincrisis = this.selecteds.some(item => {
+					return item.orgTaskTester[0].interveneStatus != 0 
+				})
 			},
 			//全选
 			getSelectAllVal(val) {
 				this.selecteds = val
 				this.tableCheckedVal = val
+				if(this.selecteds.length == 0){
+					return this.isJoincrisis = true
+				}
+				this.isJoincrisis = this.selecteds.some(item => {
+					return item.orgTaskTester[0].interveneStatus != 0 
+				})
 			},
 			goWarningProcessing(type, row) {
 				if (type == "isBatch") {
@@ -742,6 +775,11 @@
 								arr.push(item.orgTaskTester[0].visId)
 								arr1.push(item.orgTaskTester[0].id + '-' + item.orgTaskTester[0].visId)
 							})
+						} else if(this.clicktype == 3) {
+							this.selecteds.forEach( item => {
+								arr.push(item.orgTaskTester[0].visId)
+								arr1.push(item.orgTaskTester[0].id + '-' + item.orgTaskTester[0].visId)
+							})
 						} else {
 							arr.push(this.selectOne.orgTaskTester[0].visId)
 							arr1.push(this.selectOne.orgTaskTester[0].id + '-' + this.selectOne.orgTaskTester[0].visId)
@@ -775,17 +813,23 @@
 			this.degreeType = type
 			},
 			selectText(type) {
-			if(type == '1'){
-				this.form.content = '根据人员测评时长判定人员作答不合理，建议重新测评'
-			} else if(type == '2'){
-				this.form.content = '测评人的测评数据存在前后矛盾问题，建议重新测评'
-			} else if(type == '3'){
-				this.form.content = '测评人员数据存在严重的虚假/不认真测评，数据无效'
-			} else if(type == '4'){
-				this.form.content = '经线下沟通，该学生各项心理状态正常，解除预警'
-			} else if(type == '5'){
-				this.form.content = '其他问题解除'
-			}
+				if(type == '1'){
+					this.form.interveneContent = '根据人员测评时长判定人员作答不合理，建议重新测评'
+				} else if(type == '2'){
+					this.form.interveneContent = '测评人的测评数据存在前后矛盾问题，建议重新测评'
+				} else if(type == '3'){
+					this.form.interveneContent = '测评人员数据存在严重的虚假/不认真测评，数据无效'
+				} else if(type == '4'){
+					this.form.interveneContent = '经线下沟通，该学生各项心理状态正常，解除预警'
+				} else if(type == '5'){
+					this.form.interveneContent = '其他问题解除'
+				} else if(type == '6'){
+					this.form.interveneContent = '线下沟通，该人员确实存在心理问题，需要重点关注'
+				} else if(type == '7'){
+					this.form.interveneContent = '量表反馈问题有待专业心理咨询师评估，请重点关注'
+				} else if(type == '8'){
+					this.form.interveneContent = '其他问题需要转入危机库进行'
+				}
 			},
 		},
 		mounted() {
@@ -830,10 +874,12 @@
 
 <style scoped>
 	.recorditem{
-		padding-bottom: 20px;
+		padding-bottom: 15px;
 	}
 	.recordBox{
 		padding: 20px 30px;
+		color: #666;
+		font-size: 14px;
 	}
 	.spanRowView {
 		width: 100%;
@@ -845,12 +891,13 @@
 	}
 	.textRed{
     color: red;
+	color: #409EFF;
 }
 .textCCC{
-    color: #999;
+    color: #666;
 }
 .numBox{
-    padding: 20px 0;
+    padding: 20px 0 0;
 }
 .selectTeBox{
     color: #999;
@@ -859,43 +906,86 @@
 .selectTeItem{
     margin: 10px 0;
     cursor: pointer;
+	color: #409EFF;
 }
 .contentBox{
     height: 92%;
     overflow-y: auto;
+	font-size: 14px;
 }
 .typeBtnBox{
     display: flex;
     font-size: 14px;
     color: #606266;
+	align-items: center;
 }
 .typeBtn{
-    padding: 5px 12px;
+    padding: 6px 21px;
     border-radius: 5px;
     color: #fff;
-    font-size: 12px;
-    margin: 0 10px;
+    font-size: 14px;
+    margin: 0 6px;
 	cursor: pointer;
 }
 .baccGreen{
-    background-color: rgb(25, 179, 11);
-    border: 2px solid rgb(25, 179, 11);
-
+    background-color: #B9FFD8;
+    border: 1px solid #13CE66;
+	  color: #13CE66;
+}
+.SelbaccGreen{
+    background-color: #13CE66;
+    border: 1px solid #13CE66;
+	  color: #fff;
 }
 .baccyellow{
-    background-color: rgb(212, 202, 9);
-    border: 2px solid rgb(212, 202, 9);
+    background-color: #FFEFC8;
+    border: 1px solid #FFC230;
+	  color: #FFC230;
+}
+.Selbaccyellow{
+    background-color: #FFC230;
+    border: 1px solid #FFC230;
+	  color: #FFF;
 }
 .baccOrgin{
-    background-color: rgb(234, 143, 7);
-    border: 2px solid rgb(234, 143, 7);
+    background-color: #FFCD9E;
+    border: 1px solid #EE913A;
+	  color: #EE913A;
+}
+.SelbaccOrgin{
+    background-color: #EE913A;
+    border: 1px solid #EE913A;
+	  color: #FFF;
 }
 .baccRed{
-    background-color: rgb(156, 9, 9);
-    border: 2px solid rgb(156, 9, 9);
+    background-color: #FFBDBE;
+    border: 1px solid #FB4D4F;
+	  color: #FB4D4F;
 }
-.selectDegreeBtn{
-    border-color: rgb(45, 80, 183);
-    /* color: rgb(45, 80, 183); */
+.SelbaccRed{
+    background-color: #FB4D4F;
+    border: 1px solid #FB4D4F;
+	  color: #FFF;
 }
+.normal{
+    background-color: #CCE4FF;
+    border: 1px solid #3794FE;
+    color:#3794FE
+
+}
+.Selnormal{
+    background-color: #3794FE;  
+    border: 1px solid #3794FE;
+    color:#fff
+}
+ .zhuBox{
+	width: 88%;
+	color: #FB4D4F;
+	padding-bottom: 20px;
+	font-size: 12px;
+	padding-top: 5px;
+ }
+  ::v-deep .el-radio-button__inner{
+	padding: 8px 28px !important;
+ }
 </style>

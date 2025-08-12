@@ -24,22 +24,23 @@
                     </div>
                 </div>
                 <div class="infoBox infoItem1">
-                    <div class="infoItem">家长姓名：<span>{{detailRow.parentName}}</span></div>
-                    <div class="infoItem">与学生关系：<span>{{detailRow.parentType}}</span></div>
-                    <div class="infoItem">联系方式：<span>{{detailRow.contactPhone}}</span></div>
-                    <div class="infoItem">现居住地址：<span>{{detailRow.contactAddress}}</span></div>
-                    <div class="infoItem">是否异地居住：<span>{{detailRow.differentPlacesFlag == 1 ? '是' :'否'}}</span></div>
-                    <div class="infoItem">家庭结构类型：<span>{{detailRow.familyType == 0 ? '原生': detailRow.familyType == 1 ? '单亲': detailRow.familyType == 2 ? '重组':'留守'}}</span></div>
+                    <div class="infoItem">家长姓名：<span>{{detailRow.parentName ? detailRow.parentName : '--'}}</span></div>
+                    <div class="infoItem">与危机人关系：<span>{{detailRow.parentType ? detailRow.parentType : '--'}}</span></div>
+                    <div class="infoItem">联系方式：<span>{{detailRow.contactPhone ? detailRow.contactPhone : '--'}}</span></div>
+                    <div class="infoItem">现居住地址：<span>{{detailRow.contactAddress ? detailRow.contactAddress: '--'}}</span></div>
+                    <div class="infoItem">是否异地居住：<span>{{detailRow.differentPlacesFlag == '' ? '--' : detailRow.differentPlacesFlag == 1 ? '是' :'否'}}</span></div>
+                    <div class="infoItem">家庭结构类型：<span>{{detailRow.familyType == '' ? '--':detailRow.familyType == 0 ? '原生': detailRow.familyType == 1 ? '单亲': detailRow.familyType == 2 ? '重组':'留守'}}</span></div>
                     <div class="infoItem">兄弟姐妹数量：<span>{{detailRow.familNum}}</span></div>
                     <div class="infoItem">亲子评分关系：
 						<span>
-							{{detailRow.relationshipRating == 0 ? '亲密': detailRow.relationshipRating == 1 ? '一般':detailRow.relationshipRating == 2 ? '紧张' : "敌对"}}
+							{{detailRow.relationshipRating == '' ? '--' : detailRow.relationshipRating == 0 ? 
+                            '亲密': detailRow.relationshipRating == 1 ? '一般' : detailRow.relationshipRating == 2 ? '紧张' : "敌对"}}
 						</span></div>
                     <div class="infoItem">紧急联系人电话1：
-						<span>{{detailRow.emergencyContactOne}}</span>
+						<span>{{detailRow.emergencyContactOne ? detailRow.emergencyContactOne : '--'}}</span>
 					</div>
                     <div class="infoItem">紧急联系人电话2：
-						<span>{{detailRow.emergencyContactTwo}}</span>
+						<span>{{detailRow.emergencyContactTwo ? detailRow.emergencyContactTwo : '--'}}</span>
 					</div>
                 </div>
                 <div class="tabBox" style="margin-top: 30px;">
@@ -50,19 +51,19 @@
                 </div>
                 <div class="infoBox">
                     <div class="infoItem1">
-                        <div class="infoItem">发生时间<span>{{detailRow.happenDate}}  </span></div>
-                        <div class="infoItem">处理时间：<span>{{detailRow.conversationDate}}</span></div>
-                        <div class="infoItem">相关人员：<span>{{detailRow.relevantUserName}}</span></div>
+                        <div class="infoItem">发生时间：<span>{{detailRow.happenDate ? detailRow.happenDate : '--'}}</span></div>
+                        <div class="infoItem">处理时间：<span>{{detailRow.conversationDate ? detailRow.conversationDate : '--'}}</span></div>
+                        <div class="infoItem">相关人员：<span>{{detailRow.relevantUserName ? detailRow.relevantUserName : '--'}}</span></div>
                     </div>
-                    <div class="infoItem">事件概述<span>{{detailRow.summary}}</span></div>
-                    <div class="infoItem">处理方案：<span>{{detailRow.programme}}</span></div>
-                    <div class="infoItem">处理结果：<span>{{detailRow.result}}</span></div>
-                    <div class="infoItem">备注：<span>{{detailRow.remark}}</span></div>
+                    <div class="infoItem">事件概述：<span>{{detailRow.summary ? detailRow.summary : '--'}}</span></div>
+                    <div class="infoItem">处理方案：<span>{{detailRow.programme ? detailRow.programme : '--'}}</span></div>
+                    <div class="infoItem">处理结果：<span>{{detailRow.result ? detailRow.result :'--'}}</span></div>
+                    <div class="infoItem">备注：<span>{{detailRow.remark ? detailRow.remark : '--'}}</span></div>
                     <div class="infoItem">
 						附件 :
 						<div v-if="detailRow.enclosureName" style="display: flex;flex-direction: column;align-items: self-start; ">
 							<el-button size="small" type="primary" style="margin: 0;"
-								v-for="(item,index) of detailRow.enclosureName.split('#')" :key="index" link
+								v-for="(item,index) of detailRow.enclosureName.split(',')" :key="index" link
 								@click="downLoad(index)">{{item}}</el-button>
 						</div>
 						<span v-else>暂无</span>
@@ -97,7 +98,7 @@
 
 		methods: {
 			downLoad(index) {
-				window.open(this.detailRow.uploadFile.split("#")[index], '_self')
+				window.open(this.detailRow.enclosure.split(',')[index], '_self')
 			},
 			goBack(){
             	this.$router.back()
@@ -109,10 +110,6 @@
 				}
 				getEventDetail(data).then(res => {
 					this.detailRow = res.data
-					if (this.detailRow.enclosureName) {
-						this.detailRow.enclosureName = this.detailRow.enclosureName.split(",");
-						this.detailRow.enclosure = this.detailRow.enclosure.split(",");
-					}
 					getData("sys_user_sex").then(res => {
 						this.sexList = res.data
 						this.sexList.forEach(item => {

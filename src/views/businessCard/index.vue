@@ -48,14 +48,20 @@
 				document.body.removeChild(link);
 			},
 			cvLink() {
-				navigator.clipboard.writeText(this.msg);
-				this.$message({
-					message: '复制成功',
-					type: 'success'
-				});
+				console.log(getStorage('touristTask'));
+				if(getStorage('touristTask') == '0'){
+					navigator.clipboard.writeText(this.msg);
+					this.$message({
+						message: '复制成功',
+						type: 'success'
+					});
+				}else {
+					this.$message.warning('该单位暂未开启游客功能')
+					return
+				}
+
 			},
 			getQrCode() {
-
 				getWXQrCode().then(res => {
 					let objectUrl = URL.createObjectURL(res) //生成一个url
 					this.imgUrl = objectUrl; //image是图片的路径
