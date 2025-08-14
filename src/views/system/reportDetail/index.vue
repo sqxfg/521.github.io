@@ -355,6 +355,7 @@ export default {
             sex: this.queryParams.sex,
             scaleName: this.queryParams.scaleName,
             searchValue: this.queryParams.searchValue,
+            strId: this.queryParams.strId,
           }
         } else {
           data = {
@@ -363,6 +364,7 @@ export default {
             sex: this.queryParams.sex,
             scaleName: this.queryParams.scaleName,
             searchValue: this.queryParams.searchValue,
+            strId: this.queryParams.strId,
           }
         }
 
@@ -384,6 +386,7 @@ export default {
             sex: this.queryParams.sex,
             scaleName: this.queryParams.scaleName,
             searchValue: this.queryParams.searchValue,
+            strId: this.queryParams.strId,
           }
         } else {
           data = {
@@ -391,6 +394,7 @@ export default {
             sex: this.queryParams.sex,
             scaleName: this.queryParams.scaleName,
             searchValue: this.queryParams.searchValue,
+            strId: this.queryParams.strId,
           }
         }
 
@@ -416,6 +420,7 @@ export default {
             sex: this.queryParams.sex,
             scaleName: this.queryParams.scaleName,
             searchValue: this.queryParams.searchValue,
+            strId: this.queryParams.strId,
           }
         } else {
 
@@ -424,6 +429,7 @@ export default {
             sex: this.queryParams.sex,
             scaleName: this.queryParams.scaleName,
             searchValue: this.queryParams.searchValue,
+            strId: this.queryParams.strId,
           }
         }
         this.importData = {
