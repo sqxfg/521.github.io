@@ -348,7 +348,7 @@ export default {
             this.tableCheckedVal.forEach(item => {
                 arr.push(item.id)
             })
-            this.download('/system/crisisLibrary/export', { ids: arr })
+            this.download('/system/crisisInterventionRecords/export', { id: arr.join(',') }, `入库预审列表${new Date().getTime()}.xlsx`)
         },
         cancel() {
             this.open = false
