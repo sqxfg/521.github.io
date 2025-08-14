@@ -42,20 +42,20 @@
                 <el-option label="已完成" value="1"/>
               </el-select>
             </el-form-item>
-<!--            <el-form-item prop="valid">-->
-<!--              <el-select v-model="queryParams.valid" placeholder="请选择测评效度">-->
-<!--                <el-option label="有效" value="0"/>-->
-<!--                <el-option label="无效" value="1"/>-->
-<!--              </el-select>-->
-<!--            </el-form-item>-->
-<!--            <el-form-item prop="warnLevel">-->
-<!--              <el-select v-model="queryParams.warnLevel" placeholder="请选择预警状态">-->
-<!--                <el-option label="正常" value="0"/>-->
-<!--                <el-option label="轻度" value="1"/>-->
-<!--                <el-option label="中度" value="1"/>-->
-<!--                <el-option label="重度" value="1"/>-->
-<!--              </el-select>-->
-<!--            </el-form-item>-->
+            <!--            <el-form-item prop="valid">-->
+            <!--              <el-select v-model="queryParams.valid" placeholder="请选择测评效度">-->
+            <!--                <el-option label="有效" value="0"/>-->
+            <!--                <el-option label="无效" value="1"/>-->
+            <!--              </el-select>-->
+            <!--            </el-form-item>-->
+            <!--            <el-form-item prop="warnLevel">-->
+            <!--              <el-select v-model="queryParams.warnLevel" placeholder="请选择预警状态">-->
+            <!--                <el-option label="正常" value="0"/>-->
+            <!--                <el-option label="轻度" value="1"/>-->
+            <!--                <el-option label="中度" value="1"/>-->
+            <!--                <el-option label="重度" value="1"/>-->
+            <!--              </el-select>-->
+            <!--            </el-form-item>-->
             <el-form-item>
               <el-button icon="Search" type="primary" @click="search">搜索</el-button>
               <el-button icon="refresh" @click="reset">重置</el-button>
@@ -341,6 +341,7 @@ export default {
     exportView(e) {
       console.log(e)
       console.log(this.tableCheckedVal)
+      console.log(this.visitorIds)
       if (e != '0') {
         this.showDialog = true
       }
@@ -350,7 +351,10 @@ export default {
           data = {
             taskId: this.queryParams.taskId,
             status: this.queryParams.status,
-            orgId: getStorage("orgId")
+            orgId: getStorage("orgId"),
+            sex: this.queryParams.sex,
+            scaleName: this.queryParams.scaleName,
+            searchValue: this.queryParams.searchValue,
           }
         } else {
           data = {
@@ -361,7 +365,6 @@ export default {
             searchValue: this.queryParams.searchValue,
           }
         }
-
 
         this.importData = {
           title: "导出列表",
@@ -445,14 +448,22 @@ export default {
             tenantName: getTenantName(),
             exportType: "0",
             orgId: getStorage("orgId"),
-            strId: this.queryParams.strId
+            strId: this.queryParams.strId,
+            sex: this.queryParams.sex,
+            scaleName: this.queryParams.scaleName,
+            searchValue: this.queryParams.searchValue,
+            visIds: this.visitorIds,
           }
         } else {
           data = {
             taskId: this.queryParams.taskId,
             tenantName: getTenantName(),
             exportType: "0",
-            strId: this.queryParams.strId
+            strId: this.queryParams.strId,
+            sex: this.queryParams.sex,
+            scaleName: this.queryParams.scaleName,
+            searchValue: this.queryParams.searchValue,
+            visIds: this.visitorIds,
           }
         }
         this.importData = {
@@ -469,6 +480,16 @@ export default {
         console.log(data)
         if (this.tableCheckedVal.length == 0) {
           this.importData.content = "您是否要导出所有人员数据报告?"
+        }
+        if (this.tableCheckedVal.length != 0) {
+          this.importData.content = `你已选中${this.tableCheckedVal.length}个人，共计${reportNum}份报告。您是否要导出这些人员数据报告?`
+        }
+        if (this.tableCheckedVal.length > 20) {
+          this.$message({
+            message: "最多选中20个人员导出！",
+            type: "warning",
+          });
+          return
         }
         if (getStorage('reportsLimitation') == '0') {
           this.showDialog = true
@@ -554,13 +575,19 @@ export default {
         if (!this.tableCheckedVal.some(item => item.id === row.id)) {
           let p = {
             id: row.id,
+            visId: row.visId,
             name: row.visName,
             reportData: row.orgTaskReportList
           }
           this.tableCheckedVal.push(p)
           this.visitorIds = ""
-          this.tableCheckedVal.forEach((item)=>{
-            this.visitorIds = this.visitorIds + item.id+"，"
+          this.tableCheckedVal.forEach((item,index)=>{
+            if (index == this.tableCheckedVal.length-1){
+              this.visitorIds = this.visitorIds + item.visId
+            }else {
+              this.visitorIds = this.visitorIds + item.visId+","
+            }
+
           })
         }
       } else {
@@ -568,8 +595,13 @@ export default {
           if (item.id == row.id) {
             this.tableCheckedVal.splice(index, 1)
             this.visitorIds = ""
-            this.tableCheckedVal.forEach((item)=>{
-              this.visitorIds = this.visitorIds + item.id+"，"
+            this.tableCheckedVal.forEach((item,index)=>{
+              if (index == this.tableCheckedVal.length-1){
+                this.visitorIds = this.visitorIds + item.visId
+              }else {
+                this.visitorIds = this.visitorIds + item.visId+","
+              }
+
             })
           }
         })
@@ -586,13 +618,19 @@ export default {
         val.forEach(item => {
           let p = {
             id: item.id,
+            visId: item.visId,
             name: item.visName,
             reportData: item.orgTaskReportList
           }
           this.tableCheckedVal.push(p)
           this.visitorIds = ""
-          this.tableCheckedVal.forEach((item)=>{
-            this.visitorIds = this.visitorIds + item.id+"，"
+          this.tableCheckedVal.forEach((item,index)=>{
+            if (index == this.tableCheckedVal.length-1){
+              this.visitorIds = this.visitorIds + item.visId
+            }else {
+              this.visitorIds = this.visitorIds + item.visId+","
+            }
+
           })
         })
       }
