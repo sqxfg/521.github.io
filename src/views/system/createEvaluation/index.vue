@@ -98,7 +98,11 @@
 					</div>
 				</el-form-item>
 			</el-form>
+<<<<<<< HEAD
       <div style="height: 100px"></div>
+=======
+      <div style="height: 20px"></div>
+>>>>>>> 7f09a2cd59fe3e490c8f0bfaf2f909ae490a5375
 			<div class="btnBox">
 				<el-button @click="cancel('queryForm')">取消</el-button>
 				<el-button :loading="status" type="primary" @click="submitForm('formVal')" class="margin_f_20">保存</el-button>
@@ -530,7 +534,15 @@
   .btnBox{
     position: sticky !important;
     background-color: white;
+<<<<<<< HEAD
     bottom: 35px !important;
+=======
+    bottom: 0px !important;
+    z-index: 9;
+    height: 100px;
+    align-items: start;
+    padding-top: 20px;
+>>>>>>> 7f09a2cd59fe3e490c8f0bfaf2f909ae490a5375
   }
   .app-main{
     height: calc(100vh - 100px);
