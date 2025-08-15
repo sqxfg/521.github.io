@@ -203,7 +203,7 @@ export default {
           detailRow: JSON.stringify(row),
           isStu: "1",
           isWeek: "1",
-          id:row.id
+          id:row.id,
         },
       });
     },
