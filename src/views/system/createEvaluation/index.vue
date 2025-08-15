@@ -408,7 +408,7 @@
 				let data = {
 					pageNum: 1,
 					pageSize: 1000,
-					orgId: localStorage.getItem("orgId")
+					orgId: localStorage.getItem("orgId"),
 				}
 				getContactName(data).then(res => {
 					this.contactNameList = res.rows
