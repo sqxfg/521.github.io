@@ -16,8 +16,8 @@
 					:disabled-date="disabledDate" type="datetime" align="right" placeholder="请选择补测结束时间">
 				</el-date-picker>
 			</el-form-item>
-      <div class="fontStyle">注：单次测评只能补测一次</div>
-      <p  style="font-size: 13px;width: 95%;color: #999999">*若补测类型包含测评无效人员，发起补测后系统将自动删除无效的测评报告，若需保留请在补测前导出</p>
+      <div class="fontStyle" style="color: #999999">注：1/单次测评只能补测一次</div>
+      <p  style="font-size: 13px;width: 90%;color: #999999;margin-left: 28px;">2/若补测类型包含测评无效人员，发起补测后系统将自动删除无效的测评报告，若需保留请在补测前导出</p>
 		</el-form>
 		<div slot="footer" class="el-drawer-btns">
 			<el-button @click="cancel('formVal')">取 消</el-button>
