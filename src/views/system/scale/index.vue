@@ -5,7 +5,7 @@
 		    	<left></left>
 		    </el-tab-pane>
 		    <el-tab-pane label="关联单位量表" name="right">
-		    	<right ></right>
+		    	<right></right>
 		    </el-tab-pane>
 		  </el-tabs>
 	</div>

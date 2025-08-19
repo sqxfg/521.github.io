@@ -20,7 +20,6 @@
 		</el-form>
 		<el-row :gutter="10" class="mb8" >
 			<el-col :span="1.5" v-hasPermi="['system:criticalIncident:add']">
-				
 				<el-button class="_btn" plain type="primary" @click="add('')">添加事件</el-button>
 			</el-col>
 		</el-row>
