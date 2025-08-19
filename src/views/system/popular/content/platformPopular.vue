@@ -45,6 +45,7 @@
 			<el-button type="warning" plain @click="handleBachStatus('1')" v-hasRole="['admin']">批量下架</el-button>
 			<el-button type="warning" plain @click="handleBachEnable('0')" v-if="!adminStatus">批量启用</el-button>
 			<el-button type="warning" plain @click="handleBachEnable('1')" v-if="!adminStatus">批量禁用</el-button>
+			<el-button type="primary" plain @click="clickSyn" v-if="userName == 'admin'">批量添加精选</el-button>
 		</el-row>
 		<el-table :data="tableList" v-loading="loading" style="width: 100%" @selection-change="handleSelectionChange">
 			<template #empty>
@@ -301,6 +302,8 @@
 	import Editor from "@/components/Editor";
 	import uploadALY from "@/components/uploadALY";
 	import useUserStore from "@/store/modules/user";
+	import { batchAddHandpick } from "@/api/system/psyCourse";
+	import { ElMessageBox } from 'element-plus'
 	const userStore = useUserStore();
 	const adminStatus = computed(() => userStore.adminStatus);
 	import variables from "@/assets/styles/variables.module.scss";
@@ -437,10 +440,36 @@
 			trigger: "blur",
 		}, ],
 	};
-
+	const clickSyn = () => {
+		let title = ref('')
+		if(tableCheckVal.value.length == 0){
+			proxy.$modal.msgError("请选择选择数据");
+      		return
+		} else{
+			title = '确认将选择的数据添加到精选？'
+		}
+		ElMessageBox.confirm( title, { confirmButtonText: '确认', cancelButtonText: '取消', type: 'warning', }
+		).then(() => {
+			const idArr = ref([])
+			if(tableCheckVal.value.length > 0 ){
+				tableCheckVal.value.forEach(item => {
+					idArr.value.push(item.id)
+				})
+			}
+			const ids = idArr.value.join(',')
+			console.log(ids);
+			batchAddHandpick({ids:ids,handpick:1}).then(res => {
+				proxy.$modal.msgSuccess("添加精选成功");
+			})
+		}).catch(() => {
+			title = ''
+		})
+	}
 	const checkedList = ref([]);
 	const loading = ref(false);
 	const labelList = ref([]);
+	const tableCheckVal=ref([])
+	const userName = getStorage('userName')
 	const upload = reactive({
 		// 设置上传的请求头部
 		headers: {
@@ -787,6 +816,7 @@
 	};
 	const handleSelectionChange = (arr) => {
 		checkedList.value = arr;
+		tableCheckVal.value = arr
 	};
 	const handleClose = () => {
 		reset();

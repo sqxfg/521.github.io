@@ -33,7 +33,6 @@
     </el-form>
     <el-row class="mb8">
       <el-button type="primary" plain @click="handleAddFun" v-hasPermi="['popular:handpick:add']">添加精选</el-button>
-      <el-button type="primary" plain @click="clickSyn">一键同步</el-button>
     </el-row>
     <el-table :data="tableList" v-loading="loading" style="width: 100%" @selection-change="handleSelectionChange">
       <template #empty>
@@ -147,7 +146,6 @@ const pickerVal = ref("");
 const labelList = ref([]);
 const total = ref(0);
 const tableList = ref([]);
-const tableCheckVal = ref([]);
 //方法区域========================================================
 //时间选择监听
 const pickerChange = (val) => {
@@ -183,22 +181,6 @@ const resetQuery = () => {
   proxy.resetForm("queryFormRef");
   queryParams.value.pageNum = 1;
   getList();
-};
-const handleSelectionChange = (row) => {
-  tableCheckVal.value = row
-  console.log(tableCheckVal.value);
-};
-
-// 一键同步
-const clickSyn = () => {
-  const idArr = ref([])
-  if(tableCheckVal.value.length > 0 ){
-    tableCheckVal.value.forEach(item => {
-      idArr.value.push(item.id)
-    })
-  }
-  const ids = idArr.value.join(',')
-  console.log(ids);
 };
 
 const handleLook = (e) => {

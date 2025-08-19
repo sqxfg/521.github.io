@@ -22,13 +22,15 @@
 					<el-option label="已完善" value="1" />
 				</el-select>
 			</el-form-item>
-			<!-- <el-form-item prop="interveneStatus">
-				<el-select placeholder="请选择预警处理状态" v-model="queryParams.interveneStatus">
-					<el-option label="未处理" value="0" />
-					<el-option label="干预中" value="1" />
-					<el-option label="已解除" value="2" />
+			<el-form-item prop="grade">
+				<el-select placeholder="请选择危机状态" v-model="queryParams.grade">
+					<el-option label="正常" value="0" />
+					<el-option label="关注" value="1" />
+					<el-option label="风险" value="2" />
+					<el-option label="高危" value="3" />
+					<el-option label="管控" value="4" />
 				</el-select>
-			</el-form-item> -->
+			</el-form-item>
 			<el-form-item>
 				<el-button type="primary" icon="Search" @click="search">搜索</el-button>
 				<el-button icon="refresh" @click="reset">重置</el-button>
@@ -91,27 +93,8 @@
 						<div v-else>已完善</div>
 					</template>
 				</el-table-column>
-				<el-table-column prop="warnLevel" label="危机状态" show-overflow-tooltip>
-					<template #default="scope">
-						<!-- 0正常 1轻度 2中度 3重度 -->
-						<div v-for="(item, index) of warnLevel">
-							<div v-if="scope.row.healthStatus == index">{{ item }}</div>
-						</div>
-					</template>
+				<el-table-column prop="gradeLevelName" label="危机状态" show-overflow-tooltip>
 				</el-table-column>
-				<!-- <el-table-column prop="interveneStatus" label="预警处理状态" show-overflow-tooltip>
-					<template #default="scope">
-						<div v-if="scope.row.interveneStatus==0">
-							未处理
-						</div>
-						<div v-else-if="scope.row.interveneStatus==1">
-							干预中
-						</div>
-						<div v-else-if="scope.row.interveneStatus==2">
-							已解除
-						</div>
-					</template>
-				</el-table-column> -->
 				<el-table-column label="操作" width="250">
 					<template #default="scope">
 						<el-button size="small" type="primary" link @click="goArchivesDetail(scope.row)">查看电子档案
@@ -120,8 +103,6 @@
 							@click="sendArchives(scope.row.visitorId, '0')">发送档案完善
 						</el-button>
 					</template>
-
-
 				</el-table-column>
 			</el-table>
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
@@ -209,7 +190,7 @@ export default {
 				searchValue: "",
 				pageNum: 1,
 				pageSize: 10,
-				// interveneStatus: "",
+				grade: "",
 				strId: "",
 				commissioner: []
 			}, //列表接口数据
@@ -268,7 +249,7 @@ export default {
 				commissioner: this.queryParams.commissioner.join(","),
 				status: this.queryParams.status,
 				perfectType: this.queryParams.perfectType,
-				// interveneStatus: this.queryParams.interveneStatus,
+				grade: this.queryParams.grade,
 				orgId: getStorage("orgId"),
 				// 选中的人员ID
 				userId: this.tableCheckedIds.length ? [...new Set(this.tableCheckedIds)].join(',') : 1

@@ -4,7 +4,7 @@
 			<el-tab-pane label="本单位科普" name="0" v-if="!adminStatus">
 				<organPopular></organPopular>
 			</el-tab-pane>
-			<el-tab-pane  label="上级科普" name="1" v-if="!adminStatus&&(level!=0)">
+			<el-tab-pane  label="上级科普" name="1" >
 				<superiorPopular v-if="activeName=='1'"></superiorPopular>
 			</el-tab-pane>
 		    <el-tab-pane label="平台科普" name="2">
