@@ -26,7 +26,7 @@
 						<el-switch v-model="scope.row.handpickStatus"
 							@change="handleSwitchChange(scope.row)"></el-switch>
 					</template>
-
+ 
 				</el-table-column>
 			</el-table>
 			<pagination :total="total" v-model:page="addform.pageNum" v-model:limit="addform.pageSize"
