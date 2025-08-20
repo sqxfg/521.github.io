@@ -475,7 +475,6 @@
 				})
 			}
 			const ids = idArr.value.join(',')
-			console.log(ids);
 			batchAddHandpick({ids:ids,handpick:1}).then(res => {
 				proxy.$modal.msgSuccess("添加精选成功");
 			})
@@ -570,7 +569,6 @@
 	};
 	//时间选择监听
 	const pickerChange = (val) => {
-		console.log(val);
 		if (val) {
 			//queryParams.value.params={
 			queryParams.value.params.beginTime = val[0];
@@ -582,7 +580,6 @@
 			queryParams.value.params.endTime = undefined;
 			//}
 		}
-		console.log(queryParams.value.params.beginTime, "sss");
 	};
 	//编辑
 	const handleUpdate = (e) => {
@@ -779,7 +776,6 @@
 	};
 	//上架
 	const handleStatus = (e) => {
-		console.log(e);
 		let rowId = e.id;
 		proxy.$modal
 			.confirm("确认上架该科普？")
@@ -797,7 +793,6 @@
 	};
 	const handleQuery = () => {
 		queryParams.value.pageNum = 1;
-		console.log(queryParams.value);
 		getList();
 	};
 	const resetQuery = () => {
@@ -848,15 +843,16 @@
 	};
 	const submitForm = () => {
 		/*  */
-		console.log(title.value,equipmentIds);
-		console.log(addform.value.softwareBrands);
 		if(title.value == '批量设置终端'){
-			console.log(equipmentIds.value);
-			addform.value.softwareBrand = addform.value.softwareBrands.join(",")
-			batchSetSoftwareBrand({ids:equipmentIds.value,softwareBrand:addform.value.softwareBrands.join(',')}).then(res => {
-				proxy.$modal.msgSuccess("添加精选成功");
-				open.value = false
-				getList()
+			proxy.$refs["addformRef"].validate((valid) => {
+				if(valid){
+					addform.value.softwareBrand = addform.value.softwareBrands.join(",")
+					batchSetSoftwareBrand({ids:equipmentIds.value,softwareBrand:addform.value.softwareBrands.join(',')}).then(res => {
+						proxy.$modal.msgSuccess("添加精选成功");
+						open.value = false
+						getList();
+					})
+				}
 			})
 		}else{
 			if (addform.value.text) {
@@ -883,7 +879,6 @@
 				if (valid) {
 					if (radioVal.value == "1" || radioVal.value == "2") {
 						addform.value.url = videoId.value;
-						console.log(addform.value, "9");
 						addform.value.orgId = getStorage("orgId");
 					}
 					addContent();
