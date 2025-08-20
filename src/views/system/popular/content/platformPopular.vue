@@ -45,7 +45,8 @@
 			<el-button type="warning" plain @click="handleBachStatus('1')" v-hasRole="['admin']">批量下架</el-button>
 			<el-button type="warning" plain @click="handleBachEnable('0')" v-if="!adminStatus">批量启用</el-button>
 			<el-button type="warning" plain @click="handleBachEnable('1')" v-if="!adminStatus">批量禁用</el-button>
-			<el-button type="primary" plain @click="clickSyn" v-if="userName == 'admin'">批量添加精选</el-button>
+			<el-button type="primary" plain @click="clickSyn('1')" v-if="userName == 'admin'">批量添加精选</el-button>
+      		<el-button type="primary" plain @click="clickSyn('0')" v-if="userName == 'admin'">批量取消精选</el-button>
 			<el-button type="primary" plain @click="settingTerminal" v-if="userName == 'admin'">批量设置终端</el-button>
 		</el-row>
 		<el-table :data="tableList" v-loading="loading" style="width: 100%" @selection-change="handleSelectionChange">
@@ -458,13 +459,17 @@
 		equipmentIds.value = idArr.value.join(',')
 		open.value = true
 	}
-	const clickSyn = () => {
+	const clickSyn = (type) => {
 		let title = ref('')
 		if(tableCheckVal.value.length == 0){
 			proxy.$modal.msgError("请选择数据");
       		return
 		} else{
-			title = '确认将选择的数据添加到精选？'
+			if(type == '1'){
+				title = '确认将选择的数据添加到精选？'
+			} else {
+				title = '确认将选择的数据取消精选？'
+			}
 		}
 		ElMessageBox.confirm( title, { confirmButtonText: '确认', cancelButtonText: '取消', type: 'warning', }
 		).then(() => {
@@ -475,8 +480,8 @@
 				})
 			}
 			const ids = idArr.value.join(',')
-			batchAddHandpick({ids:ids,handpick:1}).then(res => {
-				proxy.$modal.msgSuccess("添加精选成功");
+			batchAddHandpick({ids:ids,handpick:type}).then(res => {
+				proxy.$modal.msgSuccess("操作成功");
 			})
 		}).catch(() => {
 			title = ''
