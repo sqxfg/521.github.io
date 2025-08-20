@@ -94,6 +94,11 @@
 					</template>
 				</el-table-column>
 				<el-table-column prop="gradeLevelName" label="危机状态" show-overflow-tooltip>
+					<template #default="scope">
+						<div>
+							{{ scope.row.gradeLevelName == null	? '正常' : scope.row.gradeLevelName }}
+						</div>
+					</template>
 				</el-table-column>
 				<el-table-column label="操作" width="250">
 					<template #default="scope">

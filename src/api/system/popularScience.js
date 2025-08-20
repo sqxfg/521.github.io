@@ -212,3 +212,11 @@ export function popularSelectLabelList(orgId){
 }
 /* 科普精选===============================================================================================================结束 */
 
+//科普批量设置发布终端=========
+export function batchSetSoftwareBrand(data){
+	return request({
+		url:'/popular/content/batchSetSoftwareBrand',
+		method:'post',
+		data:data
+	})
+}
