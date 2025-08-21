@@ -37,7 +37,7 @@
 				<el-button class="_btn" plain type="primary" @click="perReminder()">人员提醒</el-button>
 			</el-col>
 			<el-col :span="1.5">
-				<el-button class="_btn" plain type="primary">人员转介</el-button>
+				<el-button class="_btn" plain type="primary" @click="AgainReferral">人员转介</el-button>
 			</el-col>
 			<el-col :span="1.5">
 				<el-button class="_btn" :disabled="isBatchInter" plain type="primary" @click="BatchInter('1')">批量干预</el-button>
@@ -70,7 +70,7 @@
 				</el-table-column>
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip width="200" />
 				<el-table-column prop="visTypeLabel" label="人员类型" show-overflow-tooltip />
-				<el-table-column prop="gradeLevelName" label="危险等级" show-overflow-tooltip>
+				<el-table-column prop="gradeLevelName" label="危机等级" show-overflow-tooltip>
 					<template #default="scope">
 						<div
 							:class="['tabBox',scope.row.grade == 0 ? 'SelbaccGreen' : scope.row.grade == 1 ? 'Selnormal' : scope.row.grade == 2 ? 'Selbaccyellow' : scope.row.grade == 3 ? 'SelbaccOrgin' : 'SelbaccRed']">
@@ -197,6 +197,11 @@ export default {
 		this.getSourceList()
 	},
 	methods: {
+		// 转介
+		AgainReferral(type) {
+			this.$message('【该功能正在升级中，请耐心等待】')
+			return
+		},
 		getSourceList() {
 			getDicts('crisis_source').then(res => {
 				this.sourceList = res.data

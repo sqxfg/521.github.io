@@ -47,6 +47,7 @@
 		</el-form>
 		<el-row class="mb8" >
 			<el-button type="primary" plain @click="handleAddFun" v-hasPermi="['system:training:add']">添加训练</el-button>
+			<el-button type="primary" plain @click="clickSyn" v-if="userName == 'admin'">一键同步</el-button>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList" ></right-toolbar>
 		</el-row>
 		<el-table :data="tableList" style="width: 100%" @selection-change="handleSelectionChange">
@@ -136,13 +137,13 @@
 
 <script setup>
 	import {getList,addData,getInfo,deleteData,selectLabelList,editData,setUpData,setTopData} from "@/api/system/mentalTraining"
+	import { trainingSynchronize } from "@/api/system/psyCourse";
 	import info from "./info.vue"
 	import {getStorage,getToken} from '@/utils/auth'
-
-
 	import useSettingsStore from '@/store/modules/settings'
+	import { ElMessageBox } from 'element-plus'
+	const userName = getStorage('userName')
 	const drawerOverWidth=computed(()=> useSettingsStore().drawerOverspreadWidth)
-
 	const { proxy } = getCurrentInstance();
 	const {
 		sys_file_type,
@@ -194,13 +195,12 @@
 	const InfoSource=ref("content")
 	const loading=ref(false)
 	const title=ref("添加训练")
-	
 	const total=ref(0)
-
 	const showSearch = ref(true);
 	const open=ref(false)
 	const tableList=ref([])
 	const labelList=ref([])
+	const tableCheckVal=ref([])
 	const pickerVal = ref('')
 	const tableRowId=ref();
 	const handleClose=()=>{
@@ -210,7 +210,6 @@
 		console.log(proxy,"7777",window)
 		//proxy.$refs.addDrawerRef.value.fullscreen=true
 	}
-	
 	const handleQuery=()=>{
 		  queryParams.value.pageNum = 1;
 		  getListFun();
@@ -241,11 +240,33 @@
     path: "/mentalTraining/training/edit",
 	query: { 
 		title: '添加训练',
-
 	},
   });
 	}
-
+	const clickSyn = () => {
+		let title = ref('')
+		if(tableCheckVal.value.length == 0){
+			title = '确认同步所有数据？'
+		} else{
+			title = '确认同步选择的数据？'
+		}
+		ElMessageBox.confirm( title, { confirmButtonText: '确认', cancelButtonText: '取消', type: 'warning', }
+		).then(() => {
+			const idArr = ref([])
+			if(tableCheckVal.value.length > 0 ){
+				tableCheckVal.value.forEach(item => {
+					idArr.value.push(item.id)
+				})
+			}
+			const ids = idArr.value.join(',')
+			console.log(ids);
+			trainingSynchronize({ids:ids}).then(res => {
+				proxy.$modal.msgSuccess("同步成功");
+			})
+		}).catch(() => {
+			title = ''
+		})
+	}
 	//时间选择监听
 	const pickerChange=(val)=>{
 		if(val){
@@ -278,8 +299,8 @@
 		}
 		
 	}
-	const handleSelectionChange=()=>{
-		
+	const handleSelectionChange=(rows)=>{
+		tableCheckVal.value = rows
 	}
 	//置顶
 	const handleSetTop=(e)=>{

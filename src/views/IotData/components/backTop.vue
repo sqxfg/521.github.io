@@ -5,7 +5,7 @@
   <div class="back"  @click="back">返回</div>
   <div>{{routeName}}</div>
     </div>
-    <div>   <el-button  size="large" type="primary" @click="newimge()">{{ exportName }}</el-button></div>
+    <div>   <el-button  size="large" type="primary" @click="newimge()">导出报告</el-button></div>
 </div>
 </template>
 <script  setup>
@@ -18,11 +18,7 @@ const props = defineProps({
   export: {
     type: Function,
     default: false
-  },
-  exportName:{
-	type: String,
-	default: '导出报告'
-  },
+  }
 })
 const	back=()=> {
 				proxy.$router.go(-1)

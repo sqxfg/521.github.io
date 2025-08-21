@@ -3,7 +3,7 @@
 		<backTop backTitle="创建测评"></backTop>
 		<div class="app-container backfroundNone">
 			<el-form label-width="170px" class="_addInputs" :model="formVal" ref="formVal" :rules="rules"
-				style="margin-top: 50px;">
+				style="margin-top: 50px;min-height: 75vh">
 				<el-form-item prop=" taskType" label="测评类型 : ">
 					<el-radio-group v-model="formVal.taskType" @input="checkEvaluation">
 						<el-radio-button label="1">团体测评</el-radio-button>
@@ -83,7 +83,7 @@
 						placeholder="请选择下属单位" v-model="formVal.OrgIds" ref="cascader"></el-cascader>
 				</el-form-item>
 				<el-form-item prop="VisType" label="关联人员类型 : " v-if="formVal.taskGroup!='2' && formVal.taskType=='1' ">
-					<el-select placeholder="请选择人员类型" v-model="formVal.VisType" multiple clearable>
+					<el-select placeholder="请选择人员类型" popper-class="select-popper-scroll"  v-model="formVal.VisType" multiple clearable>
 						<el-option :label="item.typeName" :value="item.typeValue" v-for="(item,index) of typeNameList"
 							:key="index" />
 					</el-select>
@@ -96,13 +96,12 @@
 							{{checkboxListPersonStr.toString()}}&nbsp;
 						</el-tooltip>
 					</div>
-
 				</el-form-item>
-
 			</el-form>
+      <div style="height: 20px"></div>
 			<div class="btnBox">
 				<el-button @click="cancel('queryForm')">取消</el-button>
-				<el-button type="primary" @click="submitForm('formVal')" class="margin_f_20">保存</el-button>
+				<el-button :loading="status" type="primary" @click="submitForm('formVal')" class="margin_f_20">保存</el-button>
 			</div>
 			<checkVisitor :checkVisitor="checkVisitor" ref="checkVisitor" :taskType="formVal.taskType"
 				:strIds="formVal.strIds" :visitorIds="formVal.visitorIds"></checkVisitor>
@@ -225,6 +224,7 @@
 				},
         NatureList: [],
         stageList: [],
+        status:false
 			}
 		},
 		components: {
@@ -363,7 +363,9 @@
             if (this.formVal.taskGroup != '1'){
               this.formVal.orgNature = localStorage.getItem("orgNature")
             }
+            this.status = true
 						createTestTask(this.formVal).then(res => {
+              this.status = false
 							if (res.code == "200") {
 								this.$message({
 									message: '创建成功',
@@ -406,7 +408,7 @@
 				let data = {
 					pageNum: 1,
 					pageSize: 1000,
-					orgId: localStorage.getItem("orgId")
+					orgId: localStorage.getItem("orgId"),
 				}
 				getContactName(data).then(res => {
 					this.contactNameList = res.rows
@@ -525,4 +527,16 @@
 		width: 250px;
 
 	}
+  .btnBox{
+    position: sticky !important;
+    background-color: white;
+    bottom: 0px !important;
+    z-index: 9;
+    height: 100px;
+    align-items: start;
+    padding-top: 20px;
+  }
+  .app-main{
+    height: calc(100vh - 100px);
+  }
 </style>

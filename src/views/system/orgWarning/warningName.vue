@@ -55,10 +55,10 @@
 				<el-col :span="1.5">
 					<el-button class="" :disabled="isExport" type="warning" plain @click="exportRecord">导出预警报告</el-button>
 				</el-col>
-				<el-col :span="1.5">
+				<!-- <el-col :span="1.5">
 					<el-button class="" type="primary" v-if="visType!='18'" plain
 						@click="AgainReferral('1')">转介</el-button>
-				</el-col>
+				</el-col> -->
 			</el-row>
 			<div>
 				<el-table :data="tableData" v-loading="loading" style="width: 100%; margin-bottom: 20px" row-key="id"
@@ -94,12 +94,12 @@
 						</template>
 					</el-table-column>
 					<el-table-column prop="strName" label="所属组织" show-overflow-tooltip />
-					<el-table-column prop="strName" label="是否转介" show-overflow-tooltip>
+					<!-- <el-table-column prop="strName" label="是否转介" show-overflow-tooltip>
 						<template #default="scope">
 							<span v-if="scope.row.referStatus=='0'">否</span>
 							<span v-if="scope.row.referStatus=='1'">是</span>
 						</template>
-					</el-table-column>
+					</el-table-column> -->
 					<el-table-column prop="scaleName" label="量表名称" show-overflow-tooltip>
 						<template #default="scope">
 							<div class=" spanRowView" v-for="item of scope.row.orgTaskReportList">
@@ -204,7 +204,7 @@
                 <!-- <div class="zhuBox">注:请先在组织结构中完善负责人信息，若未设置负责人发送后将无人接收该消息。请您知晓!</div> -->
                 <div style="margin-bottom:10px ;display:flex;align-items: center;margin-top: 20px;">
                 	<div class="" style="margin-right: 10px;color: #606266;">请选择你要处理的方式：</div>
-                    <el-radio-group v-model="form.interveneType" class="ml-4">
+                    <el-radio-group v-model="form.interveneType" class="ml-4" @change="interChange">
                         <el-radio-button label="2">解除预警</el-radio-button>
                         <el-radio-button label="1">转入危机库</el-radio-button>
                     </el-radio-group>
@@ -403,6 +403,9 @@
 			warningRecord,
 		},
 		methods: {
+			interChange(){
+				this.form.interveneContent = ''
+			},
 			changeShowOption(val) {
 				setStorage("showOptionIcon", val)
 				this.showOptionIcon = val
@@ -668,6 +671,8 @@
 			},
 			// 转介
 			AgainReferral(type) {
+				this.$message('【该功能正在升级中，请耐心等待】')
+				return
 				if (this.selecteds.length) {
 					this.AgainReferralType = type;
 
@@ -695,8 +700,6 @@
 					this.$message.error("请先选择用户");
 
 				}
-
-
 			},
 			getList() {
 				this.loading = true;

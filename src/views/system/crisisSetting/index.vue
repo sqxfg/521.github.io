@@ -313,12 +313,12 @@ export default {
             let orgId = getStorage("orgId")
             getCrisisSet(orgId).then(res => {
                 this.formData = res.data    
-                this.formData.storeReviewStaffIds = this.formData.storeReviewStaffIds == '' ? []: this.formData.storeReviewStaffIds.split(',')
-                this.formData.storeReviewRoleIds = this.formData.storeReviewRoleIds == '' ? []: this.formData.storeReviewRoleIds.split(',')
-                this.formData.outboundReviewStaffIds = this.formData.outboundReviewStaffIds == '' ? []: this.formData.outboundReviewStaffIds.split(',')
-                this.formData.outboundReviewRoleIds = this.formData.outboundReviewRoleIds == '' ? []: this.formData.outboundReviewRoleIds.split(',')
-                this.formData.reviewerIds = this.formData.reviewerIds == '' ? []: this.formData.reviewerIds.split(',') 
-                this.formData.PromptWarningLevel = this.formData.promptWarningLevel != '' ? this.formData.promptWarningLevel.split(','):[]
+                this.formData.storeReviewStaffIds = this.formData.storeReviewStaffIds == '' || this.formData.storeReviewStaffIds == null ? []: this.formData.storeReviewStaffIds.split(',')
+                this.formData.storeReviewRoleIds = this.formData.storeReviewRoleIds == '' || this.formData.storeReviewRoleIds == null ? []: this.formData.storeReviewRoleIds.split(',')
+                this.formData.outboundReviewStaffIds = this.formData.outboundReviewStaffIds == '' || this.formData.outboundReviewStaffIds == null ? []: this.formData.outboundReviewStaffIds.split(',')
+                this.formData.outboundReviewRoleIds = this.formData.outboundReviewRoleIds == '' || this.formData.outboundReviewRoleIds == null ? []: this.formData.outboundReviewRoleIds.split(',')
+                this.formData.reviewerIds = this.formData.reviewerIds == '' || this.formData.reviewerIds == null ? []: this.formData.reviewerIds.split(',') 
+                this.formData.PromptWarningLevel = this.formData.promptWarningLevel != '' && this.formData.promptWarningLevel != null ? this.formData.promptWarningLevel.split(','):[]
                 setStorage('crisisSeting',JSON.stringify(res.data))
             })
         },

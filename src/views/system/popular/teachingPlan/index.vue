@@ -37,16 +37,16 @@
 				<el-button type="primary" plain @click="handleAdd"
 					v-hasPermi="['system:popular:teachingPlan:add']">添加教案</el-button>
 			</el-col>
-
-
+			<el-col :span="1.5">
+				<el-button type="primary" plain @click="clickSyn" v-if="userName == 'admin'">一键同步</el-button>
+			</el-col>
 		</el-row>
 
-		<el-table v-loading="loading" :data="teachingPlanList" >
+		<el-table v-loading="loading" :data="teachingPlanList" @select="selectVal" @select-all="getSelectAllVal">
 			<el-table-column type="selection" width="55" align="center" />
 			<el-table-column label="教案名称" align="center" prop="teachingPlanName" />
 			<el-table-column label="教案描述" align="center" prop="description" width="300" show-overflow-tooltip/>
 			<el-table-column label="教育阶段" align="center" prop="educationStageName" />
-
 			<el-table-column label="添加单位" align="center" prop="orgName" />
 			<el-table-column label="添加类型" align="center" prop="addType" />
 			<el-table-column label="添加人" align="center" prop="createBy" />
@@ -55,7 +55,6 @@
 					<span>{{ parseTime(scope.row.uploadTime) }}</span>
 				</template>
 			</el-table-column>
-
 			<el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="200px">
 				<template #default="scope">
 					
@@ -83,7 +82,9 @@
 	import {
 		getData
 	} from "@/api/dictionaryTable";
-
+	import { teachingPlanSynchronize } from "@/api/system/psyCourse";
+	import { ElMessageBox } from 'element-plus'
+	import { getStorage, setStorage } from "@/utils/auth"
 	export default {
 		name: "TeachingPlan",
 		dicts: ['org_stage'],
@@ -104,13 +105,51 @@
 					educationStage: null,
 				},
 				createTime: "",
-
+				tableCheckVal:[],
+				userName:getStorage('userName')
 			};
 		},
 		created() {
 			this.getList();
 		},
 		methods: {
+			selectVal(rows, row) {
+				this.tableCheckVal = rows
+			},
+			//全选
+			getSelectAllVal(val) {
+				this.tableCheckVal = val
+			},
+			clickSyn() {
+				let title = ''
+				if(this.tableCheckVal.length == 0){
+					title = '确认同步所有数据？'
+				} else{
+					title = '确认同步选择的数据？'
+				}
+				ElMessageBox.confirm(
+					title,
+					{
+					confirmButtonText: '确认',
+					cancelButtonText: '取消',
+					type: 'warning',
+					}
+				).then(() => {
+					const idArr = []
+					if(this.tableCheckVal.length > 0 ){
+						this.tableCheckVal.forEach(item => {
+							idArr.push(item.id)
+						})
+					}
+					const ids = idArr.join(',')
+					teachingPlanSynchronize({ids:ids}).then(res => {
+						this.$message.success('同步成功')
+					})
+				}).catch(() => {
+					title = ''
+				})
+				
+			},
 			handleDetail(row){
 				this.$router.push({
 					path: "teachingPlanDetail",

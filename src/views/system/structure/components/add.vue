@@ -77,7 +77,7 @@
           ref="cascader"
         ></el-cascader>
       </el-form-item>
-      <div class="text-right" style="margin-right: 30px">
+      <div class="text-right" style="margin-right: 30px" v-if="type == '4'">
         目前仅支持单个组织批量添加；若在多组织下批量添加可尝试多次添加或者导入添加
       </div>
       <el-form-item
@@ -172,9 +172,8 @@
       <el-form-item v-if="type == 4" prop="strName">
         <el-input
           type="textarea"
-          :rows="6"
           style="margin: 0"
-          @keyup.enter="handleEnter"
+          :rows="6"
           v-model="formVal.strName"
           placeholder="输入您要添加的组织,用【Enter】键换行隔开"
           clearable
@@ -219,9 +218,13 @@
         class=" "
         >完成</el-button
       >
-      <!-- <el-button type="primary" @click="cancel('formVal')" class="cancel"
+      <el-button
+        v-if="type == '0' || type == '4'"
+        type="primary"
+        @click="cancel('formVal')"
+        class="cancel"
         >取消</el-button
-      > -->
+      >
       <el-button
         v-if="type != '3'"
         @click="submitForm('formVal', '0')"
@@ -330,9 +333,6 @@ export default {
   },
   props: ["rightDrawer", "type", "row"],
   methods: {
-    handleEnter() {
-      console.log("回车键被按下");
-    },
     changeStr(e) {
   this.selectName=this.findSelectedData(this.treeList, e).strName
       // 获取选中的对象数据

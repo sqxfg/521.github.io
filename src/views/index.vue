@@ -648,8 +648,8 @@ export default {
         },
         {
           title: "心理工作",
-          router: "testTask/PsychologicalWork/communicatePerson",
-          menuId: "47af1701f58d442bbf8db1ba1eb1fdd6",
+          router: "PsychologicalWork/communicatePerson",
+          menuId: "60014186da974c4089e1ba2c7d865e89",
         },
 
         {

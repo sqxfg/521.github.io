@@ -97,6 +97,8 @@
         v-hasPermi="['popular:content:add']"
         >批量下架</el-button
       >
+      <el-button type="primary" plain @click="clickSyn('1')" v-if="userName == 'admin'">批量添加精选</el-button>
+      <el-button type="primary" plain @click="clickSyn('0')" v-if="userName == 'admin'">批量取消精选</el-button>
     </el-row>
     <el-table
       :data="tableList"
@@ -488,6 +490,8 @@ import Editor from "@/components/Editor";
 import uploadALY from "@/components/uploadALY";
 import useUserStore from "@/store/modules/user";
 import useSettingsStore from "@/store/modules/settings";
+import { batchAddHandpick } from "@/api/system/psyCourse";
+import { ElMessageBox } from 'element-plus'
 const settingsStore = useSettingsStore();
 const drawerOverWidth = computed(() => settingsStore.drawerOverspreadWidth);
 const userStore = useUserStore();
@@ -648,6 +652,8 @@ const addrules = {
 const checkedList = ref([]);
 const loading = ref(false);
 const labelList = ref([]);
+const tableCheckVal=ref([])
+const userName = getStorage('userName')
 const upload = reactive({
   // 设置上传的请求头部
   headers: {
@@ -666,6 +672,35 @@ const getVideoId = (val) => {
     }
   });
 };
+	const clickSyn = (type) => {
+		let title = ref('')
+		if(tableCheckVal.value.length == 0){
+			proxy.$modal.msgError("请选择选择数据");
+      return
+		} else{
+			if(type == '1'){
+        title = '确认将选择的数据添加到精选？'
+      } else {
+        title = '确认将选择的数据取消精选？'
+      }
+		}
+		ElMessageBox.confirm( title, { confirmButtonText: '确认', cancelButtonText: '取消', type: 'warning', }
+		).then(() => {
+			const idArr = ref([])
+			if(tableCheckVal.value.length > 0 ){
+				tableCheckVal.value.forEach(item => {
+					idArr.value.push(item.id)
+				})
+			}
+			const ids = idArr.value.join(',')
+			console.log(ids);
+			batchAddHandpick({ids:ids,handpick:type}).then(res => {
+				proxy.$modal.msgSuccess("操作完成");
+			})
+		}).catch(() => {
+			title = ''
+		})
+	}
 const radioChange = (val) => {
   radioVal.value = val;
   if (val == 1) {
@@ -773,11 +808,10 @@ const handleLook = (e) => {
     }
     proxy.$router.push({
       path: "/popular/popularInfo",
-     query: {
-     	id: e.id,
-     	source: InfoSource.value,
-		type:res.data.type
-     }
+      query: {
+        info: JSON.stringify(res.data),
+        source: InfoSource.value,
+      },
     });
   });
 };
@@ -950,8 +984,8 @@ const getRowKeys = (row) => {
   return row.id;
 };
 const handleSelectionChange = (arr) => {
+  tableCheckVal.value = arr
   checkedList.value = arr;
-  console.log(checkedList.value);
 };
 const handleClose = () => {
   reset();

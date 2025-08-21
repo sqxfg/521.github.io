@@ -126,7 +126,7 @@ const usePermissionStore = defineStore(
 										item.redirect = '/' + el.path;
 									}
 									if (el.path.indexOf('http://') !== -1 || el.path
-										.indexOf('https://') !== -1) {
+										.indexOf('https://') !== -1 || el.path.startsWith('/')) {
 										el.pathTo = el.path;
 									} else {
 										el.pathTo = item.path + '/' + el.path;

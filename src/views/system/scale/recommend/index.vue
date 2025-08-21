@@ -218,7 +218,7 @@
 			/* 绑定量表 */
 			handleBind(row) {
 				this.$router.push({
-					path: "/scale/recommendBindScale",
+					path: "recommendBindScale",
 					query: {
 						labelId: row.id,
 						// 0超管1用户

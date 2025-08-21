@@ -45,6 +45,9 @@
 			<el-button type="warning" plain @click="handleBachStatus('1')" v-hasRole="['admin']">批量下架</el-button>
 			<el-button type="warning" plain @click="handleBachEnable('0')" v-if="!adminStatus">批量启用</el-button>
 			<el-button type="warning" plain @click="handleBachEnable('1')" v-if="!adminStatus">批量禁用</el-button>
+			<el-button type="primary" plain @click="clickSyn('1')" v-if="userName == 'admin'">批量添加精选</el-button>
+      		<el-button type="primary" plain @click="clickSyn('0')" v-if="userName == 'admin'">批量取消精选</el-button>
+			<el-button type="primary" plain @click="settingTerminal" v-if="userName == 'admin'">批量设置终端</el-button>
 		</el-row>
 		<el-table :data="tableList" v-loading="loading" style="width: 100%" @selection-change="handleSelectionChange">
 			<template #empty>
@@ -163,25 +166,25 @@
 		<el-drawer :title="title" class="el-drawer-pr" size="25%" v-model="open" @close="handleClose"  modal-class="custom-drawer-modal">
 			<div class="el-drawer-line"></div>
 			<el-form ref="addformRef" :model="addform" :rules="addrules" class="el-form-height" label-width="100px">
-				<el-form-item label="内容类别:" prop="type" required>
+				<el-form-item v-if="title != '批量设置终端'" label="内容类别:" prop="type" required>
 					<el-radio-group v-model="addform.type" @change="radioChange">
 						<el-radio-button v-for="(item, index) in popular_science_type" size="large"
 							:label="item.value">{{ item.label }}</el-radio-button>
 					</el-radio-group>
 				</el-form-item>
-				<el-form-item label="标题:" prop="title" required>
+				<el-form-item v-if="title != '批量设置终端'" label="标题:" prop="title" required>
 					<el-input v-model="addform.title" placeholder="请输入标题" clearable  class="el-drawer-input-width"/>
 				</el-form-item>
-				<el-form-item label="标签:" prop="labelIds_" required>
+				<el-form-item v-if="title != '批量设置终端'" label="标签:" prop="labelIds_" required>
 					<el-select v-model="addform.labelIds_" multiple placeholder="请选择标签" :multiple-limit="5" class="el-drawer-input-width"
 						>
 						<el-option v-for="item in labelList" :key="item.id" :label="item.name" :value="item.id" />
 					</el-select>
 				</el-form-item>
-				<el-form-item label="来源:" prop="source" required>
+				<el-form-item v-if="title != '批量设置终端'" label="来源:" prop="source" required>
 					<el-input v-model="addform.source" placeholder="请输入来源" clearable class="el-drawer-input-width"/>
 				</el-form-item>
-				<el-form-item label="作者:" prop="author" required>
+				<el-form-item v-if="title != '批量设置终端'" label="作者:" prop="author" required>
 					<el-input v-model="addform.author" placeholder="请输入作者" clearable class="el-drawer-input-width"/>
 				</el-form-item>
 				<!-- <el-form-item label="设备类型:" prop="softwareBrand" style="display: none;">
@@ -189,7 +192,7 @@
 						<el-checkbox v-for="(item,index) in sys_software_brand"  size="large" :label="item.value" >{{item.label}}</el-checkbox>
 					</el-checkbox-group>
 				</el-form-item> -->
-				<el-form-item label="封面:" prop="coverSrc" required>
+				<el-form-item v-if="title != '批量设置终端'" label="封面:" prop="coverSrc" required>
 					<el-upload :action="upload.url" accept="image/#" :before-upload="handleUploadImgBefore"
 						class="avatar-uploader" :headers="upload.headers" :on-success="handleUploadSuccess"
 						:show-file-list="false">
@@ -199,7 +202,7 @@
 						</el-icon>
 					</el-upload>
 				</el-form-item>
-				<div v-if="addform.type == '1'">
+				<div v-if="addform.type == '1' && title != '批量设置终端'">
 					<el-form-item label="音频文件:" prop="fileName" required>
 						<uploadALY ref="uploadALYRef" v-model:ImageUrl="addform.coverSrc" v-model:btntitle="btnTitle"
 							v-model:FileName="addform.fileName" @sendVideoId="getVideoId" v-model:videoIds="videoId"
@@ -211,7 +214,7 @@
 						<el-input v-model="addform.introduce" type="textarea" placeholder="请输入音频介绍" clearable class="el-drawer-input-width"/>
 					</el-form-item>
 				</div>
-				<div v-if="addform.type == '2'">
+				<div v-if="addform.type == '2' && title != '批量设置终端'">
 					<el-form-item label="视频文件:" prop="fileName" required>
 						<uploadALY ref="uploadALYRef" v-model:ImageUrl="addform.coverSrc" v-model:btntitle="btnTitle"
 							v-model:FileName="addform.fileName" @sendVideoId="getVideoId" v-model:videoIds="videoId"
@@ -223,7 +226,7 @@
 						<el-input v-model="addform.introduce" type="textarea" class="el-drawer-input-width" placeholder="请输入视频介绍" clearable />
 					</el-form-item>
 				</div>
-				<template v-if="addform.type == '0'">
+				<template v-if="addform.type == '0' && title != '批量设置终端'">
 					<el-form-item label="正文:" prop="text" required>
 						<Editor v-model="addform.text" :min-height="192" class="el-drawer-input-width"></Editor>
 					</el-form-item>
@@ -234,13 +237,13 @@
 							:label="item.value">{{ item.label }}</el-checkbox>
 					</el-checkbox-group>
 				</el-form-item>
-				<el-form-item label="单位性质:" prop="orgNatures" required v-if="org_nature_list.length">
+				<el-form-item label="单位性质:" prop="orgNatures" required v-if="org_nature_list.length && title != '批量设置终端'">
 					<el-checkbox-group v-model="addform.orgNatures" @change="orgNatureChange">
 						<el-checkbox v-for="(item, index) in org_nature_list" :key="index" size="large"
 							:label="item.dictValue">{{ item.dictLabel }}</el-checkbox>
 					</el-checkbox-group>
 				</el-form-item>
-				<template v-if="orgNatureArr.includes('0')">
+				<template v-if="orgNatureArr.includes('0') && title != '批量设置终端'">
 					<el-form-item label="教育阶段:" prop="stages" required>
 						<el-select v-model="addform.stages" multiple placeholder="请选择教育阶段" class="el-drawer-input-width">
 							<el-option v-for="item in org_stage" :key="item.value" :label="item.label"
@@ -248,10 +251,10 @@
 						</el-select>
 					</el-form-item>
 				</template>
-				<el-form-item label="是否加入精选:" prop="handpicks">
+				<el-form-item v-if="title != '批量设置终端'" label="是否加入精选:" prop="handpicks">
 					<el-switch v-model="addform.handpicks" active-text="是" inactive-text="否" @change="switchChange" />
 				</el-form-item>
-				<p style="color: #999; font-size: 12px; margin-top: -5px">
+				<p v-if="title != '批量设置终端'" style="color: #999; font-size: 12px; margin-top: -5px">
 					加入精选后可在小程序首页“心理精选”栏目中看到。
 				</p>
 			</el-form>
@@ -291,6 +294,7 @@
 		bachCancelShelf,
 		bachUnEnable,
 		bachEnable,
+		batchSetSoftwareBrand,
 	} from "@/api/system/popularScience";
 	import {
 		getOrgNatureList
@@ -301,6 +305,8 @@
 	import Editor from "@/components/Editor";
 	import uploadALY from "@/components/uploadALY";
 	import useUserStore from "@/store/modules/user";
+	import { batchAddHandpick } from "@/api/system/psyCourse";
+	import { ElMessageBox } from 'element-plus'
 	const userStore = useUserStore();
 	const adminStatus = computed(() => userStore.adminStatus);
 	import variables from "@/assets/styles/variables.module.scss";
@@ -354,6 +360,7 @@
 	const radioVal = ref("");
 
 	const tableList = ref([]);
+	const equipmentIds = ref('');
 	const total = ref(0);
 	const title = ref("添加科普内容");
 	const open = ref(false);
@@ -437,10 +444,54 @@
 			trigger: "blur",
 		}, ],
 	};
-
+	const settingTerminal = () => {
+		if(tableCheckVal.value.length == 0){
+			proxy.$modal.msgError("请选择数据");
+      		return
+		} 
+		title.value = '批量设置终端'
+		const idArr = ref([])
+		if(tableCheckVal.value.length > 0 ){
+			tableCheckVal.value.forEach(item => {
+				idArr.value.push(item.id)
+			})
+		}
+		equipmentIds.value = idArr.value.join(',')
+		open.value = true
+	}
+	const clickSyn = (type) => {
+		let title = ref('')
+		if(tableCheckVal.value.length == 0){
+			proxy.$modal.msgError("请选择数据");
+      		return
+		} else{
+			if(type == '1'){
+				title = '确认将选择的数据添加到精选？'
+			} else {
+				title = '确认将选择的数据取消精选？'
+			}
+		}
+		ElMessageBox.confirm( title, { confirmButtonText: '确认', cancelButtonText: '取消', type: 'warning', }
+		).then(() => {
+			const idArr = ref([])
+			if(tableCheckVal.value.length > 0 ){
+				tableCheckVal.value.forEach(item => {
+					idArr.value.push(item.id)
+				})
+			}
+			const ids = idArr.value.join(',')
+			batchAddHandpick({ids:ids,handpick:type}).then(res => {
+				proxy.$modal.msgSuccess("操作成功");
+			})
+		}).catch(() => {
+			title = ''
+		})
+	}
 	const checkedList = ref([]);
 	const loading = ref(false);
 	const labelList = ref([]);
+	const tableCheckVal=ref([])
+	const userName = getStorage('userName')
 	const upload = reactive({
 		// 设置上传的请求头部
 		headers: {
@@ -523,7 +574,6 @@
 	};
 	//时间选择监听
 	const pickerChange = (val) => {
-		console.log(val);
 		if (val) {
 			//queryParams.value.params={
 			queryParams.value.params.beginTime = val[0];
@@ -535,7 +585,6 @@
 			queryParams.value.params.endTime = undefined;
 			//}
 		}
-		console.log(queryParams.value.params.beginTime, "sss");
 	};
 	//编辑
 	const handleUpdate = (e) => {
@@ -584,14 +633,12 @@
 					}
 				}
 			}
-			
 			proxy.$router.push({
 				path: "/popular/popularInfo",
 				query: {
-					id: e.id,
+					info: JSON.stringify(res.data),
 					source: InfoSource.value,
-					type:res.data.type
-				}
+				},
 			});
 		});
 	};
@@ -734,7 +781,6 @@
 	};
 	//上架
 	const handleStatus = (e) => {
-		console.log(e);
 		let rowId = e.id;
 		proxy.$modal
 			.confirm("确认上架该科普？")
@@ -752,7 +798,6 @@
 	};
 	const handleQuery = () => {
 		queryParams.value.pageNum = 1;
-		console.log(queryParams.value);
 		getList();
 	};
 	const resetQuery = () => {
@@ -789,6 +834,7 @@
 	};
 	const handleSelectionChange = (arr) => {
 		checkedList.value = arr;
+		tableCheckVal.value = arr
 	};
 	const handleClose = () => {
 		reset();
@@ -802,38 +848,49 @@
 	};
 	const submitForm = () => {
 		/*  */
-		if (addform.value.text) {
+		if(title.value == '批量设置终端'){
+			proxy.$refs["addformRef"].validate((valid) => {
+				if(valid){
+					addform.value.softwareBrand = addform.value.softwareBrands.join(",")
+					batchSetSoftwareBrand({ids:equipmentIds.value,softwareBrand:addform.value.softwareBrands.join(',')}).then(res => {
+						proxy.$modal.msgSuccess("添加精选成功");
+						open.value = false
+						getList();
+					})
+				}
+			})
+		}else{
+			if (addform.value.text) {
 			addform.value.text = addform.value.text.replace(/\"/g, "'");
 			addform.value.text = addform.value.text.replace(
 				/\t/g,
 				"&nbsp;&nbsp;&nbsp;&nbsp;"
 			);
-		}
-		proxy.$refs["addformRef"].validate((valid) => {
-			addform.value.handpick = addform.value.handpicks ? "1" : "0";
-			if (addform.value.orgNatures) {
-				addform.value.orgNature = addform.value.orgNatures.join(",");
 			}
-			if (addform.value.stages) {
-				addform.value.stage = addform.value.stages.toString();
-			}
-			if (addform.value.softwareBrands) {
-				addform.value.softwareBrand = addform.value.softwareBrands.join(",");
-			}
-			if (addform.value.labelIds_) {
-				addform.value.labelIds = addform.value.labelIds_.join(",");
-			}
-			if (valid) {
-				if (radioVal.value == "1" || radioVal.value == "2") {
-					addform.value.url = videoId.value;
-					console.log(addform.value, "9");
-					addform.value.orgId = getStorage("orgId");
+			proxy.$refs["addformRef"].validate((valid) => {
+				addform.value.handpick = addform.value.handpicks ? "1" : "0";
+				if (addform.value.orgNatures) {
+					addform.value.orgNature = addform.value.orgNatures.join(",");
 				}
-				addContent();
-			}
-		});
+				if (addform.value.stages) {
+					addform.value.stage = addform.value.stages.toString();
+				}
+				if (addform.value.softwareBrands) {
+					addform.value.softwareBrand = addform.value.softwareBrands.join(",");
+				}
+				if (addform.value.labelIds_) {
+					addform.value.labelIds = addform.value.labelIds_.join(",");
+				}
+				if (valid) {
+					if (radioVal.value == "1" || radioVal.value == "2") {
+						addform.value.url = videoId.value;
+						addform.value.orgId = getStorage("orgId");
+					}
+					addContent();
+				}
+			});
+		}
 	};
-
 	const addContent = () => {
 		addform.value.orgId = getStorage("orgId");
 		if (!addform.value.id) {

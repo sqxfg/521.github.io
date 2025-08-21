@@ -1,86 +1,40 @@
 <template>
   <div class="app-container">
-    <el-form
-      :model="queryParams"
-      ref="queryFormRef"
-      :inline="true"
-      label-width="68px"
-      @submit.native.prevent
-      class="_form"
-    >
+    <el-form :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px" @submit.native.prevent
+      class="_form">
       <el-form-item prop="title">
-        <el-input
-          v-model="queryParams.title"
-          placeholder="请输入科普标题"
-          clearable
-          @keyup.enter="handleQuery"
-          @clear="inputClear"
-          style="width: 200px"
-        />
+        <el-input v-model="queryParams.title" placeholder="请输入科普标题" clearable @keyup.enter="handleQuery"
+          @clear="inputClear" style="width: 200px" />
       </el-form-item>
       <el-form-item prop="type">
         <el-select v-model="queryParams.type" placeholder="请选择科普类别">
-          <el-option
-            v-for="item in popular_science_type"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          />
+          <el-option v-for="item in popular_science_type" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
       <el-form-item prop="labelId">
         <el-select v-model="queryParams.labelId" placeholder="请选择标签">
-          <el-option
-            v-for="item in labelList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
+          <el-option v-for="item in labelList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
       <el-form-item prop="pickerVal">
-        <el-date-picker
-          @change="pickerChange"
-          v-model="pickerVal"
-          type="daterange"
-          value-format="YYYY-MM-DD"
-          start-placeholder="最新移入开始时间"
-          end-placeholder="最新移入结束时间"
-        />
+        <el-date-picker @change="pickerChange" v-model="pickerVal" type="daterange" value-format="YYYY-MM-DD"
+          start-placeholder="最新移入开始时间" end-placeholder="最新移入结束时间" />
       </el-form-item>
 
       <el-form-item prop="top">
         <el-select v-model="queryParams.top" placeholder="请选择置顶状态">
-          <el-option
-            v-for="item in popular_science_top"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          />
+          <el-option v-for="item in popular_science_top" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery"
-          >搜索</el-button
-        >
+        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
         <el-button icon="refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
     <el-row class="mb8">
-      <el-button
-        type="primary"
-        plain
-        @click="handleAddFun"
-        v-hasPermi="['popular:handpick:add']"
-        >添加精选</el-button
-      >
+      <el-button type="primary" plain @click="handleAddFun" v-hasPermi="['popular:handpick:add']">添加精选</el-button>
     </el-row>
-    <el-table
-      :data="tableList"
-      v-loading="loading"
-      style="width: 100%"
-      @selection-change="handleSelectionChange"
-    >
+    <el-table :data="tableList" v-loading="loading" style="width: 100%" @selection-change="handleSelectionChange">
       <template #empty>
         <div class="empty-box">
           <img class="noDataImage" src="@/assets/images/noData.png" alt="" />
@@ -98,20 +52,13 @@
       </el-table-column>
       <el-table-column prop="coverSrc" align="center" label="封面图片">
         <template #default="scope">
-          <div
-            style="
+          <div style="
               display: flex;
               align-items: center;
               height: 100%;
               justify-content: center;
-            "
-          >
-            <img
-              :src="scope.row.coverSrc"
-              width="90"
-              height="50"
-              alt="封面图"
-            />
+            ">
+            <img :src="scope.row.coverSrc" width="90" height="50" alt="封面图" />
           </div>
         </template>
       </el-table-column>
@@ -134,56 +81,20 @@
           </p>
         </template>
       </el-table-column>
-      <el-table-column
-        label="操作"
-        align="center"
-        width="200"
-        class-name="small-padding fixed-width"
-      >
+      <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            size="small"
-            @click="handleLook(scope.row)"
-            >查看</el-button
-          >
-          <el-button
-            link
-            type="primary"
-            size="small"
-            v-hasPermi="['popular:handpick:remove']"
-            @click="handleDelete(scope.row)"
-            >删除</el-button
-          >
-          <el-button
-            type="primary"
-            link
-            size="small"
-            v-hasPermi="['popular:handpick:cancelTop']"
-            v-if="scope.row.top == '1'"
-            @click="handleCancelTop(scope.row)"
-            >取消置顶</el-button
-          >
-          <el-button
-            type="primary"
-            link
-            size="small"
-            v-hasPermi="['popular:handpick:setTop']"
-            v-if="scope.row.top == '0'"
-            @click="handleSetTop(scope.row)"
-            >置顶</el-button
-          >
+          <el-button link type="primary" size="small" @click="handleLook(scope.row)">查看</el-button>
+          <el-button link type="primary" size="small" v-hasPermi="['popular:handpick:remove']"
+            @click="handleDelete(scope.row)">删除</el-button>
+          <el-button type="primary" link size="small" v-hasPermi="['popular:handpick:cancelTop']"
+            v-if="scope.row.top == '1'" @click="handleCancelTop(scope.row)">取消置顶</el-button>
+          <el-button type="primary" link size="small" v-hasPermi="['popular:handpick:setTop']"
+            v-if="scope.row.top == '0'" @click="handleSetTop(scope.row)">置顶</el-button>
         </template>
       </el-table-column>
     </el-table>
-    <pagination
-      v-show="total > 0"
-      :total="total"
-      v-model:page="queryParams.pageNum"
-      v-model:limit="queryParams.pageSize"
-      @pagination="getList"
-    />
+    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+      v-model:limit="queryParams.pageSize" @pagination="getList" />
   </div>
 </template>
 
@@ -271,7 +182,6 @@ const resetQuery = () => {
   queryParams.value.pageNum = 1;
   getList();
 };
-const handleSelectionChange = () => {};
 
 const handleLook = (e) => {
   getHandpickInfo(e.id).then((res) => {
@@ -290,9 +200,8 @@ const handleLook = (e) => {
     proxy.$router.push({
       path: "/popular/popularInfo",
       query: {
-        id: e.id,
+        info: JSON.stringify(res.data),
         source: InfoSource.value,
-        type:res.data.type
       },
     });
   });
@@ -326,7 +235,7 @@ const handleSetTop = (el) => {
       getList();
       proxy.$modal.msgSuccess("置顶成功");
     })
-    .catch(() => {});
+    .catch(() => { });
 };
 //取消置顶
 const handleCancelTop = (el) => {
@@ -340,7 +249,7 @@ const handleCancelTop = (el) => {
       getList();
       proxy.$modal.msgSuccess("取消置顶成功");
     })
-    .catch(() => {});
+    .catch(() => { });
 };
 
 const getList = () => {
