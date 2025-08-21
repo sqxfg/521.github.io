@@ -204,7 +204,7 @@
                 <!-- <div class="zhuBox">注:请先在组织结构中完善负责人信息，若未设置负责人发送后将无人接收该消息。请您知晓!</div> -->
                 <div style="margin-bottom:10px ;display:flex;align-items: center;margin-top: 20px;">
                 	<div class="" style="margin-right: 10px;color: #606266;">请选择你要处理的方式：</div>
-                    <el-radio-group v-model="form.interveneType" class="ml-4">
+                    <el-radio-group v-model="form.interveneType" class="ml-4" @change="interChange">
                         <el-radio-button label="2">解除预警</el-radio-button>
                         <el-radio-button label="1">转入危机库</el-radio-button>
                     </el-radio-group>
@@ -403,6 +403,9 @@
 			warningRecord,
 		},
 		methods: {
+			interChange(){
+				this.form.interveneContent = ''
+			},
 			changeShowOption(val) {
 				setStorage("showOptionIcon", val)
 				this.showOptionIcon = val

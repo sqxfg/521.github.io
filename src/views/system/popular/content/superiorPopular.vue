@@ -77,6 +77,9 @@
       <el-button type="warning" plain @click="handleBachEnable('1')"
         >批量禁用</el-button
       >
+      <el-button type="primary" plain @click="clickSyn('1')" v-if="userName == 'admin'">批量添加精选</el-button>
+      <el-button type="primary" plain @click="clickSyn('0')" v-if="userName == 'admin'">批量取消精选</el-button>
+
     </el-row>
     <el-table
       :data="tableList"
@@ -234,6 +237,8 @@ import Editor from "@/components/Editor";
 import uploadALY from "@/components/uploadALY";
 import variables from "@/assets/styles/variables.module.scss";
 import useSettingsStore from "@/store/modules/settings";
+import { batchAddHandpick } from "@/api/system/psyCourse";
+import { ElMessageBox } from 'element-plus'
 const settingsStore = useSettingsStore();
 const drawerOverWidth = computed(() => settingsStore.drawerOverspreadWidth);
 const barWidth = computed(() => {
@@ -284,6 +289,8 @@ const title = ref("添加科普内容");
 const open = ref(false);
 const loading = ref(false);
 const labelList = ref([]);
+const tableCheckVal=ref([])
+const userName = getStorage('userName')
 const upload = reactive({
   // 设置上传的请求头部
   headers: {
@@ -295,7 +302,35 @@ const upload = reactive({
 const checkedList = ref([]);
 const videoId = ref();
 const switchChange = (val) => {};
-
+const clickSyn = (type) => {
+	let title = ref('')
+	if(tableCheckVal.value.length == 0){
+		proxy.$modal.msgError("请选择选择数据");
+    		return
+	} else{
+		  if(type == '1'){
+        title = '确认将选择的数据添加到精选？'
+      } else {
+        title = '确认将选择的数据取消精选？'
+      }
+	}
+	ElMessageBox.confirm( title, { confirmButtonText: '确认', cancelButtonText: '取消', type: 'warning', }
+	).then(() => {
+		const idArr = ref([])
+		if(tableCheckVal.value.length > 0 ){
+			tableCheckVal.value.forEach(item => {
+				idArr.value.push(item.id)
+			})
+		}
+		const ids = idArr.value.join(',')
+		console.log(ids);
+		batchAddHandpick({ids:ids,handpick:type}).then(res => {
+			proxy.$modal.msgSuccess("操作成功");
+		})
+	}).catch(() => {
+		title = ''
+	})
+}
 const handleLook = (e) => {
   getPopularInfo(e.id).then((res) => {
     if (res.data.text) {

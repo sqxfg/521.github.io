@@ -58,3 +58,37 @@ export function delCourse(id) {
     method: 'delete'
   })
 }
+
+// 同步
+export function courseSynchronize(data) {
+  return request({
+    url: '/popular/course/synchronizeData',
+    method: 'post',
+    data: data
+  })
+}
+//心理训练同步
+export function trainingSynchronize(data) {
+  return request({
+    url: '/system/training/synchronizeData',
+    method: 'post',
+    data: data
+  })
+}
+//教案同步
+export function teachingPlanSynchronize(data) {
+  return request({
+    url: '/popular/teachingPlan/synchronizeData',
+    method: 'post',
+    data: data
+  })
+}
+//科普批量精选
+export function batchAddHandpick(data) {
+  return request({
+    url: '/popular/content/batchAddHandpick',
+    method: 'post',
+    data: data
+  })
+}
+

@@ -70,7 +70,7 @@
 				</el-table-column>
 				<el-table-column prop="strName" label="所属组织" show-overflow-tooltip width="200" />
 				<el-table-column prop="visTypeLabel" label="人员类型" show-overflow-tooltip />
-				<el-table-column prop="gradeLevelName" label="危险等级" show-overflow-tooltip>
+				<el-table-column prop="gradeLevelName" label="危机等级" show-overflow-tooltip>
 					<template #default="scope">
 						<div
 							:class="['tabBox',scope.row.grade == 0 ? 'SelbaccGreen' : scope.row.grade == 1 ? 'Selnormal' : scope.row.grade == 2 ? 'Selbaccyellow' : scope.row.grade == 3 ? 'SelbaccOrgin' : 'SelbaccRed']">

@@ -601,7 +601,7 @@
 				this.$refs.TABLE.clearSelection();
 			},
 			lookReport(row, index) {
-				let scaleId = row.orgTaskReportList[index].scaleId;
+				let scaleId = row.orgTaskTester[index].scaleId;
 				this.$router.push({
 					path: "individualReport",
 					query: {
@@ -634,8 +634,6 @@
 				// 		});
 				// 	}
 				// }
-				
-				
 			},
 			indexMethod(index) {
 				return (
