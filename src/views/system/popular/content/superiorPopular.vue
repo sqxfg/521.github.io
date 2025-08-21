@@ -325,7 +325,7 @@ const clickSyn = (type) => {
 		const ids = idArr.value.join(',')
 		console.log(ids);
 		batchAddHandpick({ids:ids,handpick:type}).then(res => {
-			proxy.$modal.msgSuccess("添加精选成功");
+			proxy.$modal.msgSuccess("操作成功");
 		})
 	}).catch(() => {
 		title = ''
