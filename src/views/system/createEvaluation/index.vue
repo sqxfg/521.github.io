@@ -384,8 +384,7 @@
 				localStorage.setItem("formVal", JSON.stringify(this.formVal))
 				localStorage.setItem("checkboxListPersonStr", JSON.stringify(this.checkboxListPersonStr))
 				this.$router.push({
-					path: "/testTask/RecommendedScale",
-
+					path: "RecommendedScale",
 				});
 			},
 
