@@ -598,14 +598,14 @@ export default {
             //（0：心理记录，1：谈心谈话，2：心理周报，3：心理月报，4：心理预约，5：个体测评，6：团体测评，7：危机事件，8 ：危机库添加，9:干预记录）
             if(item.source == '1'){
                 this.$router.push({
-                    path:'/testTask/PsychologicalWork/talkDetail',
+                    path:'/testTask/PsychologicalWork/crisisTalkDetail',
                     query:{
                         id:item.sourceId
                     }
                 })
             } else if(item.source == '2'){
                 this.$router.push({
-					path: "/testTask/PsychologicalWork/weekMonthDetail",
+					path: "/testTask/PsychologicalWork/crisisWeekMonthDetail",
 					query:{
 						id:item.sourceId,
 						isWeek:"1"
@@ -613,7 +613,7 @@ export default {
 				});
             } else if(item.source == '3'){
                 this.$router.push({
-                    path:'/testTask/PsychologicalWork/weekMonthDetail',
+                    path:'/testTask/PsychologicalWork/crisisWeekMonthDetail',
                     query:{
 						id:item.sourceId,
 					}
@@ -632,7 +632,7 @@ export default {
 
             } else if(item.source == '7'){
                 this.$router.push({
-                    path:'/testTask/PsychologicalWork/eventDetail',
+                    path:'/testTask/PsychologicalWork/crisisEventDetail',
                     query:{
 						id:item.sourceId,
 					}

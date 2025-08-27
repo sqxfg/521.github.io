@@ -108,7 +108,6 @@
 						id:rows.id
 					}
 				});
-				
 			},
 			getList() {
 				this.loading = true
