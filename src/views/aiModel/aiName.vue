@@ -102,7 +102,7 @@
   import addAiName from "./components/addAiName";
   import { getData } from "@/api/dictionaryTable";
   import { listConsultant} from "@/api/system/consultant";
-  import {getCounselorOrg} from '@/api/cooperate/index'
+  import {getCounselorOrg} from '@/api/cooperate/index';
   import { getMaxKbApiList,getMaxKbDtAiList,deleteDtAi,getAudioList} from "@/api/aiModel/index";
   export default {
     data() {
