@@ -43,6 +43,19 @@
         
           />
         </el-form-item>
+        <el-form-item prop="timbreCode" label="音色 : ">
+          <el-select placeholder="请选择音色" :disabled="disabled"  v-model="formVal.timbreCode">
+            <el-option
+                :label="item.audioName"
+                :value="item.audioCode"
+                v-for="(item, index) of audioList"
+                :key="index"
+               
+            />
+          </el-select>
+        </el-form-item>
+        
+
       </el-form>
       <div class="_btns">
         <el-button type="primary" @click="cancel('formVal')" class="cancel">取消</el-button>
@@ -90,11 +103,19 @@ import { createAi } from "@/api/aiModel/index";
                 message: "code不能为空",
                 },
             ],
+            timbreCode:[
+                {
+                required: true,
+                trigger: "blur",
+                message: "音色不能为空",
+                },
+            ],
+
             
         },
       };
     },
-    props: ["rightDrawer", "type", "row", "sexList", "maxKbList","cooperativeUnitList"],
+    props: ["rightDrawer", "type", "row", "sexList", "maxKbList","cooperativeUnitList","audioList"],
 
     methods: {     
       beforeClose() {

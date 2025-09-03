@@ -49,7 +49,7 @@
         <el-table-column prop="maxkbName" label="大模型名称" />
         <el-table-column prop="code" label="code" />
         
-
+        <el-table-column prop="timbreName" label="音色" />
 
         <el-table-column label="操作" width="300">
           <template #default="scope">
@@ -88,6 +88,7 @@
       <addAiName
         :rightDrawer="rightDrawer"
         :row="row"
+        :audioList="audioList"
         :maxKbList="maxKbList"
         :sexList="sexList"
         :cooperativeUnitList="cooperativeUnitList"
@@ -102,10 +103,11 @@
   import { getData } from "@/api/dictionaryTable";
   import { listConsultant} from "@/api/system/consultant";
   import {getCounselorOrg} from '@/api/cooperate/index'
-  import { getMaxKbApiList,getMaxKbDtAiList,deleteDtAi} from "@/api/aiModel/index";
+  import { getMaxKbApiList,getMaxKbDtAiList,deleteDtAi,getAudioList} from "@/api/aiModel/index";
   export default {
     data() {
       return {
+        audioList:[],
         maxKbList:[],
         showSearch: true,
         isShowMore: false,
@@ -140,6 +142,14 @@
     },
 
     methods: {
+      getAudList() {
+    getAudioList({
+        pageNum: 1,
+          pageSize: 9999,
+    }).then(res=>{
+      this.audioList=res.rows;
+    })
+      },
         getMaxKbApiList(){
             getMaxKbApiList().then(res=>{
          this.maxKbList=res.data
@@ -224,6 +234,7 @@
         this.sexList = res.data;
       });
       this.getMaxKbApiList()
+      this.getAudList()
       // 获取合作单位
   
       this.getList();
