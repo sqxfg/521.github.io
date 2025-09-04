@@ -257,7 +257,7 @@ export default {
             tenantName: getStorage("tenantName"),
             visitorIds: this.dialogData.visitorId.join(","),
           };
-          let status = this.dialogData.status == "1" ? "1" : "0";
+          let status = this.dialogData.status == "1" ? "1"  : this.dialogData.status == "2" ? "2" :"0";
           changeStatusAll(data,status).then((res) => {
             if (res.code == "200") {
               this.$message({

@@ -63,6 +63,7 @@
               <el-dropdown-item @click="moveUser('', true)">批量人员转移</el-dropdown-item>
               <el-dropdown-item @click="NoUse('', true,1)">批量停用</el-dropdown-item>
               <el-dropdown-item @click="NoUse('', true,0)">批量启用</el-dropdown-item>
+              <el-dropdown-item @click="useGraduate('', true,2)">批量毕业</el-dropdown-item>
               <el-dropdown-item @click="changePassWord('', true)">批量重置密码</el-dropdown-item>
             </el-dropdown-menu>
           </template>
@@ -225,12 +226,14 @@ export default {
             console.log('Task completed');
           }
         } else {
+          localStorage.setItem('processComplete', 'true'); // 标记任务完成
           this.showRedDot = true; 
           clearInterval(this.timer);
           this.timer = null;
           console.error('Failed to get task progress:', res.message);
         }
       }).catch(error => {
+        localStorage.setItem('processComplete', 'true'); // 标记任务完成
         this.showRedDot = true; 
         clearInterval(this.timer);
         this.timer = null;
@@ -458,6 +461,24 @@ export default {
         this.row = row;
       }
     },
+    useGraduate(val, isBatch,status){
+      if(isBatch){
+        if (this.tableCheckedVal.length == 0) {
+          this.$message.error("请选择数据后再进行批量操作");
+          return false;
+        }
+        this.dialogVisible = true;
+        this.dialogData = {
+          dialogTitle: "批量设置毕业状态",
+          dialogContent: `你已选择${this.tableCheckedVal.length}个账号，是否要设置为已毕业状态?毕业后将不可再登录该系统，请您谨慎操作！`,
+          btnContent: "确认",
+          visitorId: this.tableCheckedVal,
+          status: status,
+          isBatch: isBatch,
+          isNo: true,
+        };
+      }
+    },
     NoUse(val, isBatch,status) {
       // isBatch 是否批量
       if (isBatch) {
@@ -467,7 +488,7 @@ export default {
         }
         if(status==1){
           let isHasnum = 0;
-        this.tableCheckedVal.forEach((item) => {
+          this.tableCheckedVal.forEach((item) => {
           this.tableData.forEach((p) => {
             if (item == p.visitorId) {
               if (p.status == 0) {
@@ -496,7 +517,7 @@ export default {
         }
         }else{
           let isHasnum = 0;
-        this.tableCheckedVal.forEach((item) => {
+          this.tableCheckedVal.forEach((item) => {
           this.tableData.forEach((p) => {
             if (item == p.visitorId) {
               if (p.status == 1) {
