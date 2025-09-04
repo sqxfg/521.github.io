@@ -57,6 +57,19 @@
             <div>
               {{ msg }}
             </div>
+            <el-button
+            v-if="tableData.length == 0 && correct == '1'"
+            type="primary"
+            @click="delTissueError('1')"
+            >导入完成</el-button
+          >
+          <el-button
+            v-if="tableData.length > 0 || correct == '2'"
+            type="primary"
+            @click="delTissueError('2')"
+            class="margin_f_100"
+            >重新导入</el-button
+          >
             <el-button type="primary" @click="userDetail()"
               >下载错误数据
             </el-button>
@@ -182,22 +195,7 @@
             <el-button type="primary">上传导入数据</el-button>
           </el-upload> -->
         </div>
-        <div class="btnBox" v-if="active == 3">
-          <!-- <el-button type="primary" @click="backTop">导入完成</el-button> -->
-          <el-button
-            v-if="tableData.length == 0 && correct == '1'"
-            type="primary"
-            @click="delTissueError('1')"
-            >导入完成</el-button
-          >
-          <el-button
-            v-if="tableData.length > 0 || correct == '2'"
-            type="primary"
-            @click="delTissueError('2')"
-            class="margin_f_100"
-            >重新导入</el-button
-          >
-        </div>
+
       </div>
     </div>
   </template>
@@ -540,6 +538,7 @@
         removeStorage("visMsg");
         removeStorage("visActive");
         localStorage.removeItem('persontaskId')
+        localStorage.removeItem('persontaskIds')
         deleteVisitorErrorData('1').then((res) => {
           if (type == "1") {
             this.$router.go(-1);
@@ -584,7 +583,7 @@
   .active3Style {
     padding-right: 10px;
     display: flex;
-    justify-content: space-between;
+    justify-content: end;
     margin-bottom: 20px;
     color: #333;
   }
