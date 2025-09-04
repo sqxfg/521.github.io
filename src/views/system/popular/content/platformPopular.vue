@@ -214,7 +214,7 @@
 						<el-input v-model="addform.introduce" type="textarea" placeholder="请输入音频介绍" clearable class="el-drawer-input-width"/>
 					</el-form-item>
 				</div>
-				<div v-if="addform.type == '2' && title != '批量设置终端'">
+				<div v-if="addform.type == '2'||addform.type == '3' && title != '批量设置终端'">
 					<el-form-item label="视频文件:" prop="fileName" required>
 						<uploadALY ref="uploadALYRef" v-model:ImageUrl="addform.coverSrc" v-model:btntitle="btnTitle"
 							v-model:FileName="addform.fileName" @sendVideoId="getVideoId" v-model:videoIds="videoId"
@@ -516,6 +516,9 @@
 			btnTitle.value = "选择音频文件";
 		}
 		if (val == 2) {
+			btnTitle.value = "选择视频文件";
+		}
+		if (val == 3) {
 			btnTitle.value = "选择视频文件";
 		}
 		addform.value.fileName = "";
@@ -882,7 +885,7 @@
 					addform.value.labelIds = addform.value.labelIds_.join(",");
 				}
 				if (valid) {
-					if (radioVal.value == "1" || radioVal.value == "2") {
+					if (radioVal.value == "1" || radioVal.value == "2"|| radioVal.value == "3") {
 						addform.value.url = videoId.value;
 						addform.value.orgId = getStorage("orgId");
 					}

@@ -226,12 +226,14 @@ export default {
             console.log('Task completed');
           }
         } else {
+          localStorage.setItem('processComplete', 'true'); // 标记任务完成
           this.showRedDot = true; 
           clearInterval(this.timer);
           this.timer = null;
           console.error('Failed to get task progress:', res.message);
         }
       }).catch(error => {
+        localStorage.setItem('processComplete', 'true'); // 标记任务完成
         this.showRedDot = true; 
         clearInterval(this.timer);
         this.timer = null;

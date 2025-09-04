@@ -1,5 +1,5 @@
 <template>
-    <div class="app-container">
+    <div class="app-container" v-loading='loading'>
         <backTop backTitle="导入人员数据"></backTop>
       <div style="padding-top: 55px">
         <el-steps :space="800" :active="active" align-center>
@@ -221,6 +221,7 @@
   export default {
     data() {
       return {
+        loading:false,
         customFileList: [], // 自定义文件列表
         active: 1,
         progress: 0,
@@ -480,12 +481,13 @@
       // },
       getErrorData() {
         //子管理员1
- 
+        this.loading=true;
         if (this.$route.path=='/importView') {
           localStorage.removeItem('persontaskId');
         localStorage.removeItem('persontaskIds');
       }
         selectVisitorErrorDataList('1').then((res) => {
+          
           res.data.forEach((item) => {
             let arry = [];
   
@@ -500,6 +502,7 @@
           if (this.tableData.length > 0) {
             this.active = 3;
           }
+          this.loading=false;
           // setStorage("visImportData", JSON.stringify(this.tableData));
         });
       },

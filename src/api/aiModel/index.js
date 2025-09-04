@@ -187,4 +187,14 @@ export function getWarningRecordList(id) {
 }
 
 
+//音色列表
+export function getAudioList(params) {
+	return request({
+		url:'/happyplanet/audio/getAudioList',
+		method: 'get',
+        params
+	})
+}
+
+
 
