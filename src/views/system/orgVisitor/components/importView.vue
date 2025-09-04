@@ -54,7 +54,7 @@
           style="padding-top: 50px; "
         >
           <div class="active3Style" v-if="tableData.length > 0">
-            <div>
+            <div class="errmsg">
               {{ msg }}
             </div>
             <el-button
@@ -634,5 +634,9 @@
 
   .el-scrollbar__wrap{
     overflow: auto;
+}
+.errmsg{
+  margin-right: 20px;
+    line-height: 2;
 }
   </style>
