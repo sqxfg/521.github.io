@@ -53,11 +53,12 @@
           class="stepView"
           style="padding-top: 50px; "
         >
-          <div class="active3Style" v-if="tableData.length > 0">
-            <div class="errmsg">
+      
+          <div class="active3Style">
+            <div class="errmsg"  v-if="tableData.length > 0">
               {{ msg }}
             </div>
-            <el-button
+   <el-button
             v-if="tableData.length == 0 && correct == '1'"
             type="primary"
             @click="delTissueError('1')"
@@ -70,7 +71,7 @@
             class="margin_f_100"
             >重新导入</el-button
           >
-            <el-button type="primary" @click="userDetail()"
+            <el-button type="primary"  v-if="tableData.length > 0" @click="userDetail()"
               >下载错误数据
             </el-button>
           </div>
