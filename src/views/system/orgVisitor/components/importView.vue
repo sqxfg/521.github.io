@@ -1,6 +1,6 @@
 <template>
     <div class="app-container" v-loading='loading'>
-        <backTop backTitle="导入人员数据"></backTop>
+        <importbackTop backTitle="导入人员数据" @backss="backfun"></importbackTop>
       <div style="padding-top: 55px">
         <el-steps :space="800" :active="active" align-center>
           <el-step title="下载模板"></el-step>
@@ -262,10 +262,10 @@
         this.uploadData.persontaskId = localStorage.getItem('persontaskId');
         this.setProgress()
       this.timer = setInterval(() => { 
-        if (this.progress>=100) {
+        if (this.progress>=100||this.msg==-1) {
           this.active=3
          this.showProgress = false;
-        this.handleFileSuccess();
+        this.handleFileSuccess(0,1);
           clearInterval(this.timer);
 
         }else{
@@ -325,6 +325,10 @@
       }
     },
     methods: {
+      backfun(){
+       
+        this.delTissueError('1')
+      },
       async submitUpload() {
         if (!this.selectedFile||this.selectedFile.length == 0) {
         this.$message.error('请先选择文件');
@@ -396,8 +400,9 @@
       this.selectedFile = file.raw;
         this.updateCustomFileList(file);
       },
-      handleFileSuccess(response) {
-        this.$message.success('上传成功');
+      handleFileSuccess(response,type) {
+        let tyspes=type==1?'当前系统繁忙，请稍后尝试导入人员数据~':'上传成功'
+        this.$message.success(tyspes);
         console.log('Upload success:', response);
         this.customFileList = []; // 清空文件列表
       },
