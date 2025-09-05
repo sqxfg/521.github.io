@@ -38,7 +38,7 @@
         <ul>
           <li v-for="(file, index) in customFileList" :key="index">
             {{ file.name }} ({{ file.size }} bytes)
-            <el-button style="float: right;"  type="text"  size="mini" @click="removeFile(index)">删除</el-button>
+            <el-button style="float: right;"  type="text" v-if="!showProgress"  size="mini" @click="removeFile(index)">删除</el-button>
           </li>
         </ul>
       </div>
@@ -326,8 +326,12 @@
     },
     methods: {
       backfun(){
-       
+       if(this.active==2||this.active==3){
         this.delTissueError('1')
+       }else{
+        this.$router.go(-1);
+       }
+  
       },
       async submitUpload() {
         if (!this.selectedFile||this.selectedFile.length == 0) {
