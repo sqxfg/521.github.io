@@ -224,7 +224,7 @@ const handleUploadBefore = (file) => {
   if (typeVal.value == "1") {
     fileType = audioType.value;
   }
-  if (typeVal.value == "2") {
+  if (typeVal.value == "2"||typeVal.value == "3") {
     fileType = videoType.value;
   }
   const fileName = file.name.split(".");
@@ -267,7 +267,7 @@ const handleUploadVideoBefore = (file) => {
   if (typeVal.value == "1") {
     fileType = audioType.value;
   }
-  if (typeVal.value == "2") {
+  if (typeVal.value == "2"||typeVal.value == "3") {
     fileType = videoType.value;
   }
   const fileName = file.name.split(".");
