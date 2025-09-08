@@ -3,12 +3,13 @@
 		@open="open" title="人员补测" class="el-drawer-pr">
 		<div class="el-drawer-line"></div>
 		<el-form label-width="140px" :model="formVal" ref="formVal" :rules="rules" class="el-form-height">
-
 			<el-form-item prop="checkList" label="补测类型 : ">
-				<el-checkbox-group v-model="formVal.checkList">
-					<el-checkbox label="1" :disabled="validNum==0">测评无效人员</el-checkbox>
-					<el-checkbox label="0" :disabled="unfinishedNum==0">测评未完成人员</el-checkbox>
-				</el-checkbox-group>
+        <div class="checkbox-container" v-loading="isLoading" element-loading-text="加载中...">
+          <el-checkbox-group v-model="formVal.checkList">
+            <el-checkbox label="1" :disabled="validNum==0">测评无效人员</el-checkbox>
+            <el-checkbox label="0" :disabled="unfinishedNum==0">测评未完成人员</el-checkbox>
+          </el-checkbox-group>
+        </div>
 			</el-form-item>
 <!--			<div class="fontStyle">当前测评无效人员有{{validNum}}人； 未完成测评人员有{{unfinishedNum}}人</div>-->
 			<el-form-item prop="repairDate" label="补测结束时间 : ">
@@ -60,6 +61,7 @@
 						regName: "补测结束时间"
 					}],
 				},
+        isLoading:true
 
 			}
 		},
@@ -110,6 +112,7 @@
 			},
 			open() {
 				let data = {}
+        let that = this
 				data.orgId = getStorage('orgId')
 				data.taskId = this.taskId
 			
@@ -124,21 +127,26 @@
 					
 					taskTesterListData.forEach(item => {
 						if (item.status == '0') {
+              that.isLoading = false
 							unfinishedNum++
 						}
 						if (item.orgTaskReportList.length > 0) {
 							for (let i = 0; i <= item.orgTaskReportList.length; i++) {
-								if (item.orgTaskReportList[i]) {
-									item.orgTaskReportList[i].factorName = item.orgTaskReportList[i]
-										.factorName.split(",").filter((p) => p != "")
-								}
+								// if (item.orgTaskReportList[i]) {
+								// 	item.orgTaskReportList[i].factorName = item.orgTaskReportList[i]
+								// 		.factorName.split(",").filter((p) => p != "")
+								// }
 								// 0 有效 1无效
 								if (item.orgTaskReportList[i] && item.orgTaskReportList[i].valid == "0") {
+                  that.isLoading = false
 									validNum++
 									break
 								}
 							}
 						}
+            if (unfinishedNum ==  0 && validNum == 0){
+              that.isLoading = false
+            }
 					})
 
 					this.validNum = validNum
@@ -164,4 +172,12 @@
 		font-size: 14px;
 		margin-bottom: 5px;
 	}
+  ::v-deep .el-loading-spinner .circular{
+    width: 25px !important;
+    height: 25px !important;
+  }
+  ::v-deep .el-loading-spinner{
+    padding-top: 3px;
+    display: flex;
+  }
 </style>

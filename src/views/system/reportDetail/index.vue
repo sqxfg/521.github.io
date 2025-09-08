@@ -110,7 +110,8 @@
               </el-dropdown>
             </el-col>
           </el-row>
-          <el-table v-loading="loading" :data="taskTesterListData" :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
+          <el-table v-loading="loading" :data="taskTesterListData"
+                    :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
                     border row-key="id" stripe style="width: 100%; margin-bottom: 20px"
                     @select="selectVal" @select-all="getSelectAllVal">
             <el-table-column type="selection" width="55"/>
@@ -263,6 +264,7 @@
 
 <script>
 import repairTest from "./components/repairTest"
+import {ElLoading} from 'element-plus'
 import {
   getStorage,
   getTenantName,
@@ -314,14 +316,13 @@ export default {
       showOptionIcon: false,
       disabledBtn: false,
       visitorIds: "",
-
+      loadingInstance: null
     }
   },
   components: {
     repairTest,
   },
   methods: {
-
     changeShowOption(val) {
       setStorage("showOptionIcon", val)
       this.showOptionIcon = val
@@ -484,12 +485,6 @@ export default {
           showEnd: this.showReportIcon
         }
         console.log(data)
-        if (this.tableCheckedVal.length == 0) {
-          this.importData.content = "您是否要导出所有人员数据报告?"
-        }
-        if (this.tableCheckedVal.length != 0) {
-          this.importData.content = `你已选中${this.tableCheckedVal.length}个人，共计${reportNum}份报告。您是否要导出这些人员数据报告?`
-        }
         if (this.tableCheckedVal.length > 20) {
           this.$message({
             message: "最多选中20个人员导出！",
@@ -500,14 +495,28 @@ export default {
         if (getStorage('reportsLimitation') == '0') {
           this.showDialog = true
         } else if (getStorage('reportsLimitation') == '1') {
+          this.loadingInstance = ElLoading.service({
+            lock: true,
+            text: "数据加载中...",
+            background: "rgba(0, 0, 0, 0.7)",
+          })
           this.importData.url = "testtask/taskReport/exportAllResource"
           let data = {
             orgId: this.$route.query.orgId,
             taskId: this.$route.query.taskId,
+            visIds: this.visitorIds,
           }
           getreportState(data).then(res => {
+            this.loadingInstance.close();
             console.log(res, res);
             if (res.reportStatus == '1') {
+              if (this.tableCheckedVal.length == 0) {
+                this.importData.content = "您是否要导出所有人员数据报告?大约预计时间" + this.formatSecondsToMinute(res.reportTime)+"，可能会提前可能会延迟"
+              }
+              if (this.tableCheckedVal.length != 0) {
+                this.importData.content = `你已选中${this.tableCheckedVal.length}个人，共计${reportNum}份报告。您是否要导出这些人员数据报告?大约预计时间` + this.formatSecondsToMinute(res.reportTime)+"，可能会提前可能会延迟"
+              }
+              this.importData.reportTime = res.reportTime
               this.showDialog = true
             } else if (res.reportStatus == '0') {
               this.$alert('当前没有可导出的数据', '提示', {
@@ -521,6 +530,22 @@ export default {
 
       }
     },
+    formatSecondsToMinute(seconds) {
+      // 验证输入有效性
+      if (typeof seconds !== 'number' || isNaN(seconds) || seconds < 0) {
+        return "0分0秒"; // 输入无效时返回默认值
+      }
+      // 计算分钟和剩余秒数
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = Math.floor(seconds % 60);
+      if (minutes == 0){
+        return `${remainingSeconds}秒`;
+      }else {
+        return `${minutes}分${remainingSeconds}秒`;
+      }
+
+    },
+
     lookReport(row, index) {
       // let scaleId = row.orgTaskReportList[index].scaleId
       // this.$router.push({
@@ -587,11 +612,11 @@ export default {
           }
           this.tableCheckedVal.push(p)
           this.visitorIds = ""
-          this.tableCheckedVal.forEach((item,index)=>{
-            if (index == this.tableCheckedVal.length-1){
+          this.tableCheckedVal.forEach((item, index) => {
+            if (index == this.tableCheckedVal.length - 1) {
               this.visitorIds = this.visitorIds + item.visId
-            }else {
-              this.visitorIds = this.visitorIds + item.visId+","
+            } else {
+              this.visitorIds = this.visitorIds + item.visId + ","
             }
 
           })
@@ -601,11 +626,11 @@ export default {
           if (item.id == row.id) {
             this.tableCheckedVal.splice(index, 1)
             this.visitorIds = ""
-            this.tableCheckedVal.forEach((item,index)=>{
-              if (index == this.tableCheckedVal.length-1){
+            this.tableCheckedVal.forEach((item, index) => {
+              if (index == this.tableCheckedVal.length - 1) {
                 this.visitorIds = this.visitorIds + item.visId
-              }else {
-                this.visitorIds = this.visitorIds + item.visId+","
+              } else {
+                this.visitorIds = this.visitorIds + item.visId + ","
               }
 
             })
@@ -630,11 +655,11 @@ export default {
           }
           this.tableCheckedVal.push(p)
           this.visitorIds = ""
-          this.tableCheckedVal.forEach((item,index)=>{
-            if (index == this.tableCheckedVal.length-1){
+          this.tableCheckedVal.forEach((item, index) => {
+            if (index == this.tableCheckedVal.length - 1) {
               this.visitorIds = this.visitorIds + item.visId
-            }else {
-              this.visitorIds = this.visitorIds + item.visId+","
+            } else {
+              this.visitorIds = this.visitorIds + item.visId + ","
             }
 
           })
@@ -666,14 +691,14 @@ export default {
       let orgId = this.$route.query.orgId
       // 说明这个任务是当前单位发起
       if (orgId == getStorage("orgId")) {
-        if (this.$route.query.taskGroup == '1'){
+        if (this.$route.query.taskGroup == '1') {
           getAllStructure(this.queryParams).then(res => {
             this.treeData = res.data
 
             this.changeVal(this.treeData)
 
           })
-        }else {
+        } else {
           getStructure(this.queryParams).then(res => {
             this.treeData = res.data
 
