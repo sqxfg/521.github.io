@@ -23,7 +23,7 @@
       :rules="rules"
     >
       <UniversalTitle :Title="'账号信息'"></UniversalTitle>
-      <el-form-item prop="userName" label="登录账号 : ">
+      <el-form-item prop="userName" label="登录账号 : "  v-if="type == '0'" >
         <el-input
           class="el-drawer-input-width"
           v-model="formVal.userName"
@@ -32,7 +32,14 @@
           onkeyup="value=value.replace(/[^\x00-\xff]/g, '')"
         />
       </el-form-item>
-
+      <el-form-item  label="登录账号 : " v-else >
+        <el-input
+          class="el-drawer-input-width  title"
+          v-model="formVal.userName"
+          :disabled="isDisabled"
+          placeholder="请输入登录账号"
+        />
+      </el-form-item>
       <el-form-item prop="nickName" label="使用人姓名 : ">
         <el-input
           class="el-drawer-input-width"
@@ -765,7 +772,14 @@ export default {
   display: flex;
   justify-content: center;
 }
-
+.title::before {
+    position: absolute;
+    /* left: -4.3vw; */
+    left:-85px;
+    color: #F56C6C;
+    font-size: 14px;
+    content: '*';
+}
 /* :deep(.el-tooltip__trigger) {
   width: 250px !important;
 } */
