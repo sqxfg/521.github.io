@@ -1,4 +1,4 @@
-<template>
+c<template>
     <div class="app-container" v-loading='loading'>
         <importbackTop backTitle="导入人员数据" @backss="backfun"></importbackTop>
       <div style="padding-top: 55px">
@@ -28,7 +28,9 @@
                         <div>
                           5、若导入文件包含账号信息，系统会根据导入文件内的账号，自动更新系统内相同账号的人员信息。
                         </div>
-
+                        <div  style="color: red;    font-size: 20px;">
+                          6、注意：导入文件大小不能超过1MB，否则无法导入
+                        </div>
 
 
           </div>
@@ -166,6 +168,7 @@
           :disabled="uploadData.isUploading"
           :auto-upload="false"
           :on-change="handleFileChange"
+          :before-upload="handleBeforeUpload"
         >
        
           <el-button slot="trigger"  type="primary">选取文件</el-button>
@@ -262,10 +265,18 @@
         this.uploadData.persontaskId = localStorage.getItem('persontaskId');
         this.setProgress()
       this.timer = setInterval(() => { 
-        if (this.progress>=100||this.msg==-1) {
+        if (this.progress>=100) {
+          this.handleFileSuccess()
           this.active=3
          this.showProgress = false;
-        this.handleFileSuccess(0,1);
+     
+          clearInterval(this.timer);
+
+        }else if(this.msg==-1){
+          this.handleFileSuccess(0,1);
+          this.active=3
+         this.showProgress = false;
+     
           clearInterval(this.timer);
 
         }else{
@@ -325,7 +336,8 @@
       }
     },
     methods: {
-      backfun(){
+
+          backfun(){
        if(this.active==2||this.active==3){
         this.delTissueError('1')
        }else{
@@ -334,11 +346,18 @@
   
       },
       async submitUpload() {
+    
+        const isLt1024K = this.selectedFile.size / 1024 > 1024; // 限制文件大小不超过64KB
+        console.log(this.selectedFile.size,isLt1024K)
         if (!this.selectedFile||this.selectedFile.length == 0) {
         this.$message.error('请先选择文件');
         return;
+      }else if(isLt1024K){
+        this.$message.error('导入文件超过限制1MB,请重新选择!');
+        return;
       }
-  
+
+   
         try {
           
           // 创建 FormData 对象
@@ -405,8 +424,11 @@
         this.updateCustomFileList(file);
       },
       handleFileSuccess(response,type) {
-        let tyspes=type==1?'当前系统繁忙，请稍后尝试导入人员数据~':'上传成功'
-        this.$message.success(tyspes);
+        let types=type==1?'当前系统繁忙，请稍后尝试导入人员数据~':'上传成功'
+        if(type==1){
+          this.delTissueError('2')
+        }
+        this.$message.success(types);
         console.log('Upload success:', response);
         this.customFileList = []; // 清空文件列表
       },
@@ -549,6 +571,9 @@
         removeStorage("visActive");
         localStorage.removeItem('persontaskId')
         localStorage.removeItem('persontaskIds')
+        if(this.timer){
+          clearInterval(this.timer);
+        }
         deleteVisitorErrorData('1').then((res) => {
           if (type == "1") {
             this.$router.go(-1);

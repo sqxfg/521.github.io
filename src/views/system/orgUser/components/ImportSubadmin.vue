@@ -1,6 +1,7 @@
 <template>
     <div class="app-container">
-      <backTop backTitle="导入子管理员"></backTop>
+      <importbackTop backTitle="导入子管理员" @backss="backfun"></importbackTop>
+
       <div style="padding-top: 55px">
         <el-steps :space="800" :active="active" align-center>
           <el-step title="下载模板"></el-step>
@@ -14,6 +15,9 @@
             </div>
             <div>2、批量导入管理员时，只允许导入单个角色数据的管理员，若该管理员需要赋予多个角色，请导入后在系统中设置</div>
             <div>3、下载模板后请根据模板中的提示，仔细核对导入数据</div>
+            <div  style="color: red;    font-size: 20px;">
+                         4、注意：导入文件大小不能超过1MB，否则无法导入
+                        </div>
           </div>
         </div>
         <div v-if="active == 2" class="stepView">
@@ -233,6 +237,14 @@
         healthList: "",
       };
     },
+    // else if(this.msg==-1){
+    //       this.handleFileSuccess(0,1);
+    //       this.active=3
+    //      this.showProgress = false;
+     
+    //       clearInterval(this.timer);
+
+    //     }
     mounted() {
       console.log(this.$route, "route");
       if(localStorage.getItem('adtaskId')){
@@ -241,11 +253,12 @@
         this.setProgress()
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
+          this.handleFileSuccess()
           this.active=3
          this.showProgress = false;
-        this.handleFileSuccess();
+     
           clearInterval(this.timer);
-          
+
         }else{
           this.setProgress()
         }
@@ -300,9 +313,23 @@
       }
     },
     methods: {
+      backfun(){
+       if(this.active==2||this.active==3){
+        this.delTissueError('1')
+       }else{
+        this.$router.go(-1);
+       }
+  
+      }, 
       async submitUpload() {
+     
+    const isLt1024K = this.selectedFile.size / 1024 > 1024; // 限制文件大小不超过64KB
+        console.log(this.selectedFile.size,isLt1024K)
         if (!this.selectedFile||this.selectedFile.length == 0) {
         this.$message.error('请先选择文件');
+        return;
+      }else if(isLt1024K){
+         this.$message.error('导入文件超过限制1MB,请重新选择!');
         return;
       }
   
@@ -371,8 +398,12 @@
       this.selectedFile = file.raw;
         this.updateCustomFileList(file);
       },
-      handleFileSuccess(response) {
-        this.$message.success('上传成功');
+      handleFileSuccess(response,type) {
+        let types=type==1?'当前系统繁忙，请稍后尝试导入人员数据~':'上传成功'
+        if(type==1){
+          this.delTissueError('2')
+        }
+        this.$message.success(types);
         console.log('Upload success:', response);
         this.customFileList = []; // 清空文件列表
       },
@@ -493,6 +524,7 @@
         removeStorage("visMsg");
         removeStorage("visActive");
         localStorage.removeItem('adtaskId')
+        localStorage.removeItem('adtaskIds')
         deleteImportErrorData('1').then((res) => {
           if (type == "1") {
             this.$router.go(-1);
