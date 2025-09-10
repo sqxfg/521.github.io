@@ -246,7 +246,7 @@ export default {
         this.uploadData.taskId = localStorage.getItem('taskId');
         this.setProgress()
       this.timer = setInterval(() => { 
-        if (this.progress>=100) {
+        if (this.progress>=100||this.msg==-1) {
           this.active=3
           localStorage.removeItem('taskId')
          this.showProgress = false;

@@ -75,7 +75,7 @@
           >批量添加组织</el-button
         >
       </el-col>
-      <el-col      v-if="stage==3||stage==4||stage==5"  :span="1.5">
+      <el-col      v-if="stage==0||stage==1||stage==2||stage==3||stage==4||stage==5||stage==6||stage==7||stage==8"  :span="1.5">
         <el-button
           class=" "
      
