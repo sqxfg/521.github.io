@@ -7,30 +7,32 @@
 					<el-input v-model="queryParams.name" placeholder="请输入量表名称" @blur="searchVal" />
 				</el-form-item>
 			</el-form>
-			<el-table :data="scaleList" style="width: 100%; margin-bottom: 20px" border @select="selectVal"
-				@select-all="getSelectAllVal" row-key="id"
-				:tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe v-loading="loading" ref="TABLE">
-				<el-table-column type="selection" width="55" reserve-selection />
-				<el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
-					width="100" />
-				<el-table-column prop="subjectNum" label="题目数量" show-overflow-tooltip />
-				<el-table-column prop="name" label="量表名称" show-overflow-tooltip />
-				<el-table-column prop="labelName" label="量表标签" show-overflow-tooltip />
-				<el-table-column prop="instruction" label="量表介绍" show-overflow-tooltip>
-					<template #default="scope">
-						<div v-html="scope.row.instruction">
+      <div style="max-height: 600px;overflow-y: scroll">
+        <el-table :data="scaleList" style="width: 100%; margin-bottom: 20px" border @select="selectVal"
+                  @select-all="getSelectAllVal" row-key="id"
+                  :tree-props="{children: 'children', hasChildren: 'hasChildren'}" stripe v-loading="loading" ref="TABLE">
+          <el-table-column type="selection" width="55" reserve-selection />
+          <el-table-column label="序号" type="index" prop="num" :index="indexMethod" show-overflow-tooltip
+                           width="100" />
+          <el-table-column prop="subjectNum" label="题目数量" show-overflow-tooltip />
+          <el-table-column prop="name" label="量表名称" show-overflow-tooltip />
+          <el-table-column prop="labelName" label="量表标签" show-overflow-tooltip />
+          <el-table-column prop="instruction" label="量表介绍" show-overflow-tooltip>
+            <template #default="scope">
+              <div v-html="scope.row.instruction">
 
-						</div>
-					</template>
-				</el-table-column>
-				<el-table-column prop="status" label="显示状态" show-overflow-tooltip>
-					<template #default="scope">
-						<p v-show="scope.row.status=='0'">未发布</p>
-						<p v-show="scope.row.status=='1'">已发布</p>
-						<p v-show="scope.row.status=='2'">已撤回</p>
-					</template>
-				</el-table-column>
-			</el-table>
+              </div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="status" label="显示状态" show-overflow-tooltip>
+            <template #default="scope">
+              <p v-show="scope.row.status=='0'">未发布</p>
+              <p v-show="scope.row.status=='1'">已发布</p>
+              <p v-show="scope.row.status=='2'">已撤回</p>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
 			<pagination :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
 				@pagination="getList" />
 			<div class="btnBox">
