@@ -13,6 +13,9 @@
 2、根据模板提示必填字段一定要补充完整:<br/>
 3、批量导入的单位默认没有附属单位权限，若是需要开启，可以在导入后修改;<br/>
           </div>
+          <div  style="color: red;    font-size: 20px;">
+                         4、注意：导入文件大小不能超过1MB，否则无法导入
+                        </div>
         </div>
         <div v-if="active == 2" class="stepView">
           <div v-if="customFileList.length > 0" class="custom-file-list">
@@ -346,11 +349,16 @@
     },
     methods: {
       async submitUpload() {
-        console.log(this.selectedFile)
+    
+    const isLt1024K = this.selectedFile.size / 1024 > 1024; // 限制文件大小不超过64KB
+        console.log(this.selectedFile.size,isLt1024K)
         if (!this.selectedFile||this.selectedFile.length == 0) {
-          this.$message.error('请先选择文件');
-          return;
-        }
+        this.$message.error('请先选择文件');
+        return;
+      }else if(isLt1024K){
+         this.$message.error('导入文件超过限制1MB,请重新选择!');
+        return;
+      }
   
         try {
           
