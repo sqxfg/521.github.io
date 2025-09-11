@@ -1,6 +1,7 @@
 <template>
   <div class="app-container">
-    <backTop backTitle="导入组织数据"></backTop>
+    <importbackTop backTitle="导入组织数据" @backss="backfun"></importbackTop>
+
     <div style="padding-top: 55px">
       <el-steps :space="800" :active="active" align-center>
         <el-step title="下载模板"></el-step>
@@ -14,6 +15,9 @@
           </div>
           <div>2、清晰定义组织架构中的层级关系，确保上下级关系正确无误。</div>
           <div>3、请根据下载模板中的具体说明提供准确的导入数据。</div>
+          <div  style="color: red;    font-size: 20px;">
+                         4、注意：导入文件大小不能超过1MB，否则无法导入
+                        </div>
         </div>
       </div>
       <div v-if="active == 2" class="stepView">
@@ -206,6 +210,7 @@ import { get } from "@vueuse/core";
 export default {
   data() {
     return {
+      numMsg:0,
       customFileList: [], // 自定义文件列表
       active: 1,
       progress: 0,
@@ -247,13 +252,26 @@ export default {
         this.setProgress()
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
+          this.handleFileSuccess()
           this.active=3
-          localStorage.removeItem('taskId')
          this.showProgress = false;
-        this.handleFileSuccess();
           clearInterval(this.timer);
+
+        }else if(this.msg==-1){
+          console.log(this.msg)
+          this.numMsg++
+          if(this.numMsg>0){
+            this.numMsg=0
+            this.handleFileSuccess(0,1);
+         
+         this.showProgress = false;
+     
+          clearInterval(this.timer);
+          }
   
+
         }else{
+   
           this.setProgress()
         }
      
@@ -307,10 +325,26 @@ export default {
     }
   },
   methods: {
-    async submitUpload() {
-      console.log(this.selectedFile)
-      if (!this.selectedFile||this.selectedFile.length == 0) {
+
+    backfun(){
+      if (this.timer) {
+      clearInterval(this.timer);
+    }
+       if(this.active==2||this.active==3){
+        this.delTissueError('1')
+       }else{
+        this.$router.go(-1);
+       }
+  
+      },    async submitUpload() {
+        
+    const isLt1024K = this.selectedFile.size / 1024 > 1024; // 限制文件大小不超过64KB
+        console.log(this.selectedFile.size,isLt1024K)
+        if (!this.selectedFile||this.selectedFile.length == 0) {
         this.$message.error('请先选择文件');
+        return;
+      }else if(isLt1024K){
+         this.$message.error('导入文件超过限制1MB,请重新选择!');
         return;
       }
 
@@ -362,7 +396,7 @@ export default {
             this.correct=1
            this.progress = res.data.percent.slice(0, -1);
            this.msg = res.data.msg;
-   
+           console.log(this.msg)
           }else{
             this.correct=2
             this.msg = res.data.msg;
@@ -379,11 +413,15 @@ export default {
     console.log(file)
       this.updateCustomFileList(file);
     },
-    handleFileSuccess(response) {
-      this.$message.success('上传成功');
-      console.log('Upload success:', response);
-      this.customFileList = []; // 清空文件列表
-    },
+    handleFileSuccess(response,type) {
+        let types=type==1?'当前系统繁忙，请稍后尝试导入人员数据~':'上传成功'
+        if(type==1){
+          this.delTissueError('2')
+        }
+        this.$message.success(types);
+        console.log('Upload success:', response);
+        this.customFileList = []; // 清空文件列表
+      },
     handleFileError(error, file) {
       this.$message.error('上传失败: ' + error.message);
     },
@@ -503,6 +541,8 @@ export default {
       removeStorage("visMsg");
       removeStorage("visActive");
       localStorage.removeItem('taskId');
+      localStorage.removeItem('taskIds');
+    
       deleteImportErrorData('0').then((res) => {
         if (type == "1") {
           this.$router.go(-1);
