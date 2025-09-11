@@ -9,8 +9,8 @@
 				</el-form-item>
 				<el-form-item prop="sex">
 					<el-select placeholder="请选择性别" v-model="queryParams.sex">
-						<el-option label="女" value="0" />
-						<el-option label="男" value="1" />
+						<el-option label="女" value="1" />
+						<el-option label="男" value="0" />
 					</el-select>
 				</el-form-item>
 				<el-form-item prop="interveneStatus">
