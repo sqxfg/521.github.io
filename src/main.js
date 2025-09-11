@@ -69,7 +69,7 @@ import DictTag from '@/components/DictTag'
 import backTop from "@/components/backTop/index.vue";
 import UniversalTitle from "@/components/UniversalTitle/UniversalTitle";
 import importDataView from "@/components/importDataView";
-
+import importbackTop from "@/components/importbackTop/index.vue";
 //滑块认证
 //import dragVerify from '@/vue-drag-verify2'
 
@@ -93,7 +93,7 @@ app.component('UniversalTitle', UniversalTitle)
 app.component('importDataView', importDataView)
 
 app.component('backTop', backTop)
-
+app.component('importbackTop', importbackTop)
 app.component('Pagination', Pagination)
 app.component('TreeSelect', TreeSelect)
 app.component('FileUpload', FileUpload)

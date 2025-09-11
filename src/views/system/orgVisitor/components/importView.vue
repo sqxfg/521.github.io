@@ -1,6 +1,6 @@
-<template>
+c<template>
     <div class="app-container" v-loading='loading'>
-        <backTop backTitle="导入人员数据"></backTop>
+        <importbackTop backTitle="导入人员数据" @backss="backfun"></importbackTop>
       <div style="padding-top: 55px">
         <el-steps :space="800" :active="active" align-center>
           <el-step title="下载模板"></el-step>
@@ -28,7 +28,9 @@
                         <div>
                           5、若导入文件包含账号信息，系统会根据导入文件内的账号，自动更新系统内相同账号的人员信息。
                         </div>
-
+                        <div  style="color: red;    font-size: 20px;">
+                          6、注意：导入文件大小不能超过1MB，否则无法导入
+                        </div>
 
 
           </div>
@@ -38,7 +40,7 @@
         <ul>
           <li v-for="(file, index) in customFileList" :key="index">
             {{ file.name }} ({{ file.size }} bytes)
-            <el-button style="float: right;"  type="text"  size="mini" @click="removeFile(index)">删除</el-button>
+            <el-button style="float: right;"  type="text" v-if="!showProgress"  size="mini" @click="removeFile(index)">删除</el-button>
           </li>
         </ul>
       </div>
@@ -53,11 +55,25 @@
           class="stepView"
           style="padding-top: 50px; "
         >
-          <div class="active3Style" v-if="tableData.length > 0">
-            <div>
+      
+          <div class="active3Style">
+            <div class="errmsg"  v-if="tableData.length > 0">
               {{ msg }}
             </div>
-            <el-button type="primary" @click="userDetail()"
+   <el-button
+            v-if="tableData.length == 0 && correct == '1'"
+            type="primary"
+            @click="delTissueError('1')"
+            >导入完成</el-button
+          >
+          <el-button
+            v-if="tableData.length > 0 || correct == '2'"
+            type="primary"
+            @click="delTissueError('2')"
+            class="margin_f_100"
+            >重新导入</el-button
+          >
+            <el-button type="primary"  v-if="tableData.length > 0" @click="userDetail()"
               >下载错误数据
             </el-button>
           </div>
@@ -152,6 +168,7 @@
           :disabled="uploadData.isUploading"
           :auto-upload="false"
           :on-change="handleFileChange"
+          :before-upload="handleBeforeUpload"
         >
        
           <el-button slot="trigger"  type="primary">选取文件</el-button>
@@ -182,22 +199,7 @@
             <el-button type="primary">上传导入数据</el-button>
           </el-upload> -->
         </div>
-        <div class="btnBox" v-if="active == 3">
-          <!-- <el-button type="primary" @click="backTop">导入完成</el-button> -->
-          <el-button
-            v-if="tableData.length == 0 && correct == '1'"
-            type="primary"
-            @click="delTissueError('1')"
-            >导入完成</el-button
-          >
-          <el-button
-            v-if="tableData.length > 0 || correct == '2'"
-            type="primary"
-            @click="delTissueError('2')"
-            class="margin_f_100"
-            >重新导入</el-button
-          >
-        </div>
+
       </div>
     </div>
   </template>
@@ -264,9 +266,17 @@
         this.setProgress()
       this.timer = setInterval(() => { 
         if (this.progress>=100) {
+          this.handleFileSuccess()
           this.active=3
          this.showProgress = false;
-        this.handleFileSuccess();
+     
+          clearInterval(this.timer);
+
+        }else if(this.msg==-1){
+          this.handleFileSuccess(0,1);
+          this.active=3
+         this.showProgress = false;
+     
           clearInterval(this.timer);
 
         }else{
@@ -326,12 +336,28 @@
       }
     },
     methods: {
+
+          backfun(){
+       if(this.active==2||this.active==3){
+        this.delTissueError('1')
+       }else{
+        this.$router.go(-1);
+       }
+  
+      },
       async submitUpload() {
+    
+        const isLt1024K = this.selectedFile.size / 1024 > 1024; // 限制文件大小不超过64KB
+        console.log(this.selectedFile.size,isLt1024K)
         if (!this.selectedFile||this.selectedFile.length == 0) {
         this.$message.error('请先选择文件');
         return;
+      }else if(isLt1024K){
+        this.$message.error('导入文件超过限制1MB,请重新选择!');
+        return;
       }
-  
+
+   
         try {
           
           // 创建 FormData 对象
@@ -397,8 +423,12 @@
       this.selectedFile = file.raw;
         this.updateCustomFileList(file);
       },
-      handleFileSuccess(response) {
-        this.$message.success('上传成功');
+      handleFileSuccess(response,type) {
+        let types=type==1?'当前系统繁忙，请稍后尝试导入人员数据~':'上传成功'
+        if(type==1){
+          this.delTissueError('2')
+        }
+        this.$message.success(types);
         console.log('Upload success:', response);
         this.customFileList = []; // 清空文件列表
       },
@@ -540,6 +570,10 @@
         removeStorage("visMsg");
         removeStorage("visActive");
         localStorage.removeItem('persontaskId')
+        localStorage.removeItem('persontaskIds')
+        if(this.timer){
+          clearInterval(this.timer);
+        }
         deleteVisitorErrorData('1').then((res) => {
           if (type == "1") {
             this.$router.go(-1);
@@ -584,7 +618,7 @@
   .active3Style {
     padding-right: 10px;
     display: flex;
-    justify-content: space-between;
+    justify-content: end;
     margin-bottom: 20px;
     color: #333;
   }
@@ -635,5 +669,9 @@
 
   .el-scrollbar__wrap{
     overflow: auto;
+}
+.errmsg{
+  margin-right: 20px;
+    line-height: 2;
 }
   </style>
