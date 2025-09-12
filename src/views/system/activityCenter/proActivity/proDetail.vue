@@ -102,7 +102,7 @@
                 <div>
                     <div class="successBox">
                         <div class="success1">
-                            <img src="@/assets/images/Group 427319085.png" alt="" style="width: 75px;height: 75px;">
+                            <img src="@/assets/images/Group427319085.png" alt="" style="width: 75px;height: 75px;">
                         </div>
                         <div style="padding-bottom: 20px;">
                             活动发布成功
@@ -186,7 +186,7 @@
 }
 .success1{
     width: 190px;
-    background-image: url('@/assets/images/Group 427319086.png');
+    background-image: url('@/assets/images/Group427319086.png');
     background-repeat: no-repeat; /* 防止图片重复 */
     background-position: center center; /* 居中显示 */
     text-align: center;
