@@ -93,9 +93,7 @@ export default {
         lookDetail(){
             this.$router.push({
                 path:'peopleDetail',
-                query:{
-                    
-                }
+                query:{}
             })
         },
 
