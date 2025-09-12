@@ -68,7 +68,7 @@
                     <div class="proPeopleList">
                         <div class="proPeopleItem">
                             <div style="padding: 1px;">
-                                <img src="@/assets/images/Rectangle 4082.png" alt="" width="40px" height="40px" style="border-radius: 50%;">
+                                <img src="@/assets/images/Rectangle4082.png" alt="" width="40px" height="40px" style="border-radius: 50%;">
                             </div>
                             <div class="proPeoNameBox">
                                 <div>李阳</div>
