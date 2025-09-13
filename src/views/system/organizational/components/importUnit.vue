@@ -12,10 +12,9 @@
             1、数据导入时请仔细核对您导入的单位信息，根据下载模板中的具体说明提供准确的导入数据;<br/>
 2、根据模板提示必填字段一定要补充完整:<br/>
 3、批量导入的单位默认没有附属单位权限，若是需要开启，可以在导入后修改;<br/>
+4、注意：导入的文件大小已限定为不超过 1MB，导入时若数据量超出1MB，建议您分批导入。
           </div>
-          <div  style="color: red;    font-size: 20px;">
-                         4、注意：导入文件大小不能超过1MB，否则无法导入
-                        </div>
+         
         </div>
         <div v-if="active == 2" class="stepView">
           <div v-if="customFileList.length > 0" class="custom-file-list">
