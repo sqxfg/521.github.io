@@ -226,6 +226,7 @@ const sideTheme = computed(() => {
   return sliderObj;
 });
 onMounted(() => {
+ 
   let roleId = getStorage("roleId");
   if (
     roleId == "118" ||
@@ -238,7 +239,26 @@ onMounted(() => {
     open1.value = false;
   }
 });
-
+const checkOrginfo=()=>{
+  let arr= usePermissionStore().addRoutes
+  // 遍历数组
+  for (let i = 0; i < arr.length; i++) {
+    // 检查当前对象的name是否为"Orginfo"
+    if (arr[i].name === "Orginfo") {
+      // 如果有children属性且是数组
+      if (Array.isArray(arr[i].children)) {
+        // 遍历children数组
+        for (let j = 0; j < arr[i].children.length; j++) {
+          // 检查children中的对象的name是否为"Orginfo"
+          if (arr[i].children[j].name === "Orginfo") {
+            return false; // 找到符合条件的对象
+          }
+        }
+      }
+    }
+  }
+  return true; // 未找到符合条件的对象
+}
 function chatClick() {
   chatVisible.value = true;
 }
@@ -271,11 +291,16 @@ function handleCommandOrg(command) {
 }
 
 function toNav() {
+  if(checkOrginfo()){
+    proxy.$modal.msgError("当前管理员暂未配置【单位信息】模块的相关权限");
+    return
+  }
   if (getStorage("guiding")) {
   } else {
     if (sidebarSo.value.opened) {
       toggleSideBar();
     }
+    // if()
     const roleData = {
       orgId: getStorage("orgId"),
       roleId: getStorage("roleId"),
