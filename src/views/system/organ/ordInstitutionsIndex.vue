@@ -43,13 +43,13 @@
         >
           {{ info.namePrefix }}
         </el-descriptions-item>
-        <el-descriptions-item label="合同期限:"
+        <!-- <el-descriptions-item label="合同期限:"
           >{{ info.contractPeriod }}
           <br />
           <span style="color: #3794fe; margin-left: 80px"
             >距离合同到期还剩{{ info.days }}</span
           >
-        </el-descriptions-item>
+        </el-descriptions-item> -->
       </el-descriptions>
 
       <el-divider border-style="dashed" />
