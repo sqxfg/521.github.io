@@ -592,6 +592,10 @@
 			},
 
 			compareFun(num, str) {
+        console.log(str,9999)
+        if (str == null){
+          return  false
+        }
 				let strArr = str ? str.split("&&") : [];
 				let leftNum = "";
 				let leftIcon = "";
@@ -614,9 +618,9 @@
 					}
 				} else if (strArr.length > 0 && strArr.length != 2) {
 					leftNum = strArr[0].replace(/^#/, "");
-					leftIcon = leftNum.match(/([<>]=?)/g)[0];
-					leftNum = leftNum.replace(/([<>]=?)/g, "");
-
+					leftIcon = leftNum.match(/([<>]=?|==|!=)/g)[0];
+					leftNum = leftNum.replace(/([<>]=?|==|!=)/g, "");
+          console.log(leftNum,889898,leftIcon)
 					if (this.compareLeftNum(Number(num), Number(leftNum), leftIcon)) {
 						return true;
 					} else {
@@ -636,6 +640,8 @@
 						return num >= leftNum;
 					case "<=":
 						return num <= leftNum;
+					case "==":
+						return num == leftNum;
 					default:
 						throw new Error("Invalid operator");
 				}
