@@ -99,14 +99,14 @@
         </div>
         <div class="bottom" v-else-if="data.subordinateLimitation != 1">
           <div class="titbg">
-            <div class="echarsTit">附属单位预警人数分析</div>
+            <div class="echarsTit">附属单位危机人数分析</div>
           </div>
           <div>
             <div class="rightBottom">
               <div class="every">单位名称</div>
               <div class="every">总人数</div>
-              <div class="every">预警人数</div>
-              <div class="every">预警占比</div>
+              <div class="every">危机人数</div>
+              <div class="every">危机占比</div>
             </div>
             <div class="bottomss">
               <div
@@ -173,14 +173,14 @@
           v-if="data.equipment != 0 && data.subordinateLimitation != 1"
         >
           <div class="titbg">
-            <div class="echarsTit">附属单位预警人数分析</div>
+            <div class="echarsTit">附属单位危机人数分析</div>
           </div>
           <div>
             <div class="rightBottom">
               <div class="every two">单位名称</div>
               <div class="every">总人数</div>
-              <div class="every">预警人数</div>
-              <div class="every">预警占比</div>
+              <div class="every">危机人数</div>
+              <div class="every">危机占比</div>
             </div>
             <div class="bottomss">
               <div

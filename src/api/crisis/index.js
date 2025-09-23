@@ -198,7 +198,7 @@ export function editRecordDetail(data) {
 //性别危机统计
 export function getSelectSexByOrgId(data) {
   return request({
-    url: `/system/crisisLibrary/selectSexByOrgId`,
+    url: `/system/crisisLibrary/selectBigScreenSexByOrgId`,
     method: 'get',
     params:data
   })
@@ -207,7 +207,7 @@ export function getSelectSexByOrgId(data) {
 //查询危机人员分类型比例统计
 export function getPersonnelByOrgId(data) {
   return request({
-    url: `/system/crisisLibrary/selectPersonnelByOrgId`,
+    url: `/system/crisisLibrary/selectBigScreenPersonnelByOrgId`,
     method: 'get',
     params:data
   })

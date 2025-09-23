@@ -78,8 +78,8 @@ watch(() => props.list, (newValue, oldValue) => {
     { value: newValue.crisisPersonList.normalNum, name: '正常', itemStyle: { color: '#13CE66' } },
     { value: newValue.crisisPersonList.attentionNum, name: '关注', itemStyle: { color: '#3794FE' } },
     { value: newValue.crisisPersonList.riskNum, name: '风险', itemStyle: { color: '#FFC230' } },
-    { value: newValue.crisisPersonList.highRiskNum, name: '管控', itemStyle: { color: '#EE913A' } },
-    { value: newValue.crisisPersonList.controlAndManagementNum, name: '高危', itemStyle: { color: '#FB4D4F' } },
+    { value: newValue.crisisPersonList.controlAndManagementNum, name: '管控', itemStyle: { color: '#FB4D4F' } },
+    { value: newValue.crisisPersonList.highRiskNum, name: '高危', itemStyle: { color: '#EE913A' } },
   ]
   drawLine(yearAllEval,yearAllEval2)
   setyjPerson(yjdata)
@@ -242,7 +242,6 @@ const drawLine = (data,data2) => {
 const setyjPerson = (data) => {
   let myChart = echarts.init(document.getElementById('yjPerson'))
   myChart.setOption({
-
     // legend: {
     //   left: 'center', // 水平居中
     //   bottom: '0%', // 放在底部
@@ -255,7 +254,6 @@ const setyjPerson = (data) => {
     tooltip: {
       trigger: 'item'
     },
-
     series: [
       {
         avoidLabelOverlap: true, // 启用防止标签重叠策略
@@ -276,8 +274,6 @@ const setyjPerson = (data) => {
           formatter: function (params) {
             return params.value + "人"
           }
-
-
         },
         labelLine: {
           normal: {
@@ -293,8 +289,6 @@ const setyjPerson = (data) => {
         emphasis: {
           label: {
             show: true,
-
-
           }
         },
         itemStyle: {

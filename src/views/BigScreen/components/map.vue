@@ -88,6 +88,7 @@ getMapData(initAdCode.value)
 }else{
 selectLargeScreenMapList().then(res=>{
   data.screenList=res.data
+  console.log(res.data)
     if(res.data){
 if(res.data.length=='1'){   //只有一个省有数据 用省的code
 initAdCode.value=res.data[0].code
