@@ -172,6 +172,16 @@ export function moveStructure(data) {
     })
 }
 
+export function addTaskTesterBatch(data) {
+    return request({
+        url: '/testtask/testtask/addTaskTesterBatch',
+        method: 'POST',
+        data: data
+    })
+}
+
+
+
 // 添加
 export function orgVisitor(data) {
     return request({
