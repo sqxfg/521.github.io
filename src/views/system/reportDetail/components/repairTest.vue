@@ -90,7 +90,7 @@
 							this.formVal.repairState = this.formVal.checkList.join(",")
 						}
 						this.formVal.taskId = this.taskId
-            ElMessageBox.confirm('提交补测将删除已有报告，是否确定提交补测？', '系统提示', {
+            ElMessageBox.confirm('补测仅可发起一次，您是否要进行补测？', '系统提示', {
               confirmButtonText: '确定',
               cancelButtonText: '取消',
               type: 'warning'

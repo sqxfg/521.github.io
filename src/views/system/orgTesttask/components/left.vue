@@ -300,7 +300,8 @@
 						taskId: row.taskId,
 						repairState: row.repairState,
 						orgId:row.orgId,
-            taskGroup:row.taskGroup
+            taskGroup:row.taskGroup,
+            visType:row.visType,
 					}
 				});
 			},
