@@ -106,7 +106,7 @@
         width="400"
       >
         <template #default="scope">
-          <div style="white-space: pre-wrap" v-html="scope.row.postNames"></div>
+          <div style="white-space: nowrap" v-html="scope.row.postNames"></div>
         </template>
       </el-table-column>
       <el-table-column
