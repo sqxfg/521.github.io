@@ -44,7 +44,7 @@ class="el-drawer-pr">
   import {
     editorgVisitor,
     getTaskTesterList,
-    addTaskTesterList, moveStructure
+    addTaskTesterList, moveStructure,addTaskTesterBatch
   } from "@/api/system/orgVisitor";
 	export default {
 		data() {
@@ -110,7 +110,7 @@ class="el-drawer-pr">
                     data.taskStatus = 1
                     data.taskType = 1
                     data.tenantName = getTenantName();
-                    data.visId = this.row.visitorId
+                    data.visId = this.formVal.visitorId
                     addTaskTesterList(data).then(res => {
 
                     })
@@ -133,6 +133,35 @@ class="el-drawer-pr">
                     message: '批量转移成功',
                     type: 'success'
                   });
+				  let data = []
+				let visitorIdList= this.visitorIdList.split(",")
+				visitorIdList.forEach(el => {
+					data.push({
+						strId: this.formVal.StrId.join(","),
+						orgId: getStorage("orgId"),
+						taskStatus: 1,
+						taskType: 1,
+						tenantName: getTenantName(),
+						visId: el
+					})
+				});
+				if (this.formVal.joinTask && this.formVal.joinTask == '0') {
+        
+					addTaskTesterBatch(
+					data
+
+					).then(res=>{
+				
+			})
+
+				}
+                    // data.strId = this.formVal.StrId.join(",")
+                    // data.orgId = getStorage("orgId")
+                    // data.taskStatus = 1
+                    // data.taskType = 1
+                    // data.tenantName = getTenantName();
+         
+
                   this.$refs.formVal.resetFields()
                   this.$parent.moveUserShow = false
                   this.$parent.getList()

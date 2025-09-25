@@ -460,6 +460,7 @@ export default {
             scaleName: this.queryParams.scaleName,
             searchValue: this.queryParams.searchValue,
             visIds: this.visitorIds,
+            visType: this.$route.query.visType ,
           }
         } else {
           data = {
@@ -471,6 +472,7 @@ export default {
             scaleName: this.queryParams.scaleName,
             searchValue: this.queryParams.searchValue,
             visIds: this.visitorIds,
+            visType: this.$route.query.visType ,
           }
         }
         this.importData = {

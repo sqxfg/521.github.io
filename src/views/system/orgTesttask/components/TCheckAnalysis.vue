@@ -17,7 +17,7 @@
 							<el-input v-model="formVal.inspectName" placeholder="请输入检验名称" class="_inputWidth" />
 						</el-form-item>
 						<el-form-item prop="scaleId" label="量表选择 : ">
-							<el-select placeholder="请选择量表" v-model="formVal.scaleId" clearable class="_inputWidth">
+							<el-select placeholder="请选择量表" v-loading="isLoading" element-loading-text="加载中..."  v-model="formVal.scaleId" clearable class="_inputWidth">
 								<el-option :label="item.scaleName" :value="item.scaleId"
 									v-for="(item,index) of scaleList" :key="index" />
 							</el-select>
@@ -185,7 +185,8 @@
 				taskId: "",
 				nowDate: "",
 				reportId: "",
-				filePath: ""
+				filePath: "",
+        isLoading:true
 			}
 		},
 		components: {
@@ -307,6 +308,7 @@
 				}
 				getInitScaleDate(data).then(res => {
 					this.scaleList = res.scaleDateList
+          this.isLoading = false
 				})
 			}
 		},
@@ -430,4 +432,12 @@
 		height: 500px;
 		align-items: center;
 	}
+  ::v-deep .el-loading-spinner .circular{
+    width: 20px !important;
+    height: 20px !important;
+  }
+  ::v-deep .el-loading-spinner{
+    display: flex;
+    align-items: center;
+  }
 </style>
