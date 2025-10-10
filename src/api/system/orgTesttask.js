@@ -295,7 +295,7 @@ export function changeStatus(data) {
 export function getPersonReportState(data) {
 	return request({
 		url: '/testtask/taskWarning/getWarningReportStatus',
-		method: 'get',
-		params: data
+		method: 'post',
+		data: data
 	})
 }
