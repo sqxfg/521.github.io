@@ -43,7 +43,7 @@
 				<el-table-column prop="warnNum" label="预警人数" show-overflow-tooltip />
 				<el-table-column prop="resolvedNum" label="解除预警" show-overflow-tooltip />
 				<el-table-column prop="processingNum" label="已入库" show-overflow-tooltip />
-				<el-table-column prop="crisisNum" label="未处理" show-overflow-tooltip />
+				<el-table-column prop="untreatedNum" label="未处理" show-overflow-tooltip />
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
 						<el-button size="small" v-hasPermi="['system:orgWarning:warningName']" type="primary" link @click="goWarningName(scope.row)">

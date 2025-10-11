@@ -79,7 +79,7 @@ export const constantRoutes = [
     ]
   },
   {
-    path: '/user',
+    path: '/users',
     component: Layout,
     hidden: true,
     redirect: 'noredirect',
