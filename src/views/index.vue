@@ -272,7 +272,7 @@
 import {driver} from "driver.js"; // 引入driver.js
 // import "driver.js/dist/driver.css"; // 引入driver.js的样式
 import "../layout/driver.css";
-// import draggable from 'vuedraggable';
+import draggable from 'vuedraggable';
 import {
   getOrganizationalDetail,
   saveOrganizational,
@@ -303,6 +303,7 @@ import {getData, getDatabase} from "@/api/dictionaryTable";
 import city from "@/assets/city/code.json";
 import {editByUpgradeFlag} from "@/api/system/structure";
 import {setConfig, getCrisisSet} from "@/api/crisis";
+
 
 // 小学 教育学制
 const educationalList0 = ref([
@@ -612,13 +613,7 @@ export default {
     let that = this;
     that.getDetail();
     that.getList();
-    // that.setConfig()
-    // that.isOnLoading()
-    if(!getStorage('isOnLoading')){
-      that.setConfig()
-    } else{
-      that.isOnLoading()
-    }
+    that.setConfig()
     useUserStore()
         .getInfo()
         .then((res) => {
@@ -663,17 +658,9 @@ export default {
     }
   },
   components: {
-    // draggable
+    draggable
   },
   methods: {
-    isOnLoading(){
-      let isLoading = getStorage('isOnLoading')
-      if(isLoading){
-        window.location.reload();
-        removeStorage('isOnLoading')
-        // this.$message.success('角色切换成功')
-      }
-    },
     setConfig() {
       let userData = JSON.parse(getStorage('userObj'))
       if (userData.roles.length > 0 && userData.roles[0].admin !== true) {
