@@ -307,9 +307,10 @@ function changeRole(value, item) {
     changeToken(data).then((res) => {
       setStorage("roleId", value);
       setToken(res.data.access_token);
-      setStorage('isOnLoading',true)
-      
+      setStorage('isOnLoad',true)
       back();
+      // window.location.reload();
+      // proxy.$modal.msgSuccess("角色切换成功。");
     });
   });
 }

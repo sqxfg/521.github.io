@@ -681,7 +681,12 @@ export default {
     let that = this;
     that.getDetail();
     that.getList();
-    that.setConfig()
+    
+    if(!getStorage('isOnLoad')){
+      that.setConfig()
+    }else {
+      that.onLoading()
+    }
     useUserStore()
       .getInfo()
       .then((res) => {
@@ -726,6 +731,13 @@ export default {
     }
   },
   methods: {
+    onLoading(){
+      
+      if(getStorage('isOnLoad')){
+        window.location.reload();
+        removeStorage('isOnLoad')
+      }
+    },
     setConfig() {
       let userData = JSON.parse(getStorage('userObj'))
       if (userData.roles.length > 0 && userData.roles[0].admin !== true) {
