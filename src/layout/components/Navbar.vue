@@ -326,7 +326,7 @@ function toNav() {
     };
     usePermissionStore().getRoutersParamFun(roleData);
     proxy.$router.push({
-      path: "/user/profile",
+      path: "/users/profile",
     });
   }
 }
@@ -373,7 +373,7 @@ function jump() {
   };
   usePermissionStore().getRoutersParamFun(roleData);
   proxy.$router.push({
-    path: "/user/profile",
+    path: "/users/profile",
   });
 }
 
