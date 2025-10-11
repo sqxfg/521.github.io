@@ -272,7 +272,7 @@
 import {driver} from "driver.js"; // 引入driver.js
 // import "driver.js/dist/driver.css"; // 引入driver.js的样式
 import "../layout/driver.css";
-import draggable from 'vuedraggable';
+// import draggable from 'vuedraggable';
 import {
   getOrganizationalDetail,
   saveOrganizational,
@@ -663,7 +663,7 @@ export default {
     }
   },
   components: {
-    draggable
+    // draggable
   },
   methods: {
     isOnLoading(){
