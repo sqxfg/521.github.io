@@ -560,7 +560,7 @@ for (let i = 0; i < 10; i++) {
             //添加下级
             this.formVal.SuperiorsId = val.strId;
             this.formVal.level = val.level;
-            this.isDisabled = true;
+            // this.isDisabled = true;
           }
           this.isAdd = false;
         }
