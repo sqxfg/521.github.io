@@ -332,7 +332,7 @@
 	import referral from "./components/referral";
 	import { addRecord,getRecordList } from "@/api/system/orgWarning";
 	import {getStructure} from '@/api/system/structure'
-	import {getPersonReportState} from '@/api/system/orgTesttask'
+	import {getPersonReportState } from '@/api/system/orgTesttask'
 	export default {
 		data() {
 			return {
@@ -723,8 +723,15 @@
 				str += d.getFullYear() + "-"; //获取当前年份
 				str += d.getMonth() + 1 + "-"; //获取当前月份(0--11)
 				str += d.getDate() + " ";
+				let ids = []
+				if(this.tableCheckedVal.length > 0){
+					this.tableCheckedVal.forEach(item => {
+						ids.push(item.id)
+					})
+				}
 				let data = {
 					taskId: this.$route.query.taskId,
+					ids:ids.join(',') 
 				};
 				this.download(
 					"testtask/taskWarning/export", {
@@ -733,7 +740,7 @@
 					`预警名单${str}.xlsx`
 				).then((res) => {
 					this.$refs.TABLE.clearSelection();
-				});
+				}); 
 			},
 			// 添加/编辑框
 			submitForm(formName) {

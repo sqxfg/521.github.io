@@ -124,7 +124,11 @@ export default {
           this.importType = this.importData.importType
           console.log("不重复");
         }
-        this.totalSeconds = this.importData.reportTime
+        if(this.importData.reportTime){
+          this.totalSeconds = this.importData.reportTime
+        }else {
+          this.totalSeconds = 0
+        }
         this.remainingSeconds = this.importData.reportTime
         this.startProgress()
         console.log(this.importData);

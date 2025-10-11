@@ -1,242 +1,149 @@
 <template>
-  <div class="app-container home" v-if="orgNature != 5">
-    <div class="home_view">
-      <span class="home_title">心理生态云平台</span>
-      <div class="hone_view_group">
-        <div class="home_width">
-          <!-- 框+内容 -->
-          <div class="home_border">
-            <div class="home_border_view">
-              <div class="home_border_num">
-                {{ leftNum ? leftNum : "暂无" }}
-              </div>
-              <div class="home_border_text">当前平台总人数</div>
-            </div>
-          </div>
-          <!-- 文字 -->
-          <div class="home_text">
-            此人数只包含人员名册中存在的人数和本单位的游客人员数量
-          </div>
-        </div>
-        <div class="home_width" style="margin-left: 20px">
-          <!-- 框+内容 -->
-          <div class="home_border">
-            <div class="home_border_view">
-              <div class="home_border_num">
-                {{ rightNum ? rightNum : "暂无" }}
-              </div>
-              <div class="home_border_text">平台管理员人数</div>
-            </div>
-          </div>
-          <!-- 文字 -->
-          <div class="home_text">
-            此人数只包含子管理员列表中的人员数量；
-            只包含本单位的人数不包含附属单位中的人员数量
-          </div>
-        </div>
+  <div v-if="orgNature != 5" class="app-container home">
+    <div class="home_view" style="">
+      <!--      左侧  -->
+      <div  style="width: 100%;height: 100%;display: flex">
+        <leftCont></leftCont>
+        <!--      中间  -->
+        <middleCont></middleCont>
+        <rightCont></rightCont>
+
       </div>
-      <div class="image_view_index">
-        <div class="image_content" @click="toRouter('0')">
-          <img
-            src="../assets/images/bgImage/indexIocn1.png"
-            style="width: 100%; height: 100%"
-          />
+
+    </div>
+    <!-- 升级弹窗 -->
+    <div v-if='open3' class="guide-mask">
+      <div class="bgBody  ">
+        <div class="top">
+          年度升级升班通知
         </div>
-        <div
-          class="image_content"
-          style="margin-top: 40px"
-          @click="toRouter('1')"
-        >
-          <img
-            src="../assets/images/bgImage/indexIocn2.png"
-            style="width: 100%; height: 100%"
-          />
+        <div class="center">
+          <div class="centerTit">尊敬的客户你好</div>
+          系统检测到你的单位性质为【{{ formVal.orgNaturedomain }}】;教育阶段为【{{
+            setFilterStage(formVal.stage)
+          }}】，符合每年的年级升级升班的需求，请您前往组织架构选择【年度升级】完成您学校的升级升班操作。
         </div>
-        <div
-          class="image_content"
-          style="margin-top: 80px"
-          @click="toRouter('2')"
-        >
-          <img
-            src="../assets/images/bgImage/indexIocn3.png"
-            style="width: 100%; height: 100%"
-          />
-        </div>
-        <div
-          class="image_content"
-          style="margin-top: 40px"
-          @click="toRouter('3')"
-        >
-          <img
-            src="../assets/images/bgImage/indexIocn4.png"
-            style="width: 100%; height: 100%"
-          />
-        </div>
-        <div class="image_content" @click="toRouter('4')">
-          <img
-            src="../assets/images/bgImage/indexIocn5.png"
-            style="width: 100%; height: 100%"
-          />
-        </div>
-      </div>
-      <div class="task_list">
-        <div class="task_top">
-          <div class="task_left">测评任务</div>
-          <div class="task_right" @click="toRouter('0')">更多测评记录</div>
-        </div>
-        <div class="task_ul" v-if="taskList.length > 0">
-          <div class="li_view" v-for="(item, index) in taskList">
-            <div style="font-weight: bold; font-size: 16px">
-              {{ item.taskName ? item.taskName : item.taskRange }}
-            </div>
-            <div>{{ item.dateStart }} - {{ item.dateEnd }}</div>
-            <div>测评状态：<span style="color: #3794fe">进行中</span></div>
-            <div class="goDetail" @click="toRouter('0')">查看详情</div>
-            <div class="right_top_icon">
-              {{ item.taskType == "1" ? "团体测评" : "个体测评" }}
-            </div>
-          </div>
-        </div>
-        <div class="task_ul" v-else>
-          <div class="image_content">
-            <img
-              src="../assets/images/bgImage/notHave.png"
-              style="width: 100%; height: 100%"
-            />
-          </div>
+        <div class="bottom">
+          <el-button size="large" @click="cancelGrade">取消</el-button>
+          <el-button size="large" type="primary" @click="updataGrade">前往升班升级</el-button>
         </div>
       </div>
     </div>
-        <!-- 升级弹窗 -->
-        <div class="guide-mask" v-if='open3' > 
-    <div    class="bgBody  " >
-    <div class="top">
-      年度升级升班通知
-    </div>
-    <div class="center">
-      <div class="centerTit">尊敬的客户你好</div>
-      系统检测到你的单位性质为【{{formVal.orgNaturedomain}}】;教育阶段为【{{setFilterStage(formVal.stage)}}】，符合每年的年级升级升班的需求，请您前往组织架构选择【年度升级】完成您学校的升级升班操作。
-    </div>
-    <div class="bottom">
-      <el-button size="large" @click="cancelGrade">取消</el-button>
-      <el-button size="large"  type="primary" @click="updataGrade" >前往升班升级</el-button>
-    </div>
-     </div>
-    </div>
+
     <!-- 系统基础设置 -->
     <el-dialog
-      :title="title1"
-      v-model="open1"
-      width="1000px"
-      style="text-align: center"
-      :show-close="false"
-      :close-on-click-modal="false"
-      append-to-body
+        v-model="open1"
+        :close-on-click-modal="false"
+        :show-close="false"
+        :title="title1"
+        append-to-body
+        style="text-align: center"
+        width="1000px"
     >
       <div>
         <el-form
-          label-width="150px"
-          :model="formVal"
-          class="_addInputs"
-          ref="formVal"
-          :rules="rules"
+            ref="formVal"
+            :model="formVal"
+            :rules="rules"
+            class="_addInputs"
+            label-width="150px"
         >
-          <el-form-item prop="orgName" label="单位名称 : ">
+          <el-form-item label="单位名称 : " prop="orgName">
             {{ formVal.orgName }}
           </el-form-item>
-          <el-form-item prop="orgNature" label="单位性质 : ">
+          <el-form-item label="单位性质 : " prop="orgNature">
             {{ formVal.orgNaturedomain }}
           </el-form-item>
           <el-form-item
-            prop="stage"
-            v-if="formVal.orgNature == 0 || formVal.orgNature == '学校'"
-            label="教育阶段 : "
+              v-if="formVal.orgNature == 0 || formVal.orgNature == '学校'"
+              label="教育阶段 : "
+              prop="stage"
           >
             <el-select
-              placeholder="请选择教育阶段"
-              v-model="formVal.stage"
-              @change="changeStage"
-              :disabled="stage"
-              class="_inputWidth"
+                v-model="formVal.stage"
+                :disabled="stage"
+                class="_inputWidth"
+                placeholder="请选择教育阶段"
+                @change="changeStage"
             >
               <el-option
-                :label="item.dictLabel"
-                :value="item.dictValue"
-                v-for="(item, index) of stageList"
-                :key="index"
+                  v-for="(item, index) of stageList"
+                  :key="index"
+                  :label="item.dictLabel"
+                  :value="item.dictValue"
               />
             </el-select>
           </el-form-item>
           <el-form-item
-            prop="educational"
-            v-if="formVal.orgNature == 0 || formVal.orgNature == '学校'"
-            label="教育学制 : "
+              v-if="formVal.orgNature == 0 || formVal.orgNature == '学校'"
+              label="教育学制 : "
+              prop="educational"
           >
             <el-select
-              placeholder="请选择教育学制"
-              v-model="formVal.educational"
-              class="_inputWidth"
-              :disabled="educational"
+                v-model="formVal.educational"
+                :disabled="educational"
+                class="_inputWidth"
+                placeholder="请选择教育学制"
             >
               <el-option
-                :label="item.label"
-                :value="item.value"
-                v-for="(item, index) of educationalList"
-                :key="index"
+                  v-for="(item, index) of educationalList"
+                  :key="index"
+                  :label="item.label"
+                  :value="item.value"
               />
             </el-select>
           </el-form-item>
-          <el-form-item prop="specification" label="人员账号生成规则 : ">
+          <el-form-item label="人员账号生成规则 : " prop="specification">
             <el-select
-              placeholder="请选择生成规则"
-              v-model="formVal.specification"
-              class="_inputWidth"
-              @change="changeRule"
-              :disabled="specification"
+                v-model="formVal.specification"
+                :disabled="specification"
+                class="_inputWidth"
+                placeholder="请选择生成规则"
+                @change="changeRule"
             >
               <el-option
-                :label="item.dictLabel"
-                :value="item.dictValue"
-                v-for="(item, index) of ruleList"
-                :key="index"
+                  v-for="(item, index) of ruleList"
+                  :key="index"
+                  :label="item.dictLabel"
+                  :value="item.dictValue"
               />
             </el-select>
           </el-form-item>
           <el-form-item
-            prop="namePrefix"
-            v-if="showRuleInput && formVal.orgNature !== '5'"
-            label="自定义前缀 : "
+              v-if="showRuleInput && formVal.orgNature !== '5'"
+              label="自定义前缀 : "
+              prop="namePrefix"
           >
             <el-input
-              class="_inputWidth"
-              :disabled="namePrefix"
-              v-model="formVal.namePrefix"
-              placeholder="请输入自定义前缀"
-              onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')"
+                v-model="formVal.namePrefix"
+                :disabled="namePrefix"
+                class="_inputWidth"
+                onkeyup="value=value.replace(/[^a-zA-Z0-9]/g, '')"
+                placeholder="请输入自定义前缀"
             />
           </el-form-item>
-          <el-form-item prop="areaRegion" label="单位地址 : ">
+          <el-form-item label="单位地址 : " prop="areaRegion">
             <el-cascader
-              v-if="!formVal.areaRegion"
-              placeholder="请选择单位地址"
-              v-model="formVal.areaCode"
-              :options="options"
-              class="_inputWidth"
-              @change="handleChange"
+                v-if="!formVal.areaRegion"
+                v-model="formVal.areaCode"
+                :options="options"
+                class="_inputWidth"
+                placeholder="请选择单位地址"
+                @change="handleChange"
             >
             </el-cascader>
             <div v-else>
               {{ formVal.areaRegion }}
             </div>
           </el-form-item>
-          <el-form-item prop="areaAddress" label="详细地址 : ">
+          <el-form-item label="详细地址 : " prop="areaAddress">
             <el-input
-              :disabled="areaAddress"
-              class="_inputWidth"
-              v-model="formVal.areaAddress"
-              placeholder="请输入详细地址"
-              type="textarea"
-              maxlength="500"
+                v-model="formVal.areaAddress"
+                :disabled="areaAddress"
+                class="_inputWidth"
+                maxlength="500"
+                placeholder="请输入详细地址"
+                type="textarea"
             />
           </el-form-item>
         </el-form>
@@ -272,11 +179,11 @@
     </el-dialog>
     <!-- 通话配置绑定指引 -->
     <el-dialog
-      :title="title"
-      v-model="open2"
-      width="800px"
-      style="text-align: center"
-      append-to-body
+        v-model="open2"
+        :title="title"
+        append-to-body
+        style="text-align: center"
+        width="800px"
     >
       <div style="text-align: left; margin: 30px 20px; font-size: 20px">
         系统监测到您的单位已开通专线通话功能，是否需要前往设置您的通话配置?
@@ -297,19 +204,18 @@
 
     <!-- 通话配置绑定指引 -->
 
- 
 
     <!-- 引导开始遮罩层 -->
-    <div class="guide-mask" v-if="isShowGuide">
+    <div v-if="isShowGuide" class="guide-mask">
       <div class="guide-content">
-        <img src="@/assets/images/yindao.png" alt="" class="guide-img" />
+        <img alt="" class="guide-img" src="@/assets/images/yindao.png"/>
         <div class="guide-text" @click="toguide">了解心理生态云平台</div>
       </div>
     </div>
     <!-- 引导结束遮罩层 -->
-    <div class="guide-mask" v-if="isShowEnd">
+    <div v-if="isShowEnd" class="guide-mask">
       <div class="guide-content">
-        <img src="../assets/images/Group.png" alt="" class="guide-img" />
+        <img alt="" class="guide-img" src="../assets/images/Group.png"/>
         <div class="guide-text-end" @click="endguide">扬帆起航</div>
       </div>
     </div>
@@ -317,7 +223,7 @@
 
   </div>
   <!-- 机构端首页 -->
-  <div class="app-container homes" v-else>
+  <div v-else class="app-container homes">
     <div class="top-box">
       <div class="main-box">
         <div class="top-title">
@@ -325,7 +231,7 @@
           <div class="shadow"></div>
         </div>
         <div class="count-box">
-          <div class="count-item" v-for="(item, index) in countlist">
+          <div v-for="(item, index) in countlist" class="count-item">
             <div class="i-left">
               <div class="i-titile">{{ item.title }}</div>
               <div class="i-num">
@@ -333,7 +239,7 @@
               </div>
             </div>
             <div class="i-right">
-              <img :src="item.image" style="width: 100%; height: 100%" alt="" />
+              <img :src="item.image" alt="" style="width: 100%; height: 100%"/>
             </div>
           </div>
         </div>
@@ -342,16 +248,16 @@
         </div>
         <div class="module-box">
           <div
-            class="module-item"
-            v-for="(item, index) in modulelist"
-            :key="item.title"
+              v-for="(item, index) in modulelist"
+              :key="item.title"
+              class="module-item"
           >
             <div class="m-title">{{ item.title }}</div>
-            <img :src="item.image" style="width: 120px; height: 120px" alt="" />
+            <img :src="item.image" alt="" style="width: 120px; height: 120px"/>
             <div
-              class="btn"
-              @click="toRouterOrg(index)"
-              :class="[index == 3 ? 'zdy' : '']"
+                :class="[index == 3 ? 'zdy' : '']"
+                class="btn"
+                @click="toRouterOrg(index)"
             >
               {{ item.btn }}
             </div>
@@ -363,15 +269,16 @@
 </template>
 
 <script>
-import { driver } from "driver.js"; // 引入driver.js
+import {driver} from "driver.js"; // 引入driver.js
 // import "driver.js/dist/driver.css"; // 引入driver.js的样式
 import "../layout/driver.css";
+import draggable from 'vuedraggable';
 import {
   getOrganizationalDetail,
   saveOrganizational,
 } from "@/api/system/orgAnizational";
-import { guideParams } from "@/api/menu.js";
-import { getTestTask } from "@/api/system/orgTesttask";
+import {guideParams} from "@/api/menu.js";
+import {getTestTask} from "@/api/system/orgTesttask";
 import img1 from "@/assets/images/bgImage/img1.png";
 import img2 from "@/assets/images/bgImage/img2.png";
 import img3 from "@/assets/images/bgImage/img3.png";
@@ -389,14 +296,13 @@ import {
 } from "@/api/system/callRecord";
 import useAppStore from "@/store/modules/app";
 import useUserStore from "@/store/modules/user";
-import { validateNamePrefix } from "@/utils/reg.js";
+import {validateNamePrefix} from "@/utils/reg.js";
 import usePermissionStore from "@/store/modules/permission";
-import { setStorage, getStorage, removeStorage } from "@/utils/auth";
-import { getData, getDatabase } from "@/api/dictionaryTable";
+import {setStorage, getStorage, removeStorage} from "@/utils/auth";
+import {getData, getDatabase} from "@/api/dictionaryTable";
 import city from "@/assets/city/code.json";
-import { editByUpgradeFlag } from "@/api/system/structure";
-import { setConfig,getCrisisSet } from "@/api/crisis";
-
+import {editByUpgradeFlag} from "@/api/system/structure";
+import {setConfig, getCrisisSet} from "@/api/crisis";
 
 // 小学 教育学制
 const educationalList0 = ref([
@@ -500,13 +406,13 @@ const educationalList8 = ref([
 export default {
   data() {
     return {
-      userLists:{},
-      turn:false,
+      userLists: {},
+      turn: false,
       options: city,
       title: "通话配置绑定指引",
       title1: "系统基础设置",
       callbind: false,
-      open3:false,
+      open3: false,
       open2: false,
       open1: false,
       stage: false,
@@ -515,6 +421,7 @@ export default {
       namePrefix: false,
       areaRegion: false,
       areaAddress: false,
+      openGn: false,
       adminStatus: "",
       taskList: [],
       isShowGuide: false,
@@ -659,52 +566,95 @@ export default {
         },
       ],
       orgNature: getStorage("orgNature"),
+      hiddenFeatures: [
+        {
+          id: 3,
+          name: '分类导航',
+          desc: '内容分类入口',
+          icon: 'https://picsum.photos/id/3/60/60'
+        },
+        {
+          id: 4,
+          name: '用户中心',
+          desc: '用户信息入口',
+          icon: 'https://picsum.photos/id/4/60/60'
+        },
+        {
+          id: 5,
+          name: '优惠活动',
+          desc: '展示促销信息',
+          icon: 'https://picsum.photos/id/5/60/60'
+        }
+      ],
+      shownFeatures: [
+        {
+          id: 1,
+          name: '轮播图',
+          desc: '首页顶部轮播',
+          icon: 'https://picsum.photos/id/1/60/60'
+        },
+        {
+          id: 2,
+          name: '热门推荐',
+          desc: '展示热门内容',
+          icon: 'https://picsum.photos/id/2/60/60'
+        }
+      ],
+
+      hiddenItems: [
+        {id: 3, name: '功能C'},
+        {id: 4, name: '功能D'},
+        {id: 11, name: '功能D6'}
+      ],
     };
   },
   mounted() {
     let that = this;
     that.getDetail();
     that.getList();
-    that.setConfig()
+    // that.setConfig()
+    // that.isOnLoading()
+    if(!getStorage('isOnLoading')){
+      that.setConfig()
+    } else{
+      that.isOnLoading()
+    }
     useUserStore()
-      .getInfo()
-      .then((res) => {
-        this.userLists=res.user
-        let roleIds=['118','102','5e3b8094ce7b46239891828f34049a72','b4576ce601564116bf91d67a0c6fe775']
-        let roleId = this.userLists.roleId;
+        .getInfo()
+        .then((res) => {
+          this.userLists = res.user
+          let roleIds = ['118', '102', '5e3b8094ce7b46239891828f34049a72', 'b4576ce601564116bf91d67a0c6fe775']
+          let roleId = this.userLists.roleId;
 
-// 
-        //引导
-        let guideFlag = res.user.org.guideFlag;
-        //信息完善
-        that.perfectInfoFlag = res.user.org.perfectInfoFlag;
+//
+          //引导
+          let guideFlag = res.user.org.guideFlag;
+          //信息完善
+          that.perfectInfoFlag = res.user.org.perfectInfoFlag;
 
-        if (roleIds.includes(roleId) &&
-          that.perfectInfoFlag == "0" &&
-          guideFlag != "0"
-        ) {
-          that.open1 = true;
-          
-        } else {
-          that.open1 = false;
-      
-        }
-        if (
-          guideFlag == 0 &&roleIds.includes(roleId)
-        ) {
-          //   that.showTips();
-          that.isShowGuide = true;
-        } else if(!that.open1){
-          this.setOpenThree()
-          // showTips();
-        }
-        console.log(roleId,'roleId')
-      
+          if (roleIds.includes(roleId) &&
+              that.perfectInfoFlag == "0" &&
+              guideFlag != "0"
+          ) {
+            that.open1 = true;
 
+          } else {
+            that.open1 = false;
+
+          }
+          if (
+              guideFlag == 0 && roleIds.includes(roleId)
+          ) {
+            //   that.showTips();
+            that.isShowGuide = true;
+          } else if (!that.open1) {
+            this.setOpenThree()
+            // showTips();
+          }
+          console.log(roleId, 'roleId')
 
 
-
-      });
+        });
     that.adminStatus = computed(() => useUserStore().adminStatus).value;
     if (!that.adminStatus) {
       setTimeout(() => {
@@ -712,45 +662,56 @@ export default {
       }, 500);
     }
   },
+  components: {
+    draggable
+  },
   methods: {
-    setConfig(){
+    isOnLoading(){
+      let isLoading = getStorage('isOnLoading')
+      if(isLoading){
+        window.location.reload();
+        removeStorage('isOnLoading')
+        // this.$message.success('角色切换成功')
+      }
+    },
+    setConfig() {
       let userData = JSON.parse(getStorage('userObj'))
-      if(userData.roles.length > 0 && userData.roles[0].admin !== true){
+      if (userData.roles.length > 0 && userData.roles[0].admin !== true) {
         setConfig().then(res => {
           let orgId = getStorage('orgId')
           getCrisisSet(orgId).then(res => {
-            setStorage('crisisSeting',JSON.stringify(res.data))
+            setStorage('crisisSeting', JSON.stringify(res.data))
           })
         })
 
       }
-      
-    },
-    cancelGrade(){
-      editByUpgradeFlag({orgId:getStorage("orgId")}).then(res=>{
-        this.open3=false
-        if (this.callbind) {
-                this.open2 = true;
-              }
-      }) 
-    },
-    updataGrade(){
-      editByUpgradeFlag({orgId:getStorage("orgId")}).then(res=>{
-        this.open3=false
-      }) 
-        this.$router.push({
-              path: "/orgAuthority/updataGrade",
-            });
-    },
-    setFilterStage(e){
-      console.log(e,'222')
-      if (e==null||this.stageList.length==0) {
 
-      return '暂未选择'
-      } else{
-        const normalObject = JSON.parse(JSON.stringify(this.stageList.filter(el=>el.dictValue == e)[0]));
-      console.log( normalObject.dictLabel,'333')
-      return normalObject.dictLabel? normalObject.dictLabel:'暂未选择';
+    },
+    cancelGrade() {
+      editByUpgradeFlag({orgId: getStorage("orgId")}).then(res => {
+        this.open3 = false
+        if (this.callbind) {
+          this.open2 = true;
+        }
+      })
+    },
+    updataGrade() {
+      editByUpgradeFlag({orgId: getStorage("orgId")}).then(res => {
+        this.open3 = false
+      })
+      this.$router.push({
+        path: "/orgAuthority/updataGrade",
+      });
+    },
+    setFilterStage(e) {
+      console.log(e, '222')
+      if (e == null || this.stageList.length == 0) {
+
+        return '暂未选择'
+      } else {
+        const normalObject = JSON.parse(JSON.stringify(this.stageList.filter(el => el.dictValue == e)[0]));
+        console.log(normalObject.dictLabel, '333')
+        return normalObject.dictLabel ? normalObject.dictLabel : '暂未选择';
       }
 
 
@@ -801,7 +762,7 @@ export default {
             title: "第二步 (2/11)",
             side: "left",
             description:
-              "在组织权限模块可维护您单位的组织结构以及单位管理员等信息~",
+                "在组织权限模块可维护您单位的组织结构以及单位管理员等信息~",
             onNextClick: async () => {
               driverObj.moveNext();
             },
@@ -816,7 +777,7 @@ export default {
             title: "第三步 (3/11)",
             side: "right",
             description:
-              "维护好组织权限后可在此模块维护您单位的人员数据、也可查看对应的人员档案及人员设置~",
+                "维护好组织权限后可在此模块维护您单位的人员数据、也可查看对应的人员档案及人员设置~",
             onNextClick: async () => {
               driverObj.moveNext();
               //   showLeader.value = false;
@@ -829,7 +790,7 @@ export default {
           popover: {
             title: "第四步 (4/11)",
             description:
-              "在这里可对您单位所有的人员发起测评及查看测评任务/报告；预警数据的处理和心理工作的记录均在此模块中进行~",
+                "在这里可对您单位所有的人员发起测评及查看测评任务/报告；预警数据的处理和心理工作的记录均在此模块中进行~",
             side: "right",
             onNextClick: async () => {
               driverObj.moveNext();
@@ -841,7 +802,7 @@ export default {
           popover: {
             title: "第五步 (5/11)",
             description:
-              "资源管理模块包含了学生/员工所有的心理科普以及心理训练等内容的配置~",
+                "资源管理模块包含了学生/员工所有的心理科普以及心理训练等内容的配置~",
             side: "right",
             onNextClick: async () => {
               driverObj.moveNext();
@@ -853,7 +814,7 @@ export default {
           popover: {
             title: "第六步 (6/11)",
             description:
-              "心理咨询师和功能室预约都需要在这里提前配置呦，预约详情、排班、设置等操作均在此模块完成~",
+                "心理咨询师和功能室预约都需要在这里提前配置呦，预约详情、排班、设置等操作均在此模块完成~",
             side: "right",
             onNextClick: async () => {
               driverObj.moveNext();
@@ -865,7 +826,7 @@ export default {
           popover: {
             title: "第七步 (7/11)",
             description:
-              "此模块包含大量的数据统计，包含人员、测评、预警、科普、预约等多个模块的数据统计及分析~",
+                "此模块包含大量的数据统计，包含人员、测评、预警、科普、预约等多个模块的数据统计及分析~",
             side: "right",
             onNextClick: async () => {
               let timer1 = setTimeout(() => {
@@ -879,7 +840,7 @@ export default {
           popover: {
             title: "第八步 (8/11)",
             description:
-              "拓展区域内以物联设备为主，若您未采购设备可联系销售人员进行心理设备的采购，若已采购可进行配置设备的具体信息~",
+                "拓展区域内以物联设备为主，若您未采购设备可联系销售人员进行心理设备的采购，若已采购可进行配置设备的具体信息~",
             side: "right",
             onNextClick: async () => {
               await useAppStore().toggleSideBar();
@@ -894,7 +855,7 @@ export default {
           popover: {
             title: "第九步 (9/11)",
             description:
-              "点击可展示本单位/下属单位的大屏数据，稍后可进行点击尝试一下~",
+                "点击可展示本单位/下属单位的大屏数据，稍后可进行点击尝试一下~",
             side: "right",
             onNextClick: async () => {
               driverObj.moveNext();
@@ -934,12 +895,12 @@ export default {
         showProgress: false, // 是否显示步骤进度
         steps: steps, // 步骤列表
         allowClose: false, // 是否点击蒙层进行关闭
-        onPopoverRender: (popover, { config, state }) => {
+        onPopoverRender: (popover, {config, state}) => {
           const firstButton = document.createElement("span");
           firstButton.classList.add("pass-btn");
           firstButton.innerText = "跳过";
           firstButton.style.cssText =
-            "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #fff;font-size: 14px;";
+              "position: absolute;right: 10px;top: 10px;cursor: pointer;color: #fff;font-size: 14px;";
           popover.footerButtons.appendChild(firstButton);
           firstButton.addEventListener("click", () => {
             this.isShowEnd = true;
@@ -995,32 +956,32 @@ export default {
     },
     closefun() {
       this.open1 = false;
-  setTimeout(() => {
-    this.setOpenThree()
-  }, 100);
+      setTimeout(() => {
+        this.setOpenThree()
+      }, 100);
     },
     exportsReport() {
       console.log(this.formVal)
       this.$refs["formVal"].validate((valid) => {
         if (valid) {
           if (Array.isArray(this.formVal.areaCode)) {
-        this.formVal.areaCode =  this.formVal.areaCode.join("-");
-    }
+            this.formVal.areaCode = this.formVal.areaCode.join("-");
+          }
           saveOrganizational(this.formVal).then((res) => {
             if (res.code == 200) {
               useUserStore()
-                .getInfo()
-                .then((res) => {
-                  this.$message({
-                    message: "保存成功",
-                    type: "success",
+                  .getInfo()
+                  .then((res) => {
+                    this.$message({
+                      message: "保存成功",
+                      type: "success",
+                    });
                   });
-                });
 
               this.open1 = false;
-      setTimeout(() => {
-        this.setOpenThree()
-      }, 100);
+              setTimeout(() => {
+                this.setOpenThree()
+              }, 100);
             } else {
               this.$message.error(res.msg);
             }
@@ -1031,10 +992,10 @@ export default {
     getDetail() {
       let orgId = getStorage("orgId");
       getOrganizationalDetail(orgId).then((r) => {
-        if(r.data){
+        if (r.data) {
           this.formVal = r.data;
-          console.log(this.formVal,'fam')
- 
+          console.log(this.formVal, 'fam')
+
         }
 
         getData("org_nature").then((res) => {
@@ -1047,7 +1008,7 @@ export default {
         if (this.formVal.stage) {
           this.stage = true;
           this.changeStage(this.formVal.stage);
-          this.turn=false
+          this.turn = false
         }
         if (this.formVal.educational) {
           this.educational = true;
@@ -1091,29 +1052,28 @@ export default {
       console.log(this.formVal.areaCode, "areaRegion");
       this.formVal.tenantName = getStorage("tenantName");
     },
-    setOpenThree(){
+    setOpenThree() {
       console.log(123)
-      let roleIds=['118','102','5e3b8094ce7b46239891828f34049a72','b4576ce601564116bf91d67a0c6fe775']
-        let roleId = this.userLists.roleId;
-        if(roleIds.includes(roleId)&&getStorage("orgNature")=='0'){
-          let stageValList=[0,1,2,6,7,8]   //小学 初中 高中 小学+初中，初中+高中  小学+初中+高中
-          let stage=  Number(this.userLists.org.stage) //教育阶段
+      let roleIds = ['118', '102', '5e3b8094ce7b46239891828f34049a72', 'b4576ce601564116bf91d67a0c6fe775']
+      let roleId = this.userLists.roleId;
+      if (roleIds.includes(roleId) && getStorage("orgNature") == '0') {
+        let stageValList = [0, 1, 2, 6, 7, 8]   //小学 初中 高中 小学+初中，初中+高中  小学+初中+高中
+        let stage = Number(this.userLists.org.stage) //教育阶段
 
-          const today = new Date();
-          const month = today.getMonth() + 1; // 获取当前月份，+1 是因为 getMonth() 返回的月份是从 0 开始的
-      if (month >= 8 && month <= 12) {
-            if(stageValList.includes(stage)&&today.getFullYear()!=this.userLists.org.upgradeFlag){
+        const today = new Date();
+        const month = today.getMonth() + 1; // 获取当前月份，+1 是因为 getMonth() 返回的月份是从 0 开始的
+        if (month >= 8 && month <= 12) {
+          if (stageValList.includes(stage) && today.getFullYear() != this.userLists.org.upgradeFlag) {
             console.log(today.getFullYear())
-            this.open3=true
-        }
+            this.open3 = true
           }
+        }
 
       }
     },
     changeStage(e) {
 
 
-    
       if (e === "0") {
         this.stageVal = true;
         this.educationalList = educationalList0.value;
@@ -1227,7 +1187,8 @@ export default {
       let data = {
         orgId: getStorage("orgId"),
       };
-      setGuidance(data).then((res) => {});
+      setGuidance(data).then((res) => {
+      });
       this.$router.push({
         path: "/orginfo/hotline",
       });
@@ -1235,8 +1196,14 @@ export default {
   },
 };
 </script>
+<script setup >
+import leftCont from '@/views/homePage/left.vue'
+import middleCont from '@/views/homePage/middle.vue'
+import rightCont from '@/views/homePage/right.vue'
 
-<style scoped lang="scss">
+</script>
+
+<style lang="scss" scoped>
 .task_ul .li_view:not(:first-child) {
   margin-left: 20px;
 }
@@ -1369,10 +1336,11 @@ export default {
 }
 
 .home_view {
-  width: 80%;
+  width: 100%;
   margin: 0 auto;
   height: 100%;
-  padding: 60px 0 20px 0;
+  padding: 15px 0 15px 0;
+  background: linear-gradient(180deg, #3794FE 0%, #F2F3F7 30%, #F2F3F7 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1466,8 +1434,7 @@ export default {
     height: 40%;
     padding: 60px 45px 0 45px;
     position: relative;
-    background: url("../assets/images/bgImage/indexBJ.png") no-repeat center
-      center;
+    background: url("../assets/images/bgImage/indexBJ.png") no-repeat center center;
     background-size: 100%;
 
     .main-box {
@@ -1576,8 +1543,7 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: url("../assets/images/bgImage/indexBgImg.png") no-repeat center
-    center;
+  //background: url("../assets/images/bgImage/indexBgImg.png") no-repeat center center;
   background-size: 100%;
   overflow-y: auto;
   padding: 0 !important;
@@ -1643,7 +1609,8 @@ export default {
   display: flex;
   justify-content: center;
 }
-.bgBody{
+
+.bgBody {
   width: 800px;
   position: absolute;
   left: calc(50% - 400px);
@@ -1652,36 +1619,41 @@ export default {
   background: url("@/assets/images/bgbody.png");
   background-size: 100% 100%;
   padding: 10px 1%;
-.top{
-  height: 25%;
-  width: 100%;
-  line-height: 5;
-  color: #0058BC;
-  font-family: Alibaba PuHuiTi 2.0;
-font-weight: 500;
-font-size: 20px;
 
-}
+  .top {
+    height: 25%;
+    width: 100%;
+    line-height: 5;
+    color: #0058BC;
+    font-family: Alibaba PuHuiTi 2.0;
+    font-weight: 500;
+    font-size: 20px;
 
-.center{
-  height: 60%;
-  padding: 20px 5%;
-  color: #595959;
+  }
 
-}
-.centerTit{
-  font-family: Alibaba PuHuiTi 2.0;
-font-weight: 400;
-font-size: 16px;
-line-height: 28px;
-letter-spacing: 0px;
-color: #333;
+  .center {
+    height: 60%;
+    padding: 20px 5%;
+    color: #595959;
 
-}
-.bottom{
-display: flex;
-justify-content: flex-end;
-}
-}
+  }
 
+  .centerTit {
+    font-family: Alibaba PuHuiTi 2.0;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 28px;
+    letter-spacing: 0px;
+    color: #333;
+
+  }
+
+  .bottom {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+*{
+  font-family: "Alibaba PuHuiTi" !important;
+}
 </style>
