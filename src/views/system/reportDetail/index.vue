@@ -504,8 +504,9 @@ export default {
           })
           this.importData.url = "testtask/taskReport/exportAllResource"
           let data = {
-            orgId: this.$route.query.orgId,
+            orgId:  getStorage("orgId"),
             taskId: this.$route.query.taskId,
+            strId: this.queryParams.strId,
             visIds: this.visitorIds,
           }
           getreportState(data).then(res => {
