@@ -398,11 +398,14 @@ const handleClose = () => {
 const router = useRouter();
 function makeAppointment(data) {
   msg.value = data;
+  console.log(111,msg.value);
+  
   showMakeAppointment.value = true;
 }
 const closeAppointBox = () => {
   showMakeAppointment.value = false;
   appointBoxRef.value.clearData();
+  console.log(22);
   getList(0);
 };
 function appointmentDetails(data) {
@@ -615,9 +618,7 @@ const formRef = ref(null);
 
 // 新增预约
 const submitForm = () => {
-  appoint.value.counselingDimensionId = appoint.value.counselingDimension
-    .map((item) => item.toString())
-    .join("#");
+  appoint.value.counselingDimensionId = appoint.value.counselingDimension.map((item) => item.toString()).join("#");
   appointments(appoint.value).then((res) => {
     if (res.code == 200) {
       proxy.$modal.msgSuccess("预约成功！");
@@ -682,6 +683,7 @@ const updateAppoint = (e, status) => {
         cancleData.value.userId = e.userId;
         cancleData.value.counselorId = e.counselorId;
         cancleData.value.appointmentDate = e.date;
+        cancleData.value.schedulingId = e.id;
         cancleDia.value = true;
       });
     }
