@@ -309,10 +309,9 @@ const submitForm = () => {
       appoint.value.appointmentDate = props.msgObj.date;
       appoint.value.counselorId = props.msgObj.counselorId;
       appoint.value.modelDetailId = props.msgObj.id;
-      appoint.value.counselingDimensionId =
-      appoint.value.counselingDimension.join("#");
+      appoint.value.counselingDimensionId = appoint.value.counselingDimension.join("#");
       appoint.value.counselorRoleId = props.msgObj.counselorRoleId;
-      appoint.value.schedulingId = props.msgObj.id;
+      appoint.value.schedulingId = props.msgObj.schedulingId;
       if (appoint.value.appointmentType == 0) {
         if (!selectName.value) {
           proxy.$modal.msgError("请选择人员！");
