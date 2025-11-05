@@ -104,16 +104,13 @@
                 :rules="rules.roleStructureJson.postIds"
               >
                 <el-tree
-                  :data="tableData"
-                  show-checkbox
-                  node-key="strId"
-                  :ref="'tree' + index"
-                  @check-change="
-                    (node, isSelect, isChildSelect) =>
-                      handleCheckChange(node, isSelect, index)
-                  "
-                  :props="{ label: 'label', children: 'children' }"
-                  :default-checked-keys="item.postIds.split(',')"
+                    :data="tableData"
+                    show-checkbox
+                    node-key="strId"
+                    :ref="'tree' + index"
+                @check-change="(node, isSelect, isChildSelect) => handleCheckChange(node, isSelect, isChildSelect, index)"
+                :props="{ label: 'label', children: 'children' }"
+                :default-checked-keys="item.postIds.split(',')"
                 >
                 </el-tree>
               </el-form-item>
