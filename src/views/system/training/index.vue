@@ -237,7 +237,7 @@
 	}
 	const handleAddFun=()=>{
 		proxy.$router.push({
-    path: "/mentalTraining/training/edit",
+    path: "/XLmentalTraining/training/edit",
 	query: { 
 		title: '添加训练',
 	},
@@ -355,7 +355,7 @@
 
 
 		proxy.$router.push({
-    path: "/mentalTraining/training/info",
+    path: "/XLmentalTraining/training/info",
     query: { RowId: tableRowId.value,
 		source: InfoSource.value,
 		videoCurrentTime: videoCurrentTime.value,
@@ -416,7 +416,7 @@
 			addform.value.id=rowId
 
 			proxy.$router.push({
-    path: "/mentalTraining/training/edit",
+    path: "/XLmentalTraining/training/edit",
     query: { addform: encodeURIComponent(JSON.stringify(addform.value)),
 		title: '编辑训练',
 		orgNatureArr:addform.value.orgNatures,
