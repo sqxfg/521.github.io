@@ -104,16 +104,13 @@
                 :rules="rules.roleStructureJson.postIds"
               >
                 <el-tree
-                  :data="tableData"
-                  show-checkbox
-                  node-key="strId"
-                  :ref="'tree' + index"
-                  @check-change="
-                    (node, isSelect, isChildSelect) =>
-                      handleCheckChange(node, isSelect, index)
-                  "
-                  :props="{ label: 'label', children: 'children' }"
-                  :default-checked-keys="item.postIds.split(',')"
+                    :data="tableData"
+                    show-checkbox
+                    node-key="strId"
+                    :ref="'tree' + index"
+                @check-change="(node, isSelect, isChildSelect) => handleCheckChange(node, isSelect, isChildSelect, index)"
+                :props="{ label: 'label', children: 'children' }"
+                :default-checked-keys="item.postIds.split(',')"
                 >
                 </el-tree>
               </el-form-item>
@@ -304,12 +301,26 @@ export default {
         postIds: "",
       });
     },
+    // handleCheckChange(node, isSelect, index) {
+    //   this.$nextTick(() => {
+    //     let checkedKeys = this.$refs["tree" + index][0].getCheckedKeys();
+    //     console.log(checkedKeys)
+    //     this.formVal.roleStructureJson[index].postIds = checkedKeys.toString();
+        
+    //   });
+    // },
     handleCheckChange(node, isSelect, index) {
-      this.$nextTick(() => {
-        let checkedKeys = this.$refs["tree" + index][0].getCheckedKeys();
-        this.formVal.roleStructureJson[index].postIds = checkedKeys.toString();
-      });
-    },
+  this.$nextTick(() => {
+    const tree = this.$refs["tree" + index][0];
+    const checkedNodes = tree.getCheckedNodes(false, false); // 参数：不返回父节点，不返回禁用节点
+    const leafIds = checkedNodes
+      .filter(node => !node.children || node.children.length === 0)
+      .map(node => node.strId);
+   console.log(leafIds,'leafIds')
+    this.formVal.roleStructureJson[index].postIds = leafIds.join(",");
+ 
+  });
+},
     changeRole(value, index) {
       this.rowsList.forEach((item) => {
         if (item.roleId == value) {
@@ -355,6 +366,7 @@ export default {
         this.formVal.tenantName = getTenantName();
         this.formVal.orgId = getStorage("orgId");
         if (val) {
+          console.log(this.formVal)
           if (this.type == 1) {
             editRoletUser(this.formVal).then((res) => {
               if (res.code == "200") {
@@ -407,7 +419,7 @@ export default {
           this.formVal.RoleId = this.formVal.userRoleIds
             .split(",")
             .filter((element) => element !== "");
-
+console.log(  this.formVal.RoleId )
           if (this.formVal.attendantId) {
             this.isAttendantId = true;
           } else {
@@ -418,6 +430,7 @@ export default {
           } else {
             this.isIntroduce = false;
           }
+          console.log( this.formVal.roleStructureJson,' this.formVal.roleStructureJson')
           this.formVal.roleStructureJson.forEach((item) => {
             if (item.RoleId) {
               this.rowsList.forEach((row) => {
@@ -427,6 +440,7 @@ export default {
               });
             }
           });
+          
         }
       });
     },
@@ -498,6 +512,7 @@ export default {
     };
     getStructure(data).then((res) => {
       that.tableData = res.data;
+      console.log( that.tableData ,' that.tableData ')
       that.change(that.tableData);
     });
   },
