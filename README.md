@@ -50,3 +50,6 @@ ipconfig /flushdns
 ## 2024.5.29更新
 测试环境和生产环境区分,在同一个env目录下,分别为qatest和production
 构建的镜像区分,镜像名区分,imagess-nginx域名区分
+## 2025.11.7更新
+增加https访问 https://test.psyoa.cn/
+增加快乐星球h5 https://test.psyoa.cn/happy/
