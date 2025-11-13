@@ -55,6 +55,10 @@ const emits = defineEmits();
 const pageSidebarRouters = ref([]);
 onMounted(() => {
   const query = route.query;
+  if (route.path == '/index'){
+    displaySidebar.value = true;
+    return
+  }
   if (query.displayflag) {
     displaySidebar.value = true;
   } else {
