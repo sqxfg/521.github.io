@@ -90,10 +90,10 @@
 						<el-table-column prop="" label="心理健康状态" show-overflow-tooltip>
 							<template #default="scope">
 								<!-- 0正常 1轻度 2中度 3重度 -->
-								<div v-for="(item, index) of warnLevel">
-									<div v-for="p of scope.row.orgTaskReportList">
-										<div class="border_t spanRowView" v-if="p.warnLevel == index">
-											{{ item }}
+									<div v-for="(p) of scope.row.orgTaskReportList">
+                    <div v-for="(item) of warnLevelList">
+										<div class="border_t spanRowView" v-if="p.warnLevel == item.id">
+											{{ item.name }}
 										</div>
 									</div>
 								</div>
@@ -239,6 +239,19 @@
 					dateRange: [],
 				},
 				warnLevel: ["正常", " 轻度", " 中度", " 重度"],
+        warnLevelList: [{
+          name:"正常",
+          id:0
+        },{
+          name:"轻度",
+          id:1
+        },{
+          name:"中度",
+          id:2
+        },{
+          name:"重度",
+          id:3
+        }],
 				loading: true,
 			};
 		},

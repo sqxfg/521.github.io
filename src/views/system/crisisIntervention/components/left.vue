@@ -654,7 +654,19 @@ export default {
                         isEdit:false
                     }
                 })
+            } else if(item.source == '10'){
+                setStorage('interVenData',JSON.stringify(item))
+                this.$router.push({
+                    path:'/aiMonitoringCenter/aiwarningDeatil',
+                    query:{
+                        id:item.sourceId,
+                        
+                    }
+                })
             }
+
+
+         
         },
         agree(){
              this.$confirm('审核通过后该人员将解除所有的危机记录, 请确认是否出库?', '提示', {
