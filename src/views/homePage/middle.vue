@@ -652,7 +652,7 @@ const goMore = (menuId, path) => {
                 设置</p>
             </div>
             <div
-                style="width: 110%;height: 95%;display: flex; flex-wrap: wrap;justify-content: space-around;align-items: center;">
+                style="width: 110%;height: 95%;display: flex; flex-wrap: wrap;justify-content: left;align-items: center;margin-left: 3%">
 
                 <div v-for="(item,index) in showMenuList.slice(0, 10)"
                      style="width: calc(20% - 10px);height: 100px;display: flex;flex-direction: column">

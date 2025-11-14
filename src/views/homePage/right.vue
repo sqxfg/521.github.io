@@ -408,9 +408,9 @@ const goMore = (menuId, path) => {
                 设置</p>
             </div>
             <div
-                style="width: 100%;height: 95%;display: flex; flex-wrap: wrap;justify-content: space-around;align-items: center;">
+                style="width: 110%;height: 95%;display: flex; flex-wrap: wrap;justify-content: left;align-items: center;">
               <div v-for="(item,index) in showMenuList.slice(0, 9)"
-                   style="width: 152px;height: 60px;display: flex;flex-direction: column;background-color: rgba(243, 248, 255, 1);border-radius: 8px;align-items: center;justify-content: center;color: rgba(55, 148, 254, 1);cursor: pointer">
+                   style="width: 152px;height: 60px;display: flex;flex-direction: column;background-color: rgba(243, 248, 255, 1);border-radius: 8px;align-items: center;justify-content: center;color: rgba(55, 148, 254, 1);cursor: pointer;margin-right: 3%">
                 <app-link :to="item.path" @click="goMore(item.faId)">
                   <p style="width: 76px;text-align: center">{{ item.name }}</p>
                 </app-link>

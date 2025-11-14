@@ -254,6 +254,8 @@ const getCurrentSystemDate = () => {
 const filterTodayTodos = (allTodos) => {
   const today = getCurrentSystemDate()
   // 筛选条件：待办的 reminderDay（日期）= 系统当前日期，且有提醒时间
+  console.log(today)
+  console.log(allTodos)
   return allTodos.filter(todo =>
       todo.reminderDay === today &&
       todo.reminderDate &&
@@ -277,13 +279,18 @@ const clearAllTimers = () => {
 
 // 新增：4. 为今日待办设置提醒定时器
 const setTodayReminders = () => {
+  console.log(11)
   clearAllTimers() // 先清除旧定时器，避免重复
   const now = new Date()
+  console.log(22)
+  console.log( todayTodos.value)
   todayTodos.value.forEach(todo => {
     // 构建待办的完整提醒时间（如 2025-11-11 08:50:23）
-
+    console.log(`${todo.reminderDay} ${todo.reminderDate}`)
     const reminderTime = new Date(`${todo.reminderDay} ${todo.reminderDate}`)
     const timeDiff = reminderTime - now // 时间差（毫秒）
+    console.log(reminderTime)
+    console.log(timeDiff)
     // 仅对「未到时间」的待办设置定时器
     if (timeDiff > 0) {
       const timerId = setTimeout(() => {
@@ -352,8 +359,10 @@ const getCalendar = () => {
       }
     })
     console.log('获取的待办数据',dbList.value)
+    console.log('获取的待办数据',calendarList.value)
     // 新增核心逻辑：筛选今日待办并设置提醒（与选中日期无关）
-    todayTodos.value = filterTodayTodos(calendarList.value)
+    todayTodos.value = filterTodayTodos(dbList.value)
+    console.log(todayTodos.value)
     setTodayReminders() // 为今日待办设置提醒
   })
 }
@@ -387,7 +396,7 @@ const getCalendarInfo = (year, month, day, id) => {
     })
 
     // 新增：每次加载待办后，重新筛选今日待办并更新提醒（防止新增待办后漏提醒）
-    todayTodos.value = filterTodayTodos(calendarList.value)
+    todayTodos.value = filterTodayTodos(dbList.value)
     setTodayReminders()
   })
 }
