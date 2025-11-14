@@ -21,13 +21,13 @@
                 </div>
                 <div  class="disflex spbetn">
                     <div class="every">最新时间：{{ data.userInfos.updateTime }}</div>
-                    <div class="every">数据来源：{{ data.userInfos.sourceType==0?'抱抱兔家园':data.userInfos.sourceType==1?'百灵家园':data.userInfos.sourceType==2?'心理智慧服务站':'' }}</div>
+                    <div class="every">数据来源：{{ data.userInfos.sourceType==0?'小程序':data.userInfos.sourceType==2?'服务站':data.userInfos.sourceType==3?'快乐星球':'自助仪' }}</div>
                 </div>
                 <div class="salTitle">
                     <UniversalTitle :Title="'预警数据'"></UniversalTitle>
                 </div>
                 <div class="disflex spbetn">
-                    <div class="every">是否预警：{{ data.userInfos.sex }}</div>
+                    <div class="every">是否预警：{{ data.userInfos.newWaring=='正常'?'否':'是' }}</div>
                 </div>
                <div class="disflex spbetn">
                     <div class="every">共计触发：{{ data.userInfos.num}}个关键词</div>

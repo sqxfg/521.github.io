@@ -97,11 +97,11 @@
           </template>
 
       </el-table-column>
-      <el-table-column prop="orgNature" label="单位性质" >
+      <!-- <el-table-column prop="orgNature" label="单位性质" >
         <template #default="scope">
           <span>{{getLabelById(scope.row.orgNature,2)}}</span>
           </template>
-      </el-table-column>
+      </el-table-column> -->
 
       <el-table-column prop="createTime" label="添加时间" >
 
@@ -120,7 +120,7 @@
           <el-button
             size="small"
             type="primary"
-
+  v-if="scope.row.source=='1'"
             link
             @click="addUser(scope.row, '1')"
           >
@@ -130,6 +130,7 @@
           <el-button
             size="small"
             type="primary"
+              v-if="scope.row.source=='1'"
             link
             v-hasPermi="['system:warningSettings:delete']"
             @click="deleteKeyWord(scope.row,2)"
@@ -374,11 +375,11 @@ this.queryParams={
   },
     getList() {
       this.loading = true
-      let url=getKeywordByOrgIdPage
+    
     //   if(getStorage('userName')=='admin'){
     // url=getKeywordPage
     //   }
-      url(this.queryParams).then((res) => {
+      getKeywordByOrgIdPage(this.queryParams).then((res) => {
         this.tableData = res.rows;
         this.total = res.total;
 

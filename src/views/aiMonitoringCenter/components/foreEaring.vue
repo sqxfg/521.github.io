@@ -33,19 +33,19 @@ let list ={
   yName:'数值',
   listOne:{
     data:newValue[0].dateAndNumList.map(item => item.number),
-    name:newValue[0].sourceName==0?'小程序':newValue[0].sourceName==2?'智慧心理服务站':newValue[0].sourceName==3?'快乐星球':'自助仪',
+    name:newValue[0].sourceName==0?'小程序':newValue[0].sourceName==2?'服务站':newValue[0].sourceName==3?'快乐星球':'自助仪',
   },
   listTwo:{
     data:newValue[1].dateAndNumList.map(item => item.number),
-    name:newValue[1].sourceName==0?'小程序':newValue[1].sourceName==2?'智慧心理服务站':newValue[1].sourceName==3?'快乐星球':'自助仪'
+    name:newValue[1].sourceName==0?'小程序':newValue[1].sourceName==2?'服务站':newValue[1].sourceName==3?'快乐星球':'自助仪'
   },
   listThree:{
     data:newValue[2].dateAndNumList.map(item => item.number),
-    name:newValue[2].sourceName==0?'小程序':newValue[2].sourceName==2?'智慧心理服务站':newValue[2].sourceName==3?'快乐星球':'自助仪'
+    name:newValue[2].sourceName==0?'小程序':newValue[2].sourceName==2?'服务站':newValue[2].sourceName==3?'快乐星球':'自助仪'
   },
   listFour:{
     data:newValue[3].dateAndNumList.map(item => item.number),
-    name:newValue[3].sourceName==0?'小程序':newValue[3].sourceName==2?'智慧心理服务站':newValue[3].sourceName==3?'快乐星球':'自助仪'
+    name:newValue[3].sourceName==0?'小程序':newValue[3].sourceName==2?'服务站':newValue[3].sourceName==3?'快乐星球':'自助仪'
   },
   listFive:{
     data:newValue[0].dateAndNumList.map(item => item.date),

@@ -37,7 +37,7 @@
         <el-form-item prop="searchValue">
             <el-select v-model="queryParams.sourceType" placeholder="请选择数据来源">
       <el-option label="小程序" value="0" />
-        <el-option label="心理智慧服务站" value="2" />
+        <el-option label="服务站" value="2" />
            <el-option label="快乐星球" value="3" />
           <el-option label="自助仪" value="4" />
       </el-select>
@@ -234,7 +234,7 @@
         <el-table-column prop="sourceType" label="数据来源">
           <template #default="{row}">
    
-            <span>{{row.sourceType==0?'小程序':row.sourceType==2?'心理智慧服务站':row.sourceType==3?'快乐星球':'自助仪'}}</span>
+            <span>{{row.sourceType==0?'小程序':row.sourceType==2?'服务站':row.sourceType==3?'快乐星球':'自助仪'}}</span>
           </template>
 
         </el-table-column>

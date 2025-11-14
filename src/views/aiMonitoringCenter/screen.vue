@@ -112,15 +112,15 @@
                   <div  class="mgT4">
         <div  v-for="(item,index) in  keyWordNumList" :key="index">
           <div class="diflex scale">
-        
-            <div class="scaleName"  v-if="item.keyword.length<6">{{ item.keyword }}</div> 
+      
+            <div class="scaleName"  v-if="item.keyword &&item.keyword.length<6">{{ item.keyword }}</div> 
                 <el-tooltip
         class="box-item"
         effect="dark"
         :content="item.keyword"
         placement="top-start"
       >
-      <div class="scaleName ovHidden"  v-if="item.keyword.length>5">{{ item.keyword }}</div> 
+      <div class="scaleName ovHidden"  v-if="item.keyword &&item.keyword.length>5">{{ item.keyword }}</div> 
       </el-tooltip>
 
             <el-progress :text-inside="true" :stroke-width="15" :percentage="item.percentage" />
@@ -317,6 +317,11 @@ methods:{
     return `${year}-${month}-${day}`;
   },
     async setList(){
+            let end = new Date();
+      if(this.fTime.length<1){
+this.fTime=[this.formatDate(end),this.formatDate(end)]
+      }
+      
       let dataTime={startDate:this.fTime[0]?this.fTime[0]:'',endDate:this.fTime[1]?this.fTime[1]:''}
         let res=await getWarningPerson(dataTime)
       this.warningPersonList=res.data
@@ -353,7 +358,8 @@ type:3
       console.log(this.sexWarningNumList,'this.sexWarningNumList');
         let res3=await getKeyWordNum(dataTime)
       let total = res3.data.reduce((sum, item) => sum + item.num, 0);
-        this.keyWordNumList=   res3.data.map(item => {
+        this.keyWordNumList=   res3.data.filter(item => item.keyWord != null && String(item.keyWord).trim() !== '')
+        .map(item => {
   return {
     ...item, // 保留原有属性
     percentage: (item.num / total * 100).toFixed(2)  // 计算百分比并保留两位小数
@@ -364,7 +370,7 @@ type:3
    let terList=[]
       res4.data.forEach(el => {
          terList.push({
-          name: el.terminalName==0?'小程序':el.terminalName==2?'智慧心理服务站':el.terminalName==3?'快乐星球':'自助仪',
+          name: el.terminalName==0?'小程序':el.terminalName==2?'服务站':el.terminalName==3?'快乐星球':'自助仪',
           value:el.peopleNum
 
           

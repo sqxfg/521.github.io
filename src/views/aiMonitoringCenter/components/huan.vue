@@ -67,7 +67,7 @@
         avoidLabelOverlap: false,
         label: {
           show: true,
-          formatter: '{b}: {c} ({d}%)', // 显示百分比
+          formatter: '{b}:({d}%)', // 显示百分比
           position: 'outside', // 标签的位置
           rich: {
             a: {
