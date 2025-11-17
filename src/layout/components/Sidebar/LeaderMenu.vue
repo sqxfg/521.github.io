@@ -30,7 +30,7 @@
         <div class="manipulate-rg">
           <div v-for="(p, index) of moduleList" :id="p.title" class="manipulate-module"
                @click="toRouter(index)">
-            {{ p.title }}
+            <app-link :to="p.router" >{{ p.title }}</app-link>
           </div>
         </div>
       </div>
@@ -403,9 +403,9 @@ moduleList.value = [{
     menuId: "47af1701f58d442bbf8db1ba1eb1fdd6",
   },
   {
-    title: "心理工作",
-    router: "testTask/PsychologicalWork/communicatePerson",
-    menuId: "47af1701f58d442bbf8db1ba1eb1fdd6",
+    title: "谈心谈话",
+    router: "/PsychologicalWork/communicatePerson",
+    menuId: "60014186da974c4089e1ba2c7d865e89",
   },
   {
     title: "人员档案",
@@ -416,7 +416,7 @@ moduleList.value = [{
   {
     title: "预约咨询",
     router: "reservation/counselor",
-    src: "../assets/images/bgImage/indexIocn5.png",
+    menuId: "dac7c597da9d4b809028b5625d2d7833",
   },
 ];
 let menuArr = [];

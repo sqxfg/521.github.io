@@ -236,12 +236,12 @@ const secondList = ref([
   },
   {
     name: "危机干预",
-    path:"/intervene/warningList",
+    path:"/intervene/crisisIntervention",
     menuName: "危机干预",
   },
   {
     name: "心理工作",
-    path:"/PsychologicalWork/ConsultationRecord",
+    path:"/PsychologicalWork/communicatePerson",
     menuName: "心理工作",
   },
   {
