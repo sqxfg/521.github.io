@@ -552,13 +552,13 @@ const chooseDate = (e)=>{
                style="width: 28px;height: 28px;border-radius: 50%;position: absolute;top: 0;right: 30px;cursor: pointer"
                @click="addDb"><img src="@/assets/indexImg/add.png" style="width: 28px;height: 28px"></div>
         </div>
-        <div v-if="dbList.length != 0" style="padding-left: 19px;height: 9vh;overflow-y: scroll;margin-right: 5px">
-          <div v-for="(item,index) in dbList" style="display: flex;margin-top: 20px">
+        <div v-if="dbList.length != 0" style="padding-left: 19px;height: 11vh;overflow-y: scroll;margin-right: 5px">
+          <div v-for="(item,index) in dbList" style="display: flex;margin-top: 10px;padding-left: 3%;width: 100%">
             <div style="width: 23px;height: 23px;border-radius: 50%"><img src="@/assets/indexImg/daiban.png"
                                                                           style="width: 23px;height: 23px;"></div>
-            <div style="margin-left: 15px;font-weight: 400;cursor: pointer" @click="lookMatter(item)">
-              <p style="font-family: 'Alibaba PuHuiTi';font-size: 16px;">{{ item.diaryTitle }}</p>
-              <p style="font-family: 'Alibaba PuHuiTi';font-size: 14px;color: rgba(102, 102, 102, 1);margin-top: 8px">
+            <div style="margin-left: 15px;font-weight: 400;cursor: pointer;display: flex;width: 100%;align-items: center;justify-content: space-between;" @click="lookMatter(item)">
+              <p style="font-family: 'Alibaba PuHuiTi';font-size: 16px;width: 50%">{{ item.diaryTitle }}</p>
+              <p style="font-family: 'Alibaba PuHuiTi';font-size: 14px;color: rgba(102, 102, 102, 1);width: 40%">
                 时间：{{ item.year }}- {{ item.month }}- {{ item.day }}</p>
             </div>
           </div>
