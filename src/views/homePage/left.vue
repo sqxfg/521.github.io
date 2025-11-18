@@ -556,8 +556,8 @@ const chooseDate = (e)=>{
           <div v-for="(item,index) in dbList" style="display: flex;margin-top: 10px;padding-left: 3%;width: 100%">
             <div style="width: 23px;height: 23px;border-radius: 50%"><img src="@/assets/indexImg/daiban.png"
                                                                           style="width: 23px;height: 23px;"></div>
-            <div style="margin-left: 15px;font-weight: 400;cursor: pointer;display: flex;width: 100%;align-items: center;justify-content: space-between;" @click="lookMatter(item)">
-              <p style="font-family: 'Alibaba PuHuiTi';font-size: 16px;width: 50%">{{ item.diaryTitle }}</p>
+            <div style="margin-left: 15px;font-weight: 400;cursor: pointer;display: flex;width: 90%;align-items: center;justify-content: space-between;" @click="lookMatter(item)">
+              <p style="font-family: 'Alibaba PuHuiTi';font-size: 16px;width: 48%;  white-space: nowrap;overflow: hidden;text-overflow: ellipsis;padding: 2px 0;cursor: default;" :title="item.diaryTitle">{{ item.diaryTitle }}</p>
               <p style="font-family: 'Alibaba PuHuiTi';font-size: 14px;color: rgba(102, 102, 102, 1);width: 40%">
                 时间：{{ item.year }}- {{ item.month }}- {{ item.day }}</p>
             </div>
@@ -658,8 +658,8 @@ const chooseDate = (e)=>{
         title="待办事项"
         width="500">
       <div style="display: flex;justify-content: space-between;margin-bottom: 16px">
-        <p style="font-size: 16px">标题：{{ matterInfo.diaryTitle }}</p>
-        <p style="color: #3794FE">{{ matterInfo.reminderDay }} {{ matterInfo.reminderDate }}</p>
+        <p style="width: 14%;font-size: 16px">标题：</p><p style="font-size: 16px;width: 75%">{{ matterInfo.diaryTitle }}</p>
+        <p style="color: #3794FE;width: 45%">{{ matterInfo.reminderDay }} {{ matterInfo.reminderDate }}</p>
       </div>
       <p style="font-size: 14px">内容：{{ matterInfo.diary }}</p>
       <el-divider/>
