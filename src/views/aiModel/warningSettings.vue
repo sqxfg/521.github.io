@@ -53,7 +53,7 @@
             class="_btn"
             type="primary"
             plain
-            v-hasPermi="['system:warningSettings:add']"
+            v-hasPermi="['system:warningSetting:add']"
             @click="addUser('')"
           >
             添加关键词
@@ -120,7 +120,7 @@
             <el-button
               size="small"
               type="primary"
-
+v-if="scope.row.source=='1'"
               link
               @click="addUser(scope.row, '1')"
             >
@@ -129,9 +129,10 @@
 
             <el-button
               size="small"
+v-if="scope.row.source=='1'"
               type="primary"
               link
-              v-hasPermi="['system:warningSettings:delete']"
+              v-hasPermi="['system:warningSetting:delete']"
               @click="deleteKeyWord(scope.row,2)"
             >
               删除
@@ -163,10 +164,18 @@
   </template>
   
   <script>
+  import {
+  getToken,
+  getStorage,
+  setStorage,
+  removeStorage,
+  removeMenuRoute,
+  removeMenuStatus,
+} from "@/utils/auth.js";
   import addKeyword from "./components/addKeyword";
   import { getData } from "@/api/dictionaryTable";
   import {getCounselorOrg} from '@/api/cooperate/index'
-  import { getMaxKbApiList,batchDelKeyword,getKeywordPage} from "@/api/aiModel/index";
+  import { getMaxKbApiList,batchDelKeyword,getKeywordPage,getKeywordByOrgIdPage} from "@/api/aiModel/index";
   export default {
     data() {
       return {
@@ -368,8 +377,12 @@ this.queryParams={
     console.log(arr.some(element => str.includes(element)))
     },
       getList() {
-        this.loading = true;
-        getKeywordPage(this.queryParams).then((res) => {
+        this.loading = true
+     
+      //   if(getStorage('userName')=='admin'){
+      // url=getKeywordPage
+      //   }
+        getKeywordByOrgIdPage(this.queryParams).then((res) => {
           this.tableData = res.rows;
           this.total = res.total;
   

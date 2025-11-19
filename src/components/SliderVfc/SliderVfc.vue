@@ -238,16 +238,36 @@ class Vfcs {
         this.init()
     }
 
-    init() {
-        this.ctx = this.cvsEl.getContext('2d')
-        this.draw()
+    // init() {
+    //     this.ctx = this.cvsEl.getContext('2d')
+    //     this.draw()
+    //
+    //     this.evsName = this.evType()
+    //
+    //     // 给canvas添加事件
+    //     this.evsName.forEach((evName, i) => i === 0 ? this.cvsEl.addEventListener(evName, this.evsFun[i]) : document.addEventListener(evName, this.evsFun[i]))
+    // }
+  init() {
+    this.ctx = this.cvsEl.getContext('2d');
+    this.draw();
 
-        this.evsName = this.evType()
+    // 获取所有事件（触摸+鼠标）
+    const events = this.evType();
+    // 事件处理方法（顺序与事件对应：触摸start/move/end + 鼠标start/move/end）
+    const handlers = [
+      this.down.bind(this),  // touchstart
+      this.move.bind(this),  // touchmove
+      this.up.bind(this),    // touchend
+      this.down.bind(this),  // mousedown
+      this.move.bind(this),  // mousemove
+      this.up.bind(this)     // mouseup
+    ];
 
-        // 给canvas添加事件  
-        this.evsName.forEach((evName, i) => i === 0 ? this.cvsEl.addEventListener(evName, this.evsFun[i]) : document.addEventListener(evName, this.evsFun[i]))
-    }
-
+    // 绑定所有事件到canvas元素
+    events.forEach((evName, i) => {
+      this.cvsEl.addEventListener(evName, handlers[i]);
+    });
+  }
     // 绘制
     draw() {
         let cW = this.cvsEl.width,
@@ -511,18 +531,32 @@ class Vfcs {
     }
 
     // 事件类型
-    evType() {
-        const isMobile =
-            navigator.userAgent.match(
-                /(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i
-            ) !== null
-
-        const events = isMobile
-            ? ['touchstart', 'touchmove', 'touchend']
-            : ['mousedown', 'mousemove', 'mouseup']
-
-        return events
-    }
+//     evType() {
+//         const isMobile =
+//             navigator.userAgent.match(
+//                 /(Mozilla|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i
+//             ) !== null
+// // alert(navigator.userAgent)
+// alert(isMobile)
+//         const events = isMobile
+//             ? ['touchstart', 'touchmove', 'touchend']
+//             : ['mousedown', 'mousemove', 'mouseup']
+//
+//         return events
+//     }
+  evType() {
+    // 同时返回触摸事件和鼠标事件，不做任何设备判断
+    return [
+      // 触摸事件（适配手指操作）
+      'touchstart',
+      'touchmove',
+      'touchend',
+      // 鼠标事件（适配鼠标操作）
+      'mousedown',
+      'mousemove',
+      'mouseup'
+    ];
+  }
 
     /**
      * 滑动轨迹信息 | 计算滑动轨迹每2数之间的差值 | 出现次数等

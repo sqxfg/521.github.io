@@ -22,6 +22,8 @@ COPY ./gzhuser /home/daotu/projects/gzhuser
 COPY ./shduser /home/daotu/projects/shduser
 #复制心悦灵自助仪h5
 COPY ./xylshduser /home/daotu/projects/xylshduser
+#复制快乐星球h5
+COPY ./happy /home/daotu/projects/happy
 #系统维护页面内
 COPY ./maintain.html /home/daotu/projects/
 #道图小程序认证txt
@@ -34,6 +36,14 @@ WORKDIR /home/daotu/projects/
 COPY ./nginx.conf /etc/nginx/nginx.conf
 # 复制nginx_maintenance.conf维护文件到路径,维护的时候,将nginx_maintenance.conf改名为为上面的nginx.config
 COPY ./nginx_maintenance.conf /etc/nginx/nginx_maintenance.conf
+
+
+
+
+
+
+
+
 
 
 

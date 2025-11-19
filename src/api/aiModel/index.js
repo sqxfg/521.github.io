@@ -185,6 +185,16 @@ export function getWarningRecordList(id) {
 		method: 'get',
 	})
 }
+//机构管理员的预警关键词
+export function getKeywordByOrgIdPage(params) {
+	return request({
+		url: '/maxkb/keyword/getKeywordByOrgIdPage',
+		method: 'get',
+		params
+	})
+}
+
+
 
 
 //音色列表
@@ -195,6 +205,29 @@ export function getAudioList(params) {
         params
 	})
 }
+
+
+//
+export function getAllLevelRequirements(params) {
+	return request({
+		url:'/happyplanet/levelRequirement/getAllLevelRequirements',
+		method: 'get',
+        params
+	})
+}
+
+
+
+
+export function saveLevelRequirements(data) {
+	return request({
+		url:'/happyplanet/levelRequirement/saveLevelRequirements',
+		method: 'post',
+        data
+	})
+}
+
+
 
 
 

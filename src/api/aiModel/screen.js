@@ -67,11 +67,51 @@ export function getMonitoring(data) {
 }
 
 
+export function getCallData(data) {
+	return request({
+		url: '/happyplanet/dateBoard/getCallData',
+		method: 'post',
+        data
+	})
+}
+
+export function saveAiAssistantWarning(status) {
+	return request({
+		url: '/happyplanet/happyPlanet/saveAiAssistantWarning?status='+status,
+		method: 'get',
+        
+	})
+}
+
+export function saveEarlyWarningNotification(waring) {
+	return request({
+		url: '/happyplanet/happyPlanet/saveEarlyWarningNotification?waring='+waring,
+		method: 'get',
+        
+	})
+}
+
+
+
+
+
+
 //
 
 export function addLargeScreen(data) {
 	return request({
 		url: '/schedule/largeScreen/addLargeScreen?orgId='+data.orgId+'&tenantName='+data.tenantName,
+		method: 'get',
+        
+	})
+}
+
+
+
+
+export function getWarningSetting() {
+	return request({
+		url: '/happyplanet/dateBoard/getWarningSetting',
 		method: 'get',
         
 	})

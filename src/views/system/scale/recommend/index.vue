@@ -52,7 +52,6 @@
 		</el-row>
 		<Pagination v-if="total > 0" :total="total" v-model:page.sync="queryParams.pageNum"
 			v-model:limit.sync="queryParams.pageSize" @pagination="getList" />
-		<!-- 添加或修改心理量表管理对话框 -->
 		<el-drawer :title="title" v-model="open" size="25%" modal-class="custom-drawer-modal" class="el-drawer-pr">
 			<div class="el-drawer-line"></div>
 			<el-form ref="form" class="el-form-height" :model="form" :rules="rules" label-width="140px">

@@ -67,6 +67,15 @@ export function getWarnVisitorList(data) {
 	})
 }
 
+export function sourceAddBatch(data) {
+	return request({
+		url: '/system/crisisLibrary/sourceAddBatch',
+		method: 'post',
+		data
+	})
+}
+
+
 //添加心理机构的预警干预记录
 export function addIntervene(data) {
 	return request({
