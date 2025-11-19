@@ -99,6 +99,13 @@ export function getCommentsList(data) {
 		params: data
 	})
 }
+//评价记录详情
+export function getCommentsRecordDetail(data) {
+  return request({
+	url: `/testtask/comments/${data.id}`,
+	method: 'get',
+  })
+} 
 //评价审核
 export function checkComments(data) {
 	return request({

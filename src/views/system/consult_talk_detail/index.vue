@@ -14,13 +14,13 @@
           <el-descriptions-item label="性别：">
             {{ sexName }}
           </el-descriptions-item>
-          <el-descriptions-item label="出生日期：">
+          <el-descriptions-item label="出生日期：" v-if="topShowDetail.birthday">
             {{ topShowDetail.birthday }}
           </el-descriptions-item>
-          <el-descriptions-item label="所属组织：">
+          <el-descriptions-item label="所属组织：" v-if="topShowDetail.strName">
             {{ topShowDetail.strName }}
           </el-descriptions-item>
-          <el-descriptions-item label="危险等级：">
+          <el-descriptions-item label="危险等级：" v-if="topShowDetail.gradeLevelName">
             {{ topShowDetail.gradeLevelName }}
           </el-descriptions-item>
         </el-descriptions>
@@ -411,7 +411,8 @@ import {
   getRecordDetailsList,
   deleteComments,
   getCommunicateDetail,
-  editConsultRecord
+  editConsultRecord,
+  getCommentsRecordDetail 
 } from "@/api/system/psychologicalWork";
 
 import { getStructureTree } from "@/api/system/structure";
@@ -593,17 +594,31 @@ export default {
       });
     },
     getTopDetail(){
-      getConsultRecordDetail({id:this.$route.query.id}).then(res => {
-        console.log(res);
-        this.topShowDetail = res.data
-        this.visId = this.topShowDetail.visId
-        this.getList();
-        this.sexList.forEach(item => {
-          if(item.dictValue == this.topShowDetail.sex){
-            this.sexName = item.dictLabel
-          }
+      if(this.detailType == 0){
+         getConsultRecordDetail({id:this.$route.query.id}).then(res => {
+          this.topShowDetail = res.data
+          this.visId = this.topShowDetail.visId
+          this.getList();
+          this.sexList.forEach(item => {
+            if(item.dictValue == this.topShowDetail.sex){
+              this.sexName = item.dictLabel
+            }
+          })
         })
-      })
+      } else {
+        getCommentsRecordDetail({id:this.$route.query.id}).then(res => {
+          this.topShowDetail = res.data
+          this.visId = this.topShowDetail.visId
+          this.getList();
+          this.sexList.forEach(item => {
+            if(item.dictValue == this.topShowDetail.sex){
+              this.sexName = item.dictLabel
+            }
+          })
+        })
+      }
+     
+      
     },
     open() {
       let data = {

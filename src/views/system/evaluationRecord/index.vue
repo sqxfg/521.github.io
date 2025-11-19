@@ -66,7 +66,7 @@
 				<el-table-column prop="commentsNum" label="评价人数" show-overflow-tooltip />
 				<el-table-column label="操作" width="200">
 					<template #default="scope">
-						<el-button size="small" type="primary" link @click="goDetail(scope.row.visId)">
+						<el-button size="small" type="primary" link @click="goDetail(scope.row.visId,scope.row.id)">
 							查看
 						</el-button>
 						<el-button size="small" type="primary" link @click="addRecord(scope.row.visId,'1')">
@@ -147,13 +147,14 @@
 				return (this.queryParams.pageNum - 1) * this.queryParams.pageSize + index + 1;
 			},
 
-			goDetail(id) {
+			goDetail(id,ids) {
 
 				this.$router.push({
 					path: "/testTask/consult_talk_detail",
 					query: {
 						detailType: "1",
-						visId: id
+						visId: id,
+						id:ids
 					}
 				});
 			},
