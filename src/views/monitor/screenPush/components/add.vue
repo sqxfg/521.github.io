@@ -2,6 +2,7 @@
     <el-drawer
       modal-class="custom-drawer-modal"
       v-model="isShow"
+    
       direction="rtl"
       class="el-drawer-pr" size="25%"
       :modal="true"
@@ -9,7 +10,7 @@
           @open="beforeOpen"
       
     >
-          <template #header>
+          <template #header >
             <div class="_title">{{type=='1' ? "数据推送" : "数据推送" }}</div>
           </template>
           <div class="el-drawer-line"></div>
@@ -44,8 +45,8 @@
 
       </el-form>
       <div class="_btns">
-        <el-button type="primary" @click="cancel('formVal')" class="cancel">取消</el-button>
-        <el-button type="primary" @click="submitForm('formVal')">保存</el-button>
+        <el-button type="primary" :loading="loading"   @click="cancel('formVal')" class="cancel">取消</el-button>
+        <el-button type="primary" :loading="loading"   @click="submitForm('formVal')">保存</el-button>
       </div>
     </el-drawer>
   </template>
@@ -61,6 +62,8 @@ import { createAi } from "@/api/aiModel/index";
           multiple: true,
         },
         isShow: false, //添加是否弹出
+        loading:false,
+
         isShowInterView: true,
         formVal: {
             maxkbAppId: "",
@@ -130,15 +133,18 @@ this.formVal= {
         this.$refs[formName].validate((val) => {
 
           if (val) {
+            this.loading=true
             addLargeScreen(this.formVal).then(res=>{
                 if(res.data){
                     this.$message({
                         message: "操作成功",
                         type: "success",
                     });
+                      this.loading=false
                     this.isShow = false;
                     this.$parent.getList();
                 }else{
+                            this.loading=false
                     this.$message({
                         message:res.message,
                         type: "error",

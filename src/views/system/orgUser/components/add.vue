@@ -447,6 +447,7 @@ console.log(  this.formVal.RoleId )
         }
       });
     },
+
     change(data) {
       data.forEach((item) => {
         item.label = item.strName;
@@ -456,6 +457,7 @@ console.log(  this.formVal.RoleId )
         }
       });
     },
+
     // key：对比的id ， arrData：原始数组
     changeCascader(key, arrData) {
       let arr = [];
@@ -485,7 +487,7 @@ console.log(  this.formVal.RoleId )
     let that = this;
     that.type = that.$route.query.type;
     that.row = JSON.parse(that.$route.query.row);
-    that.rowsList = JSON.parse(that.$route.query.rowsList);
+    that.rowsList = JSON.parse(localStorage.getItem('rowsList'));
     console.log(that.type, that.rowsList, "that.type");
     if (!that.type) {
       that.backTitle = "添加用户";

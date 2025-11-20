@@ -87,11 +87,12 @@ const  drawLine=(datalist)=>{
         },
 
         label: {
-          fontSize:8,
+          fontSize:11,
             color:'#B0C5DF',
-              formatter:  function(params) {
-     return  params.name+"\n"+params.value+"人"
-}
+ formatter: function(params) {
+        return params.name + '\n' + params.value + '人';
+    },
+     lineHeight: 14  // 比默认小一点
               
            
             },

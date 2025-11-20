@@ -266,40 +266,40 @@ const data = reactive({
   statisList: [
     {
       name: "设备数量",
-      num: "889台",
+      num: "0台",
       bgImage: new URL("@/assets/bigScreen/sbsl.png", import.meta.url),
     },
 
     {
       name: "持有单位数量",
-      num: "889台",
+      num: "0台",
       bgImage: new URL("@/assets/bigScreen/cydw.png", import.meta.url),
     },
     {
       name: "累计使用人数",
-      num: "889台",
+      num: "0台",
       bgImage: new URL("@/assets/bigScreen/ljsyrs.png", import.meta.url),
     },
     {
       name: "累计使用次数",
-      num: "889台",
+      num: "0台",
       bgImage: new URL("@/assets/bigScreen/ljsycs.png", import.meta.url),
     },
   ],
   statisListsl: [
     {
       name: "激活设备",
-      num: "889台",
+      num: "0台",
       bgImage: new URL("@/assets/bigScreen/sbsl.png", import.meta.url),
     },
     {
       name: "持有单位数量",
-      num: "889台",
+      num: "0台",
       bgImage: new URL("@/assets/bigScreen/cydw.png", import.meta.url),
     },
     {
       name: "绑定个数",
-      num: "889台",
+      num: "0台",
       bgImage: new URL("@/assets/bigScreen/sbsl.png", import.meta.url),
     },
   ],

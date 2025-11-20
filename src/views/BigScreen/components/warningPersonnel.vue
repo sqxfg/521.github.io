@@ -124,6 +124,9 @@ const drawLine = (data,data2) => {
 
       axisLabel: {
         show: true, // 确保标签显示
+              textStyle: {
+                color: "#7591B2",
+              },
       }
     },
     tooltip: {

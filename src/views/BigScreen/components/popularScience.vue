@@ -104,7 +104,12 @@ const  drawLine=(data)=>{
 
     axisLabel:{
             show: true, // 确保标签显示
-          
+           lineStyle: {
+                color: "#7591B2",
+              },
+                    textStyle: {
+                color: "#7591B2",
+              },
 
         }
   },
@@ -116,7 +121,7 @@ const  drawLine=(data)=>{
     axisLine: {
               show: true,
               lineStyle: {
-                color: "#6E7079",
+                color: "#7591B2",
               },
             },
      

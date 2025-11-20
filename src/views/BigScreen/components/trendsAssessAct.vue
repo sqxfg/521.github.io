@@ -99,20 +99,15 @@ const  drawLine=(list)=>{
       axisLabel:{
             show: true, // 确保标签显示
             rotate: 35, // 旋转标签可以节省空间
-        
+              textStyle: {
+                color: "#7591B2",
+              },
 
         },
     },
-    legend: {
-      icon: 'rectangle', // 设置图例为矩形形状
-top:'1%',
-right:'2%',
 
-textStyle: {
-        color: '#B5C5D4' // 修改图例文字颜色为红色
-      }
-},
     yAxis: {
+      
       axisLine: {
               show: true,
               lineStyle: {

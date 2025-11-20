@@ -76,7 +76,9 @@ const  drawLine=(list)=>{
             show: true, // 确保标签显示
             rotate: 35, // 旋转标签可以节省空间
         
-
+      textStyle: {
+                color: "#7591B2",
+              },
         },
      name: list.listThree.name,
       type: 'category',

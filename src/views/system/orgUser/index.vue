@@ -387,11 +387,14 @@ export default {
             });
             item.userRoleIdsArr = arr.join(",");
           });
-        });
 
-        setTimeout(() => {
+localStorage.setItem('rowsList',JSON.stringify(this.rowsList))
+      setTimeout(() => {
           this.loading = false;
         }, 800);
+        });
+
+  
       });
     },
   },
