@@ -17,7 +17,7 @@
             <div class="infoItem">人员账号：<span>{{detailData.nickName}}</span></div>
             <div class="infoItem">民族：<span>{{detailData.nationName ? detailData.nationName : '--'}}</span></div>
             <div class="infoItem">人员类型：<span>{{detailData.visTypeLabel}}</span></div>
-            <div class="infoItem">性别：<span>{{detailData.sex == 0 ? '女' : '男'}}</span></div>
+            <div class="infoItem">性别：<span>{{detailData.sex == 0 ? '男' : detailData.sex == 1 ? '女' : detailData.sex == 2 ? '未知' : '--'}}</span></div>
             <div class="infoItem">出生日期：<span>{{detailData.birthday ? detailData.birthday : '--'}}</span></div>
             <div class="infoItem">所属组织：<span>{{ detailData.strName }}</span></div>
         </div>

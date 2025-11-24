@@ -64,7 +64,7 @@
 				<el-table-column prop="sexStr" label="性别" show-overflow-tooltip>
 					<template #default="scope">
 						<div>
-							{{ scope.row.sex == 1 ? '男' : scope.row.sex == 0 ? '女' : '--' }}
+							{{ scope.row.sex == 0 ? '男' : scope.row.sex == 1 ? '女' : scope.row.sex == 2 ? '未知' : '--' }}
 						</div>
 					</template>
 				</el-table-column>
