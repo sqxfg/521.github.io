@@ -1111,7 +1111,7 @@ const	newimgeOne=()=>{
 		width: 55vw;
 		padding: 10px 10px 6vh;
 		background-color: #fff;
-		height: 94vh;
+		height: 90vh;
 		overflow-y: auto;
 	padding-bottom: 30px;
 	}

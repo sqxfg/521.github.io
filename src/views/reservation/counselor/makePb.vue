@@ -551,9 +551,9 @@ const selectable = (row) => {
     return true;
   }
 };
-const first = new Date().getMonth() + 1 + "月份";
-const second = new Date().getMonth() + 2 + "月份";
-const third = new Date().getMonth() + 3 + "月份";
+const first  = (new Date().getMonth() + 1 > 12 ? new Date().getMonth() + 1 - 12 : new Date().getMonth() + 1) + "月份";
+const second = (new Date().getMonth() + 2 > 12 ? new Date().getMonth() + 2 - 12 : new Date().getMonth() + 2) + "月份";
+const third  = (new Date().getMonth() + 3 > 12 ? new Date().getMonth() + 3 - 12 : new Date().getMonth() + 3) + "月份";
 const roleList = ref({});
 const dataList = ref([]);
 const open = ref(false);
