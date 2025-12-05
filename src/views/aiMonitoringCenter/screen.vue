@@ -57,28 +57,28 @@
                         </div>
                   </div>
                 </div>
-                <div class="everyOne mg16 zdyPad" v-if="sexWarningNumList.length > 0">
+                <div class="everyOne mg16 zdyPad" v-if="sexWarningNumList.length === 2">
                   <div class="title">
                     <div class="line"></div>
                     <div class="text">男女预警占比</div>
                   </div>
-                  <div class="progress-container"  v-if="sexWarningNumList[sexWarningNumList[0].sex].num>sexWarningNumList[sexWarningNumList[1].sex].num">
+                  <div class="progress-container"  v-if="sexWarningNumList.length === 2 && sexWarningNumList[0].num >= sexWarningNumList[1].num">
     <div class="progress">
-      <div class="progress-part" v-if=" sexWarningNumList[sexWarningNumList[0].sex].num " :style="{ width: sexWarningNumList[sexWarningNumList[0].sex].percentage + '%' ,borderRadius: sexWarningNumList[sexWarningNumList[1].sex].percentage == 0 ? '15px' : ' 15px 0 0 15px '}">
-        <span>男 {{ sexWarningNumList[sexWarningNumList[0].sex].num }}人({{ sexWarningNumList[sexWarningNumList[0].sex].percentage }}%)</span>
+      <div class="progress-part" v-if=" sexWarningNumList[0].num " :style="{ width: sexWarningNumList[0].percentage + '%' ,borderRadius: sexWarningNumList[1].percentage == 0 ? '15px' : ' 15px 0 0 15px '}">
+        <span>男 {{ sexWarningNumList[0].num }}人({{ sexWarningNumList[0].percentage }}%)</span>
       </div>
-      <div class="progress-part"  v-if=" sexWarningNumList[sexWarningNumList[1].sex].num " :style="{ width: sexWarningNumList[sexWarningNumList[1].sex].percentage + '%',borderRadius: sexWarningNumList[sexWarningNumList[0].sex].percentage == 0 ? '15px' : '0 15px 15px 0' }">
-        <span>女 {{ sexWarningNumList[sexWarningNumList[1].sex].num }}人({{ sexWarningNumList[sexWarningNumList[1].sex].percentage }}%)</span>
+      <div class="progress-part"  v-if=" sexWarningNumList[1].num " :style="{ width: sexWarningNumList[1].percentage + '%',borderRadius: sexWarningNumList[0].percentage == 0 ? '15px' : '0 15px 15px 0' }">
+        <span>女 {{ sexWarningNumList[1].num }}人({{ sexWarningNumList[1].percentage }}%)</span>
       </div>
     </div>
   </div>
   <div class="progress-container"  v-else>
     <div class="progress">
-      <div class="progress-part" v-if=" sexWarningNumList[sexWarningNumList[0].sex].num " :style="{ width: sexWarningNumList[sexWarningNumList[0].sex].percentage + '%',borderRadius: sexWarningNumList[sexWarningNumList[1].sex].percentage == 0 ? '15px' : ' 15px 0 0 15px ' }">
-        <span>男 {{ sexWarningNumList[sexWarningNumList[0].sex].num }}人({{ sexWarningNumList[sexWarningNumList[0].sex].percentage }}%)</span>
+      <div class="progress-part" v-if=" sexWarningNumList.length === 2 && sexWarningNumList[0].num " :style="{ width: sexWarningNumList[0].percentage + '%',borderRadius: sexWarningNumList[1].percentage == 0 ? '15px' : ' 15px 0 0 15px ' }">
+        <span>男 {{ sexWarningNumList[0].num }}人({{ sexWarningNumList[0].percentage }}%)</span>
       </div>
-      <div class="progress-part" v-if=" sexWarningNumList[sexWarningNumList[1].sex].num " :style="{ width: sexWarningNumList[sexWarningNumList[1].sex].percentage + '%', borderRadius: sexWarningNumList[sexWarningNumList[0].sex].percentage == 0 ? '15px' : '0 15px 15px 0'}">
-        <span>女 {{ sexWarningNumList[sexWarningNumList[1].sex].num }}人({{ sexWarningNumList[sexWarningNumList[1].sex].percentage }}%)</span>
+      <div class="progress-part" v-if=" sexWarningNumList.length === 2 && sexWarningNumList[1].num " :style="{ width: sexWarningNumList[1].percentage + '%', borderRadius: sexWarningNumList[0].percentage == 0 ? '15px' : '0 15px 15px 0'}">
+        <span>女 {{ sexWarningNumList[1].num }}人({{ sexWarningNumList[1].percentage }}%)</span>
       </div>
     </div>
   </div>
@@ -107,7 +107,7 @@
                 <div class="everyOne mg16 oneMini">
                   <div class="title">
                     <div class="line"></div>
-                    <div class="text">智能预警分析图</div>
+                    <div class="text">智能预警关键词</div>
                   </div>
                   <div  class="mgT4">
         <div  v-for="(item,index) in  keyWordNumList" :key="index">
@@ -216,16 +216,11 @@ data(){
       activeIndex:'',
       activeIndexs:'',
         peopTypeList:[
-{roleName: "学生心理辅导员", peopleNum: "50",pro:300},
-{roleName: "学生心理", peopleNum: "50",pro:300},
-{roleName: "学生心理辅", peopleNum: "50",pro:300},
-{roleName: "学生心理辅导员", peopleNum: "50",pro:300},
-{roleName: "学生心理辅导员", peopleNum: "50",pro:300},
-{roleName: "学生心理辅导员", peopleNum: "50",pro:300},
+
 ],
-        maleCount: 65,
-      femaleCount: 65,
-      total: 130,
+        maleCount: 0,
+      femaleCount: 0,
+      total: 0,
       callDataList:[],
         fTime: [],
         fTimes: [],
@@ -328,22 +323,22 @@ this.fTime=[this.formatDate(end),this.formatDate(end)]
       console.log(this.warningPersonList,'this.warningPersonList');
         let res1=await getWarningNum(dataTime)
       this.warningNumList=[{
-num: res1.data.mildNum,
+num: res1.data.warnNum,  
 name:'预警总人数',
 type:3
 
       },
-    {num: res1.data.moderateNum,
+    {num: res1.data.mildNum,
       name:'轻度预警',
       type:0
 
       },
-    {num: res1.data.severeNum,
+    {num: res1.data.moderateNum,
       name:'中度预警',
       type:1
       
       },
-    {num: res1.data.warnNum,
+    {num: res1.data.severeNum,
       name:'重度预警',
       type:2
 
@@ -358,14 +353,14 @@ type:3
       console.log(this.sexWarningNumList,'this.sexWarningNumList');
         let res3=await getKeyWordNum(dataTime)
       let total = res3.data.reduce((sum, item) => sum + item.num, 0);
-        this.keyWordNumList=   res3.data.filter(item => item.keyWord != null && String(item.keyWord).trim() !== '')
+        this.keyWordNumList=   res3.data.filter(item => item.keyword != null && String(item.keyword).trim() !== '')
         .map(item => {
   return {
     ...item, // 保留原有属性
     percentage: (item.num / total * 100).toFixed(2)  // 计算百分比并保留两位小数
   };
 });
-    
+
         let res4=await getTerminalProportion(dataTime)
    let terList=[]
       res4.data.forEach(el => {

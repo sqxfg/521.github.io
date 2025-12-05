@@ -80,30 +80,43 @@ export function validateDimension(rule, value, callback) {
     return callback();
 }
 
-//身份证
+
+// 身份证校验函数（支持大陆+港澳台）
 export function validateIdNumber(rule, value, callback) {
-    let reg = /^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/;
-    let regex = /^[HMTP]\d{8}$/;
-    if (rule.required) {
-        if (reg.test(value) || regex.test(value)) {
+  if (!value) {
+    return rule.required
+      ? callback(new Error('请输入身份证号'))
+      : callback();
+  }
 
+  value = value.trim();
 
-        } else {
-            callback(new Error('请输入规范的身份证号'));
-        }
-    } else {
-        if (value) {
-            if (reg.test(value) || regex.test(value)) {
+  /* ---------- 1. 大陆 18 位：格式 + 校验码 ---------- */
+  function checkMainland(s) {
+    if (!/^[1-9]\d{5}(18|19|20)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\d{3}[\dXx]$/.test(s))
+      return false;
+    const weights = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2];
+    const tails = '10X98765432';
+    let sum = 0;
+    for (let i = 0; i < 17; i++) sum += +s[i] * weights[i];
+    return tails[sum % 11] === s[17].toUpperCase();
+  }
 
+  /* ---------- 2. 其他地区：仅格式 ---------- */
+  const patterns = [
+    /^[HMTP]\d{8}$/,        // 香港、台湾（旧式）
+    /^[A-Z]\d{9}$/,         // 台湾（新式）
+    /^[SB]\d{6}\(\d\)$/,    // 澳门
+    /^[A-Z]{2}\d{6}[0-9A]$/ // 香港（新式）
+  ];
 
-            } else {
-                callback(new Error('请输入规范的身份证号'));
-            }
-        }
+  const isValid =
+    checkMainland(value) ||
+    patterns.some(re => re.test(value));
 
-    }
-
-    return callback();
+  return isValid
+    ? callback()
+    : callback(new Error('请输入规范的身份证号'));
 }
 //所属组织
 export function validateAffiliatedOrg(rule, value, callback) {
