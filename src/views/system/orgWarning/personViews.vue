@@ -107,7 +107,7 @@
 							<div v-else-if=" scope.row.orgTaskTester[0].interveneStatus == 3">入库中</div>
 						</template>
 					</el-table-column>
-					<el-table-column prop="createTime" label="预警时间" show-overflow-tooltip />
+					<el-table-column prop="updateTime" label="预警时间" show-overflow-tooltip />
 
 					<!-- <el-table-column prop="strName" label="是否转介" show-overflow-tooltip>
 						<template #default="scope">
@@ -455,13 +455,14 @@
                 }
 				let data = {
 					testtaskTesterIds: arr.join(','),
-					orgId:getStorage('orgId')
+					orgId:getStorage('orgId'),
+					taskType:1
 				};
 				this.download(
 					"/testtask/taskWarning/batchExport", {
 						...data,
-					},
-					`预警名单${str}.xlsx`
+					}, 
+					`预警名单${str}.xlsx` 
 				).then((res) => {
 					this.$refs.TABLE.clearSelection();
 				});
@@ -602,15 +603,45 @@
 			},
 			lookReport(row, index) {
 				let scaleId = row.orgTaskTester[index].scaleId;
-				this.$router.push({
-					path: "individualReport",
-					query: {
-						taskId: row.taskId,
-						visitorId: row.visId,
-						scaleId: "",
-						templateId: this.$route.query.templateId,
-					},
-				});
+				if(row.taskType == 0){
+					 if(row.visType=='18'){
+						this.$router.push({
+							path: "teamReport",
+							query: {
+								taskId: row.taskId,
+							}
+						});
+					}else{
+						this.$router.push({
+							path: "individualReport",
+							query: {
+								taskId: row.taskId,
+								visitorId: row.visId,
+								templateId: row.templateId,
+							}
+						});
+					}
+					this.$router.push({
+						path: "individualReport",
+						query: {
+							taskId: row.taskId,
+							visitorId: row.visId,
+							scaleId: scaleId,
+							templateId: row.templateId,
+						},
+					});
+				} else if(row.taskType == 1){
+					this.$router.push({
+						path: "individualReport",
+						query: {
+							taskId: row.taskId,
+							visitorId: row.visId,
+							scaleId: scaleId,
+							templateId: row.templateId,
+						},
+					});
+				}
+				
 				// if (getStorage('reportsLimitation') == '0') {
 				// 	let scaleId = row.orgTaskReportList[index].scaleId;
 				// 	this.$router.push({
