@@ -113,6 +113,15 @@ export function getPersonnelDetail(data) {
     return request({
         url:'/system/activityUser/selectDetailsById',
         method:'get',
+        params:data
+    })
+}
+
+//导出名单
+export function batchExport(data) {
+    return request({
+        url:'/system/activityUser/batchExport',
+        method:'post',
         data
     })
 }

@@ -303,7 +303,7 @@ import {getData, getDatabase} from "@/api/dictionaryTable";
 import city from "@/assets/city/code.json";
 import {editByUpgradeFlag} from "@/api/system/structure";
 import {setConfig, getCrisisSet} from "@/api/crisis";
-// import {setActivityConfig} from '@/api/activity'
+import {setActivityConfig} from '@/api/activity'
 
 // 小学 教育学制
 const educationalList0 = ref([
@@ -617,7 +617,7 @@ export default {
     // that.isOnLoading()
     if(!getStorage('isOnLoading')){
       that.setConfig()
-      // that.setActivity()
+      that.setActivity()
     } else{
       that.isOnLoading()
     }
@@ -687,9 +687,9 @@ export default {
         })
       }
     },
-    // setActivity(){
-    //   setActivityConfig().then( res => { })
-    // },
+    setActivity(){
+      setActivityConfig().then( res => { })
+    },
     cancelGrade() {
       editByUpgradeFlag({orgId: getStorage("orgId")}).then(res => {
         this.open3 = false
