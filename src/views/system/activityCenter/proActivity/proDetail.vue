@@ -6,8 +6,8 @@
                 <div >
                     <div class="tabItem" @click="tabClick(1)">
                         <div class="tabItemBox">
-                            <img v-if="tabActive != 1" src="/src/assets/images/Union(5).png" alt="" width="320" height="80"/>
-                            <img v-else src="/src/assets/images/Union.png" alt="" width="320" height="80"/>
+                            <img v-if="tabActive != 1" src="@/assets/images/Union(5).png" alt="" width="320" height="80"/>
+                            <img v-else src="@/assets/images/Union.png" alt="" width="320" height="80"/>
                             <div :class="[index == 0 ? 'tabText' : 'tabText1',tabActive != 1 ? 'textColor':'textColor1']">
                                 <div>步骤一</div>
                                 <div>活动信息</div>
@@ -18,8 +18,8 @@
                 <div >
                     <div class="tabItem" @click="tabClick(2)">
                         <div class="tabItemBox">
-                            <img v-if="tabActive != 2" src="/src/assets/images/Union(1).png" alt="" width="320" height="80"/>
-                            <img v-else src="/src/assets/images/Union(3).png" alt="" width="320" height="80"/>
+                            <img v-if="tabActive != 2" src="@/assets/images/Union(1).png" alt="" width="320" height="80"/>
+                            <img v-else src="@/assets/images/Union(3).png" alt="" width="320" height="80"/>
                             <div :class="[index == 0 ? 'tabText' : 'tabText1',tabActive != 2 ? 'textColor':'textColor1']">
                                 <div>步骤二</div>
                                 <div>审核活动信息</div>
@@ -30,8 +30,8 @@
                 <div >
                     <div class="tabItem" @click="tabClick(3)">
                         <div class="tabItemBox">
-                            <img v-if="tabActive != 3" src="/src/assets/images/Union(2).png" alt="" width="320" height="80"/>
-                            <img v-else src="/src/assets/images/Union(4).png" alt="" width="320" height="80"/>
+                            <img v-if="tabActive != 3" src="@/assets/images/Union(2).png" alt="" width="320" height="80"/>
+                            <img v-else src="@/assets/images/Union(4).png" alt="" width="320" height="80"/>
                             <div :class="[index == 0 ? 'tabText' : 'tabText1',tabActive != 3 ? 'textColor':'textColor1']">
                                 <div>步骤三</div>
                                 <div>发布活动信息</div>
@@ -175,22 +175,22 @@
                         id:1,
                         name:'步骤一',
                         text:'活动信息',
-                        back:'/src/assets/images/Union(5).png',
-                        activeBack:'/src/assets/images/Union.png'
+                        back:'@/assets/images/Union(5).png',
+                        activeBack:'@/assets/images/Union.png'
                     },
                     {
                         id:2,
                         name:'步骤二',
                         text:'审核活动信息',
-                        back:'/src/assets/images/Union(1).png',
-                        activeBack:'/src/assets/images/Union(3).png'
+                        back:'@/assets/images/Union(1).png',
+                        activeBack:'@/assets/images/Union(3).png'
                     },
                     {
                         id:3,
                         name:'步骤三',
                         text:'发布活动信息',
-                        back:'/src/assets/images/Union(2).png',
-                        activeBack:'/src/assets/images/Union(4).png'
+                        back:'@/assets/images/Union(2).png',
+                        activeBack:'@/assets/images/Union(4).png'
                     }
                 ],
                 actionUrl:import.meta.env.VITE_APP_BASE_API + "/file/upload",
