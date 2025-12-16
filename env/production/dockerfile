@@ -1,5 +1,6 @@
 # 基础镜像
-FROM registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/psyoa:nginx
+#FROM registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/psyoa:nginx
+FROM registry.cn-hangzhou.aliyuncs.com/daotu-psyoa/psyoa:nginx-1.29.4
 #ssl证书部署-命令在linux执行
 #kubectl -n default create secret tls tls-https  --key ./bbt525.cn.key  --cert ./bbt525.cn.pem
 
