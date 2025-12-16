@@ -64,6 +64,9 @@
 						<el-button size="small" type="primary" link @click="addRecord(scope.row.visId,'1')">
 							添加
 						</el-button>
+						<el-button size="small" type="primary" link>
+							删除
+						</el-button>
 					</template>
 				</el-table-column>
 			</el-table>
