@@ -34,7 +34,7 @@
         </div>
         <div class="everyEchars h31">
           <div class="titbg">
-            <div class="echarsTit">危机/预警人员统计分析</div>
+            <div class="echarsTit">危机/预警人员统计分析 </div>
           </div>
           <warningPersonnel :list="data"></warningPersonnel>
         </div>
