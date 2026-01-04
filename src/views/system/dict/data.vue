@@ -278,9 +278,16 @@ function handleClose() {
 }
 /** 重置按钮操作 */
 function resetQuery() {
+  // 先保存当前的字典类型
+  const currentDictType = defaultDictType.value || queryParams.value.dictType;
   proxy.resetForm("queryRef");
-  queryParams.value.dictType = defaultDictType;
-  handleQuery();
+  // 使用 nextTick 确保表单重置完成后再恢复字典类型
+  nextTick(() => {
+    queryParams.value.dictType = currentDictType;
+    queryParams.value.dictLabel = undefined;
+    queryParams.value.status = undefined;
+    handleQuery();
+  });
 }
 /** 新增按钮操作 */
 function handleAdd() {
@@ -345,6 +352,21 @@ function handleExport() {
   }, `dict_data_${new Date().getTime()}.xlsx`);
 }
 
-getTypes(route.params && route.params.dictId);
+// 监听路由参数变化，当 dictId 变化时重新加载数据
+watch(() => route.params.dictId, (newDictId, oldDictId) => {
+  if (newDictId) {
+    // 如果是首次加载或者是不同的 dictId，则重新加载数据
+    if (!oldDictId || newDictId !== oldDictId) {
+      // 重置查询参数，但保持字典类型
+      queryParams.value.pageNum = 1;
+      queryParams.value.dictLabel = undefined;
+      queryParams.value.status = undefined;
+      // 重新加载数据
+      getTypes(newDictId);
+    }
+  }
+}, { immediate: true });
+
+// 初始化加载字典类型列表
 getTypeList();
 </script>
