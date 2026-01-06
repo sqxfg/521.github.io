@@ -299,7 +299,6 @@ const changeEye = () => {
 const gomenhu = () => {
   window.location.href = "http://portal.psyoa.cn/";
 };
-const local = ref("dt");
 const loginRulesMobile = {
   phonenumber: [
     {
@@ -347,6 +346,7 @@ const captchaEnabled = ref(true);
 // 注册开关
 const register = ref(false);
 const redirect = ref(undefined);
+const local = ref("xyl");
 
 const slide = (vfcStatu, slideInfo) => {
   /**
@@ -609,7 +609,7 @@ onMounted(() => {
   // 添加全局键盘事件监听
   window.addEventListener("keydown", handleKeyDown);
   local.value =
-    window.location.hostname.indexOf("xlfwoa.cn") !== -1 ? "xyl" : "dt";
+    window.location.hostname.indexOf("xlfwoa") !== -1 ? "xyl" : "dt";
   // 初始检查大写锁定状态
   const event = new KeyboardEvent("keydown", { key: "a" });
   checkCapsLock(event);
