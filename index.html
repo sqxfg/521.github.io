@@ -10,6 +10,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <link rel="icon" href="/favicon.png">
   <title>心理生态云平台</title>
+  <script>
+       // 使用立即执行函数，防止变量污染全局，且无需等待 onload
+        (function () {
+          // 判断条件
+          var isXyl = window.location.hostname.indexOf("xlfwoa") !== -1;
+
+          //动态修改标题
+          document.title = isXyl ? "智能心理云平台" : "心理生态云平台";
+
+          // 动态修改 Favicon 图标
+          // 尝试获取现有的 link 标签，如果没有就创建一个新的
+          var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+          link.type = 'image/png';
+          link.rel = 'icon';
+
+          // 配置两个图标的实际路径
+          link.href = isXyl ? '/favicon-xyl.png' : '/favicon.png';
+
+          // 将修改后的标签放回 head
+          document.getElementsByTagName('head')[0].appendChild(link);
+        })();
+  </script>
   <!--[if lt IE 11]><script>window.location.href='/html/ie.html';</script><![endif]-->
   <script src="./vite/plugins/lib/es6-promise.min.js" type="module"></script>
   <script src="./vite/plugins/lib/aliyun-oss-sdk-6.17.1.min.js" type="module"></script>

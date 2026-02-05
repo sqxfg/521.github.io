@@ -7,9 +7,13 @@ import useSettingsStore from '@/store/modules/settings'
  */
 export function useDynamicTitle() {
   const settingsStore = useSettingsStore();
+  // 根据 hostname 判断基础标题
+  const isXyl = window.location.hostname.indexOf("xlfwoa") !== -1;
+  const baseTitle = isXyl ? "智能心理云平台" : defaultSettings.title;
+  
   if (settingsStore.dynamicTitle) {
-    document.title = settingsStore.title + ' - ' + defaultSettings.title;
+    document.title = settingsStore.title + ' - ' + baseTitle;
   } else {
-    document.title = defaultSettings.title;
+    document.title = baseTitle;
   }
 }
